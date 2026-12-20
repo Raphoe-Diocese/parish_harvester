@@ -227,9 +227,15 @@
       color: #fff;
       flex: 0 0 auto;
     }
-    .pdf-inpage-backup { display: flex; gap: 8px; flex-wrap: wrap; }
-    .pdf-inpage-backup a { color: #fff; font-weight: 700; font-size: 0.85rem; }
-    .pdf-inpage-status { padding: 10px 12px; background: #1f3d3c; color: #d8f0ee; font-size: 0.9rem; }
+    /* Open PDF (left) / Download (right) buttons; same rules as the
+       pp-pdf-toolbar-style block that pdf-inpage-viewer.js injects. */
+    .pdf-inpage-toolbar .pdf-inpage-backup{display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:8px;width:100%}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-width:44px;min-height:44px;padding:8px 18px;background:#166678;color:#fff;border:2px solid #fff;border-radius:8px;font-weight:700;font-size:1rem;line-height:1.2;text-decoration:none;white-space:nowrap;cursor:pointer}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab:hover,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download:hover{background:#fff;color:#166678}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab:focus-visible,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download:focus-visible{outline:3px solid #ffd89a;outline-offset:2px}
+    .pdf-inpage-status { padding: 10px 12px; background: #166678; color: #fff; font-size: 0.9rem; }
+    html body .pdf-inpage-viewer .pdf-inpage-status{background:#166678;color:#fff;border-top:1px solid rgba(255,255,255,.2)}
+    html body .pdf-inpage-viewer .pdf-inpage-status.is-error{background:#ffd89a;color:#3b1f00;border-top-color:#8a5a00}
     .pdf-inpage-pages {
       box-sizing: border-box;
       flex: 0 0 auto;
@@ -988,7 +994,7 @@
   <div class="page">
     
     <header class="header has-hero" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/Killarney_-_St._Mary%27s_Cathedral_-_20170430213818.jpg/1280px-Killarney_-_St._Mary%27s_Cathedral_-_20170430213818.jpg');background-position:center 30%;">
-      <a class="back-link" href="../../dioceses/kerry/index.html" target="_blank" rel="noopener noreferrer">← Back to Kerry newsletters</a>
+      <a class="back-link" href="../../dioceses/kerry/index.html">← Back to Kerry newsletters</a>
       <p class="diocese-label">KERRY</p>
       <h1>Dingle Parish Bulletin</h1>
       <p class="hero-text">Mass times, notices and parish news from Dingle.</p>
@@ -1055,118 +1061,82 @@
 <p>Dingle Parish</p>
 <p>Fr Michael Moynihan PP</p>
 <p>Tel (066) 9151208/<a href="tel:+353876551902" style="color:#1d4ed8;font-weight:600;">087-6551902</a></p>
-<p>December 13th, 2026</p>
+<p>December 20th, 2026</p>
 <p><a href="mailto:dingle@dioceseofkerry.ie" target="_blank" rel="noopener noreferrer">dingle@dioceseofkerry.ie</a></p>
-<p>Third Sunday of Advent</p>
-<p>Gaudete Sunday</p>
-<p>Pray for Fr Pat Ahern, St John’s, Tralee</p>
-<p>and late of Moyvane. Suaimhneas síorái dá</p>
-<p>anam.</p>
+<p>Fourth Sunday of Advent</p>
+<p>Pray for Kathleen Curran, (Née O’Shea),</p>
+<p>Navan, Co. Meath and late of Baile Móir;</p>
+<p>Mary Kennedy, Keel, Castlemaine.</p>
+<p>Suaimhneas síoraí dá n-anamacha.</p>
 <p>St Mary’s Church, Dingle.</p>
-<p>Sat 12ú 6.15pm 1. Thomas Riordan, John</p>
-<p>Street 1ú CB. 2. Peter and Mary Leonard,</p>
-<p>Dykegate Lane and Jim Milhench, Captain’s</p>
-<p>House. 3. Mary Devane, Lisdorgan.</p>
-<p>4. Thomas O’Halloran, Cuilleanach and</p>
-<p>deceased members of the O’Halloran and</p>
-<p>Lynch Families. 5. Ged Budhlaeir, The</p>
-<p>Grove.</p>
-<p>Sun 13ú 11.30am Private Intention.</p>
-<p>Mon 14ú 10.00am No Mass.</p>
-<p>Tue 15ú 10.00am Intinn Príobháideach.</p>
-<p>Wed 16ú 10.00am Private Intention.</p>
-<p>Thurs 17ú 10.00am Paróisteánaigh.</p>
-<p>Fri 18ú 6.15pm Private Intention.</p>
 <p>Sat 19ú 6.15pm 1. Pat and Sheila Keating.</p>
 <p>2. Dr. Jim and Kitty Brosnan, Spa Road.</p>
 <p>3. Thomas O’Sullivan, Flemingstown.</p>
 <p>4. Deceased members of The O’Connor</p>
 <p>Family, Baile na Buaile, The Rowe Family,</p>
-<p>Portlaoise and The Cotter Family, Macroom.</p>
-<p>5. Paddy Kennedy, Baile Móir.</p>
+<p>Portlaoise, The Cotter Family, Macroom,</p>
+<p>The Lovett Family, Garraí na dTor and</p>
+<p>Bridgie and Br. Cyril O’Sullivan, Glen</p>
+<p>Minard. 5. Paddy Kennedy, Baile Móir.</p>
 <p>Sun 20ú 11.30am Deceased members of the</p>
 <p>Green and Gold Wren.</p>
+<p>Tue 22ú 10.00am Intinn Príobháideach.</p>
+<p>Wed 23ú 10.00am Patsy Fenton, Green</p>
+<p>Street 1ú CB.</p>
+<p>Thurs 24ú 5.00pm &amp; 8.00pm Oíche Nollag</p>
+<p>Fri 25ú 11.30am Lá Nollag.</p>
+<p>Sat 26ú 6.15pm Pádraig McKenna, Cooleen</p>
+<p>Sun 27ú 11.30am Private Intention</p>
 <p>Confessions: St Mary’s Church, Dingle</p>
 <p>Fridays after 6.15pm Mass.</p>
-<p>Rotas: Next Week: St Mary’s: Euch.</p>
-<p>Mins: 6.15pm: Blandina O’Connor, Elaine</p>
-<p>O’Connor and Joan Rohan. 11:30am: Anne</p>
-<p>Begley and Kitty O’Flaherty. Readers:</p>
-<p>6.15pm Marian O’Sullivan. 11.30am: Liz</p>
-<p>Uí Uiginn Cleaners Team 2.</p>
-<p>Gluten Free hosts are available from the</p>
-<p>priest at Communion time.</p>
-<p>Naomh Eoin Baiste, Lios Póil</p>
-<p>Sun 13ú 10.00am 1. Jack Curran, Minard</p>
-<p>East. 2. Seán Brosnan, Doonties.</p>
+<p>Rotas: 24th/25th: St Mary’s: Euch.</p>
+<p>Mins: 5.00pm: Cristín Uí Chonchúir,</p>
+<p>Pádraig Firtéar, Elaine O’Connor, Máirín Uí</p>
+<p>Shé, Barbara Prendergast and Ann Moriarty</p>
+<p>O’Connor. 8.00pm: Máire Uí Chonchúir,</p>
+<p>Marian O’Sullivan, Máiréad Uí Ghairbhí</p>
+<p>and Marie Moriarty. 11:30am: Patricia</p>
+<p>Williams James Devane, Ann Curran, Ann</p>
+<p>O’Connor and. Readers: 5.00pm: Noel</p>
+<p>O’Neill and Cáit Ní Chatháin. 8.00pm</p>
+<p>Pádraig Ó Conchúir and Gearóidín Farrell.</p>
+<p>11.30am: Maurice O’Connor.</p>
+<p>26th/27th: Euch. Mins: 6.15pm Theresa</p>
+<p>Ashe and Cristín Uí Chonchúir. 11:30am:</p>
+<p>Anne Begley and Kitty O’Flaherty.</p>
+<p>Readers: 6.15pm Barbara Prendergast</p>
+<p>11.30am: Anne Lundon.</p>
 <p>Naomh Caitlín, Fionn Trá</p>
 <p>Sat 19ú 7.30in Eugene Ó Sé, Clochán.</p>
+<p>Aoine 25ú 9.00rn Lá Nollag</p>
 <p>Rota: Min Eoc: Siobhán Uí Shé. Léitheoir:</p>
-<p>Muintir Uí Shé.</p>
-<p>Thought for the day: In the words of</p>
-<p>John’s Gospel, John the Baptist came as a</p>
-<p>witness, to speak for the light, the true light</p>
-<p>who was coming into the world. In this</p>
-<p>season of Advent, the Baptist points us</p>
-<p>towards the coming one and he invites us to</p>
-<p>reflect on our need of the light of Jesus in</p>
-<p>the darkness of our lives. Darkness means</p>
-<p>many things: a sense of being lost, a lack of</p>
-<p>direction, helplessness, sin or indeed lack of</p>
-<p>faith. This Christmas, may the God who said</p>
-<p>“Let light shine out of darkness,” shine in</p>
-<p>our hearts to give the light of the knowledge</p>
-<p>of the glory of God in the face of Jesus</p>
-<p>Christ (2 Cor 4:6). Prayer: We come before</p>
-<p>you in the darkness of our lives, aware of</p>
-<p>our need of Christ, the light of the world. Let</p>
-<p>us receive him in faith so that we may</p>
-<p>become witnesses to that light which has</p>
-<p>truly come into the world. Amen. (tarsus.ie)</p>
-<p>Pope Leo XIV on X: The first condition for</p>
-<p>the Lord to come and dwell in my life is that</p>
-<p>I recognize my need for Him: that I am the</p>
-<p>sick one and He is the physician, that I am</p>
-<p>the blind one and He is the light, that I am</p>
-<p>the sinner and He is infinite mercy. Yes, in a</p>
-<p>world that often demands we appear stronger</p>
-<p>than we are, that we “measure up” and be</p>
-<p>competitive, preparing the way of the Lord</p>
-<p>means first and foremost recognizing</p>
-<p>ourselves for who we are, without exalting</p>
-<p>or belittling ourselves.</p>
-<p>Offertory Collection: €1,679.00. Feast of</p>
-<p>the Immaculate Conception €501.00.</p>
-<p>Dioc. Coll. CDYS: €854.00.</p>
-<p>Priest on duty this Sunday:</p>
-<p>Fr Michael Moynihan <a href="tel:+353876551902" style="color:#1d4ed8;font-weight:600;">087-6551902</a>.</p>
-<p>Christmas Masses in the Parish</p>
-<p>Christmas Eve: Thursday 24th</p>
-<p>5.00pm: St Mary’s Church, Dingle</p>
-<p>8.00pm: St Mary’s Church, Dingle</p>
-<p>Christmas Day: Friday 25th</p>
-<p>9.00r.n Séipéal Naomh Caitlín, Fionn Trá,</p>
-<p>10.00am. Séipéal N. Eoin Baiste, Lios Póil</p>
-<p>11.30am. St Mary’s Church, Dingle.</p>
-<p>Faoistíní/Confessions: Wednesday</p>
-<p>December 16th 5.00pm – 7.00pm in St</p>
-<p>Mary’s Church, Dingle.</p>
-<p>2027 Parish Envelopes, Calendar and</p>
-<p>Christmas Dues Envelopes are being</p>
-<p>distributed to the Contact persons this week,</p>
-<p>if you haven’t received them, yet, please</p>
-<p>contact the person that delivers them. A</p>
-<p>second collection for Christmas Dues will</p>
-<p>be taken up at Christmas Eve and Christmas</p>
-<p>Day Masses for your personal contribution</p>
-<p>to the Parish Priest. Envelopes can also be</p>
-<p>placed in the Building Fund Boxes at the</p>
-<p>back of the 3 churches. NB: Please make</p>
-<p>cheque payable to Teach na Sagart for</p>
-<p>Dues and Dingle Parish for Parish. Míle</p>
-<p>buíochas to the Contact people and</p>
-<p>parishioners for your continued support of</p>
-<p>the Parish and its Priest.</p>
+<p>Cáit Ní Chatháin.</p>
+<p>Naomh Eoin Baiste, Lios Póil</p>
+<p>Aoine 25ú 10.00am Lá Nollag</p>
+<p>Sun 27ú 10.00am Tommy Evans, Tubber,</p>
+<p>1ú CB.</p>
+<p>Rota: 25ú: Min Eoc: Bridget Prendiville.</p>
+<p>Léitheoir: Catriona Ní Fhallúin.</p>
+<p>27ú: Min Eoc: Máire Uí Ghealbháin.</p>
+<p>Léitheoir: Muintir Uí Eimhín.</p>
+<p>Thought for the day: The season of</p>
+<p>preparation is drawing to a close. Like Mary,</p>
+<p>our getting ready involves deep listening to</p>
+<p>what God is asking of me now and an</p>
+<p>interior willingness to say“let what you</p>
+<p>have said be done to me.” What is God</p>
+<p>asking of me now, as a person, in the family,</p>
+<p>at work, and indeed within the faith</p>
+<p>community of the Church? Have I noticed a</p>
+<p>pattern of “nudges” from God calling me to</p>
+<p>a deeper, perhaps different engagement as a</p>
+<p>disciple? Are my gifts, tokens of God’s</p>
+<p>grace, fully at the service of my neighbour?</p>
+<p>Prayer: Great and loving God, open my ear</p>
+<p>to your word, open my heart to your call,</p>
+<p>open my life to your service. Give us all the</p>
+<p>strength to live according to the Good News</p>
+<p>of your Son, Jesus, our Lord. Amen.</p>
 <p>The Pope’s Intention for December: For</p>
 <p>single-parent families. Let us pray for</p>
 <p>families experiencing the absence of a</p>
@@ -1174,15 +1144,52 @@
 <p>and accompaniment in the Church, and help</p>
 <p>and strength in the Faith during difficult</p>
 <p>times.</p>
+<p>Gluten Free hosts are available from the</p>
+<p>priest at Communion time.</p>
+<p>Priest on duty this Sunday:</p>
+<p>Fr Eamon Mulvihill <a href="tel:+353667139145" style="color:#1d4ed8;font-weight:600;">066-7139145</a>.</p>
+<p>Christmas Masses in the Parish</p>
+<p>Christmas Eve: Thursday 24th</p>
+<p>5.00pm: St Mary’s Church, Dingle</p>
+<p>8.00pm: St Mary’s Church, Dingle</p>
+<p>Christmas Day: Friday 25th</p>
+<p>9.00rn: Séipéal Naomh Caitlín, Fionn Trá</p>
+<p>10.00am: Séipéal N. Eoin Baiste, Lios Póil</p>
+<p>11.30am: St Mary’s Church, Dingle.</p>
+<p>2027 Parish Envelopes, Calendar and</p>
+<p>Christmas Dues Envelopes have been</p>
+<p>distributed to the Contact people, if you</p>
+<p>haven’t received them, yet, please contact</p>
+<p>the person that delivers them. A second</p>
+<p>collection for Christmas Dues will be taken</p>
+<p>up at Christmas Eve and Christmas Day</p>
+<p>Masses for your personal contribution to the</p>
+<p>Parish Priest. Envelopes can also be placed</p>
+<p>in the Building Fund Boxes at the back of</p>
+<p>the 3 churches. NB: Please make cheque</p>
+<p>payable to Teach na Sagart for Dues and</p>
+<p>Dingle Parish for Parish. Míle buíochas to</p>
+<p>the Contact people and parishioners for your</p>
+<p>continued support of the Parish and its</p>
+<p>Priest.</p>
+<p>Pope Leo XIV on X: Ours is the first</p>
+<p>civilization in history to imagine that it can</p>
+<p>produce everything by itself: life itself,</p>
+<p>meaning itself, reality itself. Our civilization</p>
+<p>needs a humble silence, one that opens us to</p>
+<p>God’s transcendence and to the dignity of</p>
+<p>our neighbor and enables us to hear the cry</p>
+<p>of the poor, the plea for peace, and the</p>
+<p>groaning of creation.</p>
+<p>Tap to Donate terminals are located at the</p>
+<p>back of St Mary’s Church. Machines are</p>
+<p>programmed to donate €5 to the Parish each</p>
+<p>time they are used.</p>
 <p>Dingle New-Music Choir and Orchestra:</p>
-<p>Christmas Matinée Concert in Coláiste Íde,</p>
-<p>this Sunday, December 13th at 4.30pm. Free</p>
-<p>for children. Sunday, Dec 20th in St. Mary’s</p>
-<p>Church, Dingle at 8.00pm. Tickets €15 from</p>
-<p>Walsh’s and Grogan’s Pharmacies.</p>
-<p>Biongó Mór na Nollag i bPobalscoil Chorca</p>
-<p>Dhuibhne, Dé Domhnaigh, 13 Nollaig ar a</p>
-<p>7.00in. Duaiseanna breátha. Bígí ann!</p>
+<p>Will hold their Christmas Concert, this</p>
+<p>Sunday, Dec 20th in St. Mary’s Church,</p>
+<p>Dingle at 8.00pm. Tickets €15 from Walsh’s</p>
+<p>and Grogan’s Pharmacies.</p>
 <h3 class="b-head">Parish Office</h3>
 <p>at the Presbytery, Dingle.</p>
 <p>Office Hours: Tuesday 9.30am – 12.30pm.</p>
@@ -1193,31 +1200,15 @@
 <p>Christmas Cards, packs of 6 (€5) and</p>
 <p>Christmas Mass Bouquet Cards and Mass</p>
 <p>Cards are available from the Parish Office.</p>
-<p>St Vincent de Paul Annual collection will</p>
-<p>take place this weekend December 12th/13th.</p>
-<p>Your support is greatly appreciated.</p>
-<p>Walk the Camino de Santiago – The</p>
-<p>English Way in aid of Breakthrough Cancer</p>
-<p>Research, from April 19th – 27th 2027,</p>
-<p>starting in Ferrol, Spain, following the</p>
-<p>historic pilgrim route. Gach eolas:</p>
-<p><a href="mailto:edel@breakcancer.ie" target="_blank" rel="noopener noreferrer">edel@breakcancer.ie</a> or call <a href="tel:+353214226655" style="color:#1d4ed8;font-weight:600;">021 4226655</a>.</p>
-<p>The Sonas Le Chéile Memory Group takes</p>
-<p>place from 11.00am to 1.00pm in Benners</p>
-<p>Hotel, Dingle on Thursday, December 17th.</p>
-<p>For further information, please contact 087</p>
-<p>217 7932. Everyone is welcome. The group</p>
-<p>provides an opportunity to meet others in a</p>
-<p>friendly and supportive environment, with</p>
-<p>activities designed to support memory,</p>
-<p>wellbeing, and social connection.</p>
-<p>Carúil na Nollag Scoil Naomh Eoin Baiste,</p>
-<p>Déardaoin an 17ú Nollaig i Séipéal Naomh</p>
-<p>Eoin Baiste 6.30i.n. Fáilte roimh chách.</p>
-<p>Tap to Donate terminals are located at the</p>
-<p>back of St Mary’s Church. Machines are</p>
-<p>programmed to donate €5 to the Parish each</p>
-<p>time they are used.</p>
+<p>Offertory Collection: €1,696.00.</p>
+<p>Buíochas to everyone who contributed to</p>
+<p>the St Vincent de Paul Annual Collection</p>
+<p>last weekend. Go gcuití Dia go fial libh.</p>
+<p>This year your Crib donations will be</p>
+<p>divided between the Cara Project in Kenya</p>
+<p>and ADAPT Tralee. Míle buíochas to all</p>
+<p>who have put up the Cribs in our three</p>
+<p>Parish Churches.</p>
 <p>‘Sí an Nollaig í’ ar stáitse ag Aisteoirí</p>
 <p>Bhréanainn ar an 21ú agus 22ú Nollaig, ar a</p>
 <p>7.30in i Halla na Feothanaí. Tuilleadh eolais</p>
@@ -1229,6 +1220,13 @@
 <p>Ticéadaí ar fáil ó Shiopa Cheann Trá agus</p>
 <p>Ollmhargadh Uí Shíthigh i nDaingean Uí</p>
 <p>Chúis agus Eventbrite Aisteoirí Bhréanainn.</p>
+<p>Samaritans Church gate collection will be</p>
+<p>held on Christmas Eve and Christmas Day.</p>
+<p>May God bless each one of us this</p>
+<p>Christmas. May all darkness in our lives</p>
+<p>be removed by the light of Christ.</p>
+<p>May our hearts be filled with the Joy of</p>
+<p>Christ’s birth. Nollaig Shona</p>
 <p>Dingle</p></div>
       <div class="note-box">Note: The text version is made automatically from the PDF and may contain errors, so please check the original PDF.</div>
     </div>
@@ -1236,7 +1234,7 @@
     <section class="parish-section">
       <h2 class="section-heading">Other KERRY Parishes</h2>
       <input id="parish-filter" class="parish-filter" type="search" placeholder="Filter parishes..." aria-label="Filter parishes" />
-      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="abbeydorney"><a class="parish-link" href="abbeydorney.html" target="_blank" rel="noopener noreferrer">Abbeydorney</a></li><li class="parish-item" data-name="annascaul"><a class="parish-link" href="annascaul.html" target="_blank" rel="noopener noreferrer">Annascaul</a></li><li class="parish-item" data-name="ardfert"><a class="parish-link" href="ardfert.html" target="_blank" rel="noopener noreferrer">Ardfert</a></li><li class="parish-item" data-name="baile an fheirtearaigh"><a class="parish-link" href="baileanfheirtearaigh.html" target="_blank" rel="noopener noreferrer">Baile an Fheirtearaigh</a></li><li class="parish-item" data-name="ballydesmond"><a class="parish-link" href="ballydesmond.html" target="_blank" rel="noopener noreferrer">Ballydesmond</a></li><li class="parish-item" data-name="ballydonoghue"><a class="parish-link" href="ballydonoghue.html" target="_blank" rel="noopener noreferrer">Ballydonoghue</a></li><li class="parish-item" data-name="ballyheigue"><a class="parish-link" href="ballyheigue.html" target="_blank" rel="noopener noreferrer">Ballyheigue</a></li><li class="parish-item" data-name="beaufort"><a class="parish-link" href="beaufort.html" target="_blank" rel="noopener noreferrer">Beaufort</a></li><li class="parish-item" data-name="caherdaniel"><a class="parish-link" href="caherdaniel.html" target="_blank" rel="noopener noreferrer">Caherdaniel</a></li><li class="parish-item" data-name="cahersiveen"><a class="parish-link" href="cahersiveen.html" target="_blank" rel="noopener noreferrer">Cahersiveen</a></li><li class="parish-item" data-name="castleisland"><a class="parish-link" href="castleisland.html" target="_blank" rel="noopener noreferrer">Castleisland</a></li><li class="parish-item" data-name="castlemaine"><a class="parish-link" href="castlemaine.html" target="_blank" rel="noopener noreferrer">Castlemaine</a></li><li class="parish-item" data-name="castletownbere"><a class="parish-link" href="castletownbere.html" target="_blank" rel="noopener noreferrer">Castletownbere</a></li><li class="parish-item" data-name="causeway / ballyduff"><a class="parish-link" href="causeway.html" target="_blank" rel="noopener noreferrer">Causeway / Ballyduff</a></li><li class="parish-item" data-name="dromod/waterville"><a class="parish-link" href="dromod.html" target="_blank" rel="noopener noreferrer">Dromod/Waterville</a></li><li class="parish-item" data-name="dromtariffe"><a class="parish-link" href="dromtariffe.html" target="_blank" rel="noopener noreferrer">Dromtariffe</a></li><li class="parish-item" data-name="duagh"><a class="parish-link" href="duagh.html" target="_blank" rel="noopener noreferrer">Duagh</a></li><li class="parish-item" data-name="firies"><a class="parish-link" href="firies.html" target="_blank" rel="noopener noreferrer">Firies</a></li><li class="parish-item" data-name="glenbeigh"><a class="parish-link" href="glenbeigh.html" target="_blank" rel="noopener noreferrer">Glenbeigh</a></li><li class="parish-item" data-name="glenflesk"><a class="parish-link" href="glenflesk.html" target="_blank" rel="noopener noreferrer">Glenflesk</a></li><li class="parish-item" data-name="kenmare"><a class="parish-link" href="kenmare.html" target="_blank" rel="noopener noreferrer">Kenmare</a></li><li class="parish-item" data-name="kilcummin"><a class="parish-link" href="kilcummin.html" target="_blank" rel="noopener noreferrer">Kilcummin</a></li><li class="parish-item" data-name="kilgarvan"><a class="parish-link" href="kilgarvan.html" target="_blank" rel="noopener noreferrer">Kilgarvan</a></li><li class="parish-item" data-name="killeentierna"><a class="parish-link" href="killeentierna.html" target="_blank" rel="noopener noreferrer">Killeentierna</a></li><li class="parish-item" data-name="listowel"><a class="parish-link" href="listowel.html" target="_blank" rel="noopener noreferrer">Listowel</a></li><li class="parish-item" data-name="lixnaw"><a class="parish-link" href="lixnaw.html" target="_blank" rel="noopener noreferrer">Lixnaw</a></li><li class="parish-item" data-name="millstreet"><a class="parish-link" href="millstreet.html" target="_blank" rel="noopener noreferrer">Millstreet</a></li><li class="parish-item" data-name="milltown"><a class="parish-link" href="milltownkerry.html" target="_blank" rel="noopener noreferrer">Milltown</a></li><li class="parish-item" data-name="moyvane"><a class="parish-link" href="moyvane.html" target="_blank" rel="noopener noreferrer">Moyvane</a></li><li class="parish-item" data-name="our lady and st brendan&#x27;s"><a class="parish-link" href="traleestbrendans.html" target="_blank" rel="noopener noreferrer">Our Lady and St Brendan&#x27;s</a></li><li class="parish-item" data-name="rathmore"><a class="parish-link" href="rathmore.html" target="_blank" rel="noopener noreferrer">Rathmore</a></li><li class="parish-item" data-name="spa"><a class="parish-link" href="spakerry.html" target="_blank" rel="noopener noreferrer">Spa</a></li><li class="parish-item" data-name="st john&#x27;s"><a class="parish-link" href="stjohnskerry.html" target="_blank" rel="noopener noreferrer">St John&#x27;s</a></li><li class="parish-item" data-name="tarbert"><a class="parish-link" href="tarbert.html" target="_blank" rel="noopener noreferrer">Tarbert</a></li><li class="parish-item" data-name="tuosist"><a class="parish-link" href="tuosist.html" target="_blank" rel="noopener noreferrer">Tuosist</a></li><li class="parish-item" data-name="valentia"><a class="parish-link" href="valentia.html" target="_blank" rel="noopener noreferrer">Valentia</a></li></ul>
+      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="abbeydorney"><a class="parish-link" href="abbeydorney.html" target="_blank" rel="noopener noreferrer">Abbeydorney</a></li><li class="parish-item" data-name="annascaul"><a class="parish-link" href="annascaul.html" target="_blank" rel="noopener noreferrer">Annascaul</a></li><li class="parish-item" data-name="ardfert"><a class="parish-link" href="ardfert.html" target="_blank" rel="noopener noreferrer">Ardfert</a></li><li class="parish-item" data-name="baile an fheirtearaigh"><a class="parish-link" href="baileanfheirtearaigh.html" target="_blank" rel="noopener noreferrer">Baile an Fheirtearaigh</a></li><li class="parish-item" data-name="ballydesmond"><a class="parish-link" href="ballydesmond.html" target="_blank" rel="noopener noreferrer">Ballydesmond</a></li><li class="parish-item" data-name="ballyheigue"><a class="parish-link" href="ballyheigue.html" target="_blank" rel="noopener noreferrer">Ballyheigue</a></li><li class="parish-item" data-name="beaufort"><a class="parish-link" href="beaufort.html" target="_blank" rel="noopener noreferrer">Beaufort</a></li><li class="parish-item" data-name="boherbue"><a class="parish-link" href="boherbue.html" target="_blank" rel="noopener noreferrer">Boherbue</a></li><li class="parish-item" data-name="caherdaniel"><a class="parish-link" href="caherdaniel.html" target="_blank" rel="noopener noreferrer">Caherdaniel</a></li><li class="parish-item" data-name="cahersiveen"><a class="parish-link" href="cahersiveen.html" target="_blank" rel="noopener noreferrer">Cahersiveen</a></li><li class="parish-item" data-name="castlegregory"><a class="parish-link" href="castlegregory.html" target="_blank" rel="noopener noreferrer">Castlegregory</a></li><li class="parish-item" data-name="castleisland"><a class="parish-link" href="castleisland.html" target="_blank" rel="noopener noreferrer">Castleisland</a></li><li class="parish-item" data-name="castlemaine"><a class="parish-link" href="castlemaine.html" target="_blank" rel="noopener noreferrer">Castlemaine</a></li><li class="parish-item" data-name="castletownbere"><a class="parish-link" href="castletownbere.html" target="_blank" rel="noopener noreferrer">Castletownbere</a></li><li class="parish-item" data-name="causeway / ballyduff"><a class="parish-link" href="causeway.html" target="_blank" rel="noopener noreferrer">Causeway / Ballyduff</a></li><li class="parish-item" data-name="dromod/waterville"><a class="parish-link" href="dromod.html" target="_blank" rel="noopener noreferrer">Dromod/Waterville</a></li><li class="parish-item" data-name="dromtariffe"><a class="parish-link" href="dromtariffe.html" target="_blank" rel="noopener noreferrer">Dromtariffe</a></li><li class="parish-item" data-name="duagh"><a class="parish-link" href="duagh.html" target="_blank" rel="noopener noreferrer">Duagh</a></li><li class="parish-item" data-name="firies"><a class="parish-link" href="firies.html" target="_blank" rel="noopener noreferrer">Firies</a></li><li class="parish-item" data-name="glenflesk"><a class="parish-link" href="glenflesk.html" target="_blank" rel="noopener noreferrer">Glenflesk</a></li><li class="parish-item" data-name="kenmare"><a class="parish-link" href="kenmare.html" target="_blank" rel="noopener noreferrer">Kenmare</a></li><li class="parish-item" data-name="kilgarvan"><a class="parish-link" href="kilgarvan.html" target="_blank" rel="noopener noreferrer">Kilgarvan</a></li><li class="parish-item" data-name="killarney"><a class="parish-link" href="killarney.html" target="_blank" rel="noopener noreferrer">Killarney</a></li><li class="parish-item" data-name="killeentierna"><a class="parish-link" href="killeentierna.html" target="_blank" rel="noopener noreferrer">Killeentierna</a></li><li class="parish-item" data-name="killorglin"><a class="parish-link" href="killorglin.html" target="_blank" rel="noopener noreferrer">Killorglin</a></li><li class="parish-item" data-name="listowel"><a class="parish-link" href="listowel.html" target="_blank" rel="noopener noreferrer">Listowel</a></li><li class="parish-item" data-name="lixnaw"><a class="parish-link" href="lixnaw.html" target="_blank" rel="noopener noreferrer">Lixnaw</a></li><li class="parish-item" data-name="moyvane"><a class="parish-link" href="moyvane.html" target="_blank" rel="noopener noreferrer">Moyvane</a></li><li class="parish-item" data-name="our lady and st brendan&#x27;s"><a class="parish-link" href="traleestbrendans.html" target="_blank" rel="noopener noreferrer">Our Lady and St Brendan&#x27;s</a></li><li class="parish-item" data-name="rathmore"><a class="parish-link" href="rathmore.html" target="_blank" rel="noopener noreferrer">Rathmore</a></li><li class="parish-item" data-name="spa"><a class="parish-link" href="spakerry.html" target="_blank" rel="noopener noreferrer">Spa</a></li><li class="parish-item" data-name="tarbert"><a class="parish-link" href="tarbert.html" target="_blank" rel="noopener noreferrer">Tarbert</a></li><li class="parish-item" data-name="tuosist"><a class="parish-link" href="tuosist.html" target="_blank" rel="noopener noreferrer">Tuosist</a></li><li class="parish-item" data-name="valentia"><a class="parish-link" href="valentia.html" target="_blank" rel="noopener noreferrer">Valentia</a></li></ul>
     </section>
   </div>
   <footer class="pp-footer"><div class="footer-inner"><span>© 2026 Parish Press</span><a class="pp-credits-link" href="/credits/">Photo credits</a></div></footer>

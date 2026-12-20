@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5" />
-  <title>Lisnaskea-Maguiresbridge (Aghalurcher) Bulletin — 13/12/2026</title>
+  <title>Lisnaskea-Maguiresbridge (Aghalurcher) Bulletin — 20/12/2026</title>
   <link rel="icon" type="image/png" href="/favicon.png" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   
@@ -227,9 +227,15 @@
       color: #fff;
       flex: 0 0 auto;
     }
-    .pdf-inpage-backup { display: flex; gap: 8px; flex-wrap: wrap; }
-    .pdf-inpage-backup a { color: #fff; font-weight: 700; font-size: 0.85rem; }
-    .pdf-inpage-status { padding: 10px 12px; background: #1f3d3c; color: #d8f0ee; font-size: 0.9rem; }
+    /* Open PDF (left) / Download (right) buttons; same rules as the
+       pp-pdf-toolbar-style block that pdf-inpage-viewer.js injects. */
+    .pdf-inpage-toolbar .pdf-inpage-backup{display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:8px;width:100%}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-width:44px;min-height:44px;padding:8px 18px;background:#166678;color:#fff;border:2px solid #fff;border-radius:8px;font-weight:700;font-size:1rem;line-height:1.2;text-decoration:none;white-space:nowrap;cursor:pointer}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab:hover,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download:hover{background:#fff;color:#166678}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab:focus-visible,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download:focus-visible{outline:3px solid #ffd89a;outline-offset:2px}
+    .pdf-inpage-status { padding: 10px 12px; background: #166678; color: #fff; font-size: 0.9rem; }
+    html body .pdf-inpage-viewer .pdf-inpage-status{background:#166678;color:#fff;border-top:1px solid rgba(255,255,255,.2)}
+    html body .pdf-inpage-viewer .pdf-inpage-status.is-error{background:#ffd89a;color:#3b1f00;border-top-color:#8a5a00}
     .pdf-inpage-pages {
       box-sizing: border-box;
       flex: 0 0 auto;
@@ -988,12 +994,12 @@
   <div class="page">
     
     <header class="header has-hero" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/2/2b/St_Macartans_Cathedral_Monaghan_Ireland.jpg/1280px-St_Macartans_Cathedral_Monaghan_Ireland.jpg');background-position:center 30%;">
-      <a class="back-link" href="../../dioceses/clogher/index.html" target="_blank" rel="noopener noreferrer">← Back to Clogher newsletters</a>
+      <a class="back-link" href="../../dioceses/clogher/index.html">← Back to Clogher newsletters</a>
       <p class="diocese-label">CLOGHER</p>
       <h1>Lisnaskea-Maguiresbridge (Aghalurcher) Parish Bulletin</h1>
       <p class="hero-text">Mass times, notices and parish news from Lisnaskea-Maguiresbridge (Aghalurcher).</p>
       
-      <p class="meta">This week&#x27;s bulletin for Lisnaskea-Maguiresbridge (Aghalurcher) — 13/12/2026. Also in the Clogher Diocese newsletters.</p>
+      <p class="meta">This week&#x27;s bulletin for Lisnaskea-Maguiresbridge (Aghalurcher) — 20/12/2026. Also in the Clogher Diocese newsletters.</p>
       <a class="download-link-top pdf-force-download" href="lisnaskeamaguiresbridge.pdf" download="lisnaskeamaguiresbridge.pdf">Download (PDF)</a>
     </header>
     
@@ -1050,41 +1056,46 @@
         </div>
         <a class="ocr-open-text" href="lisnaskeamaguiresbridge-ocr.html" target="_blank" rel="noopener noreferrer">Open text in new tab</a>
       </div>
-      <div id="ocr-panel"><header class="ocr-parish-masthead" id="ocr-parish-lisnaskea-maguiresbridge-aghalurcher" data-parish-name="Lisnaskea-Maguiresbridge (Aghalurcher)"><h2 class="ocr-parish-name">Lisnaskea-Maguiresbridge (Aghalurcher)</h2><p class="ocr-parish-date">13/12/2026</p></header>
+      <div id="ocr-panel"><header class="ocr-parish-masthead" id="ocr-parish-lisnaskea-maguiresbridge-aghalurcher" data-parish-name="Lisnaskea-Maguiresbridge (Aghalurcher)"><h2 class="ocr-parish-name">Lisnaskea-Maguiresbridge (Aghalurcher)</h2><p class="ocr-parish-date">20/12/2026</p></header>
 <p class="page-label">Page 1</p>
 <p>Anniversary Mass Intentions</p>
 <p>HOLY CROSS</p>
-<p>Sunday 13th December</p>
-<p>11.00am: Laurence and Patricia McMahon, Eshcarcogue</p>
-<p>The McGeary family, Doohorn</p>
-<p>Kathleen Mohan, Bank Brae.</p>
-<p>Monday 14th December</p>
-<p>10.00am: Lay Led Liturgy.</p>
-<p>Tuesday 15th December - Novena Mass to St. Peregrine for all the sick</p>
-<p>7.00pm: Brian Reilly, Barnhill, Lisnaskea</p>
-<p>Madge Gilroy, parents John &amp; Margaret and brother John.</p>
-<p>Wednesday 16th December</p>
-<p>10.00am: Private Intention.</p>
-<p>Thursday 17th December</p>
-<p>10.00am: Private Intention.</p>
 <p>Sunday 20th December</p>
 <p>11.00am: Paddy Higgins, Castle Lane</p>
 <p>Philip Fee and his sons Gerard, Patrick &amp; Leo, Carrowhoney and his son Philip, Cherryhill;</p>
 <p>James Fee, Derryheeley and his sons James &amp; Stephen.</p>
 <p>Chas &amp; Madge Mohan and their sons Ronnie &amp; Willie, Lakeview.</p>
+<p>Monday 21st December</p>
+<p>10.00am: Lay Led Liturgy.</p>
+<p>Tuesday 22nd December - Novena Mass to St. Peregrine for all the sick</p>
+<p>7.00pm: Kathleen Martin, Carrowshee.</p>
+<p>Wednesday 23rd December</p>
+<p>10.00am: Special Intention.</p>
+<p>Thursday 24th December - Christmas Eve</p>
+<p>5.30pm: Mass for children and young families.</p>
+<p>8.00pm: For the people of the parish.</p>
+<p>Friday 25th December - The Nativity of Our Lord Jesus Christ, Solemnity.</p>
+<p>11.00am: For the people of the parish.</p>
+<p>Sunday 27th December - The Holy Family of Jesus, Mary and Joseph, Feast.</p>
+<p>11.00am: (First Anniversary) Kathleen Breen, Carrowshee Park</p>
+<p>(First Anniversary) Linda McCaffrey, Newbridge Road</p>
+<p>Maureen &amp; Thompson Hicks and deceased of the McDermott &amp; Devitt families</p>
+<p>Nancy &amp; Jim Durnien, son John and deceased family members.</p>
 <p>ST. MARY’S</p>
-<p>Saturday 12th December</p>
-<p>6.00pm: Vincent and Anna Clifford, Tatteevagh, Lisnaskea and deceased family members.</p>
-<p>Friday 18th December</p>
-<p>6.55pm: Eucharistic Adoration 7.00pm: Lay Led Liturgy.</p>
 <p>Saturday 19th December</p>
 <p>6.00pm: Margaret &amp; Patrick May, Maguiresbridge</p>
 <p>Aiden Cunningham, Drumbaghlin.</p>
+<p>Friday 25th December - The Nativity of Our Lord Jesus Christ, Solemnity.</p>
+<p>9.00am: For the people of the parish.</p>
+<p>Saturday 26th December - The Holy Family of Jesus, Mary and Joseph, Feast.</p>
+<p>6.00pm: Angela and Paddy Moane and Month’s Mind for their son Mark</p>
+<p>Michael &amp; Annie Montgomery, Killyrover and deceased family members.</p>
 <p>PARISH OF AGHALURCHER</p>
-<p>Sunday 13th December 2026</p>
-<p>Third Sunday of Advent</p>
-<p>Gaudete Sunday</p>
-<p>Canon Jimmy McPhillips, P.P. <a href="tel:+442867721342" style="color:#1d4ed8;font-weight:600;">028 677 21342</a> –</p>
+<p>Sunday 20th December 2026</p>
+<p>Fourth Sunday of Advent</p>
+<p>Canon Jimmy McPhillips, P.P.</p>
+<p><a href="tel:+442867721342" style="color:#1d4ed8;font-weight:600;">028 677 21342</a></p>
+<p>–</p>
 <h4 class="b-sub">email</h4>
 <p><a href="mailto:jimmymcp1@gmail.com" target="_blank" rel="noopener noreferrer">jimmymcp1@gmail.com</a></p>
 <p>Parish Mass Times - Holy Cross: Monday 10am - Lay Led Liturgy</p>
@@ -1104,101 +1115,86 @@
 <h3 class="b-head">Parish Office</h3>
 <h4 class="b-sub">Email</h4>
 <p><a href="mailto:aghalurcher@clogherparishes.ie" target="_blank" rel="noopener noreferrer">aghalurcher@clogherparishes.ie</a></p>
-<p>This week’s bulletin has been sponsored anonymously.</p>
-<p>You are asked to pray for Deirdre McDermott, Newbridge Rd, Lisnaskea. May Deirdre now Rest in Peace.</p>
+<p>This week’s bulletin has been sponsored in memory of the Fee family.</p>
 <p>Parish Contributions</p>
-<p>6th December</p>
-<p>First Sunday: £1263.56 &amp; €145</p>
-<p>Offertory: £265</p>
+<p>13th December</p>
+<p>First Sunday: £334</p>
+<p>Offertory: £1,269.96 &amp; €25</p>
+<p>Standing Orders for November: £6,043</p>
 <p>Many thanks for your continuous generosity.</p>
-<p>Advent and Christmas arrangements</p>
-<p>A daily recording of Advent Prayers will be</p>
-<p>made available during the days of Advent on</p>
-<p>social media.</p>
-<p>Our John Paul will pray a liturgy at the</p>
-<p>start of each weekend Mass as we light each</p>
-<p>Advent candle.</p>
-<p>Christmas Penitential Service will be held this</p>
-<p>evening, Sunday 13th December in Holy Cross</p>
-<p>at 6pm.</p>
-<p>Christmas Masses:</p>
+<p>Christmas</p>
+<h3 class="b-head">Mass Times</h3>
 <p>Christmas Eve:</p>
 <p>5.30pm Holy Cross for Children &amp; young families</p>
 <p>8.00pm Christmas Eve Mass in Holy Cross</p>
 <p>Christmas morning:</p>
 <p>9.00am Christmas Morning Mass in St. Mary’s</p>
 <p>11.00am Christmas Morning Mass in Holy Cross.</p>
-<p>SVP Annual Appeal Collection is taking place this weekend,</p>
-<p>Saturday 12th and</p>
-<p>Sunday 13th December at</p>
-<p>both Masses. All donations collected in Lisnaskea and Maguiresbridge will be spent in our own local Par</p>
-<p>ish to help families who are struggling with the living crisis at present. Therefore, we are asking for your</p>
-<p>support and generosity to help us to help others in our Parish and make everyone’s Christmas a little</p>
-<p>brighter. We would like to thank everyone for their support and generosity throughout the year and that</p>
-<p>you all have a Happy Christmas and Peaceful New Year.</p>
-<p>Oak Healthy Living Centre: <a href="tel:+442867723843" style="color:#1d4ed8;font-weight:600;">028 67723843</a></p>
-<p>SOLOS - Survivors of Loved Ones to Suicide - meet</p>
-<p>on the 2nd Monday of every month at 8pm in the</p>
-<p>Oak HLC. The next meeting is Monday 14th</p>
-<p>December. We are here to support you. Contact</p>
-<p>us in confidence to Davina on <a href="tel:+3537593446201" style="color:#1d4ed8;font-weight:600;">07593446201</a> or</p>
-<p>Davina. <a href="mailto:Coulter@oakhlc.com" target="_blank" rel="noopener noreferrer">Coulter@oakhlc.com</a></p>
-<p>Lough Derg Christmas Mass Bouquet Card is an</p>
-<p>ideal Christmas gift. Mgr Joe will offer the 10:30am</p>
-<p>Mass on Christmas morning for the intentions of</p>
-<p>all who gave &amp; received a card, can be viewed on</p>
-<p>Lisnaskea Emmetts: Annual Concern Collection</p>
-<p>next Saturday 19th December, volunteers needed</p>
-<p>- contact Collie. Your support would be greatly</p>
-<p>appreciated. Emmett Park pitches are closed for</p>
-<p>repairs. Keep up to date with all club fixtures,</p>
-<p>results &amp; news at <a href="https://www.lisnaskeaemmetts.com" target="_blank" rel="noopener noreferrer">www.lisnaskeaemmetts.com</a></p>
+<p>Canon Jimmy’s Christmas Message</p>
+<p>Christmas is all about birth, it is about new beginnings and the wonder of new life. It brings</p>
+<p>joy, hope and expectation, but also reminds us of the vulnerability and humanity of every</p>
+<p>birth. Above all, we celebrate the greatest miracle of all: that God chose to become one of us</p>
+<p>and dwell among us. Christmas also challenges us to help transform our troubled world, and</p>
+<p>to accept our responsibility as peacemakers. The first words of our new Holy Father, Pope</p>
+<p>Leo XIV, are worth recalling once again: “Peace be with all of you!” These are the words of</p>
+<p>the Risen Christ, and they are words our violent and troubled world desperately needs to</p>
+<p>hear. Our hearts continue to break at the suffering of innocent people, especially children,</p>
+<p>in places such as Gaza, Ukraine and Myanmar. As followers of Jesus, we cannot remain</p>
+<p>passive in the face of such suffering. Inspired by the Beatitudes, we are called to work for</p>
+<p>change, to stand alongside those who suffer and to become instruments of Christ’s peace.</p>
+<p>My prayer this Christmas is that each of us will experience God’s closeness and bring</p>
+<p>something of His peace into the lives of others in the year ahead. A very happy and blessed</p>
+<p>Christmas to you all.</p>
+<p>There will be no Adoration/Lay Led Liturgy in St.</p>
+<p>Mary’s on Friday 25th December and Friday 1st</p>
+<p>January or Lay Led Liturgy in Holy Cross on</p>
+<p>Monday 28th December. These Ministries will</p>
+<p>resume in both Churches on the week beginning</p>
+<p>Monday 4th January 2027.</p>
 <p>Parish Ministry Rotas January to June 2027 are now</p>
 <p>available on the Parish website and in both</p>
 <p>sacristies. If you are unable to fulfil your duty please</p>
 <p>arrange someone to cover for you.</p>
-<p>Thought For the Week</p>
-<p>We sometimes think that prayer must be confined</p>
-<p>just to a church. Anywhere else seems out of place.</p>
-<p>But we can simply pray anywhere that works for us.</p>
-<p>That can be in our kitchen, a bedroom, a favourite</p>
-<p>armchair, a favourite walk through a forest, along a</p>
-<p>seashore or even working in our garden. The choice</p>
-<p>is ours and there is great freedom in finding that</p>
-<p>place that works for each of us. It mightn’t work for</p>
-<p>someone else but if it works for you then that prayer</p>
-<p>place is your sacred place. It’s a place where we can</p>
-<p>simply get away from it all. It’s a place where we can</p>
-<p>recharge, renew and reflect on the blessings in our</p>
-<p>own lives. It’s a place where we can pray to God and</p>
-<p>share whatever is going on in our lives. As we</p>
-<p>continue our Advent journey, may we use this time</p>
-<p>to re-find that place in our life where you can</p>
-<p>connect with God in the way that works best for us.</p>
-<p>Christmas Penitential Service: this evening, Sun-</p>
-<p>day 13th at 6pm in Holy Cross Church. This has</p>
-<p>proven most popular in the past few years; all you</p>
-<p>have to do is turn up. There is no queuing up to</p>
-<p>speak with a Priest, no one is made feel</p>
-<p>uncomfortable, you are simply led in a liturgy of</p>
-<p>reflection between yourself and your God. Many</p>
-<p>are coming back to the Church through this</p>
-<p>experience of God’s compassion and forgiveness.</p>
-<p>Invite others to come along and in particular those</p>
-<p>who may have drifted from the Sacrament of</p>
-<p>Reconciliation.</p>
+<p>Santa toys will be blessed at the 9am Mass in</p>
+<p>St. Mary’s and the 11am Mass in Holy Cross on</p>
+<p>Christmas morning.</p>
 <p>Expressions of interest from JPII participants - Join</p>
 <p>Clogher don Óige in Lourdes from 2–7 July 2027</p>
 <p>Complete the form on <a href="https://www.clogherdonoige.org/" target="_blank" rel="noopener noreferrer">www.clogherdonoige.org/</a></p>
-<p>lourdes by Wednesday 23 December 2026.</p>
-<p>2024 Diocesan Lourdes Pilgrimage – Com-</p>
-<p>pensation for flight delay: Pilgrims will be aware</p>
-<p>we have been seeking compensation for the flight</p>
-<p>delay experienced on our return journey from</p>
-<p>Lourdes 2024. We have now been informed that</p>
-<p>the airline, Alba Star, whom we were seeking</p>
-<p>compensation from has shut down and filed for</p>
-<p>insolvency. This unfortunately ends our claim.</p>
+<p>lourdes by this Wednesday 23rd December.</p>
+<p>We welcome into the Christian community</p>
+<p>Dziugas Vilimaitis, Denas Aleliunas, Aronas</p>
+<p>Aleliunas and Oisín James Ingram who were</p>
+<p>baptised in Holy Cross last weekend.</p>
+<p>Cappagh Padre Pio prayer group Pilgrimages</p>
+<p>2027. Medjugorje pilgrimage: 21st - 28th April 2027.</p>
+<p>Flight from Derry to Mostar. Early booking before</p>
+<p>end of January is £795pps. Italy Pilgrimage: San Gio-</p>
+<p>vanni, Loreto and Assisi, 15th - 22nd September,</p>
+<p>£1215pps.</p>
+<h3 class="b-head">Contact</h3>
+<p>Maire</p>
+<p><a href="tel:+3537799112224" style="color:#1d4ed8;font-weight:600;">07799112224</a></p>
+<p>or</p>
+<p><a href="tel:+3537778025587" style="color:#1d4ed8;font-weight:600;">07778025587</a></p>
+<p>Trócaire Gifts for Change - will be on sale after</p>
+<p>both Masses this weekend 19th &amp; 20th December.</p>
+<p>A thoughtful gift for Christmas whilst helping</p>
+<p>those most in need in our world.</p>
+<p>The Parish Office will be closed from 6pm</p>
+<p>Tuesday 22nd December until 9am Monday 4th</p>
+<p>January.</p>
+<p>Please note new Parish Office Opening Hours:</p>
+<p>Monday - Thursday: 9am - 2pm</p>
+<p>Friday: 10.30am - 1pm</p>
+<p>Community</p>
+<p>Irish</p>
+<p>Language</p>
+<p>Classes</p>
+<p>commencing in January 2027 for all levels.</p>
+<p>Register at <a href="https://www.fermanaghomagh.com/" target="_blank" rel="noopener noreferrer">https://www.fermanaghomagh.com/</a></p>
+<p>services/community/irish-language/.</p>
+<p>You are asked to Pray for Fiona McTeggart, Enniskillen formerly Maguiresbridge. May Fiona now Rest In Peace.</p>
 <p>Lisnaskea-Maguiresbridge (Aghalurcher)</p></div>
       <div class="note-box">Note: The text version is made automatically from the PDF and may contain errors, so please check the original PDF.</div>
     </div>
@@ -1206,7 +1202,7 @@
     <section class="parish-section">
       <h2 class="section-heading">Other CLOGHER Parishes</h2>
       <input id="parish-filter" class="parish-filter" type="search" placeholder="Filter parishes..." aria-label="Filter parishes" />
-      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="ballybay (tullycorbet)"><a class="parish-link" href="ballybay.html" target="_blank" rel="noopener noreferrer">Ballybay (Tullycorbet)</a></li><li class="parish-item" data-name="carrickmacross (machaire rois)"><a class="parish-link" href="carrickmacross.html" target="_blank" rel="noopener noreferrer">Carrickmacross (Machaire Rois)</a></li><li class="parish-item" data-name="castleblayney (muckno, includes clontibret)"><a class="parish-link" href="castleblayney.html" target="_blank" rel="noopener noreferrer">Castleblayney (Muckno, includes Clontibret)</a></li><li class="parish-item" data-name="corcaghan-threemilehouse (kilmore &amp; drumsnatt)"><a class="parish-link" href="corcaghanthreemilehouse.html" target="_blank" rel="noopener noreferrer">Corcaghan-Threemilehouse (Kilmore &amp; Drumsnatt)</a></li><li class="parish-item" data-name="donagh"><a class="parish-link" href="donagh.html" target="_blank" rel="noopener noreferrer">Donagh</a></li><li class="parish-item" data-name="donaghmoyne"><a class="parish-link" href="donaghmoyne.html" target="_blank" rel="noopener noreferrer">Donaghmoyne</a></li><li class="parish-item" data-name="dromore"><a class="parish-link" href="dromore.html" target="_blank" rel="noopener noreferrer">Dromore</a></li><li class="parish-item" data-name="enniskillen (st michael&#x27;s parish)"><a class="parish-link" href="enniskillen.html" target="_blank" rel="noopener noreferrer">Enniskillen (St Michael&#x27;s Parish)</a></li><li class="parish-item" data-name="errigal truagh"><a class="parish-link" href="errigaltruagh.html" target="_blank" rel="noopener noreferrer">Errigal Truagh</a></li><li class="parish-item" data-name="fintona (donacavey)"><a class="parish-link" href="fintona.html" target="_blank" rel="noopener noreferrer">Fintona (Donacavey)</a></li><li class="parish-item" data-name="irvinestown (devenish)"><a class="parish-link" href="irvinestown.html" target="_blank" rel="noopener noreferrer">Irvinestown (Devenish)</a></li><li class="parish-item" data-name="killanny"><a class="parish-link" href="killanny.html" target="_blank" rel="noopener noreferrer">Killanny</a></li><li class="parish-item" data-name="magheracloone"><a class="parish-link" href="magheracloone.html" target="_blank" rel="noopener noreferrer">Magheracloone</a></li><li class="parish-item" data-name="monaghan &amp; rackwallace (includes tyholland)"><a class="parish-link" href="monaghanrackwallace.html" target="_blank" rel="noopener noreferrer">Monaghan &amp; Rackwallace (includes Tyholland)</a></li><li class="parish-item" data-name="roslea"><a class="parish-link" href="roslea.html" target="_blank" rel="noopener noreferrer">Roslea</a></li><li class="parish-item" data-name="tempo (pobal)"><a class="parish-link" href="tempo.html" target="_blank" rel="noopener noreferrer">Tempo (Pobal)</a></li></ul>
+      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="ballybay (tullycorbet)"><a class="parish-link" href="ballybay.html" target="_blank" rel="noopener noreferrer">Ballybay (Tullycorbet)</a></li><li class="parish-item" data-name="carrickmacross (machaire rois)"><a class="parish-link" href="carrickmacross.html" target="_blank" rel="noopener noreferrer">Carrickmacross (Machaire Rois)</a></li><li class="parish-item" data-name="castleblayney (muckno, includes clontibret)"><a class="parish-link" href="castleblayney.html" target="_blank" rel="noopener noreferrer">Castleblayney (Muckno, includes Clontibret)</a></li><li class="parish-item" data-name="corcaghan-threemilehouse (kilmore &amp; drumsnatt)"><a class="parish-link" href="corcaghanthreemilehouse.html" target="_blank" rel="noopener noreferrer">Corcaghan-Threemilehouse (Kilmore &amp; Drumsnatt)</a></li><li class="parish-item" data-name="derrygonnelly (botha)"><a class="parish-link" href="derrygonnelly.html" target="_blank" rel="noopener noreferrer">Derrygonnelly (Botha)</a></li><li class="parish-item" data-name="donagh"><a class="parish-link" href="donagh.html" target="_blank" rel="noopener noreferrer">Donagh</a></li><li class="parish-item" data-name="dromore"><a class="parish-link" href="dromore.html" target="_blank" rel="noopener noreferrer">Dromore</a></li><li class="parish-item" data-name="enniskillen (st michael&#x27;s parish)"><a class="parish-link" href="enniskillen.html" target="_blank" rel="noopener noreferrer">Enniskillen (St Michael&#x27;s Parish)</a></li><li class="parish-item" data-name="errigal truagh"><a class="parish-link" href="errigaltruagh.html" target="_blank" rel="noopener noreferrer">Errigal Truagh</a></li><li class="parish-item" data-name="fintona (donacavey)"><a class="parish-link" href="fintona.html" target="_blank" rel="noopener noreferrer">Fintona (Donacavey)</a></li><li class="parish-item" data-name="irvinestown (devenish)"><a class="parish-link" href="irvinestown.html" target="_blank" rel="noopener noreferrer">Irvinestown (Devenish)</a></li><li class="parish-item" data-name="magheracloone"><a class="parish-link" href="magheracloone.html" target="_blank" rel="noopener noreferrer">Magheracloone</a></li><li class="parish-item" data-name="monaghan &amp; rackwallace (includes tyholland)"><a class="parish-link" href="monaghanrackwallace.html" target="_blank" rel="noopener noreferrer">Monaghan &amp; Rackwallace (includes Tyholland)</a></li><li class="parish-item" data-name="newtownbutler (galloon)"><a class="parish-link" href="newtownbutler.html" target="_blank" rel="noopener noreferrer">Newtownbutler (Galloon)</a></li><li class="parish-item" data-name="roslea"><a class="parish-link" href="roslea.html" target="_blank" rel="noopener noreferrer">Roslea</a></li><li class="parish-item" data-name="tempo (pobal)"><a class="parish-link" href="tempo.html" target="_blank" rel="noopener noreferrer">Tempo (Pobal)</a></li></ul>
     </section>
   </div>
   <footer class="pp-footer"><div class="footer-inner"><span>© 2026 Parish Press</span><a class="pp-credits-link" href="/credits/">Photo credits</a></div></footer>

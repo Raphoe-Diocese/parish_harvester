@@ -227,9 +227,15 @@
       color: #fff;
       flex: 0 0 auto;
     }
-    .pdf-inpage-backup { display: flex; gap: 8px; flex-wrap: wrap; }
-    .pdf-inpage-backup a { color: #fff; font-weight: 700; font-size: 0.85rem; }
-    .pdf-inpage-status { padding: 10px 12px; background: #1f3d3c; color: #d8f0ee; font-size: 0.9rem; }
+    /* Open PDF (left) / Download (right) buttons; same rules as the
+       pp-pdf-toolbar-style block that pdf-inpage-viewer.js injects. */
+    .pdf-inpage-toolbar .pdf-inpage-backup{display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:8px;width:100%}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-width:44px;min-height:44px;padding:8px 18px;background:#166678;color:#fff;border:2px solid #fff;border-radius:8px;font-weight:700;font-size:1rem;line-height:1.2;text-decoration:none;white-space:nowrap;cursor:pointer}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab:hover,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download:hover{background:#fff;color:#166678}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab:focus-visible,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download:focus-visible{outline:3px solid #ffd89a;outline-offset:2px}
+    .pdf-inpage-status { padding: 10px 12px; background: #166678; color: #fff; font-size: 0.9rem; }
+    html body .pdf-inpage-viewer .pdf-inpage-status{background:#166678;color:#fff;border-top:1px solid rgba(255,255,255,.2)}
+    html body .pdf-inpage-viewer .pdf-inpage-status.is-error{background:#ffd89a;color:#3b1f00;border-top-color:#8a5a00}
     .pdf-inpage-pages {
       box-sizing: border-box;
       flex: 0 0 auto;
@@ -988,7 +994,7 @@
   <div class="page">
     
     <header class="header has-hero" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/c/c7/St_Mel%27s_Cathedral%2C_Longford_%2816168208807%29.jpg/1280px-St_Mel%27s_Cathedral%2C_Longford_%2816168208807%29.jpg');background-position:center 45%;">
-      <a class="back-link" href="../../dioceses/ardagh/index.html" target="_blank" rel="noopener noreferrer">← Back to Ardagh and Clonmacnoise newsletters</a>
+      <a class="back-link" href="../../dioceses/ardagh/index.html">← Back to Ardagh and Clonmacnoise newsletters</a>
       <p class="diocese-label">ARDAGH AND CLONMACNOISE</p>
       <h1>Edgeworthstown (Mostrim) Parish Bulletin</h1>
       <p class="hero-text">Mass times, notices and parish news from Edgeworthstown (Mostrim).</p>
@@ -1051,83 +1057,65 @@
         <a class="ocr-open-text" href="edgeworthstown-ocr.html" target="_blank" rel="noopener noreferrer">Open text in new tab</a>
       </div>
       <div id="ocr-panel"><header class="ocr-parish-masthead" id="ocr-parish-edgeworthstown-mostrim" data-parish-name="Edgeworthstown (Mostrim)"><h2 class="ocr-parish-name">Edgeworthstown (Mostrim)</h2></header>
-<p class="page-label">Page 8</p>
-<h3 class="b-head">Parish of St. Mary&#x27;s Mostrim</h3>
-<h4 class="b-sub">Telephone</h4>
-<p>(043) 6671046</p>
-<p><a href="mailto:edgeworthstownparish@gmail.com" target="_blank" rel="noopener noreferrer">edgeworthstownparish@gmail.com</a></p>
-<p>Third Sunday of Advent - December 2026</p>
-<h3 class="b-head">Mass Intentions</h3>
-<h4 class="b-sub">This Weekend - December / December</h4>
-<p>**7.00</p>
-<p>1. Richard and Kathleen Dempsey, Marian Ave. (Anniv.) and Helen Maguire.</p>
-<p>2. Neddie, Kathleen and John Doherty, Devine Crescent.</p>
-<p>3. Ann Gormley Anniv.) Devine Crescent.</p>
-<p>4. Deceased family members of the Gilchrist family, Cullyvore.</p>
-<p>**11.00</p>
-<p>1. Doreen and Patrick McNamee, Cranley.</p>
-<p>2. Deceased family members of the Dolan family, Shantum.</p>
-<p>3. Brendan O&#x27;Byrne Anniv.)</p>
-<h4 class="b-sub">Weekday Masses 11.00 a.m. - Our Lady&#x27;s Manor</h4>
-<p>Wed Dec People of the Parish.</p>
-<h4 class="b-sub">Next Weekend: December / December</h4>
-<p>**7.00</p>
-<p>1. Deceased members of the Hussey family.</p>
-<p>2. Maureen Donegan (Fifth Anniv) and deceased members of the O&#x27;Toole and Kelly families.</p>
-<p>**11.00</p>
-<p>1. Kathleen and Patrick McLoughlin, Cranley, their sonlaw Thomas, Ollie Casey, Devine Crescent, and deceased family members.</p>
-<p>2. Margaret and John Kenny and their deceased family members.</p>
-<p>If any family would like to take part in the Readings, Prayers of the Faithful, Offertory Procession or Music, you are welcome to do so.</p>
-<p>Please contact us at the Parochial House.</p>
-<p>Offertory Collection: Sat Dec / Sun Dec - €1,425 - sincere thanks.</p>
-<h3 class="b-head">Parish Notices</h3>
-<p>BAPTISMS - We welcomed Clodagh Anna Marie Da Costa Vaz, Cartronreagh into our Christian community recently.</p>
-<p>RECENTLY DECEASED - Please pray for Sr Dympna Kelly, Manor Lodge, who died recently. May she rest in peace and rise in glory. Requiescet in pace.</p>
-<p>Sunday Scriptures - First Reading - The writer declares that he has been anointed by God and sent to bring good news to the poor.</p>
-<p>Jesus used this passage to announce the programme of his own ministry.</p>
-<p>Second Reading - St. Paul tells the Thessalonians how they ought to live as they wait for the second coming of Christ</p>
-<p>- Fr Tom Healy -</p>
-<p>Baptist came as a witness, to speak for the light, the true light who was coming into the world.</p>
-<p>In this season of Advent, he points us towards the coming one and he invites us to reflect on our need of the light of Jesus in the darkness of our lives.</p>
-<p>Darkness means many things: a sense of being lost, a lack of direction, helplessness, sin or indeed lack of faith.</p>
-<p>This Christmas, may the God who said: &quot;Let light shine out of darkness,&quot; shine in our hearts to give the light of the knowledge of the glory of God in the face of Jesus Christ. - St Paul&#x27;s Sunday Misal</p>
-<p>Thought for Today</p>
-<p>Gaudete Sunday is a beacon of hope, a call to lift spirits and anticipate the joy of Christ&#x27;s birth as the Advent journey nears its end.</p>
-<p>It is a time to think about what it means to&#x27;rejoice in the Lord&#x27; and how to live in the peace that guards our hearts and minds in Christ and those with whom we share that joy.</p>
-<p>Madeline Engel says it so well in this ending of one of her poems: But now is the hour</p>
-<p>When I remember</p>
-<p>An infant&#x27;s power</p>
-<p>On a cold December.</p>
-<p>Midnight is dawning</p>
-<p>And the birth of wonder.</p>
-<p>— Sr Jeanne d&#x27;Arc Kernion</p>
-<p>TRÓCAIRE GIFTS OF CHANGE - will be available in the Parish Church over the next two weekends.</p>
-<p>Your gift will help to create positive, lasting change.</p>
-<p>Thanks to the kindness of people like you TRÓCAIRE work with communities around the world to address the underlying causes of poverty and injustice.</p>
-<p>The funds raised from Gifts of Change will go to support TRÓCAIRE&#x27;Sglobal programmes: Saving Lives and Protecting Dignity, Supporting Women and Girls, Climate, Environment, and Promoting Access to Justice. 92c of every euro spent goes directly to TRÓCAIRE&#x27;Slife-changing charitable activities.</p>
-<p>&quot;Together we are creating a more just world.&quot;</p>
-<p>2027 OFFERTORY AND PRIESTS DUES ENVELOPES: Boxes of Envelopes for 2027 are currently being prepared.</p>
-<p>You may have a different number on your box compared with previous years.</p>
-<p>We have reduced our order so as to keeps costs down and have reallocated numbers as efficiently as we can.</p>
-<p>We will still be able to record and acknowledge your generous contributions.</p>
-<p>If you are not already receiving a Box of Envelopes and would like to be included please contact us at: <a href="mailto:edgeworthstownparish@gmail.com" target="_blank" rel="noopener noreferrer">edgeworthstownparish@gmail.com</a> or <a href="tel:+353436671046" style="color:#1d4ed8;font-weight:600;">043 66 71046</a>.</p>
-<p>It is very beneficial if parishioners use the boxes of envelopes as this enables the parish to use the Tax Relief Scheme which brings in a significant sum each year.</p>
-<p>Your generous contributions towards the Offertory Collection and Priests Dues Envelopes are very much appreciated.</p>
-<p>Thank you to all parish volunteers who kindly assist in the task of distributing the boxes.</p>
-<p>Longford Meals on Wheels - annual Church Gate Collection for Longford Meals on Wheels is being held on Sat and Sun Dec.</p>
-<p>Scoil Bhride &amp; Glen After Schools Christmas Card Drive on Thurs Dec 8pm in Scoil Bhride Glen, N39TD42. Tickets €5 can be bought online or on the night. €300 in prize money to be won, Can&#x27;t make it on the night?</p>
-<p>No problem! Buy your ticket online and it will be played for you.</p>
-<p>Free raffle on the night - for a host of Christmas goodies.</p>
-<p>Ministry Rota</p>
-<h4 class="b-sub">READERS OF THE WORD OF GOD - DECEMBER</h4>
-<p>Saturday 7.00 p.m. Mary Reynolds.</p>
-<p>**Sunday 11.00 Yvonne Tuite.</p>
-<h4 class="b-sub">MINISTERS OF THE EUCHARIST - DECEMBER</h4>
-<p>Saturday 7.00 Gerard Haughey, Gerard Greene.</p>
-<p>**Sunday 11.00 Mathew Family.</p>
-<p>*Please arrange a substitute if you cannot be present.*</p>
-<p>Webcam</p>
-<p>[churchtv.ie Longford Edgeworthstown](<a href="https://churchtv.ie" target="_blank" rel="noopener noreferrer">https://churchtv.ie</a>)</p>
+<p class="page-label">Page 7</p>
+<p>Edgeworthstown (Mostrim) [<a href="https://edgeworthstownparish.ie/community-notes-rathowen/parish-newsletter/](https://edgeworthstownparish.ie/community-notes-rathowen/parish-newsletter/)" target="_blank" rel="noopener noreferrer">https://edgeworthstownparish.ie/community-notes-rathowen/parish-newsletter/](https://edgeworthstownparish.ie/community-notes-rathowen/parish-newsletter/)</a></p>
+<h4 class="b-sub">email</h4>
+<p><a href="mailto:mcdcoath@gmail.com" target="_blank" rel="noopener noreferrer">mcdcoath@gmail.com</a></p>
+<p>FR. PIERRE MOBILE: <a href="tel:+353876960542" style="color:#1d4ed8;font-weight:600;">0876960542</a></p>
+<h3 class="b-head">WEEKDAY MASSES</h3>
+<p>Tuesday, Boherquill - 9.30 am</p>
+<p>Wednesday, Rathowen - 9.30am</p>
+<p>Thursday, Rathowen - 9.30am. Adoration 10-10.30am</p>
+<p>Friday, Boherquill - 8pm. Adoration 7 - 8pm.</p>
+<p>WEEKEND MASSES 19th/20th</p>
+<p>Sat 19th: No intention</p>
+<p>Sun 20th: Teresa &amp; Una Maguire</p>
+<p>WEEKEND MASSES 26th/27th</p>
+<p>Sat 26th: No intention</p>
+<p>Sun 27th: No intention</p>
+<p>MASS CHRISTMAS EVE, BOHERQUILL 6PM</p>
+<p>MASS CHRISTMAS DAY, RATHOWEN 10AM</p>
+<p>CATHOLIC HEADLINES</p>
+<p>1: Standing with the mayor of Bethlehem, pope Leo blesses statue of pregnant virgin Mary. 2: Republicans urge Trump to confront christian persecution with Nigerian president at G20 summit. 3: Russia announces ceasefire in Ukraine for catholic &amp; orthodox christmas, the new year. 4: Current diocesan structures are no longer&#x27;viable&#x27; amid nationwide consultation. 5: Tickets to see Leonardo&#x27;s last supper will be easier to get and pricier. 6: The injustice of surrogacy cannot be obscured expert tells Crux News/ 7: Catholics reject Israeli money for burned churches: They ask the government to provide schools to educate jewish settlers who set them on fire. 8: The Camino de Santiago reaches its highest number of pilgrims in history, according to official data for 2026 9: How once-christian UK charities now embrace and promote radical agendas.</p>
+<p>SAINTLY WISDOM&#x27;CHRISTMAS&#x27;</p>
+<p>&quot;In this night of reconciliation, let none be angry or gloomy.</p>
+<p>In this night that stills everything, let nothing disturb.</p>
+<p>This night belongs to the sweet one; let nothing bitter or harsh in it.</p>
+<p>In this night that belongs to the meek one, let there be nothing high or haughty.</p>
+<p>In this night pardoning, let us not exact punishment for any tresspass&quot; (Saint Epharem the Syrian)</p>
+<p>CHRISTMAS MESSAGE</p>
+<p>Once again we have arrived at the close of another year, and the beginning of another, what more fitting way to end one and begin another than celebrating the birth of the Christ child, Emmanuel, God is with us, the first and the last, the beginning and the end.</p>
+<p>The years come and go and one runs into another, until we forget the small blessings or the small failures that seemed so important at the time.</p>
+<p>The more things change the more they stay the same, and despite our many advances and progress, our amassing of some many&#x27;things&#x27; the one constant remains, our need to love and be loved, not for what or who we are, not for our successes but simply because we are made for love.</p>
+<p>This Christmas may the source and object of love, Jesus Christ, find a place in your hearts and homes.</p>
+<p>MASS TIMES FOR CHRISTMAS.</p>
+<p>Christmas eve, Boherquill 6pm.</p>
+<p>Christmas day Rathowen 10am</p>
+<p>Mass for weekend as normal</p>
+<p>A LITTLE THEOLOGY&#x27;INCARNATION&#x27;</p>
+<p>Catholic teaching on the incarnation centers on the mystery that the eternal son of God truly became human in Jesus Christ, without ceasing to be God.</p>
+<p>We belive that God personally entered human history and flesh to accomplish salvation.</p>
+<p>Jesus is one divine person possessing two complete natures-fully divine and fully human-joined without mixing, confusing, dividing, or diminishing either.</p>
+<p>We call this the&#x27;Hypostatic union&#x27;. Christ&#x27;s humanity includes a real body, rational soul, intellect, and will complete with ordinary human experiences (like hunger, thirst, sorrow and death) Why God became man?</p>
+<p>To save humanity from sin and death-culminating inn the cross and resurrection, Jesus came among us to reveal God&#x27;s love in a very tangible, personal way, to give humanity a concrete example of how to live in union with God.</p>
+<p>The Incarnation begins at the annunciation when the Word is conceived in the womb of Mary, through the Holy Spirit, and is manifest historically at his birth in Bethlehem.</p>
+<p>CAROL SERVICE BY CANDLE-LIGHT</p>
+<p>Monday evening the parish choir from Rathowen &amp; Streete will lead us in our annual carol service by candle-light to be held this year in St Mary&#x27;s, Boherquill at 7pm, they will be joined by 30 students from both parish primary schools, St Mary&#x27;s Rathowen and St Fintans, Lismacraffery.</p>
+<p>In the last few days before Christmas day, the parish pastoral would like to invite you to join us in this special time of reflection and prayer.</p>
+<p>Afterward joins us for seasonal refreshments by the roaring fire.</p>
+<p>CHRISTMAS FACTS</p>
+<p>Christmas was once banned in 17th century England, by the puritans because they considered them too extravagant.</p>
+<p>The word Christmas comes from the old english phrase Cristes Maesse, meaning Christ&#x27;s mass, Christmas was not always celebrated on the 25th of December, only in the 3rd century did the church fix this date.</p>
+<p>St Nicolas of Myra is the real Santa.</p>
+<h3 class="b-head">REST IN PEACE</h3>
+<p>the prayers of the church are asked for the repose of the soul of Theresa O Leary, sister of Jean Smith, who died in England and was laid to rest this week.</p>
+<p>May she rest in the peace of Christ.</p>
+<p>OFFERTORY COLLECTION: 12TH/13TH</p>
+<table class="b-table">
+<tr><th>Church</th><th>Amount</th></tr>
+<tr><td>Streete</td><td>170</td></tr>
+<tr><td>Rathowen</td><td>397</td></tr>
+</table>
 <hr></div>
       <div class="note-box">Note: The text version is made automatically from the PDF and may contain errors, so please check the original PDF.</div>
     </div>
@@ -1135,7 +1123,7 @@
     <section class="parish-section">
       <h2 class="section-heading">Other ARDAGH AND CLONMACNOISE Parishes</h2>
       <input id="parish-filter" class="parish-filter" type="search" placeholder="Filter parishes..." aria-label="Filter parishes" />
-      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="ardagh and moydow"><a class="parish-link" href="ardaghandmoydow.html" target="_blank" rel="noopener noreferrer">Ardagh and Moydow</a></li><li class="parish-item" data-name="athlone"><a class="parish-link" href="athlone.html" target="_blank" rel="noopener noreferrer">Athlone</a></li><li class="parish-item" data-name="carrick-on-shannon (kiltoghert)"><a class="parish-link" href="carrickonshannon.html" target="_blank" rel="noopener noreferrer">Carrick-on-Shannon (Kiltoghert)</a></li><li class="parish-item" data-name="cloghan &amp; banagher (gallen &amp; reynagh)"><a class="parish-link" href="cloghanbanagher.html" target="_blank" rel="noopener noreferrer">Cloghan &amp; Banagher (Gallen &amp; Reynagh)</a></li><li class="parish-item" data-name="cloone"><a class="parish-link" href="aughavas.html" target="_blank" rel="noopener noreferrer">Cloone</a></li><li class="parish-item" data-name="drumshanbo"><a class="parish-link" href="drumshanbo.html" target="_blank" rel="noopener noreferrer">Drumshanbo</a></li><li class="parish-item" data-name="ferbane (tisarn &amp; fuithre)"><a class="parish-link" href="ferbane.html" target="_blank" rel="noopener noreferrer">Ferbane (Tisarn &amp; Fuithre)</a></li><li class="parish-item" data-name="kilronan (keadue, arigna, ballyfarnon)"><a class="parish-link" href="kilronan.html" target="_blank" rel="noopener noreferrer">Kilronan (Keadue, Arigna, Ballyfarnon)</a></li><li class="parish-item" data-name="kiltubrid"><a class="parish-link" href="kiltubrid.html" target="_blank" rel="noopener noreferrer">Kiltubrid</a></li><li class="parish-item" data-name="longford (templemichael)"><a class="parish-link" href="longford.html" target="_blank" rel="noopener noreferrer">Longford (Templemichael)</a></li><li class="parish-item" data-name="newtowncashel"><a class="parish-link" href="newtowncashel.html" target="_blank" rel="noopener noreferrer">Newtowncashel</a></li><li class="parish-item" data-name="newtownforbes (clonguish)"><a class="parish-link" href="newtownforbes.html" target="_blank" rel="noopener noreferrer">Newtownforbes (Clonguish)</a></li><li class="parish-item" data-name="rathowen &amp; streete"><a class="parish-link" href="rathowen.html" target="_blank" rel="noopener noreferrer">Rathowen &amp; Streete</a></li></ul>
+      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="ardagh and moydow"><a class="parish-link" href="ardaghandmoydow.html" target="_blank" rel="noopener noreferrer">Ardagh and Moydow</a></li><li class="parish-item" data-name="athlone"><a class="parish-link" href="athlone.html" target="_blank" rel="noopener noreferrer">Athlone</a></li><li class="parish-item" data-name="carrick-on-shannon (kiltoghert)"><a class="parish-link" href="carrickonshannon.html" target="_blank" rel="noopener noreferrer">Carrick-on-Shannon (Kiltoghert)</a></li><li class="parish-item" data-name="cloghan &amp; banagher (gallen &amp; reynagh)"><a class="parish-link" href="cloghanbanagher.html" target="_blank" rel="noopener noreferrer">Cloghan &amp; Banagher (Gallen &amp; Reynagh)</a></li><li class="parish-item" data-name="drumshanbo"><a class="parish-link" href="drumshanbo.html" target="_blank" rel="noopener noreferrer">Drumshanbo</a></li><li class="parish-item" data-name="kilronan (keadue, arigna, ballyfarnon)"><a class="parish-link" href="kilronan.html" target="_blank" rel="noopener noreferrer">Kilronan (Keadue, Arigna, Ballyfarnon)</a></li><li class="parish-item" data-name="longford (templemichael)"><a class="parish-link" href="longford.html" target="_blank" rel="noopener noreferrer">Longford (Templemichael)</a></li><li class="parish-item" data-name="newtownforbes (clonguish)"><a class="parish-link" href="newtownforbes.html" target="_blank" rel="noopener noreferrer">Newtownforbes (Clonguish)</a></li><li class="parish-item" data-name="rathowen &amp; streete"><a class="parish-link" href="rathowen.html" target="_blank" rel="noopener noreferrer">Rathowen &amp; Streete</a></li></ul>
     </section>
   </div>
   <footer class="pp-footer"><div class="footer-inner"><span>© 2026 Parish Press</span><a class="pp-credits-link" href="/credits/">Photo credits</a></div></footer>

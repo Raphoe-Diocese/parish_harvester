@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5" />
-  <title>Bodyke (Kilnoe and Tuamgraney) Bulletin — 13/12/2026</title>
+  <title>Bodyke (Kilnoe and Tuamgraney) Bulletin — 20/12/2026</title>
   <link rel="icon" type="image/png" href="/favicon.png" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   
@@ -227,9 +227,15 @@
       color: #fff;
       flex: 0 0 auto;
     }
-    .pdf-inpage-backup { display: flex; gap: 8px; flex-wrap: wrap; }
-    .pdf-inpage-backup a { color: #fff; font-weight: 700; font-size: 0.85rem; }
-    .pdf-inpage-status { padding: 10px 12px; background: #1f3d3c; color: #d8f0ee; font-size: 0.9rem; }
+    /* Open PDF (left) / Download (right) buttons; same rules as the
+       pp-pdf-toolbar-style block that pdf-inpage-viewer.js injects. */
+    .pdf-inpage-toolbar .pdf-inpage-backup{display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:8px;width:100%}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-width:44px;min-height:44px;padding:8px 18px;background:#166678;color:#fff;border:2px solid #fff;border-radius:8px;font-weight:700;font-size:1rem;line-height:1.2;text-decoration:none;white-space:nowrap;cursor:pointer}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab:hover,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download:hover{background:#fff;color:#166678}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab:focus-visible,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download:focus-visible{outline:3px solid #ffd89a;outline-offset:2px}
+    .pdf-inpage-status { padding: 10px 12px; background: #166678; color: #fff; font-size: 0.9rem; }
+    html body .pdf-inpage-viewer .pdf-inpage-status{background:#166678;color:#fff;border-top:1px solid rgba(255,255,255,.2)}
+    html body .pdf-inpage-viewer .pdf-inpage-status.is-error{background:#ffd89a;color:#3b1f00;border-top-color:#8a5a00}
     .pdf-inpage-pages {
       box-sizing: border-box;
       flex: 0 0 auto;
@@ -988,12 +994,12 @@
   <div class="page">
     
     <header class="header has-hero" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/b/b5/Ennis_-_Ennis_Cathedral_-_20180705195117.jpg/1280px-Ennis_-_Ennis_Cathedral_-_20180705195117.jpg');background-position:center 35%;">
-      <a class="back-link" href="../../dioceses/killaloe/index.html" target="_blank" rel="noopener noreferrer">← Back to Killaloe newsletters</a>
+      <a class="back-link" href="../../dioceses/killaloe/index.html">← Back to Killaloe newsletters</a>
       <p class="diocese-label">KILLALOE</p>
       <h1>Bodyke (Kilnoe and Tuamgraney) Parish Bulletin</h1>
       <p class="hero-text">Mass times, notices and parish news from Bodyke (Kilnoe and Tuamgraney).</p>
       
-      <p class="meta">This week&#x27;s bulletin for Bodyke (Kilnoe and Tuamgraney) — 13/12/2026. Also in the Killaloe Diocese newsletters.</p>
+      <p class="meta">This week&#x27;s bulletin for Bodyke (Kilnoe and Tuamgraney) — 20/12/2026. Also in the Killaloe Diocese newsletters.</p>
       <a class="download-link-top pdf-force-download" href="bodyke.pdf" download="bodyke.pdf">Download (PDF)</a>
     </header>
     
@@ -1050,29 +1056,30 @@
         </div>
         <a class="ocr-open-text" href="bodyke-ocr.html" target="_blank" rel="noopener noreferrer">Open text in new tab</a>
       </div>
-      <div id="ocr-panel"><header class="ocr-parish-masthead" id="ocr-parish-bodyke-kilnoe-and-tuamgraney" data-parish-name="Bodyke (Kilnoe and Tuamgraney)"><h2 class="ocr-parish-name">Bodyke (Kilnoe and Tuamgraney)</h2><p class="ocr-parish-date">13/12/2026</p></header>
+      <div id="ocr-panel"><header class="ocr-parish-masthead" id="ocr-parish-bodyke-kilnoe-and-tuamgraney" data-parish-name="Bodyke (Kilnoe and Tuamgraney)"><h2 class="ocr-parish-name">Bodyke (Kilnoe and Tuamgraney)</h2><p class="ocr-parish-date">20/12/2026</p></header>
 <p class="page-label">Page 1</p>
 <p>Bodyke and Tuamgraney</p>
 <h3 class="b-head">Parish News</h3>
-<p>3rd Sunday of Advent 13th December 2026 Vol. 69</p>
+<p>4th Sunday of Advent 20th December 2026 Vol. 70</p>
 <p>This Week’s Masses &amp; Anniversaries</p>
 <p>Tuamgraney - St. Joseph’s Church</p>
-<p>Saturday 12th December 6.30pm</p>
-<p>Wednesday 16th December 10.00am Mass</p>
-<p>Saturday 19th December 6.30pm Margaret &amp; Christopher McNamara</p>
+<p>Saturday 19th December 6.30pm Mary Naughton</p>
 <p>Mary Kelly Month’s Mind</p>
 <p>Margaret &amp; Christopher McNamara</p>
+<p>Wednesday 23rd December 10.00am Mass</p>
+<p>Friday 25th December Christmas Day 9.30am Mass</p>
+<p>Saturday 26th December 6.30pm Angela Gurnett</p>
 <p>Bodyke - Church of the Assumption</p>
-<p>Friday 18th December Bridie Conney Month’s Mind 7.30pm</p>
-<p>Please note: There will be no 10.00am Mass in Bodyke Friday 18th</p>
-<p>Weekend of 4th Sunday of Advent</p>
-<p>Tuamgraney, Saturday December 19th 6.30pm</p>
-<p>Reader: Damian Heaney</p>
-<p>Eucharist: Helena Walsh</p>
+<p>Thursday 24th December Christmas Eve Vigil 6.00pm Mass</p>
+<p>Please Note: Time change in Office Hours</p>
+<p>Weekend of Feast of the Holy Family</p>
+<p>Tuamgraney, Saturday December 26th 6.30pm</p>
+<p>Reader: Karena O’Brien</p>
+<p>Eucharist: Bernie Malone</p>
 <p>The Parish Office is located in the</p>
 <p>Opening hours this week are:</p>
-<p>Tuesday 9.30am to 12.30am</p>
-<p>Thursday 9.00am to 11.00am</p>
+<p>MONDAY 9.00am to 12.00am</p>
+<p>THURSDAY OFFICE CLOSED</p>
 <p>Contact number - <a href="tel:+353871498763" style="color:#1d4ed8;font-weight:600;">087 1498763</a></p>
 <p>Please call the number above with</p>
 <p>newsletter items, to be issued with</p>
@@ -1080,8 +1087,8 @@
 <p>anniversary masses or to get Mass</p>
 <p>Cards &amp; Bouquets.</p>
 <p>Yellow Envelope Contributions</p>
-<p>Week ended 6th December</p>
-<p>€477.21</p>
+<p>Week ended 13th December</p>
+<p>€357.30</p>
 <p>Thank you for your continued</p>
 <p>kind and generous support.</p>
 <h3 class="b-head">MASS TIMES</h3>
@@ -1130,71 +1137,59 @@
 <h4 class="b-sub">email</h4>
 <p><a href="mailto:mdaly178@gmail.com" target="_blank" rel="noopener noreferrer">mdaly178@gmail.com</a></p>
 <p>Saints / Feast Days this week</p>
-<p>Monday 14th: St John of the Cross</p>
-<p>Friday 18th: St Flannan</p>
-<p>“Change occurs when the pain of hanging on is greater</p>
-<p>than the fear of letting go”.</p>
+<p>Monday 21st: St Peter Canisius</p>
+<p>Wednesday 16th: St John of Kanty</p>
+<p>“There is as much greatness of mind in acknowledging</p>
+<p>a good turn as in doing it”.</p>
 <p>THINK ABOUT IT!</p>
-<p>The SVP annual collection will be</p>
-<p>held on Saturday 13th &amp; Sunday 14th</p>
-<p>December. Donations can also be</p>
-<p>made using the blue envelopes at the back of the</p>
-<p>churches, by bank transfer or via our fundraiser page.</p>
-<p>Thanks you your support.</p>
 <p>Christmas Mass Bouquets featuring images of Bodyke</p>
 <p>and Tuamgraney Churches are now available in the</p>
 <h3 class="b-head">parish office</h3>
 <p>at €3 each. When purchasing your cards</p>
 <p>please have the exact amount of money with you as</p>
 <p>change is not always to hand in the office. Thank you!</p>
-<p>The sale of the Parish House in Tuamgraney is now complete</p>
-<p>and is in the ownership of Clare County Council. The</p>
-<p>process of developing the building into a suitable facility for</p>
-<p>community uses will be proceeding onwards.</p>
-<p>We offer our sympathy to the family, relatives &amp;</p>
-<p>friends of Liam Skelly, Waterpark, Scariff, who died</p>
-<p>during the week. May he Rest in Peace.</p>
+<p>CHRISTMAS MESSAGE</p>
+<p>Wishing all parishioners a Happy Christmas.</p>
+<p>May we all find in these special days a joy and</p>
+<p>a fulfilment in the Blessings of celebrating</p>
+<p>what is important.</p>
+<p>A sincere thank you to everyone who contributed to the</p>
+<p>St. Vincent de Paul collection at Mass last weekend.</p>
+<p>The total raised in the parish was €507. All monies</p>
+<p>raised locally will be used locally.</p>
+<p>The Priest’s Christmas Collection will be</p>
+<p>taken up at Masses on 24th and 25th December</p>
+<p>or can be dropped in to the parish office.</p>
 <p>Bodyke (Kilnoe and Tuamgraney)</p>
 <hr>
 <p class="page-label">Page 2</p>
-<p>Newsletter Deadline: News</p>
-<p>items for inclusion in the Parish Newsletter should be with the Parish Office by</p>
-<p>9.00am on Thursday.</p>
+<p>Newsletter Deadline: News items for inclusion in the Parish Newsletter</p>
+<p>should be with the Parish Office by 9.00am on Thursday.</p>
 <h4 class="b-sub">Email</h4>
 <p><a href="mailto:bodykeparishnewsletter@gmail.com" target="_blank" rel="noopener noreferrer">bodykeparishnewsletter@gmail.com</a> or</p>
 <h4 class="b-sub">Tel</h4>
 <p><a href="tel:+353871498763" style="color:#1d4ed8;font-weight:600;">087 - 1498763</a></p>
+<p>website: <a href="https://www.bodyketuamgraneyparish.ie" target="_blank" rel="noopener noreferrer">www.bodyketuamgraneyparish.ie</a></p>
 <p>Inis Cealtra Pastoral Area News</p>
 <p>The Inis Cealtra Pastoral Area comprises of the parishes</p>
 <p>of Bodyke &amp; Tuamgraney, Ogonnelloe, Scariff, Feakle,</p>
 <p>Killanena &amp; Flagmount, Mountshannon (Clonrush) &amp;</p>
 <p>Whitegate and also provides services to Raheen</p>
 <p>Community Hospital.</p>
-<p>Joy and pleasure</p>
-<p>There is a world of difference between joy</p>
-<p>and pleasure.</p>
-<p>Pleasure can be planned. Joy can’t be</p>
-<p>planned;</p>
-<p>it comes unexpectedly, and is all the sweeter for that.</p>
-<p>Pleasure is immediate. Joy often comes later,</p>
-<p>and the sweetest joy of all is that which follows pain.</p>
-<p>Pleasure comes from saying ‘yes’ to ourselves.</p>
-<p>Joy comes form saying ‘no’ to ourselves.</p>
-<p>Pleasure is like a flare in the night:</p>
-<p>it brightens things up for a while, but when it’s over,</p>
-<p>we feel darker and emptier than ever.</p>
-<p>Joy, on the other hand, is like a bright fire in the hearth;</p>
-<p>even when it dies down, it leaves a warm glow behind it.</p>
-<p>Bodyke GAA Lotto is now online at</p>
-<p>ww.klubfunder.com/Clubs/bodykegaa/lotto</p>
-<p>Jackpot not won. Counties: Galway, Kildare,</p>
-<p>Kilkenny, Louth. Congratulations to our winners:</p>
-<p>€250 bonus draw: Èanna Doyle. €30 Lucky Dip each to</p>
-<p>Ursula O&#x27;Farrell, Lily Molloy, Sharon Drost. Next draw</p>
-<p>on 21st December with a jackpot of €12,200 and more</p>
-<p>prizes. Shop online or shop local at The Cobbler&#x27;s Rest,</p>
-<p>Stan’s Bar &amp; Restaurant &amp; Brian Boru Plaza. Thank you</p>
-<p>all for your continued support.</p>
+<p>A Christmas Star</p>
+<p>The stars above are shining bright</p>
+<p>on snowclad hills this Christmas night.</p>
+<p>O’er glens and vales the angels sing,</p>
+<p>A song of praise, O Lord our King.</p>
+<p>Long, in distant lands,</p>
+<p>A star shone bright o’er desert sands,</p>
+<p>Ere the break of dawn on Christmas morn’</p>
+<p>In a stable bare a child is born.</p>
+<p>That guiding star in its heavenly dome,</p>
+<p>A leading light to guide us home.</p>
+<p>Leading us on life’s lone pathway,</p>
+<p>To eternal bliss at the close of day.</p>
+<p>(Patrick J. Guilmartin)</p>
 <p>Inis Cealtra Area Weekend Mass Times</p>
 <p>January 2027</p>
 <p>Vigil (Saturday) Sunday Morning</p>
@@ -1210,11 +1205,6 @@
 <p>Mountshannon 7pm Killanena 9.30am</p>
 <p>St Molua’s Ogonnelloe 8pm Feakle 10am</p>
 <p>Scariff 11am</p>
-<p>Bodyke National School will hold its Annual</p>
-<p>Christmas Concert on Thursday 17th of December at</p>
-<p>7pm in Bodyke Church. We look forward to seeing</p>
-<p>family, friends and the wider community on the night</p>
-<p>to support our little stars!</p>
 <p>CHRISTMAS SCHEDULE OF MASSES</p>
 <p>INIS CEALTRA PASTORAL AREA</p>
 <p>CHRISTMAS EVE: THURSDAY 24th DECEMBER</p>
@@ -1232,38 +1222,69 @@
 <p>Mountshannon 11.00am</p>
 <p>Ogonnelloe St. Mary’s 11.00am</p>
 <p>Scariff 11.00am</p>
-<p>Reconciliation for Christmas in Scariff Monday 21st</p>
-<p>December at 7.30pm</p>
-<p>The 2027 Parish Calendars are available in each</p>
-<p>Church. Take as may as you need for yourself, your</p>
-<p>family, your friends. They are FREE.</p>
-<p>Help Mary’s Meals Feed A Child This Christmas: Mary’s</p>
-<p>Meals provides life-changing school meals to more than 3</p>
-<p>million children living in some of the world’s poorest</p>
-<p>communities. The promise of a good meal brings hungry</p>
-<p>children into the classroom, where they can gain an education</p>
-<p>and better opportunities for the future. It costs just €22 to feed</p>
-<p>a child with Mary&#x27;s Meals every day for a school year. We are</p>
-<p>delighted to share that each donation will have double the</p>
-<p>impact with our Double the Love campaign. Thanks to the</p>
-<p>generosity of the Tom Cunningham Trust, donations will be</p>
-<p>doubled until 11th January 2027 or until the matched funding</p>
-<p>pot has reached its limit. To donate, go to <a href="https://www.marysmeals.ie" target="_blank" rel="noopener noreferrer">www.marysmeals.ie</a></p>
-<p>or phone 01 853 5163. Every donation is greatly appreciated.</p>
-<p>Thank you.</p>
-<p>Fr. Jackie will return to The Gambia in mid January.</p>
-<p>In support for him and his mission work, he asks that</p>
-<p>people would donate Rosary Beads, Watches and other</p>
-<p>items of Jewellery for him to take back with him.</p>
-<p>All contributions would be very helpful and much</p>
-<p>appreciated.</p></div>
+<p>CHRISTMAS PENITENTIAL SERVICE Christmas</p>
+<p>Penitential Service for Pastoral Area will take place on</p>
+<p>Monday 21st December at 7.30pm in Sacred Heart,</p>
+<p>Church Scariff. Come and experience God’s forgiveness,</p>
+<p>love and peace. All are most welcome</p>
+<p>Fr. Jackie will return to The Gambia in mid</p>
+<p>January. In support for him and his mission work, he</p>
+<p>asks that people would donate Rosary Beads, Watches</p>
+<p>and other items of Jewellery for him to take back with</p>
+<p>him. All contributions would be very helpful and much</p>
+<p>appreciated.</p>
+<p>Carols by Candlelight</p>
+<p>Sunday 20th December St Cronan’s C.O.I.</p>
+<p>Church Tuamgraney 5pm</p>
+<p>East Clare Community Choir</p>
+<p>Lough Derg Singers</p>
+<p>The DUCK’s &amp; Friends</p>
+<p>Soloists &amp; other artists</p>
+<p>Tickets €15 on Sale in Banes &amp; by Revoult</p>
+<p><a href="tel:+353871394125" style="color:#1d4ed8;font-weight:600;">087 1394125</a></p>
+<p>(includes free entry to raffle)</p>
+<p>Celebrate the magic of Christmas through music in this</p>
+<p>atmospheric 10th century church</p>
+<p>(duration 1 hour 10 mins approx)</p>
+<p>Proceeds in aid of Tuamgraney Development Assoc</p>
+<p>FR. JACKIE - PASTORAL GATHERING: As Fr Jackie</p>
+<p>prepares to return to his beloved Gambia, there will be an</p>
+<p>opportunity to say thanks to him on the Feast of the</p>
+<p>Epiphny, Wednesday 6th January at 7.30pm in Sacred</p>
+<p>Heart Church, Scariff. Fr. Jackie will celebrate Mass on that</p>
+<p>evening &amp; we extend a warm welcome to all. Refreshments</p>
+<p>will be available afterwards in Scariff N.S. All are welcome.</p>
+<p>DIOCESAN PASTORAL COUNCIL UPDATE: The DPC</p>
+<p>made up of representatives from the pastoral areas met on</p>
+<p>Wednesday 9th of December. The Synodal pathway, ministry,</p>
+<p>safeguarding, catechesis, communications, pastoral planning,</p>
+<p>youth ministry, Migrants, Refugees, Justice and Peace were on</p>
+<p>the agenda and there was also discussion on the proposed</p>
+<p>amalgamation of dioceses. Next meeting is in February 2027</p>
+<p>SYNODAL UPDATE: The diocesan Synodal pathway</p>
+<p>committee met on Tuesday 24th of November to work through</p>
+<p>the document Recollecting: A Toolkit for Irish Dioceses which</p>
+<p>contains steps to review if a culture of Synodality is taking</p>
+<p>root in the diocese. As a result of that and in preparation for a</p>
+<p>national report in June of next year it is hoped to convene a</p>
+<p>diocesan assembly on Saturday, 3rd of April to widely consult</p>
+<p>on this important issue.</p>
+<p>RESTRUCTURING OF DIOCESES:</p>
+<p>Ireland currently has 26 Catholic dioceses.</p>
+<p>Reflecting the ongoing changes in Irish society</p>
+<p>and faith communities, a process is currently</p>
+<p>underway to reduce the number of our dioceses.</p>
+<p>Bishop Monahan is inviting the people of</p>
+<p>Killaloe diocese to express their views regarding</p>
+<p>which other diocese(s) Killaloe should amalgamate with. You</p>
+<p>will find a link to this survey using this QR code</p></div>
       <div class="note-box">Note: The text version is made automatically from the PDF and may contain errors, so please check the original PDF.</div>
     </div>
 
     <section class="parish-section">
       <h2 class="section-heading">Other KILLALOE Parishes</h2>
       <input id="parish-filter" class="parish-filter" type="search" placeholder="Filter parishes..." aria-label="Filter parishes" />
-      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="birr"><a class="parish-link" href="birr.html" target="_blank" rel="noopener noreferrer">Birr</a></li><li class="parish-item" data-name="borrisokane"><a class="parish-link" href="borrisokane.html" target="_blank" rel="noopener noreferrer">Borrisokane</a></li><li class="parish-item" data-name="castleconnell and ahane"><a class="parish-link" href="castleconnell.html" target="_blank" rel="noopener noreferrer">Castleconnell and Ahane</a></li><li class="parish-item" data-name="clarecastle – ballyea (clare abbey)"><a class="parish-link" href="clarecastle.html" target="_blank" rel="noopener noreferrer">Clarecastle – Ballyea (Clare Abbey)</a></li><li class="parish-item" data-name="corofin (kilnaboy &amp; rath, includes crusheen, ruan &amp; dysart, tubber)"><a class="parish-link" href="corofin.html" target="_blank" rel="noopener noreferrer">Corofin (Kilnaboy &amp; Rath, includes Crusheen, Ruan &amp; Dysart, Tubber)</a></li><li class="parish-item" data-name="doonbeg (killard)"><a class="parish-link" href="doonbeg.html" target="_blank" rel="noopener noreferrer">Doonbeg (Killard)</a></li><li class="parish-item" data-name="doora-barefield (doora and kilraghtis)"><a class="parish-link" href="doorabarefield.html" target="_blank" rel="noopener noreferrer">Doora-Barefield (Doora and Kilraghtis)</a></li><li class="parish-item" data-name="ennis"><a class="parish-link" href="ennis.html" target="_blank" rel="noopener noreferrer">Ennis</a></li><li class="parish-item" data-name="inagh and kilnamona"><a class="parish-link" href="inaghkilnamona.html" target="_blank" rel="noopener noreferrer">Inagh and Kilnamona</a></li><li class="parish-item" data-name="kilkee (kilfearagh)"><a class="parish-link" href="kilkee.html" target="_blank" rel="noopener noreferrer">Kilkee (Kilfearagh)</a></li><li class="parish-item" data-name="killimer and knockerra"><a class="parish-link" href="killimer.html" target="_blank" rel="noopener noreferrer">Killimer and Knockerra</a></li><li class="parish-item" data-name="kilmaley inch &amp; connolly"><a class="parish-link" href="kilmaley.html" target="_blank" rel="noopener noreferrer">Kilmaley Inch &amp; Connolly</a></li><li class="parish-item" data-name="kilrush"><a class="parish-link" href="kilrushparish.html" target="_blank" rel="noopener noreferrer">Kilrush</a></li><li class="parish-item" data-name="lorrha and dorrha"><a class="parish-link" href="lorrha.html" target="_blank" rel="noopener noreferrer">Lorrha and Dorrha</a></li><li class="parish-item" data-name="miltown malbay (kilfarboy)"><a class="parish-link" href="miltownmalbay.html" target="_blank" rel="noopener noreferrer">Miltown Malbay (Kilfarboy)</a></li><li class="parish-item" data-name="mullagh (kilmurry-ibrickane)"><a class="parish-link" href="mullagh.html" target="_blank" rel="noopener noreferrer">Mullagh (Kilmurry-Ibrickane)</a></li><li class="parish-item" data-name="nenagh"><a class="parish-link" href="nenagh.html" target="_blank" rel="noopener noreferrer">Nenagh</a></li><li class="parish-item" data-name="newmarket-on-fergus (includes shannon &amp; sixmilebridge)"><a class="parish-link" href="newmarketonfergus.html" target="_blank" rel="noopener noreferrer">Newmarket-on-Fergus (includes Shannon &amp; Sixmilebridge)</a></li><li class="parish-item" data-name="ogonnelloe"><a class="parish-link" href="ogonnelloe.html" target="_blank" rel="noopener noreferrer">Ogonnelloe</a></li><li class="parish-item" data-name="roscrea (includes bournea and kyle &amp; knock)"><a class="parish-link" href="roscrea.html" target="_blank" rel="noopener noreferrer">Roscrea (includes Bournea and Kyle &amp; Knock)</a></li><li class="parish-item" data-name="scariff and moynoe"><a class="parish-link" href="scariff.html" target="_blank" rel="noopener noreferrer">Scariff and Moynoe</a></li></ul>
+      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="birr"><a class="parish-link" href="birr.html" target="_blank" rel="noopener noreferrer">Birr</a></li><li class="parish-item" data-name="borrisokane"><a class="parish-link" href="borrisokane.html" target="_blank" rel="noopener noreferrer">Borrisokane</a></li><li class="parish-item" data-name="castleconnell and ahane"><a class="parish-link" href="castleconnell.html" target="_blank" rel="noopener noreferrer">Castleconnell and Ahane</a></li><li class="parish-item" data-name="clarecastle – ballyea (clare abbey)"><a class="parish-link" href="clarecastle.html" target="_blank" rel="noopener noreferrer">Clarecastle – Ballyea (Clare Abbey)</a></li><li class="parish-item" data-name="cloughjordan"><a class="parish-link" href="cloughjordan.html" target="_blank" rel="noopener noreferrer">Cloughjordan</a></li><li class="parish-item" data-name="corofin (kilnaboy &amp; rath, includes crusheen, ruan &amp; dysart, tubber)"><a class="parish-link" href="corofin.html" target="_blank" rel="noopener noreferrer">Corofin (Kilnaboy &amp; Rath, includes Crusheen, Ruan &amp; Dysart, Tubber)</a></li><li class="parish-item" data-name="doonbeg (killard)"><a class="parish-link" href="doonbeg.html" target="_blank" rel="noopener noreferrer">Doonbeg (Killard)</a></li><li class="parish-item" data-name="doora-barefield (doora and kilraghtis)"><a class="parish-link" href="doorabarefield.html" target="_blank" rel="noopener noreferrer">Doora-Barefield (Doora and Kilraghtis)</a></li><li class="parish-item" data-name="ennis"><a class="parish-link" href="ennis.html" target="_blank" rel="noopener noreferrer">Ennis</a></li><li class="parish-item" data-name="inagh and kilnamona"><a class="parish-link" href="inaghkilnamona.html" target="_blank" rel="noopener noreferrer">Inagh and Kilnamona</a></li><li class="parish-item" data-name="kilkee (kilfearagh)"><a class="parish-link" href="kilkee.html" target="_blank" rel="noopener noreferrer">Kilkee (Kilfearagh)</a></li><li class="parish-item" data-name="killimer and knockerra"><a class="parish-link" href="killimer.html" target="_blank" rel="noopener noreferrer">Killimer and Knockerra</a></li><li class="parish-item" data-name="kilmaley inch &amp; connolly"><a class="parish-link" href="kilmaley.html" target="_blank" rel="noopener noreferrer">Kilmaley Inch &amp; Connolly</a></li><li class="parish-item" data-name="kilrush"><a class="parish-link" href="kilrushparish.html" target="_blank" rel="noopener noreferrer">Kilrush</a></li><li class="parish-item" data-name="lorrha and dorrha"><a class="parish-link" href="lorrha.html" target="_blank" rel="noopener noreferrer">Lorrha and Dorrha</a></li><li class="parish-item" data-name="miltown malbay (kilfarboy)"><a class="parish-link" href="miltownmalbay.html" target="_blank" rel="noopener noreferrer">Miltown Malbay (Kilfarboy)</a></li><li class="parish-item" data-name="mullagh (kilmurry-ibrickane)"><a class="parish-link" href="mullagh.html" target="_blank" rel="noopener noreferrer">Mullagh (Kilmurry-Ibrickane)</a></li><li class="parish-item" data-name="nenagh"><a class="parish-link" href="nenagh.html" target="_blank" rel="noopener noreferrer">Nenagh</a></li><li class="parish-item" data-name="ogonnelloe"><a class="parish-link" href="ogonnelloe.html" target="_blank" rel="noopener noreferrer">Ogonnelloe</a></li><li class="parish-item" data-name="quin &amp; clooney"><a class="parish-link" href="quin.html" target="_blank" rel="noopener noreferrer">Quin &amp; Clooney</a></li><li class="parish-item" data-name="roscrea (includes bournea and kyle &amp; knock)"><a class="parish-link" href="roscrea.html" target="_blank" rel="noopener noreferrer">Roscrea (includes Bournea and Kyle &amp; Knock)</a></li><li class="parish-item" data-name="scariff and moynoe"><a class="parish-link" href="scariff.html" target="_blank" rel="noopener noreferrer">Scariff and Moynoe</a></li></ul>
     </section>
   </div>
   <footer class="pp-footer"><div class="footer-inner"><span>© 2026 Parish Press</span><a class="pp-credits-link" href="/credits/">Photo credits</a></div></footer>

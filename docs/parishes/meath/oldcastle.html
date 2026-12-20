@@ -29,7 +29,7 @@
     }
     .diocese-label {
       margin: 0 0 8px;
-      color: #14524f;
+      color: #166678;
       font-size: 0.8rem;
       letter-spacing: 0.14em;
       text-transform: uppercase;
@@ -37,7 +37,7 @@
     }
     h1 {
       margin: 0 0 8px;
-      color: #14524f;
+      color: #166678;
       font-family: Georgia, "Times New Roman", serif;
       font-size: clamp(1.55rem, 3.2vw, 2.15rem);
       font-weight: 700;
@@ -46,6 +46,44 @@
       line-height: 1.25;
     }
     .meta { color: #6b7280; font-size: 0.92rem; margin-bottom: 10px; }
+    /* Hero photo behind the page title (diocese cathedral or parish church). */
+    html, body { overflow-x: hidden; }
+    .page:has(> .header.has-hero) { padding-top: 0; }
+    .header.has-hero > a.back-link {
+      position: absolute; top: 14px; left: 18px; z-index: 1; margin: 0;
+      color: #fff; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+    }
+    .header.has-hero {
+      margin-left: calc(50% - 50vw);
+      margin-right: calc(50% - 50vw);
+      position: relative;
+      overflow: hidden;
+      border: 0;
+      background-color: #166678;
+      background-size: cover;
+      background-repeat: no-repeat;
+      padding: clamp(70px, 14vw, 150px) 20px 22px;
+      color: #fff;
+    }
+    .header.has-hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(8, 38, 36, 0.30) 0%, rgba(8, 38, 36, 0.62) 45%, rgba(8, 38, 36, 0.86) 100%);
+    }
+    .header.has-hero > * { position: relative; }
+    .header.has-hero .diocese-label { color: #cfe8e6; }
+    .header.has-hero h1 { color: #fff; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45); }
+    .header.has-hero .meta { color: #dcecea; }
+    .header.has-hero .stale-note { color: #ffd89a; }
+    .header.has-hero .download-link-top {
+      background: #fff;
+      color: #166678;
+      padding: 8px 18px;
+      border-radius: 4px;
+    }
+    .hero-text { color: #eef8f7; font-size: 1.05rem; margin: 0 auto 10px; max-width: 40rem; }
+    .hero-credit { color: #6b7686; font-size: 0.72rem; text-align: center; max-width: 960px; margin: 8px auto 22px; padding: 0 18px; }
     .stale-note {
       color: #7a3b00;
       font-size: 1rem;
@@ -113,7 +151,7 @@
       flex: 0 0 auto;
       margin-left: 8px;
       padding: 8px 14px;
-      background: #14524f;
+      background: #166678;
       color: #fff;
       font-weight: 700;
       font-size: 0.95rem;
@@ -122,7 +160,7 @@
       border-radius: 6px;
       white-space: nowrap;
     }
-    .ocr-open-text:hover { background: #0e3b39; color: #fff; }
+    .ocr-open-text:hover { background: #11525f; color: #fff; }
     .pdf-wait-note {
       display: none;
       margin: 0 0 10px;
@@ -185,13 +223,19 @@
       justify-content: flex-start;
       gap: 8px;
       padding: 8px 10px;
-      background: #14524f;
+      background: #166678;
       color: #fff;
       flex: 0 0 auto;
     }
-    .pdf-inpage-backup { display: flex; gap: 8px; flex-wrap: wrap; }
-    .pdf-inpage-backup a { color: #fff; font-weight: 700; font-size: 0.85rem; }
-    .pdf-inpage-status { padding: 10px 12px; background: #1f3d3c; color: #d8f0ee; font-size: 0.9rem; }
+    /* Open PDF (left) / Download (right) buttons; same rules as the
+       pp-pdf-toolbar-style block that pdf-inpage-viewer.js injects. */
+    .pdf-inpage-toolbar .pdf-inpage-backup{display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:8px;width:100%}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-width:44px;min-height:44px;padding:8px 18px;background:#166678;color:#fff;border:2px solid #fff;border-radius:8px;font-weight:700;font-size:1rem;line-height:1.2;text-decoration:none;white-space:nowrap;cursor:pointer}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab:hover,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download:hover{background:#fff;color:#166678}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab:focus-visible,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download:focus-visible{outline:3px solid #ffd89a;outline-offset:2px}
+    .pdf-inpage-status { padding: 10px 12px; background: #166678; color: #fff; font-size: 0.9rem; }
+    html body .pdf-inpage-viewer .pdf-inpage-status{background:#166678;color:#fff;border-top:1px solid rgba(255,255,255,.2)}
+    html body .pdf-inpage-viewer .pdf-inpage-status.is-error{background:#ffd89a;color:#3b1f00;border-top-color:#8a5a00}
     .pdf-inpage-pages {
       box-sizing: border-box;
       flex: 0 0 auto;
@@ -336,6 +380,12 @@
       .az-expand { display: none; }
     }
 
+    html body .pdf-frame-wrap,html body .pdf-standalone-shell,html body .pdf-frame-wrap.is-native-pdf,html body .pdf-standalone-shell.is-native-pdf,html body.is-native-pdf .pdf-standalone-shell,html body .pdf-inpage-viewer,html body .pdf-mobile-fallback,html body #panel-pdf.az-expanded .pdf-inpage-viewer{height:auto!important;min-height:0!important;max-height:none!important}
+    html body .pdf-inpage-pages,html body #panel-pdf.az-expanded .pdf-inpage-pages{height:auto!important;min-height:450px!important;max-height:none!important;aspect-ratio:210/305}
+    html body #ocr-panel,html body #panel-ocr.az-expanded #ocr-panel{height:auto!important;min-height:450px!important;max-height:none!important;aspect-ratio:210/297}
+    html body .az-expand{display:none!important}
+    
+
 
     /* Search comes first in the OCR block and reads like the JUMP TO bar, so
        a reader cannot scroll past it looking for "where is the search". */
@@ -355,7 +405,7 @@
       font-weight: 700;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: #14524f;
+      color: #166678;
     }
     .search-input {
       flex: 1 1 auto;
@@ -450,7 +500,7 @@
       transform: none;
     }
     .scroll-top-btn:focus-visible {
-      outline: 3px solid #14524f;
+      outline: 3px solid #166678;
       outline-offset: 2px;
     }
     @media (prefers-reduced-motion: reduce) {
@@ -474,7 +524,7 @@
       font-weight: 700;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: #14524f;
+      color: #166678;
     }
     .az-letter {
       min-width: 30px;
@@ -521,11 +571,11 @@
       color: #5a6a68;
       font-style: italic;
     }
-    .diocese-intro .intro-count { font-weight: 600; color: #14524f; }
+    .diocese-intro .intro-count { font-weight: 600; color: #166678; }
     .diocese-intro h3 {
       margin: 14px 0 8px;
       font-size: 0.92rem;
-      color: #14524f;
+      color: #166678;
     }
     .diocese-intro .intro-stale-note { color: #5a6a68; font-size: 0.9rem; }
     .diocese-intro .intro-names {
@@ -567,7 +617,7 @@
       font-weight: 700;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: #14524f;
+      color: #166678;
     }
     .ocr-zoom-bar button {
       min-width: 34px; height: 30px; border: 1px solid #cfdedd; border-radius: 4px;
@@ -575,7 +625,7 @@
     }
     .ocr-zoom-bar button:hover { background: #1a6b6b; border-color: #1a6b6b; color: #fff; }
     .ocr-zoom-pct {
-      min-width: 3.2rem; text-align: center; font-weight: 700; font-size: 0.9rem; color: #14524f;
+      min-width: 3.2rem; text-align: center; font-weight: 700; font-size: 0.9rem; color: #166678;
     }
     .ocr-zoom-hint { display: none; font-size: 0.75rem; color: #5a6a68; }
     @media (pointer: coarse) { .ocr-zoom-hint { display: inline; margin-left: 6px; } }
@@ -598,7 +648,7 @@
       touch-action: pan-x pan-y pinch-zoom;
     }
     #ocr-panel h1, #ocr-panel h2 {
-      color: #14524f;
+      color: #166678;
       margin: 1.35em 0 0.45em;
       font-weight: 700;
       font-size: 1.22em;
@@ -722,7 +772,7 @@
     #ocr-panel .ocr-parish-masthead {
       margin: 2.1em 0 1.15em;
       padding: 0.85em 0 0.7em;
-      border-top: 3px solid #14524f;
+      border-top: 3px solid #166678;
       border-bottom: 1px solid #c5d0c9;
     }
     #ocr-panel .ocr-parish-masthead:first-child {
@@ -734,7 +784,7 @@
       font-size: 1.45em;
       font-weight: 700;
       letter-spacing: 0.02em;
-      color: #14524f;
+      color: #166678;
       margin: 0 0 0.2em;
       line-height: 1.25;
       border: 0;
@@ -804,7 +854,7 @@
       border: 0;
     }
     .parish-section h2.section-heading {
-      color: #14524f;
+      color: #166678;
       font-size: 1.15rem;
       margin-bottom: 16px;
     }
@@ -853,22 +903,13 @@
     .parish-link:hover { text-decoration: underline; }
     .empty-state { margin: 0 0 12px; color: #6b7280; font-size: 0.95rem; text-align: center; }
 
-    footer {
-      margin-top: 40px;
-      background: #114b4b;
-      color: white;
-      padding: 16px 20px;
-    }
-    .footer-inner {
-      max-width: 960px;
-      margin: 0 auto;
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      font-size: 0.88rem;
-    }
-    .footer-inner a { color: #d8f0ee; font-weight: 600; }
+    
+    footer.pp-footer { margin-top: 40px; background: #166678; color: white; padding: 16px 20px; }
+    footer.pp-footer .footer-inner { max-width: 960px; margin: 0 auto; display: flex; justify-content: flex-start; align-items: baseline; gap: 18px; flex-wrap: wrap; font-size: 0.88rem; }
+    footer.pp-footer .footer-inner a { color: #d8f0ee; font-weight: 600; }
+    footer.pp-footer .footer-inner a.pp-credits-link { font-size: 0.7rem; font-weight: 400; color: #9cc3bf; text-decoration: none; }
+    footer.pp-footer .footer-inner a.pp-credits-link:hover { text-decoration: underline; }
+
 
     @media (max-width: 1024px) {
       /* Harvest + OCR both call this generator — keep both panels here.
@@ -951,25 +992,26 @@
 </head>
 <body>
   <div class="page">
-    <a class="back-link" href="../../dioceses/meath/index.html" target="_blank" rel="noopener noreferrer">← Back to Meath Diocese bulletin</a>
-    <header class="header">
+    
+    <header class="header has-hero" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/3/34/Cathedral_of_Christ_the_King%2C_Mullingar%2C_2019.jpg/1280px-Cathedral_of_Christ_the_King%2C_Mullingar%2C_2019.jpg');background-position:center 35%;">
+      <a class="back-link" href="../../dioceses/meath/index.html">← Back to Meath newsletters</a>
       <p class="diocese-label">MEATH</p>
       <h1>Oldcastle Parish Bulletin</h1>
-      <p class="stale-note">Latest bulletin we have is not from this week</p>
+      <p class="hero-text">Mass times, notices and parish news from Oldcastle.</p>
       
-      <p class="meta">Latest bulletin we have is not from this week.</p>
-      <a class="download-link-top pdf-force-download" href="oldcastle.pdf" download="oldcastle.pdf">Download PDF</a>
+      <p class="meta">Bulletin for Oldcastle. Also in the Meath Diocese newsletters.</p>
+      <a class="download-link-top pdf-force-download" href="oldcastle.pdf" download="oldcastle.pdf">Download (PDF)</a>
     </header>
     
 
     <div class="mobile-jump" aria-label="Mobile bulletin shortcuts">
-      <a class="mobile-jump-btn" href="#panel-ocr">Tap to go to plain text bulletin ↓</a>
+      <a class="mobile-jump-btn" href="#panel-ocr">Tap to read the text version ↓</a>
     </div>
 
-    <h2 class="section-heading">Bulletin — Original PDF Version</h2>
+    <h2 class="section-heading">Original PDF</h2>
     <div id="panel-pdf" class="viewer-block">
       
-      <p class="pdf-wait-note">This collated bulletin is a large file. On a phone it can take a few moments to open. The box above shows how much has downloaded and says “PDF fully loaded” when it is ready.</p>
+      <p class="pdf-wait-note">This PDF is a large file. On a phone it can take a few moments to open. The box above shows how much has downloaded and says “PDF fully loaded” when it is ready.</p>
       <div class="pdf-frame-wrap" id="pdf-frame-wrap">
         <button type="button" class="fullscreen-btn" id="pdf-fullscreen-btn" aria-label="View PDF fullscreen" title="View fullscreen">⛶</button>
         <iframe data-pdf-url="oldcastle.pdf" title="Oldcastle bulletin PDF"></iframe>
@@ -987,13 +1029,13 @@
       </div>
     </div>
 
-    <h2 class="section-heading">Bulletin — OCR Extracted Plain Text</h2>
+    <h2 class="section-heading">Text version</h2>
     <div id="panel-ocr" class="viewer-block">
       <div class="ocr-sticky-chrome">
       <div class="ocr-search-bar">
         <label class="ocr-search-label" for="ocr-search">Search</label>
-        <input id="ocr-search" class="search-input" type="search" placeholder="Search OCR text — a parish, a name, a Mass time" aria-label="Search OCR text" />
-        <button id="clear-search" class="search-clear" type="button" aria-label="Clear OCR search" hidden>×</button>
+        <input id="ocr-search" class="search-input" type="search" placeholder="Search the text — a parish, a name, a Mass time" aria-label="Search the text" />
+        <button id="clear-search" class="search-clear" type="button" aria-label="Clear search" hidden>×</button>
       </div>
       <div class="ocr-search-tools">
         <span id="ocr-match-count" class="match-count">0 matches</span>
@@ -1016,87 +1058,139 @@
       </div>
       <div id="ocr-panel"><header class="ocr-parish-masthead" id="ocr-parish-oldcastle" data-parish-name="Oldcastle"><h2 class="ocr-parish-name">Oldcastle</h2></header>
 <p class="page-label">Page 1</p>
-<p>Slimming World in the Parish Centre every Tuesday at 5.30pm. Contact Barbara <a href="tel:+353857470292" style="color:#1d4ed8;font-weight:600;">085 7470292</a></p>
-<p>Christmas Novena Cards</p>
-<p>are now available from the parish</p>
-<p>office (Wed &amp; Thurs) and from both</p>
-<p>sacristies after all Masses. The</p>
-<p>Novena starts on Wed. the 16th of</p>
-<p>Dec for 9 days. (Pack of 8 for €10)</p>
-<p>Christmas visits to the</p>
-<p>Sick and Housebound</p>
-<p>will take place on</p>
-<p>Wednesday 9th and</p>
-<p>Friday 11th December</p>
-<p>Please let Fr Mark know if you won’t</p>
-<p>be housebound!</p>
-<p>ADVENT</p>
-<p>The Advent wreath has four candles; one is lit each Sunday of the four weeks of Advent.</p>
-<p>Each candle represents a new focus and time of reflection.</p>
-<p>The first week of Advent is the candle of hope.</p>
-<p>Advent Week 1 - Hope Theme: Christ is our hope Action for this week: Do one small thing each day to turn your heart towards hope…. St Vincent De Paul Annual Church Gate collection at all Masses 12th /13th Dec</p>
-<p>Prayer for Vocations</p>
-<p>During this season of Advent, as we prepare to celebrate the birth of Jesus Christ, our Lord and Saviour, we pray that the future priests of the diocese will welcome Him wholeheartedly into their lives so that they can bring His loving, healing, and life giving presence to the individuals and communities they will be called to serve in His name.</p>
-<p>Oldcastle Meals on Wheels…. We Would like to extend our heartfelt thanks too all our loyal donors, local businesses &amp; clubs who support meals on wheels annually.</p>
-<p>Every donation, no matter howbig or small, make a real difference and ensures or service continues into the future.</p>
-<p>Thanks also to our volun- teers, who give their time, energy and dedication weekly.</p>
-<p>We are always delighted to welcome new volunteers and help make a difference in our community.</p>
-<p>Commitment Ceremony in preparation for Confirmation will take place for all candidates at the 7pm Vigil on Sat Dec 5th in Oldcastle Church Enrolment Ceremony for First Communion will take place on</p>
-<p>Sun 6th Dec at the 10am Mass in Moylagh and the 11.30am Mass in Oldcastle.</p>
-<p>Please return any remaining Confirmation &amp; First Holy Communion Registration forms to the Parish Office by the end of this week.</p>
-<p>Would you like to become part of our Parish Ministry?</p>
-<p>Nominations are sought for Special Ministers of Holy Communion and Reader of God’s Word.</p>
-<p>Write their name and phone number down and put it in the basket or the parochial house letterbox and let Fr Mark do the rest!</p>
-<p>Thank you. Also, new members are being sought to join our fabulous choir - please share your voice with us!</p>
-<p>Lectors for Nov/Dec 2026 Oldcastle Moylagh</p>
-<p>Sat 28th: Imelda Cathy</p>
-<p>Sun 29th: Ann Marie Eileen</p>
-<p>Sat 5th: Josephine Gerry</p>
-<p>Sun 6th: Gretta Mairead &amp; Laura Special Ministers for Dec 2026 Oldcastle Moylagh Sat: Sinead H, Connie, Fidelma Ann Marie &amp; Nora Sun: Rose, Mary, Kay, Brigid McElaine &amp; Teresa Mass intentions for the week ahead… (28th Nov - 6th 5.45pm Barney &amp; Christine Grall &amp; their daughter Yvonne.</p>
-<p>Sat 7.00pm Annual Mass for all who have died in the last year</p>
-<p>Sun 10.00am Annual Mass for all who have died in the last year</p>
-<p>Sun 11.30am Breda &amp; Patrick Stewart. Patrick &amp; Mary Halpin, Sally, John &amp; Barbara Reilly.</p>
-<p>Decd volunteers of O.C. Meals on Wheels.</p>
-<p>Ellen, Michael &amp; Philip McHugh, grandsons Michael &amp; John.</p>
-<p>Mon 10.00am Thomas &amp; Nancy McNally</p>
-<p>Tues 10.00am Niall Fitzsimons.</p>
-<p>Wed 10.00am Special Intention.</p>
-<p>Fri 10.00am First Friday - List of the Dead</p>
-<p>Sat 5.45pm Margaret &amp; Michael Martin &amp; family</p>
-<p>Sat 7.00pm Tom Michael &amp; Rose Carroll. Thomas Hughes. Liam Lynch. Dec Lynch family Newcastle</p>
-<p>Sun 10.00am Patrick Briody. John, Joseph &amp; Eileen Hanlon &amp; fam. John Flood, also Terry Brendan &amp; Bernadette.</p>
-<p>Sun 11.30am Patrick Wade-1st Anniv. Mona O’Reilly-1st Anniv. Owen Smith. Nancy Halpin, her brother Joe &amp; decd Halpin &amp; Brady fam.</p>
-<p>Please pray for…. Sean Gaffney, Ballinvalley whose funeral took place on Thursday Teresa (Tess) Maher (nee Brady) formerly of Stonefield. Funeral</p>
-<p>Mon 30th Holy Trinity Church, New York We give them back to you O Lord, who first gave them to us; and as you did not lose them in the giving so we do not lose them in the return.</p>
-<p>Not as the world gives do you give O Lord.</p>
-<p>For what is yours is ours also, if we belong to you.</p>
-<p>Life is unending because love is undying and the boundaries of this life are but an horizon and an horizon is but the limit of our vision.</p>
-<p>Lift us up, strong Son of God, that we may see further.</p>
-<p>Strengthen our faith that we may see beyond the horizon.</p>
-<p>And while you prepare a place for us as you have promised, prepare us also for that happy place; that where you are we may be also, with those we have loved, forever.</p>
-<p>THE PARISH OF OLDCASTLE</p>
+<p>Christmas Schedule 2026</p>
+<p>Confessions are available after All Masses</p>
+<hr>
+<p>Traditional Penance Service with visiting clergy:</p>
+<p>Tuesday 22nd of December at 7pm</p>
+<p>Christmas Eve:</p>
+<p>5pm and 8pm in Oldcastle (preceded by Carols from 7.30pm)</p>
+<p>6pm in Moylagh</p>
+<p>Christmas Day:</p>
+<p>10am in Moylagh and 11.30am in Oldcastle</p>
+<p>Parish Christmas Novena</p>
+<p>Cards are still available from</p>
+<p>the sacristies.</p>
+<p>(Pack of 8 cards for €10)</p>
+<p>ADVENT WEEK 4</p>
+<p>As this final Sunday of Advent, we light the candle of LOVE.</p>
+<p>Theme: “Love Draws Near”</p>
+<p>We stand with Mary and Joseph, waiting for Christ to be born among</p>
+<p>us. God’s love draws close to our parish, our homes, and our hearts.</p>
+<p>Feel free to try a few of these over the coming week…</p>
+<p>In these last days before Christmas, I invite you to draw close to the</p>
+<p>Holy Family in your own home. This could be:</p>
+<p>Prayer at the Crib or Image:</p>
+<p>If there’s a crib, gather there; if not, use a cross, candle, or holy picture. Say: “Jesus,</p>
+<p>Mary and Joseph, bless our home. Stay with us and help us to love one another.”</p>
+<p>Name and Pray for Loved Ones:</p>
+<p>Write a short list of people you want to place near the crib this Christmas (family,</p>
+<p>friends, someone away from home, someone struggling) and pray one Our Father for</p>
+<p>them.</p>
+<p>One Concrete Act of Love:</p>
+<p>Each person chooses one deliberate act of love this week: visiting or phoning someone</p>
+<p>lonely, helping a neighbour or making peace in the family.</p>
+<p>Lectors for Dec 2026</p>
+<p>Oldcastle</p>
+<p>Moylagh</p>
+<p>Sat 19th:</p>
+<p>Josephine</p>
+<p>Lisa</p>
+<p>Sun 20th:</p>
+<p>Gretta</p>
+<p>Dearbhaile</p>
+<p>Wed 24th 5pm</p>
+<p>Mary</p>
+<p>(6pm) Gerry</p>
+<p>Wed 24th 8pm</p>
+<p>Josephine</p>
+<p>Thurs 25th</p>
+<p>Gretta &amp; Ann</p>
+<p>Mairead &amp; Laura</p>
+<p>Sat 26th:</p>
+<p>Mary</p>
+<p>Cathy</p>
+<p>Sun 27th:</p>
+<p>Ann</p>
+<p>Siobhan</p>
+<p>Special Ministers for Dec 2026</p>
+<p>Oldcastle</p>
+<p>Moylagh</p>
+<p>Sat: Sinead H, Connie, Fidelma</p>
+<p>Ann Marie &amp; Nora</p>
+<p>Sun: Rose, Mary, Kay, Brigid Mc</p>
+<p>Elaine &amp; Teresa</p>
+<p>Mass intentions for the week ahead… (19th - 27th Dec)</p>
+<p>Sat</p>
+<p>5.45pm</p>
+<p>Teresa Victory - MM Peter &amp; Mary Gilsenan &amp; decd fam, Irene Grall</p>
+<p>Eugene &amp; Olive O’Growney also, Olivia, Rory &amp; grandson Mark.</p>
+<p>Sat</p>
+<p>7.00pm Novena Mass. Kay Smith.</p>
+<p>Sun 10.00am</p>
+<p>Novena Mass</p>
+<p>Sun</p>
+<p>11.30am</p>
+<p>Peter Hennessey Jnr. Jim McLaverty.</p>
+<p>Therese, Nancy &amp; Finbar McGowan</p>
+<p>Mon 10.00am</p>
+<p>Novena Mass</p>
+<p>Tues 10.00am</p>
+<p>Novena Mass</p>
+<p>7.00pm</p>
+<p>Penitential Service with visiting priests</p>
+<p>Wed 10.00am</p>
+<p>Novena Mass</p>
+<p>Christmas Eve</p>
+<p>5pm Mass in Oldcastle</p>
+<p>6pm Mass in Moylagh</p>
+<p>8pm Mass in Oldcastle (Preceded by Carols at 7.30pm)</p>
+<p>Christmas Day</p>
+<p>10am in Moylagh</p>
+<p>11.30am in Oldcastle</p>
+<p>St Stephen’s Day</p>
+<p>11am in Oldcastle</p>
+<p>Sat</p>
+<p>5.45pm</p>
+<p>Mass</p>
+<p>Sat</p>
+<p>7.00pm Sean Gaffney - MM Eugene Cadden. Margaret &amp; John Fitzsimons Snow</p>
+<p>also Michael, John &amp; grandchildren.</p>
+<p>Sun 10.00am</p>
+<p>Missa Pro Populo</p>
+<p>Sun</p>
+<p>11.30am</p>
+<p>Michael Lee-1st Anniv. Garda Seán Rawle, parents &amp; decd family.</p>
+<p>Tom &amp; Mary Brady &amp; decd Brady &amp; Reilly family.</p>
+<p>the PARISHOFOLDCASTLE</p>
 <p>Saints Brigid &amp; Oliver’s Church, Oldcastle</p>
 <p>Saint Mary’s Church, Moylagh</p>
 <p><a href="mailto:oldcastleparish@gmail.com" target="_blank" rel="noopener noreferrer">oldcastleparish@gmail.com</a> /</p>
-<p>First Sunday of Advent Oldcastle <a href="https://www.dioceseofmeath.ie/map-of-parishes" target="_blank" rel="noopener noreferrer">https://www.dioceseofmeath.ie/map-of-parishes</a></p></div>
-      <div class="note-box">Note: The plain text OCR version is auto-generated and may contain errors so it is always best to double-check with the original PDF.</div>
+<p>Adoration of the Most</p>
+<p>Blessed Sacrament</p>
+<p>Mon, Tues &amp; Wed</p>
+<p>10.30am - 12.30pm</p>
+<p>The Parish</p>
+<p>Office is</p>
+<p>now closed</p>
+<p>and will</p>
+<p>re-open on</p>
+<p>Wednesday</p>
+<p>6th January</p>
+<p>We pray that our diocesan seminarians &amp; the men</p>
+<p>considering a vocation will echo Mary&#x27;s &quot;Yes&quot; to the</p>
+<p>Lord&#x27;s call to them to serve the Church as priests.</p>
+<p>Oldcastle</p></div>
+      <div class="note-box">Note: The text version is made automatically from the PDF and may contain errors, so please check the original PDF.</div>
     </div>
 
     <section class="parish-section">
       <h2 class="section-heading">Other MEATH Parishes</h2>
       <input id="parish-filter" class="parish-filter" type="search" placeholder="Filter parishes..." aria-label="Filter parishes" />
-      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="ashbourne-donaghmore"><a class="parish-link" href="ashbourne.html" target="_blank" rel="noopener noreferrer">Ashbourne-Donaghmore</a></li><li class="parish-item" data-name="athboy"><a class="parish-link" href="athboy.html" target="_blank" rel="noopener noreferrer">Athboy</a></li><li class="parish-item" data-name="ballivor"><a class="parish-link" href="ballivor.html" target="_blank" rel="noopener noreferrer">Ballivor</a></li><li class="parish-item" data-name="beauparc"><a class="parish-link" href="beauparc.html" target="_blank" rel="noopener noreferrer">Beauparc</a></li><li class="parish-item" data-name="bohermeen"><a class="parish-link" href="bohermeen.html" target="_blank" rel="noopener noreferrer">Bohermeen</a></li><li class="parish-item" data-name="castletown-geoghegan"><a class="parish-link" href="castletowngeoghegan.html" target="_blank" rel="noopener noreferrer">Castletown-Geoghegan</a></li><li class="parish-item" data-name="clara"><a class="parish-link" href="clara.html" target="_blank" rel="noopener noreferrer">Clara</a></li><li class="parish-item" data-name="clonmellon"><a class="parish-link" href="clonmellon.html" target="_blank" rel="noopener noreferrer">Clonmellon</a></li><li class="parish-item" data-name="curraha"><a class="parish-link" href="curraha.html" target="_blank" rel="noopener noreferrer">Curraha</a></li><li class="parish-item" data-name="donore"><a class="parish-link" href="donore.html" target="_blank" rel="noopener noreferrer">Donore</a></li><li class="parish-item" data-name="drogheda (st mary&#x27;s)"><a class="parish-link" href="stmarysdrogheda.html" target="_blank" rel="noopener noreferrer">Drogheda (St Mary&#x27;s)</a></li><li class="parish-item" data-name="drumconrath"><a class="parish-link" href="drumconrath.html" target="_blank" rel="noopener noreferrer">Drumconrath</a></li><li class="parish-item" data-name="duleek"><a class="parish-link" href="duleek.html" target="_blank" rel="noopener noreferrer">Duleek</a></li><li class="parish-item" data-name="dunshaughlin &amp; culmullen"><a class="parish-link" href="dunshaughlin.html" target="_blank" rel="noopener noreferrer">Dunshaughlin &amp; Culmullen</a></li><li class="parish-item" data-name="johnstown"><a class="parish-link" href="johnstown.html" target="_blank" rel="noopener noreferrer">Johnstown</a></li><li class="parish-item" data-name="kells"><a class="parish-link" href="kells.html" target="_blank" rel="noopener noreferrer">Kells</a></li><li class="parish-item" data-name="kilcloon"><a class="parish-link" href="kilcloon.html" target="_blank" rel="noopener noreferrer">Kilcloon</a></li><li class="parish-item" data-name="killina"><a class="parish-link" href="killina.html" target="_blank" rel="noopener noreferrer">Killina</a></li><li class="parish-item" data-name="kilskyre"><a class="parish-link" href="kilskyre.html" target="_blank" rel="noopener noreferrer">Kilskyre</a></li><li class="parish-item" data-name="kingscourt-corlea-muff"><a class="parish-link" href="kingscourt.html" target="_blank" rel="noopener noreferrer">Kingscourt-Corlea-Muff</a></li><li class="parish-item" data-name="mullingar (cathedral of christ the king)"><a class="parish-link" href="mullingar.html" target="_blank" rel="noopener noreferrer">Mullingar (Cathedral of Christ the King)</a></li><li class="parish-item" data-name="navan (st mary&#x27;s)"><a class="parish-link" href="navan.html" target="_blank" rel="noopener noreferrer">Navan (St Mary&#x27;s)</a></li><li class="parish-item" data-name="trim &amp; boardsmill"><a class="parish-link" href="trim.html" target="_blank" rel="noopener noreferrer">Trim &amp; Boardsmill</a></li><li class="parish-item" data-name="tullamore - durrow"><a class="parish-link" href="tullamore.html" target="_blank" rel="noopener noreferrer">Tullamore - Durrow</a></li></ul>
+      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="athboy"><a class="parish-link" href="athboy.html" target="_blank" rel="noopener noreferrer">Athboy</a></li><li class="parish-item" data-name="ballivor"><a class="parish-link" href="ballivor.html" target="_blank" rel="noopener noreferrer">Ballivor</a></li><li class="parish-item" data-name="beauparc"><a class="parish-link" href="beauparc.html" target="_blank" rel="noopener noreferrer">Beauparc</a></li><li class="parish-item" data-name="bohermeen"><a class="parish-link" href="bohermeen.html" target="_blank" rel="noopener noreferrer">Bohermeen</a></li><li class="parish-item" data-name="castlepollard"><a class="parish-link" href="castlepollard.html" target="_blank" rel="noopener noreferrer">Castlepollard</a></li><li class="parish-item" data-name="castletown-geoghegan"><a class="parish-link" href="castletowngeoghegan.html" target="_blank" rel="noopener noreferrer">Castletown-Geoghegan</a></li><li class="parish-item" data-name="curraha"><a class="parish-link" href="curraha.html" target="_blank" rel="noopener noreferrer">Curraha</a></li><li class="parish-item" data-name="donore"><a class="parish-link" href="donore.html" target="_blank" rel="noopener noreferrer">Donore</a></li><li class="parish-item" data-name="drogheda (st mary&#x27;s)"><a class="parish-link" href="stmarysdrogheda.html" target="_blank" rel="noopener noreferrer">Drogheda (St Mary&#x27;s)</a></li><li class="parish-item" data-name="duleek"><a class="parish-link" href="duleek.html" target="_blank" rel="noopener noreferrer">Duleek</a></li><li class="parish-item" data-name="dunshaughlin &amp; culmullen"><a class="parish-link" href="dunshaughlin.html" target="_blank" rel="noopener noreferrer">Dunshaughlin &amp; Culmullen</a></li><li class="parish-item" data-name="johnstown"><a class="parish-link" href="johnstown.html" target="_blank" rel="noopener noreferrer">Johnstown</a></li><li class="parish-item" data-name="kells"><a class="parish-link" href="kells.html" target="_blank" rel="noopener noreferrer">Kells</a></li><li class="parish-item" data-name="kilbeggan"><a class="parish-link" href="kilbeggan.html" target="_blank" rel="noopener noreferrer">Kilbeggan</a></li><li class="parish-item" data-name="killina"><a class="parish-link" href="killina.html" target="_blank" rel="noopener noreferrer">Killina</a></li><li class="parish-item" data-name="moynalvey"><a class="parish-link" href="moynalvey.html" target="_blank" rel="noopener noreferrer">Moynalvey</a></li><li class="parish-item" data-name="navan (st mary&#x27;s)"><a class="parish-link" href="navan.html" target="_blank" rel="noopener noreferrer">Navan (St Mary&#x27;s)</a></li><li class="parish-item" data-name="trim &amp; boardsmill"><a class="parish-link" href="trim.html" target="_blank" rel="noopener noreferrer">Trim &amp; Boardsmill</a></li><li class="parish-item" data-name="tullamore - durrow"><a class="parish-link" href="tullamore.html" target="_blank" rel="noopener noreferrer">Tullamore - Durrow</a></li></ul>
     </section>
   </div>
-  <footer>
-    <div class="footer-inner">
-      <span>© 2026 Parish Press</span>
-      <div style="display:flex;gap:14px;flex-wrap:wrap;">
-        <a href="https://github.com/Frankytyrone/parish_harvester" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="https://buymeacoffee.com/frankytyrone" target="_blank" rel="noopener noreferrer">Donate</a>
-      </div>
-    </div>
-  </footer>
+  <footer class="pp-footer"><div class="footer-inner"><span>© 2026 Parish Press</span><a class="pp-credits-link" href="/credits/">Photo credits</a></div></footer>
 
   <script>
     // PDF fullscreen shortcut (the browser's own PDF viewer already
@@ -1647,6 +1741,7 @@
     
   </script>
   <script type="application/json" id="parish-page-index">{}</script>
+  <p class="hero-credit">Cathedral of Christ the King, Mullingar — Photo: Scaramanga731 / Wikimedia Commons / CC BY-SA 4.0</p>
   <button type="button" class="scroll-top-btn" id="scroll-top-btn" aria-label="Back to top">↑</button>
 </body>
 </html>

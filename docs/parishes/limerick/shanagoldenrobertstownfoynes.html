@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5" />
-  <title>Shanagolden - Robertstown - Foynes Bulletin — 13/12/2026</title>
+  <title>Shanagolden - Robertstown - Foynes Bulletin — 20/12/2026</title>
   <link rel="icon" type="image/png" href="/favicon.png" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   
@@ -227,9 +227,15 @@
       color: #fff;
       flex: 0 0 auto;
     }
-    .pdf-inpage-backup { display: flex; gap: 8px; flex-wrap: wrap; }
-    .pdf-inpage-backup a { color: #fff; font-weight: 700; font-size: 0.85rem; }
-    .pdf-inpage-status { padding: 10px 12px; background: #1f3d3c; color: #d8f0ee; font-size: 0.9rem; }
+    /* Open PDF (left) / Download (right) buttons; same rules as the
+       pp-pdf-toolbar-style block that pdf-inpage-viewer.js injects. */
+    .pdf-inpage-toolbar .pdf-inpage-backup{display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:8px;width:100%}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-width:44px;min-height:44px;padding:8px 18px;background:#166678;color:#fff;border:2px solid #fff;border-radius:8px;font-weight:700;font-size:1rem;line-height:1.2;text-decoration:none;white-space:nowrap;cursor:pointer}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab:hover,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download:hover{background:#fff;color:#166678}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab:focus-visible,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download:focus-visible{outline:3px solid #ffd89a;outline-offset:2px}
+    .pdf-inpage-status { padding: 10px 12px; background: #166678; color: #fff; font-size: 0.9rem; }
+    html body .pdf-inpage-viewer .pdf-inpage-status{background:#166678;color:#fff;border-top:1px solid rgba(255,255,255,.2)}
+    html body .pdf-inpage-viewer .pdf-inpage-status.is-error{background:#ffd89a;color:#3b1f00;border-top-color:#8a5a00}
     .pdf-inpage-pages {
       box-sizing: border-box;
       flex: 0 0 auto;
@@ -988,12 +994,12 @@
   <div class="page">
     
     <header class="header has-hero" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/Limerick_-_St_Johns_Cathedral_-_20240120031001.jpg/1280px-Limerick_-_St_Johns_Cathedral_-_20240120031001.jpg');background-position:center 30%;">
-      <a class="back-link" href="../../dioceses/limerick/index.html" target="_blank" rel="noopener noreferrer">← Back to Limerick newsletters</a>
+      <a class="back-link" href="../../dioceses/limerick/index.html">← Back to Limerick newsletters</a>
       <p class="diocese-label">LIMERICK</p>
       <h1>Shanagolden - Robertstown - Foynes Parish Bulletin</h1>
       <p class="hero-text">Mass times, notices and parish news from Shanagolden - Robertstown - Foynes.</p>
       
-      <p class="meta">This week&#x27;s bulletin for Shanagolden - Robertstown - Foynes — 13/12/2026. Also in the Limerick Diocese newsletters.</p>
+      <p class="meta">This week&#x27;s bulletin for Shanagolden - Robertstown - Foynes — 20/12/2026. Also in the Limerick Diocese newsletters.</p>
       <a class="download-link-top pdf-force-download" href="shanagoldenrobertstownfoynes.pdf" download="shanagoldenrobertstownfoynes.pdf">Download (PDF)</a>
     </header>
     
@@ -1050,23 +1056,22 @@
         </div>
         <a class="ocr-open-text" href="shanagoldenrobertstownfoynes-ocr.html" target="_blank" rel="noopener noreferrer">Open text in new tab</a>
       </div>
-      <div id="ocr-panel"><header class="ocr-parish-masthead" id="ocr-parish-shanagolden-robertstown-foynes" data-parish-name="Shanagolden - Robertstown - Foynes"><h2 class="ocr-parish-name">Shanagolden - Robertstown - Foynes</h2><p class="ocr-parish-date">13/12/2026</p></header>
+      <div id="ocr-panel"><header class="ocr-parish-masthead" id="ocr-parish-shanagolden-robertstown-foynes" data-parish-name="Shanagolden - Robertstown - Foynes"><h2 class="ocr-parish-name">Shanagolden - Robertstown - Foynes</h2><p class="ocr-parish-date">20/12/2026</p></header>
 <p class="page-label">Page 1</p>
 <p>Shannon West Pastoral Unit comprising of the parishes of</p>
 <p>Coolcappa/Kilcolman, Shanagolden/Foynes/Robertstown, Loughill/Ballyhahill &amp; Glin</p>
 <p>Shannon West, Foynes, Co. Limerick. V94 V8N6</p>
 <p>Contact Number: <a href="tel:+3536965561" style="color:#1d4ed8;font-weight:600;">069-65561</a></p>
-<p>Secretary:</p>
-<p>Ann Dore</p>
+<p>Secretary: Ann Dore</p>
 <p>E-mail address: <a href="mailto:info@shannonwestchurches.ie" target="_blank" rel="noopener noreferrer">info@shannonwestchurches.ie</a></p>
 <p>Pastoral Area Website: shannonwestchurches.ie</p>
 <p>Office Hours: Wednesday, Thursday,</p>
 <p>Friday 9-5pm (Lunch 1-2pm) FB: Shannon West Pastoral Area</p>
 <p>Clergy Details</p>
-<p>Fr. Francesco Okonkwo</p>
-<p><a href="tel:+353877151260" style="color:#1d4ed8;font-weight:600;">087-715 1260</a>.</p>
 <p>Fr. Liam Enright</p>
 <p><a href="tel:+353877415603" style="color:#1d4ed8;font-weight:600;">087-741 5603</a></p>
+<p>Fr. Francesco Okonkwo</p>
+<p><a href="tel:+353877151260" style="color:#1d4ed8;font-weight:600;">087-715 1260</a>.</p>
 <p>Baptisms:</p>
 <p>Baptism Booking to be done through the Pastoral Office only on</p>
 <p><a href="tel:+3536965561" style="color:#1d4ed8;font-weight:600;">069-65561</a> for all churches. Booking to be done 2 months in</p>
@@ -1084,14 +1089,11 @@
 <p>to arrange a recording BEFORE the funeral day.</p>
 <p>Booking of Masses: If you wish to book a Mass please book it</p>
 <p>where the Mass is to be celebrated.</p>
-<p>If you have any notices, you would like included in the weekly</p>
-<p>newsletter, please email <a href="mailto:info@shannonwestchurches.ie" target="_blank" rel="noopener noreferrer">info@shannonwestchurches.ie</a> before</p>
-<p>3pm on Thursdays’. Please limit notices to 3/4 lines as space</p>
-<p>is very tight and we try to fit as much info as we can of</p>
-<p>interest to our parishioners.</p>
-<p>Keeping everybody in the loop is very important.</p>
-<p>If you would like a copy of your donation history, please ring</p>
-<p>Ann in the office on <a href="tel:+3536965561" style="color:#1d4ed8;font-weight:600;">069-65561</a>.</p>
+<p>Pastoral Office will be open on Tuesday next</p>
+<p>22nd Dec 2026 only.</p>
+<p>It will reopen on January 7th at 9am.</p>
+<p>Details of all our Masses up to Jan 12th are available</p>
+<p>on our website</p>
 <p>Adoration Times:</p>
 <p>Shanagolden</p>
 <p>Monday 10-11am.</p>
@@ -1136,19 +1138,6 @@
 <p>Catherine Fennessy <a href="tel:+353879079816" style="color:#1d4ed8;font-weight:600;">087-907 9816</a></p>
 <h3 class="b-head">Mass Schedule</h3>
 <p>Ballyhahill-Church of the Visitation.</p>
-<p>Sun 13th:</p>
-<p>Paddy Brosnahan, A/V.</p>
-<p>9.30am</p>
-<p>Michael Woulfe, A/V.</p>
-<p>Eileen &amp; Denis O’Farrell, Tenekilla, A/V.</p>
-<p>Michael Guiry, Finnoe, A/V.</p>
-<p>Gene Luka, A/V &amp; O’Connor &amp; Madigan</p>
-<p>families.</p>
-<p>Eileen Scanlon, The Village, &amp; remembering</p>
-<p>Margaret Stanley, Mohernagh.</p>
-<p>Tues 15th:</p>
-<p>Reconciliation Service for Christmas</p>
-<p>7.30pm</p>
 <p>Sun 20th:</p>
 <p>Thomas Hynes, 30th A/V, Mohernagh.</p>
 <p>9.30am</p>
@@ -1156,134 +1145,138 @@
 <p>Chrissie O’Brien, The Hill, Ballyhahill &amp;</p>
 <p>remembering her husband Johnny &amp; sons</p>
 <p>Patrick &amp; John.</p>
-<p>Ministries: Sun 20th Dec, 2026 (Ballyhahill Church).</p>
-<p>Reader:</p>
-<p>Peg Prendeville</p>
-<p>Eucharistic: Peggie Scanlon</p>
-<p>Loughill-Church of Our Lady of the Assumption.</p>
-<p>Thur 17th:</p>
-<p>Morning Mass &amp; Adoration</p>
+<p>Thurs 24th:</p>
+<p>Christmas Eve Mass</p>
+<p>5pm</p>
+<p>Sun 27th:</p>
+<p>Margaret &amp; Tim O’Connell, A/V.</p>
 <p>9.30am</p>
-<p>Milford Hospice will hold a collection on Dec 13th in Ballyhahill.</p>
-<p>Please support this worthy cause.</p>
-<p>AGM of Loughill Community Development takes place at</p>
-<p>Resource Centre Loughill next Wednesday 16th December at</p>
-<p>7.15pm. Anyone interested in maintaining the Village area and</p>
-<p>flowers etc are most welcome. We need new volunteers.</p>
+<p>Rodger &amp; Una O’Sullivan, The Village.</p>
+<p>Ministries: Sun 27th Dec, 2026 (Ballyhahill Church).</p>
+<p>Reader:</p>
+<p>Peggie Scanlon.</p>
+<p>Eucharistic: Marie Wallace.</p>
+<p>Loughill-Church of Our Lady of the Assumption.</p>
+<p>Thur 24th:</p>
+<p>NO MORNING MASS</p>
+<p>Fri 25th:</p>
+<p>Christmas Day Mass</p>
+<p>9.30am</p>
 <h3 class="b-head">Mass Schedule</h3>
 <p>Church of the Immaculate Conception</p>
-<p>Sun 13th: Annie McMahon, Month’s Mind Mass</p>
+<p>Sun 20th: Patrick &amp; Eileen Dalton, Glenagragra, A/V.</p>
 <p>11am</p>
-<p>Nell &amp; Tim Mulvihill, Killeaney &amp; deceased</p>
-<p>family members late of Moyvane &amp; Drumrisk.</p>
-<p>Peg Wallace, Kinard, 2nd A/V.</p>
-<p>Jimmy &amp; Mary Donovan, A/V.</p>
+<p>Tom &amp; Mai Cregan, &amp; remembering their son</p>
+<p>Denis, Kinnard, Glin.</p>
 <p>Michael Culhane &amp; Josephine Childs, A/V.</p>
-<p>Josie &amp; Tommy Sheehy, Turrarree, A/V</p>
-<p>Thomas J. O’Donoghue, Dromreask, 12th A/V.</p>
-<p>Wed 16th: Morning Mass</p>
-<p>10am</p>
-<p>Thurs 17th: Reconciliation Service for Christmas</p>
+<p>Ignatius &amp; Eileen Cadogan, A/V.</p>
+<p>Wed 23rd: John &amp; Annie Fitzgerald, &amp; daughters Kay &amp; Mary. 10</p>
+<p>Thur 24th: Christmas Eve Mass</p>
 <p>7.30pm</p>
-<p>Fri 18th:</p>
-<p>Morning Mass</p>
-<p>10am</p>
-<p>Adoration</p>
-<p>5-9pm</p>
-<p>Sun 20th: Patrick &amp; Eileen Dalton, Glenagragra, A/V</p>
+<p>Fri 25th:</p>
+<p>Christmas Day Mass</p>
 <p>11am</p>
-<p>Tom &amp; Mai Cregan, A/V &amp; remembering their</p>
-<p>son Denis, Kinnard, Glin.</p>
-<p>Ministries: Dec 20th, 2026</p>
+<p>Sun 27th: Catherine Ruddle, Month’s Mind Mass</p>
+<p>11am</p>
+<p>Marian Dore, 3rd A/V.</p>
+<p>Niall Fitzgerald, Killacolla &amp; his mother Josie.</p>
+<p>Maura Reidy, 10th A/V &amp; son Patrick, Sth Mall</p>
+<p>Seamus Flanagan, Camas, Monegea, 17th A/V</p>
+<p>&amp; his mother Lil, 45th A/V.</p>
+<p>Ministries: Dec 27th, 2026</p>
 <p>Reader:</p>
-<p>Margaret Hogan O’Brien/T. McNamara.</p>
+<p>Nodlaig Adams Hogan/G. Fitzgerald.</p>
 <h3 class="b-head">Mass Schedule</h3>
 <p>Foynes-St. Senan’s Church</p>
-<p>Sat 12th:</p>
-<p>Callum Nash, 2nd A/V.</p>
-<p>6pm</p>
-<p>John Sheehy, 5th A/V &amp; remembering his</p>
-<p>wife Eileen.</p>
-<p>Jim Liston &amp; remembering his wife</p>
-<p>Josephine &amp; deceased members of the Liston</p>
-<p>&amp; Leahy families.</p>
-<p>Tues 15th:</p>
-<p>Kathleen Leahy, A/V &amp; deceased family 9.30am</p>
-<p>Members.</p>
-<p>Wed 16th:</p>
-<p>Reconciliation Service for Christmas</p>
-<p>7.30pm</p>
 <p>Sat 19th:</p>
-<p>John &amp; Bridie Fitzgerald, A/V</p>
+<p>John &amp; Bridie Fitzgerald, A/V.</p>
 <p>6pm</p>
 <p>Josie Mulcahy, 4th A/V &amp; remembering her</p>
-<p>Husband Séan.</p>
+<p>husband Séan.</p>
 <p>James Ryan, Snr, A/V &amp; remembering his wife</p>
-<p>Nancy and son Jim Jnr.</p>
-<p>Ministries: Dec 19th, 2026, at 6pm (Foynes)</p>
+<p>Nancy and son James Jnr.</p>
+<p>Tues 22nd:</p>
+<p>Morning Mass &amp; Adoration</p>
+<p>9.30am</p>
+<p>Fri 25th:</p>
+<p>Christmas Day Mass</p>
+<p>11am</p>
+<p>Sat 26th:</p>
+<p>Noel Franklin, 10th A/V &amp; remembering</p>
+<p>6pm</p>
+<p>his daughter Ann.</p>
+<p>Lil Jackson, A/V &amp; remembering her husband</p>
+<p>Stephen and daughters Ann &amp; Carmel, son-in-law</p>
+<p>John &amp; deceased family members.</p>
+<p>Ministries: Dec 26th, 2026, at 6pm (Foynes)</p>
 <p>Reader:</p>
-<p>Tommy Devine Clifford/S. McDaid.</p>
+<p>Sally Pengelly Joan &amp; Sean Diffley.</p>
 <p>Shanagolden: St. Senan’s Church</p>
-<p>Sun 13th:</p>
-<p>Bernie Hanlon, 3rd A/V.</p>
-<p>9.30am</p>
-<p>David Moroney, 4th A/V.</p>
-<p>James O’Connor, 15th A/V.</p>
-<p>Mary &amp; Neilie Kelly, A/V.</p>
-<p>Mon 14th</p>
-<p>Morning Mass</p>
-<p>9.30am</p>
 <p>Sun 20th:</p>
-<p>Queenie, Mick &amp; Baby Emily Haryes, A/V 9.30am</p>
-<p>Ministries: Sun 20th Dec. 2026, at 9.30am Shanagolden</p>
+<p>Queenie, Mick &amp; Baby Emily Hayes, A/V. 9.30am</p>
+<p>Josephine &amp; Edward Stack, A/V.</p>
+<p>Mick O’Connell, Barrigone, A/V.</p>
+<p>Mick, Patrick &amp; Moss Madigan, A/V.</p>
+<p>Mary Fitzgerald, Shanid, A/V.</p>
+<p>Mon 21st:</p>
+<p>Paddy Renihan, A/V.</p>
+<p>9.30am</p>
+<p>Special Intention</p>
+<p>Thurs 24th:</p>
+<p>Christmas Eve Mass</p>
+<p>7.30pm</p>
+<p>Sun 27th:</p>
+<p>Mary &amp; Noel Hayes, A/V.</p>
+<p>9.30am</p>
+<p>James &amp; Hannah Dillane, A/V.</p>
+<p>Betty &amp; Jack Lenihan, Shanid. A/V.</p>
+<p>Ministries: Sun 27th Dec. 2026, at 9.30am Shanagolden</p>
 <p>Reader:</p>
-<p>Frances O’Sullivan EU:</p>
-<p>Willie Ambrose. .</p>
+<p>Ellen Ambrose. EU:</p>
+<p>Shane Ambrose.</p>
+<p>Robertstown: St. Senan’s Church</p>
+<p>Fri 25th:</p>
+<p>Christmas Day Mass</p>
+<p>9.30am</p>
+<p>The Pro-life Campaign Ireland are very grateful for donations at</p>
+<p>the Shanagolden Church Gate Collection which raised €217.97.</p>
+<p>Words of Wisdom:</p>
+<p>The greatest present you can give someone is your presence!</p>
 <h3 class="b-head">Mass Schedule</h3>
 <p>Coolcappa– St. Kyran’s Church:</p>
-<p>Sat 12th:</p>
-<p>Kieran Scanlan, 10th A/V, his sister Podge 7.30pm</p>
-<p>and brother Denis &amp; their parents.</p>
-<p>Mon 14th:</p>
-<p>Reconciliation Service for Christmas</p>
-<p>7.30pm</p>
-<p>Thurs 17th</p>
-<p>Mass &amp; Adoration</p>
-<p>9.30am</p>
 <p>Sat 19th:</p>
 <p>Catherine (Kitty) Byrnes, 12th A/V.</p>
 <p>7.30pm</p>
 <p>Riddlestown, Rathkeale.</p>
-<p>Peter Stackpoole, A/V.</p>
-<p>Ministries: Sat Dec 19th, 2026 (Coolcappa Church).</p>
+<p>Peter Stackpoole, 8th A/V.</p>
+<p>Thurs 24th:</p>
+<p>NO MORNING MASS</p>
+<p>Fri 25th:</p>
+<p>Christmas Day Mass</p>
+<p>9.30am</p>
+<p>Sat 26th:</p>
+<p>Thomas Woulfe, 22nd A/V, Riddlestown. 7.30pm</p>
+<p>Ministries: Sat 26th Dec 2026 (Coolcappa Church)</p>
 <p>Reader:</p>
-<p>Breda Mulcahy</p>
-<p>Eucharistic: Helen Stack</p>
+<p>Rosemary Hodgson EU:</p>
+<p>Brenda Dowling.</p>
 <p>Kilcolman-St. Colman’s Church:</p>
-<p>Fri 11th:</p>
-<p>Dick &amp; Marie Purcell, Kilcolman, A/V</p>
-<p>7.30pm</p>
 <p>Fri 18th:</p>
-<p>Evening Mass &amp; Adoration</p>
+<p>Mass &amp; Adoration.</p>
 <p>7.30pm</p>
-<p>13th December 2026</p>
-<p>Reconciliation/Confessions for Christmas:</p>
-<p>Mon 14th Dec</p>
-<p>Coolcappa Church</p>
-<p>7.30pm</p>
-<p>Tues 15th Dec</p>
-<p>Ballyhahill Church</p>
-<p>7.30pm</p>
-<p>Wed 16th Dec</p>
-<p>Foynes Church</p>
-<p>7.30pm</p>
-<p>Thurs 17th Dec Glin Church</p>
-<p>7.30pm</p>
+<p>Thurs 24th:</p>
+<p>Christmas Eve Mass.</p>
+<p>5pm</p>
+<p>First Saturday Devotions in Coolcappa Church will take place</p>
+<p>on 9th January at the usual time of 9am.</p>
+<p>20th December 2026</p>
 <p>Grave Wreaths &amp; Door Hangers</p>
 <p>Available locally ring <a href="tel:+3536976256" style="color:#1d4ed8;font-weight:600;">069-76256</a>/<a href="tel:+353862123560" style="color:#1d4ed8;font-weight:600;">086-212 3560</a></p>
 <p>Moira O’Donovan, Kilcolman.</p>
 <p>All proceeds go to charities.</p>
-<p>Christmas Mass Times December 2026</p>
+<p>Christmas Mass</p>
+<p>Times December</p>
+<p>2026</p>
 <p>Dec 24th Christmas Eve Mass – Kilcolman</p>
 <p>5pm</p>
 <p>Christmas Eve Mass – Ballyhahill</p>
@@ -1321,25 +1314,36 @@
 <p>Baskets will be placed at the base of our Christmas Trees to</p>
 <p>facilitate the collection,</p>
 <p>Deadline for giving to the baskets is Monday 21st Dec.</p>
-<p>Christmas Prayer for Children</p>
-<p>Dear God,</p>
-<p>Thank you for all the fun and excitement of Christmas.</p>
-<p>Thank you for the amazing Nativity Story,</p>
-<p>that tells us about the birth of Jesus.</p>
-<p>Thank you for sending us your Son,</p>
-<p>a gift from you into this world.</p>
-<p>As we look at the lights on the tree,</p>
-<p>remind us of the light Jesus brought to this earth.</p>
-<p>When we sing songs and carols,</p>
-<p>remind us of the hope Jesus showed everyone.</p>
-<p>And as we open the gifts and presents,</p>
-<p>remind us that Jesus was the best gift ever.</p>
-<p>Help us to share special times with family and friends this</p>
-<p>Christmas and to share the light, hope and gift of Jesus to the</p>
-<p>whole world. Amen</p>
+<p>Donations to Church Cribs:</p>
 <p>All crib donations from our 8 churches will be shared between</p>
 <p>Redemptorist Food Appeal &amp; Madonna Schools in Sabon Tasha,</p>
-<p>Kaduna, Nigeria &amp; Corlann Foynes, (formally Brothers of Charity)</p>
+<p>Kaduna, Nigeria &amp; Corlann Foynes, (formally Brothers of</p>
+<p>Charity)</p>
+<p>Dear Parishioners and Friends, a sincere thank you to all who help in</p>
+<p>the life of our church throughout the year. Our parishes are alive</p>
+<p>because of your faith, your generosity &amp; your quiet, faithful</p>
+<p>service. We are truly grateful to you all. In particular, we thank:</p>
+<p>Our Sacristans ‘who play an important role in our churches.</p>
+<p>The Pastoral Unit Council and Finance Committees</p>
+<p>Our Building Maintenance Committees</p>
+<p>Our Liturgy Readers and Eucharistic Ministers</p>
+<p>Our teachers and all our schools.</p>
+<p>All who support the church and us.</p>
+<p>Our choirs, who lift our prayer in song.</p>
+<p>Those who are always on call, ready to help in any situation.</p>
+<p>Flower arrangers &amp; church feast preparation teams.</p>
+<p>Those who care for the outside of our churches.</p>
+<p>Our coin collectors and money counters.</p>
+<p>Those who put up the cribs and Christmas trees, inside and out.</p>
+<p>Those who organise and help with our events</p>
+<p>Our family box distributors.</p>
+<p>And many more who work quietly in the background.</p>
+<p>Your kindness &amp; commitment make our churches welcoming</p>
+<p>places of prayer and community, &amp; they are a true witness to the</p>
+<p>Gospel. May the joy and peace of Christ born in Bethlehem fill</p>
+<p>your homes and families this Christmas, and may God bless you</p>
+<p>abundantly in the New Year. You are in our prayers.</p>
+<p>With gratitude and every blessing, Fr. Liam and Fr. Francesco.</p>
 <p>Shannon West: Shanagolden, Robertstown, Foynes, Glin, Loughill-Ballyhahill, Coolcappa-Kilcolman</p></div>
       <div class="note-box">Note: The text version is made automatically from the PDF and may contain errors, so please check the original PDF.</div>
     </div>
@@ -1347,7 +1351,7 @@
     <section class="parish-section">
       <h2 class="section-heading">Other LIMERICK Parishes</h2>
       <input id="parish-filter" class="parish-filter" type="search" placeholder="Filter parishes..." aria-label="Filter parishes" />
-      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="adare"><a class="parish-link" href="adare.html" target="_blank" rel="noopener noreferrer">Adare</a></li><li class="parish-item" data-name="donaghmore - knockea - roxboro"><a class="parish-link" href="donaghmoreknockearoxboro.html" target="_blank" rel="noopener noreferrer">Donaghmore - Knockea - Roxboro</a></li><li class="parish-item" data-name="monaleen"><a class="parish-link" href="monaleen.html" target="_blank" rel="noopener noreferrer">Monaleen</a></li><li class="parish-item" data-name="our lady of the rosary"><a class="parish-link" href="ourladyoftherosary.html" target="_blank" rel="noopener noreferrer">Our Lady of the Rosary</a></li><li class="parish-item" data-name="st john&#x27;s (cathedral)"><a class="parish-link" href="stjohnscathedral.html" target="_blank" rel="noopener noreferrer">St John&#x27;s (Cathedral)</a></li><li class="parish-item" data-name="st joseph&#x27;s"><a class="parish-link" href="stjosephs.html" target="_blank" rel="noopener noreferrer">St Joseph&#x27;s</a></li><li class="parish-item" data-name="st nicholas"><a class="parish-link" href="stnicholas.html" target="_blank" rel="noopener noreferrer">St Nicholas</a></li></ul>
+      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="adare"><a class="parish-link" href="adare.html" target="_blank" rel="noopener noreferrer">Adare</a></li><li class="parish-item" data-name="ardagh - carrickerry"><a class="parish-link" href="ardaghcarrickerry.html" target="_blank" rel="noopener noreferrer">Ardagh - Carrickerry</a></li><li class="parish-item" data-name="monaleen"><a class="parish-link" href="monaleen.html" target="_blank" rel="noopener noreferrer">Monaleen</a></li><li class="parish-item" data-name="our lady of the rosary"><a class="parish-link" href="ourladyoftherosary.html" target="_blank" rel="noopener noreferrer">Our Lady of the Rosary</a></li><li class="parish-item" data-name="st joseph&#x27;s"><a class="parish-link" href="stjosephs.html" target="_blank" rel="noopener noreferrer">St Joseph&#x27;s</a></li><li class="parish-item" data-name="st nicholas"><a class="parish-link" href="stnicholas.html" target="_blank" rel="noopener noreferrer">St Nicholas</a></li></ul>
     </section>
   </div>
   <footer class="pp-footer"><div class="footer-inner"><span>© 2026 Parish Press</span><a class="pp-credits-link" href="/credits/">Photo credits</a></div></footer>

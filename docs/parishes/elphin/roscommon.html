@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5" />
-  <title>Roscommon Bulletin — 13/12/2026</title>
+  <title>Roscommon Bulletin — 20/12/2026</title>
   <link rel="icon" type="image/png" href="/favicon.png" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   
@@ -227,9 +227,15 @@
       color: #fff;
       flex: 0 0 auto;
     }
-    .pdf-inpage-backup { display: flex; gap: 8px; flex-wrap: wrap; }
-    .pdf-inpage-backup a { color: #fff; font-weight: 700; font-size: 0.85rem; }
-    .pdf-inpage-status { padding: 10px 12px; background: #1f3d3c; color: #d8f0ee; font-size: 0.9rem; }
+    /* Open PDF (left) / Download (right) buttons; same rules as the
+       pp-pdf-toolbar-style block that pdf-inpage-viewer.js injects. */
+    .pdf-inpage-toolbar .pdf-inpage-backup{display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:8px;width:100%}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-width:44px;min-height:44px;padding:8px 18px;background:#166678;color:#fff;border:2px solid #fff;border-radius:8px;font-weight:700;font-size:1rem;line-height:1.2;text-decoration:none;white-space:nowrap;cursor:pointer}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab:hover,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download:hover{background:#fff;color:#166678}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab:focus-visible,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download:focus-visible{outline:3px solid #ffd89a;outline-offset:2px}
+    .pdf-inpage-status { padding: 10px 12px; background: #166678; color: #fff; font-size: 0.9rem; }
+    html body .pdf-inpage-viewer .pdf-inpage-status{background:#166678;color:#fff;border-top:1px solid rgba(255,255,255,.2)}
+    html body .pdf-inpage-viewer .pdf-inpage-status.is-error{background:#ffd89a;color:#3b1f00;border-top-color:#8a5a00}
     .pdf-inpage-pages {
       box-sizing: border-box;
       flex: 0 0 auto;
@@ -988,12 +994,12 @@
   <div class="page">
     
     <header class="header has-hero" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/2/2c/County_Sligo_-_Cathedral_of_the_Immaculate_Conception%2C_Sligo_-_20240616012546.jpg/1280px-County_Sligo_-_Cathedral_of_the_Immaculate_Conception%2C_Sligo_-_20240616012546.jpg');background-position:center 35%;">
-      <a class="back-link" href="../../dioceses/elphin/index.html" target="_blank" rel="noopener noreferrer">← Back to Elphin newsletters</a>
+      <a class="back-link" href="../../dioceses/elphin/index.html">← Back to Elphin newsletters</a>
       <p class="diocese-label">ELPHIN</p>
       <h1>Roscommon Parish Bulletin</h1>
       <p class="hero-text">Mass times, notices and parish news from Roscommon.</p>
       
-      <p class="meta">This week&#x27;s bulletin for Roscommon — 13/12/2026. Also in the Elphin Diocese newsletters.</p>
+      <p class="meta">This week&#x27;s bulletin for Roscommon — 20/12/2026. Also in the Elphin Diocese newsletters.</p>
       <a class="download-link-top pdf-force-download" href="roscommon.pdf" download="roscommon.pdf">Download (PDF)</a>
     </header>
     
@@ -1050,69 +1056,29 @@
         </div>
         <a class="ocr-open-text" href="roscommon-ocr.html" target="_blank" rel="noopener noreferrer">Open text in new tab</a>
       </div>
-      <div id="ocr-panel"><header class="ocr-parish-masthead" id="ocr-parish-roscommon" data-parish-name="Roscommon"><h2 class="ocr-parish-name">Roscommon</h2><p class="ocr-parish-date">13/12/2026</p></header>
+      <div id="ocr-panel"><header class="ocr-parish-masthead" id="ocr-parish-roscommon" data-parish-name="Roscommon"><h2 class="ocr-parish-name">Roscommon</h2><p class="ocr-parish-date">20/12/2026</p></header>
 <p class="page-label">Page 1</p>
 <p>Christmas Arrangements 2026</p>
-<p>CHRISTMAS CAROL SERVICE</p>
-<p>Sunday 13th December 7.00 pm</p>
-<p>PENITENTIAL SERVICE – With Confessions</p>
-<p>Wednesday 16th December 7.00 p.m.</p>
+<p>Sacred Heart Church, Roscommon</p>
 <h3 class="b-head">CONFESSIONS</h3>
-<p>Saturday 19th December: 10.30 - 11.00 2.00 - 3.00 p.m.</p>
-<p>&amp; 6.30 - 7.00 p.m.</p>
-<p>Thursday 24th December: 2.00 - 3.00 p.m.</p>
+<p>Christmas Eve: 2.00 - 3.00 p.m.</p>
 <p>CHRISTMAS EVE - Vigil Mass</p>
 <p>7.00 p.m.</p>
 <p>CHRISTMAS DAY - Masses</p>
 <p>8.30 10.30 a.m. &amp; 12 noon</p>
+<p>St. Joseph’s Church, Kilteevan</p>
+<p>CHRISTMAS EVE - Vigil Mass</p>
+<p>8.00 p.m.</p>
+<p>CHRISTMAS DAY - Masses</p>
+<p>10.00 a.m.</p>
 <p>PARISH NEWSLETTER</p>
-<p>13th December 2026</p>
-<p>THIRD SUNDAY OF ADVENT</p>
-<p>AREA DISTRIBUTORS:</p>
-<p>Please Note - Christmas Envelopes are available for</p>
-<p>collection in the Sacristy before and after all Masses this weekend. They will also</p>
-<p>be available in the Parish Office during the week. If possible please ensure they are</p>
-<p>collected by Friday, 18th December at the latest.</p>
-<p>Many thanks once again for all your help during the year.</p>
-<p>It is much appreciated.</p>
+<p>20th December 2026</p>
+<p>FOURTH SUNDAY OF ADVENT</p>
 <p>Roscommon</p>
 <hr>
 <p class="page-label">Page 2</p>
 <p>SACRED HEART CHURCH, ROSCOMMON</p>
-<p>Saturday, 12th December</p>
-<p>7 pm</p>
-<p>Seamus O’Reilly (1st Anniversary)</p>
-<p>Sunday, 13th December</p>
-<p>9 am</p>
-<p>Morning Mass</p>
-<p>11.30 am</p>
-<p>Madeline Faughnan (1st Anniversary)</p>
-<p>Monday, 14th December</p>
-<p>11 am</p>
-<p>Frank &amp; Mary English</p>
-<p>Nora Siggins, her husband William &amp; son</p>
-<p>Michael McNiff</p>
-<p>Tuesday, 15th December</p>
-<p>11 am</p>
-<p>Bride Connor Lindwurm</p>
-<p>Wednesday, 16th December</p>
-<p>11 am</p>
-<p>William &amp; Mai Casey</p>
-<p>7 pm</p>
-<p>Penitential Service with Confessions</p>
-<p>Thursday, 17th December</p>
-<p>11 am</p>
-<p>Padre Pio Mass for Peace</p>
-<p>Friday, 18th December</p>
-<p>11 am</p>
-<p>Margaret &amp; Joe Glancy, Delia &amp; Mike</p>
-<p>Naughton &amp; deceased family members</p>
-<p>10 am</p>
-<p>Martin, Syrea &amp; Martin Jnr. Connolly</p>
-<p>Jerry O’Dowd</p>
-<p>Daniel Keigher</p>
 <p>Saturday, 19th December</p>
-<p>Vigil Mass</p>
 <p>7 pm</p>
 <p>Peter Gallagher (Months Mind) &amp;</p>
 <p>his son Alan (18th Anniversary)</p>
@@ -1121,93 +1087,120 @@
 <p>Kevin McBrien (Months Mind)</p>
 <p>11.30 am</p>
 <p>Danny McDermott (Months Mind)</p>
-<p>We pray for the happy repose of the soul of</p>
-<p>TOM FLANAGAN, Convent Court, Roscommon Town</p>
+<p>Monday, 21st December</p>
+<p>11 am</p>
+<p>Betty Coen</p>
+<p>6</p>
+<p>Jim Gibbons &amp; Gemma Golden</p>
+<p>Tuesday, 22nd December</p>
+<p>11 am</p>
+<p>Elizabeth &amp; Francis Robinson &amp; deceased</p>
+<p>family members</p>
+<p>Wednesday, 23rd December</p>
+<p>11 am</p>
+<p>Mary &amp; Thomas O’Dea, Etna &amp; Miles Feerick</p>
+<p>Private Intention</p>
+<p>Thursday, 24th December</p>
+<p>Christmas Eve</p>
+<p>7 pm</p>
+<p>People of the Parish</p>
+<p>Friday, 25th December</p>
+<p>Christmas Day</p>
+<p>8.30 am</p>
+<p>People of the Parish</p>
+<p>10.30 am</p>
+<p>12 noon</p>
+<p>Saturday, 26th December</p>
+<p>St. Stephen’s Day</p>
+<p>Vigil Mass</p>
+<p>10 am</p>
+<p>Rita, Paddy &amp; Robbie Walsh &amp; deceased</p>
+<p>family members</p>
+<p>Owen, Bridget &amp; Brian Dervin</p>
+<p>Matt, Dermot &amp; Josephine Hennigan</p>
+<p>James, Josephine &amp; Harry O’Farrell</p>
+<p>7 pm</p>
+<p>Kathleen Quinn (Months Mind) &amp;</p>
+<p>her husband Corry</p>
+<p>Sunday, 27th December</p>
+<p>9 am</p>
+<p>Morning Mass</p>
+<p>11.30 am</p>
+<p>Catherine Campbell (1st Anniversary)</p>
+<p>We pray for the happy repose of the souls of</p>
+<p>CORA WILLIAMS, (nee Fahy), grand-daughter of the late Josie &amp; Myles Fahy,</p>
+<p>Ballybride, Roscommon Town</p>
+<p>KATHLEEN DWYER, Ballymacurley. Mother of Mike Dwyer, Ardsallagh,</p>
+<p>Roscommon Town</p>
 <p>We offer sincere sympathy and the assurance of our prayers</p>
-<p>to his bereaved family and friends.</p>
-<hr>
-<p>We also remember Mary Treacy, Celtic Avenue &amp; Mary Mongan</p>
-<p>whose anniversaries occur around this time.</p>
-<p>Sacred Heart Church: Offertory Collection 6th Dec ‘26: €3,775</p>
-<p>Altar Society: - Week commencing: 14th Dec. - Group V</p>
-<p>BLESSED SACRAMENT CHAPEL - Adorers urgently required for the following hours:</p>
-<p>Saturday: 10 am - 11am, 11am - 12 noon, 3 - 4pm, Sunday: 7 - 8pm, Tuesday: 4 - 5pm &amp;</p>
-<p>5 - 6pm. Thank you for your support. If you can help out please contact Tom Beirne 086</p>
-<p>3861954.</p>
-<p>Thank You</p>
+<p>to their bereaved families and friends.</p>
 <hr>
 <p class="page-label">Page 3</p>
-<p>Sunday - 13th December</p>
-<p>10 am</p>
-<p>Johnny &amp; Peggy Dolan, Cloonmurly</p>
 <p>Sunday - 20th December</p>
 <p>10 am</p>
 <p>Dan Gillooly &amp; deceased members of the Gillooly</p>
 <p>&amp; Fayne families</p>
-<p>Offertory Collection 6th December 2026: €645</p>
+<p>Thursday - 24th December</p>
+<p>Christmas Eve</p>
+<p>8 pm</p>
+<p>Vigil Mass for Christmas</p>
+<p>Friday - 25th December</p>
+<p>Christmas Day</p>
+<p>10 am</p>
+<p>Martin Gilleran &amp; deceased family members</p>
+<p>Sunday - 27th December</p>
+<p>10 am</p>
+<p>John &amp; Kathleen Killion, Clooncagh</p>
+<p>Offertory Collection 13th December 2026: €430</p>
 <p>ST. JOSEPH’S CHURCH, KILTEEVAN</p>
-<p>BLESSED SACRAMENT CHAPEL - Adorers urgently required for the following</p>
-<p>hours: Saturday: 10 am - 11am, 11am - 12 noon, 3 - 4pm, Sunday: 7 - 8pm, Tuesday: 4</p>
-<p>- 5pm &amp; 5 - 6pm. Thank you for your support. If you can help out please contact Tom</p>
-<p>Beirne <a href="tel:+353863861954" style="color:#1d4ed8;font-weight:600;">086 3861954</a>.</p>
-<p>CONFESSION TIMES FOR CHRISTMAS</p>
-<p>A Penitential Service with confessions will be held in the Church on Wednesday 16th</p>
-<p>December at 7.00 p.m. There will be a number of priests available. This is our way as a</p>
-<p>parish of celebrating the gift of forgiveness that is offered to us by the Lord. Please use this</p>
-<p>opportunity to prepare for Christmas with a good Confession. There will also be</p>
-<p>Confession on Saturday, 19th December from 10.30 - 11.00 2.00 - 3.00 p.m. &amp; 6.30 -</p>
-<p>7.00 p.m. and Thursday, 24th December from 2.00 - 3.00 p.m.</p>
-<p>KILTEEVAN N.S. CHRISTMAS CONCERT FUNDRAISER takes place on Friday,</p>
-<p>December 18th in the Sacred Heart Church, Roscommon at 7 p.m. Featuring special</p>
-<p>guests: Kilteevan N.S. Children’s Choir; Kilteevan Church Choir, Fr. Kevin Fallon;</p>
-<p>Curraghboy Church Choir; Eleanor Hanley; Roscommon Men’s Choir; Roscommon</p>
-<p>Women’s Choir; Enya Reilly; Roscommon Comhaltas; Michael Banahan &amp; John Wynne.</p>
-<p>Tickets available from Kilteevan N.S. Office 9.15 - 11am; Parish Office, Roscommon;</p>
-<p>Paddy Finn’s, Kilteevan; Brennans Centra, Roscommon &amp; from Sean on <a href="tel:+353868545487" style="color:#1d4ed8;font-weight:600;">086 8545487</a>.</p>
-<p>Tickets also available on the night.</p>
+<p>Sacred Heart Church: Offertory Collection 13th Dec ‘26: €3,938</p>
+<p>Altar Society: - Week commencing: 21st Dec. - Group I</p>
+<p>BLESSED SACRAMENT CHAPEL - Adorers urgently required for the following hours:</p>
+<p>Saturday: 10 am - 11am, 11am - 12 noon, 3 - 4pm, Sunday: 7 - 8pm, Tuesday: 4 - 5pm &amp;</p>
+<p>5 - 6pm. Thank you for your support. If you can help out please contact Tom Beirne 086</p>
+<p>3861954.</p>
+<p>Blessed Sacrament Chapel - Christmas Arrangements:</p>
+<p>Chapel will be closed from Wednesday 23rd December at 11 am and will</p>
+<p>re-open after Christmas on Wednesday 30th December at 11 am.</p>
+<p>CONFESSIONS FOR CHRISTMAS: Christmas Eve, 24th December 2 - 3 p.m.</p>
+<p>CHURCH CALENDAR 2027 is available in the Porch of the Church. Please take one.</p>
+<p>CHRISTMAS COMMUNION CALLS - Fr. Kevin and Fr. Joe will attend to their</p>
+<p>Christmas calls to the sick on Monday 21st December at the usual times. If there are any</p>
+<p>others who would like a call from the Priest, please call the Parish Office on <a href="tel:+353906626298" style="color:#1d4ed8;font-weight:600;">090 66 26298</a>.</p>
 <p>SOUND SYSTEM- SACRED HEART CHURCH- UPDATE: Thank you, parishioners,</p>
 <p>for your feedback on the recent trial of a new sound system at Sacred Heart Church. Based</p>
 <p>on this feedback, we have ordered a permanent installation of the system. We hope the</p>
 <p>installation will take place early in the New Year. In the meantime, we will keep the</p>
-<p>temporary arrangement in place over Christmas. Our new sound system is priced at</p>
-<p>€13,077, including VAT. Thank you for your continued support and generosity. This is</p>
-<p>much appreciated.</p>
-<p>CHURCH CALENDAR 2027 is available in the Porch of the Church. Please take one</p>
-<p>home.</p>
-<p>CHRISTMAS COMMUNION CALLS - The Priests of the Parish will attend to their</p>
-<p>Christmas calls to the sick as follows:</p>
-<p>Fr. Kevin on Monday 21st December at the usual times.</p>
-<p>Fr. Joe on Monday 21st December at the usual times.</p>
-<p>Fr. Callistus on Friday 18th December at the usual times.</p>
-<p>Fr. John on Friday 18th December at the usual times.</p>
-<p>If there are any others who would like a call from the Priest, please let us know by calling</p>
-<p>the Parish Office on <a href="tel:+353906626298" style="color:#1d4ed8;font-weight:600;">090 66 26298</a>.</p>
+<p>temporary arrangement in place over Christmas. Our new sound system is priced at €13,077.</p>
+<p>Thank you for your continued support &amp; generosity. This is much appreciated.</p>
+<p>ADVENT WREATH:</p>
+<p>The Advent Wreath is made from evergreen leaves that are woven around a circle of wire. A</p>
+<p>purple ribbon is then wound around the leaves. Three purple candles and one pink candle are</p>
+<p>placed on the Wreath. The circle of evergreen leaves represents God who is without begin-</p>
+<p>ning or end. The fourth candle of Advent represents Love, the ultimate love of God that He</p>
+<p>might send His only Son for us. Called the “Angel’s Candle,” the fourth candle of Advent is</p>
+<p>lit the Sunday before Christmas, and it is the colour purple, leading us to eagerly await the</p>
+<p>new Kingdom of God on earth.</p>
+<p>MARY’S MEALS: Christmas Draw in aid of Mary’s Meals takes place in Gleesons</p>
+<p>Restaurant from 6 - 8 p.m. on Tuesday, December 22nd. For more information and tickets call</p>
+<p>Mary on <a href="tel:+353863276247" style="color:#1d4ed8;font-weight:600;">086 3276247</a>.</p>
+<p>Thank You</p>
 <p>Thank You</p>
 <hr>
 <p class="page-label">Page 4</p>
 <p>ROSCOMMON NA: NA Meeting every Tuesday 8 - 9pm in Room 13 at St. Comans</p>
 <p>Club, Abbey St., Roscommon Town, F42 YT51.</p>
-<p>COR COMAIN - Music for Christmas: Cór Comáin are delighted to be hosting this year&#x27;s</p>
-<p>Christmas Concert in the Church of the Immaculate Conception, Strokestown along with</p>
-<p>guest choir Scoil Mhuire Secondary School Choir, Strokestown on Sunday 13th Dec. at</p>
-<p>7pm. Join us for a delightful evening of music as we celebrate the joy and warmth of the</p>
-<p>Christmas season. Tickets €15 in aid of Western Alzheimer&#x27;s. Tickets - please contact</p>
-<p>Bernie (087) 989 1136 or Joanne (086) 231 8992.</p>
-<p>Cór Comáin will also be performing in St Coman&#x27;s Church of Ireland, Roscommon Town,</p>
-<p>F42 AW26, on Thursday 17th Dec. at 7:30pm. Non-ticketed; donations at the door, if</p>
-<p>desired, to Church Funds.</p>
-<p>ANNUAL CHRISTMAS RAFFLE: The Lisnamult Residents &amp; Tenants Association will</p>
-<p>hold their Annual Christmas Raffle on Wednesday, 16th December 2026. To purchase</p>
-<p>tickets, contact: office - <a href="tel:+353906626152" style="color:#1d4ed8;font-weight:600;">0906626152</a>; Anthony <a href="tel:+353872125684" style="color:#1d4ed8;font-weight:600;">087 2125684</a>; Una <a href="tel:+353868033503" style="color:#1d4ed8;font-weight:600;">086 8033503</a>.</p>
-<p>INDOOR MARKET on Sunday, December 13th from 12 noon - 4.00 p.m. in Lisnamult</p>
-<p>Community Centre, Lisnamult, F42 NN72. All kinds of bric a brac, clothes, hand knitted</p>
-<p>baby cardigans, jewellery, homemade jams, homemade cakes, handmade jewellery, candles</p>
-<p>&amp; soaps. All kinds of everything. Big sale. Homemade Christmas Wreaths. All welcome.</p>
-<p>FAMILY CARERS: Are you caring for a loved one at home with additional needs? A</p>
-<p>spouse, partner, child, close relative, or neighbour? Then you are a family carer! Become a</p>
-<p>member of Family Carers Ireland, the national charity supporting Ireland’s 624,000+</p>
-<p>family carers nationwide. Contact <a href="tel:+353579370221" style="color:#1d4ed8;font-weight:600;">057 93 70221</a> and hear how we can support you or for</p>
-<p>more info visit <a href="https://www.familycarers.ie" target="_blank" rel="noopener noreferrer">www.familycarers.ie</a>.</p>
+<p>THE COUNTY ROSCOMMON HISTORICAL and Archaeological Society have just</p>
+<p>published the latest edition of their Journal (Vol 16). It can be purchased locally at Caseys</p>
+<p>Supermacs, Cormicans Bookshop, Walsh&#x27;s, Castle St., Molloys, Main St. and Keane&#x27;s in</p>
+<p>Athleague. Containing a wide variety of interesting articles from all over County Roscom-</p>
+<p>mon it would make an ideal Christmas present.</p>
+<p>CHALLENGE YOURSELF WHILST SUPPORTING YOUR COMMUNITY -</p>
+<p>Roscommon Community Challenge 2027. 8-Week Training Programme 4th January 2027 |</p>
+<p>7pm Roscommon Community Sports Park, Lisnamult. Every Monday &amp; Wednesday</p>
+<p>7pm sharp. Adults €30 | Children €10 Register on Eventbrite. Training fee does not include</p>
+<p>entry to the 5K or 8K event which takes place on the Fri. 5th March 2027. All fitness levels</p>
+<p>welcome! Bring a friend &amp; join the challenge! Looking forward to seeing you there.</p>
 <p>PARISH STAFF</p>
 <p>Fr. Kevin Fallon P.P - <a href="tel:+353906626298" style="color:#1d4ed8;font-weight:600;">090 66 26298</a> / Fr. Joe Fitzgerald C.C. - <a href="tel:+353872903310" style="color:#1d4ed8;font-weight:600;">087 2903310</a></p>
 <p>Fr. Callistus Isara C.C. <a href="tel:+353906626374" style="color:#1d4ed8;font-weight:600;">090 66 26374</a> / Fr. John Akaolisa C.C. - <a href="tel:+353906626298" style="color:#1d4ed8;font-weight:600;">090 66 26298</a></p>
@@ -1221,33 +1214,48 @@
 <p>Date</p>
 <p>Eucharistic Minister</p>
 <p>Reader</p>
-<p>Sat Dec 12th - 7pm</p>
-<p>Mary Raftery &amp; Mary Boland</p>
-<p>Liz Hanly</p>
-<p>Sun Dec 13th - 9am</p>
-<p>Mary Law &amp; Anne Burke</p>
-<p>Tom Rock</p>
-<p>Pauline Mannion / Pauline Donohoe</p>
-<p>Martin Mannion</p>
-<p>Colette McNulty</p>
 <p>Sat Dec 19th - 7pm</p>
 <p>Maura Dervin &amp; Dympna Hegarty</p>
 <p>Luke, Andy &amp;</p>
 <p>Siobhan Mitchell</p>
 <p>Sun Dec 20th - 9am</p>
-<p>- 11.30am</p>
+<p>- 11.30 am</p>
 <p>Anne Kiernan &amp; Mary McDermott</p>
 <p>Gary Greene</p>
 <p>Margaret &amp; Wojciech Wawrzynek</p>
 <p>Mary Larkin</p>
-<p>Renee Flynn</p></div>
+<p>Renee Flynn</p>
+<p>Christmas Eve 7 pm</p>
+<p>Liz Hanly / Maura Comiskey</p>
+<p>Michelle Ramos / Mary Raftery</p>
+<p>Cormac Fleming</p>
+<p>Angela Santos/Wilker Costa/Tracie Scott Noel McManus</p>
+<p>Christmas Day 8.30 am</p>
+<p>10.30 am</p>
+<p>12 noon</p>
+<p>Eileen O’Donnell / Margaret Gibbons</p>
+<p>Mary Gleeson / Lais Vilela</p>
+<p>Kevin Bishop</p>
+<p>Pauline Hynes / Pauline Mannion</p>
+<p>Pauline Donohoe / Martin Mannion</p>
+<p>Martha Gregory</p>
+<p>Sat Dec 26th - 7pm</p>
+<p>Mary Boland &amp; Maura Dervin</p>
+<p>Tom Beirne</p>
+<p>Sun Dec 27th - 9am</p>
+<p>- 11.30am</p>
+<p>Celina Ramos &amp; Tom Beirne</p>
+<p>Dermot Cox</p>
+<p>Margaret &amp; Wojciech Wawrzynek</p>
+<p>Mary Larkin</p>
+<p>Karen Lyons</p></div>
       <div class="note-box">Note: The text version is made automatically from the PDF and may contain errors, so please check the original PDF.</div>
     </div>
 
     <section class="parish-section">
       <h2 class="section-heading">Other ELPHIN Parishes</h2>
       <input id="parish-filter" class="parish-filter" type="search" placeholder="Filter parishes..." aria-label="Filter parishes" />
-      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="ahamlish"><a class="parish-link" href="ahamlish.html" target="_blank" rel="noopener noreferrer">Ahamlish</a></li><li class="parish-item" data-name="ahascragh"><a class="parish-link" href="ahascragh.html" target="_blank" rel="noopener noreferrer">Ahascragh</a></li><li class="parish-item" data-name="athlone"><a class="parish-link" href="athloneelphin.html" target="_blank" rel="noopener noreferrer">Athlone</a></li><li class="parish-item" data-name="maugherow"><a class="parish-link" href="maugherow.html" target="_blank" rel="noopener noreferrer">Maugherow</a></li><li class="parish-item" data-name="sligo cathedral"><a class="parish-link" href="sligocathedral.html" target="_blank" rel="noopener noreferrer">Sligo Cathedral</a></li></ul>
+      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="ahascragh"><a class="parish-link" href="ahascragh.html" target="_blank" rel="noopener noreferrer">Ahascragh</a></li><li class="parish-item" data-name="boyle"><a class="parish-link" href="boyle.html" target="_blank" rel="noopener noreferrer">Boyle</a></li><li class="parish-item" data-name="maugherow"><a class="parish-link" href="maugherow.html" target="_blank" rel="noopener noreferrer">Maugherow</a></li><li class="parish-item" data-name="sligo cathedral"><a class="parish-link" href="sligocathedral.html" target="_blank" rel="noopener noreferrer">Sligo Cathedral</a></li></ul>
     </section>
   </div>
   <footer class="pp-footer"><div class="footer-inner"><span>© 2026 Parish Press</span><a class="pp-credits-link" href="/credits/">Photo credits</a></div></footer>

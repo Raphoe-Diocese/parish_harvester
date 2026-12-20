@@ -29,7 +29,7 @@
     }
     .diocese-label {
       margin: 0 0 8px;
-      color: #14524f;
+      color: #166678;
       font-size: 0.8rem;
       letter-spacing: 0.14em;
       text-transform: uppercase;
@@ -37,7 +37,7 @@
     }
     h1 {
       margin: 0 0 8px;
-      color: #14524f;
+      color: #166678;
       font-family: Georgia, "Times New Roman", serif;
       font-size: clamp(1.55rem, 3.2vw, 2.15rem);
       font-weight: 700;
@@ -59,7 +59,7 @@
       position: relative;
       overflow: hidden;
       border: 0;
-      background-color: #14524f;
+      background-color: #166678;
       background-size: cover;
       background-repeat: no-repeat;
       padding: clamp(70px, 14vw, 150px) 20px 22px;
@@ -78,7 +78,7 @@
     .header.has-hero .stale-note { color: #ffd89a; }
     .header.has-hero .download-link-top {
       background: #fff;
-      color: #14524f;
+      color: #166678;
       padding: 8px 18px;
       border-radius: 4px;
     }
@@ -151,7 +151,7 @@
       flex: 0 0 auto;
       margin-left: 8px;
       padding: 8px 14px;
-      background: #14524f;
+      background: #166678;
       color: #fff;
       font-weight: 700;
       font-size: 0.95rem;
@@ -160,7 +160,7 @@
       border-radius: 6px;
       white-space: nowrap;
     }
-    .ocr-open-text:hover { background: #0e3b39; color: #fff; }
+    .ocr-open-text:hover { background: #11525f; color: #fff; }
     .pdf-wait-note {
       display: none;
       margin: 0 0 10px;
@@ -223,13 +223,19 @@
       justify-content: flex-start;
       gap: 8px;
       padding: 8px 10px;
-      background: #14524f;
+      background: #166678;
       color: #fff;
       flex: 0 0 auto;
     }
-    .pdf-inpage-backup { display: flex; gap: 8px; flex-wrap: wrap; }
-    .pdf-inpage-backup a { color: #fff; font-weight: 700; font-size: 0.85rem; }
-    .pdf-inpage-status { padding: 10px 12px; background: #1f3d3c; color: #d8f0ee; font-size: 0.9rem; }
+    /* Open PDF (left) / Download (right) buttons; same rules as the
+       pp-pdf-toolbar-style block that pdf-inpage-viewer.js injects. */
+    .pdf-inpage-toolbar .pdf-inpage-backup{display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:8px;width:100%}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-width:44px;min-height:44px;padding:8px 18px;background:#166678;color:#fff;border:2px solid #fff;border-radius:8px;font-weight:700;font-size:1rem;line-height:1.2;text-decoration:none;white-space:nowrap;cursor:pointer}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab:hover,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download:hover{background:#fff;color:#166678}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab:focus-visible,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download:focus-visible{outline:3px solid #ffd89a;outline-offset:2px}
+    .pdf-inpage-status { padding: 10px 12px; background: #166678; color: #fff; font-size: 0.9rem; }
+    html body .pdf-inpage-viewer .pdf-inpage-status{background:#166678;color:#fff;border-top:1px solid rgba(255,255,255,.2)}
+    html body .pdf-inpage-viewer .pdf-inpage-status.is-error{background:#ffd89a;color:#3b1f00;border-top-color:#8a5a00}
     .pdf-inpage-pages {
       box-sizing: border-box;
       flex: 0 0 auto;
@@ -374,6 +380,12 @@
       .az-expand { display: none; }
     }
 
+    html body .pdf-frame-wrap,html body .pdf-standalone-shell,html body .pdf-frame-wrap.is-native-pdf,html body .pdf-standalone-shell.is-native-pdf,html body.is-native-pdf .pdf-standalone-shell,html body .pdf-inpage-viewer,html body .pdf-mobile-fallback,html body #panel-pdf.az-expanded .pdf-inpage-viewer{height:auto!important;min-height:0!important;max-height:none!important}
+    html body .pdf-inpage-pages,html body #panel-pdf.az-expanded .pdf-inpage-pages{height:auto!important;min-height:450px!important;max-height:none!important;aspect-ratio:210/305}
+    html body #ocr-panel,html body #panel-ocr.az-expanded #ocr-panel{height:auto!important;min-height:450px!important;max-height:none!important;aspect-ratio:210/297}
+    html body .az-expand{display:none!important}
+    
+
 
     /* Search comes first in the OCR block and reads like the JUMP TO bar, so
        a reader cannot scroll past it looking for "where is the search". */
@@ -393,7 +405,7 @@
       font-weight: 700;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: #14524f;
+      color: #166678;
     }
     .search-input {
       flex: 1 1 auto;
@@ -488,7 +500,7 @@
       transform: none;
     }
     .scroll-top-btn:focus-visible {
-      outline: 3px solid #14524f;
+      outline: 3px solid #166678;
       outline-offset: 2px;
     }
     @media (prefers-reduced-motion: reduce) {
@@ -512,7 +524,7 @@
       font-weight: 700;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: #14524f;
+      color: #166678;
     }
     .az-letter {
       min-width: 30px;
@@ -559,11 +571,11 @@
       color: #5a6a68;
       font-style: italic;
     }
-    .diocese-intro .intro-count { font-weight: 600; color: #14524f; }
+    .diocese-intro .intro-count { font-weight: 600; color: #166678; }
     .diocese-intro h3 {
       margin: 14px 0 8px;
       font-size: 0.92rem;
-      color: #14524f;
+      color: #166678;
     }
     .diocese-intro .intro-stale-note { color: #5a6a68; font-size: 0.9rem; }
     .diocese-intro .intro-names {
@@ -605,7 +617,7 @@
       font-weight: 700;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: #14524f;
+      color: #166678;
     }
     .ocr-zoom-bar button {
       min-width: 34px; height: 30px; border: 1px solid #cfdedd; border-radius: 4px;
@@ -613,7 +625,7 @@
     }
     .ocr-zoom-bar button:hover { background: #1a6b6b; border-color: #1a6b6b; color: #fff; }
     .ocr-zoom-pct {
-      min-width: 3.2rem; text-align: center; font-weight: 700; font-size: 0.9rem; color: #14524f;
+      min-width: 3.2rem; text-align: center; font-weight: 700; font-size: 0.9rem; color: #166678;
     }
     .ocr-zoom-hint { display: none; font-size: 0.75rem; color: #5a6a68; }
     @media (pointer: coarse) { .ocr-zoom-hint { display: inline; margin-left: 6px; } }
@@ -636,7 +648,7 @@
       touch-action: pan-x pan-y pinch-zoom;
     }
     #ocr-panel h1, #ocr-panel h2 {
-      color: #14524f;
+      color: #166678;
       margin: 1.35em 0 0.45em;
       font-weight: 700;
       font-size: 1.22em;
@@ -760,7 +772,7 @@
     #ocr-panel .ocr-parish-masthead {
       margin: 2.1em 0 1.15em;
       padding: 0.85em 0 0.7em;
-      border-top: 3px solid #14524f;
+      border-top: 3px solid #166678;
       border-bottom: 1px solid #c5d0c9;
     }
     #ocr-panel .ocr-parish-masthead:first-child {
@@ -772,7 +784,7 @@
       font-size: 1.45em;
       font-weight: 700;
       letter-spacing: 0.02em;
-      color: #14524f;
+      color: #166678;
       margin: 0 0 0.2em;
       line-height: 1.25;
       border: 0;
@@ -842,7 +854,7 @@
       border: 0;
     }
     .parish-section h2.section-heading {
-      color: #14524f;
+      color: #166678;
       font-size: 1.15rem;
       margin-bottom: 16px;
     }
@@ -892,7 +904,7 @@
     .empty-state { margin: 0 0 12px; color: #6b7280; font-size: 0.95rem; text-align: center; }
 
     
-    footer.pp-footer { margin-top: 40px; background: #114b4b; color: white; padding: 16px 20px; }
+    footer.pp-footer { margin-top: 40px; background: #166678; color: white; padding: 16px 20px; }
     footer.pp-footer .footer-inner { max-width: 960px; margin: 0 auto; display: flex; justify-content: flex-start; align-items: baseline; gap: 18px; flex-wrap: wrap; font-size: 0.88rem; }
     footer.pp-footer .footer-inner a { color: #d8f0ee; font-weight: 600; }
     footer.pp-footer .footer-inner a.pp-credits-link { font-size: 0.7rem; font-weight: 400; color: #9cc3bf; text-decoration: none; }
@@ -982,13 +994,12 @@
   <div class="page">
     
     <header class="header has-hero" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/2/2b/St_Macartans_Cathedral_Monaghan_Ireland.jpg/1280px-St_Macartans_Cathedral_Monaghan_Ireland.jpg');background-position:center 30%;">
-      <a class="back-link" href="../../dioceses/clogher/index.html" target="_blank" rel="noopener noreferrer">← Back to Clogher newsletters</a>
+      <a class="back-link" href="../../dioceses/clogher/index.html">← Back to Clogher newsletters</a>
       <p class="diocese-label">CLOGHER</p>
       <h1>Derrygonnelly (Botha) Parish Bulletin</h1>
-      <p class="stale-note">This is the newsletter from 06/12/2026 — this week&#x27;s isn&#x27;t online yet</p>
       <p class="hero-text">Mass times, notices and parish news from Derrygonnelly (Botha).</p>
       
-      <p class="meta">This is the newsletter from 06/12/2026 — this week&#x27;s isn&#x27;t online yet.</p>
+      <p class="meta">Bulletin for Derrygonnelly (Botha). Also in the Clogher Diocese newsletters.</p>
       <a class="download-link-top pdf-force-download" href="derrygonnelly.pdf" download="derrygonnelly.pdf">Download (PDF)</a>
     </header>
     
@@ -1059,165 +1070,153 @@
 <h4 class="b-sub">Email</h4>
 <p><a href="mailto:botha@clogherparishes.ie" target="_blank" rel="noopener noreferrer">botha@clogherparishes.ie</a></p>
 <p>Hours: Monday 6pm – 9pm Wednesday 10.30am – 6.30pm Thursday 10.30am – 1.30pm</p>
-<p>Parish webcam: churchmedia.tv</p>
-<p>website: <a href="http://bothaparish.com" target="_blank" rel="noopener noreferrer">http://bothaparish.com</a></p>
-<h3 class="b-head">Mass Times</h3>
-<p>From Sunday</p>
-<p>3rd January 2027 Sunday</p>
-<p>Mass times will change to</p>
-<p>9.30am in the Immaculate</p>
-<p>Conception and the Sacred</p>
-<p>Heart Churches and 11am</p>
-<p>in St Patrick’s.</p>
-<p>Envelope Collection: Week</p>
-<p>ending 29th November –</p>
-<p>Weekly offerings £1595.00.</p>
-<p>and</p>
-<p>€12.60.</p>
-<p>Development</p>
-<p>£1620.00 and €10. Thank you</p>
-<p>for your generous support.</p>
-<p>Second Sunday of Advent</p>
-<p>As Christmas approaches we could ask ourselves: how can we prepare to celebrate the birthday of our Saviour? The</p>
-<p>proclamation of John the Baptist points to the preparation that really counts: conversation of heart and life. The deeper</p>
-<p>meaning of metanoia is a change of vision, a radically new outlook, in the light of the Gospel. God is our compassionate</p>
-<p>father, our Abba, who desires nothing less than our hearts, our whole selves. We are accepted and loved by him, while we</p>
-<p>are still sinners ( Rm5:8). Receiving his forgiving-love means a revolution in values, beliefs and direction in life.</p>
+<p>Parish webcam: churchmedia.tv website: <a href="http://bothaparish.com" target="_blank" rel="noopener noreferrer">http://bothaparish.com</a></p>
+<p>Christmas wishes: the late Irish comedian, Hal Roach, once described Christmas as, &#x27;that magical time of the year when</p>
+<p>all your money disappears!&#x27; Hopefully it&#x27;s not completely accurate, yet the demands on our financial resources can indeed take</p>
+<p>a major hit, as we strive to provide everything we think is necessary to celebrate Christmas with family and friends. Yet, as we</p>
+<p>mark the nativity of Jesus, we know that his birth in a humble stable, is a world away from computers, smart phones, space</p>
+<p>travel and algorithms. The latest gadgets and devices, the endless quantities of food and drink, the newest fashions and styles,</p>
+<p>may satisfy us, but only for a while. Our hearts yearn for something deeper and more lasting.</p>
+<p>As we prepare to mark the birth of our Lord and Saviour, I encourage you to do so in a spirit of faith and trust as you gaze upon</p>
+<p>the face of the infant in the crib.</p>
+<p>A warm welcome to family members who have come home for Christmas; may your time with loved ones be joyous and</p>
+<p>refreshing. With joy, comes sorrow, and so, we think of those absent from our home and family this year, through death,</p>
+<p>emigration, imprisonment or separation.</p>
+<p>Let us remember those who cannot celebrate Christmas this year, due to war, natural disaster, famine or drought. Help us to</p>
+<p>continue to give generously in solidarity with the less fortunate.</p>
+<p>Thank you to all who have erected cribs and prepared our churches for the fitting celebration of Christmas, and to everyone</p>
+<p>who gives of their time in the celebration of the sacraments - ministers of the Word and Eucharist, sacristans, collectors,</p>
+<p>musicians and choir members - throughout the year.</p>
+<p>May the Christ Child bless you and keep you.</p>
+<p>May he let his face shine upon you and show you his mercy.</p>
+<p>May he turn his countenance towards you and give you his peace. Fr. Cathal</p>
+<p>Fourth Sunday of Advent</p>
 <p>Masses for the Week</p>
+<p>The season of preparation is drawing to a close. Like Mary, my getting ready involves deep listening to what God is asking of me now</p>
+<p>and an interior willingness to say:“Let what you have said be done to me.” What is God asking of me now, as a person, in the family, at</p>
+<p>work, and indeed within the faith community of the Church? Have I noticed a pattern of “nudges” from God calling me to a deeper,</p>
+<p>perhaps diĄerent engagement as a disciple? Are my gifts – tokens of God’s grace – fully at the service of my neighbour?</p>
 <p>Immaculate Conception Monea:</p>
-<p>Sunday 6th December 10am Mass Anniversary: Mary McSherry, Castletown - Patrick and</p>
-<p>May McGovern, Tullycalter</p>
+<p>Sunday 20th December 10am Mass Months Memory: Baby Sadie Dolan Anniversary: Sue</p>
+<p>and Anthony Magee, Leighan – Joe DuƯy and Deceased of the DuƯy Family, Tullymargy – Leo</p>
+<p>and Damian McCauley, Crott – James and Mary Greene, Killyveagh</p>
+<p>Friday 25th December The Nativity of the Lord 10.30am Mass</p>
 <p>St Patrick’s Derrygonnelly:</p>
-<p>Sunday 6th December 11:30am Mass Anniversary: Patricia Garrity, Enniskillen – Tommy and</p>
-<p>Kathleen Brennan, Braade – Vera, Francie and Mary Jane Treacy, Rosnarick Close – Molly and</p>
-<p>Packie Gallagher, Mill Green – Deceased of the Gallagher Families Stratrore and</p>
-<p>Drumgormley – Anthony and Bridie Carr, Sillees Grove.</p>
-<p>Tuesday 8th December Eucharistic Adoration 10am – 7pm</p>
-<p>Tuesday 8th December The Immaculate Conception of the Blessed Virgin Mary 7pm Mass</p>
-<p>Wednesday 9th December 10am Mass</p>
-<p>Thursday 10th December 10am Mass St Patrick’s PS</p>
-<p>Sunday 13th December 11:30am Mass Anniversary: Deceased of the Derrygonnelly Harps</p>
-<p>and St Faber’s GFC – Vincent and Sonny Haren, Drumbeggan</p>
+<p>Sunday 20th December 11:30am Mass Anniversary: Henry Dundas and Deceased of the</p>
+<p>McConnell Family, Derryvarymore – Mary and Tom Fee, Knockmore Park – Ciaran Fee, Dublin</p>
+<p>– Joe Maginnis and Deceased of the Maginnis Family, Drumgormley</p>
+<p>Tuesday 22nd December Eucharistic Adoration 10am – 7pm</p>
+<p>Tuesday 22nd December 7pm Mass and Novena to St Peregrine</p>
+<p>Wednesday 23rd December 10am Mass</p>
+<p>Thursday 24th December The Nativity of the Lord Vigil 7pm Mass</p>
+<p>Sunday 27th December 11:30am Mass Anniversary: Jack Wadsworth, Fairview Park</p>
 <p>Sacred Heart Boho:</p>
-<p>Sunday 13th December 10am Mass Anniversary: Kathleen (Vera) Leonard, Brughas – Sarah</p>
-<p>McBrien, Toneel – Philip Gallagher and Deceased of the Gallagher Family, Drumbeggar –</p>
-<p>Deceased of the McCaƯery Family, Killyhommon - Kevin Gilbride, Farnaconnell - Mary Burns,</p>
-<p>Lisdoodan – Una Buchanan, Belfast – Deceased of the Burns Family, Aghakeeran</p>
-<p>Lighting of the Second Candle</p>
-<p>Father, all powerful Lord of Light,</p>
-<p>May our Advent be a time of preparation.</p>
-<p>Help us reflect on the power of light</p>
-<p>to dispel darkness in our world</p>
-<p>and in our lives.</p>
-<p>Touch our hearts with the warmth</p>
-<p>of your love.</p>
-<p>May the increasing light of these candles</p>
-<p>brighten our minds and hearts to be</p>
-<p>steadfast in faith, joyful in hope and untiring in love,</p>
-<p>so that we are ready again to receive in true peace,</p>
-<p>Jesus, the Light of the World, our Lord and Saviour. Amen.</p>
+<p>Friday 25th December The Nativity of the Lord 9am Mass</p>
+<p>Sunday 27th December 10am Mass People of the Parish</p>
 <p>Derrygonnelly (Botha)</p>
 <hr>
 <p class="page-label">Page 2</p>
-<p>Parish Calendars: The 2027 parish calendar is now available at the back of our churches. Please</p>
-<p>take one for those who may be housebound.</p>
-<p>St Patrick’s PS Christmas Carol Services: join them in St</p>
-<p>Patrick’s Church on Monday 7th December at 7pm. Everyone</p>
-<p>welcome.</p>
-<p>Carol Service: will take place on Sunday 13th December at</p>
-<p>7pm. in St Patrick’s Church, Belleek. Collection at the service is</p>
-<p>in aid of St Vincent de Paul.</p>
-<p>Medjugorje Pilgrimage: 26th May – 2nd June 2027 Direct flight</p>
-<p>from Dublin, cost €935. Price increases to 985 after 29th January.</p>
-<p>Spiritual Director is Fr Raymond Donnelly. Contact Orla on</p>
-<p><a href="tel:+3537917468466" style="color:#1d4ed8;font-weight:600;">07917468466</a>. Poster at back of church.</p>
-<p>Save the Date: Diocese of Clogher Lourdes Pilgrimage</p>
-<p>Gala Ball – The Diocesan Gala Ball in Aid of the Diocesan</p>
-<p>Lourdes Pilgrimage Fund will take place on Friday 19th February</p>
-<p>In the Four Seasons Hotel, Monaghen. Tickets €70 per person.</p>
-<p>Contact Olga Gilliland at <a href="mailto:olgagilliland@hotmail.com" target="_blank" rel="noopener noreferrer">olgagilliland@hotmail.com</a> or mobile</p>
-<p>00 35 3876126201. Tickets selling fast!</p>
-<p>Derrygonnelly Harps GFC: Jackpot £3800. £20 Erin Flanagan</p>
-<p>and Fergus Kelly, online players, Pauline McLaughlin, Corlea. Draw</p>
-<p>in Old Pals tonight. Thanks to everyone who supports, promotes</p>
-<p>and supervises the Lotto each week. Congratulations to Eimear</p>
-<p>Smyth, Erin Flanagan, Jack Kelly, Oisin Smyth and Ronan</p>
-<p>McGovern who were recipients of Fermanagh Club All-Star awards. The annual mass for Deceased of the Harps</p>
-<p>and St Faber&#x27;s GFC will take place on</p>
-<p>Sunday 13th December at 11.30am in St Patrick&#x27;s Church.</p>
-<p>Each Advent Candle has a name and special symbolism.</p>
-<p>The first is the Prophet’s Candle (Isaiah waiting in HOPE for our Saviour).</p>
-<p>The second candle is the Bethlehem candle a symbol of FAITH from the prophet Micah who prophesied Jesus would</p>
-<p>be born in Bethlehem.</p>
-<p>The third candle is called the Shepherd’s Candle and is pink and symbolises rejoicing as we reflect on the joy the</p>
-<p>shepherds felt at the birth of Jesus.</p>
-<p>During the final week we light the Angel’s Candle and reflect on the good news of God’s love brought to us from the</p>
-<p>angel Gabriel. Rejoicing in the endless love of God for us which is made apparent in the birth of his Son.</p>
-<p>Points to Ponder</p>
-<p>Advent is a time of longing for the Lord.</p>
-<p>It is a time of waiting for His presence</p>
-<p>in our lives. If we lived in one of the</p>
-<p>parts of our world in which war is</p>
-<p>happening, we could easily understand</p>
-<p>this longing for God. As humans, we are</p>
-<p>so helpless to deal with the aggression</p>
-<p>of others and the only recourse that we</p>
-<p>have is prayer and to ask God to spare</p>
-<p>us. If we were Jewish or Palestinian, we</p>
-<p>would not want our children killed or</p>
-<p>killing themselves. But again, so often</p>
-<p>the only power we have is the power of</p>
-<p>prayer.</p>
-<p>We live in a broken world, as did the</p>
-<p>Prophet Isaiah. He and his people were</p>
-<p>in exile, away from their own land, and</p>
-<p>persecuted by others. Our human world</p>
-<p>has not changed all that much. There</p>
-<p>are many exiles today, many refugees</p>
-<p>and many who have had to flee from</p>
-<p>their homes and their countries.</p>
-<p>Yet the Prophet Isaiah hears a word</p>
-<p>from God, telling him that all shall be</p>
-<p>well. It is clear that God wants to bring</p>
-<p>healing, peace and comfort to His people</p>
-<p>because this people has turned back to</p>
-<p>God.</p>
-<p>Advent is about our return to the Lord</p>
-<p>– but only after this intense experience</p>
-<p>of how we have abandoned God and</p>
-<p>turned away. Only after we experience</p>
-<p>our own emptiness and nothingness do</p>
-<p>we begin to look for that which might</p>
-<p>bring meaning and wholeness to us and</p>
-<p>to those we love.</p>
-<p>The Gospel of Mark invites us once</p>
-<p>again to long for the Lord and to prepare</p>
-<p>His ways in our lives.</p>
-<p>Monastery of Christ in the Desert</p>
-<p>The Immaculate Conception of the Blessed Virgin Mary</p>
-<p>8th December</p>
-<p>O Star of December</p>
-<p>Opure and unsullied,</p>
-<p>Odawn of the day,</p>
-<p>Before the first shadow could darken your way,</p>
-<p>God shaped you in grace like a lily of white,</p>
-<p>To herald the coming of heaven’s true Light.</p>
-<p>In the chill of December, when winter winds blow,</p>
-<p>And quiet like sleep is the fall of the snow,</p>
-<p>Your soul stood untainted, a garden enclosed,</p>
-<p>Where mercy first bloomed and salvation reposed.</p>
-<p>Ohandmaid obedient, whose gentle-voiced ‘Yes’</p>
-<p>Turned sorrow to song and undid our distress,</p>
-<p>Look down on our weakness, sweet Mother most dear,</p>
-<p>And whisper of peace when the winter draws near.</p>
-<p>Fr Abram J. Ryan</p></div>
+<h3 class="b-head">Recently Deceased</h3>
+<p>as a parish community we express sympathy to the family, relatives and friends</p>
+<p>of Gerry McCabe, Enniskillen and Patrick Robinson, Fivemiletown. May they rest in peace.</p>
+<p>Envelope</p>
+<p>Collection:</p>
+<p>Week</p>
+<p>ending 13th December – Weekly</p>
+<p>offerings</p>
+<p>£2480.00.</p>
+<p>and</p>
+<p>€39.40.</p>
+<p>Thank</p>
+<p>you</p>
+<p>for</p>
+<p>your</p>
+<p>generous</p>
+<p>support.</p>
+<p>Sunday Missals: a copy of the</p>
+<p>Sunday Missal 2027 is available for</p>
+<p>Readers of the Word in our churches.</p>
+<p>Readers are asked to collect a missal</p>
+<p>in the church sacristies.</p>
+<p>Parish Calendars: The 2027 parish</p>
+<p>calendar is now available at the back of</p>
+<p>our churches. Please take one for those</p>
+<p>who may be housebound.</p>
+<p>Lourdes Youth Pilgrimage 2027 Join Clogher don Óige in Lourdes</p>
+<p>from 2nd – 7th July 2027 to help fellow pilgrims, pray together and</p>
+<p>make new friends. Complete the form on the Clogher don Óige</p>
+<p>website <a href="https://www.clogherdonoige.org/lourdes" target="_blank" rel="noopener noreferrer">www.clogherdonoige.org/lourdes</a> by Wednesday 23rd</p>
+<p>December 2026.</p>
+<p>New Years Eve Walk: in memory of John Murphy marking the</p>
+<p>second anniversary of his passing. The walk takes place on</p>
+<p>Thursday 31st December starting from Canon Maguire Park at</p>
+<p>2pm.</p>
+<p>Derrygonnelly Harps GFC: Jackpot £4000. £20 Herbie Kettyles,</p>
+<p>online player, Caresa Kelly, Springfield, Fergal McConnell,</p>
+<p>Derrygonnelly. Draw in The Linnett Inn tonight. Thanks to</p>
+<p>everyone who supports, promotes and supervises the Lotto each</p>
+<p>week. We are hoping to augment our income further with a 50/50</p>
+<p>draw throughout 2027, more details soon on this venture. We&#x27;re</p>
+<p>delighted to announce the launch of our new club app, which can</p>
+<p>be downloaded from the App Store or Google Play by searching Derrygonnelly Harps. Well done to our</p>
+<p>adult player groups at the annual car-wash! Thanks to everyone who came along or made donations.</p>
+<p>Funds raised by this activity will be donated to the SWAH Stroke Unit Patients&#x27; Fund.</p>
+<p>The mystery of Christmas</p>
+<p>The incarnation of the Word in a human family, in Nazareth, by its very newness changed the history</p>
+<p>of the world. We need to enter into the mystery of JesusÕ birth, into that ‘yesÕ given by Mary to the</p>
+<p>message of the angel, when the Word was conceived in her womb, as well as the ‘yesÕ of Joseph, who</p>
+<p>gave a name to Jesus and watched over Mary. We need to contemplate the joy of the shepherds before</p>
+<p>the manger, the adoration of the Magi and the flight into Egypt, in which Jesus shares his peopleÕs</p>
+<p>experience of exile, persecution and humiliation. We need to contemplate the religious expectation of</p>
+<p>Zechariah and his joy at the birth of John the Baptist, the fulfilment of the promise made known to</p>
+<p>Simeon and Anna in the Temple and the marvel of the teachers of the Law who listened to the wisdom</p>
+<p>of the child Jesus. We then need to peer into those thirty long years when Jesus earned his keep by</p>
+<p>the work of his hands, reciting the traditional prayers and expressions of his peopleÕs faith and coming</p>
+<p>to know that ancestral faith until he made it bear fruit in the mystery of the Kingdom. This is the</p>
+<p>mystery of Christmas and the secret of Nazareth, exuding the beauty of family life! It was this that</p>
+<p>so fascinated Francis of Assisi, Theresa of the Child Jesus and Charles de Foucauld, and continues to</p>
+<p>fill Christian families with hope and joy. Pope Francis Amoris Laetitia, 65</p>
+<p>Lighting of the Fourth Candle</p>
+<p>Father, all-powerful God,</p>
+<p>your eternal Word took flesh on</p>
+<p>our earth when the Virgin Mary</p>
+<p>placed her life at the service of</p>
+<p>your plan.</p>
+<p>Lift our minds in watchful hope</p>
+<p>to hear the announcing of his glory and open our</p>
+<p>minds to receive the Spirit who prepares us for</p>
+<p>this coming. Amen.</p>
+<p>Dear Jesus, may the light of your love always shine in our hearts.</p>
+<p>As Christmas draws closer, we marvel at your great love for us.</p>
+<p>Let your love transform every aspect of our lives and touch</p>
+<p>everyone we encounter. Our hearts are open to you, Jesus. Amen.</p>
+<p>Christmas</p>
+<h3 class="b-head">Mass Times</h3>
+<p>St Patrick’s</p>
+<p>Derrygonnelly:</p>
+<p>Christmas Eve Vigil</p>
+<p>7.00pm</p>
+<p>Sacred Heart:</p>
+<p>Christmas Day 9am</p>
+<p>Immaculate Conception:</p>
+<p>Christmas Day 10.30am</p>
+<p>From Sunday 3rd January</p>
+<p>2027 Sunday Mass times will</p>
+<p>change</p>
+<p>to</p>
+<p>9.30am</p>
+<p>in</p>
+<p>the</p>
+<p>Immaculate Conception and the</p>
+<p>Sacred Heart Churches and</p>
+<p>11am in St Patrick’s.</p></div>
       <div class="note-box">Note: The text version is made automatically from the PDF and may contain errors, so please check the original PDF.</div>
     </div>
 
     <section class="parish-section">
       <h2 class="section-heading">Other CLOGHER Parishes</h2>
       <input id="parish-filter" class="parish-filter" type="search" placeholder="Filter parishes..." aria-label="Filter parishes" />
-      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="ballybay (tullycorbet)"><a class="parish-link" href="ballybay.html" target="_blank" rel="noopener noreferrer">Ballybay (Tullycorbet)</a></li><li class="parish-item" data-name="carrickmacross (machaire rois)"><a class="parish-link" href="carrickmacross.html" target="_blank" rel="noopener noreferrer">Carrickmacross (Machaire Rois)</a></li><li class="parish-item" data-name="castleblayney (muckno, includes clontibret)"><a class="parish-link" href="castleblayney.html" target="_blank" rel="noopener noreferrer">Castleblayney (Muckno, includes Clontibret)</a></li><li class="parish-item" data-name="clones"><a class="parish-link" href="clones.html" target="_blank" rel="noopener noreferrer">Clones</a></li><li class="parish-item" data-name="corcaghan-threemilehouse (kilmore &amp; drumsnatt)"><a class="parish-link" href="corcaghanthreemilehouse.html" target="_blank" rel="noopener noreferrer">Corcaghan-Threemilehouse (Kilmore &amp; Drumsnatt)</a></li><li class="parish-item" data-name="donagh"><a class="parish-link" href="donagh.html" target="_blank" rel="noopener noreferrer">Donagh</a></li><li class="parish-item" data-name="donaghmoyne"><a class="parish-link" href="donaghmoyne.html" target="_blank" rel="noopener noreferrer">Donaghmoyne</a></li><li class="parish-item" data-name="dromore"><a class="parish-link" href="dromore.html" target="_blank" rel="noopener noreferrer">Dromore</a></li><li class="parish-item" data-name="enniskillen (st michael&#x27;s parish)"><a class="parish-link" href="enniskillen.html" target="_blank" rel="noopener noreferrer">Enniskillen (St Michael&#x27;s Parish)</a></li><li class="parish-item" data-name="errigal truagh"><a class="parish-link" href="errigaltruagh.html" target="_blank" rel="noopener noreferrer">Errigal Truagh</a></li><li class="parish-item" data-name="fintona (donacavey)"><a class="parish-link" href="fintona.html" target="_blank" rel="noopener noreferrer">Fintona (Donacavey)</a></li><li class="parish-item" data-name="irvinestown (devenish)"><a class="parish-link" href="irvinestown.html" target="_blank" rel="noopener noreferrer">Irvinestown (Devenish)</a></li><li class="parish-item" data-name="lisnaskea-maguiresbridge (aghalurcher)"><a class="parish-link" href="lisnaskeamaguiresbridge.html" target="_blank" rel="noopener noreferrer">Lisnaskea-Maguiresbridge (Aghalurcher)</a></li><li class="parish-item" data-name="magheracloone"><a class="parish-link" href="magheracloone.html" target="_blank" rel="noopener noreferrer">Magheracloone</a></li><li class="parish-item" data-name="monaghan &amp; rackwallace (includes tyholland)"><a class="parish-link" href="monaghanrackwallace.html" target="_blank" rel="noopener noreferrer">Monaghan &amp; Rackwallace (includes Tyholland)</a></li><li class="parish-item" data-name="newtownbutler (galloon)"><a class="parish-link" href="newtownbutler.html" target="_blank" rel="noopener noreferrer">Newtownbutler (Galloon)</a></li><li class="parish-item" data-name="roslea"><a class="parish-link" href="roslea.html" target="_blank" rel="noopener noreferrer">Roslea</a></li><li class="parish-item" data-name="tempo (pobal)"><a class="parish-link" href="tempo.html" target="_blank" rel="noopener noreferrer">Tempo (Pobal)</a></li></ul>
+      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="ballybay (tullycorbet)"><a class="parish-link" href="ballybay.html" target="_blank" rel="noopener noreferrer">Ballybay (Tullycorbet)</a></li><li class="parish-item" data-name="carrickmacross (machaire rois)"><a class="parish-link" href="carrickmacross.html" target="_blank" rel="noopener noreferrer">Carrickmacross (Machaire Rois)</a></li><li class="parish-item" data-name="castleblayney (muckno, includes clontibret)"><a class="parish-link" href="castleblayney.html" target="_blank" rel="noopener noreferrer">Castleblayney (Muckno, includes Clontibret)</a></li><li class="parish-item" data-name="corcaghan-threemilehouse (kilmore &amp; drumsnatt)"><a class="parish-link" href="corcaghanthreemilehouse.html" target="_blank" rel="noopener noreferrer">Corcaghan-Threemilehouse (Kilmore &amp; Drumsnatt)</a></li><li class="parish-item" data-name="donagh"><a class="parish-link" href="donagh.html" target="_blank" rel="noopener noreferrer">Donagh</a></li><li class="parish-item" data-name="dromore"><a class="parish-link" href="dromore.html" target="_blank" rel="noopener noreferrer">Dromore</a></li><li class="parish-item" data-name="enniskillen (st michael&#x27;s parish)"><a class="parish-link" href="enniskillen.html" target="_blank" rel="noopener noreferrer">Enniskillen (St Michael&#x27;s Parish)</a></li><li class="parish-item" data-name="errigal truagh"><a class="parish-link" href="errigaltruagh.html" target="_blank" rel="noopener noreferrer">Errigal Truagh</a></li><li class="parish-item" data-name="fintona (donacavey)"><a class="parish-link" href="fintona.html" target="_blank" rel="noopener noreferrer">Fintona (Donacavey)</a></li><li class="parish-item" data-name="irvinestown (devenish)"><a class="parish-link" href="irvinestown.html" target="_blank" rel="noopener noreferrer">Irvinestown (Devenish)</a></li><li class="parish-item" data-name="lisnaskea-maguiresbridge (aghalurcher)"><a class="parish-link" href="lisnaskeamaguiresbridge.html" target="_blank" rel="noopener noreferrer">Lisnaskea-Maguiresbridge (Aghalurcher)</a></li><li class="parish-item" data-name="magheracloone"><a class="parish-link" href="magheracloone.html" target="_blank" rel="noopener noreferrer">Magheracloone</a></li><li class="parish-item" data-name="monaghan &amp; rackwallace (includes tyholland)"><a class="parish-link" href="monaghanrackwallace.html" target="_blank" rel="noopener noreferrer">Monaghan &amp; Rackwallace (includes Tyholland)</a></li><li class="parish-item" data-name="newtownbutler (galloon)"><a class="parish-link" href="newtownbutler.html" target="_blank" rel="noopener noreferrer">Newtownbutler (Galloon)</a></li><li class="parish-item" data-name="roslea"><a class="parish-link" href="roslea.html" target="_blank" rel="noopener noreferrer">Roslea</a></li><li class="parish-item" data-name="tempo (pobal)"><a class="parish-link" href="tempo.html" target="_blank" rel="noopener noreferrer">Tempo (Pobal)</a></li></ul>
     </section>
   </div>
   <footer class="pp-footer"><div class="footer-inner"><span>© 2026 Parish Press</span><a class="pp-credits-link" href="/credits/">Photo credits</a></div></footer>

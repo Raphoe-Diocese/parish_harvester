@@ -227,9 +227,15 @@
       color: #fff;
       flex: 0 0 auto;
     }
-    .pdf-inpage-backup { display: flex; gap: 8px; flex-wrap: wrap; }
-    .pdf-inpage-backup a { color: #fff; font-weight: 700; font-size: 0.85rem; }
-    .pdf-inpage-status { padding: 10px 12px; background: #1f3d3c; color: #d8f0ee; font-size: 0.9rem; }
+    /* Open PDF (left) / Download (right) buttons; same rules as the
+       pp-pdf-toolbar-style block that pdf-inpage-viewer.js injects. */
+    .pdf-inpage-toolbar .pdf-inpage-backup{display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:8px;width:100%}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-width:44px;min-height:44px;padding:8px 18px;background:#166678;color:#fff;border:2px solid #fff;border-radius:8px;font-weight:700;font-size:1rem;line-height:1.2;text-decoration:none;white-space:nowrap;cursor:pointer}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab:hover,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download:hover{background:#fff;color:#166678}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab:focus-visible,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download:focus-visible{outline:3px solid #ffd89a;outline-offset:2px}
+    .pdf-inpage-status { padding: 10px 12px; background: #166678; color: #fff; font-size: 0.9rem; }
+    html body .pdf-inpage-viewer .pdf-inpage-status{background:#166678;color:#fff;border-top:1px solid rgba(255,255,255,.2)}
+    html body .pdf-inpage-viewer .pdf-inpage-status.is-error{background:#ffd89a;color:#3b1f00;border-top-color:#8a5a00}
     .pdf-inpage-pages {
       box-sizing: border-box;
       flex: 0 0 auto;
@@ -988,7 +994,7 @@
   <div class="page">
     
     <header class="header has-hero" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/St_Mary%27s_Cathedral%2C_Kilkenny_-_geograph.org.uk_-_1537876.jpg/1280px-St_Mary%27s_Cathedral%2C_Kilkenny_-_geograph.org.uk_-_1537876.jpg');background-position:center 30%;">
-      <a class="back-link" href="../../dioceses/ossory/index.html" target="_blank" rel="noopener noreferrer">← Back to Ossory newsletters</a>
+      <a class="back-link" href="../../dioceses/ossory/index.html">← Back to Ossory newsletters</a>
       <p class="diocese-label">OSSORY</p>
       <h1>Templeorum Parish Bulletin</h1>
       <p class="hero-text">Mass times, notices and parish news from Templeorum.</p>
@@ -1052,77 +1058,95 @@
       </div>
       <div id="ocr-panel"><header class="ocr-parish-masthead" id="ocr-parish-templeorum" data-parish-name="Templeorum"><h2 class="ocr-parish-name">Templeorum</h2></header>
 <p class="page-label">Page 1</p>
-<p>Sunday, 13th December, 2026 – 3rd Sunday of Advent</p>
+<p>Sunday, 20th December, 2026 – 4th Sunday of Advent</p>
 <p>22N</p>
-<p>CHRISTMAS MASS TIMES</p>
-<p>Christmas Eve: 6pm – Piltown Church</p>
-<p>Christmas Eve: 8pm – Owning Church</p>
-<p>Christmas Day: 10am – Piltown Church</p>
-<p>Christmas Day: 10am – Templeorum Church</p>
-<p>Confessions On Christmas Eve in Piltown</p>
-<p>Church from 12 noon to 1 p.m.</p>
-<p>CHRISTMAS EVENTS AT</p>
-<p>FERRYBANK LIBRARY</p>
-<p>Family Bingo: Join us on Wednesday,</p>
-<p>16th December at 6pm for festive family</p>
-<p>fun with Christmas Picture Bingo, where</p>
-<p>parents and little ones can team up to spot</p>
-<p>and mark off seasonal pictures! All are</p>
-<p>welcome, no booking is required, and it’s</p>
-<p>recommended for ages 5+.</p>
-<p>Storytime &amp; Craft: Saturday, 19th</p>
-<p>December at 12pm. Bring the kids for</p>
-<p>cosy picture book stories followed by a</p>
-<p>fun, hands-on craft. All are welcome!</p>
-<p>CBS</p>
-<p>&amp;</p>
-<p>LORETO</p>
-<p>KILKENNY</p>
-<p>HRISTMAS IN KILNASPIC</p>
-<p>CBC &amp; Loreto Kilkenny are delighted to</p>
-<p>invite you to our Christmas Concert on</p>
-<p>Wednesday, 16th December at 7pm in St.</p>
-<p>Canice’s Church, Kilkenny.</p>
-<p>Enjoy a magical and wonderful evening</p>
-<p>of festive music featuring our Choir,</p>
-<p>Traditional</p>
-<p>Band,</p>
-<p>Jazz</p>
-<p>Band</p>
-<p>and</p>
-<p>Orchestra, as two school communities</p>
-<p>come together to celebrate the joy of</p>
-<p>music and the magic of Christmas.</p>
-<p>We look forward to welcoming you for</p>
-<p>what promises to be a fantastic evening of</p>
-<p>music, celebration and Christmas spirit!</p>
+<p>4TH SUNDAY OF ADVENT</p>
+<p>The Fourth Sunday of Advent is the final</p>
+<p>Sunday before Christmas, completing the</p>
+<p>Advent season. Many traditions focus on</p>
+<p>love (the “Love Candle” or “Angel</p>
+<p>Candle”).</p>
+<p>It</p>
+<p>emphasises</p>
+<p>God’s</p>
+<p>faithfulness, the nearness of Christ’s birth,</p>
+<p>and themes such as Emmanuel—“God</p>
+<p>with us.” The Fourth Sunday of Advent</p>
+<p>consistently serves as the final preparation</p>
+<p>for celebrating the birth of Jesus Christ.</p>
 <p>ST. PAUL’S CHRISTMAS CAROL SERVICE</p>
 <p>Our Annual Christmas Carol Service will</p>
 <p>take place in St Paul&#x27;s Church, Piltown on</p>
 <p>Sunday 20th December @7pm. All are</p>
 <p>welcome. Merry Christmas to all &amp; have</p>
 <p>a Happy &amp; Prosperous New Year!</p>
-<p>ST. VINCENT DE PAUL THANK YOU</p>
-<p>Thanks to all who supported our Annual</p>
-<p>Christmas Appeal for St. Vincent De</p>
-<p>Paul. Your support and generosity is very</p>
-<p>much appreciated.</p>
+<p>RTE HOMECOOK COMPETITION</p>
+<p>Heartiest congratulations to Charlene</p>
+<p>Duggan on winning the Today Show</p>
+<p>Christmas TV Home Cook competition.</p>
+<p>Charlene was crowned the winner after</p>
+<p>competing in several rounds of the</p>
+<p>competition from a starting 8 contestants to</p>
+<p>4 in the semi- finals and finally down to just</p>
+<p>down 2 in the final. We are all so proud of</p>
+<p>Charlene’s achievement and howshe</p>
+<p>represented our community so proudly</p>
+<p>throughout. Well done Charlene!</p>
 <p>FRENCH ROUTE OF THE CAMINO</p>
 <p>French route of the Camino de Santiago.</p>
-<p>Rabanal to Sarria. May 2027</p>
-<p>Rabanal to Sarria. 127.5 Km. Or 80 miles.</p>
-<p>5 days walking along with 2 days</p>
-<p>travelling out and back. Itinerary:</p>
-<p>04 May Molinaseca El Palacio</p>
-<p>05 May Villafranca del Bierzo H.R. Mendez</p>
-<p>06 May Cebreiro Casa Carolo</p>
-<p>07 May Triacastela Hotel Triacastela</p>
-<p>08 May Sarria H. Roma 05 may</p>
-<p>Villafranca del Bierzo H.R. Mendez</p>
-<p>Double room: €650pp / Single room: €930pp</p>
-<p>Included: 6 nights’ accommodation in</p>
-<p>private hotels. Breakfast daily. Flights not</p>
-<p>included. More details: <a href="tel:+353872551789" style="color:#1d4ed8;font-weight:600;">087-2551789</a></p>
+<p>Rabanal to Sarria. May 2027. Route is</p>
+<p>Rabanal to Sarria. 127.5 kms. or 80</p>
+<p>miles. 5 days walking along with 2 days</p>
+<p>travelling out and back. Itinerary: 4th to</p>
+<p>the 8th May, 2027. Double room: €650pp</p>
+<p>/ Single room: €930pp Included: 6</p>
+<p>nights’ accommodation in private hotels.</p>
+<p>Breakfast daily. Flights not included.</p>
+<p>More details: <a href="tel:+353872551789" style="color:#1d4ed8;font-weight:600;">087-2551789</a>.</p>
+<p>CHRISTMAS MASS TIMES</p>
+<p>Christmas Eve: 6pm – Piltown Church</p>
+<p>Christmas Eve: 8pm – Owning Church</p>
+<p>Christmas Day: 10am – Piltown Church</p>
+<p>Christmas Day: 10am – Templeorum Church</p>
+<p>Confessions on Christmas Eve in</p>
+<p>Piltown Church from 12 noon to 1pm.</p>
+<p>There will be Christmas Carols before</p>
+<p>Mass in Owning on Christmas Eve,</p>
+<p>starting at 7:30pm.</p>
+<p>CHRISTMAS CAROL SERVICE</p>
+<p>Thanks who all who attended the</p>
+<p>Christmas Carol Service this year and to</p>
+<p>all who participated in it to make it such</p>
+<p>a wonderful night. The total raised from</p>
+<p>the door collection was €268.31.</p>
+<p>A CHRISTMAS MESSAGE</p>
+<p>Fr. Moore would like to wish all</p>
+<p>parishioners a very happy &amp; peaceful</p>
+<p>Christmas and prosperous New Year.</p>
+<p>Thanks to all who have supported him</p>
+<p>and helped out in any way throughout</p>
+<p>the year. Your support is very</p>
+<p>encouraging and displays a wonderful</p>
+<p>community spirit that we should all be</p>
+<p>proud of and celebrate during this</p>
+<p>wonderful Christmas season.</p>
+<p>OWNING HOUSE</p>
+<p>Helen Power, the Committee and the</p>
+<p>staff at Owning House would like to</p>
+<p>thank all those who came to the coffee</p>
+<p>morning on Thursday, December 10th.</p>
+<p>The fundraiser was a big success and all</p>
+<p>money raised will be used at Owning</p>
+<p>House Retirement Village. A big thank</p>
+<p>you</p>
+<p>to</p>
+<p>all</p>
+<p>our</p>
+<p>sponsors</p>
+<p>and</p>
+<p>congratulations to all who won prizes on</p>
+<p>the day. A full list of winners is available</p>
+<p>on the Owning House Facebook Page.</p>
 <p>CHRISTMAS IN KILNASPIC</p>
 <p>Join us for an evening of sing-along</p>
 <p>carols, poems, stories and festive cheer</p>
@@ -1130,30 +1154,6 @@
 <p>on Wednesday, 23rd December at 7pm.</p>
 <p>Mulled wine and spiced apple juice</p>
 <p>served afterwards. All are welcome.</p>
-<p>OWNING HOUSE CELEBRATION</p>
-<p>To celebrate the 100th Anniversary of</p>
-<p>the Oratory in Owning House, Fr.</p>
-<p>Moore will celebrate Mass there on</p>
-<p>Monday 14th December. There will be</p>
-<p>Rosary &amp; prayers at 9:30am followed by</p>
-<p>Mass will commence at 10am.</p>
-<p>The Oratory was originally built on to</p>
-<p>the then convent for the sisters of St.</p>
-<p>John of God who resided and taught in</p>
-<p>Owning at the time.</p>
-<p>IVERK SHOW</p>
-<p>Iverk Show is feeling festive! We are</p>
-<p>feeling festive here at the Iverk show. To</p>
-<p>spread a little Christmas cheer, we are</p>
-<p>giving you the chance to win 4 free tickets</p>
-<p>to our 2027 show! To enter, simply like</p>
-<p>and share their Facebook post. The lucky</p>
-<p>winner will be announced on December</p>
-<p>24th. The tickets can be emailed directly to</p>
-<p>you, making them perfect for you to pass</p>
-<p>on to a loved one this Christmas! Don’t</p>
-<p>forget for those not lucky enough to win,</p>
-<p>our 2027 tickets are on sale now at:</p>
 <p>WE REMEMBER IN OUR</p>
 <p>PRAYERS AT THIS TIME</p>
 <p>people of the parish, those who</p>
@@ -1162,19 +1162,23 @@
 <p>members &amp; friends and all those</p>
 <p>who need our prayers at this time.</p>
 <h3 class="b-head">ANNIVERSARIES</h3>
-<p>Caroline Butler</p>
-<p>John &amp; Johanna Hanlon</p>
-<p>Pat &amp; Eileen Hanlon</p>
-<p>Gary Power</p>
-<p>Margaret &amp; Pat Reid and</p>
-<p>deceased members of the Reid family</p>
+<p>Bridget Drennan</p>
+<p>James O’Neill</p>
+<p>Brige, Seamus and Paul Tully,</p>
+<p>Rathmore Road, Fiddown</p>
+<p>Denis Walsh</p>
+<p>May Walsh</p>
+<p>Paddy Walsh</p>
+<p>Richard Walsh</p>
+<p>Noel &amp; Mary Welsh, Fiddown</p>
 <p>OWNING &amp; TEMPLEORUM</p>
 <p>SUNDAY 10AM MASS ROSTER</p>
-<p>13th Dec. – Templeorum Church</p>
 <p>20th December – Owning Church</p>
 <p>27th Dec. – Templeorum Church</p>
 <p>3rd January – Owning Church</p>
 <p>10th January – Templeorum Church</p>
+<p>17th January – Owning Church</p>
+<p>24th January – Templeorum Church</p>
 <p>WEEKLY EXPOSITION</p>
 <p>OF THE BLESSED SACRAMENT</p>
 <p>Owning: Tuesdays from 2-3pm</p>
@@ -1183,55 +1187,38 @@
 <p>Tuesday afternoons from 2 to 3pm. The</p>
 <p>Rosary and Liturgy of the word takes</p>
 <p>place there every morning at 9:50am.</p>
-<p>Piltown: Thursdays at 10:30am</p>
+<p>Piltown: Thursdays at 10am</p>
 <p>TIME WITH JESUS</p>
-<p>Our ‘Time with Jesus&#x27; takes place</p>
-<p>each Wednesday night at 7:30pm in</p>
-<p>Piltown Community Centre.</p>
-<p>All are welcome.</p>
-<p>“Advent is a time of waiting for</p>
-<p>our Lord, who will visit us all in</p>
-<p>our own hearts.</p>
-<p>The Lord is coming!</p>
-<p>Let us wait for Him.”</p>
-<p>Pope Francis</p>
+<p>Our ‘Time with Jesus&#x27; will take a</p>
+<p>break for the Christmas period and</p>
+<p>will resume again in the New Year.</p>
+<p>CHRISTMAS STATIONS</p>
+<p>Christmas</p>
+<p>Stations</p>
+<p>now</p>
+<p>due.</p>
+<p>Thanks to all parishioners for your</p>
+<p>support. It is much appreciated.</p>
+<p>“For to us a Child is born,</p>
+<p>To us a Son is given…”</p>
+<p>Isiah 9:6-7</p>
+<p>Items for inclusion in the Parish Newsletter should be submitted by e-mail to <a href="mailto:piltownparishnews@gmail.com" target="_blank" rel="noopener noreferrer">piltownparishnews@gmail.com</a></p>
+<p>prior to 7pm on Wednesday of each week to ensure inclusion in the Parish Newsletter the following Sunday.</p>
 <p>Templeorum</p>
 <hr>
 <p class="page-label">Page 2</p>
-<p>SMALL GRANTS &amp; EVENTS SCHEME</p>
-<p>Community groups can apply for funding to support local</p>
-<p>initiatives and events that promote water quality and water</p>
-<p>awareness. Projects which could be funded:</p>
-<p>1. Community cleanups and litter packs</p>
-<p>2. Citizen science projects and local surveys.</p>
-<p>3. Workshops, meetings and educational activities.</p>
-<p>4. Signage and publication.</p>
-<p>Whether you are organising a local event or developing a</p>
-<p>small scale community initiative, this scheme can help</p>
-<p>bring your ideas to life. Contact your local Community</p>
-<p>Water Officer, Ann Phelan on <a href="mailto:aphelan@riverbasin.ie" target="_blank" rel="noopener noreferrer">aphelan@riverbasin.ie</a></p>
 <p>BLESSING OF FAMILY PETS</p>
 <p>Takes place on 10th January, 2027 at 1pm in St. Nicholas</p>
 <p>Church car park, Carrick-on-Suir. All are welcome.</p>
 <p>CHRISTMAS MASS BOUQUETS</p>
 <p>Christmas Mass Bouquet Cards are now available in the Church</p>
 <p>Sacristy and the Parish Office.</p>
-<p>KNOW ME BRACELET! – A WAY TO FIND SUPPORT</p>
-<p>If you or a person you know feel confused or lost when out in</p>
-<p>the community and need help to contact support, wearing the</p>
-<p>“Know me Bracelet” can help others help you.</p>
-<p>This initiative is to help people living with memory loss who</p>
-<p>when they are out and about may on occasion find they have</p>
-<p>forgotten their way home or not recognise their surroundings.</p>
-<p>The&#x27;Know Me&#x27; bracelet when worn will provide information</p>
-<p>that will enable their safe return to their family. This will also</p>
-<p>assist families where family members are living with memory</p>
-<p>loss. For more information please contact <a href="tel:+353567794920" style="color:#1d4ed8;font-weight:600;">056 7794920</a> or</p>
-<p>email <a href="mailto:agefriendlykilkenny@kilkennycoco.ie" target="_blank" rel="noopener noreferrer">agefriendlykilkenny@kilkennycoco.ie</a></p>
-<p>OSSORY PILGRIMAGE TO LOURDES 2027</p>
-<p>The Ossory Annual Pilgrimage will take place from Friday, 14th</p>
-<p>May to Wednesday 19th May, 2027 inclusive. Book directly with</p>
-<p>Joe Walsh Tours (01) 2410800. Costs will be available shortly.</p>
+<p>LEADER FUNDING ALERT!</p>
+<p>Expressions of interest time call! Funding is available for</p>
+<p>projects in the tourism, food, craft and creative sections. Call</p>
+<p>us today for a chat on <a href="tel:+353567752111" style="color:#1d4ed8;font-weight:600;">056-7752111</a>. Grant rate up to 50% of</p>
+<p>eligible costs. Closing date is 15th January 2027. Minimum</p>
+<p>grant: Up to €30,000 per project. Total budget is €100,000</p>
 <p>WINTER SOLSTICE DAY AT KNOCKROE</p>
 <p>On Monday 21st December, the shortest day of the year,</p>
 <p>Knockroe Passage Tomb lines up with both the rising and</p>
@@ -1259,6 +1246,15 @@
 <p>because the ground is wet and uneven.</p>
 <p>Thank you to Kilkenny County Council for supporting this</p>
 <p>Winter Solstice at Knockroe.</p>
+<p>IVERK SHOW</p>
+<p>Iverk Show is feeling festive! We are feeling festive here at the</p>
+<p>Iverk show. To spread a little Christmas cheer, we are giving</p>
+<p>you the chance to win 4 free tickets to our 2027 show! To enter,</p>
+<p>simply like and share their Facebook post. The lucky winner</p>
+<p>will be announced on December 24th. The tickets can be</p>
+<p>emailed directly to you, making them perfect for you to pass on</p>
+<p>to a loved one this Christmas! Don’t forget for those not lucky</p>
+<p>enough to win, our 2027 tickets are on sale now at:</p>
 <p>CONTACT DETAILS FOR PRIESTS IN THE PASTORAL</p>
 <p>AREA OF MOONCOIN &amp; KILMACOW, TEMPLEORUM</p>
 <p>Fr. Martin Tobin (Mooncoin + Kilmacow) (086) 240 1278</p>
@@ -1270,14 +1266,24 @@
 <p>Pastoral Area (087) 3792406</p>
 <p>WEB STREAMING OF MASS CAN BE FOUND AT</p>
 <p>ITEMS FOR NEWSLETTER</p>
-<p>E-mail to <a href="mailto:piltownparishnews@gmail.com" target="_blank" rel="noopener noreferrer">piltownparishnews@gmail.com</a> by 7pm Wednesday</p></div>
+<p>E-mail to <a href="mailto:piltownparishnews@gmail.com" target="_blank" rel="noopener noreferrer">piltownparishnews@gmail.com</a> by 7pm Wednesday</p>
+<p>PILTOWN COMMUNITY CENTRE – ACTIVITIES TIMETABLE</p>
+<p>Monday- Knitting at 10am, Bowls at 10:30, Chloe 30m,</p>
+<p>Karate 6-6:45 for beginners and 6-7 for all grades.</p>
+<p>Tuesday - Irish Dancing @5pm, Inga&#x27;s keep fit class @7:00pm.</p>
+<p>Wednesday - Chairobics at 11am, Inga at 7:00pm and Fr</p>
+<p>Moore&#x27;s prayer group at 7:30pm in Room 1.</p>
+<p>Thursday - Bowls in main hall at 10:30am.</p>
+<p>Friday- Bowls at 10:30 in main hall.</p>
+<p>Library opens daily at 10am.</p>
+<p>Snooker Hall 6pm-10pm daily.</p></div>
       <div class="note-box">Note: The text version is made automatically from the PDF and may contain errors, so please check the original PDF.</div>
     </div>
 
     <section class="parish-section">
       <h2 class="section-heading">Other OSSORY Parishes</h2>
       <input id="parish-filter" class="parish-filter" type="search" placeholder="Filter parishes..." aria-label="Filter parishes" />
-      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="aghaviller"><a class="parish-link" href="aghaviller.html" target="_blank" rel="noopener noreferrer">Aghaviller</a></li><li class="parish-item" data-name="ballyhale"><a class="parish-link" href="ballyhale.html" target="_blank" rel="noopener noreferrer">Ballyhale</a></li><li class="parish-item" data-name="durrow"><a class="parish-link" href="durrow.html" target="_blank" rel="noopener noreferrer">Durrow</a></li><li class="parish-item" data-name="ferrybank"><a class="parish-link" href="ferrybank.html" target="_blank" rel="noopener noreferrer">Ferrybank</a></li><li class="parish-item" data-name="inistioge"><a class="parish-link" href="inistioge.html" target="_blank" rel="noopener noreferrer">Inistioge</a></li><li class="parish-item" data-name="kilmacow"><a class="parish-link" href="kilmacow.html" target="_blank" rel="noopener noreferrer">Kilmacow</a></li><li class="parish-item" data-name="mooncoin"><a class="parish-link" href="mooncoin.html" target="_blank" rel="noopener noreferrer">Mooncoin</a></li><li class="parish-item" data-name="rathdowney"><a class="parish-link" href="rathdowney.html" target="_blank" rel="noopener noreferrer">Rathdowney</a></li><li class="parish-item" data-name="rosbercon"><a class="parish-link" href="rosbercon.html" target="_blank" rel="noopener noreferrer">Rosbercon</a></li><li class="parish-item" data-name="st canice&#x27;s"><a class="parish-link" href="stcanices.html" target="_blank" rel="noopener noreferrer">St Canice&#x27;s</a></li><li class="parish-item" data-name="st john&#x27;s"><a class="parish-link" href="stjohns.html" target="_blank" rel="noopener noreferrer">St John&#x27;s</a></li><li class="parish-item" data-name="st mary&#x27;s cathedral"><a class="parish-link" href="stmaryscathedralossory.html" target="_blank" rel="noopener noreferrer">St Mary&#x27;s Cathedral</a></li><li class="parish-item" data-name="thomastown"><a class="parish-link" href="thomastown.html" target="_blank" rel="noopener noreferrer">Thomastown</a></li></ul>
+      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="aghaviller"><a class="parish-link" href="aghaviller.html" target="_blank" rel="noopener noreferrer">Aghaviller</a></li><li class="parish-item" data-name="ballyhale"><a class="parish-link" href="ballyhale.html" target="_blank" rel="noopener noreferrer">Ballyhale</a></li><li class="parish-item" data-name="ferrybank"><a class="parish-link" href="ferrybank.html" target="_blank" rel="noopener noreferrer">Ferrybank</a></li><li class="parish-item" data-name="inistioge"><a class="parish-link" href="inistioge.html" target="_blank" rel="noopener noreferrer">Inistioge</a></li><li class="parish-item" data-name="kilmacow"><a class="parish-link" href="kilmacow.html" target="_blank" rel="noopener noreferrer">Kilmacow</a></li><li class="parish-item" data-name="mooncoin"><a class="parish-link" href="mooncoin.html" target="_blank" rel="noopener noreferrer">Mooncoin</a></li><li class="parish-item" data-name="rathdowney"><a class="parish-link" href="rathdowney.html" target="_blank" rel="noopener noreferrer">Rathdowney</a></li><li class="parish-item" data-name="rosbercon"><a class="parish-link" href="rosbercon.html" target="_blank" rel="noopener noreferrer">Rosbercon</a></li><li class="parish-item" data-name="st canice&#x27;s"><a class="parish-link" href="stcanices.html" target="_blank" rel="noopener noreferrer">St Canice&#x27;s</a></li><li class="parish-item" data-name="st john&#x27;s"><a class="parish-link" href="stjohns.html" target="_blank" rel="noopener noreferrer">St John&#x27;s</a></li><li class="parish-item" data-name="st mary&#x27;s cathedral"><a class="parish-link" href="stmaryscathedralossory.html" target="_blank" rel="noopener noreferrer">St Mary&#x27;s Cathedral</a></li><li class="parish-item" data-name="thomastown"><a class="parish-link" href="thomastown.html" target="_blank" rel="noopener noreferrer">Thomastown</a></li></ul>
     </section>
   </div>
   <footer class="pp-footer"><div class="footer-inner"><span>© 2026 Parish Press</span><a class="pp-credits-link" href="/credits/">Photo credits</a></div></footer>

@@ -227,9 +227,15 @@
       color: #fff;
       flex: 0 0 auto;
     }
-    .pdf-inpage-backup { display: flex; gap: 8px; flex-wrap: wrap; }
-    .pdf-inpage-backup a { color: #fff; font-weight: 700; font-size: 0.85rem; }
-    .pdf-inpage-status { padding: 10px 12px; background: #1f3d3c; color: #d8f0ee; font-size: 0.9rem; }
+    /* Open PDF (left) / Download (right) buttons; same rules as the
+       pp-pdf-toolbar-style block that pdf-inpage-viewer.js injects. */
+    .pdf-inpage-toolbar .pdf-inpage-backup{display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:8px;width:100%}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-width:44px;min-height:44px;padding:8px 18px;background:#166678;color:#fff;border:2px solid #fff;border-radius:8px;font-weight:700;font-size:1rem;line-height:1.2;text-decoration:none;white-space:nowrap;cursor:pointer}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab:hover,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download:hover{background:#fff;color:#166678}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab:focus-visible,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download:focus-visible{outline:3px solid #ffd89a;outline-offset:2px}
+    .pdf-inpage-status { padding: 10px 12px; background: #166678; color: #fff; font-size: 0.9rem; }
+    html body .pdf-inpage-viewer .pdf-inpage-status{background:#166678;color:#fff;border-top:1px solid rgba(255,255,255,.2)}
+    html body .pdf-inpage-viewer .pdf-inpage-status.is-error{background:#ffd89a;color:#3b1f00;border-top-color:#8a5a00}
     .pdf-inpage-pages {
       box-sizing: border-box;
       flex: 0 0 auto;
@@ -988,7 +994,7 @@
   <div class="page">
     
     <header class="header has-hero" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/Derry_St._Eugene%27s_Cathedral_2019_09_29.jpg/1280px-Derry_St._Eugene%27s_Cathedral_2019_09_29.jpg');background-position:center;">
-      <a class="back-link" href="../../dioceses/derry/index.html" target="_blank" rel="noopener noreferrer">← Back to Derry newsletters</a>
+      <a class="back-link" href="../../dioceses/derry/index.html">← Back to Derry newsletters</a>
       <p class="diocese-label">DERRY</p>
       <h1>Banagher Parish Bulletin</h1>
       <p class="hero-text">Mass times, notices and parish news from Banagher.</p>
@@ -1053,60 +1059,13 @@
       <div id="ocr-panel"><header class="ocr-parish-masthead" id="ocr-parish-banagher" data-parish-name="Banagher"><h2 class="ocr-parish-name">Banagher</h2></header>
 <p class="page-label">Page 1</p>
 <p>PARISH OF BANAGHER</p>
-<p>3rd Sunday of Advent – 13th December 2026</p>
+<p>4th Sunday of Advent – 20th December 2026</p>
 <h3 class="b-head">Mass Times</h3>
 <p>Monday: St. Joseph&#x27;s Church, Fincairn: 9.30am</p>
 <p>Tuesday: St. Mary’s Church, Altinure: 10.00am</p>
 <p>Wednesday: St. Peter’s &amp; St. Paul’s Church, Foreglen: 7.00pm</p>
 <p>Thursday: St. Mary’s Church, Altinure: 10.00am</p>
-<p>Friday: St. Joseph&#x27;s Church, Fincairn: 9.30am</p>
-<p>CONFESSIONS FOR CHRISTMAS</p>
-<p>St Joseph’s Church, Fincairn this Tuesday 15th December at 7.30pm.</p>
-<p>Fr. O’Kane of Claudy Parish will help with our confessions.</p>
-<p>Weekend Mass Times for Sunday 20th December 2026</p>
-<p>St. Joseph’s Church, Fincairn: 7.00pm Vigil</p>
-<p>St. Mary’s Church, Altinure: 10.30am</p>
-<p>St. Peter’s &amp; St. Paul’s Church, Foreglen: 12.00pm Noon</p>
-<h3 class="b-head">Confessions</h3>
-<p>St. Mary’s Church, Altinure: Thursday 10.30am</p>
-<p>St. Joseph’s Church, Fincairn: Saturday 6.30pm</p>
-<p>Adoration of the Blessed Sacrament and Divine Mercy Chaplet</p>
-<p>St. Mary’s Church, Altinure: Thursday 10.30am – 11.30am</p>
-<p>St. Joseph’s Church, Fincairn: No Exposition this Friday</p>
-<h3 class="b-head">Rest in Peace</h3>
-<p>We offer our sincere sympathies to the family and friends of Brigid</p>
-<p>McLaughlin, 16 Learmount Drive, Park, whose Requiem Mass is today, Sunday, at 12</p>
-<p>noon.</p>
-<p>Baptisms We welcome into God’s family Emmy Kate Farrell and Críodan Seán Cullen.</p>
-<p>Trócaire Christmas Gifts of Love are on sale at Masses across the parish over the</p>
-<p>weekend of 12th/13th December in Fincairn and Altinure in time for Christmas this year.</p>
-<p>Olive wood ornaments and Christmas Cards are available. Last year the people of</p>
-<p>Banagher parish raised £4,175 in the Christmas Gifts of Love sale. This money supports</p>
-<p>Trócaire’s work in an ethical and sustainable way. The money goes toward buying life</p>
-<p>changing products for some of the poorest people in the world, and for people severely</p>
-<p>affected by climate change and conflict. Trócaire is also working with its partners in</p>
-<p>Gaza and the Middle East and money raised will also support their essential work there.</p>
-<p>Please come and see us at our stand before or after weekend Masses, alternatively visit</p>
-<p>the Trócaire website for ways to donate. Thank you for your continued support.</p>
-<p>December ‘Do This in Memory’ Mass Sunday 13th December is the third week of</p>
-<p>Advent and the last Do This in Memory Mass of 2026 for the Primary 4 children in Feeny</p>
-<p>and Altinure, as part of their Sacramental preparation. This month the children have</p>
-<p>been learning about Advent and the importance of this special season, as a time of</p>
-<p>preparation for the birth of Jesus Christ. For their parish gift this month, the children</p>
-<p>will be receiving a Christmas treat for all their hard work and dedication that they have</p>
-<p>shown towards their First Holy Communion preparation so far.</p>
-<p>A Walk through the Christmas Story Come and join us this year for a walk through</p>
-<p>the Christmas story around St. Patrick&#x27;s Catholic Church in Crossroads, Killygordon.</p>
-<p>This self-guided tour will include different scenes set up around the Church from the</p>
-<p>Christmas story and includes a Live Crib with animals, finishing up with candlelit</p>
-<p>adoration and Christmas carols inside the Church with confessions available throughout.</p>
-<p>Hot chocolate and refreshments will be served across the road at the Parochial House.</p>
-<p>This free event will be open from 4.00 – 6.00pm on Sunday 20th December.</p>
-<p>Prayer for Vocations We pray for our seminarians and the men discerning a vocation</p>
-<p>to the diocesan priesthood, that they, like John the Baptist, will be ‘witnesses to speak</p>
-<p>for the Light,’ that they will bring the loving, healing and merciful love and peace of</p>
-<p>Christ into the world.</p>
-<p>EARLY NOTICE ~ CHRISTMAS MASS TIMES 2026</p>
+<p>Christmas Mass Times 2026</p>
 <p>Thursday 24th December - Christmas Eve</p>
 <p>St. Mary’s Church, Altinure: 6.00pm</p>
 <p>St. Joseph’s Church, Fincairn: 7.00pm</p>
@@ -1114,78 +1073,137 @@
 <p>Friday 25th December - Christmas Day</p>
 <p>St. Joseph’s Church, Fincairn: 9.15am</p>
 <p>St. Mary’s Church, Altinure: 10.30am</p>
-<p>St. Peter’s &amp; St. Paul’s Church, Foreglen: 12noon</p>
+<p>St. Peter’s &amp; St. Paul’s Church, Foreglen: 12pm Noon</p>
+<p>Weekend Mass Times for Sunday 27th December 2026</p>
+<p>St. Joseph’s Church, Fincairn: 7.00pm Vigil; 9.15am</p>
+<p>St. Mary’s Church, Altinure: 10.30am</p>
+<h3 class="b-head">Confessions</h3>
+<p>St. Joseph’s Church, Fincairn: Saturday 6.30pm</p>
+<p>Christmas 2026 and New Year 2027</p>
+<p>Fr. McGirr would like to take this opportunity to wish all parishioners a</p>
+<p>Happy and Holy Christmas and a Peaceful New Year.</p>
+<p>May the Christmas Season bring many Blessings to you,</p>
+<p>your families and our Parish.</p>
+<p>Trócaire&#x27;Gifts of Change&#x27; are gifts that transform lives, bringing real hope and</p>
+<p>opportunities to families and communities living in poverty. Money raised supports</p>
+<p>Trócaire’s work in an ethical and sustainable way and goes toward buying life changing</p>
+<p>products for some of the poorest people in the world, and for people severely affected</p>
+<p>by climate change and conflict. Trócaire is also working with its partners in Gaza and</p>
+<p>the Middle East and money raised will also support their essential work there. All gifts</p>
+<p>are real items, sourced in-country which go to families in need of our support. You can</p>
+<p>buy a Gift and help change lives this Christmas by going online at <a href="https://www.trocaire.org/gifts" target="_blank" rel="noopener noreferrer">www.trocaire.org/gifts</a>,</p>
+<p>Tel 0800 912 1200 or calling at 60 Berry Street, Belfast, BT1 1FJ.</p>
+<p>Happy Christmas from Children in Crossfire 2026 Children in Crossfire would like</p>
+<p>to thank all the parishioners who have supported our Advent Appeal. If you would like</p>
+<p>to donate, packs are still available from the back of the church. You can donate directly</p>
+<p>or return via the chapel in the New Year. Children in Crossfire&#x27;s goal, with your support,</p>
+<p>is to give those children the better future they deserve. You will learn more about the</p>
+<p>work in the pack or visit <a href="https://www.childrenincrossfire.org/addis-ababa-25/" target="_blank" rel="noopener noreferrer">https://www.childrenincrossfire.org/addis-ababa-25/</a></p>
+<p>The Net December 2026 the latest edition of ‘The Net’ is available in print in church</p>
+<p>porches as well as on the Diocesan website. For coverage of faith related stories just</p>
+<p>email <a href="mailto:editorthenet15@gmail.com" target="_blank" rel="noopener noreferrer">editorthenet15@gmail.com</a>.</p>
+<p>January</p>
+<p>St Joseph’s Church, Fincairn</p>
+<p>St Mary’s Church, Altinure</p>
+<p>7.00pm</p>
+<p>9.15am</p>
+<p>10.30am</p>
+<p>Readers</p>
+<p>Briege O’Neill</p>
+<p>Liam Campbell</p>
+<p>Noeleen McGlinchey</p>
+<p>Eucharistic</p>
+<p>Ministers</p>
+<p>Bernie Lynch</p>
+<p>Briege O’Neill</p>
+<p>Flowers</p>
+<p>Pauline McGrellis</p>
+<p>Sheila Byrne</p>
+<p>Cleaning</p>
+<p>Bernie Lynch, Kathleen Lynch &amp; Carol Anne</p>
+<p>McGinty</p>
+<p>Marie Conway, Regina Forrester</p>
+<p>Counters</p>
+<p>Liam Campbell, Siobhan Campbell, Vincent</p>
+<p>McCloskey, Geraldine McCloskey, Pat</p>
+<p>McCullagh, Bernie McCullagh</p>
+<p>Philomena Conway, Sean Conway,</p>
+<p>Karen Feeney</p>
+<p>Collectors</p>
+<p>Dermot Lynch,</p>
+<p>Sean Roe McCloskey</p>
+<p>Anthony O’Neill,</p>
+<p>Patrick McGrellis</p>
+<p>Eamon Feeney, Patrick Conway</p>
 <p>Banagher</p>
 <hr>
 <p class="page-label">Page 2</p>
-<p>Children in Crossfire Advent Appeal 2026 Children in Crossfire&#x27;s Advent Appeal</p>
-<p>packs are available at the back of the chapel. This year, they are highlighting a</p>
-<p>programme which aims to provide a daily nutritious meal for primary school children in</p>
-<p>Tanzania&#x27;s Kondoa district. You can watch a short video by scanning the QR code. Please</p>
-<p>pick up a pack and support Children in Crossfire this Christmas. Thank you for your</p>
-<p>support.</p>
+<p>Prayer for Vocations We pray that our diocesan seminarians and the men considering</p>
+<p>a vocation will echo Mary&#x27;s ‘Yes’ to the Lord&#x27;s call to them to serve the Church as priests.</p>
+<p>Medjugorje Pilgrimage (Marian Pilgrimages Dublin) 5th – 12th May 2027: Derry Airport</p>
+<p>– Mostar. £795 per person sharing if £200 deposit paid before 31st January. From</p>
+<p>February cost is £835 pp sharing. Insurance extra cost of £40, 80 years and over £80,</p>
+<p>or you can purchase your own. Single Room Supplement costs £150. Accommodation</p>
+<p>Tomato Pansion. For booking and further information call group leader: Anne Duffy on</p>
+<p><a href="tel:+3537736005396" style="color:#1d4ed8;font-weight:600;">077 3600 5396</a>.</p>
 <p>Feast Days</p>
-<p>Monday 14th December: St. John of the Cross, Priest, Doctor (1542 - 1591) was</p>
-<p>born in Fontiveros in Spain. He spent some time as a Carmelite friar before, in 1568,</p>
-<p>Saint Teresa of Ávila persuaded him to pioneer the reform of the Carmelite order. This</p>
-<p>was a difficult task and a dangerous one as he suffered imprisonment and severe</p>
-<p>punishment at the hands of the Church authorities. He died at the monastery of Ubeda</p>
-<p>in Andalusia on 14th December 1591. The monks there had initially treated him as the</p>
-<p>worst of sinners, but by the time he died they had recognised his holiness and his funeral</p>
-<p>was the occasion of a great outburst of enthusiasm. His works include two major mystical</p>
-<p>poems – he is considered one of the great poets of the Spanish language – and detailed</p>
-<p>commentaries on them and the spiritual truths they convey. He was canonized in 1726</p>
-<p>and declared a Doctor of the Church in 1926.</p>
-<p>Friday 18th December: St. Flannan lived in the seventh century and was the son of a</p>
-<p>king of Thomond. He entered Molua’s monastery at Killaloe and became abbot there.</p>
-<p>He is the patron saint of the Diocese of Killaloe and its first bishop. He is remembered</p>
-<p>as a great preacher.</p>
-<p>OFFERTORY COLLECTION</p>
-<p>5th &amp; 6th December 2026</p>
-<p>St. Joseph’s Church, Fincairn: £725</p>
-<p>St. Mary’s Church, Altinure: £670</p>
-<p>St. Peter’s &amp; St. Paul’s Church, Foreglen: £615</p>
+<p>Monday 21st December: St. Peter Canisius, priest, Doctor (1521 - 1597) was born</p>
+<p>in Nijmegen (now in the Netherlands) in 1521. He studied at Cologne and joined the</p>
+<p>Society of Jesus. He was ordained priest in 1546. He was sent to Germany, where for</p>
+<p>many years he worked hard to defend and strengthen the Catholic faith both by writing</p>
+<p>and by preaching. He wrote many books, of which The Catechism is particularly</p>
+<p>noteworthy. He died at Fribourg in Switzerland on 21st November 1597.</p>
+<p>Wednesday 23rd December: St. John of Kety was born in Kęty in the Diocese of</p>
+<p>Kraków in 1390. He became a priest and for many years taught at the University of</p>
+<p>Kraków; later he became parish priest of Olkusz. He taught and researched in both</p>
+<p>physics and theology and excelled in holiness and in charity towards his neighbour, in</p>
+<p>which he was an example to his colleagues and pupils. He died in 1473.</p>
+<p>Saturday 26th December: St. Stephen, the first Martyr, was one of the deacons</p>
+<p>appointed by the Apostles to organize the distribution of food to the poor. He performed</p>
+<p>many miracles and confounded the Jews in disputation. They fabricated false charges</p>
+<p>against him. At his trial he preached the risen Christ to them, so they stoned him to</p>
+<p>death. He prayed for his persecutors as he was dying. One of them, Saul of Tarsus,</p>
+<p>who was looking after the cloaks of the stone-throwers, was later converted to the Faith</p>
+<p>and became the great missionary St. Paul.</p>
+<p>OFFERTORY COLLECTIONS</p>
+<p>12th &amp; 13th December 2026</p>
+<p>St. Joseph’s Church, Fincairn: £1,210</p>
+<p>St. Mary’s Church, Altinure: £390</p>
 <p>Please consider online contributions and Gift Aid. Online Contributions to:</p>
 <p>Parish of Banagher Sort Code: 950306 A/c 51052659</p>
-<p>Thank you for your continued generosity.</p>
+<p>Thank you for your continued generosity</p>
 <h3 class="b-head">COMMUNITY NEWS</h3>
-<p>St. Canice’s Primary School, Feeny, Christmas Bake Sale Everyone is warmly</p>
-<p>invited to our Christmas Bake Sale on Monday 14th December at 10.00am in the school</p>
-<p>hall. All proceeds will go towards Mary’s Meals and St. Vincent de Paul (SVDP).</p>
-<p>Donations of home baking are greatly appreciated and can be delivered to the school hall</p>
-<p>between 9.00am and 9.30am. Come along, enjoy a cup of tea and a bun, and support</p>
-<p>two wonderful causes. Everyone welcome.</p>
-<p>St. Mary’s GAC Lotto Numbers for 8th December were 11, 15, 19 &amp; 26. Winning £25</p>
-<p>each were Michael McWilliams, Denise Burke, Keith Hutchinson and Sam Guy. Thanks</p>
-<p>to everyone who continues to support our club lotto, it is greatly appreciated. Next</p>
-<p>week’s jackpot is £2,700.</p>
-<p>Learmount Community Development Group (Park): Week commencing Monday</p>
-<p>14th December 2026: Monday 14th: Time For Me Ladies (10.30 am - 12.30 pm); Ladies</p>
-<p>yoga (7 - 7.45 pm); Men&#x27;s Yoga (8 - 8.45 pm); Evening Art Class (7-9 pm); Tuesday</p>
-<p>15th: Men&#x27;s Hobby Workshop (10.30 am - 12.30 pm); Craft and Crochet Club (10.30 -</p>
-<p>12.30 pm); Dementia Social Group: Meet at 11 am for Christmas outing to Strabane;</p>
-<p>Wednesday 16th Gardening Club: (11 am); Thursday 17th: Post Office Outreach</p>
-<p>Service (9 am - 12 pm); Painting for Pleasure (10.30 am - 12.30 pm); Park 60+ Club (12</p>
-<p>- 2 pm); Friday 18th: Learmount Walking Group meet at 10.30 am at the Community</p>
-<p>Centre); Saturday 19th: RESCHEDULED: Mini PAC (10 - 11 am); PAC Club (11.30am</p>
-<p>- 1 pm). The Learmount Group will close on Tuesday 22nd December for the holidays</p>
-<p>and will reopen to the public on Monday 11th January 2027. We wish all our users a very</p>
-<p>happy and healthy Christmas and thank you all for your support throughout the year. For</p>
-<p>further details, Contact Karen or Min - Tel. <a href="tel:+442877781881" style="color:#1d4ed8;font-weight:600;">028 7778 1881</a> /WhatsApp <a href="tel:+3537751118656" style="color:#1d4ed8;font-weight:600;">07751118656</a> /</p>
-<p>DM/</p>
+<p>Christmas Grave Wreaths Orders are now being taken for Christmas Grave Wreaths.</p>
+<p>Contact Pauline on <a href="tel:+3537849281050" style="color:#1d4ed8;font-weight:600;">078 4928 1050</a>.</p>
+<p>St. Mary’s GAC Banagher Lotto numbers for 15.12.26 were 9, 18, 27 &amp; 28. Winning</p>
+<p>£20 each were Leon Faulkner x 2, Callum Armstong, Elaine Gormley, D. Crossan &amp; Aoife</p>
+<p>McGrellis. Next week’s Jackpot is £2,800.</p>
+<p>Festive Bingo next Sunday 27th December, starting at 4.00pm in Fincairn Hall. Free</p>
+<p>Raffle after every game.</p>
+<p>Learmount Community Development Group The Learmount Group will close on</p>
+<p>Tuesday 22nd December for the holidays and will reopen to the public on Monday 11th</p>
+<p>January 2027. We wish all our users a very happy and healthy Christmas and thank</p>
+<p>you all for your support throughout the year. For further details, Contact Karen or Min</p>
+<p>- Tel. <a href="tel:+442877781881" style="color:#1d4ed8;font-weight:600;">028 7778 1881</a> /WhatsApp <a href="tel:+3537751118656" style="color:#1d4ed8;font-weight:600;">07751118656</a> / DM/</p>
 <h4 class="b-sub">email</h4>
 <p><a href="mailto:Admin@learmountgroup.org" target="_blank" rel="noopener noreferrer">Admin@learmountgroup.org</a></p>
-<p>The Stonemasons Cottage (History Group), Ballyrory, will be holding a talk, ahead</p>
-<p>of its book launch, about historical cottages in Learmount Civil Parish (all townlands in</p>
-<p>Craigbane / Learmount area) on Thursday 7th January 2027 at 7.30pm in Craigbane</p>
-<p>Parish Hall with refreshments provided. Free event. To confirm your attendance, text:</p>
-<p><a href="tel:+3537597188034" style="color:#1d4ed8;font-weight:600;">075 9718 8034</a> or</p>
-<h4 class="b-sub">email</h4>
-<p><a href="mailto:pat.deeny@outlook.com" target="_blank" rel="noopener noreferrer">pat.deeny@outlook.com</a>.</p>
+<p>Thanks to the generosity of the parishioners of St. Mary&#x27;s, Altinure, a total of</p>
+<p>£194 was raised. This money will be lodged into the Learmount Dementia Fund and will</p>
+<p>be used to support people living with dementia and their families locally in Park through</p>
+<p>the work of the Park Dementia Group. We are incredibly grateful for the kindness</p>
+<p>and support shown by the parish community. Every contribution helps us continue to</p>
+<p>provide valuable services and activities for those affected by dementia in our local area.</p>
+<p>Privacy Notice - The Diocese of Derry complies with regulations. A privacy</p>
+<p>notice is available on the Parish Website or by contacting the Parish Office. Live stream</p>
+<p>and recordings of Mass and Services in St. Joseph’s Church, Fincairn, St. Mary’s Church,</p>
+<p>Altinure and St. Peter’s &amp; St. Paul’s Church, Foreglen are available online. Please note</p>
+<p>that the first three rows of seats are visible online in St. Joseph’s Church, Fincairn and</p>
+<p>St. Peter’s &amp; St. Paul’s Church, Foreglen, and the first six rows of seats in St. Mary’s</p>
+<p>Church, Altinure.</p>
 <p>The Parish Webcams are now available to view on the Firestick. If you search for the</p>
 <p>i Tech Media App and download it to your Firestick, you can then search for the Church.</p>
 <p>PARISH CLERGY</p>
-<p>Fr. Dermot McGirr, P.P.</p>
+<p>Fr. Dermot McGirr P.P.</p>
 <p>42 Glenedra Road, Feeny, BT47 4TW</p>
 <h4 class="b-sub">Tel</h4>
 <p><a href="tel:+442877781223" style="color:#1d4ed8;font-weight:600;">028 7778 1223</a></p>
@@ -1194,8 +1212,8 @@
 <h3 class="b-head">CONTACT US</h3>
 <p>To arrange a Baptism, Wedding or Anniversary Mass, please call Fr. Dermot or the</p>
 <p>secretaries on <a href="tel:+442877781223" style="color:#1d4ed8;font-weight:600;">028 7778 1223</a> or email <a href="mailto:banagherparish@derrydiocese.org" target="_blank" rel="noopener noreferrer">banagherparish@derrydiocese.org</a>.</p>
-<h3 class="b-head">Parish Office</h3>
-<p>opening hours: Monday to Friday: 9.30am - 12.30pm.</p>
+<p>The Parish Office will close for Christmas next week and will reopen on</p>
+<p>Tuesday 5th January from 9.30am - 12.30pm.</p>
 <p>Mass is Live on the Webcam at <a href="https://www.banagherparish.com" target="_blank" rel="noopener noreferrer">www.banagherparish.com</a></p>
 <p>SVP Confidential Helpline: <a href="tel:+3537593954973" style="color:#1d4ed8;font-weight:600;">075 9395 4973</a></p></div>
       <div class="note-box">Note: The text version is made automatically from the PDF and may contain errors, so please check the original PDF.</div>
@@ -1204,7 +1222,7 @@
     <section class="parish-section">
       <h2 class="section-heading">Other DERRY Parishes</h2>
       <input id="parish-filter" class="parish-filter" type="search" placeholder="Filter parishes..." aria-label="Filter parishes" />
-      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="aghyaran"><a class="parish-link" href="parishofaghyaran.html" target="_blank" rel="noopener noreferrer">Aghyaran</a></li><li class="parish-item" data-name="ardmore"><a class="parish-link" href="ardmoreparish.html" target="_blank" rel="noopener noreferrer">Ardmore</a></li><li class="parish-item" data-name="ballinascreen (&amp; desertmartin amalgamated)"><a class="parish-link" href="parishofballinascreen.html" target="_blank" rel="noopener noreferrer">Ballinascreen (&amp; Desertmartin amalgamated)</a></li><li class="parish-item" data-name="bellaghy"><a class="parish-link" href="bellaghyparish.html" target="_blank" rel="noopener noreferrer">Bellaghy</a></li><li class="parish-item" data-name="buncrana"><a class="parish-link" href="buncranaparish.html" target="_blank" rel="noopener noreferrer">Buncrana</a></li><li class="parish-item" data-name="camus"><a class="parish-link" href="camusparish.html" target="_blank" rel="noopener noreferrer">Camus</a></li><li class="parish-item" data-name="cappagh (&amp; killyclogher amalgamated)"><a class="parish-link" href="cappaghparish.html" target="_blank" rel="noopener noreferrer">Cappagh (&amp; Killyclogher amalgamated)</a></li><li class="parish-item" data-name="carndonagh"><a class="parish-link" href="carndonaghparish.html" target="_blank" rel="noopener noreferrer">Carndonagh</a></li><li class="parish-item" data-name="castlederg"><a class="parish-link" href="castledergparish.html" target="_blank" rel="noopener noreferrer">Castlederg</a></li><li class="parish-item" data-name="claudy"><a class="parish-link" href="parishofclaudy.html" target="_blank" rel="noopener noreferrer">Claudy</a></li><li class="parish-item" data-name="clonleigh (strabane pastoral area)"><a class="parish-link" href="clonleighparish.html" target="_blank" rel="noopener noreferrer">Clonleigh (Strabane Pastoral Area)</a></li><li class="parish-item" data-name="clonmany"><a class="parish-link" href="clonmanyparish.html" target="_blank" rel="noopener noreferrer">Clonmany</a></li><li class="parish-item" data-name="coleraine (dunboe, macosquin, aghadowey)"><a class="parish-link" href="dmaparish.html" target="_blank" rel="noopener noreferrer">Coleraine (Dunboe, Macosquin, Aghadowey)</a></li><li class="parish-item" data-name="culdaff"><a class="parish-link" href="culdaffparish.html" target="_blank" rel="noopener noreferrer">Culdaff</a></li><li class="parish-item" data-name="drumquin"><a class="parish-link" href="drumquinparish.html" target="_blank" rel="noopener noreferrer">Drumquin</a></li><li class="parish-item" data-name="drumragh"><a class="parish-link" href="drumraghparish.html" target="_blank" rel="noopener noreferrer">Drumragh</a></li><li class="parish-item" data-name="dungiven"><a class="parish-link" href="parishofdungiven.html" target="_blank" rel="noopener noreferrer">Dungiven</a></li><li class="parish-item" data-name="errigal"><a class="parish-link" href="errigalparish.html" target="_blank" rel="noopener noreferrer">Errigal</a></li><li class="parish-item" data-name="fahan"><a class="parish-link" href="fahanparish.html" target="_blank" rel="noopener noreferrer">Fahan</a></li><li class="parish-item" data-name="granaghan"><a class="parish-link" href="granaghanparish.html" target="_blank" rel="noopener noreferrer">Granaghan</a></li><li class="parish-item" data-name="greenlough"><a class="parish-link" href="greenlough.html" target="_blank" rel="noopener noreferrer">Greenlough</a></li><li class="parish-item" data-name="holy family"><a class="parish-link" href="holyfamily-parish.html" target="_blank" rel="noopener noreferrer">Holy Family</a></li><li class="parish-item" data-name="iskaheen"><a class="parish-link" href="iskaheenparish.html" target="_blank" rel="noopener noreferrer">Iskaheen</a></li><li class="parish-item" data-name="kilrea"><a class="parish-link" href="parishofkilrea.html" target="_blank" rel="noopener noreferrer">Kilrea</a></li><li class="parish-item" data-name="lavey"><a class="parish-link" href="laveyparish.html" target="_blank" rel="noopener noreferrer">Lavey</a></li><li class="parish-item" data-name="leckpatrick"><a class="parish-link" href="leckpatrickparish.html" target="_blank" rel="noopener noreferrer">Leckpatrick</a></li><li class="parish-item" data-name="limavady"><a class="parish-link" href="limavadyparish.html" target="_blank" rel="noopener noreferrer">Limavady</a></li><li class="parish-item" data-name="maghera (derry)"><a class="parish-link" href="magheraparishderry.html" target="_blank" rel="noopener noreferrer">Maghera (Derry)</a></li><li class="parish-item" data-name="melmount (mourne)"><a class="parish-link" href="melmountparish.html" target="_blank" rel="noopener noreferrer">Melmount (Mourne)</a></li><li class="parish-item" data-name="moville"><a class="parish-link" href="movilleparish.html" target="_blank" rel="noopener noreferrer">Moville</a></li><li class="parish-item" data-name="st eugene&#x27;s cathedral (templemore)"><a class="parish-link" href="steugenescathedral.html" target="_blank" rel="noopener noreferrer">St Eugene&#x27;s Cathedral (Templemore)</a></li><li class="parish-item" data-name="st mary&#x27;s parish creggan"><a class="parish-link" href="stmarysparishcreggan.html" target="_blank" rel="noopener noreferrer">St Mary&#x27;s Parish Creggan</a></li><li class="parish-item" data-name="star of the sea (magilligan)"><a class="parish-link" href="staroftheseacatholic.html" target="_blank" rel="noopener noreferrer">Star of the Sea (Magilligan)</a></li><li class="parish-item" data-name="waterside (&amp; strathfoyle amalgamated)"><a class="parish-link" href="watersideparish.html" target="_blank" rel="noopener noreferrer">Waterside (&amp; Strathfoyle amalgamated)</a></li></ul>
+      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="aghyaran"><a class="parish-link" href="parishofaghyaran.html" target="_blank" rel="noopener noreferrer">Aghyaran</a></li><li class="parish-item" data-name="ardmore"><a class="parish-link" href="ardmoreparish.html" target="_blank" rel="noopener noreferrer">Ardmore</a></li><li class="parish-item" data-name="ballinascreen (&amp; desertmartin amalgamated)"><a class="parish-link" href="parishofballinascreen.html" target="_blank" rel="noopener noreferrer">Ballinascreen (&amp; Desertmartin amalgamated)</a></li><li class="parish-item" data-name="bellaghy"><a class="parish-link" href="bellaghyparish.html" target="_blank" rel="noopener noreferrer">Bellaghy</a></li><li class="parish-item" data-name="buncrana"><a class="parish-link" href="buncranaparish.html" target="_blank" rel="noopener noreferrer">Buncrana</a></li><li class="parish-item" data-name="camus"><a class="parish-link" href="camusparish.html" target="_blank" rel="noopener noreferrer">Camus</a></li><li class="parish-item" data-name="cappagh (&amp; killyclogher amalgamated)"><a class="parish-link" href="cappaghparish.html" target="_blank" rel="noopener noreferrer">Cappagh (&amp; Killyclogher amalgamated)</a></li><li class="parish-item" data-name="carndonagh"><a class="parish-link" href="carndonaghparish.html" target="_blank" rel="noopener noreferrer">Carndonagh</a></li><li class="parish-item" data-name="castlederg"><a class="parish-link" href="castledergparish.html" target="_blank" rel="noopener noreferrer">Castlederg</a></li><li class="parish-item" data-name="claudy"><a class="parish-link" href="parishofclaudy.html" target="_blank" rel="noopener noreferrer">Claudy</a></li><li class="parish-item" data-name="clonleigh (strabane pastoral area)"><a class="parish-link" href="clonleighparish.html" target="_blank" rel="noopener noreferrer">Clonleigh (Strabane Pastoral Area)</a></li><li class="parish-item" data-name="clonmany"><a class="parish-link" href="clonmanyparish.html" target="_blank" rel="noopener noreferrer">Clonmany</a></li><li class="parish-item" data-name="coleraine (dunboe, macosquin, aghadowey)"><a class="parish-link" href="dmaparish.html" target="_blank" rel="noopener noreferrer">Coleraine (Dunboe, Macosquin, Aghadowey)</a></li><li class="parish-item" data-name="culdaff"><a class="parish-link" href="culdaffparish.html" target="_blank" rel="noopener noreferrer">Culdaff</a></li><li class="parish-item" data-name="culmoe"><a class="parish-link" href="culmoreparish.html" target="_blank" rel="noopener noreferrer">Culmoe</a></li><li class="parish-item" data-name="drumquin"><a class="parish-link" href="drumquinparish.html" target="_blank" rel="noopener noreferrer">Drumquin</a></li><li class="parish-item" data-name="drumragh"><a class="parish-link" href="drumraghparish.html" target="_blank" rel="noopener noreferrer">Drumragh</a></li><li class="parish-item" data-name="dungiven"><a class="parish-link" href="parishofdungiven.html" target="_blank" rel="noopener noreferrer">Dungiven</a></li><li class="parish-item" data-name="errigal"><a class="parish-link" href="errigalparish.html" target="_blank" rel="noopener noreferrer">Errigal</a></li><li class="parish-item" data-name="fahan"><a class="parish-link" href="fahanparish.html" target="_blank" rel="noopener noreferrer">Fahan</a></li><li class="parish-item" data-name="granaghan"><a class="parish-link" href="granaghanparish.html" target="_blank" rel="noopener noreferrer">Granaghan</a></li><li class="parish-item" data-name="greenlough"><a class="parish-link" href="greenlough.html" target="_blank" rel="noopener noreferrer">Greenlough</a></li><li class="parish-item" data-name="holy family"><a class="parish-link" href="holyfamily-parish.html" target="_blank" rel="noopener noreferrer">Holy Family</a></li><li class="parish-item" data-name="iskaheen"><a class="parish-link" href="iskaheenparish.html" target="_blank" rel="noopener noreferrer">Iskaheen</a></li><li class="parish-item" data-name="kilrea"><a class="parish-link" href="parishofkilrea.html" target="_blank" rel="noopener noreferrer">Kilrea</a></li><li class="parish-item" data-name="lavey"><a class="parish-link" href="laveyparish.html" target="_blank" rel="noopener noreferrer">Lavey</a></li><li class="parish-item" data-name="leckpatrick"><a class="parish-link" href="leckpatrickparish.html" target="_blank" rel="noopener noreferrer">Leckpatrick</a></li><li class="parish-item" data-name="limavady"><a class="parish-link" href="limavadyparish.html" target="_blank" rel="noopener noreferrer">Limavady</a></li><li class="parish-item" data-name="maghera (derry)"><a class="parish-link" href="magheraparishderry.html" target="_blank" rel="noopener noreferrer">Maghera (Derry)</a></li><li class="parish-item" data-name="melmount (mourne)"><a class="parish-link" href="melmountparish.html" target="_blank" rel="noopener noreferrer">Melmount (Mourne)</a></li><li class="parish-item" data-name="moville"><a class="parish-link" href="movilleparish.html" target="_blank" rel="noopener noreferrer">Moville</a></li><li class="parish-item" data-name="st eugene&#x27;s cathedral (templemore)"><a class="parish-link" href="steugenescathedral.html" target="_blank" rel="noopener noreferrer">St Eugene&#x27;s Cathedral (Templemore)</a></li><li class="parish-item" data-name="st mary&#x27;s parish creggan"><a class="parish-link" href="stmarysparishcreggan.html" target="_blank" rel="noopener noreferrer">St Mary&#x27;s Parish Creggan</a></li><li class="parish-item" data-name="star of the sea (magilligan)"><a class="parish-link" href="staroftheseacatholic.html" target="_blank" rel="noopener noreferrer">Star of the Sea (Magilligan)</a></li><li class="parish-item" data-name="steelstown"><a class="parish-link" href="steelstownparish.html" target="_blank" rel="noopener noreferrer">Steelstown</a></li><li class="parish-item" data-name="waterside (&amp; strathfoyle amalgamated)"><a class="parish-link" href="watersideparish.html" target="_blank" rel="noopener noreferrer">Waterside (&amp; Strathfoyle amalgamated)</a></li></ul>
     </section>
   </div>
   <footer class="pp-footer"><div class="footer-inner"><span>© 2026 Parish Press</span><a class="pp-credits-link" href="/credits/">Photo credits</a></div></footer>

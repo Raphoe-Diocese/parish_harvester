@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5" />
-  <title>Tempo (Pobal) Bulletin — 13/12/2026</title>
+  <title>Tempo (Pobal) Bulletin — 20/12/2026</title>
   <link rel="icon" type="image/png" href="/favicon.png" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   
@@ -227,9 +227,15 @@
       color: #fff;
       flex: 0 0 auto;
     }
-    .pdf-inpage-backup { display: flex; gap: 8px; flex-wrap: wrap; }
-    .pdf-inpage-backup a { color: #fff; font-weight: 700; font-size: 0.85rem; }
-    .pdf-inpage-status { padding: 10px 12px; background: #1f3d3c; color: #d8f0ee; font-size: 0.9rem; }
+    /* Open PDF (left) / Download (right) buttons; same rules as the
+       pp-pdf-toolbar-style block that pdf-inpage-viewer.js injects. */
+    .pdf-inpage-toolbar .pdf-inpage-backup{display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:8px;width:100%}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-width:44px;min-height:44px;padding:8px 18px;background:#166678;color:#fff;border:2px solid #fff;border-radius:8px;font-weight:700;font-size:1rem;line-height:1.2;text-decoration:none;white-space:nowrap;cursor:pointer}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab:hover,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download:hover{background:#fff;color:#166678}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab:focus-visible,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download:focus-visible{outline:3px solid #ffd89a;outline-offset:2px}
+    .pdf-inpage-status { padding: 10px 12px; background: #166678; color: #fff; font-size: 0.9rem; }
+    html body .pdf-inpage-viewer .pdf-inpage-status{background:#166678;color:#fff;border-top:1px solid rgba(255,255,255,.2)}
+    html body .pdf-inpage-viewer .pdf-inpage-status.is-error{background:#ffd89a;color:#3b1f00;border-top-color:#8a5a00}
     .pdf-inpage-pages {
       box-sizing: border-box;
       flex: 0 0 auto;
@@ -988,12 +994,12 @@
   <div class="page">
     
     <header class="header has-hero" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/2/2b/St_Macartans_Cathedral_Monaghan_Ireland.jpg/1280px-St_Macartans_Cathedral_Monaghan_Ireland.jpg');background-position:center 30%;">
-      <a class="back-link" href="../../dioceses/clogher/index.html" target="_blank" rel="noopener noreferrer">← Back to Clogher newsletters</a>
+      <a class="back-link" href="../../dioceses/clogher/index.html">← Back to Clogher newsletters</a>
       <p class="diocese-label">CLOGHER</p>
       <h1>Tempo (Pobal) Parish Bulletin</h1>
       <p class="hero-text">Mass times, notices and parish news from Tempo (Pobal).</p>
       
-      <p class="meta">This week&#x27;s bulletin for Tempo (Pobal) — 13/12/2026. Also in the Clogher Diocese newsletters.</p>
+      <p class="meta">This week&#x27;s bulletin for Tempo (Pobal) — 20/12/2026. Also in the Clogher Diocese newsletters.</p>
       <a class="download-link-top pdf-force-download" href="tempo.pdf" download="tempo.pdf">Download (PDF)</a>
     </header>
     
@@ -1050,47 +1056,36 @@
         </div>
         <a class="ocr-open-text" href="tempo-ocr.html" target="_blank" rel="noopener noreferrer">Open text in new tab</a>
       </div>
-      <div id="ocr-panel"><header class="ocr-parish-masthead" id="ocr-parish-tempo-pobal" data-parish-name="Tempo (Pobal)"><h2 class="ocr-parish-name">Tempo (Pobal)</h2><p class="ocr-parish-date">13/12/2026</p></header>
+      <div id="ocr-panel"><header class="ocr-parish-masthead" id="ocr-parish-tempo-pobal" data-parish-name="Tempo (Pobal)"><h2 class="ocr-parish-name">Tempo (Pobal)</h2><p class="ocr-parish-date">20/12/2026</p></header>
 <p class="page-label">Page 1</p>
 <p>PARISH OF POBAL</p>
-<p>Third Sunday of Advent</p>
-<p>13th December 2026</p>
+<p>Fourth Sunday of Advent</p>
+<p>20th December 2026</p>
 <p>Website: pobalparish.com and Webcam - <a href="https://www.churchservices.tv/Tempo" target="_blank" rel="noopener noreferrer">www.churchservices.tv/Tempo</a></p>
 <p>Parish Priest: Mgr Peter O’Reilly, Contact <a href="tel:+442866322075" style="color:#1d4ed8;font-weight:600;">028 6632-2075</a></p>
 <p>Enniskillen Parish Office.</p>
 <h3 class="b-head">Sunday Masses</h3>
 <p>Tempo: 11.00am</p>
 <p>Cradien: 9.30am (First and Last Sunday of the month); 9.30am Lisbellaw (Middle Sundays)</p>
-<p>Eucharistic Ministers: Tempo: Sunday 20th December – Mary Rogers &amp; Mary Rogers.</p>
+<p>Eucharistic Ministers: Tempo: Sunday 27th December – Vonnie Fee &amp; Charlene McLoughlin.</p>
 <h3 class="b-head">Weekday Mass</h3>
-<p>Tempo: Friday 7.00pm</p>
+<p>Tempo: No Mass on Friday 25th December at 7.00pm.</p>
 <p>Adoration of the Blessed Sacrament: takes place in the Church of the Immaculate Conception, Tempo each</p>
 <p>Friday morning from 10am – 1pm. Parishioners are welcome to come along.</p>
+<p>There will be no Adoration on Friday 25th December.</p>
 <p>Confessions: in St Michael’s Church, Enniskillen each Saturday 10am – 12 noon and 5pm – 5.45pm</p>
-<p>Anniversaries: Tempo: Sunday 13/12 (11.00am) M.M.M. Irene Leonardo, Brazil</p>
-<p>Reflection: Gaudete Sunday</p>
-<p>Gaudete is a Latin word that means rejoice. Halfway through Advent, the Church calls us to joy. This is not</p>
-<p>joy that ignores the hard things in life. It is joy that refuses to let them have the last word. In the First</p>
-<p>Reading, Isaiah speaks of good news for the poor and healing for broken hearts. He pictures God making</p>
-<p>new life spring up, the way a garden brings up its seeds. In the Second Reading, St Paul&#x27;s advice is simple:</p>
-<p>be happy, pray constantly, give thanks in all things, and hold on to what is good. In the Gospel, John the</p>
-<p>Baptist is clear that he is not the light. His part is to bear witness to the one already standing among the</p>
-<p>people. All three point to a way of seeing life as gift rather than burden. This weekend in Tempo we give</p>
-<p>thanks for two hundred years of a church built by people who saw it that way. As Christmas comes closer,</p>
-<p>may we too have backs for the burdens, and eyes for the gift that life is.</p>
-<p>Reconciliation Service: This Sunday evening (13th December) at 7.30pm in St Michael’s Church, Enniskillen.</p>
-<p>Individual Confessions available.</p>
+<p>Anniversaries: Tempo: Sunday 27/12 (11.00am) M.M.M. Barney McCarney, Shankill.</p>
+<p>Reflection: A Place in God&#x27;s Plan</p>
+<p>In a parish like ours, we know one another&#x27;s stories. We know the families, the farms, the names on the</p>
+<p>headstones, the people who carried us through hard years. That knowing is a gift. It tells us our lives matter.</p>
+<p>This Sunday&#x27;s readings tell us God knows our stories too. David, once a shepherd boy, is told his house will</p>
+<p>stand for ever. Mary, a young woman in a small town, is asked to bring God&#x27;s Son into the world. Both lives</p>
+<p>must have seemed ordinary to the neighbours. Neither was ordinary in God&#x27;s eyes. The same is true of us.</p>
+<p>God&#x27;s purpose did not stop with David or Mary. It runs through every life in this parish, quietly, patiently,</p>
+<p>often unnoticed. As Christmas comes, we might pause to see our own lives as God sees them: precious,</p>
+<p>purposeful, and held within a plan that began long before us and reaches beyond us.</p>
 <p>Christmas Masses: Thursday 24th December – Christmas Eve: Mass in Cradien at 7.00pm.</p>
 <p>Friday 25th December – Christmas Day: Mass in Tempo at 11.00am.</p>
-<p>Church of the Immaculate Conception 200th Anniversary: Today</p>
-<p>Sunday 13th December we will mark</p>
-<p>this significant milestone. We would ask that the Gallery be reserved for the Choir, musicians and St Mary’s</p>
-<p>Silver Band.</p>
-<p>Tea/Coffee and Refreshments will be available in St Mary’s Community Centre after Mass.</p>
-<p>We would like to thank Briege Breen, Deja Brew for donating the scones for this afternoon’s tea and Ruairi</p>
-<p>McKeagney who donated the cake.</p>
-<p>We would also like to thank the Papal Cross and JP11 volunteers for making the wreaths for the Church,</p>
-<p>also Tempo Men’s Shed for refurbishing our bench.</p>
 <p>Baptism or Marriage: To arrange for these, please contact Enniskillen Parish Office 6632-2075: Monday</p>
 <p>to Friday 10.30am to 2,30pm.</p>
 <h3 class="b-head">Bingo</h3>
@@ -1098,8 +1093,7 @@
 <p>prizes, £5,000 Jackpot on Game 10 *(on 44 calls or less) Everyone welcome.</p>
 <p>Choir Practice for Youth Choir: each Thursday evening 6.30 – 7.30pm.</p>
 <h3 class="b-head">Sunday Collection</h3>
-<p>s: 6/12/2026 - Monthly - £1,790.00; Education - £165.00; Graveyard - £400.00;</p>
-<p>Rent - £1,000.00</p>
+<p>s: 13/12/2026 - Weekly - £1,540.00; Cathedral Fund - £400.00</p>
 <p>Dates for the Diary: Confirmation for children of St Mary’s P.S. and St Patrick’s P.S. will take place in</p>
 <p>the Church of the Immaculate Conception, Tempo on Friday 16th April 2027 at 6.00pm.</p>
 <p>First Holy Communion for children from St Patrick’s P.S. will take place in the Church of the Immaculate</p>
@@ -1109,10 +1103,12 @@
 <p>St Pauls Missal for 2027: is now on sale at back of both Churches, price £7.50. Do buy a copy! It is very</p>
 <p>easy to use and is also very cheap.</p>
 <p>St Vincent De Paul: wish to thank everyone for their generous donations throughout the year, the helpline</p>
-<p>number is 07736 149986.</p>
-<p>Enniskillen VSOSJ Branch: Monthly Meeting will be held in St Michael&#x27;s Parish Centre on</p>
-<p>Monday 14th</p>
-<p>December at 7pm. New members of all ages are welcome to attend.</p>
+<p>number is 07736 149986. The next Collection will take place on Sunday 3rd January, 2027.</p>
+<p>Deaths: We pray for the happy repose of the soul of Mrs Ann Magee (Nee Noble), Omagh and originally</p>
+<p>Tempo, whose Funeral Mass was celebrated in the Church of the Immaculate Conception, Tempo on</p>
+<p>Thursday, 17th December 2026; also the happy repose of the soul of Gerald McCabe, Barbour Court,</p>
+<p>Enniskillen, Tempo and Derrygonnelly whose Funeral Mass was celebrated in St Patrick’s Church,</p>
+<p>Derrygonnelly on Wednesday 16th December, 2026. May God console all who mourn their loss.</p>
 <p>Tempo (Pobal)</p></div>
       <div class="note-box">Note: The text version is made automatically from the PDF and may contain errors, so please check the original PDF.</div>
     </div>
@@ -1120,7 +1116,7 @@
     <section class="parish-section">
       <h2 class="section-heading">Other CLOGHER Parishes</h2>
       <input id="parish-filter" class="parish-filter" type="search" placeholder="Filter parishes..." aria-label="Filter parishes" />
-      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="ballybay (tullycorbet)"><a class="parish-link" href="ballybay.html" target="_blank" rel="noopener noreferrer">Ballybay (Tullycorbet)</a></li><li class="parish-item" data-name="carrickmacross (machaire rois)"><a class="parish-link" href="carrickmacross.html" target="_blank" rel="noopener noreferrer">Carrickmacross (Machaire Rois)</a></li><li class="parish-item" data-name="castleblayney (muckno, includes clontibret)"><a class="parish-link" href="castleblayney.html" target="_blank" rel="noopener noreferrer">Castleblayney (Muckno, includes Clontibret)</a></li><li class="parish-item" data-name="corcaghan-threemilehouse (kilmore &amp; drumsnatt)"><a class="parish-link" href="corcaghanthreemilehouse.html" target="_blank" rel="noopener noreferrer">Corcaghan-Threemilehouse (Kilmore &amp; Drumsnatt)</a></li><li class="parish-item" data-name="donagh"><a class="parish-link" href="donagh.html" target="_blank" rel="noopener noreferrer">Donagh</a></li><li class="parish-item" data-name="donaghmoyne"><a class="parish-link" href="donaghmoyne.html" target="_blank" rel="noopener noreferrer">Donaghmoyne</a></li><li class="parish-item" data-name="dromore"><a class="parish-link" href="dromore.html" target="_blank" rel="noopener noreferrer">Dromore</a></li><li class="parish-item" data-name="enniskillen (st michael&#x27;s parish)"><a class="parish-link" href="enniskillen.html" target="_blank" rel="noopener noreferrer">Enniskillen (St Michael&#x27;s Parish)</a></li><li class="parish-item" data-name="errigal truagh"><a class="parish-link" href="errigaltruagh.html" target="_blank" rel="noopener noreferrer">Errigal Truagh</a></li><li class="parish-item" data-name="fintona (donacavey)"><a class="parish-link" href="fintona.html" target="_blank" rel="noopener noreferrer">Fintona (Donacavey)</a></li><li class="parish-item" data-name="irvinestown (devenish)"><a class="parish-link" href="irvinestown.html" target="_blank" rel="noopener noreferrer">Irvinestown (Devenish)</a></li><li class="parish-item" data-name="killanny"><a class="parish-link" href="killanny.html" target="_blank" rel="noopener noreferrer">Killanny</a></li><li class="parish-item" data-name="lisnaskea-maguiresbridge (aghalurcher)"><a class="parish-link" href="lisnaskeamaguiresbridge.html" target="_blank" rel="noopener noreferrer">Lisnaskea-Maguiresbridge (Aghalurcher)</a></li><li class="parish-item" data-name="magheracloone"><a class="parish-link" href="magheracloone.html" target="_blank" rel="noopener noreferrer">Magheracloone</a></li><li class="parish-item" data-name="monaghan &amp; rackwallace (includes tyholland)"><a class="parish-link" href="monaghanrackwallace.html" target="_blank" rel="noopener noreferrer">Monaghan &amp; Rackwallace (includes Tyholland)</a></li><li class="parish-item" data-name="roslea"><a class="parish-link" href="roslea.html" target="_blank" rel="noopener noreferrer">Roslea</a></li></ul>
+      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="ballybay (tullycorbet)"><a class="parish-link" href="ballybay.html" target="_blank" rel="noopener noreferrer">Ballybay (Tullycorbet)</a></li><li class="parish-item" data-name="carrickmacross (machaire rois)"><a class="parish-link" href="carrickmacross.html" target="_blank" rel="noopener noreferrer">Carrickmacross (Machaire Rois)</a></li><li class="parish-item" data-name="castleblayney (muckno, includes clontibret)"><a class="parish-link" href="castleblayney.html" target="_blank" rel="noopener noreferrer">Castleblayney (Muckno, includes Clontibret)</a></li><li class="parish-item" data-name="corcaghan-threemilehouse (kilmore &amp; drumsnatt)"><a class="parish-link" href="corcaghanthreemilehouse.html" target="_blank" rel="noopener noreferrer">Corcaghan-Threemilehouse (Kilmore &amp; Drumsnatt)</a></li><li class="parish-item" data-name="derrygonnelly (botha)"><a class="parish-link" href="derrygonnelly.html" target="_blank" rel="noopener noreferrer">Derrygonnelly (Botha)</a></li><li class="parish-item" data-name="donagh"><a class="parish-link" href="donagh.html" target="_blank" rel="noopener noreferrer">Donagh</a></li><li class="parish-item" data-name="dromore"><a class="parish-link" href="dromore.html" target="_blank" rel="noopener noreferrer">Dromore</a></li><li class="parish-item" data-name="enniskillen (st michael&#x27;s parish)"><a class="parish-link" href="enniskillen.html" target="_blank" rel="noopener noreferrer">Enniskillen (St Michael&#x27;s Parish)</a></li><li class="parish-item" data-name="errigal truagh"><a class="parish-link" href="errigaltruagh.html" target="_blank" rel="noopener noreferrer">Errigal Truagh</a></li><li class="parish-item" data-name="fintona (donacavey)"><a class="parish-link" href="fintona.html" target="_blank" rel="noopener noreferrer">Fintona (Donacavey)</a></li><li class="parish-item" data-name="irvinestown (devenish)"><a class="parish-link" href="irvinestown.html" target="_blank" rel="noopener noreferrer">Irvinestown (Devenish)</a></li><li class="parish-item" data-name="lisnaskea-maguiresbridge (aghalurcher)"><a class="parish-link" href="lisnaskeamaguiresbridge.html" target="_blank" rel="noopener noreferrer">Lisnaskea-Maguiresbridge (Aghalurcher)</a></li><li class="parish-item" data-name="magheracloone"><a class="parish-link" href="magheracloone.html" target="_blank" rel="noopener noreferrer">Magheracloone</a></li><li class="parish-item" data-name="monaghan &amp; rackwallace (includes tyholland)"><a class="parish-link" href="monaghanrackwallace.html" target="_blank" rel="noopener noreferrer">Monaghan &amp; Rackwallace (includes Tyholland)</a></li><li class="parish-item" data-name="newtownbutler (galloon)"><a class="parish-link" href="newtownbutler.html" target="_blank" rel="noopener noreferrer">Newtownbutler (Galloon)</a></li><li class="parish-item" data-name="roslea"><a class="parish-link" href="roslea.html" target="_blank" rel="noopener noreferrer">Roslea</a></li></ul>
     </section>
   </div>
   <footer class="pp-footer"><div class="footer-inner"><span>© 2026 Parish Press</span><a class="pp-credits-link" href="/credits/">Photo credits</a></div></footer>

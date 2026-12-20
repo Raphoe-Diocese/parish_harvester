@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5" />
-  <title>St Mary’s Clonallon (Burren) Bulletin — 13/12/2026</title>
+  <title>St Mary’s Clonallon (Burren) Bulletin — 20/12/2026</title>
   <link rel="icon" type="image/png" href="/favicon.png" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   
@@ -227,9 +227,15 @@
       color: #fff;
       flex: 0 0 auto;
     }
-    .pdf-inpage-backup { display: flex; gap: 8px; flex-wrap: wrap; }
-    .pdf-inpage-backup a { color: #fff; font-weight: 700; font-size: 0.85rem; }
-    .pdf-inpage-status { padding: 10px 12px; background: #1f3d3c; color: #d8f0ee; font-size: 0.9rem; }
+    /* Open PDF (left) / Download (right) buttons; same rules as the
+       pp-pdf-toolbar-style block that pdf-inpage-viewer.js injects. */
+    .pdf-inpage-toolbar .pdf-inpage-backup{display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:8px;width:100%}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-width:44px;min-height:44px;padding:8px 18px;background:#166678;color:#fff;border:2px solid #fff;border-radius:8px;font-weight:700;font-size:1rem;line-height:1.2;text-decoration:none;white-space:nowrap;cursor:pointer}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab:hover,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download:hover{background:#fff;color:#166678}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab:focus-visible,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download:focus-visible{outline:3px solid #ffd89a;outline-offset:2px}
+    .pdf-inpage-status { padding: 10px 12px; background: #166678; color: #fff; font-size: 0.9rem; }
+    html body .pdf-inpage-viewer .pdf-inpage-status{background:#166678;color:#fff;border-top:1px solid rgba(255,255,255,.2)}
+    html body .pdf-inpage-viewer .pdf-inpage-status.is-error{background:#ffd89a;color:#3b1f00;border-top-color:#8a5a00}
     .pdf-inpage-pages {
       box-sizing: border-box;
       flex: 0 0 auto;
@@ -988,12 +994,12 @@
   <div class="page">
     
     <header class="header has-hero" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/e/e0/Newry_Cathedral_-_geograph.org.uk_-_1497510.jpg');background-position:center 30%;">
-      <a class="back-link" href="../../dioceses/dromore/index.html" target="_blank" rel="noopener noreferrer">← Back to Dromore newsletters</a>
+      <a class="back-link" href="../../dioceses/dromore/index.html">← Back to Dromore newsletters</a>
       <p class="diocese-label">DROMORE</p>
       <h1>St Mary’s Clonallon (Burren) Parish Bulletin</h1>
       <p class="hero-text">Mass times, notices and parish news from St Mary’s Clonallon (Burren).</p>
       
-      <p class="meta">This week&#x27;s bulletin for St Mary’s Clonallon (Burren) — 13/12/2026. Also in the Dromore Diocese newsletters.</p>
+      <p class="meta">This week&#x27;s bulletin for St Mary’s Clonallon (Burren) — 20/12/2026. Also in the Dromore Diocese newsletters.</p>
       <a class="download-link-top pdf-force-download" href="stmarysclonallon.pdf" download="stmarysclonallon.pdf">Download (PDF)</a>
     </header>
     
@@ -1050,36 +1056,41 @@
         </div>
         <a class="ocr-open-text" href="stmarysclonallon-ocr.html" target="_blank" rel="noopener noreferrer">Open text in new tab</a>
       </div>
-      <div id="ocr-panel"><header class="ocr-parish-masthead" id="ocr-parish-st-mary-s-clonallon-burren" data-parish-name="St Mary’s Clonallon (Burren)"><h2 class="ocr-parish-name">St Mary’s Clonallon (Burren)</h2><p class="ocr-parish-date">13/12/2026</p></header>
+      <div id="ocr-panel"><header class="ocr-parish-masthead" id="ocr-parish-st-mary-s-clonallon-burren" data-parish-name="St Mary’s Clonallon (Burren)"><h2 class="ocr-parish-name">St Mary’s Clonallon (Burren)</h2><p class="ocr-parish-date">20/12/2026</p></header>
 <p class="page-label">Page 1</p>
 <p>ST MARY’S, BURREN</p>
-<p>3rd Sunday of Advent</p>
-<p>13th December 2026</p>
+<p>4th Sunday of Advent</p>
+<p>20th December 2026</p>
 <h3 class="b-head">Anniversaries</h3>
-<p>Fri 11th 7:30pm James McPolin MM</p>
-<p>Arthur King (Bridge Rd)</p>
-<p>Margaret King (Bridge Rd)</p>
-<p>Sat 12th 7:30pm Kathleen McArdle</p>
-<p>Tue 15th 7:30pm Liturgy of the Word with Holy Communion</p>
 <p>Fri 18th 7:30pm Barney &amp; Teresa Gribben</p>
-<p>Barry Andrews (Donaguy Rd)</p>
+<p>Barry Andrews (Donaghaguy Rd)</p>
 <p>Jim Byrne (Greenan Rd)</p>
+<p>Jim Greenan</p>
 <p>Holy Souls</p>
-<p>Sun 20th 10am Dan McKernan MM</p>
-<p>Michael Heaney MM</p>
+<p>Sun 20th 10am Dan McKernan MM. Michael Heaney MM</p>
 <p>Michael McAteer</p>
 <p>Paddy Bradley (Milltown)</p>
 <p>Mary &amp; Tommy Heaney &amp; Deceased Members</p>
 <p>of Heaney Family</p>
 <p>Leonard Kelly</p>
+<p>Tue 22nd 7:30pm Liturgy of the Word with Holy Communion</p>
+<p>Thur 24th 7:30pm Declan Magee</p>
+<p>Sat 26th 7:30pm Susan &amp; Gerry Hamill (Lwr Corrags)</p>
+<p>Sun 27th 10am Brenda Donaldson MM</p>
+<p>Sean Murdock</p>
+<p>Susan Doran</p>
+<p>Agnes &amp; James Byrne (Burren Hill)</p>
 <p>Readers</p>
 <p>Sat 7:30pm Sun 10am</p>
 <p>December Rosemary Burns Bronagh Brien</p>
+<p>January Doreen Fitzsimmons Kieran Fegan</p>
 <p>Eucharistic Ministers</p>
 <p>Sat 7:30pm Sun 10am</p>
 <p>December Margaret Trainor Teresa Curtis</p>
 <p>Rian Grant Des Sloane</p>
-<p>Priest on duty this week: Msgr Hugh <a href="tel:+3537990096724" style="color:#1d4ed8;font-weight:600;">079 9009 6724</a></p>
+<p>January Ann Curran Sinead Ward</p>
+<p>Christina Waterman Patrick Campbell</p>
+<p>Priest on duty this week: Fr Zeb <a href="tel:+3537570342290" style="color:#1d4ed8;font-weight:600;">075 7034 2290</a></p>
 <h3 class="b-head">PARISH CONTACT</h3>
 <p>DETAILS</p>
 <p>Office: St Peter’s Parish Centre <a href="tel:+442841759981" style="color:#1d4ed8;font-weight:600;">028 417 59981</a></p>
@@ -1099,8 +1110,8 @@
 <p>Service of the Word: Tue 7:30pm Mass: Fri 7:30pm</p>
 <p>Vigil Mass: Sat 7:30pm Mass: Sun 10am</p>
 <p>ST MARY’S PARISH BAPTISMS</p>
-<p>2</p>
-<p>nd Sunday of the Month at 12:30pm.</p>
+<p>2nd</p>
+<p>Sunday of the Month at 12:30pm.</p>
 <p>Booking of Baptisms must be completed by attending the</p>
 <p>Priest’s Office Hour Tuesday evenings 6:45pm to 7:45pm,</p>
 <p>in the Parish Centre. No appointment necessary</p>
@@ -1113,13 +1124,10 @@
 <p>Precious Life: (028) 903 02882</p>
 <p>Samaritans: Freephone 116123 Lifeline: 0808 808 8000</p>
 <p>Confessions Sats 7-7:20pm</p>
-<p>We Pray for our Recently Deceased</p>
-<p>Brenda Donaldson, Marie Villas</p>
 <p>St Mary’s Clonallon (Burren)</p>
 <hr>
 <p class="page-label">Page 2</p>
-<p>Thank You for your weekly Church contributions £785</p>
-<p>and standing orders of £588</p>
+<p>Thank You for your weekly Church contributions £1,328</p>
 <p>Baptisms &amp; Weddings must be booked at the Priest’s Office Hour</p>
 <p>Tues evenings 6:45pm to 7:45pm, no appointment necessary.</p>
 <p>in St Peter’s Parish Centre, Warrenpoint</p>
@@ -1138,45 +1146,64 @@
 <p>anniversaries and notices two weeks in advance.</p>
 <p>Divine Mercy &amp; Rosary every Sat at 3pm in Newry Cathedral</p>
 <p>Live streaming of St Mary’s Mass available on <a href="https://www.churchmedia.tv" target="_blank" rel="noopener noreferrer">www.churchmedia.tv</a></p>
-<p>St Peter’s Parish Centre Bingo Sundays at 8pm</p>
-<p>Prayer for Advent</p>
-<p>You are invited to join other parishioners before</p>
-<p>Mass for 30 minutes of contemplative, silent prayer, based</p>
-<p>on a gospel story. Guided Prayer sessions take place in the</p>
-<p>Crypt of St Peter’s Church, Warrenpoint on</p>
-<p>Wed 16th Dec at 9:45am.</p>
-<p>All welcome.</p>
-<p>An Advent Penitential Service for all our local parishes</p>
-<p>will be held in Mary Queen of Peace, Warrenpoint on</p>
-<p>Thursday December 17th at 7:30pm.</p>
-<p>An excellent and fitting way to prepare for Christmas.</p>
-<p>All are welcome.</p>
-<p>Support the Benedictine Community</p>
-<p>Buy your Christmas gifts at the shop of Holy Cross Abbey,</p>
-<p>119 Kilbroney Road, Rostrevor, Co. Down BT34 3BN</p>
-<p>Candles and Soaps made by the monks, Books and a</p>
-<p>range of different gifts. Shop opens 9-11am &amp; 2.30-5pm</p>
-<p>Holy Hour in honour of Jesus the Divine Mercy</p>
-<p>St Patrick’s Church, Mayobridge, Sun 13th Dec at 3pm.</p>
-<p>Everyone Welcome</p>
-<p>Trócaire ‘Gifts of Change’ &amp; Christmas Cards</p>
-<p>are available for sale in the Parish Office</p>
-<p>Rostrevor Light Orchestra Christmas Concert</p>
-<p>Sun 13th Dec at 4pm St Mary&#x27;s, Star of the Sea, Rostrevor</p>
-<p>Free admission - donations gratefully accepted</p>
-<p>Evora Hospice Care</p>
-<p>Evora Hospice (formerly Southern Area Hospice Services)</p>
-<p>would like to thank you for your donation of</p>
-<p>£627.86 &amp; €36</p>
-<p>which was raised by Burren parish in this</p>
-<p>year’s Hospice collection.</p></div>
+<p>St Mark’s High School, Warrenpoint</p>
+<p>Open Day Sat 9th Jan 9am-12noon Principal’s Address 11:15am</p>
+<p>Welcome to Our</p>
+<p>Recently Baptised</p>
+<p>Conor Martin Patterson</p>
+<p>Jack Oliver Byrne</p>
+<p>Kaia Rooney Giavette</p>
+<p>Charlie James Carr</p>
+<p>Fianna Byrne</p>
+<p>Christmas Masses</p>
+<p>Christmas Eve 7:30pm Christmas Morning 10am</p>
+<p>Burren Parish Finance Council would like to</p>
+<p>Thank All who faithfully support the parish with</p>
+<p>weekly envelopes and standing orders. Your commitment helps</p>
+<p>us to maintain the church and the cemetery as well as</p>
+<p>contributing to the remuneration of the priests.</p>
+<p>The Parish Council would like to wish all a</p>
+<p>Very Happy and Holy Christmas and a Peaceful New Year</p>
+<p>Bingo Sun 20th Dec 8pm (restarts Sun 10th Jan 8pm)</p>
+<p>Msgr Connolly, Fr Zeb, Canon Kearney, Canon Powell</p>
+<p>and Msgr Bickers would like to take this opportunity</p>
+<p>to wish everyone a Holy and Peaceful Christmas.</p>
+<p>In doing so, we are mindful of the fact, that due to</p>
+<p>death, illness, poverty and separation, some homes will</p>
+<p>not experience the Joy of Christmas. Our hearts and</p>
+<p>prayers go out to them in a special way.</p>
+<p>Gaudeamus Chamber Choir Christmas Concert</p>
+<p>St Peter’s Wed 23rd Dec 8-9pm</p>
+<p>The Parish Office will Close Wed 23rd</p>
+<p>Dec at 12noon</p>
+<p>and Reopen Mon 4th</p>
+<p>Jan at 10am</p>
+<p>There will not a Priest’s Office Hour on Tues 29</p>
+<p>th</p>
+<p>Dec</p>
+<p>As we near the end of another year, it is a good moment to</p>
+<p>acknowledge the wonderful work and service of our many</p>
+<p>volunteers throughout the parish, across many different</p>
+<p>ministries and outreach programmes.</p>
+<p>Míle buíochas le gach duine!</p>
+<p>In line with established</p>
+<p>practice throughout the</p>
+<p>diocese, from January 1st,</p>
+<p>there will be an administration</p>
+<p>fee of £10 for all baptismal,</p>
+<p>confirmation and</p>
+<p>miscellaneous church</p>
+<p>certificates sourced from</p>
+<p>the parish office.</p>
+<p>We thank you for your</p>
+<p>understanding in this matter.</p></div>
       <div class="note-box">Note: The text version is made automatically from the PDF and may contain errors, so please check the original PDF.</div>
     </div>
 
     <section class="parish-section">
       <h2 class="section-heading">Other DROMORE Parishes</h2>
       <input id="parish-filter" class="parish-filter" type="search" placeholder="Filter parishes..." aria-label="Filter parishes" />
-      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="clonduff (hilltown)"><a class="parish-link" href="clonduff.html" target="_blank" rel="noopener noreferrer">Clonduff (Hilltown)</a></li><li class="parish-item" data-name="dromara"><a class="parish-link" href="dromara.html" target="_blank" rel="noopener noreferrer">Dromara</a></li><li class="parish-item" data-name="dromore"><a class="parish-link" href="dromoreparish.html" target="_blank" rel="noopener noreferrer">Dromore</a></li><li class="parish-item" data-name="drumgath (rathfriland)"><a class="parish-link" href="drumgath.html" target="_blank" rel="noopener noreferrer">Drumgath (Rathfriland)</a></li><li class="parish-item" data-name="kilbroney (rostrevor)"><a class="parish-link" href="kilbroney.html" target="_blank" rel="noopener noreferrer">Kilbroney (Rostrevor)</a></li><li class="parish-item" data-name="moyraverty (craigavon)"><a class="parish-link" href="moyraverty.html" target="_blank" rel="noopener noreferrer">Moyraverty (Craigavon)</a></li><li class="parish-item" data-name="newry"><a class="parish-link" href="newry.html" target="_blank" rel="noopener noreferrer">Newry</a></li><li class="parish-item" data-name="seapatrick (banbridge)"><a class="parish-link" href="seapatrick.html" target="_blank" rel="noopener noreferrer">Seapatrick (Banbridge)</a></li><li class="parish-item" data-name="st patrick’s clonallon (mayobridge)"><a class="parish-link" href="mayobridge.html" target="_blank" rel="noopener noreferrer">St Patrick’s Clonallon (Mayobridge)</a></li><li class="parish-item" data-name="st paul&#x27;s lurgan (shankill)"><a class="parish-link" href="lurganstpauls.html" target="_blank" rel="noopener noreferrer">St Paul&#x27;s Lurgan (Shankill)</a></li><li class="parish-item" data-name="st peter&#x27;s lurgan (shankill)"><a class="parish-link" href="lurganstpeters.html" target="_blank" rel="noopener noreferrer">St Peter&#x27;s Lurgan (Shankill)</a></li></ul>
+      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="clonduff (hilltown)"><a class="parish-link" href="clonduff.html" target="_blank" rel="noopener noreferrer">Clonduff (Hilltown)</a></li><li class="parish-item" data-name="dromara"><a class="parish-link" href="dromara.html" target="_blank" rel="noopener noreferrer">Dromara</a></li><li class="parish-item" data-name="dromore"><a class="parish-link" href="dromoreparish.html" target="_blank" rel="noopener noreferrer">Dromore</a></li><li class="parish-item" data-name="drumgath (rathfriland)"><a class="parish-link" href="drumgath.html" target="_blank" rel="noopener noreferrer">Drumgath (Rathfriland)</a></li><li class="parish-item" data-name="moyraverty (craigavon)"><a class="parish-link" href="moyraverty.html" target="_blank" rel="noopener noreferrer">Moyraverty (Craigavon)</a></li><li class="parish-item" data-name="newry"><a class="parish-link" href="newry.html" target="_blank" rel="noopener noreferrer">Newry</a></li><li class="parish-item" data-name="seapatrick (banbridge)"><a class="parish-link" href="seapatrick.html" target="_blank" rel="noopener noreferrer">Seapatrick (Banbridge)</a></li><li class="parish-item" data-name="st paul&#x27;s lurgan (shankill)"><a class="parish-link" href="lurganstpauls.html" target="_blank" rel="noopener noreferrer">St Paul&#x27;s Lurgan (Shankill)</a></li><li class="parish-item" data-name="st peter&#x27;s lurgan (shankill)"><a class="parish-link" href="lurganstpeters.html" target="_blank" rel="noopener noreferrer">St Peter&#x27;s Lurgan (Shankill)</a></li><li class="parish-item" data-name="tullylish"><a class="parish-link" href="tullylish.html" target="_blank" rel="noopener noreferrer">Tullylish</a></li></ul>
     </section>
   </div>
   <footer class="pp-footer"><div class="footer-inner"><span>© 2026 Parish Press</span><a class="pp-credits-link" href="/credits/">Photo credits</a></div></footer>

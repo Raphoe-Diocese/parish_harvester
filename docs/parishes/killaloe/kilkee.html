@@ -227,9 +227,15 @@
       color: #fff;
       flex: 0 0 auto;
     }
-    .pdf-inpage-backup { display: flex; gap: 8px; flex-wrap: wrap; }
-    .pdf-inpage-backup a { color: #fff; font-weight: 700; font-size: 0.85rem; }
-    .pdf-inpage-status { padding: 10px 12px; background: #1f3d3c; color: #d8f0ee; font-size: 0.9rem; }
+    /* Open PDF (left) / Download (right) buttons; same rules as the
+       pp-pdf-toolbar-style block that pdf-inpage-viewer.js injects. */
+    .pdf-inpage-toolbar .pdf-inpage-backup{display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:8px;width:100%}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-width:44px;min-height:44px;padding:8px 18px;background:#166678;color:#fff;border:2px solid #fff;border-radius:8px;font-weight:700;font-size:1rem;line-height:1.2;text-decoration:none;white-space:nowrap;cursor:pointer}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab:hover,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download:hover{background:#fff;color:#166678}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab:focus-visible,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download:focus-visible{outline:3px solid #ffd89a;outline-offset:2px}
+    .pdf-inpage-status { padding: 10px 12px; background: #166678; color: #fff; font-size: 0.9rem; }
+    html body .pdf-inpage-viewer .pdf-inpage-status{background:#166678;color:#fff;border-top:1px solid rgba(255,255,255,.2)}
+    html body .pdf-inpage-viewer .pdf-inpage-status.is-error{background:#ffd89a;color:#3b1f00;border-top-color:#8a5a00}
     .pdf-inpage-pages {
       box-sizing: border-box;
       flex: 0 0 auto;
@@ -988,7 +994,7 @@
   <div class="page">
     
     <header class="header has-hero" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/b/b5/Ennis_-_Ennis_Cathedral_-_20180705195117.jpg/1280px-Ennis_-_Ennis_Cathedral_-_20180705195117.jpg');background-position:center 35%;">
-      <a class="back-link" href="../../dioceses/killaloe/index.html" target="_blank" rel="noopener noreferrer">← Back to Killaloe newsletters</a>
+      <a class="back-link" href="../../dioceses/killaloe/index.html">← Back to Killaloe newsletters</a>
       <p class="diocese-label">KILLALOE</p>
       <h1>Kilkee (Kilfearagh) Parish Bulletin</h1>
       <p class="hero-text">Mass times, notices and parish news from Kilkee (Kilfearagh).</p>
@@ -1052,35 +1058,12 @@
       </div>
       <div id="ocr-panel"><header class="ocr-parish-masthead" id="ocr-parish-kilkee-kilfearagh" data-parish-name="Kilkee (Kilfearagh)"><h2 class="ocr-parish-name">Kilkee (Kilfearagh)</h2></header>
 <p class="page-label">Page 1</p>
-<p>Advent Dolly Treasure Hunt</p>
-<p>Adopt a Dolly and Find a Friend at the Library!</p>
-<p>Get into the festive spirit this December. The talented Local</p>
-<p>Artist has handmade a collection of adorable knitted dolls, and</p>
-<p>each day one will be hiding all around the library waiting for</p>
-<p>their forever home.</p>
-<p>Search: Explore the bookshelves to spot a hidden knitted friend.</p>
-<p>Adopt: Found one? You can adopt it and take it home to keep!</p>
-<p>1st December to 23rd December, during library opening hours.</p>
-<p>All Children are welcome to search – from ages 1 to 12.</p>
-<p>Annual Keep ‘er Lit Run</p>
-<p>Will be on Friday 18th December, starting from Mullagh Sports</p>
-<p>field! In aid of Mullagh Sports field and Mullagh N.S.</p>
-<p>Tractors/Lorries/Vans/Cars all welcome!</p>
-<p>€20 per vehicle – all drivers must hold a valid license Prizes for</p>
-<p>best lit up vehicles Registration from 5.30pm Kids light up</p>
-<p>tractor run 6.15pm Run leaving at 7pm sharp** Face painting /</p>
-<p>Special Guests / Monster raffle</p>
 <p>West Clare FRC Activities for the Over 55’s</p>
-<p>Please note all the activities below take place in Kilrush Community</p>
-<p>Centre, unless otherwise specified.</p>
-<p>CHRISTMAS CAROLS with the Happy Hour Choir - Thursday 17th</p>
-<p>December 10.30am. Kilrush Farmers Market</p>
-<p>•We are trialling a new group – Come and enjoy a board game.</p>
-<p>Scrabble, Drafts, Dominos, Ludo or even Chess. We are starting from</p>
-<p>the beginning, so no prior knowledge needed, it’s just for fun!</p>
-<p>Wednesdays 2.30-3.30pm. Come on your own or bring a friend.</p>
-<p>For further information on any of our activities</p>
-<p>please contact us on <a href="tel:+353659052173" style="color:#1d4ed8;font-weight:600;">065 9052173</a></p>
+<p>Please note all the activities are finished for the Christmas Season</p>
+<p>and will recommence mid-January 2027.</p>
+<p>We would like to take this opportunity to wish all of our participants</p>
+<p>a very Happy Christmas and look forward to welcoming you back in</p>
+<p>the New Year.</p>
 <p>St Vincent de Paul</p>
 <p>Christmas time is meant to be a time of Hope, Happinessa ndjoy but</p>
 <p>for many people it can be filled with Worry, Stress and Hopelessness.</p>
@@ -1094,41 +1077,68 @@
 <p>this year for your support to“People in Need” On behalf</p>
 <p>of St Senans Conference Kilkee, may you all have</p>
 <p>A Happy &amp; Holy Christmas. Claire Haugh</p>
+<p>Kilrush Comhaltas Ceili at Teach Ceoil, Kilrush</p>
+<p>On Saturday December 19th from 9pm. All are welcome.</p>
+<p>Refreshments served.</p>
+<p>Christmas Day Swim</p>
+<p>The Kilkee Christmas Day Swim takes place at 12.30pm sharp on</p>
+<p>the beach. Proceeds go towards Kilkee Sub Aqua Club Search &amp;</p>
+<p>Recovery. Please ensure you are ready and on the beach before</p>
+<p>time.</p>
+<p>Fun Walk/Run</p>
+<p>A 5k and 10k Walk/Run will take place on Thursday, Dec. 31, at</p>
+<p>12pm, meeting at the bandstand and going on the Dunlickey</p>
+<p>Road.</p>
+<p>Proceeeds are for Kilkee Sub Aqua Club Search &amp; Recovery.</p>
+<p>Registration will be from 11am at the bandstand: €10 per</p>
+<p>person; €20 per family. Come and enjoy the outdoors and fun</p>
+<p>event.</p>
+<p>A Table Blessing for the Christmas Meal:</p>
+<p>God of every nation and people,</p>
+<p>Your Word – made – flesh is</p>
+<p>“a child born for us a Son given to us”.</p>
+<p>Bless us as we share this Christmas meal,</p>
+<p>Be good to all who have been good to us,</p>
+<p>Be close to those who are absent today</p>
+<p>And allow all your people</p>
+<p>to share the gifts of your goodness.</p>
+<p>Through Christ our Lord, Amen</p>
 <h3 class="b-head">Recently Deceased</h3>
-<p>Sean Finucane, Dunmore East,</p>
-<p>Waterford &amp; Kilmihil</p>
-<p>(Brother of Michael Finucane)</p>
+<p>Paddy Hogan, Ennis &amp;</p>
+<p>Lislanahan, Kilkee</p>
 <h3 class="b-head">Mass Intentions</h3>
-<p>Friday 11th December KILKEE Church 7.00 p.m.</p>
-<p>Ritual Mass</p>
-<p>Mary Linnane; Rita Smyth</p>
-<p>Colette Lynch; Colm Hickie</p>
-<p>Stephen &amp; Bridget O Meara; Tom Crehan</p>
-<p>Mary, Pauline &amp; Paddy Coleman</p>
-<p>Pa Fitzgerald, Corry Lane</p>
-<p>John, Tom Hedderman &amp; deceased family</p>
-<p>Sunday 13th December - KILKEE Church- 11.00 a.m.</p>
-<p>Noel Murray (Months Mind)</p>
-<p>Sean Finucane</p>
-<p>Linnane; Johnny &amp; Nano Linnane</p>
-<p>Seamus Haugh; Tony Clancy</p>
-<p>Timmy O’Shaughnessy</p>
-<p>Martin &amp; Masie Guinnane &amp; deceased family</p>
-<p>Wednesday 16th Decemmber - KILKEE Church 7.00</p>
-<p>Mary &amp; Tom Carey, Moyasta</p>
-<p>Barbara Carey, Manchester</p>
 <p>Friday 18th December KILKEE Church 7.00 p.m.</p>
 <p>Teresa Reams nee Costello (Months Mind)</p>
 <p>Jane Larkin Ryan, (2nd Anniv)</p>
 <p>Mary Dillon</p>
 <p>Kathleen Geary, Marian Est, (3rd Anniv)</p>
-<p>Joan Russell, Grattan St</p>
+<p>Joan Russell Grattan St</p>
+<p>Paddy &amp; Delia O’Dwyre</p>
+<p>Josephine Galvin &amp; deceased members of the Galvin</p>
+<p>family, Moyasta</p>
 <p>Sunday 20th December - KILKEE Church- 11.00 a.m.</p>
+<p>Michael Keane Donoughboy,</p>
 <p>Joe Haugh</p>
+<p>James Clancy &amp; deceased family members, Kilferagh</p>
 <p>Mary McMahon</p>
 <p>Lena Lynch, Tarmon</p>
-<p>James Clancy &amp; deceased family members, Kilferagh</p>
-<p>Michael Keane, Donoughboy</p>
+<p>Wednesday 23rd Decemmber - Lisdeen Church 7.00</p>
+<p>John Colgan, Omagh &amp; Lisdeen ( Memorial Mass)</p>
+<p>Thursday 24th December - KILKEE Church 6.00 p.m.</p>
+<p>Christmas Eve Vigil Mass</p>
+<p>Kilkee Parish Mass Bouquet Intentions</p>
+<p>Friday 25th December LISDEEN Church 9.30 a.m.</p>
+<p>Kilkee Parish Mass Bouquet Intentions</p>
+<p>Sunday 27th December - KILKEE Church- 11.00 a.m.</p>
+<p>Kathleen &amp; Pat Kelly (Months Mind)</p>
+<p>Marian Kelly Nee Marrinan (Months Mind)</p>
+<p>Teresa Browne (Months Mind)</p>
+<p>Mary O’Gorman Frank McCarthy</p>
+<p>Brendan O’Mara Peg Ryan</p>
+<p>Kevin &amp; Sylvia Marrinan</p>
+<p>Deceased members of the Hennessy &amp; Killeen families</p>
+<p>Deceased Family members of the Keane, Taylor, Hassett,</p>
+<p>Haugh, White, Clancy, McDonnell &amp; Lucy families</p>
 <p>Kilkee Parish</p>
 <p>Newsletter</p>
 <p>Website: <a href="https://www.kilkeeparish.com" target="_blank" rel="noopener noreferrer">www.kilkeeparish.com</a></p>
@@ -1136,7 +1146,7 @@
 <p><a href="mailto:office@kilkeeparish.com" target="_blank" rel="noopener noreferrer">office@kilkeeparish.com</a></p>
 <h4 class="b-sub">Parish Office</h4>
 <p><a href="tel:+353659056580" style="color:#1d4ed8;font-weight:600;">065-9056580</a></p>
-<p>3rd Sunday of Advent - 13th December 2026</p>
+<p>4th Sunday of Advent - 20th December 2026</p>
 <h3 class="b-head">MASS Schedule</h3>
 <p>Kilkee Parish</p>
 <p>LISDEEN Church:</p>
@@ -1165,20 +1175,20 @@
 <p>Astroturf Supporters Club</p>
 <p>In association with Kilkee Parish</p>
 <p>Monthly Subscription: €10</p>
-<p>November2026 Winners: €200: Tara Murphy</p>
+<p>November 2026 Winners: €200: Tara Murphy</p>
 <p>€100: Angela Hoy</p>
 <p>€50: Oisín &amp; Fionn Arthur</p>
-<p>€30: Elizabeth Martin €20: Fr. G Kenny</p>
+<p>€30: Elizabeth Martin €20: Fr. G. Kenny</p>
 <p>Special reduced rates for Yearly</p>
 <p>&amp; Half-Yearly. Subscriptions. Avail of our</p>
 <p>Half Yearly subscription €50.</p>
 <p>Further details from Kilkee Parish Office</p>
-<p>Weekend of the 13th December 2026</p>
-<p>Friday 11th December 7.00 p.m Maureen Flynn</p>
-<p>Sunday 13th December 11.00 a.m. Karen Reilly</p>
 <p>Weekend of the 20th December 2026</p>
 <p>Friday 18th December 7.00 p.m Faith Marrinan</p>
 <p>Sunday 20th December 11.00 a.m. Shay Hynes</p>
+<p>Christmas Eve 24th December 2026 6.00 p.m.</p>
+<p>Mona Troy, Teresa McGrath, Faith Marrinan</p>
+<p>Sunday 27th December 11.00 a.m. Frances Keane</p>
 <p>West Clare Cancer Centre</p>
 <p>Looks after a very large geographic area.</p>
 <p>&#x27;Here at the West Clare Cancer Centre we</p>
@@ -1189,18 +1199,18 @@
 <p>complementary therapies please contact us by phone</p>
 <p><a href="tel:+353659060762" style="color:#1d4ed8;font-weight:600;">0659060762</a> or email <a href="mailto:westclarecancercentre@gmail.com" target="_blank" rel="noopener noreferrer">westclarecancercentre@gmail.com</a></p>
 <p>St Senans Kilkee GAA Club</p>
-<p>Weekly Lotto Jackpot 8th December 2026</p>
+<p>Weekly Lotto Jackpot 15th December 2026</p>
 <p>Jackpot: €10,000.</p>
-<p>Numbers Drawn :13, 21, 26,30.</p>
-<p>Jack Lucey Mary Fitzgerald</p>
-<p>Martin Cahill Diarmuid Hassett</p>
-<p>Mary Daly</p>
+<p>Numbers Drawn: 4, 12, 24, 31.</p>
+<p>Red Quigley Maired Flavin</p>
+<p>Stephen O&#x27;Meara Michael McMahon</p>
+<p>Megan Walsh</p>
 <p>Jackpot will remain at €10,000 next</p>
-<p>week’s draw will takes place on Tues</p>
-<p>15th December.</p>
+<p>week’s draw will takes place on</p>
+<p>Tues 22nd December.</p>
 <p>Eucharistic Ministers</p>
-<p>Weekend 13th December: Team B</p>
 <p>Weekend 20th December: Team C</p>
+<p>Weekend 27th December: Team D</p>
 <p>Drug Abuse</p>
 <p>Information for parents on the</p>
 <p>issues involved. Freephone Helpline</p>
@@ -1236,10 +1246,10 @@
 <p><a href="tel:+353876899112" style="color:#1d4ed8;font-weight:600;">087- 6899112</a></p>
 <p>Kilkee Parish Donations</p>
 <p>You can donate to the parish using the following methods:</p>
-<p>placing your donation into the buckets at the entrance to Kilkee</p>
-<p>church at Mass TImes.</p>
-<p>using the special secure boxes on the inside walls of Lisdeen and</p>
-<p>Kilkee Churches at anytime.</p>
+<p>placing your donation into the buckets at the entrance to</p>
+<p>Kilkee church at Mass TImes.</p>
+<p>using the special secure boxes on the inside walls of Lisdeen</p>
+<p>and Kilkee Churches at anytime.</p>
 <p>using the special Donate button on the Kilkee parish website</p>
 <p>to make a contribution from your bank card.</p>
 <p>If you prefer to use “cashless&quot; methods for your</p>
@@ -1253,37 +1263,25 @@
 <p>Cois Fharraige</p>
 <p>Pastoral Area</p>
 <p>Prayer for Peace in our World</p>
-<p>Loving God, we pray for the people of ukraine, those caught up</p>
-<p>in the Middle East conflict, and for all those affected in anyway</p>
-<p>by war in our world that you will be closet othe mand protect</p>
-<p>them. we pray for world leaders, for compassion, strength and</p>
-<p>wisdom to guide their choices.</p>
-<p>We pray for the world that in this moment of crisis, we may reach</p>
-<p>out in solidarity to our brothers and sisters in need.</p>
-<p>May we walkin your ways so that peace and justice become a</p>
-<p>reality for the people who are suffering and for all the world. Amen</p>
-<p>Senior Citizens Christmas Association &amp;</p>
-<p>Kilkee Parish</p>
-<p>Would like to thank our senoir parishioners who</p>
-<p>joined us for this year&#x27;s Christmas Party on</p>
-<p>Sunday last, December 6th, at Bay View Hotel.</p>
-<p>It was most enjoyable and made all the more special with</p>
-<p>your company. To John and Staff at the Bay View Hotel</p>
-<p>who provided a warm welcome and delicious food also</p>
-<p>the entertainment which was provided by past and</p>
-<p>present students of Moyasta N.S Thank You All!</p>
-<p>To all the wonderful businesses in Kilkee and Kilrush</p>
-<p>Credit Union who without your sponsership &amp; support</p>
-<p>we would not be in a position to host this occasion</p>
-<p>Thank You for your Kindness and Support.</p>
-<p>Wishing Everyone A</p>
-<p>“Happy, Healthy &amp; Peaceful Christmas”</p>
-<p>Kilkee Parish Christmas Mass Bouquet Cards</p>
-<p>Available now at the Parish Office, shops in</p>
-<p>Kilkee and in the Sacristy at Mass times</p>
-<p>Donation - €3 per card Our Christmas Masses</p>
-<p>in the parish will be offered for the intentions of</p>
-<p>those to whom you forward the Mass Bouquets</p>
+<p>Loving God, we pray for the people of Ukraine, those</p>
+<p>caught up in the Middle East conflict, and for all</p>
+<p>those affected in anyway by war in our world that</p>
+<p>you will be close to them and protect them.</p>
+<p>We pray for world leaders, for compassion, strength</p>
+<p>and wisdom to guide their choices. We pray for the</p>
+<p>world that in this moment of crisis, we may reach out</p>
+<p>in solidarity to our brothers and sisters in need.</p>
+<p>May we walk in your ways so that peace and justice</p>
+<p>become a reality for the people who are suffering</p>
+<p>and for all the world. Amen</p>
+<p>Kilkee Parish Christmas Mass</p>
+<p>Bouquet Cards</p>
+<p>Available now at the Parish Office,</p>
+<p>shops in Kilkee and in the Sacristy</p>
+<p>at Mass times. Donation - €3 per card. Our</p>
+<p>Christmas Masses in the parish will be</p>
+<p>offered for the intentions of those to whom</p>
+<p>you forward the Mass Bouquets</p>
 <p>ADVENT REMEMBRANCE TREE</p>
 <p>During this time of Advent you are invited to</p>
 <p>write the name of a person who will be away</p>
@@ -1298,26 +1296,13 @@
 <p>be donated to needy families this Christmas.</p>
 <p>Advent Reconciliation</p>
 <p>Service -</p>
-<p>KILRUSH Church -</p>
-<p>Monday 21st December</p>
-<p>At this service a number of priests from the West</p>
-<p>Clare parishes will be available for Confession in</p>
-<p>preparation for Christmas.</p>
-<p>Kilkee Parish - Christmas</p>
-<h3 class="b-head">Mass Times</h3>
-<p>Thrusday 24th Dec. - Christmas Eve:</p>
-<p>KILKEE Church 6.00 p.m.</p>
-<p>Friday 25th Dec. - Christmas Day:</p>
-<p>LISDEEN Church 9.30 a.m.</p>
-<p>O God, most high and most near, you send glad</p>
-<p>tidings to the llowly, you hide not your face from the</p>
-<p>poor; those who dwell in darkness you call into</p>
-<p>the light.</p>
-<p>Take away our blindness, remove the hardness of our hearts,</p>
-<p>and form us into a humble people, that, at the advent of your Son,</p>
-<p>we may recognize him in our midst and find joy in his saving</p>
-<p>presence. We ask this through him whose coming is certain,</p>
-<p>whose day draws near: your Son, Our Lord Jesus Christ.</p>
+<p>KILRUSH Church - this</p>
+<p>Monday, 21st December, at 7.30 p.m.</p>
+<p>At this service a number of priests from the</p>
+<p>West Clare parishes will be available for</p>
+<p>Confession in preparation for Christmas.</p>
+<p>Weekly Collection Envelopes 2027</p>
+<p>Are Now Available from the Parish Office!</p>
 <p>Kilkee (Kilfearagh)</p></div>
       <div class="note-box">Note: The text version is made automatically from the PDF and may contain errors, so please check the original PDF.</div>
     </div>
@@ -1325,7 +1310,7 @@
     <section class="parish-section">
       <h2 class="section-heading">Other KILLALOE Parishes</h2>
       <input id="parish-filter" class="parish-filter" type="search" placeholder="Filter parishes..." aria-label="Filter parishes" />
-      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="birr"><a class="parish-link" href="birr.html" target="_blank" rel="noopener noreferrer">Birr</a></li><li class="parish-item" data-name="bodyke (kilnoe and tuamgraney)"><a class="parish-link" href="bodyke.html" target="_blank" rel="noopener noreferrer">Bodyke (Kilnoe and Tuamgraney)</a></li><li class="parish-item" data-name="borrisokane"><a class="parish-link" href="borrisokane.html" target="_blank" rel="noopener noreferrer">Borrisokane</a></li><li class="parish-item" data-name="castleconnell and ahane"><a class="parish-link" href="castleconnell.html" target="_blank" rel="noopener noreferrer">Castleconnell and Ahane</a></li><li class="parish-item" data-name="clarecastle – ballyea (clare abbey)"><a class="parish-link" href="clarecastle.html" target="_blank" rel="noopener noreferrer">Clarecastle – Ballyea (Clare Abbey)</a></li><li class="parish-item" data-name="corofin (kilnaboy &amp; rath, includes crusheen, ruan &amp; dysart, tubber)"><a class="parish-link" href="corofin.html" target="_blank" rel="noopener noreferrer">Corofin (Kilnaboy &amp; Rath, includes Crusheen, Ruan &amp; Dysart, Tubber)</a></li><li class="parish-item" data-name="doonbeg (killard)"><a class="parish-link" href="doonbeg.html" target="_blank" rel="noopener noreferrer">Doonbeg (Killard)</a></li><li class="parish-item" data-name="doora-barefield (doora and kilraghtis)"><a class="parish-link" href="doorabarefield.html" target="_blank" rel="noopener noreferrer">Doora-Barefield (Doora and Kilraghtis)</a></li><li class="parish-item" data-name="ennis"><a class="parish-link" href="ennis.html" target="_blank" rel="noopener noreferrer">Ennis</a></li><li class="parish-item" data-name="inagh and kilnamona"><a class="parish-link" href="inaghkilnamona.html" target="_blank" rel="noopener noreferrer">Inagh and Kilnamona</a></li><li class="parish-item" data-name="killimer and knockerra"><a class="parish-link" href="killimer.html" target="_blank" rel="noopener noreferrer">Killimer and Knockerra</a></li><li class="parish-item" data-name="kilmaley inch &amp; connolly"><a class="parish-link" href="kilmaley.html" target="_blank" rel="noopener noreferrer">Kilmaley Inch &amp; Connolly</a></li><li class="parish-item" data-name="kilrush"><a class="parish-link" href="kilrushparish.html" target="_blank" rel="noopener noreferrer">Kilrush</a></li><li class="parish-item" data-name="lorrha and dorrha"><a class="parish-link" href="lorrha.html" target="_blank" rel="noopener noreferrer">Lorrha and Dorrha</a></li><li class="parish-item" data-name="miltown malbay (kilfarboy)"><a class="parish-link" href="miltownmalbay.html" target="_blank" rel="noopener noreferrer">Miltown Malbay (Kilfarboy)</a></li><li class="parish-item" data-name="mullagh (kilmurry-ibrickane)"><a class="parish-link" href="mullagh.html" target="_blank" rel="noopener noreferrer">Mullagh (Kilmurry-Ibrickane)</a></li><li class="parish-item" data-name="nenagh"><a class="parish-link" href="nenagh.html" target="_blank" rel="noopener noreferrer">Nenagh</a></li><li class="parish-item" data-name="newmarket-on-fergus (includes shannon &amp; sixmilebridge)"><a class="parish-link" href="newmarketonfergus.html" target="_blank" rel="noopener noreferrer">Newmarket-on-Fergus (includes Shannon &amp; Sixmilebridge)</a></li><li class="parish-item" data-name="ogonnelloe"><a class="parish-link" href="ogonnelloe.html" target="_blank" rel="noopener noreferrer">Ogonnelloe</a></li><li class="parish-item" data-name="roscrea (includes bournea and kyle &amp; knock)"><a class="parish-link" href="roscrea.html" target="_blank" rel="noopener noreferrer">Roscrea (includes Bournea and Kyle &amp; Knock)</a></li><li class="parish-item" data-name="scariff and moynoe"><a class="parish-link" href="scariff.html" target="_blank" rel="noopener noreferrer">Scariff and Moynoe</a></li></ul>
+      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="birr"><a class="parish-link" href="birr.html" target="_blank" rel="noopener noreferrer">Birr</a></li><li class="parish-item" data-name="bodyke (kilnoe and tuamgraney)"><a class="parish-link" href="bodyke.html" target="_blank" rel="noopener noreferrer">Bodyke (Kilnoe and Tuamgraney)</a></li><li class="parish-item" data-name="borrisokane"><a class="parish-link" href="borrisokane.html" target="_blank" rel="noopener noreferrer">Borrisokane</a></li><li class="parish-item" data-name="castleconnell and ahane"><a class="parish-link" href="castleconnell.html" target="_blank" rel="noopener noreferrer">Castleconnell and Ahane</a></li><li class="parish-item" data-name="clarecastle – ballyea (clare abbey)"><a class="parish-link" href="clarecastle.html" target="_blank" rel="noopener noreferrer">Clarecastle – Ballyea (Clare Abbey)</a></li><li class="parish-item" data-name="cloughjordan"><a class="parish-link" href="cloughjordan.html" target="_blank" rel="noopener noreferrer">Cloughjordan</a></li><li class="parish-item" data-name="corofin (kilnaboy &amp; rath, includes crusheen, ruan &amp; dysart, tubber)"><a class="parish-link" href="corofin.html" target="_blank" rel="noopener noreferrer">Corofin (Kilnaboy &amp; Rath, includes Crusheen, Ruan &amp; Dysart, Tubber)</a></li><li class="parish-item" data-name="doonbeg (killard)"><a class="parish-link" href="doonbeg.html" target="_blank" rel="noopener noreferrer">Doonbeg (Killard)</a></li><li class="parish-item" data-name="doora-barefield (doora and kilraghtis)"><a class="parish-link" href="doorabarefield.html" target="_blank" rel="noopener noreferrer">Doora-Barefield (Doora and Kilraghtis)</a></li><li class="parish-item" data-name="ennis"><a class="parish-link" href="ennis.html" target="_blank" rel="noopener noreferrer">Ennis</a></li><li class="parish-item" data-name="inagh and kilnamona"><a class="parish-link" href="inaghkilnamona.html" target="_blank" rel="noopener noreferrer">Inagh and Kilnamona</a></li><li class="parish-item" data-name="killimer and knockerra"><a class="parish-link" href="killimer.html" target="_blank" rel="noopener noreferrer">Killimer and Knockerra</a></li><li class="parish-item" data-name="kilmaley inch &amp; connolly"><a class="parish-link" href="kilmaley.html" target="_blank" rel="noopener noreferrer">Kilmaley Inch &amp; Connolly</a></li><li class="parish-item" data-name="kilrush"><a class="parish-link" href="kilrushparish.html" target="_blank" rel="noopener noreferrer">Kilrush</a></li><li class="parish-item" data-name="lorrha and dorrha"><a class="parish-link" href="lorrha.html" target="_blank" rel="noopener noreferrer">Lorrha and Dorrha</a></li><li class="parish-item" data-name="miltown malbay (kilfarboy)"><a class="parish-link" href="miltownmalbay.html" target="_blank" rel="noopener noreferrer">Miltown Malbay (Kilfarboy)</a></li><li class="parish-item" data-name="mullagh (kilmurry-ibrickane)"><a class="parish-link" href="mullagh.html" target="_blank" rel="noopener noreferrer">Mullagh (Kilmurry-Ibrickane)</a></li><li class="parish-item" data-name="nenagh"><a class="parish-link" href="nenagh.html" target="_blank" rel="noopener noreferrer">Nenagh</a></li><li class="parish-item" data-name="ogonnelloe"><a class="parish-link" href="ogonnelloe.html" target="_blank" rel="noopener noreferrer">Ogonnelloe</a></li><li class="parish-item" data-name="quin &amp; clooney"><a class="parish-link" href="quin.html" target="_blank" rel="noopener noreferrer">Quin &amp; Clooney</a></li><li class="parish-item" data-name="roscrea (includes bournea and kyle &amp; knock)"><a class="parish-link" href="roscrea.html" target="_blank" rel="noopener noreferrer">Roscrea (includes Bournea and Kyle &amp; Knock)</a></li><li class="parish-item" data-name="scariff and moynoe"><a class="parish-link" href="scariff.html" target="_blank" rel="noopener noreferrer">Scariff and Moynoe</a></li></ul>
     </section>
   </div>
   <footer class="pp-footer"><div class="footer-inner"><span>© 2026 Parish Press</span><a class="pp-credits-link" href="/credits/">Photo credits</a></div></footer>

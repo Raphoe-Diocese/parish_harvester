@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5" />
-  <title>Castlegregory Bulletin — 05/12/2026</title>
+  <title>Castlegregory Bulletin — 20/12/2026</title>
   <link rel="icon" type="image/png" href="/favicon.png" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   
@@ -29,7 +29,7 @@
     }
     .diocese-label {
       margin: 0 0 8px;
-      color: #14524f;
+      color: #166678;
       font-size: 0.8rem;
       letter-spacing: 0.14em;
       text-transform: uppercase;
@@ -37,7 +37,7 @@
     }
     h1 {
       margin: 0 0 8px;
-      color: #14524f;
+      color: #166678;
       font-family: Georgia, "Times New Roman", serif;
       font-size: clamp(1.55rem, 3.2vw, 2.15rem);
       font-weight: 700;
@@ -59,7 +59,7 @@
       position: relative;
       overflow: hidden;
       border: 0;
-      background-color: #14524f;
+      background-color: #166678;
       background-size: cover;
       background-repeat: no-repeat;
       padding: clamp(70px, 14vw, 150px) 20px 22px;
@@ -78,7 +78,7 @@
     .header.has-hero .stale-note { color: #ffd89a; }
     .header.has-hero .download-link-top {
       background: #fff;
-      color: #14524f;
+      color: #166678;
       padding: 8px 18px;
       border-radius: 4px;
     }
@@ -151,7 +151,7 @@
       flex: 0 0 auto;
       margin-left: 8px;
       padding: 8px 14px;
-      background: #14524f;
+      background: #166678;
       color: #fff;
       font-weight: 700;
       font-size: 0.95rem;
@@ -160,7 +160,7 @@
       border-radius: 6px;
       white-space: nowrap;
     }
-    .ocr-open-text:hover { background: #0e3b39; color: #fff; }
+    .ocr-open-text:hover { background: #11525f; color: #fff; }
     .pdf-wait-note {
       display: none;
       margin: 0 0 10px;
@@ -223,13 +223,19 @@
       justify-content: flex-start;
       gap: 8px;
       padding: 8px 10px;
-      background: #14524f;
+      background: #166678;
       color: #fff;
       flex: 0 0 auto;
     }
-    .pdf-inpage-backup { display: flex; gap: 8px; flex-wrap: wrap; }
-    .pdf-inpage-backup a { color: #fff; font-weight: 700; font-size: 0.85rem; }
-    .pdf-inpage-status { padding: 10px 12px; background: #1f3d3c; color: #d8f0ee; font-size: 0.9rem; }
+    /* Open PDF (left) / Download (right) buttons; same rules as the
+       pp-pdf-toolbar-style block that pdf-inpage-viewer.js injects. */
+    .pdf-inpage-toolbar .pdf-inpage-backup{display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:8px;width:100%}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-width:44px;min-height:44px;padding:8px 18px;background:#166678;color:#fff;border:2px solid #fff;border-radius:8px;font-weight:700;font-size:1rem;line-height:1.2;text-decoration:none;white-space:nowrap;cursor:pointer}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab:hover,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download:hover{background:#fff;color:#166678}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab:focus-visible,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download:focus-visible{outline:3px solid #ffd89a;outline-offset:2px}
+    .pdf-inpage-status { padding: 10px 12px; background: #166678; color: #fff; font-size: 0.9rem; }
+    html body .pdf-inpage-viewer .pdf-inpage-status{background:#166678;color:#fff;border-top:1px solid rgba(255,255,255,.2)}
+    html body .pdf-inpage-viewer .pdf-inpage-status.is-error{background:#ffd89a;color:#3b1f00;border-top-color:#8a5a00}
     .pdf-inpage-pages {
       box-sizing: border-box;
       flex: 0 0 auto;
@@ -374,6 +380,12 @@
       .az-expand { display: none; }
     }
 
+    html body .pdf-frame-wrap,html body .pdf-standalone-shell,html body .pdf-frame-wrap.is-native-pdf,html body .pdf-standalone-shell.is-native-pdf,html body.is-native-pdf .pdf-standalone-shell,html body .pdf-inpage-viewer,html body .pdf-mobile-fallback,html body #panel-pdf.az-expanded .pdf-inpage-viewer{height:auto!important;min-height:0!important;max-height:none!important}
+    html body .pdf-inpage-pages,html body #panel-pdf.az-expanded .pdf-inpage-pages{height:auto!important;min-height:450px!important;max-height:none!important;aspect-ratio:210/305}
+    html body #ocr-panel,html body #panel-ocr.az-expanded #ocr-panel{height:auto!important;min-height:450px!important;max-height:none!important;aspect-ratio:210/297}
+    html body .az-expand{display:none!important}
+    
+
 
     /* Search comes first in the OCR block and reads like the JUMP TO bar, so
        a reader cannot scroll past it looking for "where is the search". */
@@ -393,7 +405,7 @@
       font-weight: 700;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: #14524f;
+      color: #166678;
     }
     .search-input {
       flex: 1 1 auto;
@@ -488,7 +500,7 @@
       transform: none;
     }
     .scroll-top-btn:focus-visible {
-      outline: 3px solid #14524f;
+      outline: 3px solid #166678;
       outline-offset: 2px;
     }
     @media (prefers-reduced-motion: reduce) {
@@ -512,7 +524,7 @@
       font-weight: 700;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: #14524f;
+      color: #166678;
     }
     .az-letter {
       min-width: 30px;
@@ -559,11 +571,11 @@
       color: #5a6a68;
       font-style: italic;
     }
-    .diocese-intro .intro-count { font-weight: 600; color: #14524f; }
+    .diocese-intro .intro-count { font-weight: 600; color: #166678; }
     .diocese-intro h3 {
       margin: 14px 0 8px;
       font-size: 0.92rem;
-      color: #14524f;
+      color: #166678;
     }
     .diocese-intro .intro-stale-note { color: #5a6a68; font-size: 0.9rem; }
     .diocese-intro .intro-names {
@@ -605,7 +617,7 @@
       font-weight: 700;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: #14524f;
+      color: #166678;
     }
     .ocr-zoom-bar button {
       min-width: 34px; height: 30px; border: 1px solid #cfdedd; border-radius: 4px;
@@ -613,7 +625,7 @@
     }
     .ocr-zoom-bar button:hover { background: #1a6b6b; border-color: #1a6b6b; color: #fff; }
     .ocr-zoom-pct {
-      min-width: 3.2rem; text-align: center; font-weight: 700; font-size: 0.9rem; color: #14524f;
+      min-width: 3.2rem; text-align: center; font-weight: 700; font-size: 0.9rem; color: #166678;
     }
     .ocr-zoom-hint { display: none; font-size: 0.75rem; color: #5a6a68; }
     @media (pointer: coarse) { .ocr-zoom-hint { display: inline; margin-left: 6px; } }
@@ -636,7 +648,7 @@
       touch-action: pan-x pan-y pinch-zoom;
     }
     #ocr-panel h1, #ocr-panel h2 {
-      color: #14524f;
+      color: #166678;
       margin: 1.35em 0 0.45em;
       font-weight: 700;
       font-size: 1.22em;
@@ -760,7 +772,7 @@
     #ocr-panel .ocr-parish-masthead {
       margin: 2.1em 0 1.15em;
       padding: 0.85em 0 0.7em;
-      border-top: 3px solid #14524f;
+      border-top: 3px solid #166678;
       border-bottom: 1px solid #c5d0c9;
     }
     #ocr-panel .ocr-parish-masthead:first-child {
@@ -772,7 +784,7 @@
       font-size: 1.45em;
       font-weight: 700;
       letter-spacing: 0.02em;
-      color: #14524f;
+      color: #166678;
       margin: 0 0 0.2em;
       line-height: 1.25;
       border: 0;
@@ -842,7 +854,7 @@
       border: 0;
     }
     .parish-section h2.section-heading {
-      color: #14524f;
+      color: #166678;
       font-size: 1.15rem;
       margin-bottom: 16px;
     }
@@ -892,7 +904,7 @@
     .empty-state { margin: 0 0 12px; color: #6b7280; font-size: 0.95rem; text-align: center; }
 
     
-    footer.pp-footer { margin-top: 40px; background: #114b4b; color: white; padding: 16px 20px; }
+    footer.pp-footer { margin-top: 40px; background: #166678; color: white; padding: 16px 20px; }
     footer.pp-footer .footer-inner { max-width: 960px; margin: 0 auto; display: flex; justify-content: flex-start; align-items: baseline; gap: 18px; flex-wrap: wrap; font-size: 0.88rem; }
     footer.pp-footer .footer-inner a { color: #d8f0ee; font-weight: 600; }
     footer.pp-footer .footer-inner a.pp-credits-link { font-size: 0.7rem; font-weight: 400; color: #9cc3bf; text-decoration: none; }
@@ -982,13 +994,12 @@
   <div class="page">
     
     <header class="header has-hero" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/Killarney_-_St._Mary%27s_Cathedral_-_20170430213818.jpg/1280px-Killarney_-_St._Mary%27s_Cathedral_-_20170430213818.jpg');background-position:center 30%;">
-      <a class="back-link" href="../../dioceses/kerry/index.html" target="_blank" rel="noopener noreferrer">← Back to Kerry newsletters</a>
+      <a class="back-link" href="../../dioceses/kerry/index.html">← Back to Kerry newsletters</a>
       <p class="diocese-label">KERRY</p>
       <h1>Castlegregory Parish Bulletin</h1>
-      <p class="stale-note">This is the newsletter from 05/12/2026 — this week&#x27;s isn&#x27;t online yet</p>
       <p class="hero-text">Mass times, notices and parish news from Castlegregory.</p>
       
-      <p class="meta">This is the newsletter from 05/12/2026 — this week&#x27;s isn&#x27;t online yet.</p>
+      <p class="meta">This week&#x27;s bulletin for Castlegregory — 20/12/2026. Also in the Kerry Diocese newsletters.</p>
       <a class="download-link-top pdf-force-download" href="castlegregory.pdf" download="castlegregory.pdf">Download (PDF)</a>
     </header>
     
@@ -1045,118 +1056,122 @@
         </div>
         <a class="ocr-open-text" href="castlegregory-ocr.html" target="_blank" rel="noopener noreferrer">Open text in new tab</a>
       </div>
-      <div id="ocr-panel"><header class="ocr-parish-masthead" id="ocr-parish-castlegregory" data-parish-name="Castlegregory"><h2 class="ocr-parish-name">Castlegregory</h2><p class="ocr-parish-date">05/12/2026</p></header>
+      <div id="ocr-panel"><header class="ocr-parish-masthead" id="ocr-parish-castlegregory" data-parish-name="Castlegregory"><h2 class="ocr-parish-name">Castlegregory</h2><p class="ocr-parish-date">20/12/2026</p></header>
 <p class="page-label">Page 1</p>
 <p>thth</p>
 <hr>
-<p>Second collection next weekend</p>
-<p>for Youth services and Youth</p>
-<p>Ministry this Sunday in St. Mary’s</p>
-<p>Only. The St. Vincent de Paul</p>
-<p>annual collection will take place</p>
-<p>in St. Brendan’s this weekend.</p>
+<p>PLEASE</p>
+<p>TAKE</p>
+<p>YOUR</p>
+<p>PLANNED</p>
+<p>GIVING BOXES FOR THE COMING</p>
+<p>YEAR. THEY ARE NOW AVAILABLE IN</p>
+<p>CHURCH.</p>
 <hr>
-<p>Tax Rebate certs (Enduring Cert)</p>
-<p>for completion will be sent out during</p>
-<p>coming weeks. Please complete and</p>
-<p>return. They are valid for 5 years. Some</p>
-<p>parishioners completed them last year</p>
-<p>so that will suffice. The parish can claim</p>
-<p>back the tax on charitable donations of</p>
-<p>250 and over. This amounts to</p>
-<p>approximate €8000 each year and it is</p>
-<p>invaluable to the parish. Thank you for</p>
-<p>your generous donations. Please return</p>
-<p>the forms as soon as you can.</p>
+<p>WEEK BEGINNING SUNDAY 27TH</p>
+<p>DECEMBER</p>
 <hr>
-<p>St. Vincent de Paul National</p>
-<p>appeal has been launched this</p>
-<p>week. The National church gate</p>
-<p>collection takes place on Saturday &amp;</p>
-<p>Sunday 12th /13th December. Your</p>
-<p>generosity is much appreciated and</p>
-<p>all proceeds stay in the local</p>
-<p>community. If you would like to</p>
-<p>donate money or vouchers you can</p>
-<p>also drop them to the parish office.</p>
+<p>St. Mary’s Castleregory</p>
+<p>Sunday 27th December - Feast of</p>
+<p>the Holy Family 11.30am</p>
+<p>Intentions: 1) Mary Courtney,</p>
+<p>Cutteen</p>
+<p>(2)</p>
+<p>Mena</p>
+<p>O’Sullivan,</p>
+<p>Martramane</p>
+<p>(3)</p>
+<p>Mary</p>
+<p>Horgan,</p>
+<p>Aughacasla 2nd Anniversary (4)</p>
+<p>Patrick Griffin, Strand Street.</p>
 <hr>
-<p>Baptism Preparation: If you are</p>
-<p>planning to baptise your baby in the</p>
-<p>coming weeks, please contact the</p>
-<h3 class="b-head">parish office</h3>
-<p>. Both parents are</p>
-<p>required to attend a baptism</p>
-<p>preparation evening. Please call the</p>
-<p>Parish Office on <a href="tel:+353667139145" style="color:#1d4ed8;font-weight:600;">066 7139145</a>.</p>
+<p>St. Brendan’s, Cloghane</p>
+<p>Saturday 26th December- no vigil</p>
+<p>Mass. Mass in Camp Church</p>
+<p>6.15pm</p>
 <hr>
-<p>Priest</p>
-<p>on</p>
-<p>deanery</p>
-<p>duty</p>
-<p>this</p>
-<p>Sunday Fr Eugene Ó Cadhla. In</p>
-<p>the</p>
-<p>event</p>
-<p>of</p>
-<p>an</p>
-<p>emergency</p>
-<p>please call <a href="tel:+353876951318" style="color:#1d4ed8;font-weight:600;">087 6951318</a></p>
-<p>We welcome everyone to our</p>
-<p>family</p>
-<p>Mass</p>
-<p>this</p>
-<p>Sunday</p>
-<p>morning</p>
-<p>with</p>
-<p>a</p>
-<p>special</p>
-<p>welcome to all those preparing</p>
-<p>for the Sacraments in 2027.</p>
+<h3 class="b-head">WEEKDAY MASS SCHEDULE</h3>
 <hr>
-<p>Advent Holy Hour will take place</p>
-<p>on Wednesday 16th December</p>
-<p>in</p>
-<p>St.</p>
-<p>Mary’s</p>
-<p>church,</p>
-<p>Castlegregory. There will be</p>
-<p>Eucharistic Adoration, scripture,</p>
-<p>meditations and hymns. Please</p>
-<p>come along as we prepare during</p>
-<p>Advent for the coming of Jesus</p>
-<p>this Christmas.</p>
+<p>No Parish Masses on Monday 28th</p>
+<p>Tuesday 29th and Wednesday 30th</p>
+<p>December.</p>
 <hr>
-<p>Castlegregory Choirs present a</p>
-<p>Christmas Songs &amp; Carols Concert</p>
-<p>in aid of St. Vincent de Paul this</p>
-<p>Sunday 6th December at 7.30pm in</p>
-<p>the Clubrooms, Castlegregory.</p>
-<p>Free entry but donations kindly</p>
-<p>accepted.</p>
+<p>ST. MARY’S</p>
 <hr>
-<p>Castlegregory</p>
-<p>NS</p>
-<p>is</p>
-<p>now</p>
-<p>enrolling pupils. Anyone who wishes</p>
-<p>to enrol a pupil should email the</p>
-<p>office at <a href="mailto:info@castlegregroyns.com" target="_blank" rel="noopener noreferrer">info@castlegregroyns.com</a></p>
-<p>or phone us on <a href="tel:+353667139419" style="color:#1d4ed8;font-weight:600;">066 7139419</a> and</p>
-<p>we&#x27;ll send them out an enrolment</p>
-<p>form.</p>
+<p>Thursday 31st December 10am</p>
+<p>Intention Peggy Courtney Maharabeg</p>
 <hr>
-<p>Senior citizen lunches – Tuesdays</p>
-<p>12.30pm to 3.00pm. Contact Michelle on</p>
-<p><a href="tel:+353879194146" style="color:#1d4ed8;font-weight:600;">087 9194146</a>.</p>
+<p>Friday 1st January 2027 – Solemnity of</p>
+<p>Mary, the Holy Mother of God – Mass</p>
+<p>for the intentions of all who minister</p>
+<p>and help out in the parish.</p>
 <hr>
-<p>St. Vincent de Paul - 087</p>
-<p>1647788</p>
+<p>Sunday 3rd January 11.30am –</p>
+<p>Intentions:</p>
+<p>(1)</p>
+<p>John</p>
+<p>O’Mahony,</p>
+<p>Killiney</p>
+<p>(2)</p>
+<p>Maureen</p>
+<p>Griffin,</p>
+<p>her</p>
+<p>husband Tom &amp; son Frank, Fahamore</p>
+<p>&amp; New York.</p>
+<hr>
+<p>ST. BRENDAN’S</p>
+<hr>
+<p>Friday 1st January – Feast of the</p>
+<p>Solemnity of Mary the Holy Mother</p>
+<p>of God. New Year’s Day 9.30am</p>
+<hr>
+<p>Saturday 2nd January - Vigil Mass</p>
+<p>6.15pm – Intentions: (1) Sean Ó</p>
+<p>Dubhda,</p>
+<p>Cloghane</p>
+<p>(2)</p>
+<p>Muintir</p>
+<p>Dhubhda, Baile na Leacan (3)</p>
+<p>Patrick O’Sullivan, Taobh an Cnoic</p>
+<p>and his son Éanna.</p>
+<hr>
+<p>St. Mary’s Camp</p>
+<p>Christmas Eve Vigil 6.15pm</p>
+<p>Saturday 26th Vigil 6.15pm</p>
+<p>No Mass on Thursday Dec 31st</p>
+<hr>
+<p>Priest on deanery duty this Sunday</p>
+<p>Fr Eamonn Mulvihill. In the event</p>
+<p>of an emergency please call 066</p>
+<p>7139145.</p>
+<hr>
+<p>A Christmas Prayer</p>
+<p>Loving God,</p>
+<p>During this holy season of</p>
+<p>Christmas,</p>
+<p>we ask for your blessing on all</p>
+<p>families.</p>
+<p>Let Mary’s openness to your</p>
+<p>wonderous ways</p>
+<p>be an inspiration to place all trust</p>
+<p>in you.</p>
+<p>Let Joseph’s courage provide hope</p>
+<p>during times of anxiety and</p>
+<p>uncertainty.</p>
+<p>Let Jesus’ life ignite all families</p>
+<p>with a spirit of light and love.</p>
+<p>May the grace that encircles the</p>
+<p>Holy Family</p>
+<p>widen to embrace all families.</p>
+<p>For this we pray.</p>
+<p>Amen.</p>
 <p>Castlegregory</p>
 <hr>
 <p class="page-label">Page 2</p>
 <p>Parish Life Newsletter</p>
-<p>5th December 2026</p>
-<p>Second Sunday of Advent Year B</p>
+<p>20th &amp; 27th December 2026</p>
+<p>4th Sunday of Advent &amp; The Feast of the Holy Family (27th)</p>
 <p>St Therese of Lisieux</p>
 <p>&quot;My whole strength lies in prayer and sacrifice, these are my</p>
 <p>invincible arms; they can move hearts far better than words&quot;</p>
@@ -1203,174 +1218,170 @@
 <hr>
 <p class="page-label">Page 3</p>
 <p>Week beginning</p>
-<p>6th December 2026</p>
-<p>Second Sunday of Advent Year</p>
+<p>20th December 2026</p>
+<p>Fourth Sunday of Advent Year</p>
 <p>B</p>
-<hr>
-<p>In the Gospel this 2nd Sunday of</p>
-<p>Advent, Matthew tells us about</p>
-<p>the arrival and teachings of John</p>
-<p>the Baptist. He was fulfilling the</p>
-<p>prophecy of Isaiah: &quot;A voice of</p>
-<p>one crying out in the desert,</p>
-<p>prepare the way of the Lord,</p>
-<p>make straight His paths.&quot; John the</p>
-<p>Baptist was fully aware of his</p>
-<p>role - to encourage people to</p>
-<p>repent because the Kingdom of</p>
-<p>God is at hand. People flocked to</p>
-<p>him to be baptised despite his</p>
-<p>simple dress and diet. During</p>
-<p>Advent we are asked to prepare</p>
-<p>for the birth of Jesus. Our first</p>
-<p>step is to take a good look at our</p>
-<p>lifestyles,</p>
-<p>our</p>
-<p>attitudes,</p>
-<p>our</p>
-<p>tolerance</p>
+<p>As we celebrate the Fourth</p>
+<p>Sunday of Advent, we are coming</p>
+<p>closer to Christmas. The readings</p>
+<p>remind us of the importance of</p>
+<p>supernatural Faith, obedience and</p>
+<p>humility. In the Gospel, when the</p>
+<p>Angel Gabriel appears to Mary</p>
+<p>with the extraordinary message</p>
+<p>that she will bear the Son of God,</p>
+<p>she</p>
+<p>listens</p>
 <p>and</p>
-<p>our</p>
-<p>gratitude.</p>
-<p>Acknowledge our sins, where we</p>
-<p>have drifted away from God&#x27;s</p>
-<p>ways and repent. Saying sorry to</p>
-<p>God in prayer, at Mass and most</p>
-<p>of all in Confession is repairing</p>
-<p>our relationship with Jesus. The</p>
-<p>sacrament of Penance not alone</p>
-<p>gives us forgiveness but we</p>
-<p>receive grace and help to face</p>
-<p>forward with hope and peace. So</p>
-<p>this Advent let us receive the</p>
-<p>sacrament of Reconciliation and</p>
-<p>be reconciled with Jesus with</p>
-<p>open arms in peace and love and</p>
-<p>may the Holy Spirit be our guide</p>
-<p>and consolation.</p>
-<hr>
-<p>Do you know the purpose of</p>
-<p>Holy Mass?</p>
-<hr>
-<p>The primary purpose of the Holy</p>
-<p>Mass is to worship God through</p>
-<p>participation</p>
-<p>in</p>
-<p>the</p>
-<p>re-</p>
-<p>presentation of Jesus’ passion,</p>
-<p>death</p>
-<p>and</p>
-<p>Resurrection.</p>
-<p>The</p>
-<p>Secondary purpose is to receive</p>
-<p>Jesus in Holy Communion and</p>
-<p>thirdly to unite as God’s Church</p>
-<p>sharing Faith and Thanksgiving.</p>
+<p>with</p>
+<p>great</p>
+<p>humility</p>
+<p>she</p>
+<p>says</p>
+<p>“yes”</p>
+<p>to</p>
+<p>God. Her openness and faith</p>
+<p>inspire us to trust in God, even</p>
+<p>when we do not have all the</p>
+<p>answers. In the first reading, King</p>
+<p>David wanted to build a house for</p>
+<p>God. His intention was good. He</p>
+<p>wanted to do something beautiful</p>
+<p>for God. But God sends the</p>
+<p>prophet Nathan to remind him</p>
+<p>that God does not depend on</p>
+<p>human beings to build Him a</p>
+<p>house. Sometimes we make</p>
+<p>plans for God, but God has a</p>
+<p>greater plan for us. Sometimes</p>
+<p>we think we know what is best</p>
+<p>for our lives, our families, our</p>
+<p>children and our future. But God</p>
+<p>sees beyond what we can see. We</p>
+<p>are not in control, as much as we</p>
+<p>think we are, we must be</p>
+<p>obedient and surrender to His</p>
+<p>will. It is the only way to have</p>
+<p>peace in our hearts. Mary</p>
+<p>teaches us to surrender ourselves</p>
+<p>to God&#x27;s will. Perhaps one of the</p>
+<p>greatest prayers we can make this</p>
+<p>Christmas is simply: &quot;Lord, let</p>
+<p>Your will be done in my life.&quot; This</p>
+<p>is not easy, total surrender to</p>
+<p>God’s will is challenging. We fail</p>
+<p>every day. But Jesus gives a</p>
+<p>chance to make a new beginning</p>
+<p>every day through His Sacrament</p>
+<p>of reconciliation. Christ comes to</p>
+<p>bring us hope. That is the</p>
+<p>extraordinary</p>
+<p>message</p>
+<p>of</p>
+<p>Christmas: God loves us so much</p>
+<p>that He comes to live among us.</p>
 <hr>
 <p>INTENTIONS FOR THIS</p>
 <p>WEEKEND</p>
-<p>St Mary’s Sunday 6th December</p>
-<p>Intention: (1) Bill Lawlor,</p>
-<p>Offaly</p>
-<p>(2)</p>
-<p>Kevin</p>
-<p>Moloney,</p>
-<p>Bantry First Anniversary</p>
+<p>St</p>
+<p>Mary’s</p>
+<p>Sunday</p>
+<p>20th</p>
+<p>December Intention: Maurice</p>
+<p>&amp; Mary Bowler, The Warren &amp;</p>
+<p>London.</p>
 <hr>
 <p>St.</p>
 <p>Brendan’s</p>
-<p>5th</p>
-<p>December</p>
-<p>Vigil</p>
-<p>Mass</p>
-<p>6.15pm</p>
-<p>–</p>
+<p>Saturday</p>
+<p>19th</p>
+<p>Vigil Mass 6.15pm - Mass for</p>
+<p>the</p>
+<p>intentions</p>
+<p>of</p>
+<p>all</p>
+<p>who</p>
+<p>minister and help out in the</p>
+<p>parish during the year.</p>
 <hr>
 <p class="page-label">Page 4</p>
-<p>Intentions: (1) John &amp; Bridie</p>
-<p>Curran,</p>
-<p>daughter</p>
-<p>Mary</p>
-<p>O’Connor,</p>
-<p>granddaughter,</p>
-<p>Sheila – Aughacasla</p>
-<p>(2) Vinent Fox 1st Anniversary</p>
-<p>&amp; deceased members of the</p>
-<p>Fox family, Galway</p>
+<p>(Confessions after Mass)</p>
 <hr>
 <p>We Pray for</p>
 <hr>
-<p>Martin Reilly, late of Cavan &amp;</p>
-<p>Cloghane who died recently</p>
-<p>Noreen Galvin, College Street</p>
+<p>Mary Kennedy, Castlemaine</p>
+<p>John</p>
+<p>Paul</p>
+<p>O’Mahony,</p>
+<p>Kilcummin</p>
+<p>Kathleen Griffin Strand Street</p>
+<p>Tim (Tiny) Kennedy anniversary</p>
+<p>and his sister, Breda, Main St.</p>
 <hr>
-<h3 class="b-head">MASS SCHEDULE</h3>
-<p>FOR THE</p>
-<p>COMING WEEK ST. MARY’S</p>
+<p>CHRISTMAS MASS SCHEDULE</p>
+<p>FOR THE COMING WEEK ST.</p>
+<p>MARY’S</p>
 <hr>
-<p>Monday 7th December - No</p>
-<p>Mass in St. Mary’s Vigil in St.</p>
-<p>Brendan’s for</p>
-<p>Feast</p>
-<p>of</p>
-<p>the</p>
-<p>Immaculate Conception.</p>
+<p>Monday</p>
+<p>21st</p>
+<p>December</p>
+<p>10.00am - Intention: John</p>
+<p>Paul O’Mahony, Kilcummin.</p>
 <hr>
-<p>Tuesday 8th December – Feast</p>
-<p>of the Immaculate Conception –</p>
-<p>Mass</p>
-<p>11.30am</p>
+<p>Tuesday 22nd December</p>
+<p>10.00AM</p>
 <p>–</p>
-<p>Private</p>
-<p>Intention.</p>
+<p>Patty</p>
+<p>Courtney</p>
+<p>Maharabeg</p>
 <hr>
-<p>Wednesday 9th December – No</p>
+<p>Wednesday 23rd December – No</p>
 <p>Parish Mass</p>
 <hr>
-<p>Thursday</p>
-<p>10th</p>
-<p>December</p>
-<p>10.00am – No Intention</p>
+<p>Thursday 24th December -</p>
+<p>Christmas Eve Vigil Mass</p>
+<p>8.00pm</p>
 <hr>
-<p>Friday 11th December 7.00pm</p>
-<p>Noreen Galvin, College Street</p>
-<h3 class="b-head">Anniversary</h3>
+<p>Friday</p>
+<p>25th</p>
+<p>December</p>
+<p>-</p>
+<p>Christmas</p>
+<p>Day</p>
+<p>Mass</p>
+<p>11.30am</p>
+<hr>
+<p>St. Stephen’s Day 11.00am –</p>
+<p>Intention: Tim (Tiny) Kennedy</p>
+<p>Anniversary &amp; his sister, Breda</p>
+<p>Main Street.</p>
 <hr>
 <p>St</p>
 <p>Mary’s</p>
 <p>Sunday</p>
-<p>13th</p>
-<p>December 11.30am – Mass</p>
-<p>for the people of the parish.</p>
+<p>27th</p>
+<p>December</p>
+<p>11.30am</p>
+<p>–</p>
+<p>Intentions: (1) Mary Courtney,</p>
+<p>Cutteen (2) Mena O’Sullivan,</p>
+<p>Martramane (3) Mary Horgan,</p>
+<p>Aughacasla 2nd Anniversary</p>
+<hr>
 <p>ST. BRENDAN’S</p>
 <hr>
-<p>Monday 7th December 6.15pm</p>
-<p>Vigil Mass for the Holy Day,</p>
-<p>Feast</p>
-<p>of</p>
-<p>the</p>
-<p>Immaculate</p>
-<p>Conception.</p>
+<p>Tuesday 22nd December 7pm</p>
+<p>Intention: Catriona Hinder who</p>
+<p>died recently. (Confession after</p>
+<p>Mass)</p>
 <hr>
-<p>No Tuesday Evening Mass this</p>
-<p>week.</p>
+<p>Friday 25th December -</p>
+<p>Christmas Day Mass 10.00am</p>
 <hr>
-<p>Saturday 12th December-No</p>
-<p>Vigil Mass in St. Brendan’s this</p>
-<p>weekend. Vigil Mass will be in</p>
-<p>Camp Church 6.15pm</p>
-<hr>
-<p>Calls</p>
-<p>to</p>
-<p>the</p>
-<p>sick</p>
-<p>and</p>
-<p>housebound will take place in</p>
-<p>Camp on Thursday 10th Dec</p>
-<p>after 10am Mass in St. Mary’s</p>
-<p>and in Castlegregory on Friday</p>
-<p>11th at 10.30am</p>
+<p>Saturday 26th December – No</p>
+<p>vigil Mass in St. Brendan’s. The</p>
+<p>vigil Mass will be in Camp</p>
+<p>church 6.15pm</p>
 <hr>
 <p>Livestream of parish Masses is</p>
 <p>now available in St. Brendan’s</p>
@@ -1378,24 +1389,23 @@
 <p>consent only.</p>
 <p>-brendans-church-cloghane</p>
 <hr>
-<p>Donate</p>
-<p>to</p>
-<p>St.</p>
-<p>Brendan’s</p>
-<p>Church</p>
-<p>repair</p>
-<p>fund</p>
-<p>on</p>
-<p>GoFundMe</p>
+<p>Donate to St. Brendan’s Church</p>
+<p>repair fund on GoFundMe</p>
 <p>Use this QR code to donate</p>
-<hr></div>
+<hr>
+<p>Second collection for Priest</p>
+<p>dues will be take up at the</p>
+<p>Christmas</p>
+<p>Masses.</p>
+<p>(Blue</p>
+<p>envelope if you use them)</p></div>
       <div class="note-box">Note: The text version is made automatically from the PDF and may contain errors, so please check the original PDF.</div>
     </div>
 
     <section class="parish-section">
       <h2 class="section-heading">Other KERRY Parishes</h2>
       <input id="parish-filter" class="parish-filter" type="search" placeholder="Filter parishes..." aria-label="Filter parishes" />
-      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="abbeydorney"><a class="parish-link" href="abbeydorney.html" target="_blank" rel="noopener noreferrer">Abbeydorney</a></li><li class="parish-item" data-name="adrigole"><a class="parish-link" href="adrigole.html" target="_blank" rel="noopener noreferrer">Adrigole</a></li><li class="parish-item" data-name="allihies"><a class="parish-link" href="allihies.html" target="_blank" rel="noopener noreferrer">Allihies</a></li><li class="parish-item" data-name="annascaul"><a class="parish-link" href="annascaul.html" target="_blank" rel="noopener noreferrer">Annascaul</a></li><li class="parish-item" data-name="ardfert"><a class="parish-link" href="ardfert.html" target="_blank" rel="noopener noreferrer">Ardfert</a></li><li class="parish-item" data-name="baile an fheirtearaigh"><a class="parish-link" href="baileanfheirtearaigh.html" target="_blank" rel="noopener noreferrer">Baile an Fheirtearaigh</a></li><li class="parish-item" data-name="ballinskelligs/prior"><a class="parish-link" href="ballinskelligs.html" target="_blank" rel="noopener noreferrer">Ballinskelligs/Prior</a></li><li class="parish-item" data-name="ballybunion"><a class="parish-link" href="ballybunion.html" target="_blank" rel="noopener noreferrer">Ballybunion</a></li><li class="parish-item" data-name="ballydesmond"><a class="parish-link" href="ballydesmond.html" target="_blank" rel="noopener noreferrer">Ballydesmond</a></li><li class="parish-item" data-name="ballydonoghue"><a class="parish-link" href="ballydonoghue.html" target="_blank" rel="noopener noreferrer">Ballydonoghue</a></li><li class="parish-item" data-name="ballyheigue"><a class="parish-link" href="ballyheigue.html" target="_blank" rel="noopener noreferrer">Ballyheigue</a></li><li class="parish-item" data-name="ballylongford"><a class="parish-link" href="ballylongford.html" target="_blank" rel="noopener noreferrer">Ballylongford</a></li><li class="parish-item" data-name="ballymacelligott"><a class="parish-link" href="ballymacelligott.html" target="_blank" rel="noopener noreferrer">Ballymacelligott</a></li><li class="parish-item" data-name="beaufort"><a class="parish-link" href="beaufort.html" target="_blank" rel="noopener noreferrer">Beaufort</a></li><li class="parish-item" data-name="boherbue"><a class="parish-link" href="boherbue.html" target="_blank" rel="noopener noreferrer">Boherbue</a></li><li class="parish-item" data-name="brosna"><a class="parish-link" href="brosna.html" target="_blank" rel="noopener noreferrer">Brosna</a></li><li class="parish-item" data-name="cahersiveen"><a class="parish-link" href="cahersiveen.html" target="_blank" rel="noopener noreferrer">Cahersiveen</a></li><li class="parish-item" data-name="castlemaine"><a class="parish-link" href="castlemaine.html" target="_blank" rel="noopener noreferrer">Castlemaine</a></li><li class="parish-item" data-name="castletownbere"><a class="parish-link" href="castletownbere.html" target="_blank" rel="noopener noreferrer">Castletownbere</a></li><li class="parish-item" data-name="causeway / ballyduff"><a class="parish-link" href="causeway.html" target="_blank" rel="noopener noreferrer">Causeway / Ballyduff</a></li><li class="parish-item" data-name="dingle"><a class="parish-link" href="dingle.html" target="_blank" rel="noopener noreferrer">Dingle</a></li><li class="parish-item" data-name="duagh"><a class="parish-link" href="duagh.html" target="_blank" rel="noopener noreferrer">Duagh</a></li><li class="parish-item" data-name="eyeries"><a class="parish-link" href="eyeries.html" target="_blank" rel="noopener noreferrer">Eyeries</a></li><li class="parish-item" data-name="firies"><a class="parish-link" href="firies.html" target="_blank" rel="noopener noreferrer">Firies</a></li><li class="parish-item" data-name="fossa"><a class="parish-link" href="fossa.html" target="_blank" rel="noopener noreferrer">Fossa</a></li><li class="parish-item" data-name="glenbeigh"><a class="parish-link" href="glenbeigh.html" target="_blank" rel="noopener noreferrer">Glenbeigh</a></li><li class="parish-item" data-name="glenflesk"><a class="parish-link" href="glenflesk.html" target="_blank" rel="noopener noreferrer">Glenflesk</a></li><li class="parish-item" data-name="glengarriff"><a class="parish-link" href="glengarriff.html" target="_blank" rel="noopener noreferrer">Glengarriff</a></li><li class="parish-item" data-name="kenmare"><a class="parish-link" href="kenmare.html" target="_blank" rel="noopener noreferrer">Kenmare</a></li><li class="parish-item" data-name="kilcummin"><a class="parish-link" href="kilcummin.html" target="_blank" rel="noopener noreferrer">Kilcummin</a></li><li class="parish-item" data-name="kilgarvan"><a class="parish-link" href="kilgarvan.html" target="_blank" rel="noopener noreferrer">Kilgarvan</a></li><li class="parish-item" data-name="killarney"><a class="parish-link" href="killarney.html" target="_blank" rel="noopener noreferrer">Killarney</a></li><li class="parish-item" data-name="killeentierna"><a class="parish-link" href="killeentierna.html" target="_blank" rel="noopener noreferrer">Killeentierna</a></li><li class="parish-item" data-name="killorglin"><a class="parish-link" href="killorglin.html" target="_blank" rel="noopener noreferrer">Killorglin</a></li><li class="parish-item" data-name="knocknagoshel"><a class="parish-link" href="knocknagoshel.html" target="_blank" rel="noopener noreferrer">Knocknagoshel</a></li><li class="parish-item" data-name="listowel"><a class="parish-link" href="listowel.html" target="_blank" rel="noopener noreferrer">Listowel</a></li><li class="parish-item" data-name="lixnaw"><a class="parish-link" href="lixnaw.html" target="_blank" rel="noopener noreferrer">Lixnaw</a></li><li class="parish-item" data-name="milltown"><a class="parish-link" href="milltownkerry.html" target="_blank" rel="noopener noreferrer">Milltown</a></li><li class="parish-item" data-name="moyvane"><a class="parish-link" href="moyvane.html" target="_blank" rel="noopener noreferrer">Moyvane</a></li><li class="parish-item" data-name="our lady and st brendan&#x27;s"><a class="parish-link" href="traleestbrendans.html" target="_blank" rel="noopener noreferrer">Our Lady and St Brendan&#x27;s</a></li><li class="parish-item" data-name="rathmore"><a class="parish-link" href="rathmore.html" target="_blank" rel="noopener noreferrer">Rathmore</a></li><li class="parish-item" data-name="sneem"><a class="parish-link" href="sneem.html" target="_blank" rel="noopener noreferrer">Sneem</a></li><li class="parish-item" data-name="spa"><a class="parish-link" href="spakerry.html" target="_blank" rel="noopener noreferrer">Spa</a></li><li class="parish-item" data-name="st john&#x27;s"><a class="parish-link" href="stjohnskerry.html" target="_blank" rel="noopener noreferrer">St John&#x27;s</a></li><li class="parish-item" data-name="tarbert"><a class="parish-link" href="tarbert.html" target="_blank" rel="noopener noreferrer">Tarbert</a></li><li class="parish-item" data-name="tuosist"><a class="parish-link" href="tuosist.html" target="_blank" rel="noopener noreferrer">Tuosist</a></li><li class="parish-item" data-name="valentia"><a class="parish-link" href="valentia.html" target="_blank" rel="noopener noreferrer">Valentia</a></li></ul>
+      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="abbeydorney"><a class="parish-link" href="abbeydorney.html" target="_blank" rel="noopener noreferrer">Abbeydorney</a></li><li class="parish-item" data-name="annascaul"><a class="parish-link" href="annascaul.html" target="_blank" rel="noopener noreferrer">Annascaul</a></li><li class="parish-item" data-name="ardfert"><a class="parish-link" href="ardfert.html" target="_blank" rel="noopener noreferrer">Ardfert</a></li><li class="parish-item" data-name="baile an fheirtearaigh"><a class="parish-link" href="baileanfheirtearaigh.html" target="_blank" rel="noopener noreferrer">Baile an Fheirtearaigh</a></li><li class="parish-item" data-name="ballydesmond"><a class="parish-link" href="ballydesmond.html" target="_blank" rel="noopener noreferrer">Ballydesmond</a></li><li class="parish-item" data-name="ballyheigue"><a class="parish-link" href="ballyheigue.html" target="_blank" rel="noopener noreferrer">Ballyheigue</a></li><li class="parish-item" data-name="beaufort"><a class="parish-link" href="beaufort.html" target="_blank" rel="noopener noreferrer">Beaufort</a></li><li class="parish-item" data-name="boherbue"><a class="parish-link" href="boherbue.html" target="_blank" rel="noopener noreferrer">Boherbue</a></li><li class="parish-item" data-name="caherdaniel"><a class="parish-link" href="caherdaniel.html" target="_blank" rel="noopener noreferrer">Caherdaniel</a></li><li class="parish-item" data-name="cahersiveen"><a class="parish-link" href="cahersiveen.html" target="_blank" rel="noopener noreferrer">Cahersiveen</a></li><li class="parish-item" data-name="castleisland"><a class="parish-link" href="castleisland.html" target="_blank" rel="noopener noreferrer">Castleisland</a></li><li class="parish-item" data-name="castlemaine"><a class="parish-link" href="castlemaine.html" target="_blank" rel="noopener noreferrer">Castlemaine</a></li><li class="parish-item" data-name="castletownbere"><a class="parish-link" href="castletownbere.html" target="_blank" rel="noopener noreferrer">Castletownbere</a></li><li class="parish-item" data-name="causeway / ballyduff"><a class="parish-link" href="causeway.html" target="_blank" rel="noopener noreferrer">Causeway / Ballyduff</a></li><li class="parish-item" data-name="dingle"><a class="parish-link" href="dingle.html" target="_blank" rel="noopener noreferrer">Dingle</a></li><li class="parish-item" data-name="dromod/waterville"><a class="parish-link" href="dromod.html" target="_blank" rel="noopener noreferrer">Dromod/Waterville</a></li><li class="parish-item" data-name="dromtariffe"><a class="parish-link" href="dromtariffe.html" target="_blank" rel="noopener noreferrer">Dromtariffe</a></li><li class="parish-item" data-name="duagh"><a class="parish-link" href="duagh.html" target="_blank" rel="noopener noreferrer">Duagh</a></li><li class="parish-item" data-name="firies"><a class="parish-link" href="firies.html" target="_blank" rel="noopener noreferrer">Firies</a></li><li class="parish-item" data-name="glenflesk"><a class="parish-link" href="glenflesk.html" target="_blank" rel="noopener noreferrer">Glenflesk</a></li><li class="parish-item" data-name="kenmare"><a class="parish-link" href="kenmare.html" target="_blank" rel="noopener noreferrer">Kenmare</a></li><li class="parish-item" data-name="kilgarvan"><a class="parish-link" href="kilgarvan.html" target="_blank" rel="noopener noreferrer">Kilgarvan</a></li><li class="parish-item" data-name="killarney"><a class="parish-link" href="killarney.html" target="_blank" rel="noopener noreferrer">Killarney</a></li><li class="parish-item" data-name="killeentierna"><a class="parish-link" href="killeentierna.html" target="_blank" rel="noopener noreferrer">Killeentierna</a></li><li class="parish-item" data-name="killorglin"><a class="parish-link" href="killorglin.html" target="_blank" rel="noopener noreferrer">Killorglin</a></li><li class="parish-item" data-name="listowel"><a class="parish-link" href="listowel.html" target="_blank" rel="noopener noreferrer">Listowel</a></li><li class="parish-item" data-name="lixnaw"><a class="parish-link" href="lixnaw.html" target="_blank" rel="noopener noreferrer">Lixnaw</a></li><li class="parish-item" data-name="moyvane"><a class="parish-link" href="moyvane.html" target="_blank" rel="noopener noreferrer">Moyvane</a></li><li class="parish-item" data-name="our lady and st brendan&#x27;s"><a class="parish-link" href="traleestbrendans.html" target="_blank" rel="noopener noreferrer">Our Lady and St Brendan&#x27;s</a></li><li class="parish-item" data-name="rathmore"><a class="parish-link" href="rathmore.html" target="_blank" rel="noopener noreferrer">Rathmore</a></li><li class="parish-item" data-name="spa"><a class="parish-link" href="spakerry.html" target="_blank" rel="noopener noreferrer">Spa</a></li><li class="parish-item" data-name="tarbert"><a class="parish-link" href="tarbert.html" target="_blank" rel="noopener noreferrer">Tarbert</a></li><li class="parish-item" data-name="tuosist"><a class="parish-link" href="tuosist.html" target="_blank" rel="noopener noreferrer">Tuosist</a></li><li class="parish-item" data-name="valentia"><a class="parish-link" href="valentia.html" target="_blank" rel="noopener noreferrer">Valentia</a></li></ul>
     </section>
   </div>
   <footer class="pp-footer"><div class="footer-inner"><span>© 2026 Parish Press</span><a class="pp-credits-link" href="/credits/">Photo credits</a></div></footer>

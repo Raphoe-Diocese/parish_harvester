@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5" />
-  <title>Ardagh and Moydow Bulletin — 13/12/2026</title>
+  <title>Ardagh and Moydow Bulletin — 20/12/2026</title>
   <link rel="icon" type="image/png" href="/favicon.png" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   
@@ -227,9 +227,15 @@
       color: #fff;
       flex: 0 0 auto;
     }
-    .pdf-inpage-backup { display: flex; gap: 8px; flex-wrap: wrap; }
-    .pdf-inpage-backup a { color: #fff; font-weight: 700; font-size: 0.85rem; }
-    .pdf-inpage-status { padding: 10px 12px; background: #1f3d3c; color: #d8f0ee; font-size: 0.9rem; }
+    /* Open PDF (left) / Download (right) buttons; same rules as the
+       pp-pdf-toolbar-style block that pdf-inpage-viewer.js injects. */
+    .pdf-inpage-toolbar .pdf-inpage-backup{display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:8px;width:100%}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-width:44px;min-height:44px;padding:8px 18px;background:#166678;color:#fff;border:2px solid #fff;border-radius:8px;font-weight:700;font-size:1rem;line-height:1.2;text-decoration:none;white-space:nowrap;cursor:pointer}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab:hover,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download:hover{background:#fff;color:#166678}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab:focus-visible,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download:focus-visible{outline:3px solid #ffd89a;outline-offset:2px}
+    .pdf-inpage-status { padding: 10px 12px; background: #166678; color: #fff; font-size: 0.9rem; }
+    html body .pdf-inpage-viewer .pdf-inpage-status{background:#166678;color:#fff;border-top:1px solid rgba(255,255,255,.2)}
+    html body .pdf-inpage-viewer .pdf-inpage-status.is-error{background:#ffd89a;color:#3b1f00;border-top-color:#8a5a00}
     .pdf-inpage-pages {
       box-sizing: border-box;
       flex: 0 0 auto;
@@ -988,12 +994,12 @@
   <div class="page">
     
     <header class="header has-hero" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/c/c7/St_Mel%27s_Cathedral%2C_Longford_%2816168208807%29.jpg/1280px-St_Mel%27s_Cathedral%2C_Longford_%2816168208807%29.jpg');background-position:center 45%;">
-      <a class="back-link" href="../../dioceses/ardagh/index.html" target="_blank" rel="noopener noreferrer">← Back to Ardagh and Clonmacnoise newsletters</a>
+      <a class="back-link" href="../../dioceses/ardagh/index.html">← Back to Ardagh and Clonmacnoise newsletters</a>
       <p class="diocese-label">ARDAGH AND CLONMACNOISE</p>
       <h1>Ardagh and Moydow Parish Bulletin</h1>
       <p class="hero-text">Mass times, notices and parish news from Ardagh and Moydow.</p>
       
-      <p class="meta">This week&#x27;s bulletin for Ardagh and Moydow — 13/12/2026. Also in the Ardagh and Clonmacnoise Diocese newsletters.</p>
+      <p class="meta">This week&#x27;s bulletin for Ardagh and Moydow — 20/12/2026. Also in the Ardagh and Clonmacnoise Diocese newsletters.</p>
       <a class="download-link-top pdf-force-download" href="ardaghandmoydow.pdf" download="ardaghandmoydow.pdf">Download (PDF)</a>
     </header>
     
@@ -1050,7 +1056,7 @@
         </div>
         <a class="ocr-open-text" href="ardaghandmoydow-ocr.html" target="_blank" rel="noopener noreferrer">Open text in new tab</a>
       </div>
-      <div id="ocr-panel"><header class="ocr-parish-masthead" id="ocr-parish-ardagh-and-moydow" data-parish-name="Ardagh and Moydow"><h2 class="ocr-parish-name">Ardagh and Moydow</h2><p class="ocr-parish-date">13/12/2026</p></header>
+      <div id="ocr-panel"><header class="ocr-parish-masthead" id="ocr-parish-ardagh-and-moydow" data-parish-name="Ardagh and Moydow"><h2 class="ocr-parish-name">Ardagh and Moydow</h2><p class="ocr-parish-date">20/12/2026</p></header>
 <p class="page-label">Page 1</p>
 <p>St. Anne’s, Ballycloghan</p>
 <p>St. Brigid’s, Ardagh</p>
@@ -1067,51 +1073,39 @@
 <p>EEKDAY</p>
 <p>M</p>
 <p>ASSES</p>
-<p>Mon 14th Dec</p>
-<p>10:00am, Legan</p>
-<p>Holy Souls / November Lists.</p>
-<p>7:00pm, Legan</p>
-<p>Christmas Reconciliation Service.</p>
-<p>Tue 15th Dec</p>
+<p>Tue 22nd Dec</p>
 <p>10:00am, Ballycloghan</p>
 <p>Holy Souls / November Lists.</p>
-<p>7:00pm, Ardagh</p>
-<p>Christmas Reconciliation Service.</p>
-<p>Wed 16th Dec</p>
+<p>Wed 23rd Dec</p>
 <p>10:00am, Ardagh</p>
 <p>Holy Souls / November Lists.</p>
+<p>Thu 24th Dec</p>
+<p>~ Christmas Eve</p>
+<p>6:00pm in Ballycloghan</p>
+<p>7:30pm in Moydow</p>
+<p>Ministers of the Word: Mary Lenehan &amp; Ann Donlon.</p>
+<p>Ministers of the Eucharist: Anne Farrell &amp; Kathleen Dolan.</p>
+<p>9:15pm in Ardagh.</p>
+<p>Ministers of the Word: Patricia Kilduff &amp; Margaret Trautt.</p>
+<p>Ministers of the Eucharist: Elizabeth Farrell &amp; Mairéad Farrell.</p>
+<p>Fri 25th Dec</p>
+<p>~ Christmas Day</p>
+<p>10:00am in Legan</p>
+<p>11:30am in Ardagh.</p>
+<p>Ministers of the Word: Members of Ardagh/Moydow GAA,</p>
+<p>Ministers of the Eucharist: Ann Marie McLoughlin &amp; Antoinette Beirne.</p>
 <p>W</p>
 <p>EEKEND</p>
 <p>M</p>
 <p>ASSES</p>
-<p>Sat 12th Dec</p>
-<p>1:00pm, Ardagh</p>
-<p>Christening.</p>
-<p>6:00pm, Ballycloghan</p>
-<p>Holy Souls / November Lists.</p>
-<p>7:30pm, Moydow</p>
-<p>Joan Nolan (04th Anniversary).</p>
-<p>Ned Duggan (07th Anniversary) and deceased family members.</p>
-<p>Minister of the Word: Lynda Dowler.</p>
-<p>Minister of the Eucharist: Elaine McDermott.</p>
-<p>Sun 13th Dec</p>
-<p>~ Third Sunday</p>
-<p>of Advent</p>
-<p>10:00am, Legan</p>
-<p>Bart &amp; Kathleen Clyne, Peter &amp; Wozzie (Anniversary).</p>
-<p>Pauline Nulty (02nd Anniversary).</p>
-<p>Michael, Marcella &amp; Michael Jnr. Bannon (Anniversary).</p>
-<p>Aggie Ward (07th Anniversary).</p>
-<p>11:30am, Ardagh</p>
-<p>Minister of the Word: Colm Bannon.</p>
-<p>Ministers of the Eucharist: Catherine Hoysted &amp; Mary O’Brien.</p>
 <p>Sat 19th Dec</p>
 <p>6:00pm, Ballycloghan</p>
 <p>Pat Carthy, Matthew &amp; Brigid (Anniversary).</p>
 <p>7:30pm, Moydow</p>
-<p>Teresa &amp; Andy Rogers and deceased family members.</p>
+<p>Teresa &amp; Andy Rogers and deceased members of Rogers/Parkinson families.</p>
 <p>Minister of the Word: Tony Kemple.</p>
 <p>Minister of the Eucharist: Anne Farrell.</p>
+<p>Hospice Tea follows mass in Moydow Hall.</p>
 <p>Sun 20th Dec</p>
 <p>~ Fourth Sunday</p>
 <p>of Advent</p>
@@ -1121,25 +1115,35 @@
 <p>11:30am, Ardagh</p>
 <p>Ardagh Group 02: Do This in Memory of Me.</p>
 <p>Mary Henry (04th Anniversary).</p>
-<p>Farrell and deceased family members (Anniversary).</p>
 <p>Cook West (Month’s Mind).</p>
-<p>Mary Ann Farrell (02nd Anniversary).</p>
+<p>Farrell and deceased family members (Anniversary).</p>
 <p>Annie, Patrick, Peter &amp; Mary Reynolds (Anniversary).</p>
+<p>Mary Ann Farrell (02nd Anniversary).</p>
 <p>Minister of the Word: Do This in Memory of Me Parent.</p>
 <p>Ministers of the Eucharist: Mary Farrell &amp; Elizabeth Farrell.</p>
 <p>1:00pm, Ardagh</p>
 <p>Christening.</p>
-<p>B</p>
-<p>IRTHS</p>
-<p>,</p>
-<p>D</p>
-<p>EATHS &amp;</p>
-<p>M</p>
-<p>ARRIAGES</p>
-<p>Recent Baptism: Congratulations to baby Iarla Tang who was christened in St. Brigid’s Church, Ardagh on Saturday. Every good</p>
-<p>blessing to his parents, little brother, godparents, grandparents and all the relatives of Iarla.</p>
-<p>Recent Bereavement: We pray for the happy repose of the soul of Max Nulty, Ardandra, Legan whose funeral took place last</p>
-<p>Wednesday in Legan. Sympathy to his loving family and all his relatives. May he rest in peace. Amen.</p>
+<p>Sat 26th Dec</p>
+<p>~ St. Stephen’s Day</p>
+<p>12 noon, Ardagh</p>
+<p>Michael Gillen (Anniversary).</p>
+<p>Minister of the Word: Clem Sullivan.</p>
+<p>Ministers of the Eucharist: Catherine Monaghan.</p>
+<p>6:00pm, Ballycloghan</p>
+<p>Pro Populo Mass.</p>
+<p>7:30pm, Moydow</p>
+<p>Pro Populo Mass.</p>
+<p>Minister of the Word: Geraldine Cunnion.</p>
+<p>Minister of the Eucharist: Mary Carey.</p>
+<p>Sun 27th Dec</p>
+<p>10:00am, Legan</p>
+<p>Pro Populo Mass.</p>
+<p>11:30am, Ardagh</p>
+<p>Pat Farrell (02nd Anniversary).</p>
+<p>1:00pm, Ardagh</p>
+<p>Christening.</p>
+<p>Minister of the Word: David Farrell.</p>
+<p>Ministers of the Eucharist: Úna Byrne &amp; Carmel Farrell.</p>
 <p>FR. VINCENT CONNAUGHTON P.P.</p>
 <p><a href="tel:+353436675006" style="color:#1d4ed8;font-weight:600;">043 6675006</a> / <a href="tel:+353874070775" style="color:#1d4ed8;font-weight:600;">087 4070775</a></p>
 <p><a href="mailto:ardaghmoydowparish@gmail.com" target="_blank" rel="noopener noreferrer">ardaghmoydowparish@gmail.com</a></p>
@@ -1148,58 +1152,57 @@
 <p>Moydow webcam: <a href="https://www.churchtv.ie/Moydow" target="_blank" rel="noopener noreferrer">www.churchtv.ie/Moydow</a></p>
 <p>Ardagh</p>
 <p>Webcam</p>
-<p>SUNDAY 13TH DECEMBER 2026</p>
+<p>SUNDAY 20TH DECEMBER 2026</p>
 <p>Ardagh and Moydow (Legan &amp; Ballycloghan)</p>
 <hr>
 <p class="page-label">Page 2</p>
-<p>Third Sunday of Advent - Gaudete Sunday: Gaudete Sunday is a beacon of hope, a call to lift spirits and anticipate the joy of</p>
-<p>Christ’s birth as the Advent journey nears its end. It’s a time to think about what it means to rejoice in the Lord and how to live</p>
-<p>in the peace that guards our hearts and minds in Christ and those with whom we share that joy. Madeline Engel says it so well in</p>
-<p>this ending of one of her poems: ‘But now is the hour, when I remember an infant’s power on a cold December. Midnight is dawning</p>
-<p>at the birth of wonder’.</p>
-<p>Christmas Carol Services: A reminder of our parish Christmas Carol Services taking place in the week ahead. Firstly in St. Brigid’s Church, Ardagh</p>
-<p>by the pupils of St. Mel’s Primary School on</p>
-<p>Thursday 17th December with a performance at 1pm and again at 6pm, and on the following evening,</p>
-<p>Friday 18th December, in the Church of the Nativity of the Blessed Virgin Mary, Legan at 6pm. All are welcome to these lovely Christmas</p>
-<p>Carols/Nativity celebrations.</p>
-<p>Advent Safeguarding Message November 2026: As we journey through Advent towards Christmas, a season of hope, peace, joy and love, we</p>
-<p>are reminded of the precious gift of every child. As a Catholic faith community, we in the Diocese of Ardagh &amp; Clonmacnois, renew our commitment</p>
-<p>to safeguarding children, ensuring that they are kept safe and feel valued, respected and listened to. May the light of Christ guide us in creating a</p>
-<p>welcoming and nurturing Church where every child can grow in faith and can flourish in safety and love.</p>
-<p>A sincere thanks to all of our safeguarding personnel and volunteers. Their generosity and commitment to the task of safeguarding children is</p>
-<p>deeply appreciated. May God continue to bless their vital work.</p>
-<p>Parish Collections: Many thanks for your generosity to these parish collections.</p>
-<p>Legan &amp; Ballycloghan:</p>
-<p>Legan Offertory - Sunday:</p>
-<p>€465.00</p>
-<p>Legan Offertory - 08th December:</p>
-<p>€98.00</p>
-<p>November Dues - Both Churches:</p>
-<p>€55.00</p>
+<p>Fourth Sunday of Advent – The Candle of Love: The fourth and final candle to complete the Advent Wreath</p>
+<p>is the one we light to honour Jesus’s Mother. As birth comes closer, so we focus more and more on the mother.</p>
+<p>Mary made herself a total gift of herself to God. She trusted that the good would be achieved through what was</p>
+<p>promised and to open up all possibilities, she gave control for her life, to let God define her life for her. We have</p>
+<p>many duties and responsibilities in the lives that we lead, to ourselves, to others, and to God. The world would</p>
+<p>be state if everyone did what they wanted, irrespective of anything else. Sometimes we find people</p>
+<p>saying that the loneliest time they have is at Christmas, they are really saying “I’m feeling lonely on that day”.</p>
+<p>This loneliness is caused mainly by two things; absence and emptiness. Let us spare a thought, a prayer, and</p>
+<p>maybe a visit for someone who will be on their own, and if while spending Christmas in the midst of others, we</p>
+<p>still feel lonely, let’s not worry. Our hearts are always seeking something more, or rather someone else. In every</p>
+<p>human heart there is an empty chamber, waiting for a guest, the Guest who is Jesus Himself.</p>
+<p>Fr. Vinny’s Christmas Message: May I take this opportunity to welcome home everyone who has come to visit families and friends in our Parish</p>
+<p>area this Christmas time. It is so nice to see you all. May I wish a very happy Christmas to all the people that I serve in Ardagh &amp; Moydow, Legan</p>
+<p>&amp; Ballycloghan. I’m so grateful to all who work with me in the various Parish Pastoral ministries and I say a sincere thanks to you all. May I thank</p>
+<p>you too for your prayers and above all your ongoing generosity and support this Christmas and throughout the year of 2026. Remembering</p>
+<p>families who have had bereavements in 2026, and also praying for those who are in hospital, nursing homes, or at home this Christmas. We pray</p>
+<p>for all who care for them. May we all have our health and please God peace in the New Year. The good news is that the skies have got a clearance</p>
+<p>from the Irish government for Santa to come to all our children this Christmas Eve, now that’s great news!</p>
+<p>World Day of Peace: The 60th World Day of Peace will be celebrated throughout the Church on 1st January – the Feast of Mary, Mother of God.</p>
+<p>The theme this year, set by Pope Leo XIV, is - “Disarming Technology, Serving Peace: Politics as Preventive Responsibility”. This resonates very</p>
+<p>much with his pontificate and also flows from his first encyclical letter Magnifica Humanitas, on safeguarding the human person in the time of</p>
+<p>artificial intelligence. The World Day for Peace offers each of us an opportunity to pray for peace throughout the world, to reflect on our shared</p>
+<p>responsibility to be peacemakers and to renew our commitment to building communities rooted in peace, justice, solidarity and reconciliation.</p>
+<p>Legan &amp; Ballycloghan Collections: Many thanks for your generosity to these collections.</p>
+<p>Legan Offertory:</p>
+<p>€447.00</p>
+<p>Lenten Alms:</p>
+<p>€5.00</p>
 <p>Ballycloghan Offertory:</p>
 <p>€270.00</p>
-<p>Ardagh &amp; Moydow Collections:</p>
-<p>Offertory Collection:</p>
-<p>€2,090.00</p>
-<p>November Dues:</p>
-<p>€230.00</p>
-<p>Building/Parish Dept:</p>
-<p>€305.00</p>
-<p>Christmas Bingo: The Christmas bingo held last Sunday was a great success! Thanks to all who attended, the sponsors, raffle prizes,</p>
-<p>the bingo committee and especially to Betty Finnegan for all her hard work, the hall committee, and the volunteers who helped on</p>
-<p>the day. After expenses, there was a profit of €5,500. Sincere thanks!</p>
-<p>Glen After School Annual Card Drive: Takes place on</p>
-<p>Thursday 17th December at 8:00pm in Scoil Bhríde, Glen. Tickets (€5.00) can</p>
-<p>be bought online or on the night. €300 in prize money to be won. Free raffle on the night, prizes include turkey, ham and a host of</p>
-<p>Christmas goodies.</p>
+<p>Ardagh &amp; Moydow: Counting Team Number 2 on Tuesday 22nd December at 8pm.</p>
+<p>Offertory Envelopes: The boxes of offertory envelopes for 2027 for Legan and Ballycloghan are ready for collection in the church porches. We</p>
+<p>would appreciate it if you could bring them for yourself or your neighbour. Many thanks.</p>
+<p>“Meals on Wheels” Church Gate Collection: A Church Gate Collection in aid of County Longford Meals on Wheels will take place in Ballycloghan</p>
+<p>this Saturday evening, 19th December, and in Legan this Sunday morning, 20th December. Your generous support for this vital community</p>
+<p>service would be greatly appreciated.</p>
 <p>Moydow Hospice Tea: A Hospice Tea evening will take place in Moydow Community Centre after mass on</p>
-<p>Saturday 19th December.</p>
-<p>Your support of this worthy cause would be greatly appreciated.</p>
+<p>Saturday 19th December. Your</p>
+<p>support of this worthy cause would be greatly appreciated.</p>
 <p>Brí Leith Players: Cruinniú na Nollag,</p>
-<p>Monday 21st December, 7pm mulled wine and nibbles for a prompt 7:30pm start. Share and</p>
-<p>celebrate Christmas with an evening of music, song and stories in Ardagh Heritage Centre. €10 entry with proceeds going towards</p>
-<p>Ardagh Heritage Centre. Thanking you for supporting the ongoing development of our community space, bringing people together</p>
-<p>to share our culture and heritage.</p>
+<p>Monday 21st December, 7pm mulled wine and nibbles for a prompt 7:30pm start. Share and celebrate</p>
+<p>Christmas with an evening of music, song and stories in Ardagh Heritage Centre. €10 entry with proceeds going towards Ardagh Heritage</p>
+<p>Centre. Thanking you for supporting the ongoing development of our community space, bringing people together to share our culture and</p>
+<p>heritage.</p>
+<p>Documentary on Tom&#x27;Cork&#x27; Kenny: A Christmas television must-watch. The documentary, with some filming around Ardagh over this</p>
+<p>summer, is to be shown on TG4 on St. Stephen&#x27;s Day at 7:45pm with a repeat showing on 3rd January at 8pm. Tom&#x27;Cork&#x27; lived in Ardagh in his</p>
+<p>youth and attended national school and St. Patrick&#x27;s Church in the village.</p>
 <p>C</p>
 <p>HRISTMAS</p>
 <p>C</p>
@@ -1210,22 +1213,6 @@
 <p>ARISH</p>
 <p>A</p>
 <p>REA</p>
-<p>Christmas Confessions</p>
-<p>Monday 14th December</p>
-<p>7pm</p>
-<p>Legan Church</p>
-<p>Christmas Confessions</p>
-<p>Tuesday 15th December</p>
-<p>7pm</p>
-<p>Ardagh Church</p>
-<p>St. Mel’s School Concert</p>
-<p>Thursday 17th December</p>
-<p>1pm &amp; 6pm</p>
-<p>Ardagh Church</p>
-<p>Christmas Carol Service</p>
-<p>Friday 18th December</p>
-<p>6pm</p>
-<p>Legan Church</p>
 <p>Christmas Eve Holy Masses</p>
 <p>Thursday 24th December</p>
 <p>3 masses</p>
@@ -1244,7 +1231,7 @@
     <section class="parish-section">
       <h2 class="section-heading">Other ARDAGH AND CLONMACNOISE Parishes</h2>
       <input id="parish-filter" class="parish-filter" type="search" placeholder="Filter parishes..." aria-label="Filter parishes" />
-      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="athlone"><a class="parish-link" href="athlone.html" target="_blank" rel="noopener noreferrer">Athlone</a></li><li class="parish-item" data-name="carrick-on-shannon (kiltoghert)"><a class="parish-link" href="carrickonshannon.html" target="_blank" rel="noopener noreferrer">Carrick-on-Shannon (Kiltoghert)</a></li><li class="parish-item" data-name="cloghan &amp; banagher (gallen &amp; reynagh)"><a class="parish-link" href="cloghanbanagher.html" target="_blank" rel="noopener noreferrer">Cloghan &amp; Banagher (Gallen &amp; Reynagh)</a></li><li class="parish-item" data-name="cloone"><a class="parish-link" href="aughavas.html" target="_blank" rel="noopener noreferrer">Cloone</a></li><li class="parish-item" data-name="drumshanbo"><a class="parish-link" href="drumshanbo.html" target="_blank" rel="noopener noreferrer">Drumshanbo</a></li><li class="parish-item" data-name="edgeworthstown (mostrim)"><a class="parish-link" href="edgeworthstown.html" target="_blank" rel="noopener noreferrer">Edgeworthstown (Mostrim)</a></li><li class="parish-item" data-name="ferbane (tisarn &amp; fuithre)"><a class="parish-link" href="ferbane.html" target="_blank" rel="noopener noreferrer">Ferbane (Tisarn &amp; Fuithre)</a></li><li class="parish-item" data-name="kilronan (keadue, arigna, ballyfarnon)"><a class="parish-link" href="kilronan.html" target="_blank" rel="noopener noreferrer">Kilronan (Keadue, Arigna, Ballyfarnon)</a></li><li class="parish-item" data-name="kiltubrid"><a class="parish-link" href="kiltubrid.html" target="_blank" rel="noopener noreferrer">Kiltubrid</a></li><li class="parish-item" data-name="longford (templemichael)"><a class="parish-link" href="longford.html" target="_blank" rel="noopener noreferrer">Longford (Templemichael)</a></li><li class="parish-item" data-name="newtowncashel"><a class="parish-link" href="newtowncashel.html" target="_blank" rel="noopener noreferrer">Newtowncashel</a></li><li class="parish-item" data-name="newtownforbes (clonguish)"><a class="parish-link" href="newtownforbes.html" target="_blank" rel="noopener noreferrer">Newtownforbes (Clonguish)</a></li><li class="parish-item" data-name="rathowen &amp; streete"><a class="parish-link" href="rathowen.html" target="_blank" rel="noopener noreferrer">Rathowen &amp; Streete</a></li></ul>
+      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="athlone"><a class="parish-link" href="athlone.html" target="_blank" rel="noopener noreferrer">Athlone</a></li><li class="parish-item" data-name="carrick-on-shannon (kiltoghert)"><a class="parish-link" href="carrickonshannon.html" target="_blank" rel="noopener noreferrer">Carrick-on-Shannon (Kiltoghert)</a></li><li class="parish-item" data-name="cloghan &amp; banagher (gallen &amp; reynagh)"><a class="parish-link" href="cloghanbanagher.html" target="_blank" rel="noopener noreferrer">Cloghan &amp; Banagher (Gallen &amp; Reynagh)</a></li><li class="parish-item" data-name="drumshanbo"><a class="parish-link" href="drumshanbo.html" target="_blank" rel="noopener noreferrer">Drumshanbo</a></li><li class="parish-item" data-name="edgeworthstown (mostrim)"><a class="parish-link" href="edgeworthstown.html" target="_blank" rel="noopener noreferrer">Edgeworthstown (Mostrim)</a></li><li class="parish-item" data-name="kilronan (keadue, arigna, ballyfarnon)"><a class="parish-link" href="kilronan.html" target="_blank" rel="noopener noreferrer">Kilronan (Keadue, Arigna, Ballyfarnon)</a></li><li class="parish-item" data-name="longford (templemichael)"><a class="parish-link" href="longford.html" target="_blank" rel="noopener noreferrer">Longford (Templemichael)</a></li><li class="parish-item" data-name="newtownforbes (clonguish)"><a class="parish-link" href="newtownforbes.html" target="_blank" rel="noopener noreferrer">Newtownforbes (Clonguish)</a></li><li class="parish-item" data-name="rathowen &amp; streete"><a class="parish-link" href="rathowen.html" target="_blank" rel="noopener noreferrer">Rathowen &amp; Streete</a></li></ul>
     </section>
   </div>
   <footer class="pp-footer"><div class="footer-inner"><span>© 2026 Parish Press</span><a class="pp-credits-link" href="/credits/">Photo credits</a></div></footer>

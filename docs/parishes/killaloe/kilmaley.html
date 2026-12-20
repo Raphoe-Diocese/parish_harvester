@@ -227,9 +227,15 @@
       color: #fff;
       flex: 0 0 auto;
     }
-    .pdf-inpage-backup { display: flex; gap: 8px; flex-wrap: wrap; }
-    .pdf-inpage-backup a { color: #fff; font-weight: 700; font-size: 0.85rem; }
-    .pdf-inpage-status { padding: 10px 12px; background: #1f3d3c; color: #d8f0ee; font-size: 0.9rem; }
+    /* Open PDF (left) / Download (right) buttons; same rules as the
+       pp-pdf-toolbar-style block that pdf-inpage-viewer.js injects. */
+    .pdf-inpage-toolbar .pdf-inpage-backup{display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:8px;width:100%}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-width:44px;min-height:44px;padding:8px 18px;background:#166678;color:#fff;border:2px solid #fff;border-radius:8px;font-weight:700;font-size:1rem;line-height:1.2;text-decoration:none;white-space:nowrap;cursor:pointer}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab:hover,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download:hover{background:#fff;color:#166678}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab:focus-visible,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download:focus-visible{outline:3px solid #ffd89a;outline-offset:2px}
+    .pdf-inpage-status { padding: 10px 12px; background: #166678; color: #fff; font-size: 0.9rem; }
+    html body .pdf-inpage-viewer .pdf-inpage-status{background:#166678;color:#fff;border-top:1px solid rgba(255,255,255,.2)}
+    html body .pdf-inpage-viewer .pdf-inpage-status.is-error{background:#ffd89a;color:#3b1f00;border-top-color:#8a5a00}
     .pdf-inpage-pages {
       box-sizing: border-box;
       flex: 0 0 auto;
@@ -988,7 +994,7 @@
   <div class="page">
     
     <header class="header has-hero" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/b/b5/Ennis_-_Ennis_Cathedral_-_20180705195117.jpg/1280px-Ennis_-_Ennis_Cathedral_-_20180705195117.jpg');background-position:center 35%;">
-      <a class="back-link" href="../../dioceses/killaloe/index.html" target="_blank" rel="noopener noreferrer">← Back to Killaloe newsletters</a>
+      <a class="back-link" href="../../dioceses/killaloe/index.html">← Back to Killaloe newsletters</a>
       <p class="diocese-label">KILLALOE</p>
       <h1>Kilmaley Inch &amp; Connolly Parish Bulletin</h1>
       <p class="hero-text">Mass times, notices and parish news from Kilmaley Inch &amp; Connolly.</p>
@@ -1056,72 +1062,71 @@
 <p>ANNIVERSARY MASSES can be booked at <a href="tel:+353656839735" style="color:#1d4ed8;font-weight:600;">065 6839735</a></p>
 <p>or email <a href="mailto:kilmaleyparish@gmail.com" target="_blank" rel="noopener noreferrer">kilmaleyparish@gmail.com</a>.</p>
 <p>KILMALEY—SATURDAY AT 7.30PM:</p>
-<p>12th Dec Angela, William and Bridie O’ Connor</p>
-<p>Derrynacarragh.</p>
 <p>19th Dec Patsy and Susan Cahill, Kilmaley Hill and NY.</p>
+<p>26th Dec Tommy Bracken, Shean.</p>
+<p>Pat and Mick Stevens, Letteragh.</p>
 <p>INCH—SUNDAY AT 9.15AM:</p>
-<p>13th Dec Christy Barry and Tommy, Lil and Sonny</p>
-<p>Hogan, Tullassa.</p>
-<p>Pat O&#x27;Reilly, Edenvale.</p>
-<p>Sean O’Connor, Strasburgh, Inch.</p>
 <p>20th Dec Noel, Joe and Declan Killeen, Clonfeigh.</p>
 <p>Patrick and Bridget Gregan, Knock, Inch.</p>
+<p>27th Dec no intention booked</p>
 <p>CONNOLLY - SUNDAY AT 10.30AM:</p>
-<p>13th Dec Christy Moloney Renagisha.</p>
 <p>20th Dec Frances and Fred Markhan, Connolly.</p>
+<p>Peter and Catherine Baker, Corrancreagh,</p>
+<p>their sons Hugh and Anthony and deceased</p>
+<p>members of the Baker and Crowley families.</p>
 <p>Sean and Catherine Keane, Corrancreigh.</p>
+<p>27th Dec no intention booked</p>
 <p>Christmas Masses</p>
 <p>Thursday 24th at 7.30pm in Kilmaley</p>
 <p>Friday 25th at 9.15 in Inch and 10.30 in Connolly.</p>
 <p>No masses on Mon, Tue, Wed or Thursday morning.</p>
-<p>Third Sunday of Advent</p>
-<p>Today, Gaudete Sunday, we are</p>
-<p>invited to rejoice, for the Lord is</p>
-<p>near. Like John the Baptist, we are</p>
-<p>called to prepare the way of Christ</p>
-<p>through lives of kindness, hope and</p>
-<p>love. May this Advent joy brighten</p>
-<p>our hearts and inspire us to share</p>
-<p>Christ’s light with others.</p>
+<p>Fourth Sunday of Advent</p>
+<p>As Christmas draws near, Mary’s</p>
+<p>response to God reminds us of the</p>
+<p>beauty of faith and trust: “Let it be done</p>
+<p>to me according to your word.” Like</p>
+<p>Mary, may we make room for Christ in</p>
+<p>our hearts, welcome him with joy, and</p>
+<p>bring his love and peace to others.</p>
 <p>BASKET &amp; ENVELOPE COLLECTIONS:</p>
-<p>Weekly &amp; Holy Day Envelopes €181</p>
-<p>Priest’s Collection €140</p>
+<p>Weekly &amp; Holy Day Envelopes €905</p>
+<p>Priest’s Collection €400</p>
 <p>Major Repair Fund</p>
-<p>€817 €68,591 to date!</p>
+<p>€337 €68,928 to date!</p>
 <p>Sincere thanks for your generosity! Contributions, can</p>
 <p>also be dropped into the Parochial House or the “mass</p>
 <p>card donation boxes” or online using the DONATE</p>
 <p>button on Kilmaley Parish Website or the IBAN numbers.</p>
-<p>MEDJUGORJE 7 night pilgrimage 19th May - 26th May</p>
-<p>2027 . €995 per person sharing. Early booking discount</p>
-<p>of €50 per person for all €200 deposits recieved before</p>
-<p>the 29th of January, (price €905) insurance is €40</p>
-<p>Extra. Rachel Haren <a href="tel:+353876747869" style="color:#1d4ed8;font-weight:600;">0876747869</a></p>
-<p>KILMALEY PARISH MAGAZINE AND JOURNAL: If</p>
-<p>any parishioners or others would like to get back issues</p>
-<p>of this publication covering the years 1998 to 2019, they</p>
-<p>can be obtained free of charge by contacting David</p>
-<p>Dillon on <a href="tel:+353879373895" style="color:#1d4ed8;font-weight:600;">087 9373895</a>.</p>
-<p>SUNDAY MISSALS for 2027 now</p>
-<p>available for readers in the sacristy.</p>
 <p>Priests’ Christmas Collection</p>
-<p>will be taken up next weekend.</p>
-<p>CHRISTMAS NATIVITY: Connolly N.S. will put on the</p>
-<p>Christmas Nativity &quot;Superstar&quot; in Connolly Church on</p>
-<p>Tue 15th Dec at 7pm. All are welcome!</p>
-<p>EUCHARISTIC ADORATION The 15th of</p>
-<p>December is the last day of Eucharistic</p>
-<p>adoration for 2026. Adoration will resume on</p>
-<p>the first Tuesday in February 2027 sincere</p>
-<p>thanks to everyone who has helped during the</p>
-<p>past year wising you all a blessed Christmas.</p>
-<p>Diocesan Pastoral Council update: The DPC made up</p>
-<p>of representatives from the pastoral areas met on Wed</p>
-<p>9th Dec. The synodal pathway, ministry, safeguarding,</p>
-<p>catechesis, communications, pastoral planning, youth</p>
-<p>ministry, Migrants, Refugees, Justice and Peace were on</p>
-<p>the agenda and also discussion on the proposed</p>
-<p>amalgamation of dioceses. Next meeting is in Feb 2027.</p>
+<p>Is being taken up this weekend.</p>
+<p>BLOOD DONOR CLINIC at the West County Hotel</p>
+<p>on Tue. 29th &amp; Wed 30th Dec 3:50pm – 7:10pm.</p>
+<p>Phone 1800 222 111 for appointment</p>
+<p>KILMALEY CAMOGIE CLUB will be doing our annual</p>
+<p>fundraiser Hunting the Wren on 26th Dec from 11am to</p>
+<p>2pm visiting houses across the parish. All will</p>
+<p>participate in the singing, dancing &amp; music. Your generous</p>
+<p>support is greatly appreciated.</p>
+<p>CHRISTMAS PARTY: All are welcome to the Kilmaley</p>
+<p>Inn for this year’s Christmas Party on this Sunday night</p>
+<p>Dec 20th from 9pm-11.30pm. Music by Larry McEvoy.</p>
+<p>Spot prizes and light refreshments.</p>
+<p>GOAL MILE: “This Christmas, come together with</p>
+<p>neighbours and friends on 26th Dec at 11:30am at Kilmaley</p>
+<p>National School Track to walk, jog, or run a mile in support</p>
+<p>of GOAL’s life-saving humanitarian work around the world.</p>
+<p>All are welcome.</p>
+<p>MEDJUGORJE 7 night pilgrimage 19th May - 26th May</p>
+<p>2027 . €995 per person sharing. Early booking discount of</p>
+<p>€50 per person for all €200 deposits recieved before the</p>
+<p>29th of January, (price €905) insurance is €40</p>
+<p>Extra. Rachel Haren <a href="tel:+353876747869" style="color:#1d4ed8;font-weight:600;">0876747869</a></p>
+<p>We welcome all family,</p>
+<p>friends and visitors who are</p>
+<p>among us this Christmas and</p>
+<p>we wish you all a very</p>
+<p>happy, holy and peaceful</p>
+<p>Christmas.</p>
 <p>THE PARISH OFFICE IS TEMPORARILY CLOSED.</p>
 <p>For all Parish business please contact Fr John on</p>
 <p>065_68_39735 or email <a href="mailto:kilmaleyparish@gmail.com" target="_blank" rel="noopener noreferrer">kilmaleyparish@gmail.com</a>.</p>
@@ -1142,15 +1147,14 @@
 <p>at Kilmaley presbytery by 1.00pm on Wednesday. We</p>
 <p>include notices for parish and church related events.</p>
 <p>Where space permits we also include notices for local not-</p>
-<p>for-proĮt groups.</p>
-<p>Please pray for the happy repose of the soul of:</p>
-<p>Mary</p>
-<p>(Maisie)</p>
-<p>McCarthy,</p>
-<p>formerly Maisie</p>
-<p>Eustace of Furroor Kilmaley who died recently.</p>
-<p>Funeral is taking place in the UK.</p>
-<p>We offer our condolences to her family and friends.</p>
+<p>for-profit groups.</p>
+<p>Please pray for the happy repose of the souls of:</p>
+<p>Mary Clancy nee Kennedy, Bushy Park.</p>
+<p>Patsy Meehan, An Cluainin and Cloontabonniv.</p>
+<p>Seán Considine, Cragnagour.</p>
+<p>Martin Kelly, Ennis and late of Kinturk, Connolly.</p>
+<p>We offer our prayerful condolences to their families</p>
+<p>and friends.</p>
 <p>MASS CARDS;</p>
 <p>For your convenience, mass cards are</p>
 <p>now available for sale in all three</p>
@@ -1162,7 +1166,7 @@
     <section class="parish-section">
       <h2 class="section-heading">Other KILLALOE Parishes</h2>
       <input id="parish-filter" class="parish-filter" type="search" placeholder="Filter parishes..." aria-label="Filter parishes" />
-      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="birr"><a class="parish-link" href="birr.html" target="_blank" rel="noopener noreferrer">Birr</a></li><li class="parish-item" data-name="bodyke (kilnoe and tuamgraney)"><a class="parish-link" href="bodyke.html" target="_blank" rel="noopener noreferrer">Bodyke (Kilnoe and Tuamgraney)</a></li><li class="parish-item" data-name="borrisokane"><a class="parish-link" href="borrisokane.html" target="_blank" rel="noopener noreferrer">Borrisokane</a></li><li class="parish-item" data-name="castleconnell and ahane"><a class="parish-link" href="castleconnell.html" target="_blank" rel="noopener noreferrer">Castleconnell and Ahane</a></li><li class="parish-item" data-name="clarecastle – ballyea (clare abbey)"><a class="parish-link" href="clarecastle.html" target="_blank" rel="noopener noreferrer">Clarecastle – Ballyea (Clare Abbey)</a></li><li class="parish-item" data-name="corofin (kilnaboy &amp; rath, includes crusheen, ruan &amp; dysart, tubber)"><a class="parish-link" href="corofin.html" target="_blank" rel="noopener noreferrer">Corofin (Kilnaboy &amp; Rath, includes Crusheen, Ruan &amp; Dysart, Tubber)</a></li><li class="parish-item" data-name="doonbeg (killard)"><a class="parish-link" href="doonbeg.html" target="_blank" rel="noopener noreferrer">Doonbeg (Killard)</a></li><li class="parish-item" data-name="doora-barefield (doora and kilraghtis)"><a class="parish-link" href="doorabarefield.html" target="_blank" rel="noopener noreferrer">Doora-Barefield (Doora and Kilraghtis)</a></li><li class="parish-item" data-name="ennis"><a class="parish-link" href="ennis.html" target="_blank" rel="noopener noreferrer">Ennis</a></li><li class="parish-item" data-name="inagh and kilnamona"><a class="parish-link" href="inaghkilnamona.html" target="_blank" rel="noopener noreferrer">Inagh and Kilnamona</a></li><li class="parish-item" data-name="kilkee (kilfearagh)"><a class="parish-link" href="kilkee.html" target="_blank" rel="noopener noreferrer">Kilkee (Kilfearagh)</a></li><li class="parish-item" data-name="killimer and knockerra"><a class="parish-link" href="killimer.html" target="_blank" rel="noopener noreferrer">Killimer and Knockerra</a></li><li class="parish-item" data-name="kilrush"><a class="parish-link" href="kilrushparish.html" target="_blank" rel="noopener noreferrer">Kilrush</a></li><li class="parish-item" data-name="lorrha and dorrha"><a class="parish-link" href="lorrha.html" target="_blank" rel="noopener noreferrer">Lorrha and Dorrha</a></li><li class="parish-item" data-name="miltown malbay (kilfarboy)"><a class="parish-link" href="miltownmalbay.html" target="_blank" rel="noopener noreferrer">Miltown Malbay (Kilfarboy)</a></li><li class="parish-item" data-name="mullagh (kilmurry-ibrickane)"><a class="parish-link" href="mullagh.html" target="_blank" rel="noopener noreferrer">Mullagh (Kilmurry-Ibrickane)</a></li><li class="parish-item" data-name="nenagh"><a class="parish-link" href="nenagh.html" target="_blank" rel="noopener noreferrer">Nenagh</a></li><li class="parish-item" data-name="newmarket-on-fergus (includes shannon &amp; sixmilebridge)"><a class="parish-link" href="newmarketonfergus.html" target="_blank" rel="noopener noreferrer">Newmarket-on-Fergus (includes Shannon &amp; Sixmilebridge)</a></li><li class="parish-item" data-name="ogonnelloe"><a class="parish-link" href="ogonnelloe.html" target="_blank" rel="noopener noreferrer">Ogonnelloe</a></li><li class="parish-item" data-name="roscrea (includes bournea and kyle &amp; knock)"><a class="parish-link" href="roscrea.html" target="_blank" rel="noopener noreferrer">Roscrea (includes Bournea and Kyle &amp; Knock)</a></li><li class="parish-item" data-name="scariff and moynoe"><a class="parish-link" href="scariff.html" target="_blank" rel="noopener noreferrer">Scariff and Moynoe</a></li></ul>
+      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="birr"><a class="parish-link" href="birr.html" target="_blank" rel="noopener noreferrer">Birr</a></li><li class="parish-item" data-name="bodyke (kilnoe and tuamgraney)"><a class="parish-link" href="bodyke.html" target="_blank" rel="noopener noreferrer">Bodyke (Kilnoe and Tuamgraney)</a></li><li class="parish-item" data-name="borrisokane"><a class="parish-link" href="borrisokane.html" target="_blank" rel="noopener noreferrer">Borrisokane</a></li><li class="parish-item" data-name="castleconnell and ahane"><a class="parish-link" href="castleconnell.html" target="_blank" rel="noopener noreferrer">Castleconnell and Ahane</a></li><li class="parish-item" data-name="clarecastle – ballyea (clare abbey)"><a class="parish-link" href="clarecastle.html" target="_blank" rel="noopener noreferrer">Clarecastle – Ballyea (Clare Abbey)</a></li><li class="parish-item" data-name="cloughjordan"><a class="parish-link" href="cloughjordan.html" target="_blank" rel="noopener noreferrer">Cloughjordan</a></li><li class="parish-item" data-name="corofin (kilnaboy &amp; rath, includes crusheen, ruan &amp; dysart, tubber)"><a class="parish-link" href="corofin.html" target="_blank" rel="noopener noreferrer">Corofin (Kilnaboy &amp; Rath, includes Crusheen, Ruan &amp; Dysart, Tubber)</a></li><li class="parish-item" data-name="doonbeg (killard)"><a class="parish-link" href="doonbeg.html" target="_blank" rel="noopener noreferrer">Doonbeg (Killard)</a></li><li class="parish-item" data-name="doora-barefield (doora and kilraghtis)"><a class="parish-link" href="doorabarefield.html" target="_blank" rel="noopener noreferrer">Doora-Barefield (Doora and Kilraghtis)</a></li><li class="parish-item" data-name="ennis"><a class="parish-link" href="ennis.html" target="_blank" rel="noopener noreferrer">Ennis</a></li><li class="parish-item" data-name="inagh and kilnamona"><a class="parish-link" href="inaghkilnamona.html" target="_blank" rel="noopener noreferrer">Inagh and Kilnamona</a></li><li class="parish-item" data-name="kilkee (kilfearagh)"><a class="parish-link" href="kilkee.html" target="_blank" rel="noopener noreferrer">Kilkee (Kilfearagh)</a></li><li class="parish-item" data-name="killimer and knockerra"><a class="parish-link" href="killimer.html" target="_blank" rel="noopener noreferrer">Killimer and Knockerra</a></li><li class="parish-item" data-name="kilrush"><a class="parish-link" href="kilrushparish.html" target="_blank" rel="noopener noreferrer">Kilrush</a></li><li class="parish-item" data-name="lorrha and dorrha"><a class="parish-link" href="lorrha.html" target="_blank" rel="noopener noreferrer">Lorrha and Dorrha</a></li><li class="parish-item" data-name="miltown malbay (kilfarboy)"><a class="parish-link" href="miltownmalbay.html" target="_blank" rel="noopener noreferrer">Miltown Malbay (Kilfarboy)</a></li><li class="parish-item" data-name="mullagh (kilmurry-ibrickane)"><a class="parish-link" href="mullagh.html" target="_blank" rel="noopener noreferrer">Mullagh (Kilmurry-Ibrickane)</a></li><li class="parish-item" data-name="nenagh"><a class="parish-link" href="nenagh.html" target="_blank" rel="noopener noreferrer">Nenagh</a></li><li class="parish-item" data-name="ogonnelloe"><a class="parish-link" href="ogonnelloe.html" target="_blank" rel="noopener noreferrer">Ogonnelloe</a></li><li class="parish-item" data-name="quin &amp; clooney"><a class="parish-link" href="quin.html" target="_blank" rel="noopener noreferrer">Quin &amp; Clooney</a></li><li class="parish-item" data-name="roscrea (includes bournea and kyle &amp; knock)"><a class="parish-link" href="roscrea.html" target="_blank" rel="noopener noreferrer">Roscrea (includes Bournea and Kyle &amp; Knock)</a></li><li class="parish-item" data-name="scariff and moynoe"><a class="parish-link" href="scariff.html" target="_blank" rel="noopener noreferrer">Scariff and Moynoe</a></li></ul>
     </section>
   </div>
   <footer class="pp-footer"><div class="footer-inner"><span>© 2026 Parish Press</span><a class="pp-credits-link" href="/credits/">Photo credits</a></div></footer>

@@ -227,9 +227,15 @@
       color: #fff;
       flex: 0 0 auto;
     }
-    .pdf-inpage-backup { display: flex; gap: 8px; flex-wrap: wrap; }
-    .pdf-inpage-backup a { color: #fff; font-weight: 700; font-size: 0.85rem; }
-    .pdf-inpage-status { padding: 10px 12px; background: #1f3d3c; color: #d8f0ee; font-size: 0.9rem; }
+    /* Open PDF (left) / Download (right) buttons; same rules as the
+       pp-pdf-toolbar-style block that pdf-inpage-viewer.js injects. */
+    .pdf-inpage-toolbar .pdf-inpage-backup{display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:8px;width:100%}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-width:44px;min-height:44px;padding:8px 18px;background:#166678;color:#fff;border:2px solid #fff;border-radius:8px;font-weight:700;font-size:1rem;line-height:1.2;text-decoration:none;white-space:nowrap;cursor:pointer}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab:hover,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download:hover{background:#fff;color:#166678}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab:focus-visible,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download:focus-visible{outline:3px solid #ffd89a;outline-offset:2px}
+    .pdf-inpage-status { padding: 10px 12px; background: #166678; color: #fff; font-size: 0.9rem; }
+    html body .pdf-inpage-viewer .pdf-inpage-status{background:#166678;color:#fff;border-top:1px solid rgba(255,255,255,.2)}
+    html body .pdf-inpage-viewer .pdf-inpage-status.is-error{background:#ffd89a;color:#3b1f00;border-top-color:#8a5a00}
     .pdf-inpage-pages {
       box-sizing: border-box;
       flex: 0 0 auto;
@@ -988,7 +994,7 @@
   <div class="page">
     
     <header class="header has-hero" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/b/b5/Ennis_-_Ennis_Cathedral_-_20180705195117.jpg/1280px-Ennis_-_Ennis_Cathedral_-_20180705195117.jpg');background-position:center 35%;">
-      <a class="back-link" href="../../dioceses/killaloe/index.html" target="_blank" rel="noopener noreferrer">← Back to Killaloe newsletters</a>
+      <a class="back-link" href="../../dioceses/killaloe/index.html">← Back to Killaloe newsletters</a>
       <p class="diocese-label">KILLALOE</p>
       <h1>Killimer and Knockerra Parish Bulletin</h1>
       <p class="hero-text">Mass times, notices and parish news from Killimer and Knockerra.</p>
@@ -1055,46 +1061,6 @@
 <h3 class="b-head">MASS TIMES</h3>
 <p>Knockerra Every second Saturday at 8pm.</p>
 <p>Killimer Every second Sunday at 10.30 a.m.</p>
-<p>ST. SENAN’S CHURCH KNOCKERRA</p>
-<p>V15 VF88</p>
-<p>All welcome to join us in Knockerra Church:</p>
-<p>Layled Liturgy each Monday, Wednesday and</p>
-<p>Friday at 8 55 a.m.</p>
-<p>Eucharistic Adoration Every Friday 5pm to 9pm.</p>
-<p>Come and stay for a little while if you can, everyone</p>
-<p>is welcome</p>
-<p>Holy Rosary every evening at 7pm.</p>
-<p>Saturday 12th December 8pm</p>
-<p>Phyllis Browne, Derrylough.</p>
-<p>Margaret &amp; John Kilmartin &amp; Matt Laffey</p>
-<p>Mary &amp; Stephen Grogan, Carhuefree</p>
-<p>Bridie &amp; Matt Fitzpatrick</p>
-<p>Josie, James, Pat and Brendan Fitzpatrick.</p>
-<p>P. Jand Joseph McNamara</p>
-<p>Mary and James Browne, Molougha and deceased</p>
-<p>family members</p>
-<p>Michael and Browne, Tonovoher and deceased</p>
-<p>family members</p>
-<p>Bridie and Johnny Collins and deceased family</p>
-<p>members of the Collins and O Dea families</p>
-<p>Sr Margaret (Peggy) O&#x27;Shea, Sisters of Mercy,</p>
-<p>London, England. Late of Knockerra. Sister of</p>
-<p>Philomena Browne. Died peacefully Dec 8th 2026.</p>
-<p>May She Rest in Peace.</p>
-<p>Christmas Vigil Mass</p>
-<p>Thursday 24th December - 7.30pm, Knockerra</p>
-<p>Saturday 26th December 8pm</p>
-<p>Michael and Mary Sexton, Killimer</p>
-<p>Michael and Peg Meehan Clooneylissane</p>
-<p>Knockerra Eucharist Ministers/Reader</p>
-<p>Saturday 12th December</p>
-<p>Eucharist Minister: Patrick Fitzpatrick</p>
-<p>Liturgy Readers: Helen Sheil</p>
-<p>Saturday 26th December</p>
-<p>Eucharist Minister: Loretta Moloney</p>
-<p>Liturgy Readers: Jimmy King</p>
-<p>Knockerra Church Flower Rota</p>
-<p>December – Phil Crowley &amp; Ann Pyne</p>
 <p>ST. IMY’S CHURCH KILLIMER, V15 HC92</p>
 <p>Sunday 20th December 10.30 a.m.</p>
 <p>Marian Walsh, Clooneylissane</p>
@@ -1102,35 +1068,58 @@
 <p>TV Malone, Months Mind</p>
 <p>Kathleen Malone (Anniversary)</p>
 <p>Sean Carroll (Anniversary)</p>
+<p>Eucharistic Ministers:</p>
+<p>Kathleen Crowe &amp; Pat Culligan</p>
 <p>Christmas Morning Mass</p>
 <p>Friday 25th December 10.30 a.m. Killimer</p>
 <p>Sunday 3rd January 2027 10.30 a.m.</p>
 <p>Annie &amp; Percy Cooper and deceased family</p>
 <p>members</p>
-<p>Killimer Eucharistic Ministers</p>
-<p>Sunday 20th December:</p>
-<p>Kathleen Crowe &amp; Pat Culligan</p>
-<p>Sunday 20th December:</p>
+<p>Eucharistic Ministers:</p>
 <p>John Madigan &amp; Anne Cooper</p>
 <p>Killimer Church Cleaning Rota</p>
 <p>December - Marie Callinan, Martina Walsh,</p>
 <p>and Marian McKeown</p>
-<p>Bambinelli Sunday is tradition held on the Third</p>
-<p>Sunday of Advent (also called Gaudete Sunday),</p>
-<p>where families bring the Baby Jesus figures</p>
-<p>(bambinelli, Italian for &quot;little babies&quot;) from their</p>
-<p>home Nativity sets to be blessed.</p>
-<p>After the blessing, families often</p>
-<p>wrap the figurine like a gift and</p>
-<p>place it under the Christmas</p>
-<p>tree (or keep it beside an empty</p>
-<p>manger), unwrapping it on</p>
-<p>Christmas morning as a first</p>
-<p>gift before placing it in the crib.</p>
-<p>Bambinelli Sunday will be</p>
-<p>celebrated in Knockerra Mass</p>
-<p>on Saturday 12th December.</p>
-<p>Killimer Parish 12th &amp; 13th December 2026</p>
+<p>Collections 1st - 14th December 2026</p>
+<p>Baskets: €332</p>
+<p>Envelopes: €1069</p>
+<p>ST. SENAN’S CHURCH KNOCKERRA</p>
+<p>V15 VF88</p>
+<p>All are welcome to join us in Knockerra Church in</p>
+<p>our additional prayers:</p>
+<p>Layled Liturgy each Monday, Wednesday and</p>
+<p>Friday at 8 55 a.m.</p>
+<p>Eucharistic Adoration Every Friday 5pm to 9pm.</p>
+<p>Come and stay for a little while if you can, everyone</p>
+<p>is welcome</p>
+<p>Holy Rosary every evening at 7pm.</p>
+<p>Christmas Vigil Mass</p>
+<p>Thursday 24th December - 7.30pm, Knockerra</p>
+<p>Eucharistic Ministers:</p>
+<p>Jimmy King</p>
+<p>Susie Griffin</p>
+<p>Jackie Foran</p>
+<p>Reader: Mairéad Grogan</p>
+<p>Saturday 26th December 8pm</p>
+<p>Michael and Mary Sexton, Killimer</p>
+<p>Michael and Peg Meehan, Clooneylissane</p>
+<p>Denis &amp; Catherine Foran, Coolminga</p>
+<p>Eucharist Minister: Loretta Moloney</p>
+<p>Liturgy Reader: Jimmy King</p>
+<p>Knockerra Church Flower Rota</p>
+<p>December – Phil Crowley &amp; Ann Pyne</p>
+<p>Have Your Say: The Future of Our Dioceses</p>
+<p>As we discern the future of diocesan structures in</p>
+<p>the Munster Region, your voice matters. We invite</p>
+<p>you to engage with the consultation material on the</p>
+<p>proposed merging of dioceses and share your</p>
+<p>thoughts, hopes and concerns.</p>
+<p>Your contribution will help</p>
+<p>inform this important process</p>
+<p>of listening, reflection, and</p>
+<p>discernment as we shape our</p>
+<p>Church’s future together</p>
+<p>Killimer Parish 19th &amp; 20th December 2026</p>
 <p>INIS CATHAIGH PASTORAL AREA - Co Parish Priests</p>
 <p>Fr. Francis Xavier Kochuveettil - Tel <a href="tel:+353659051206" style="color:#1d4ed8;font-weight:600;">065 905 1206</a></p>
 <p>Fr Ignatius McCormack - Mob <a href="tel:+353862777139" style="color:#1d4ed8;font-weight:600;">086 277 7139</a></p>
@@ -1139,52 +1128,83 @@
 <p>Fr Peter O’Loughlin - Mob <a href="tel:+353868250016" style="color:#1d4ed8;font-weight:600;">086 825 0016</a></p>
 <p>Ministry of Pastoral Care: Maura Falsey <a href="tel:+353894026161" style="color:#1d4ed8;font-weight:600;">089 402 6161</a></p>
 <p>Parish Safeguarding Representatives: Frances Hassett &amp; Laura Fennell</p>
-<p>Newsletter: email <a href="mailto:killimerknockerra@gmail.com" target="_blank" rel="noopener noreferrer">killimerknockerra@gmail.com</a> before Midday on Wednesday</p>
+<p>Newsletter: <a href="mailto:killimerknockerra@gmail.com" target="_blank" rel="noopener noreferrer">killimerknockerra@gmail.com</a> 20TH DECEMBER LAST DATE FOR NOTICES TO 03/01/27</p>
+<p>RECONCILIATION SERVICE - Kilrush</p>
+<p>Our Pastoral Area Reconciliation Service on</p>
+<p>Monday 21st December at 7.30pm in St.</p>
+<p>Senan’s Church Kilrush. Come and</p>
+<p>experience God’s forgiveness, love and peace.</p>
+<p>All are most welcome.</p>
+<p>INIS CATHAIGH PASTORAL AREA</p>
+<p>CHRISTMAS MASS TIMES</p>
+<p>Christmas Eve - Thursday 24th December</p>
+<p>Kilrush 6pm</p>
+<p>Knockerra 7.30pm</p>
+<p>Kilrush 9.00pm</p>
+<p>Christmas Day - Friday 25th December</p>
+<p>Kilrush 9am</p>
+<p>Killimer 10.30am</p>
+<p>Kilrush 12noon</p>
 <p>Killimer and Knockerra</p>
 <hr>
 <p class="page-label">Page 2</p>
-<p>RECONCILIATION SERVICE - Kilrush</p>
-<p>Our Pastoral Area Reconciliation Service on</p>
-<p>Monday 21st December at 7.30pm in St. Senan’s</p>
-<p>Church Kilrush. Come and experience God’s</p>
-<p>forgiveness, love and peace. All are most welcome.</p>
-<p>Killimer Local History Group wish to thank you</p>
-<p>all for your help and support throughout the past</p>
-<p>year at our various events. We greatly appreciate the</p>
-<p>information, photographs and documents that we</p>
-<p>have received.</p>
-<p>Wishing you all a Happy Christmas and a</p>
-<p>prosperous New Year.</p>
-<p>Christmas Carols with the Happy Hour Choir -</p>
-<p>Thurs 17th Dec 10.30am. Kilrush Farmers Market</p>
-<p>Knockerra National School Christmas Play</p>
-<p>Knockerra National School will host their annual</p>
-<p>Christmas Play in Knockerra Hall on Thursday,</p>
-<p>17th December at 7:00pm.</p>
-<p>Come along for a great evening of festive</p>
-<p>entertainment. Refreshments will be served on the</p>
-<p>night, and there will also be a raffle. Everyone is</p>
-<p>very welcome to attend!</p>
-<p>Cantare Choir &amp; Festival Orchestra Christmas</p>
-<p>Concert 2026 takes place on December 18th</p>
-<p>8pm, Ennis Cathedral - guest soloists</p>
-<p>include Regina Nathan, Dean Power and Fiona</p>
-<p>Lyons - a fabulous heartwarming line-up guaranteed</p>
-<p>with a blend of traditional and operatic favourites</p>
-<p>along with beautiful Irish compositions - a treat for</p>
-<p>the ear and food for the soul! Tickets available from</p>
-<p>Glor box office at 0065 6843103 or from</p>
-<p>Foundation, and the Bone Marrow for Leukaemia</p>
-<p>Trust, Ireland.</p>
+<p>RNLI Christmas Day Charity Swim:</p>
+<p>Back of Cappa Pier at 10:30am - proceeds</p>
+<p>benefiting Kilrush RNLI and Kilrush Cycling</p>
+<p>Without Age. CASH ONLY EVENT (No entrance</p>
+<p>fee). Kilrush RNLI Crew would like to thank</p>
+<p>everyone for their continued support and wish the</p>
+<p>community a very Happy Christmas and a peaceful</p>
+<p>New Year.</p>
+<p>Christmas Festival of Carols and Candlelight</p>
+<p>with St. Senan’s Parish Choir and Friends:</p>
+<p>Tuesday, 22nd of December at 7pm in St Senan’s</p>
+<p>Church, Kilrush. Come along and experience the</p>
+<p>magical spirit of Christmas with us, as we celebrate</p>
+<p>the coming of the Christ Child in poetry and song.</p>
+<p>All are welcome and admission is Free. (Donations,</p>
+<p>if you wish, will go to the Organ Restoration Fund)</p>
+<p>Killimer G.A.A.</p>
+<p>It has been a busy few months on and off the</p>
+<p>pitch. Congratulations to the Kilrush/Killimer U/21</p>
+<p>Division 1 team who were crowned Shield winners</p>
+<p>and to the U/16 team that made it to the Division 2</p>
+<p>Final. A particular mention for the Killimer players</p>
+<p>and members of the management who represented</p>
+<p>themselves and our Club so well. We also had a</p>
+<p>team in the Scór quiz. Our thanks to Karl Kennedy,</p>
+<p>Patrick Hassett, Seánie Meehan and Darragh Kelly</p>
+<p>for flying the Killimer flag. Thanks too to Kieran</p>
+<p>Kelly for accompanying them.</p>
+<p>Our heartiest congratulations to the winners of our</p>
+<p>second and third Club 200 draws namely the</p>
+<p>Madigan cousins and Paddy Carmody. Thanks to</p>
+<p>players Owen Meaney and Darragh Kelly for</p>
+<p>drawing the winning balls.</p>
+<p>The festive season will also be jam-packed. You are</p>
+<p>all welcome to join in the Christmas Day Swim at</p>
+<p>the ferry, starting at noon. Watch out for the</p>
+<p>Killimer G.A.A. Wren on St. Stephen’s Day. On</p>
+<p>Monday, 28th December we are having a quiz and</p>
+<p>raffle in Knockerra Hall. Doors open at 7 p.m. and</p>
+<p>proceedings start at 7:30. The victorious</p>
+<p>Intermediate team will have their medal presentation</p>
+<p>in Murty Browne’s on Saturday, 2nd January</p>
+<p>starting at 8 p.m.</p>
+<p>We would like to thank you for your support and</p>
+<p>generosity in 2026. We wish you the blessings of</p>
+<p>the Christmas season and here’s to many more good</p>
+<p>times in ‘27! Glas agus Ór go deo!</p>
 <p>A message from the Pastoral Council</p>
-<p>Our Parish is blessed to have so many wonderful</p>
-<p>people who generously give their free time, talents,</p>
-<p>skills and dedication to support our church</p>
-<p>community. Your willingness to help, often quietly</p>
-<p>and behind the scenes, makes such a difference to</p>
-<p>the life of our parish. Through your kindness,</p>
-<p>commitment and generosity, you help keep our</p>
-<p>churches welcoming, vibrant and strong in faith.</p>
+<p>Our Parish is blessed to have so many</p>
+<p>wonderful people who generously give</p>
+<p>their free time, talents, skills and</p>
+<p>dedication to support our church community.</p>
+<p>Your willingness to help, often quietly and behind</p>
+<p>the scenes, makes such a difference to the life of our</p>
+<p>parish. Through your kindness, commitment and</p>
+<p>generosity, you help keep our churches welcoming,</p>
+<p>vibrant and strong in faith.</p>
 <p>Volunteers play a vital role in helping our parish</p>
 <p>live out its mission. We are truly grateful to all</p>
 <p>those who give so freely of themselves in both St</p>
@@ -1209,24 +1229,24 @@
 <p>warmth of family and friends.</p>
 <p>With sincere gratitude and every good wish for</p>
 <p>Christmas and the New Year!</p>
-<p>Have Your Say: The Future of Our Dioceses</p>
-<p>As we discern the future of diocesan structures in</p>
-<p>the Munster Region, your voice matters. We invite</p>
-<p>you to engage with the consultation material on the</p>
-<p>proposed merging of dioceses and share your</p>
-<p>thoughts, hopes and concerns.</p>
-<p>Your contribution will help</p>
-<p>inform this important process</p>
-<p>of listening, reflection, and</p>
-<p>discernment as we shape our</p>
-<p>Church’s future together.</p></div>
+<p>Killimer Local History Group</p>
+<p>Wish to thank you all for your help and support</p>
+<p>throughout the past year at our various events. We</p>
+<p>greatly appreciate the information, photographs and</p>
+<p>documents that we have received. Wishing you all a</p>
+<p>Happy Christmas and a prosperous New Year.</p>
+<p>Due to the Christmas period,</p>
+<p>Sunday 20th December is the cut</p>
+<p>off point for any notices to be</p>
+<p>included in newsletters up to and</p>
+<p>including 3rd January 2027.</p></div>
       <div class="note-box">Note: The text version is made automatically from the PDF and may contain errors, so please check the original PDF.</div>
     </div>
 
     <section class="parish-section">
       <h2 class="section-heading">Other KILLALOE Parishes</h2>
       <input id="parish-filter" class="parish-filter" type="search" placeholder="Filter parishes..." aria-label="Filter parishes" />
-      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="birr"><a class="parish-link" href="birr.html" target="_blank" rel="noopener noreferrer">Birr</a></li><li class="parish-item" data-name="bodyke (kilnoe and tuamgraney)"><a class="parish-link" href="bodyke.html" target="_blank" rel="noopener noreferrer">Bodyke (Kilnoe and Tuamgraney)</a></li><li class="parish-item" data-name="borrisokane"><a class="parish-link" href="borrisokane.html" target="_blank" rel="noopener noreferrer">Borrisokane</a></li><li class="parish-item" data-name="castleconnell and ahane"><a class="parish-link" href="castleconnell.html" target="_blank" rel="noopener noreferrer">Castleconnell and Ahane</a></li><li class="parish-item" data-name="clarecastle – ballyea (clare abbey)"><a class="parish-link" href="clarecastle.html" target="_blank" rel="noopener noreferrer">Clarecastle – Ballyea (Clare Abbey)</a></li><li class="parish-item" data-name="corofin (kilnaboy &amp; rath, includes crusheen, ruan &amp; dysart, tubber)"><a class="parish-link" href="corofin.html" target="_blank" rel="noopener noreferrer">Corofin (Kilnaboy &amp; Rath, includes Crusheen, Ruan &amp; Dysart, Tubber)</a></li><li class="parish-item" data-name="doonbeg (killard)"><a class="parish-link" href="doonbeg.html" target="_blank" rel="noopener noreferrer">Doonbeg (Killard)</a></li><li class="parish-item" data-name="doora-barefield (doora and kilraghtis)"><a class="parish-link" href="doorabarefield.html" target="_blank" rel="noopener noreferrer">Doora-Barefield (Doora and Kilraghtis)</a></li><li class="parish-item" data-name="ennis"><a class="parish-link" href="ennis.html" target="_blank" rel="noopener noreferrer">Ennis</a></li><li class="parish-item" data-name="inagh and kilnamona"><a class="parish-link" href="inaghkilnamona.html" target="_blank" rel="noopener noreferrer">Inagh and Kilnamona</a></li><li class="parish-item" data-name="kilkee (kilfearagh)"><a class="parish-link" href="kilkee.html" target="_blank" rel="noopener noreferrer">Kilkee (Kilfearagh)</a></li><li class="parish-item" data-name="kilmaley inch &amp; connolly"><a class="parish-link" href="kilmaley.html" target="_blank" rel="noopener noreferrer">Kilmaley Inch &amp; Connolly</a></li><li class="parish-item" data-name="kilrush"><a class="parish-link" href="kilrushparish.html" target="_blank" rel="noopener noreferrer">Kilrush</a></li><li class="parish-item" data-name="lorrha and dorrha"><a class="parish-link" href="lorrha.html" target="_blank" rel="noopener noreferrer">Lorrha and Dorrha</a></li><li class="parish-item" data-name="miltown malbay (kilfarboy)"><a class="parish-link" href="miltownmalbay.html" target="_blank" rel="noopener noreferrer">Miltown Malbay (Kilfarboy)</a></li><li class="parish-item" data-name="mullagh (kilmurry-ibrickane)"><a class="parish-link" href="mullagh.html" target="_blank" rel="noopener noreferrer">Mullagh (Kilmurry-Ibrickane)</a></li><li class="parish-item" data-name="nenagh"><a class="parish-link" href="nenagh.html" target="_blank" rel="noopener noreferrer">Nenagh</a></li><li class="parish-item" data-name="newmarket-on-fergus (includes shannon &amp; sixmilebridge)"><a class="parish-link" href="newmarketonfergus.html" target="_blank" rel="noopener noreferrer">Newmarket-on-Fergus (includes Shannon &amp; Sixmilebridge)</a></li><li class="parish-item" data-name="ogonnelloe"><a class="parish-link" href="ogonnelloe.html" target="_blank" rel="noopener noreferrer">Ogonnelloe</a></li><li class="parish-item" data-name="roscrea (includes bournea and kyle &amp; knock)"><a class="parish-link" href="roscrea.html" target="_blank" rel="noopener noreferrer">Roscrea (includes Bournea and Kyle &amp; Knock)</a></li><li class="parish-item" data-name="scariff and moynoe"><a class="parish-link" href="scariff.html" target="_blank" rel="noopener noreferrer">Scariff and Moynoe</a></li></ul>
+      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="birr"><a class="parish-link" href="birr.html" target="_blank" rel="noopener noreferrer">Birr</a></li><li class="parish-item" data-name="bodyke (kilnoe and tuamgraney)"><a class="parish-link" href="bodyke.html" target="_blank" rel="noopener noreferrer">Bodyke (Kilnoe and Tuamgraney)</a></li><li class="parish-item" data-name="borrisokane"><a class="parish-link" href="borrisokane.html" target="_blank" rel="noopener noreferrer">Borrisokane</a></li><li class="parish-item" data-name="castleconnell and ahane"><a class="parish-link" href="castleconnell.html" target="_blank" rel="noopener noreferrer">Castleconnell and Ahane</a></li><li class="parish-item" data-name="clarecastle – ballyea (clare abbey)"><a class="parish-link" href="clarecastle.html" target="_blank" rel="noopener noreferrer">Clarecastle – Ballyea (Clare Abbey)</a></li><li class="parish-item" data-name="cloughjordan"><a class="parish-link" href="cloughjordan.html" target="_blank" rel="noopener noreferrer">Cloughjordan</a></li><li class="parish-item" data-name="corofin (kilnaboy &amp; rath, includes crusheen, ruan &amp; dysart, tubber)"><a class="parish-link" href="corofin.html" target="_blank" rel="noopener noreferrer">Corofin (Kilnaboy &amp; Rath, includes Crusheen, Ruan &amp; Dysart, Tubber)</a></li><li class="parish-item" data-name="doonbeg (killard)"><a class="parish-link" href="doonbeg.html" target="_blank" rel="noopener noreferrer">Doonbeg (Killard)</a></li><li class="parish-item" data-name="doora-barefield (doora and kilraghtis)"><a class="parish-link" href="doorabarefield.html" target="_blank" rel="noopener noreferrer">Doora-Barefield (Doora and Kilraghtis)</a></li><li class="parish-item" data-name="ennis"><a class="parish-link" href="ennis.html" target="_blank" rel="noopener noreferrer">Ennis</a></li><li class="parish-item" data-name="inagh and kilnamona"><a class="parish-link" href="inaghkilnamona.html" target="_blank" rel="noopener noreferrer">Inagh and Kilnamona</a></li><li class="parish-item" data-name="kilkee (kilfearagh)"><a class="parish-link" href="kilkee.html" target="_blank" rel="noopener noreferrer">Kilkee (Kilfearagh)</a></li><li class="parish-item" data-name="kilmaley inch &amp; connolly"><a class="parish-link" href="kilmaley.html" target="_blank" rel="noopener noreferrer">Kilmaley Inch &amp; Connolly</a></li><li class="parish-item" data-name="kilrush"><a class="parish-link" href="kilrushparish.html" target="_blank" rel="noopener noreferrer">Kilrush</a></li><li class="parish-item" data-name="lorrha and dorrha"><a class="parish-link" href="lorrha.html" target="_blank" rel="noopener noreferrer">Lorrha and Dorrha</a></li><li class="parish-item" data-name="miltown malbay (kilfarboy)"><a class="parish-link" href="miltownmalbay.html" target="_blank" rel="noopener noreferrer">Miltown Malbay (Kilfarboy)</a></li><li class="parish-item" data-name="mullagh (kilmurry-ibrickane)"><a class="parish-link" href="mullagh.html" target="_blank" rel="noopener noreferrer">Mullagh (Kilmurry-Ibrickane)</a></li><li class="parish-item" data-name="nenagh"><a class="parish-link" href="nenagh.html" target="_blank" rel="noopener noreferrer">Nenagh</a></li><li class="parish-item" data-name="ogonnelloe"><a class="parish-link" href="ogonnelloe.html" target="_blank" rel="noopener noreferrer">Ogonnelloe</a></li><li class="parish-item" data-name="quin &amp; clooney"><a class="parish-link" href="quin.html" target="_blank" rel="noopener noreferrer">Quin &amp; Clooney</a></li><li class="parish-item" data-name="roscrea (includes bournea and kyle &amp; knock)"><a class="parish-link" href="roscrea.html" target="_blank" rel="noopener noreferrer">Roscrea (includes Bournea and Kyle &amp; Knock)</a></li><li class="parish-item" data-name="scariff and moynoe"><a class="parish-link" href="scariff.html" target="_blank" rel="noopener noreferrer">Scariff and Moynoe</a></li></ul>
     </section>
   </div>
   <footer class="pp-footer"><div class="footer-inner"><span>© 2026 Parish Press</span><a class="pp-credits-link" href="/credits/">Photo credits</a></div></footer>

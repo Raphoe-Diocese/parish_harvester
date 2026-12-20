@@ -227,9 +227,15 @@
       color: #fff;
       flex: 0 0 auto;
     }
-    .pdf-inpage-backup { display: flex; gap: 8px; flex-wrap: wrap; }
-    .pdf-inpage-backup a { color: #fff; font-weight: 700; font-size: 0.85rem; }
-    .pdf-inpage-status { padding: 10px 12px; background: #1f3d3c; color: #d8f0ee; font-size: 0.9rem; }
+    /* Open PDF (left) / Download (right) buttons; same rules as the
+       pp-pdf-toolbar-style block that pdf-inpage-viewer.js injects. */
+    .pdf-inpage-toolbar .pdf-inpage-backup{display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:8px;width:100%}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-width:44px;min-height:44px;padding:8px 18px;background:#166678;color:#fff;border:2px solid #fff;border-radius:8px;font-weight:700;font-size:1rem;line-height:1.2;text-decoration:none;white-space:nowrap;cursor:pointer}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab:hover,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download:hover{background:#fff;color:#166678}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab:focus-visible,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download:focus-visible{outline:3px solid #ffd89a;outline-offset:2px}
+    .pdf-inpage-status { padding: 10px 12px; background: #166678; color: #fff; font-size: 0.9rem; }
+    html body .pdf-inpage-viewer .pdf-inpage-status{background:#166678;color:#fff;border-top:1px solid rgba(255,255,255,.2)}
+    html body .pdf-inpage-viewer .pdf-inpage-status.is-error{background:#ffd89a;color:#3b1f00;border-top-color:#8a5a00}
     .pdf-inpage-pages {
       box-sizing: border-box;
       flex: 0 0 auto;
@@ -988,7 +994,7 @@
   <div class="page">
     
     <header class="header has-hero" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/Derry_St._Eugene%27s_Cathedral_2019_09_29.jpg/1280px-Derry_St._Eugene%27s_Cathedral_2019_09_29.jpg');background-position:center;">
-      <a class="back-link" href="../../dioceses/derry/index.html" target="_blank" rel="noopener noreferrer">← Back to Derry newsletters</a>
+      <a class="back-link" href="../../dioceses/derry/index.html">← Back to Derry newsletters</a>
       <p class="diocese-label">DERRY</p>
       <h1>Ardmore Parish Bulletin</h1>
       <p class="hero-text">Mass times, notices and parish news from Ardmore.</p>
@@ -1053,75 +1059,91 @@
       <div id="ocr-panel"><header class="ocr-parish-masthead" id="ocr-parish-ardmore" data-parish-name="Ardmore"><h2 class="ocr-parish-name">Ardmore</h2></header>
 <p class="page-label">Page 1</p>
 <p>Ardmore Parish Newsletter</p>
-<p>Third Sunday of Advent - Year B – 13th December 2026</p>
+<p>Fourth Sunday of Advent - Year B – 20th December 2026</p>
 <p>1</p>
-<p>Gospel Reflection (John 1:6-8, 19-28)</p>
-<p>The Gospel of John presents John the Baptist as a man chosen by God to prepare the way for Jesus.</p>
-<p>When questioned by religious leaders, John humbly described himself as a voice calling people to</p>
-<p>prepare for the Lord. His mission was not to seek attention for himself but to lead others to Christ.</p>
-<p>This Gospel reminds us that every person has a unique purpose in God&#x27;s plan. God has given each</p>
-<p>of us gifts and opportunities to serve others and glorify Him. Like John, we are called to be faithful</p>
-<p>to the mission entrusted to us. John&#x27;s humility teaches us that true greatness comes not from status</p>
-<p>or recognition but from living faithfully before God. He knew that he was not the light but was sent</p>
-<p>to point others to Jesus. In the same way, our words and actions should reflect Christ&#x27;s love</p>
-<p>through kindness, patience, forgiveness, and generosity. John also showed courage by speaking the</p>
-<p>truth without fear. As Christians, we are called to remain faithful to our values and be voices of</p>
-<p>hope in a world that often needs encouragement and direction. Like John the Baptist, may our lives</p>
-<p>point others not to ourselves but to Jesus, the true Light of the world. Through simple acts of faith,</p>
-<p>love, and service, we can fulfil God&#x27;s purpose and bring hope to those around us.</p>
-<p>Lord Jesus, help us follow John the Baptist’s example. Give us humble hearts, courage to speak the</p>
-<p>truth, and faith to lead others to You. May we reflect Your love each day. Amen.</p>
-<p>Bambinelli Sunday</p>
-<p>This weekend, as we rejoice on the 3rd Sunday of Advent, traditionally known as Gaudete Sunday,</p>
-<p>we are delighted to celebrate the lovely tradition of Bambinelli Sunday. Inspired by a custom</p>
-<p>started by St Pope John Paul in Rome</p>
-<p>Readings for Sunday 20th December:</p>
-<p>1st Reading: 2 Samuel 7:1-5, 8b-12, 14a, 16 Psalm: 89:2-3, 4-5, 27, 29 2nd Reading: Romans 16:25-27</p>
-<p>Gospel: Luke 1:26-38</p>
-<p>Saints of the Coming Week:</p>
-<p>Monday: St John of the Cross, priest and doctor of the Church Friday: St Flannan, bishop</p>
+<p>Gospel Reflection</p>
+<p>The Gospel of the Annunciation reminds us that God can accomplish extraordinary things</p>
+<p>through ordinary people who trust in Him. Mary, a humble young woman from Nazareth,</p>
+<p>was chosen to become the mother of Jesus. Although troubled by the angel’s message and</p>
+<p>uncertain about the future, she responded with faith, courage, and obedience. Her example</p>
+<p>teaches us that God can do wonderful things through those willing to sayyes to His call.</p>
+<p>God has a special plan and purpose for each of us. True fulfilment comes not simply from</p>
+<p>achieving personal ambitions but from discovering and living according to His will. Like</p>
+<p>Mary, we may face uncertainties and challenges, but must never allow fear to become</p>
+<p>greater than our faith. Faith does not mean having all the answers; it means trusting God</p>
+<p>even when the future is unclear. Mary also reminds us that nothing is impossible to God.</p>
+<p>What seems beyond our strength or understanding is never beyond His power. We must</p>
+<p>trust His wisdom, grace, and perfect timing, knowing that He continues to work even when</p>
+<p>we do not understand His ways. Above all, Mary accepted God’s plan with humility and</p>
+<p>obedience. We, too, are called to sayyes to God through love, kindness, service, forgiveness,</p>
+<p>and sacrifice. Mary teaches us that holiness begins with a willing heart. We do not need to</p>
+<p>understand everything before trusting God; we simply need the courage to take the next</p>
+<p>step in faith. Like Mary, may we open our hearts to God, trust Him in every circumstance,</p>
+<p>and allow Him to accomplish extraordinary things through our ordinary lives. Amen.</p>
+<p>“Hail Mary, full of grace, the Lord is with you.”</p>
+<p>Make A Crib Of My Heart</p>
+<p>‘Dear little infant Jesus, make a crib of my heart’. This line from a childhood family prayer</p>
+<p>has always struck a chord with me. We often describe people as having a ‘big heart’ when</p>
+<p>they are open to welcoming people into their lives, caring for others, forgiving and loving. At</p>
+<p>Christmas we are asked to open up our hearts, to make our hearts a crib, a place to</p>
+<p>welcome Jesus. Our Saviour was born in a humble stable, a place we can imagine as being</p>
+<p>dirty, smelly, unpleasant and filled with animals. Yet despite the poverty and simplicity, this</p>
+<p>was the place chosen for Jesus to enter the world. Our hearts, too, are poor and simple, unfit</p>
+<p>for a King, yet Jesus knocks on the door. It is all we can do to echo the word of the centurion</p>
+<p>in the Gospel of Matthew - words we say at every Eucharist - ‘Lord, I am not worthy that you</p>
+<p>should enter under my roof, but only say the word and my soul shall be healed.’ Let our</p>
+<p>hearts, like the simple stable, be transformed into a warm, welcoming home for Jesus, and</p>
+<p>for all people who need shelter, comfort and hope.</p>
+<p>Family Table Prayer For Christmas Day</p>
+<p>Loving God, on this Christmas day we give thanks that Jesus, Your Son, has come into our</p>
+<p>world bringing us gifts of peace and joy. Bless us as we sit down together at this table for</p>
+<p>our Christmas meal. Bless the food we share and help us to remember those who are</p>
+<p>hungry. Be with our neighbours and our friends, those who are lonely, sick or away from</p>
+<p>home. We pray that our departed loves ones may now sit at your table in heaven. May the</p>
+<p>joy of this feast give us strength and light, now and in the days ahead. We ask this prayer</p>
+<p>through Christ, our Lord, Amen.</p>
 <p>Ardmore</p>
 <hr>
 <p class="page-label">Page 2</p>
 <p>Ardmore Parish Newsletter</p>
-<p>Third Sunday of Advent - Year B – 13th December 2026</p>
+<p>Fourth Sunday of Advent - Year B – 20th December 2026</p>
 <p>2</p>
-<p>Derry Diocesan Pilgrimage to Lourdes 2027, led by Bishop Michael Router:</p>
-<p>There are two options available: Option 1: 8th - 13th July, £980, from City of Derry Airport, with</p>
-<p>priority given to assisted pilgrims and family members, care team, youth, youth leaders and</p>
-<p>priests. Option 2: 7th - 14th July, £1,095, from Belfast International Airport. Single supplement and</p>
-<p>travel insurance extra. Expressions of interest can be emailed to <a href="mailto:derrypilgrim@outlook.com" target="_blank" rel="noopener noreferrer">derrypilgrim@outlook.com</a></p>
-<p>Bookings begin in January. More details later. Gift vouchers of any value available from the</p>
-<p>Pastoral Centre, Bishop St, Derry for those who wish to purchase them, particularly as a Christmas</p>
-<p>gift. Please tel <a href="tel:+442871362475" style="color:#1d4ed8;font-weight:600;">028 71362475</a> for information.</p>
-<p>Medjugorje Pilgrimage 5 – 12th May 2027</p>
-<p>Derry Airport – Mostar. £795 pps if £200 deposit paid before 31/1/27. From February cost £835 pps.</p>
-<p>Insurance extra £40. 80 years and over £80 or you can purchase your own elsewhere. Single room</p>
-<p>supplement: £150. Call group leader, Anne Duffy <a href="tel:+3537736005396" style="color:#1d4ed8;font-weight:600;">07736005396</a> for information.</p>
-<p>A Walk Through the Christmas Story</p>
-<p>Come and join us for a walk through the Christmas story around St Patrick&#x27;s Church, Crossroads,</p>
-<p>Killygordon. This self-guided tour will include different scenes set up around the church from the</p>
-<p>Christmas story and includes a live crib with animals, finishing up with candlelit Adoration and</p>
-<p>Christmas carols inside the church with confessions available throughout. Hot chocolate and</p>
-<p>refreshments will be served across the road at the parochial house. This free event will be open</p>
-<p>from 4 - 6 pm on Sunday 20th December. If you would like to help as a volunteer or donate</p>
-<p>anything, please contact the Servant Sisters: <a href="tel:+353858763564" style="color:#1d4ed8;font-weight:600;">085 876 3564</a> / <a href="mailto:derryshm@homeofthemother.org" target="_blank" rel="noopener noreferrer">derryshm@homeofthemother.org</a></p>
-<p>Christmas Gifts from Lough Derg</p>
-<p>Browse the range of Christmas Mass bouquets, cards, candles, nativity sets etc at</p>
-<p>will offer 10.30am Mass on Christmas morning for the intentions of all who gave and received a</p>
-<p>Lough Derg Christmas Mass Bouquet.</p>
-<p>St Andrew Novena Prayer</p>
-<p>Hail and blessed be the hour and moment in which the Son of God was born of the most pure Virgin</p>
-<p>Mary, at midnight, in Bethlehem, in the piercing cold. In that hour vouchsafe, I beseech Thee, Omy</p>
-<p>God, to hear my prayer and grant my desires, [here mention your request] through the merits of Our</p>
-<p>Saviour Jesus Christ, and of His blessed Mother. Amen.</p></div>
+<p>Solemnity of Mary, Mother of God</p>
+<p>This feast day falls on Friday 1st January. ‘Let us say to Mary, accompany us, Heavenly</p>
+<p>Mother of the Redeemer, throughout the year that begins today, and obtain from God the</p>
+<p>gift of peace for the Holy Land and for all humanity. Holy Mother of God, pray for us.’</p>
+<p>(Excerpt from a homily by Pope Benedict, Solemnity of Mary, Mother of God 2009)</p>
+<p>A WALK THROUGH THE CHRISTMAS STORY</p>
+<p>Come and join us this year for a walk through the Christmas story around St. Patrick&#x27;s</p>
+<p>Catholic Church in Crossroads, Killygordon. This self-guided tour will include different</p>
+<p>scenes set up around the Church from the Christmas story and includes a Live Crib with</p>
+<p>animals, finishing up with candlelit adoration and Christmas carols inside the Church with</p>
+<p>confessions available throughout. Hot chocolate and refreshments will be served across the</p>
+<p>road at the Parochial House. This free event will be open from 4-6pm on</p>
+<p>Sun 20 Dec.*If you</p>
+<p>would like to help as a volunteer or donate anything, please contact the Servant Sisters at</p>
+<p><a href="tel:+353858763564" style="color:#1d4ed8;font-weight:600;">085 876 3564</a> / <a href="mailto:derryshm@homeofthemother.org" target="_blank" rel="noopener noreferrer">derryshm@homeofthemother.org</a></p>
+<p>LOUGH DERG</p>
+<p>As you can imagine income at this time of year is very limited and we are grateful for the</p>
+<p>revenue generate through the sale of the Lough Derg Christmas Candles, Cards, etc. The</p>
+<p>Lough Derg Christmas Mass Bouquet Card is an ideal gift for family and friends. Mgr Joe</p>
+<p>will offer the 10:30am Mass on Christmas Morning for the intentions of all who gave and</p>
+<p>received a Lough Derg Christmas Mass Bouquet. The Mass will be live streamed on</p>
+<p>CATHOLIC MARRIAGE ENCOUNTER WEEKEND</p>
+<p>St Mary&#x27;s, Knock, Co Mayo: Fri 9 - Sun 11 April 2027. This residential Weekend starts at</p>
+<p>7.30pm on Friday and finishes at 4.30pm on Sunday, and is open to all married couples.</p>
+<p>Online booking at <a href="https://www.marriageencounter.ie" target="_blank" rel="noopener noreferrer">www.marriageencounter.ie</a></p>
+<p>MEDUGORJE PILGRIMAGES</p>
+<p>Bookings will be taken by Marie Furey (9361625) from 4th Jan for two local pilgrimages to</p>
+<p>Medugorje; May 5-12 by Derry Airport. Sept 29– Oct 6 via Knock. Places are limited. For</p>
+<p>more info see Marian Pilgrimages Website.</p></div>
       <div class="note-box">Note: The text version is made automatically from the PDF and may contain errors, so please check the original PDF.</div>
     </div>
 
     <section class="parish-section">
       <h2 class="section-heading">Other DERRY Parishes</h2>
       <input id="parish-filter" class="parish-filter" type="search" placeholder="Filter parishes..." aria-label="Filter parishes" />
-      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="aghyaran"><a class="parish-link" href="parishofaghyaran.html" target="_blank" rel="noopener noreferrer">Aghyaran</a></li><li class="parish-item" data-name="ballinascreen (&amp; desertmartin amalgamated)"><a class="parish-link" href="parishofballinascreen.html" target="_blank" rel="noopener noreferrer">Ballinascreen (&amp; Desertmartin amalgamated)</a></li><li class="parish-item" data-name="banagher"><a class="parish-link" href="banagherparish.html" target="_blank" rel="noopener noreferrer">Banagher</a></li><li class="parish-item" data-name="bellaghy"><a class="parish-link" href="bellaghyparish.html" target="_blank" rel="noopener noreferrer">Bellaghy</a></li><li class="parish-item" data-name="buncrana"><a class="parish-link" href="buncranaparish.html" target="_blank" rel="noopener noreferrer">Buncrana</a></li><li class="parish-item" data-name="camus"><a class="parish-link" href="camusparish.html" target="_blank" rel="noopener noreferrer">Camus</a></li><li class="parish-item" data-name="cappagh (&amp; killyclogher amalgamated)"><a class="parish-link" href="cappaghparish.html" target="_blank" rel="noopener noreferrer">Cappagh (&amp; Killyclogher amalgamated)</a></li><li class="parish-item" data-name="carndonagh"><a class="parish-link" href="carndonaghparish.html" target="_blank" rel="noopener noreferrer">Carndonagh</a></li><li class="parish-item" data-name="castlederg"><a class="parish-link" href="castledergparish.html" target="_blank" rel="noopener noreferrer">Castlederg</a></li><li class="parish-item" data-name="claudy"><a class="parish-link" href="parishofclaudy.html" target="_blank" rel="noopener noreferrer">Claudy</a></li><li class="parish-item" data-name="clonleigh (strabane pastoral area)"><a class="parish-link" href="clonleighparish.html" target="_blank" rel="noopener noreferrer">Clonleigh (Strabane Pastoral Area)</a></li><li class="parish-item" data-name="clonmany"><a class="parish-link" href="clonmanyparish.html" target="_blank" rel="noopener noreferrer">Clonmany</a></li><li class="parish-item" data-name="coleraine (dunboe, macosquin, aghadowey)"><a class="parish-link" href="dmaparish.html" target="_blank" rel="noopener noreferrer">Coleraine (Dunboe, Macosquin, Aghadowey)</a></li><li class="parish-item" data-name="culdaff"><a class="parish-link" href="culdaffparish.html" target="_blank" rel="noopener noreferrer">Culdaff</a></li><li class="parish-item" data-name="drumquin"><a class="parish-link" href="drumquinparish.html" target="_blank" rel="noopener noreferrer">Drumquin</a></li><li class="parish-item" data-name="drumragh"><a class="parish-link" href="drumraghparish.html" target="_blank" rel="noopener noreferrer">Drumragh</a></li><li class="parish-item" data-name="dungiven"><a class="parish-link" href="parishofdungiven.html" target="_blank" rel="noopener noreferrer">Dungiven</a></li><li class="parish-item" data-name="errigal"><a class="parish-link" href="errigalparish.html" target="_blank" rel="noopener noreferrer">Errigal</a></li><li class="parish-item" data-name="fahan"><a class="parish-link" href="fahanparish.html" target="_blank" rel="noopener noreferrer">Fahan</a></li><li class="parish-item" data-name="granaghan"><a class="parish-link" href="granaghanparish.html" target="_blank" rel="noopener noreferrer">Granaghan</a></li><li class="parish-item" data-name="greenlough"><a class="parish-link" href="greenlough.html" target="_blank" rel="noopener noreferrer">Greenlough</a></li><li class="parish-item" data-name="holy family"><a class="parish-link" href="holyfamily-parish.html" target="_blank" rel="noopener noreferrer">Holy Family</a></li><li class="parish-item" data-name="iskaheen"><a class="parish-link" href="iskaheenparish.html" target="_blank" rel="noopener noreferrer">Iskaheen</a></li><li class="parish-item" data-name="kilrea"><a class="parish-link" href="parishofkilrea.html" target="_blank" rel="noopener noreferrer">Kilrea</a></li><li class="parish-item" data-name="lavey"><a class="parish-link" href="laveyparish.html" target="_blank" rel="noopener noreferrer">Lavey</a></li><li class="parish-item" data-name="leckpatrick"><a class="parish-link" href="leckpatrickparish.html" target="_blank" rel="noopener noreferrer">Leckpatrick</a></li><li class="parish-item" data-name="limavady"><a class="parish-link" href="limavadyparish.html" target="_blank" rel="noopener noreferrer">Limavady</a></li><li class="parish-item" data-name="maghera (derry)"><a class="parish-link" href="magheraparishderry.html" target="_blank" rel="noopener noreferrer">Maghera (Derry)</a></li><li class="parish-item" data-name="melmount (mourne)"><a class="parish-link" href="melmountparish.html" target="_blank" rel="noopener noreferrer">Melmount (Mourne)</a></li><li class="parish-item" data-name="moville"><a class="parish-link" href="movilleparish.html" target="_blank" rel="noopener noreferrer">Moville</a></li><li class="parish-item" data-name="st eugene&#x27;s cathedral (templemore)"><a class="parish-link" href="steugenescathedral.html" target="_blank" rel="noopener noreferrer">St Eugene&#x27;s Cathedral (Templemore)</a></li><li class="parish-item" data-name="st mary&#x27;s parish creggan"><a class="parish-link" href="stmarysparishcreggan.html" target="_blank" rel="noopener noreferrer">St Mary&#x27;s Parish Creggan</a></li><li class="parish-item" data-name="star of the sea (magilligan)"><a class="parish-link" href="staroftheseacatholic.html" target="_blank" rel="noopener noreferrer">Star of the Sea (Magilligan)</a></li><li class="parish-item" data-name="waterside (&amp; strathfoyle amalgamated)"><a class="parish-link" href="watersideparish.html" target="_blank" rel="noopener noreferrer">Waterside (&amp; Strathfoyle amalgamated)</a></li></ul>
+      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="aghyaran"><a class="parish-link" href="parishofaghyaran.html" target="_blank" rel="noopener noreferrer">Aghyaran</a></li><li class="parish-item" data-name="ballinascreen (&amp; desertmartin amalgamated)"><a class="parish-link" href="parishofballinascreen.html" target="_blank" rel="noopener noreferrer">Ballinascreen (&amp; Desertmartin amalgamated)</a></li><li class="parish-item" data-name="banagher"><a class="parish-link" href="banagherparish.html" target="_blank" rel="noopener noreferrer">Banagher</a></li><li class="parish-item" data-name="bellaghy"><a class="parish-link" href="bellaghyparish.html" target="_blank" rel="noopener noreferrer">Bellaghy</a></li><li class="parish-item" data-name="buncrana"><a class="parish-link" href="buncranaparish.html" target="_blank" rel="noopener noreferrer">Buncrana</a></li><li class="parish-item" data-name="camus"><a class="parish-link" href="camusparish.html" target="_blank" rel="noopener noreferrer">Camus</a></li><li class="parish-item" data-name="cappagh (&amp; killyclogher amalgamated)"><a class="parish-link" href="cappaghparish.html" target="_blank" rel="noopener noreferrer">Cappagh (&amp; Killyclogher amalgamated)</a></li><li class="parish-item" data-name="carndonagh"><a class="parish-link" href="carndonaghparish.html" target="_blank" rel="noopener noreferrer">Carndonagh</a></li><li class="parish-item" data-name="castlederg"><a class="parish-link" href="castledergparish.html" target="_blank" rel="noopener noreferrer">Castlederg</a></li><li class="parish-item" data-name="claudy"><a class="parish-link" href="parishofclaudy.html" target="_blank" rel="noopener noreferrer">Claudy</a></li><li class="parish-item" data-name="clonleigh (strabane pastoral area)"><a class="parish-link" href="clonleighparish.html" target="_blank" rel="noopener noreferrer">Clonleigh (Strabane Pastoral Area)</a></li><li class="parish-item" data-name="clonmany"><a class="parish-link" href="clonmanyparish.html" target="_blank" rel="noopener noreferrer">Clonmany</a></li><li class="parish-item" data-name="coleraine (dunboe, macosquin, aghadowey)"><a class="parish-link" href="dmaparish.html" target="_blank" rel="noopener noreferrer">Coleraine (Dunboe, Macosquin, Aghadowey)</a></li><li class="parish-item" data-name="culdaff"><a class="parish-link" href="culdaffparish.html" target="_blank" rel="noopener noreferrer">Culdaff</a></li><li class="parish-item" data-name="culmoe"><a class="parish-link" href="culmoreparish.html" target="_blank" rel="noopener noreferrer">Culmoe</a></li><li class="parish-item" data-name="drumquin"><a class="parish-link" href="drumquinparish.html" target="_blank" rel="noopener noreferrer">Drumquin</a></li><li class="parish-item" data-name="drumragh"><a class="parish-link" href="drumraghparish.html" target="_blank" rel="noopener noreferrer">Drumragh</a></li><li class="parish-item" data-name="dungiven"><a class="parish-link" href="parishofdungiven.html" target="_blank" rel="noopener noreferrer">Dungiven</a></li><li class="parish-item" data-name="errigal"><a class="parish-link" href="errigalparish.html" target="_blank" rel="noopener noreferrer">Errigal</a></li><li class="parish-item" data-name="fahan"><a class="parish-link" href="fahanparish.html" target="_blank" rel="noopener noreferrer">Fahan</a></li><li class="parish-item" data-name="granaghan"><a class="parish-link" href="granaghanparish.html" target="_blank" rel="noopener noreferrer">Granaghan</a></li><li class="parish-item" data-name="greenlough"><a class="parish-link" href="greenlough.html" target="_blank" rel="noopener noreferrer">Greenlough</a></li><li class="parish-item" data-name="holy family"><a class="parish-link" href="holyfamily-parish.html" target="_blank" rel="noopener noreferrer">Holy Family</a></li><li class="parish-item" data-name="iskaheen"><a class="parish-link" href="iskaheenparish.html" target="_blank" rel="noopener noreferrer">Iskaheen</a></li><li class="parish-item" data-name="kilrea"><a class="parish-link" href="parishofkilrea.html" target="_blank" rel="noopener noreferrer">Kilrea</a></li><li class="parish-item" data-name="lavey"><a class="parish-link" href="laveyparish.html" target="_blank" rel="noopener noreferrer">Lavey</a></li><li class="parish-item" data-name="leckpatrick"><a class="parish-link" href="leckpatrickparish.html" target="_blank" rel="noopener noreferrer">Leckpatrick</a></li><li class="parish-item" data-name="limavady"><a class="parish-link" href="limavadyparish.html" target="_blank" rel="noopener noreferrer">Limavady</a></li><li class="parish-item" data-name="maghera (derry)"><a class="parish-link" href="magheraparishderry.html" target="_blank" rel="noopener noreferrer">Maghera (Derry)</a></li><li class="parish-item" data-name="melmount (mourne)"><a class="parish-link" href="melmountparish.html" target="_blank" rel="noopener noreferrer">Melmount (Mourne)</a></li><li class="parish-item" data-name="moville"><a class="parish-link" href="movilleparish.html" target="_blank" rel="noopener noreferrer">Moville</a></li><li class="parish-item" data-name="st eugene&#x27;s cathedral (templemore)"><a class="parish-link" href="steugenescathedral.html" target="_blank" rel="noopener noreferrer">St Eugene&#x27;s Cathedral (Templemore)</a></li><li class="parish-item" data-name="st mary&#x27;s parish creggan"><a class="parish-link" href="stmarysparishcreggan.html" target="_blank" rel="noopener noreferrer">St Mary&#x27;s Parish Creggan</a></li><li class="parish-item" data-name="star of the sea (magilligan)"><a class="parish-link" href="staroftheseacatholic.html" target="_blank" rel="noopener noreferrer">Star of the Sea (Magilligan)</a></li><li class="parish-item" data-name="steelstown"><a class="parish-link" href="steelstownparish.html" target="_blank" rel="noopener noreferrer">Steelstown</a></li><li class="parish-item" data-name="waterside (&amp; strathfoyle amalgamated)"><a class="parish-link" href="watersideparish.html" target="_blank" rel="noopener noreferrer">Waterside (&amp; Strathfoyle amalgamated)</a></li></ul>
     </section>
   </div>
   <footer class="pp-footer"><div class="footer-inner"><span>© 2026 Parish Press</span><a class="pp-credits-link" href="/credits/">Photo credits</a></div></footer>

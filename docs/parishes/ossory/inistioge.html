@@ -227,9 +227,15 @@
       color: #fff;
       flex: 0 0 auto;
     }
-    .pdf-inpage-backup { display: flex; gap: 8px; flex-wrap: wrap; }
-    .pdf-inpage-backup a { color: #fff; font-weight: 700; font-size: 0.85rem; }
-    .pdf-inpage-status { padding: 10px 12px; background: #1f3d3c; color: #d8f0ee; font-size: 0.9rem; }
+    /* Open PDF (left) / Download (right) buttons; same rules as the
+       pp-pdf-toolbar-style block that pdf-inpage-viewer.js injects. */
+    .pdf-inpage-toolbar .pdf-inpage-backup{display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:8px;width:100%}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-width:44px;min-height:44px;padding:8px 18px;background:#166678;color:#fff;border:2px solid #fff;border-radius:8px;font-weight:700;font-size:1rem;line-height:1.2;text-decoration:none;white-space:nowrap;cursor:pointer}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab:hover,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download:hover{background:#fff;color:#166678}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab:focus-visible,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download:focus-visible{outline:3px solid #ffd89a;outline-offset:2px}
+    .pdf-inpage-status { padding: 10px 12px; background: #166678; color: #fff; font-size: 0.9rem; }
+    html body .pdf-inpage-viewer .pdf-inpage-status{background:#166678;color:#fff;border-top:1px solid rgba(255,255,255,.2)}
+    html body .pdf-inpage-viewer .pdf-inpage-status.is-error{background:#ffd89a;color:#3b1f00;border-top-color:#8a5a00}
     .pdf-inpage-pages {
       box-sizing: border-box;
       flex: 0 0 auto;
@@ -988,7 +994,7 @@
   <div class="page">
     
     <header class="header has-hero" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/St_Mary%27s_Cathedral%2C_Kilkenny_-_geograph.org.uk_-_1537876.jpg/1280px-St_Mary%27s_Cathedral%2C_Kilkenny_-_geograph.org.uk_-_1537876.jpg');background-position:center 30%;">
-      <a class="back-link" href="../../dioceses/ossory/index.html" target="_blank" rel="noopener noreferrer">← Back to Ossory newsletters</a>
+      <a class="back-link" href="../../dioceses/ossory/index.html">← Back to Ossory newsletters</a>
       <p class="diocese-label">OSSORY</p>
       <h1>Inistioge Parish Bulletin</h1>
       <p class="hero-text">Mass times, notices and parish news from Inistioge.</p>
@@ -1052,19 +1058,21 @@
       </div>
       <div id="ocr-panel"><header class="ocr-parish-masthead" id="ocr-parish-inistioge" data-parish-name="Inistioge"><h2 class="ocr-parish-name">Inistioge</h2></header>
 <p class="page-label">Page 1</p>
-<p>Third Sunday of Advent - 13th December 2026</p>
+<p>Fourth Sunday of Advent - 20th December 2026</p>
 <p>Bereavements.</p>
-<p>Anniversaries: Tom Digby, Lennaught; Bridie &amp; Jimmy Ryan, Mangan &amp;</p>
-<p>their children, Marie, Paddy, Bridget &amp; Tom (7.30pm); Dick &amp; Bridget</p>
-<p>Tierney, Kilcross; Tommy Hackett, Kilcross; Tom Roche, Bohilla &amp; de-</p>
-<p>ceased members of the Roche family; Paddy Grant, Mill Road; Stella &amp;</p>
-<p>Peter Lawless, Dublin; Kathleen &amp; Patrick Farrell, Dublin; Charles, Noel</p>
-<p>&amp; Dick Dempsey, High Street; Brendan Murphy, Ballyshane; Mary Cot-</p>
-<p>trell, Coolshane (11.00am).</p>
-<p>Next w/e: Joe Clifford, Naas; Jimmy Griffin, Mill Road (M Mind 11.00am);</p>
-<p>Paddy McGrath, Kiltown (7.30pm); Niall Hogan, Ruppa House; Patrick</p>
-<p>McDonald, Ballinagoth and parents Patrick &amp; Margaret; John Hanrahan,</p>
-<p>Cappagh (11.00am).</p>
+<p>Recently Decd: Pat Kenny, Kilcross; Gerome Harrington, West Cork.</p>
+<p>Month’s Minds: Joe Clifford, Naas; Jimmy Griffin, Mill Road (11.00am).</p>
+<p>Anniversaries: Paddy McGrath, Kiltown; Annie &amp; Nancy Prendergast,</p>
+<p>Carrigeen and deceased members of the Prendergast family (7.30pm);</p>
+<p>Mark Parlevliet, Ballygub and Holland (9.30am); Niall Hogan, Ruppa</p>
+<p>House; Patrick McDonald, Ballinagoth and parents Patrick &amp; Margaret;</p>
+<p>John Hanrahan, Cappagh; John, Stasia &amp; Liam Lyster, Kilmacshane;</p>
+<p>Tom Duggan, Kilmacshane (11.00am).</p>
+<p>Next w/e: Mary, John, Alice &amp; Debbie Audley, Ballycommon (7.30pm);</p>
+<p>Keith &amp; Helena Carroll, Jack Boylan Carroll, Annie, Michael &amp; Kathleen</p>
+<p>Carroll and deceased members of the Carroll family, Rathsnagadan;</p>
+<p>Kaylem &amp; Thomas Foley, Mill Road; Michael &amp; Elizabeth Phelan, Inisti-</p>
+<p>oge; Mary Fleming, Coolhill; Thomas O’Leary, Kilcross (11.00am).</p>
 <p>St Colmcille’s Pastoral Area Thomastown &amp; Inistioge Parishes</p>
 <p>IN IS TIOGE PARISH</p>
 <p>Inistioge Parish Mass Times</p>
@@ -1091,7 +1099,7 @@
 <p>Wednesdays &amp; Fridays.</p>
 <p>(NB: weekday mass times may occasionally change according to circumstances)</p>
 <p>Last Week’s Collection</p>
-<p>Plate: € 1023</p>
+<p>Plate: € 983</p>
 <p>Thank You For Your Support</p>
 <p>Address: Kilcross, Inistioge, County Kilkenny, R95 P5P0</p>
 <h4 class="b-sub">Email</h4>
@@ -1110,64 +1118,55 @@
 <p>Marie Hayden - Suzanne Cottrell - Betty Gannon</p>
 <p>cf. Full Safeguarding details: <a href="https://www.ossory.ie" target="_blank" rel="noopener noreferrer">www.ossory.ie</a></p>
 <p>Roman Catholic Diocese and Parishes of Ossory - Regd. Charity No. 20015831</p>
-<p>A SUNDAY OF JOY…</p>
-<p>This weekend we celebrate Gaudete Sunday, a Sunday of rejoicing</p>
-<p>as Christmas draws ever nearer.</p>
-<p>Amid the busyness of shopping, decorating and preparing for Christ-</p>
-<p>mas, Advent invites us to rediscover the deeper joy that comes from</p>
-<p>knowing that God is close to us. Christian joy does not mean that eve-</p>
-<p>rything in our lives is perfect, but that, whatever our circumstances, we</p>
-<p>are never alone.</p>
-<p>Perhaps the greatest gift we can give someone this Christmas is a lit-</p>
-<p>tle of our time, a gesture of kindness or a word of encouragement. In</p>
-<p>doing so, we bring something of the joy of Christ into our world.</p>
-<p>Christmas Carol Service</p>
-<p>Next Sunday at 7.00pm</p>
-<p>Come along and join in our annual</p>
-<p>Candlelight Carols Concert next Sun-</p>
-<p>day at 7.00pm in the parish church.</p>
-<p>The Parish Choir, In Caelo Chamber</p>
-<p>Choir, pupils from St Colmcille’s</p>
-<p>School, and members of the local</p>
-<p>Scouts will be joined by a group of tal-</p>
-<p>ented musicians on the night. And of</p>
-<p>course, traditional carolling with all the</p>
-<p>old favourites, including audience par-</p>
-<p>ticipation with the Twelve Days of</p>
-<p>Christmas.</p>
-<p>So, come along and let’s celebrate!</p>
-<p>Please Help Yourself</p>
-<p>The Diocesan Adult Faith group have</p>
-<p>produced a variety of prayer cards for</p>
-<p>Advent &amp; Christmas—some of which</p>
-<p>come from the Diocese of Ferns.</p>
-<p>Please help yourself to them at the</p>
-<p>back of the church—they are a very</p>
-<p>useful aid because we can’t take for</p>
-<p>granted what prayers people know</p>
-<p>‘off by heart’ anymore.</p>
-<p>Don’t Forget</p>
-<p>Be Reconciled for Christmas</p>
-<p>You are invited to the Sacrament of Reconcilia-</p>
-<p>tion by availing of our Penitential Services for</p>
-<p>Christmas at all Masses next weekend in both</p>
-<p>Thomastown &amp; Inistioge parishes.</p>
-<p>The ‘Know Me’ Bracelet – A Way to Find Support</p>
-<p>If you or a person you know feel confused or lost when out in the community</p>
-<p>and need help to contact support, wearing the ‘Know Me’ bracelet can help</p>
-<p>others help you.</p>
-<p>This initiative is to help people living with memory loss who when they are out</p>
-<p>and about may on occasion find they have forgotten their way home, etc.</p>
-<p>The&#x27;Know Me&#x27; bracelet when worn will provide information that will enable</p>
-<p>their safe return to their family. For information <a href="tel:+353567794920" style="color:#1d4ed8;font-weight:600;">056 7794920</a></p>
-<p>or email <a href="mailto:agefriendlykilkenny@kilkennycoco.ie" target="_blank" rel="noopener noreferrer">agefriendlykilkenny@kilkennycoco.ie</a></p>
-<p>Church Cleaning</p>
-<p>Please come along to help</p>
-<p>with the Church cleaning in</p>
-<p>Inistioge this Wednesday</p>
-<p>the 16th December at</p>
-<p>7.00pm. We would appreci-</p>
-<p>ate some male volunteers.</p>
+<p>Greetings To All This Christmas</p>
+<p>A very happy and blessed Christmas to all our parishioners and a special</p>
+<p>word of greeting and welcome to those visiting us at this festive time.</p>
+<p>Sincere thanks to all who, in so many different ways, have contributed to the</p>
+<p>life of our parish throughout the past year. Your generosity, support and quiet</p>
+<p>dedication are greatly appreciated.</p>
+<p>May the birth of Christ bring peace to our hearts, joy to our homes and re-</p>
+<p>newed hope to our lives. Wishing you and your loved ones a peaceful Christ-</p>
+<p>mas and a happy, healthy and blessed New Year.</p>
+<p>Who shares our Lot?</p>
+<p>At Christmas we will concentrate on</p>
+<p>the simplicity and poverty of Our Lord’s</p>
+<p>birth: how human he was, born of a</p>
+<p>young woman, not in luxurious com-</p>
+<p>fort, but in the discomfort of a stable.</p>
+<p>That shows him as one of us, the hu-</p>
+<p>man side of “Emmanuel.”</p>
+<p>Jesus truly is: both God and man, one</p>
+<p>of ourselves and yet one with the eter-</p>
+<p>nal God.</p>
+<p>Christmas Masses – Inistioge Parish</p>
+<p>CHRISTMAS EVE (Thursday 24th)</p>
+<p>6.00pm Rower; 8.00pm Inistioge</p>
+<p>CHRISTMAS DAY (Friday 25th)</p>
+<p>9.30am Clodiagh; 11.00am Inistioge</p>
+<p>ST STEPHEN’S DAY (Saturday 26th)</p>
+<p>7.30pm The Rower</p>
+<p>HOLY FAMILY (Sunday 27th)</p>
+<p>9.30am Clodiagh; 11.00am Inistioge</p>
+<hr>
+<p>Christmas Masses – Thomastown Parish</p>
+<p>CHRISTMAS EVE (Thursday 24th)</p>
+<p>5.00pm and 8.00pm</p>
+<p>CHRISTMAS DAY (Friday 25th)</p>
+<p>10.00 am</p>
+<p>ST STEPHEN’S DAY (Saturday 26th)</p>
+<p>6.00 pm</p>
+<p>HOLY FAMILY (Sunday 27th)</p>
+<p>10.00 am</p>
+<hr>
+<p>Come along, Sing and Enjoy!</p>
+<p>Don’t forget our Annual Candlelight Carols Concert this Sunday evening</p>
+<p>at 7.00pm in the Parish Church, Inistioge—always an absolute joy.</p>
+<p>St Stephen’s Day Crib Walk</p>
+<p>The Annual Kilkenny City Church</p>
+<p>Christmas Crib Walk will take place</p>
+<p>again this year on St. Stephen&#x27;s</p>
+<p>Day. It begins at the Friary Church at</p>
+<p>11 a.m.—everyone is welcome</p>
 <p>Inistioge</p></div>
       <div class="note-box">Note: The text version is made automatically from the PDF and may contain errors, so please check the original PDF.</div>
     </div>
@@ -1175,7 +1174,7 @@
     <section class="parish-section">
       <h2 class="section-heading">Other OSSORY Parishes</h2>
       <input id="parish-filter" class="parish-filter" type="search" placeholder="Filter parishes..." aria-label="Filter parishes" />
-      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="aghaviller"><a class="parish-link" href="aghaviller.html" target="_blank" rel="noopener noreferrer">Aghaviller</a></li><li class="parish-item" data-name="ballyhale"><a class="parish-link" href="ballyhale.html" target="_blank" rel="noopener noreferrer">Ballyhale</a></li><li class="parish-item" data-name="durrow"><a class="parish-link" href="durrow.html" target="_blank" rel="noopener noreferrer">Durrow</a></li><li class="parish-item" data-name="ferrybank"><a class="parish-link" href="ferrybank.html" target="_blank" rel="noopener noreferrer">Ferrybank</a></li><li class="parish-item" data-name="kilmacow"><a class="parish-link" href="kilmacow.html" target="_blank" rel="noopener noreferrer">Kilmacow</a></li><li class="parish-item" data-name="mooncoin"><a class="parish-link" href="mooncoin.html" target="_blank" rel="noopener noreferrer">Mooncoin</a></li><li class="parish-item" data-name="rathdowney"><a class="parish-link" href="rathdowney.html" target="_blank" rel="noopener noreferrer">Rathdowney</a></li><li class="parish-item" data-name="rosbercon"><a class="parish-link" href="rosbercon.html" target="_blank" rel="noopener noreferrer">Rosbercon</a></li><li class="parish-item" data-name="st canice&#x27;s"><a class="parish-link" href="stcanices.html" target="_blank" rel="noopener noreferrer">St Canice&#x27;s</a></li><li class="parish-item" data-name="st john&#x27;s"><a class="parish-link" href="stjohns.html" target="_blank" rel="noopener noreferrer">St John&#x27;s</a></li><li class="parish-item" data-name="st mary&#x27;s cathedral"><a class="parish-link" href="stmaryscathedralossory.html" target="_blank" rel="noopener noreferrer">St Mary&#x27;s Cathedral</a></li><li class="parish-item" data-name="templeorum"><a class="parish-link" href="templeorum.html" target="_blank" rel="noopener noreferrer">Templeorum</a></li><li class="parish-item" data-name="thomastown"><a class="parish-link" href="thomastown.html" target="_blank" rel="noopener noreferrer">Thomastown</a></li></ul>
+      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="aghaviller"><a class="parish-link" href="aghaviller.html" target="_blank" rel="noopener noreferrer">Aghaviller</a></li><li class="parish-item" data-name="ballyhale"><a class="parish-link" href="ballyhale.html" target="_blank" rel="noopener noreferrer">Ballyhale</a></li><li class="parish-item" data-name="ferrybank"><a class="parish-link" href="ferrybank.html" target="_blank" rel="noopener noreferrer">Ferrybank</a></li><li class="parish-item" data-name="kilmacow"><a class="parish-link" href="kilmacow.html" target="_blank" rel="noopener noreferrer">Kilmacow</a></li><li class="parish-item" data-name="mooncoin"><a class="parish-link" href="mooncoin.html" target="_blank" rel="noopener noreferrer">Mooncoin</a></li><li class="parish-item" data-name="rathdowney"><a class="parish-link" href="rathdowney.html" target="_blank" rel="noopener noreferrer">Rathdowney</a></li><li class="parish-item" data-name="rosbercon"><a class="parish-link" href="rosbercon.html" target="_blank" rel="noopener noreferrer">Rosbercon</a></li><li class="parish-item" data-name="st canice&#x27;s"><a class="parish-link" href="stcanices.html" target="_blank" rel="noopener noreferrer">St Canice&#x27;s</a></li><li class="parish-item" data-name="st john&#x27;s"><a class="parish-link" href="stjohns.html" target="_blank" rel="noopener noreferrer">St John&#x27;s</a></li><li class="parish-item" data-name="st mary&#x27;s cathedral"><a class="parish-link" href="stmaryscathedralossory.html" target="_blank" rel="noopener noreferrer">St Mary&#x27;s Cathedral</a></li><li class="parish-item" data-name="templeorum"><a class="parish-link" href="templeorum.html" target="_blank" rel="noopener noreferrer">Templeorum</a></li><li class="parish-item" data-name="thomastown"><a class="parish-link" href="thomastown.html" target="_blank" rel="noopener noreferrer">Thomastown</a></li></ul>
     </section>
   </div>
   <footer class="pp-footer"><div class="footer-inner"><span>© 2026 Parish Press</span><a class="pp-credits-link" href="/credits/">Photo credits</a></div></footer>

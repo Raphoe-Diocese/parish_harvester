@@ -227,9 +227,15 @@
       color: #fff;
       flex: 0 0 auto;
     }
-    .pdf-inpage-backup { display: flex; gap: 8px; flex-wrap: wrap; }
-    .pdf-inpage-backup a { color: #fff; font-weight: 700; font-size: 0.85rem; }
-    .pdf-inpage-status { padding: 10px 12px; background: #1f3d3c; color: #d8f0ee; font-size: 0.9rem; }
+    /* Open PDF (left) / Download (right) buttons; same rules as the
+       pp-pdf-toolbar-style block that pdf-inpage-viewer.js injects. */
+    .pdf-inpage-toolbar .pdf-inpage-backup{display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:8px;width:100%}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-width:44px;min-height:44px;padding:8px 18px;background:#166678;color:#fff;border:2px solid #fff;border-radius:8px;font-weight:700;font-size:1rem;line-height:1.2;text-decoration:none;white-space:nowrap;cursor:pointer}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab:hover,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download:hover{background:#fff;color:#166678}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab:focus-visible,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download:focus-visible{outline:3px solid #ffd89a;outline-offset:2px}
+    .pdf-inpage-status { padding: 10px 12px; background: #166678; color: #fff; font-size: 0.9rem; }
+    html body .pdf-inpage-viewer .pdf-inpage-status{background:#166678;color:#fff;border-top:1px solid rgba(255,255,255,.2)}
+    html body .pdf-inpage-viewer .pdf-inpage-status.is-error{background:#ffd89a;color:#3b1f00;border-top-color:#8a5a00}
     .pdf-inpage-pages {
       box-sizing: border-box;
       flex: 0 0 auto;
@@ -988,7 +994,7 @@
   <div class="page">
     
     <header class="header has-hero" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/St_Mary%27s_Cathedral%2C_Kilkenny_-_geograph.org.uk_-_1537876.jpg/1280px-St_Mary%27s_Cathedral%2C_Kilkenny_-_geograph.org.uk_-_1537876.jpg');background-position:center 30%;">
-      <a class="back-link" href="../../dioceses/ossory/index.html" target="_blank" rel="noopener noreferrer">← Back to Ossory newsletters</a>
+      <a class="back-link" href="../../dioceses/ossory/index.html">← Back to Ossory newsletters</a>
       <p class="diocese-label">OSSORY</p>
       <h1>Rosbercon Parish Bulletin</h1>
       <p class="hero-text">Mass times, notices and parish news from Rosbercon.</p>
@@ -1059,62 +1065,55 @@
 <p><a href="https://www.rosberconparish.ie" target="_blank" rel="noopener noreferrer">www.rosberconparish.ie</a></p>
 <p>Phone: <a href="tel:+35351421515" style="color:#1d4ed8;font-weight:600;">051 421515</a> or <a href="tel:+353868180954" style="color:#1d4ed8;font-weight:600;">086 818 0954</a></p>
 <p>Pray For Our Deceased Loved Ones</p>
-<h3 class="b-head">Anniversaries</h3>
-<p>Margaret</p>
-<p>(Peg)</p>
-<p>Ryan,</p>
-<p>Guilcough (11th Ann)(Sat 7.30pm) Marian</p>
-<p>Rogers, nee Hendrick, Flower Hill / Cork (1st</p>
-<p>Ann) Shared with: Michael, Eileen &amp;</p>
-<p>Catherine Cashin, Shanbogh &amp; Stephen</p>
-<p>Murphy, Castlebar; Nora Woods, Ballymartin</p>
-<p>(7th Ann), Patrick Scarff, Garrenbeg Lodge,</p>
-<p>Rosbercon</p>
-<p>(9th</p>
-<p>Ann);</p>
-<p>Richard</p>
-<p>(Dick)</p>
-<p>Hennessy, Hoodsgrove; Wally &amp; Peggy</p>
-<p>Walsh, Hoodsgrove; John Sinnott, Raheen</p>
+<p>Anniversaries: Patrick Ryan, Glenview (1st</p>
+<p>Ann),</p>
+<p>Shared</p>
+<p>with:</p>
+<p>Stephen</p>
+<p>Mullally,</p>
+<p>Ballyconnaught; James Ryan, Ballyconnaught &amp;</p>
+<p>Listerlin; Peg Mackey, Mullinakill (Sat 7.30pm)</p>
+<p>David Jones, Ballybeg (2nd Ann) Shared with:</p>
+<p>James Rellis, Tinneranny &amp; deceased members</p>
+<p>of the Rellis, O&#x27;Mahoney &amp; Kavanagh families,</p>
+<p>Conrad Victor Rogenhagen, Millbanks (4th Ann)</p>
 <p>(Sun 10am)</p>
-<p>Marty Long, &amp; deceased members of the</p>
-<p>Long Family, Ballyreddy (Tues 10am)</p>
-<p>Anniversary Masses Next Weekend: Patrick</p>
-<p>Ryan, Glenview (1st Ann), Shared with: Stephen Mullally,</p>
-<p>Ballyconnaught,</p>
-<p>James</p>
-<p>Ryan,</p>
-<p>Ballyconnaught</p>
-<p>&amp;</p>
-<p>Listerlin. (Sat 7.30pm) David Jones, Ballybeg (2nd Ann)</p>
-<p>Shared with: James Rellis, Tinneranny &amp; deceased</p>
-<p>members of the Rellis, O&#x27;Mahoney &amp; Kavanagh families.</p>
-<p>(Sun 10am)</p>
+<p>Billy Murphy, Brownford (Wed 7pm Tullogher)</p>
+<p>Jimmy Phelan, Tinnakilly (Month’s Mind) (Fri</p>
+<p>10am)</p>
+<p>Anniversary Masses Next Weekend:</p>
+<p>Michael Cleary, Ard na Gréine, New Ross.</p>
+<p>Month’s Mind (Sun 10am)</p>
 <p>Rosbercon Parish Collection Last Week:</p>
-<p>Figures available next week. Thank you very</p>
-<p>much for your support. Please use your weekly</p>
-<p>envelopes where possible.</p>
+<p>5th/6th Dec: Tullogher €204 Rosbercon €674</p>
+<p>Holy day 8th Dec: €116</p>
+<p>12th/13th Dec: Listerlin €303 Rosbercon €992</p>
+<p>Thank you very much for your support.</p>
 <p>Booking Anniversaries, Baptisms Etc. ALL</p>
 <p>parish queries should be made only to</p>
 <p><a href="mailto:rosbercon@ossory.ie" target="_blank" rel="noopener noreferrer">rosbercon@ossory.ie</a> or to the phone numbers</p>
 <p>above.</p>
+<p>The Annual Giving Tree: tags are now on the</p>
+<p>tree in Rosbercon. The type of present is on the</p>
+<p>tag for residents at The New Haughton and</p>
+<p>Community Hospital. Please return gift with tag</p>
+<p>attached no later than 31st December. Gifts can</p>
+<p>be returned to the Church. They will be</p>
+<p>presented to the Hospitals the first week of</p>
+<p>January by the TY Students of OLOL.</p>
 <p>Rosbercon Tullogher St. Vincent de Paul:</p>
 <p>Annual collection envelopes now in Churches.</p>
-<p>Please support our appeal. Helpline 087</p>
-<p>7140112</p>
+<p>Please support our appeal. Helpline <a href="tel:+353877140112" style="color:#1d4ed8;font-weight:600;">087 7140112</a></p>
 <p>St Joseph’s AC annual St Stephen’s Day 5K</p>
 <p>Family Fun Walk/Run Start (and finish) on the</p>
 <p>Glenmore Greenway at 12 noon. Everyone</p>
-<p>welcome. See club website for details</p>
-<p>Bambinelli Sunday. This Sunday we bless the</p>
-<p>infant in the crib. Bring along the infant from</p>
-<p>your crib for a special blessing</p>
+<p>welcome. See club website for details.</p>
 <p>Rosbercon &amp;</p>
 <p>Glenmore</p>
 <p>Fr Liam Taylor Rosbercon and Glenmore.</p>
 <p>Contact: <a href="tel:+353868180954" style="color:#1d4ed8;font-weight:600;">086 818 0954</a>. Address: Parish</p>
 <p>House, Robinstown, Glenmore. Y34 NP08</p>
-<p>Date: 13th December 2026 Issue 1/20</p>
+<p>Date: 20th December 2026 Issue 1/21</p>
 <p>Regular Mass Times.</p>
 <p>Monday</p>
 <p>10am</p>
@@ -1122,16 +1121,12 @@
 <p>Tuesday</p>
 <p>10am</p>
 <p>Rosbercon</p>
-<p>7pm Glenmore (Advent Mass)</p>
 <p>Wednesday</p>
 <p>No Mass</p>
 <p>Thursday</p>
-<p>10am</p>
-<p>Glenmore</p>
-<p>7pm Tullogher (Advent Mass)</p>
+<p>See Christmas Eve</p>
 <p>Friday</p>
-<p>10am</p>
-<p>Rosbercon</p>
+<p>See Christmas Day</p>
 <p>Saturday</p>
 <p>6pm</p>
 <p>Glenmore</p>
@@ -1169,103 +1164,91 @@
 <h4 class="b-sub">Web</h4>
 <p><a href="https://www.glenmoreparish.ie" target="_blank" rel="noopener noreferrer">www.glenmoreparish.ie</a></p>
 <p>Phone: <a href="tel:+353868180954" style="color:#1d4ed8;font-weight:600;">086 818 0954</a></p>
+<p>Pray For Our Deceased Loved Ones</p>
 <h3 class="b-head">Recently Deceased</h3>
 <p>Maura Holden, Clune</p>
-<p>Pray For Our Deceased Loved Ones</p>
-<p>Anniversaries James Roche &amp; deceased</p>
-<p>members of the Roche Family, Rathinure (Sun</p>
-<p>11am). David Gough, Ballinlough, Cork (Mon</p>
-<p>10am). John &amp; Cissie Heffernan, Aylwardstown</p>
-<p>(Thurs 10am)</p>
-<p>Anniversary Masses Next Weekend: Bill &amp; Ellen</p>
-<p>Grace, Kilbride, Mary Anne Murphy, Mullinavat. Shared</p>
-<p>with: Thomas &amp; Ellen Kirwan, Rochestown (Sat 6pm).</p>
-<p>John &amp; Bridget Doherty, Davidstown. Shared with: Nancy</p>
-<p>&amp; Paddy Doolan, Ballyverneen (Sun 11.30)</p>
+<p>Anniversaries: Bill &amp; Ellen Grace, Kilbride,</p>
+<p>Mary Anne Murphy, Mullinavat. Shared with:</p>
+<p>Thomas &amp; Ellen Kirwan, Rochestown (Sat</p>
+<p>6pm). John &amp; Bridget Doherty, Davidstown.</p>
+<p>Shared</p>
+<p>with:</p>
+<p>Nancy</p>
+<p>&amp;</p>
+<p>Paddy</p>
+<p>Doolan,</p>
+<p>Ballyverneen (Sun 11.30)</p>
+<h3 class="b-head">Anniversary</h3>
+<p>Masses</p>
+<p>Next</p>
+<p>Weekend:</p>
+<p>Catherine Merrigan and deceased members of</p>
+<p>the Merrigan family, Milltown (Sun 11.30)</p>
 <p>Glenmore Parish Collection Last Week</p>
-<p>Offertory €418 Envelopes €379</p>
+<p>Offertory €313 Envelopes €597</p>
 <p>Thank you very much for your support. Please use</p>
 <p>your weekly envelopes where possible.</p>
-<p>Chair Exercise: Mondays at 10.45am in</p>
-<p>Glenmore Hall. Join us and bring a friend.</p>
-<p>The Glenmore Camogie Club bake sale has</p>
-<p>been deferred until January 31st.</p>
-<p>KNOW ME BRACELET – A Way to Find</p>
-<p>Support: If you or a person you know feel</p>
-<p>confused or lost when out in the community and</p>
-<p>need help to contact support, wearing the “Know</p>
-<p>Me Bracelet” can help others help you.</p>
-<p>For more information contact <a href="tel:+353567794920" style="color:#1d4ed8;font-weight:600;">056 7794920</a> or</p>
-<p>email <a href="mailto:agefriendlykilkenny@kilkennycoco.ie" target="_blank" rel="noopener noreferrer">agefriendlykilkenny@kilkennycoco.ie</a></p>
-<h3 class="b-head">Confession</h3>
-<p>It is recommended that we receive the sacrament</p>
-<p>of Confession at least twice a year, Christmas and</p>
-<p>Easter. None of us are so perfect that we don’t need</p>
-<p>God’s forgiveness and the primary way to receive</p>
-<p>God’s forgiveness for our sins is through</p>
-<h3 class="b-head">confession</h3>
-<p>Anything you say to the priest in confession is</p>
-<p>bound by the seal of confession, in other words it</p>
-<p>can’t ever be repeated back.</p>
-<p>Glenmore St. Vincent de Paul. If you need</p>
-<p>assistance? Call in confidence, <a href="tel:+353860620675" style="color:#1d4ed8;font-weight:600;">086 062 0675</a></p>
-<p>Advent Masses: The last of our Advent</p>
-<p>Masses take place, Tuesday Glenmore 7pm and</p>
-<p>Thursday in Tullogher 7pm. Theme for this week</p>
-<p>is: ‘Rejoice, the Lord is Near.’ All welcome.</p>
-<p>Christmas Mass Cards: Signed Christmas</p>
-<p>Mass Cards are available in all our sacristies in</p>
-<p>Rosbercon &amp; Glenmore. Cost is €2 each and</p>
-<p>shared Masses will be offered after Christmas</p>
-<p>for the intentions requested. Make sure to leave</p>
-<p>the name of the person you wish to include in</p>
-<p>the Masses.</p>
+<p>Glenmore St. Vincent de Paul collection is this</p>
+<p>weekend. Thanks for your support.</p>
+<p>The Golden Club meet on Tuesday in</p>
+<p>Glenmore Hall from 10.30am. All welcome</p>
+<p>Christmas Mass Cards: Signed Christmas Mass</p>
+<p>Cards are available in all our sacristies in</p>
+<p>Rosbercon &amp; Glenmore. Cost is €2 each and shared</p>
+<p>Masses will be offered after Christmas for the</p>
+<p>intentions requested. Make sure to leave the name</p>
+<p>of the person you wish to include in the Masses.</p>
 <p>When the Masses are being offered, consider</p>
-<p>joining us for at least one and pray for those</p>
-<p>whom you sent the card to.</p>
-<p>Christmas Masses:</p>
-<p>Christmas</p>
-<p>Eve:</p>
-<p>Glenmore</p>
-<p>6pm;</p>
-<p>Listerlin, 8pm; Rosbercon 10pm.</p>
-<p>Christmas Day: Tullogher, 8.30am;</p>
-<p>Rosbercon 10am; Glenmore, 11.30am.</p>
-<p>Note: The Masses are spaced far enough apart</p>
-<p>so I can reach each church in a timely manner.</p>
-<p>Confessions: Individual confession next</p>
-<p>Saturday. Rosbercon 11am-12noon. In the</p>
-<p>Confession box.</p>
-<p>Noeleen’s Tractor Run. Recipients:</p>
-<p>Glenmore Ploughing</p>
-<p>€200</p>
-<p>Golden Club</p>
-<p>€500</p>
-<p>Glenmore Tidy Towns</p>
-<p>€500</p>
-<p>Glenmore Pantomime</p>
-<p>€500</p>
-<p>Tullogher/Rosbercon Vintage</p>
-<p>€500</p>
-<p>Glenmore Community Alert</p>
-<p>€500</p>
-<p>Glenmore Community Dev</p>
-<p>€1,000</p>
-<p>Glenmore Parish</p>
-<p>€2,000</p>
-<p>Glenmore Church Choir</p>
-<p>€300</p>
-<p>First Responders</p>
-<p>€1,000</p>
-<p>Church Graveyard Gate</p>
-<p>€600</p>
-<p>Again, thanks to the committee and all who</p>
-<p>supported the Tractor Run.</p>
-<p>Thank you to the parishioner who donated</p>
-<p>€50 towards the water charges in Glenmore</p>
-<p>Hall. The hall is classed as a commercial</p>
-<p>premises by Uisce Eireann and we pay over</p>
-<p>€1,000 annually for water &amp; waste services</p>
+<p>joining us for at least one and pray for those whom</p>
+<p>you sent the card to.</p>
+<p>Advertising Space</p>
+<p>If anyone is interested in having an advertising</p>
+<p>Board in our Gaa complex please contact…. Ray</p>
+<p>Byrne <a href="tel:+353874133814" style="color:#1d4ed8;font-weight:600;">0874133814</a> or JJ Doherty <a href="tel:+353862224225" style="color:#1d4ed8;font-weight:600;">086-222 4225</a></p>
+<p>for further information</p>
+<p>South Kilkenny Historical Society: Lá an</p>
+<p>Dreoilín (Wren Day) event, Saturday, December</p>
+<p>26th (St. Stephen&#x27;s Day). Venue: Mullinavat</p>
+<p>Parish Hall and Church Car Park. Time: 11am</p>
+<p>First Friday Visits</p>
+<p>Fr. Liam will make his calls on the</p>
+<p>following dates:</p>
+<p>Monday 21st Rosbercon 1pm onwards</p>
+<p>Tuesday 22nd Glenmore, 1pm onwards</p>
+<p>Anyone who would like to be included,</p>
+<p>let Fr. Liam know</p>
+<p>Christmas Masses</p>
+<p>Christmas Eve:</p>
+<p>Glenmore 6pm</p>
+<p>Listerlin</p>
+<p>8pm</p>
+<p>Rosbercon 10pm.</p>
+<p>Christmas Day:</p>
+<p>Tullogher 8.30am</p>
+<p>Rosbercon 10am</p>
+<p>Glenmore 11.30am.</p>
+<p>Note: The Masses are spaced far enough apart so I can</p>
+<p>reach each church in a timely manner.</p>
+<p>St. Stephen’s Day: Normal Saturday Vigils</p>
+<p>and weekend Masses apply.</p>
+<p>The Parish Office in Rosbercon closes on</p>
+<p>Wednesday until the New Year. You can</p>
+<p>contact Fr. Liam by ringing any of the</p>
+<p>numbers above.</p>
+<p>Priest’s Christmas Offering</p>
+<p>Please support the priest’s collection which</p>
+<p>is taken up at Christmas. This is the next</p>
+<p>green envelope in the contribution box in</p>
+<p>Glenmore, and the last of the three</p>
+<p>envelopes sent to each household in</p>
+<p>Rosbercon in October. For those who didn’t</p>
+<p>receive envelopes and would like to</p>
+<p>contribute, there are envelopes available at</p>
+<p>the back of the church in Glenmore and</p>
+<p>Rosbercon.</p>
+<p>I take half my wage from Rosbercon and half</p>
+<p>from Glenmore and I am grateful to all who</p>
+<p>support these collections for the priest.</p>
 <p>Rosbercon (Glenmore)</p></div>
       <div class="note-box">Note: The text version is made automatically from the PDF and may contain errors, so please check the original PDF.</div>
     </div>
@@ -1273,7 +1256,7 @@
     <section class="parish-section">
       <h2 class="section-heading">Other OSSORY Parishes</h2>
       <input id="parish-filter" class="parish-filter" type="search" placeholder="Filter parishes..." aria-label="Filter parishes" />
-      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="aghaviller"><a class="parish-link" href="aghaviller.html" target="_blank" rel="noopener noreferrer">Aghaviller</a></li><li class="parish-item" data-name="ballyhale"><a class="parish-link" href="ballyhale.html" target="_blank" rel="noopener noreferrer">Ballyhale</a></li><li class="parish-item" data-name="durrow"><a class="parish-link" href="durrow.html" target="_blank" rel="noopener noreferrer">Durrow</a></li><li class="parish-item" data-name="ferrybank"><a class="parish-link" href="ferrybank.html" target="_blank" rel="noopener noreferrer">Ferrybank</a></li><li class="parish-item" data-name="inistioge"><a class="parish-link" href="inistioge.html" target="_blank" rel="noopener noreferrer">Inistioge</a></li><li class="parish-item" data-name="kilmacow"><a class="parish-link" href="kilmacow.html" target="_blank" rel="noopener noreferrer">Kilmacow</a></li><li class="parish-item" data-name="mooncoin"><a class="parish-link" href="mooncoin.html" target="_blank" rel="noopener noreferrer">Mooncoin</a></li><li class="parish-item" data-name="rathdowney"><a class="parish-link" href="rathdowney.html" target="_blank" rel="noopener noreferrer">Rathdowney</a></li><li class="parish-item" data-name="st canice&#x27;s"><a class="parish-link" href="stcanices.html" target="_blank" rel="noopener noreferrer">St Canice&#x27;s</a></li><li class="parish-item" data-name="st john&#x27;s"><a class="parish-link" href="stjohns.html" target="_blank" rel="noopener noreferrer">St John&#x27;s</a></li><li class="parish-item" data-name="st mary&#x27;s cathedral"><a class="parish-link" href="stmaryscathedralossory.html" target="_blank" rel="noopener noreferrer">St Mary&#x27;s Cathedral</a></li><li class="parish-item" data-name="templeorum"><a class="parish-link" href="templeorum.html" target="_blank" rel="noopener noreferrer">Templeorum</a></li><li class="parish-item" data-name="thomastown"><a class="parish-link" href="thomastown.html" target="_blank" rel="noopener noreferrer">Thomastown</a></li></ul>
+      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="aghaviller"><a class="parish-link" href="aghaviller.html" target="_blank" rel="noopener noreferrer">Aghaviller</a></li><li class="parish-item" data-name="ballyhale"><a class="parish-link" href="ballyhale.html" target="_blank" rel="noopener noreferrer">Ballyhale</a></li><li class="parish-item" data-name="ferrybank"><a class="parish-link" href="ferrybank.html" target="_blank" rel="noopener noreferrer">Ferrybank</a></li><li class="parish-item" data-name="inistioge"><a class="parish-link" href="inistioge.html" target="_blank" rel="noopener noreferrer">Inistioge</a></li><li class="parish-item" data-name="kilmacow"><a class="parish-link" href="kilmacow.html" target="_blank" rel="noopener noreferrer">Kilmacow</a></li><li class="parish-item" data-name="mooncoin"><a class="parish-link" href="mooncoin.html" target="_blank" rel="noopener noreferrer">Mooncoin</a></li><li class="parish-item" data-name="rathdowney"><a class="parish-link" href="rathdowney.html" target="_blank" rel="noopener noreferrer">Rathdowney</a></li><li class="parish-item" data-name="st canice&#x27;s"><a class="parish-link" href="stcanices.html" target="_blank" rel="noopener noreferrer">St Canice&#x27;s</a></li><li class="parish-item" data-name="st john&#x27;s"><a class="parish-link" href="stjohns.html" target="_blank" rel="noopener noreferrer">St John&#x27;s</a></li><li class="parish-item" data-name="st mary&#x27;s cathedral"><a class="parish-link" href="stmaryscathedralossory.html" target="_blank" rel="noopener noreferrer">St Mary&#x27;s Cathedral</a></li><li class="parish-item" data-name="templeorum"><a class="parish-link" href="templeorum.html" target="_blank" rel="noopener noreferrer">Templeorum</a></li><li class="parish-item" data-name="thomastown"><a class="parish-link" href="thomastown.html" target="_blank" rel="noopener noreferrer">Thomastown</a></li></ul>
     </section>
   </div>
   <footer class="pp-footer"><div class="footer-inner"><span>© 2026 Parish Press</span><a class="pp-credits-link" href="/credits/">Photo credits</a></div></footer>

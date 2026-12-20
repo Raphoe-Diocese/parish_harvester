@@ -227,9 +227,15 @@
       color: #fff;
       flex: 0 0 auto;
     }
-    .pdf-inpage-backup { display: flex; gap: 8px; flex-wrap: wrap; }
-    .pdf-inpage-backup a { color: #fff; font-weight: 700; font-size: 0.85rem; }
-    .pdf-inpage-status { padding: 10px 12px; background: #1f3d3c; color: #d8f0ee; font-size: 0.9rem; }
+    /* Open PDF (left) / Download (right) buttons; same rules as the
+       pp-pdf-toolbar-style block that pdf-inpage-viewer.js injects. */
+    .pdf-inpage-toolbar .pdf-inpage-backup{display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:8px;width:100%}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-width:44px;min-height:44px;padding:8px 18px;background:#166678;color:#fff;border:2px solid #fff;border-radius:8px;font-weight:700;font-size:1rem;line-height:1.2;text-decoration:none;white-space:nowrap;cursor:pointer}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab:hover,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download:hover{background:#fff;color:#166678}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab:focus-visible,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download:focus-visible{outline:3px solid #ffd89a;outline-offset:2px}
+    .pdf-inpage-status { padding: 10px 12px; background: #166678; color: #fff; font-size: 0.9rem; }
+    html body .pdf-inpage-viewer .pdf-inpage-status{background:#166678;color:#fff;border-top:1px solid rgba(255,255,255,.2)}
+    html body .pdf-inpage-viewer .pdf-inpage-status.is-error{background:#ffd89a;color:#3b1f00;border-top-color:#8a5a00}
     .pdf-inpage-pages {
       box-sizing: border-box;
       flex: 0 0 auto;
@@ -988,7 +994,7 @@
   <div class="page">
     
     <header class="header has-hero" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/Killarney_-_St._Mary%27s_Cathedral_-_20170430213818.jpg/1280px-Killarney_-_St._Mary%27s_Cathedral_-_20170430213818.jpg');background-position:center 30%;">
-      <a class="back-link" href="../../dioceses/kerry/index.html" target="_blank" rel="noopener noreferrer">← Back to Kerry newsletters</a>
+      <a class="back-link" href="../../dioceses/kerry/index.html">← Back to Kerry newsletters</a>
       <p class="diocese-label">KERRY</p>
       <h1>Glenflesk Parish Bulletin</h1>
       <p class="hero-text">Mass times, notices and parish news from Glenflesk.</p>
@@ -1060,92 +1066,104 @@
 <p><a href="mailto:glenflesk@dioceseofkerry.ie" target="_blank" rel="noopener noreferrer">glenflesk@dioceseofkerry.ie</a> Phone: <a href="tel:+353647754008" style="color:#1d4ed8;font-weight:600;">064 7754008</a></p>
 <p>Mobile: <a href="tel:+353871081588" style="color:#1d4ed8;font-weight:600;">087 108 1588</a> .</p>
 <p>GBC Radio: 98.6fm for all Masses from Glenflesk Church.</p>
-<p>Masses: Saturday 12th to Sunday 20th December</p>
+<p>Masses: Saturday 19th to Sunday 27th Dec</p>
 <p>St. Agatha&#x27;s, Glenflesk:</p>
-<p>Saturday 12th</p>
-<p>6.00pm</p>
-<p>Breda Healy, Knockanes (Anni) &amp;</p>
-<p>deceased family members.</p>
-<p>Kitty &amp; Richie Moroney, Minish (Anni)</p>
 <p>Saturday 19th</p>
 <p>6.00pm</p>
 <p>Donal Murphy, Annaghmore (Anni)</p>
 <p>Julia &amp; Jerry MacGillicuddy, Clohane,</p>
 <p>Ironmills (Anni)</p>
-<p>Our Lady of the Wayside, Clonkeen:</p>
-<p>Sunday 13th</p>
+<p>Wednesday 23rd</p>
+<p>7.30pm</p>
+<p>Oliver Kelly, Artigallivan (1st Anni)</p>
+<p>Thursday 24th</p>
+<p>6.00pm</p>
+<p>CHRISTMAS EVE MASS -</p>
+<p>Audrey &amp; Dympna Favier (Anni)</p>
+<p>Friday 25th</p>
 <p>9.30am</p>
-<p>Deceased of the Gleeson family, Minish.</p>
+<p>CHRISTMAS DAY MASS -</p>
+<p>Johnny (The Rock) O&#x27;Brien (Anni)</p>
+<p>&amp; his parents Johnny &amp; Mary.</p>
+<p>Saturday 26th</p>
+<p>6.00pm</p>
+<p>Mass</p>
+<p>Our Lady of the Wayside, Clonkeen:</p>
 <p>Sunday 20th</p>
 <p>9.30am</p>
 <p>Fr. Kevin McNamara (Anni)</p>
+<p>Thursday 24th</p>
+<p>9.00pm</p>
+<p>CHRISTMAS EVE MASS</p>
+<p>Sunday 27th</p>
+<p>9.30am</p>
+<p>Mass</p>
 <p>Sacred Heart, Barraduff:</p>
-<p>Sunday 13th</p>
-<p>11.00am</p>
-<p>Kathleen Bartlett, Upper Barraduff (Anni)</p>
-<p>Eileen Coffey, Ardaneanig (Anni)</p>
-<p>Shane &amp; John Dennehy, Bealnadeega &amp;</p>
-<p>Millstreet (Anni)</p>
-<p>Thursday 17th</p>
-<p>7.30pm</p>
-<p>Sheila Warren, Annaghmore, Headford.</p>
 <p>Sunday 20th</p>
 <p>11.00am</p>
 <p>Richard &amp; Lizzie Murphy &amp; their sons</p>
 <p>Patrick &amp; Tadhg, Barraduff Village.</p>
-<p>PRIEST ON DUTY THIS WEEKEND: Fr. Jim Lenihan <a href="tel:+353871081588" style="color:#1d4ed8;font-weight:600;">087 1081588</a></p>
+<p>Thursday 24th</p>
+<p>3.30pm</p>
+<p>CHRISTMAS EVE CHILDREN&#x27;S MASS</p>
+<p>Friday 25th</p>
+<p>11.00am</p>
+<p>CHRISTMAS DAY MASS</p>
+<p>Sunday 27th</p>
+<p>11.00am</p>
+<p>Michael &amp; Nora Moynihan, Headford (Anni)</p>
+<p>Michael Culloty, Annaghmore &amp; deceased</p>
+<p>family members.</p>
+<p>PRIEST ON DUTY THIS WEEKEND: Fr. Joe Begley <a href="tel:+353871081588" style="color:#1d4ed8;font-weight:600;">087 1081588</a></p>
 <p>PRIEST ON DUTY WEEKDAYS: Monday Fr. Pat O'Donnell <a href="tel:+353876501998" style="color:#1d4ed8;font-weight:600;">087 6501998</a></p>
 <p>Tuesday to Friday Fr. Jim Lenihan <a href="tel:+353871081588" style="color:#1d4ed8;font-weight:600;">087 1081588</a></p>
 <p>NOTICES:</p>
 <p>ADORATION: Every Monday in the Sacred Heart Church from 10 am to 1 p.m.</p>
 <p>St. Agathas 2 p.m. to 5 p.m. and Our Lady of the Wayside 7 p.m. to 8 p.m.</p>
-<p>EUCHARISTIC ADORATION – BARRADUFF CHURCH: We are seeking adorers</p>
-<p>for Mondays from 11am to 12 noon – please consider giving just one hour a week to</p>
-<p>God in prayer before the Blessed Sacrament and discovering the wonderful peace,</p>
-<p>strength and spiritual blessings that flow from spending time in His presence; if</p>
-<p>interested, please contact the Parish Office.</p>
-<p>ST. VINCENT DE PAUL SOCIETY: Annual Christmas Church Gate Collection</p>
-<p>this weekend 12th/13th December. Thank you for your continuous support.</p>
+<p>PRIESTS CHRISMAS DUES: Fr. Jim would like to sincerely thank everybody for</p>
+<p>their generous contributions to his personal income. A collection will be taken up</p>
+<p>at the Christmas Eve &amp; Christmas Day Masses if you would like to contribute.</p>
+<p>PRAYERS &amp; SYMPATHY: To the families of Noel Healy, England &amp; Barraduff and</p>
+<p>Richard Furlong, Cashel, Co. Tipperary (brother to James Furlong, Knockanimirish)</p>
+<p>May Noel &amp; Richard rest in peace.</p>
 <p>CHOIR PRACTICE: There will be a choir practice in Clonkeen Church on</p>
 <p>Wednesday 23rd December at 3 pm for Christmas Eve mass in Clonkeen. All are</p>
 <p>very welcome. Please bring your instruments.</p>
-<p>A WEEKEND LIKE NO OTHER: Catholic Marriage Encounter Weekend</p>
-<p>St. Mary&#x27;s, Knock, Co. Mayo. Friday 9th to Sunday 11th April 2027. This</p>
-<p>residential weekend starts at 7.30pm on Friday and finishes at 4.30pm on Sunday.</p>
-<p>Open to all married couples. Online booking only at <a href="https://www.marriageencounter.ie" target="_blank" rel="noopener noreferrer">www.marriageencounter.ie</a></p>
+<p>CONFESSIONS: at 7.00pm in the Church of the Resurrection on Tuesday 22nd.</p>
+<h4 class="b-sub">PARISH OFFICE</h4>
+<p>The Parish Office will close on Tuesday 22nd December until</p>
+<p>Monday 11th January. Email <a href="mailto:glenflesk@dioceseofkerry.ie" target="_blank" rel="noopener noreferrer">glenflesk@dioceseofkerry.ie</a> for parish business.</p>
 <p>A NOTE FROM FR.</p>
-<p>I was reading recently writings from Monsignor Charles Pope who wrote</p>
-<p>beautifully about the theme of the third Sunday of Advent, called Gaudete</p>
-<p>Sunday or Rejoicing Sunday. He examines the Greek word “chairete,” meaning</p>
-<p>“rejoice,” and its relationship to “charis,” meaning “grace.” Christian joy is not</p>
-<p>something we manufacture by working ourselves into an emotional state. It is a</p>
-<p>gift of grace, arising from an awareness of God’s presence, goodness and love. He</p>
-<p>said it is possible, therefore, to experience sorrow and joy simultaneously. A</p>
-<p>person can be grieving, suffering or experiencing considerable difficulties and yet</p>
-<p>possess a deep spiritual peace. He went on and said the opposite is also true:</p>
-<p>someone can have wealth, success, good health and every material comfort and</p>
-<p>still experience profound unhappiness. And that is so true. Matthew Perry, who</p>
-<p>played Chandler in the hugely successful television series Friends, said the</p>
-<p>following: “I had the American dream, I got the great job, I was good at it. I</p>
-<p>bought a house. The house had a pool. It was the American dream. And I really,</p>
-<p>really liked it. Loved it for about six months. And then I walked into my house and</p>
-<p>went, ‘Ohman, this is not fixing this problem that I have. How is that possible?’</p>
-<p>He went on and said &quot;Jim Carrey said it perfectly a couple of years ago when he</p>
-<p>said, “I want everybody to get their dream, all their dreams come true, everybody,</p>
-<p>so that they could know that it’s not the answer.” You know, that message is very,</p>
-<p>very powerful because I thought it would fix everything. And, you know, it didn’t&quot;</p>
-<p>The Hebrew word emeth means truth,</p>
-<p>and the greatest truth is that God</p>
-<p>loves you. Scripture tells us that the</p>
-<p>truth will set us free. When we truly</p>
-<p>know God’s love, we are freed from</p>
-<p>the slavery of believing that finite</p>
-<p>things can fill the God-shaped hole in</p>
-<p>our hearts. When we have God, we</p>
-<p>have everything; we have peace, and</p>
-<p>from that peace flows true joy, for</p>
-<p>there can be no lasting joy without</p>
-<p>inner peace.</p>
+<p>Dear parishioners, we are currently distributing the boxes of envelopes to those</p>
+<p>in our Parish Envelope System. I wish to sincerely thank all who so generously</p>
+<p>support the Parish of Glenflesk, and personally, I’m truly grateful to all who</p>
+<p>contribute to my own yearly salary. Your loyalty and generosity are central to the</p>
+<p>life of our parish. I would also like to thank our Parish Secretary, Jackie, for her</p>
+<p>tremendous behind-the-scenes work, and our dedicated Parish Council for all they</p>
+<p>do, including delivering the boxes of envelopes to each home. It is hoped all boxes</p>
+<p>will be delivered before Christmas, ready for use in 2027. As outlined in the</p>
+<p>enclosed letter, the envelope system has many benefits, including allowing the</p>
+<p>parish to reclaim tax, bringing in approximately €10,000 annually. Anyone not</p>
+<p>currently receiving envelopes who would like to join the system is welcome to</p>
+<p>contact Jackie, who will gladly assist. Whether you contribute through envelopes</p>
+<p>or the weekly collection, thank you for your continued generosity and support.</p>
+<p>We are delighted to announce that Phase One of our Barradubh Church renovation</p>
+<p>project will commence immediately after Christmas, with the construction of our</p>
+<p>new parish facilities, incorporating a meeting room, parish office, sacristy and</p>
+<p>toilets. Please God, Phase Two, involving the re-roofing and renovation of the</p>
+<p>existing church, will go out to tender, with work hopefully commencing by this time</p>
+<p>next year. As you can appreciate, this will be a very costly undertaking. I</p>
+<p>encourage everyone to support our monthly renovation collection (White Envelope)</p>
+<p>and to help promote our Sponsor a Slate fundraiser, reaching out to the Glenflesk</p>
+<p>diaspora worldwide. Any financial support, however small, will be greatly</p>
+<p>appreciated. Finally, sincere thanks to our wonderful volunteers — sacristans,</p>
+<p>readers, ministers of the Eucharist, cleaners, choirs, counters, collectors,</p>
+<p>streamers, those who open and close our churches, and those who arrange flowers</p>
+<p>and set up our beautiful cribs. Thank you for your commitment and dedication to</p>
+<p>the parish and to me personally. I truly love being your priest and look forward to</p>
+<p>celebrating the birth of Jesus with you, the very reason we gather in unity and</p>
+<p>love in the first place. Wishing you and all your families a blessed Christmas and a</p>
+<p>peaceful New Year.</p>
 <p>Glenflesk</p></div>
       <div class="note-box">Note: The text version is made automatically from the PDF and may contain errors, so please check the original PDF.</div>
     </div>
@@ -1153,7 +1171,7 @@
     <section class="parish-section">
       <h2 class="section-heading">Other KERRY Parishes</h2>
       <input id="parish-filter" class="parish-filter" type="search" placeholder="Filter parishes..." aria-label="Filter parishes" />
-      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="abbeydorney"><a class="parish-link" href="abbeydorney.html" target="_blank" rel="noopener noreferrer">Abbeydorney</a></li><li class="parish-item" data-name="annascaul"><a class="parish-link" href="annascaul.html" target="_blank" rel="noopener noreferrer">Annascaul</a></li><li class="parish-item" data-name="ardfert"><a class="parish-link" href="ardfert.html" target="_blank" rel="noopener noreferrer">Ardfert</a></li><li class="parish-item" data-name="baile an fheirtearaigh"><a class="parish-link" href="baileanfheirtearaigh.html" target="_blank" rel="noopener noreferrer">Baile an Fheirtearaigh</a></li><li class="parish-item" data-name="ballydesmond"><a class="parish-link" href="ballydesmond.html" target="_blank" rel="noopener noreferrer">Ballydesmond</a></li><li class="parish-item" data-name="ballydonoghue"><a class="parish-link" href="ballydonoghue.html" target="_blank" rel="noopener noreferrer">Ballydonoghue</a></li><li class="parish-item" data-name="ballyheigue"><a class="parish-link" href="ballyheigue.html" target="_blank" rel="noopener noreferrer">Ballyheigue</a></li><li class="parish-item" data-name="beaufort"><a class="parish-link" href="beaufort.html" target="_blank" rel="noopener noreferrer">Beaufort</a></li><li class="parish-item" data-name="caherdaniel"><a class="parish-link" href="caherdaniel.html" target="_blank" rel="noopener noreferrer">Caherdaniel</a></li><li class="parish-item" data-name="cahersiveen"><a class="parish-link" href="cahersiveen.html" target="_blank" rel="noopener noreferrer">Cahersiveen</a></li><li class="parish-item" data-name="castleisland"><a class="parish-link" href="castleisland.html" target="_blank" rel="noopener noreferrer">Castleisland</a></li><li class="parish-item" data-name="castlemaine"><a class="parish-link" href="castlemaine.html" target="_blank" rel="noopener noreferrer">Castlemaine</a></li><li class="parish-item" data-name="castletownbere"><a class="parish-link" href="castletownbere.html" target="_blank" rel="noopener noreferrer">Castletownbere</a></li><li class="parish-item" data-name="causeway / ballyduff"><a class="parish-link" href="causeway.html" target="_blank" rel="noopener noreferrer">Causeway / Ballyduff</a></li><li class="parish-item" data-name="dingle"><a class="parish-link" href="dingle.html" target="_blank" rel="noopener noreferrer">Dingle</a></li><li class="parish-item" data-name="dromod/waterville"><a class="parish-link" href="dromod.html" target="_blank" rel="noopener noreferrer">Dromod/Waterville</a></li><li class="parish-item" data-name="dromtariffe"><a class="parish-link" href="dromtariffe.html" target="_blank" rel="noopener noreferrer">Dromtariffe</a></li><li class="parish-item" data-name="duagh"><a class="parish-link" href="duagh.html" target="_blank" rel="noopener noreferrer">Duagh</a></li><li class="parish-item" data-name="firies"><a class="parish-link" href="firies.html" target="_blank" rel="noopener noreferrer">Firies</a></li><li class="parish-item" data-name="glenbeigh"><a class="parish-link" href="glenbeigh.html" target="_blank" rel="noopener noreferrer">Glenbeigh</a></li><li class="parish-item" data-name="kenmare"><a class="parish-link" href="kenmare.html" target="_blank" rel="noopener noreferrer">Kenmare</a></li><li class="parish-item" data-name="kilcummin"><a class="parish-link" href="kilcummin.html" target="_blank" rel="noopener noreferrer">Kilcummin</a></li><li class="parish-item" data-name="kilgarvan"><a class="parish-link" href="kilgarvan.html" target="_blank" rel="noopener noreferrer">Kilgarvan</a></li><li class="parish-item" data-name="killeentierna"><a class="parish-link" href="killeentierna.html" target="_blank" rel="noopener noreferrer">Killeentierna</a></li><li class="parish-item" data-name="listowel"><a class="parish-link" href="listowel.html" target="_blank" rel="noopener noreferrer">Listowel</a></li><li class="parish-item" data-name="lixnaw"><a class="parish-link" href="lixnaw.html" target="_blank" rel="noopener noreferrer">Lixnaw</a></li><li class="parish-item" data-name="millstreet"><a class="parish-link" href="millstreet.html" target="_blank" rel="noopener noreferrer">Millstreet</a></li><li class="parish-item" data-name="milltown"><a class="parish-link" href="milltownkerry.html" target="_blank" rel="noopener noreferrer">Milltown</a></li><li class="parish-item" data-name="moyvane"><a class="parish-link" href="moyvane.html" target="_blank" rel="noopener noreferrer">Moyvane</a></li><li class="parish-item" data-name="our lady and st brendan&#x27;s"><a class="parish-link" href="traleestbrendans.html" target="_blank" rel="noopener noreferrer">Our Lady and St Brendan&#x27;s</a></li><li class="parish-item" data-name="rathmore"><a class="parish-link" href="rathmore.html" target="_blank" rel="noopener noreferrer">Rathmore</a></li><li class="parish-item" data-name="spa"><a class="parish-link" href="spakerry.html" target="_blank" rel="noopener noreferrer">Spa</a></li><li class="parish-item" data-name="st john&#x27;s"><a class="parish-link" href="stjohnskerry.html" target="_blank" rel="noopener noreferrer">St John&#x27;s</a></li><li class="parish-item" data-name="tarbert"><a class="parish-link" href="tarbert.html" target="_blank" rel="noopener noreferrer">Tarbert</a></li><li class="parish-item" data-name="tuosist"><a class="parish-link" href="tuosist.html" target="_blank" rel="noopener noreferrer">Tuosist</a></li><li class="parish-item" data-name="valentia"><a class="parish-link" href="valentia.html" target="_blank" rel="noopener noreferrer">Valentia</a></li></ul>
+      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="abbeydorney"><a class="parish-link" href="abbeydorney.html" target="_blank" rel="noopener noreferrer">Abbeydorney</a></li><li class="parish-item" data-name="annascaul"><a class="parish-link" href="annascaul.html" target="_blank" rel="noopener noreferrer">Annascaul</a></li><li class="parish-item" data-name="ardfert"><a class="parish-link" href="ardfert.html" target="_blank" rel="noopener noreferrer">Ardfert</a></li><li class="parish-item" data-name="baile an fheirtearaigh"><a class="parish-link" href="baileanfheirtearaigh.html" target="_blank" rel="noopener noreferrer">Baile an Fheirtearaigh</a></li><li class="parish-item" data-name="ballydesmond"><a class="parish-link" href="ballydesmond.html" target="_blank" rel="noopener noreferrer">Ballydesmond</a></li><li class="parish-item" data-name="ballyheigue"><a class="parish-link" href="ballyheigue.html" target="_blank" rel="noopener noreferrer">Ballyheigue</a></li><li class="parish-item" data-name="beaufort"><a class="parish-link" href="beaufort.html" target="_blank" rel="noopener noreferrer">Beaufort</a></li><li class="parish-item" data-name="boherbue"><a class="parish-link" href="boherbue.html" target="_blank" rel="noopener noreferrer">Boherbue</a></li><li class="parish-item" data-name="caherdaniel"><a class="parish-link" href="caherdaniel.html" target="_blank" rel="noopener noreferrer">Caherdaniel</a></li><li class="parish-item" data-name="cahersiveen"><a class="parish-link" href="cahersiveen.html" target="_blank" rel="noopener noreferrer">Cahersiveen</a></li><li class="parish-item" data-name="castlegregory"><a class="parish-link" href="castlegregory.html" target="_blank" rel="noopener noreferrer">Castlegregory</a></li><li class="parish-item" data-name="castleisland"><a class="parish-link" href="castleisland.html" target="_blank" rel="noopener noreferrer">Castleisland</a></li><li class="parish-item" data-name="castlemaine"><a class="parish-link" href="castlemaine.html" target="_blank" rel="noopener noreferrer">Castlemaine</a></li><li class="parish-item" data-name="castletownbere"><a class="parish-link" href="castletownbere.html" target="_blank" rel="noopener noreferrer">Castletownbere</a></li><li class="parish-item" data-name="causeway / ballyduff"><a class="parish-link" href="causeway.html" target="_blank" rel="noopener noreferrer">Causeway / Ballyduff</a></li><li class="parish-item" data-name="dingle"><a class="parish-link" href="dingle.html" target="_blank" rel="noopener noreferrer">Dingle</a></li><li class="parish-item" data-name="dromod/waterville"><a class="parish-link" href="dromod.html" target="_blank" rel="noopener noreferrer">Dromod/Waterville</a></li><li class="parish-item" data-name="dromtariffe"><a class="parish-link" href="dromtariffe.html" target="_blank" rel="noopener noreferrer">Dromtariffe</a></li><li class="parish-item" data-name="duagh"><a class="parish-link" href="duagh.html" target="_blank" rel="noopener noreferrer">Duagh</a></li><li class="parish-item" data-name="firies"><a class="parish-link" href="firies.html" target="_blank" rel="noopener noreferrer">Firies</a></li><li class="parish-item" data-name="kenmare"><a class="parish-link" href="kenmare.html" target="_blank" rel="noopener noreferrer">Kenmare</a></li><li class="parish-item" data-name="kilgarvan"><a class="parish-link" href="kilgarvan.html" target="_blank" rel="noopener noreferrer">Kilgarvan</a></li><li class="parish-item" data-name="killarney"><a class="parish-link" href="killarney.html" target="_blank" rel="noopener noreferrer">Killarney</a></li><li class="parish-item" data-name="killeentierna"><a class="parish-link" href="killeentierna.html" target="_blank" rel="noopener noreferrer">Killeentierna</a></li><li class="parish-item" data-name="killorglin"><a class="parish-link" href="killorglin.html" target="_blank" rel="noopener noreferrer">Killorglin</a></li><li class="parish-item" data-name="listowel"><a class="parish-link" href="listowel.html" target="_blank" rel="noopener noreferrer">Listowel</a></li><li class="parish-item" data-name="lixnaw"><a class="parish-link" href="lixnaw.html" target="_blank" rel="noopener noreferrer">Lixnaw</a></li><li class="parish-item" data-name="moyvane"><a class="parish-link" href="moyvane.html" target="_blank" rel="noopener noreferrer">Moyvane</a></li><li class="parish-item" data-name="our lady and st brendan&#x27;s"><a class="parish-link" href="traleestbrendans.html" target="_blank" rel="noopener noreferrer">Our Lady and St Brendan&#x27;s</a></li><li class="parish-item" data-name="rathmore"><a class="parish-link" href="rathmore.html" target="_blank" rel="noopener noreferrer">Rathmore</a></li><li class="parish-item" data-name="spa"><a class="parish-link" href="spakerry.html" target="_blank" rel="noopener noreferrer">Spa</a></li><li class="parish-item" data-name="tarbert"><a class="parish-link" href="tarbert.html" target="_blank" rel="noopener noreferrer">Tarbert</a></li><li class="parish-item" data-name="tuosist"><a class="parish-link" href="tuosist.html" target="_blank" rel="noopener noreferrer">Tuosist</a></li><li class="parish-item" data-name="valentia"><a class="parish-link" href="valentia.html" target="_blank" rel="noopener noreferrer">Valentia</a></li></ul>
     </section>
   </div>
   <footer class="pp-footer"><div class="footer-inner"><span>© 2026 Parish Press</span><a class="pp-credits-link" href="/credits/">Photo credits</a></div></footer>

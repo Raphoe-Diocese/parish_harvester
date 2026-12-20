@@ -227,9 +227,15 @@
       color: #fff;
       flex: 0 0 auto;
     }
-    .pdf-inpage-backup { display: flex; gap: 8px; flex-wrap: wrap; }
-    .pdf-inpage-backup a { color: #fff; font-weight: 700; font-size: 0.85rem; }
-    .pdf-inpage-status { padding: 10px 12px; background: #1f3d3c; color: #d8f0ee; font-size: 0.9rem; }
+    /* Open PDF (left) / Download (right) buttons; same rules as the
+       pp-pdf-toolbar-style block that pdf-inpage-viewer.js injects. */
+    .pdf-inpage-toolbar .pdf-inpage-backup{display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:8px;width:100%}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-width:44px;min-height:44px;padding:8px 18px;background:#166678;color:#fff;border:2px solid #fff;border-radius:8px;font-weight:700;font-size:1rem;line-height:1.2;text-decoration:none;white-space:nowrap;cursor:pointer}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab:hover,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download:hover{background:#fff;color:#166678}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab:focus-visible,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download:focus-visible{outline:3px solid #ffd89a;outline-offset:2px}
+    .pdf-inpage-status { padding: 10px 12px; background: #166678; color: #fff; font-size: 0.9rem; }
+    html body .pdf-inpage-viewer .pdf-inpage-status{background:#166678;color:#fff;border-top:1px solid rgba(255,255,255,.2)}
+    html body .pdf-inpage-viewer .pdf-inpage-status.is-error{background:#ffd89a;color:#3b1f00;border-top-color:#8a5a00}
     .pdf-inpage-pages {
       box-sizing: border-box;
       flex: 0 0 auto;
@@ -988,7 +994,7 @@
   <div class="page">
     
     <header class="header has-hero" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Cathedral_of_St._Mary_and_St._Anne%2C_Cork.jpg/1280px-Cathedral_of_St._Mary_and_St._Anne%2C_Cork.jpg');background-position:center 35%;">
-      <a class="back-link" href="../../dioceses/cork_and_ross/index.html" target="_blank" rel="noopener noreferrer">← Back to Cork and Ross newsletters</a>
+      <a class="back-link" href="../../dioceses/cork_and_ross/index.html">← Back to Cork and Ross newsletters</a>
       <p class="diocese-label">CORK AND ROSS</p>
       <h1>Ballinhassig Parish Bulletin</h1>
       <p class="hero-text">Mass times, notices and parish news from Ballinhassig.</p>
@@ -1053,9 +1059,7 @@
       <div id="ocr-panel"><header class="ocr-parish-masthead" id="ocr-parish-ballinhassig" data-parish-name="Ballinhassig"><h2 class="ocr-parish-name">Ballinhassig</h2></header>
 <p class="page-label">Page 1</p>
 <h3 class="b-head">Anniversaries</h3>
-<p>Tom O’Donoghue, Coolatooder.</p>
-<p>Danny Forde, Ballyhooleen.</p>
-<p>Michael Doody, Ballygarvan &amp; Mahon.</p>
+<p>Donal O’Halloran, Templemartin.</p>
 <p>Notices for inclusion should be received not later than 2.00pm on Wednesday</p>
 <p>by Mary O’Halloran (<a href="tel:+353214885062" style="color:#1d4ed8;font-weight:600;">021 4885 062</a>, <a href="tel:+353863183645" style="color:#1d4ed8;font-weight:600;">086 3183 645</a>)</p>
 <p>PAN Centre/Parish Office (phone <a href="tel:+353214885062" style="color:#1d4ed8;font-weight:600;">021 4885 062</a>)</p>
@@ -1064,93 +1068,89 @@
 <p>Parish Priest:- Fr. Sean Crowley <a href="tel:+353861651219" style="color:#1d4ed8;font-weight:600;">086 1651 219</a></p>
 <p>:</p>
 <p>2026 Ballinhassig Parish Newsletter</p>
-<p>Saturday 12th:- Vigil</p>
+<p>Saturday 19th:- Vigil</p>
 <p>Ballyheada 7.00pm</p>
 <p>Mass Intentions:-</p>
-<p>TJ Reardon, Ballinaboy.</p>
-<p>Nora Keogh, Rigsdale.</p>
-<p>Sunday 13th:-</p>
-<p>Ballygarvan 10.00am</p>
-<p>Mass Intentions:-</p>
-<p>Joan Moynihan, Ballygarvan Upper.</p>
-<p>Phyllis O’Sullivan, Ballygarvan Upper.</p>
-<p>Thomas O’Sullivan, Ballygarvan Upper.</p>
-<p>O’Donovan Family, Nohoval.</p>
-<p>Doody Family, Ballygarvan.</p>
-<p>Elizabeth Mulcahy, Adamstown.</p>
-<p>Paddy &amp; Jmaes Forde, Tulligmore.</p>
-<p>Goggins Hill 11.30am</p>
-<p>Mass Intentions:- Missa Pro Populo</p>
-<p>Jerry O’Mahony, Limerick.</p>
-<h3 class="b-head">MASS Times</h3>
-<p>Next Week:-</p>
-<p>Tuesday 15th:-</p>
-<p>Ballygarvan 9.30am</p>
-<p>Wednesday 16th:-</p>
-<p>Goggins Hill 9.30am</p>
-<p>Thursday 17th:-</p>
-<p>Ballyheada 9.30am</p>
-<p>Friday 18th:</p>
-<p>Ballygarvan 9.30am</p>
-<p>Adoration:- after 9.30am Mass.</p>
-<p>Saturday 19th:- Vigil</p>
-<p>Ballyheada:- 7.00pm</p>
-<p>Confession before Mass.</p>
+<p>Helen Fehily, Tulligbeg.</p>
+<p>Mary O’Sullivan, Mallow.</p>
+<p>Timothy, Mary &amp; Kathleen</p>
+<p>O’Reilly, Clougheenduane.</p>
+<p>Niall Thomkins, Cork.</p>
+<p>James &amp; Nellie Byrne, Athy.</p>
+<p>Batt &amp; Kitty Foley, Ballynaloughy.</p>
+<p>John Francis, Mary &amp; Jude Hurley, Cork</p>
+<p>Killian, Imelda &amp; Margo Hurley, Cork.</p>
 <p>Sunday 20th:-</p>
 <p>Ballygarvan 10.00am</p>
+<p>Mass Intentions:-</p>
+<p>Billy, Elizabeth &amp; Hannie Cronin,</p>
+<p>Ballinphellic.</p>
 <p>Goggins Hill 11.30am</p>
-<p>Confession after Sunday Mass.</p>
-<p>Confession after week day Mass on</p>
-<p>request.</p>
-<p>Christmas Offering Envelopes</p>
-<p>Christmas Offering Envelopes are</p>
-<p>available in the three churches and</p>
-<p>from Parish Office <a href="tel:+353214885062" style="color:#1d4ed8;font-weight:600;">021 4885 062</a>.</p>
-<p>Christmas Mass Cards</p>
-<p>All Mass cards including Christmas</p>
-<p>Mass Bouquets available in the PAN</p>
-<p>Centre (Parish Office).</p>
-<p>Contact Mary <a href="tel:+353214885062" style="color:#1d4ed8;font-weight:600;">021 4885 062</a>.</p>
+<p>Mass Intentions:- Missa Pro Populo</p>
+<p>Jimmy &amp; Cedie Butler, Barrett’s Hill.</p>
+<p>Dave McCurtin, Jacobs Island &amp; Fermoy</p>
+<h3 class="b-head">MASS Times</h3>
+<p>Next Week:-</p>
+<p>Tuesday 22nd:-</p>
+<p>Ballygarvan 9.30am</p>
+<p>Wednesday 23rd:-</p>
+<p>Goggins Hill 9.30am</p>
+<p>Saturday 26th:-St. Stephen’s Day</p>
+<p>Ballygarvan:- 11.00am</p>
+<p>Ballyheada:- Vigil 7.00pm</p>
+<p>Confession before Mass.</p>
+<p>Sunday 27th:-</p>
+<p>Ballygarvan 10.00am</p>
+<p>Goggins Hill 11.30am</p>
+<p>Confession after Sunday Mass and</p>
+<p>after week day Mass on request.</p>
 <p>We Remember</p>
-<p>Patrick (Paddy) O’Donovan, Bandon</p>
-<p>&amp; Coolatooder.</p>
-<p>Marie Lynass (née Tattan) Youghal.</p>
-<p>Pat McKenna, Tralee &amp; Bandon.</p>
-<p>Edward (Eddie) Jagoe Nohoval who</p>
-<p>died recently.</p>
-<p>We pray for their families</p>
+<p>Seán Collins, Innishannon &amp;</p>
+<p>Castlefreke who died recently.</p>
+<p>We pray for his family</p>
 <p>neighbours and friends.</p>
-<p>In death life is changed not ended.</p>
+<p>Thursday 24th:- Christmas Eve</p>
+<p>Ballyheada 9.30am</p>
+<p>Confession:-</p>
+<p>Ballygarvan 12noon to 1.00pm</p>
+<p>Goggins Hill 4.00pm</p>
+<p>Ballygarvan 5.30pm</p>
+<p>Ballyheada 7.00pm</p>
+<p>Friday 25th:- Christmas Day</p>
+<p>Ballygarvan 10.00am</p>
+<p>Goggins Hill 11.30am</p>
+<p>Christmas Mass Cards</p>
+<p>Christmas Mass Bouquets available in</p>
+<p>the PAN Centre <a href="tel:+353214885062" style="color:#1d4ed8;font-weight:600;">021 4885 062</a>.</p>
 <p>Ballinhassig Parish</p>
 <p>Newsletter</p>
 <p>for Ballygarvan, Ballyheada and Goggins Hill</p>
-<p>Vol. 35 No. 14 Sunday: December 13th, 2026 (Third Sunday of Advent)</p>
-<p>Christmas Greetings</p>
-<p>At Christmas time our hearts reach out to friends we think of dearly</p>
-<p>and checking through our friendship lists, as all of us do yearly</p>
-<p>we stop awhile to reminiscence and pleasantly review</p>
-<p>special talks, happy times and things we used to do.</p>
-<p>And though we have been too busy to keep in touch all year</p>
-<p>we send a Christmas greeting at this season of good cheer.</p>
-<p>So Christmas is a lovely link between old years and new</p>
-<p>that keeps the bond of friendship unbroken and true.</p>
-<p>(adapted from a poem by Helen Steiner Rice)</p>
+<p>Vol. 35 No. 15 Sunday: December 20th, 2026 (Fourth Sunday of Advent)</p>
+<p>My First Christmas in Heaven</p>
+<p>I see the countless christmas trees around the world below,</p>
+<p>with tiny lights like heaven’s stars, reflecting on the snow.</p>
+<p>The sight is so spectacular, please wipe away the tear,</p>
+<p>for I am spending christmas with Jesus Christ this year.</p>
+<p>I hear the many christmas songs that people hold so dear,</p>
+<p>but the sound of music can’t compare with the christmas choir here.</p>
+<p>I have no words to tell you, the joy their voices bring,</p>
+<p>for it is beyond description to hear the angels sing.</p>
+<p>I know how much you miss me, I see the pain inside your</p>
+<p>heart, but I am not so far away, we really aren’t apart.</p>
+<p>So be happy for me dear ones, you know I hold you dear,</p>
+<p>and be glad I am spending christmas with Jesus Christ this year.</p>
+<p>I send you each a special gift, from my heavenly home above,</p>
+<p>I send you each a memory of my undying love.</p>
+<p>After all, love is the gift, more precious than pure gold,</p>
+<p>it was always most important in the stories Jesus told.</p>
+<p>Please love and keep each other, as my father said to do,</p>
+<p>for I can’t count the love or blessings he has for each of you.</p>
+<p>So have a merry christmas and wipe away the tear,</p>
+<p>remember, I am spending christmas with Jesus Christ this year.</p>
+<p>(author unknown)</p>
+<p>.”</p>
 <p>Mary O’H</p>
 <p>submits….</p>
-<p>Gifts at Christmas</p>
-<p>There are gifts to buy</p>
-<p>and gifts to make</p>
-<p>but there are other gifts</p>
-<p>worth while.</p>
-<p>Being helpful</p>
-<p>being kind</p>
-<p>and ready with a smile.</p>
-<p>Being friendly</p>
-<p>doing things to please</p>
-<p>I’ve made up my mind</p>
-<p>at Christmas time this year</p>
-<p>I’m giving some of these.</p>
-<p>Merry Christmas Everyone….</p>
 <p>Ballinhassig</p>
 <hr>
 <p class="page-label">Page 2</p>
@@ -1178,89 +1178,97 @@
 <p>Wednesday January 6th:- Ballygarvan 10.00am, Goggins Hill 11.30am</p>
 <p>Thursday January 7th:- Ballyheada 9.30am</p>
 <p>Friday January 8th:- Ballygarvan 9.30am</p>
-<p>Prayer for Advent</p>
-<p>Week 3:- Joy (Gaudete Sunday)</p>
-<p>The four candles of the advent wreath</p>
-<p>symbolise, Hope, Peace, Joy and Love.</p>
-<p>This week as we light the</p>
-<p>third candle of the</p>
-<p>Advent wreath, (Pink/Rose)</p>
-<p>Lord, grant us Joy.</p>
-<p>May the Advent candlelight shine like our</p>
-<p>commitment to one another, that we can</p>
-<p>find wisdom and strength in reaching out</p>
-<p>praying for joy for one another and for</p>
-<p>those throughout the world especially in</p>
-<p>countries of war and unrest.</p>
-<p>God gives us the Gift of</p>
-<p>Joy when we turn to him</p>
-<p>working together in faith.</p>
-<p>Thanks - Flower Collection</p>
-<p>Sincere thanks to all who contributed to the</p>
-<p>recent collection for Church Flowers in our</p>
-<p>three churches. Your continued support and</p>
-<p>generosity is much appreciated.</p>
-<p>Ballygarvan Camogie Club Annual</p>
-<p>Bazaar this Sunday December 13th at 2pm</p>
-<p>in Ballygarvan School. Hampers, santa ….</p>
-<p>St. Vincent de Paul</p>
-<p>Christmas Church Gate</p>
-<p>collection this week end</p>
-<p>December 12th/13th.</p>
-<p>Bambinelli Sunday</p>
-<p>Bambinelli Sunday is the 3rd Sunday</p>
-<p>of Advent. We invite families to bring</p>
-<p>the figure of the Christ child they will</p>
-<p>use in their family CRIBS THIS YEAR</p>
-<p>TO BE BLESSED AT MASS this</p>
-<p>week end of December 12th/13th.</p>
-<p>Take it home and wrap</p>
-<p>it, place under the</p>
-<p>Christmas tree ready to</p>
-<p>be the first gift opened</p>
-<p>on Christmas morning</p>
-<p>and then placed in the crib.</p>
-<p>Church Cleaning</p>
-<p>You are invited to help with church</p>
-<p>cleaning for Christmas:-</p>
-<p>Ballyheada Church on Thursday</p>
-<p>December 17th following 9.30am</p>
-<p>Mass. Don’t assume someone else is</p>
-<p>doing it, be the someone!</p>
-<p>One hour of your time appreciated.</p>
-<p>All welcome</p>
-<p>Church Choir Practice</p>
-<p>Ballyheada:- Monday 14th at 8.00pm</p>
-<p>Thursday 17th at 8.15pm</p>
-<p>Ballygarvan:-Monday 14th at 7.30pm</p>
-<p>Goggins Hill:- Sunday at 11.00am</p>
-<p>All welcome singers or musicians.</p>
-<p>Christmas Photography</p>
-<p>Miles Byrd, Ballinhassig, available for</p>
-<p>Christmas family photos and pet portraits in</p>
-<p>exchange for donations to charity.</p>
-<p>Further details and booking <a href="tel:+353892059079" style="color:#1d4ed8;font-weight:600;">089 2059 079</a>.</p>
-<p>Weekly Church Envelope Boxes</p>
-<p>If you used the boxed weekly envelopes in</p>
-<p>2026 and had number 151 or higher,</p>
-<p>please contact the PAN Centre/Parish Office</p>
-<p>at <a href="tel:+353214885062" style="color:#1d4ed8;font-weight:600;">021 4885 062</a> to ensure you receive the</p>
-<p>same number for 2027.</p>
-<p>Thanks for your continued support.</p>
+<p>Thank You - Parishioners</p>
+<p>Sincere thanks to all parishioners for your</p>
+<p>continued financial and voluntary support</p>
+<p>throughout the year. Thanks to all those</p>
+<p>involved in direct Church Ministries:-</p>
+<p>Ministers of Word &amp; Eucharist; Choirs;</p>
+<p>Flower Groups; Church and Graveyard</p>
+<p>Maintenance/Cleaning; Sacristans;</p>
+<p>Funeral Ministry Team; Parish Council;</p>
+<h3 class="b-head">Parish Finance</h3>
+<p>Committee; Collectors/</p>
+<p>Counters and other groups and individuals</p>
+<p>who help in any way with church and</p>
+<p>community work throughout the</p>
+<p>parish. We have many who work</p>
+<p>quietly in the background. Your</p>
+<p>continued generosity of work and</p>
+<p>time on a voluntary basis is much appreciated</p>
+<p>Christmas Offering Envelopes</p>
+<p>Christmas Offering Envelopes are</p>
+<p>available in the three churches and</p>
+<p>from the Parish Office <a href="tel:+353214885062" style="color:#1d4ed8;font-weight:600;">021 4885 062</a>.</p>
+<p>Thanks - Shoe Box 2026</p>
+<p>Sincere thanks to all the children and adults</p>
+<p>who took part in Team Hope Shoe Box</p>
+<p>Appeal 2026. Special thanks to the children</p>
+<p>of Ballygarvan, Ballyheada &amp; Goggins Hill</p>
+<p>national schools. We had a huge collection</p>
+<p>again this year and seven hundred and</p>
+<p>fifty three boxes are on their way to parts</p>
+<p>of Eastern Europe and Africa for distribu-</p>
+<p>tion to children who otherwise would not</p>
+<p>receive a gift of any kind this christmas.</p>
+<p>Your continued support appreciated.</p>
+<p>Parish Calendars 2025</p>
+<p>Calendars for 2025 will be available</p>
+<p>in the three churches and usual outlets</p>
+<p>from next week end.</p>
+<p>Blessing Christmas Trees</p>
+<p>On Tuesday December 22nd</p>
+<p>Fr. Sean will give a Blessing and</p>
+<p>Prayers at the Christmas Tree in</p>
+<p>Fivemile Bridge at 5.00pm</p>
+<p>and the tree in Ballygarvan</p>
+<p>Village at 5.20pm.</p>
+<p>All welcome.</p>
+<p>Votive Lights</p>
+<p>Thanks to all who continue to donate so</p>
+<p>generously to the votive lights shrines in our</p>
+<p>three churches.</p>
+<p>Your generosity is much appreciated.</p>
+<p>Parish Calendars 2027</p>
+<p>Parish Calendars for 2027 will be</p>
+<p>available in the three churches and</p>
+<p>usual outlets this week end.</p>
 <p>Kinsale Parish Christmas Masses</p>
 <p>Christmas Eve:-</p>
 <p>Parish Church 6.30pm</p>
 <p>Friary Church 9.00pm</p>
 <p>Christmas Day:-</p>
 <p>Parish Church 10.00am &amp; 12noon</p>
-<p>Friary Church 8.30am &amp; 11.00am</p></div>
+<p>Friary Church 8.30am &amp; 11.00am</p>
+<p>Christmas Wishes</p>
+<p>Councillor Ben Dalton</p>
+<p>O’Sullivan wish all parishioners and</p>
+<p>their families a Happy Christmas &amp;</p>
+<p>New Year in 2027. Thanks again for</p>
+<p>your support throughout 2026.</p>
+<p>Christmas Wishes</p>
+<p>Daybreak Ballygarvan Village &amp;</p>
+<p>Gala, Ballinhassig wish all</p>
+<p>their customers and staff a</p>
+<p>Happy Christmas &amp; New</p>
+<p>Year in 2027 &amp; sincerely thank all</p>
+<p>those who supported them once again</p>
+<p>throughout 2026….</p>
+<p>Thank You</p>
+<p>Ballygarvan Community Association</p>
+<p>sincerely thank all who attended and</p>
+<p>supported their recent</p>
+<p>Christmas Market and their</p>
+<p>activities throughout 2026.</p>
+<p>Wishing you all a Happy</p>
+<p>Christmas &amp; New Year in 2027.</p></div>
       <div class="note-box">Note: The text version is made automatically from the PDF and may contain errors, so please check the original PDF.</div>
     </div>
 
     <section class="parish-section">
       <h2 class="section-heading">Other CORK AND ROSS Parishes</h2>
       <input id="parish-filter" class="parish-filter" type="search" placeholder="Filter parishes..." aria-label="Filter parishes" />
-      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="aughadown"><a class="parish-link" href="aughadown.html" target="_blank" rel="noopener noreferrer">Aughadown</a></li><li class="parish-item" data-name="ballincollig"><a class="parish-link" href="ballincollig.html" target="_blank" rel="noopener noreferrer">Ballincollig</a></li><li class="parish-item" data-name="ballineaspaig"><a class="parish-link" href="ballineaspaig.html" target="_blank" rel="noopener noreferrer">Ballineaspaig</a></li><li class="parish-item" data-name="ballinlough"><a class="parish-link" href="ballinlough.html" target="_blank" rel="noopener noreferrer">Ballinlough</a></li><li class="parish-item" data-name="ballinora"><a class="parish-link" href="ballinora.html" target="_blank" rel="noopener noreferrer">Ballinora</a></li><li class="parish-item" data-name="bantry"><a class="parish-link" href="bantry.html" target="_blank" rel="noopener noreferrer">Bantry</a></li><li class="parish-item" data-name="blackrock"><a class="parish-link" href="blackrock.html" target="_blank" rel="noopener noreferrer">Blackrock</a></li><li class="parish-item" data-name="blackrock road"><a class="parish-link" href="blackrockroad.html" target="_blank" rel="noopener noreferrer">Blackrock Road</a></li><li class="parish-item" data-name="carraig na bhfear"><a class="parish-link" href="carraignabhfear.html" target="_blank" rel="noopener noreferrer">Carraig na bhFear</a></li><li class="parish-item" data-name="carrigaline"><a class="parish-link" href="carrigaline.html" target="_blank" rel="noopener noreferrer">Carrigaline</a></li><li class="parish-item" data-name="curraheen road"><a class="parish-link" href="curraheenroad.html" target="_blank" rel="noopener noreferrer">Curraheen Road</a></li><li class="parish-item" data-name="douglas &amp; rochestown"><a class="parish-link" href="douglasrochestown.html" target="_blank" rel="noopener noreferrer">Douglas &amp; Rochestown</a></li><li class="parish-item" data-name="enniskeane &amp; desertserges"><a class="parish-link" href="enniskeanedesertserges.html" target="_blank" rel="noopener noreferrer">Enniskeane &amp; Desertserges</a></li><li class="parish-item" data-name="glanmire"><a class="parish-link" href="glanmire.html" target="_blank" rel="noopener noreferrer">Glanmire</a></li><li class="parish-item" data-name="glounthaune"><a class="parish-link" href="glounthaune.html" target="_blank" rel="noopener noreferrer">Glounthaune</a></li><li class="parish-item" data-name="gurranabraher"><a class="parish-link" href="gurranabraher.html" target="_blank" rel="noopener noreferrer">Gurranabraher</a></li><li class="parish-item" data-name="kilbrittain"><a class="parish-link" href="kilbrittain.html" target="_blank" rel="noopener noreferrer">Kilbrittain</a></li><li class="parish-item" data-name="kilmacabea"><a class="parish-link" href="kilmacabea.html" target="_blank" rel="noopener noreferrer">Kilmacabea</a></li><li class="parish-item" data-name="kilmichael"><a class="parish-link" href="kilmichael.html" target="_blank" rel="noopener noreferrer">Kilmichael</a></li><li class="parish-item" data-name="kilmurry"><a class="parish-link" href="kilmurry.html" target="_blank" rel="noopener noreferrer">Kilmurry</a></li><li class="parish-item" data-name="passage west"><a class="parish-link" href="passagewest.html" target="_blank" rel="noopener noreferrer">Passage West</a></li><li class="parish-item" data-name="tracton abbey"><a class="parish-link" href="tractonabbey.html" target="_blank" rel="noopener noreferrer">Tracton Abbey</a></li><li class="parish-item" data-name="turner&#x27;s cross"><a class="parish-link" href="turnerscross.html" target="_blank" rel="noopener noreferrer">Turner&#x27;s Cross</a></li><li class="parish-item" data-name="upper mayfield"><a class="parish-link" href="uppermayfield.html" target="_blank" rel="noopener noreferrer">Upper Mayfield</a></li><li class="parish-item" data-name="watergrasshill &amp; glenville"><a class="parish-link" href="watergrasshillglenville.html" target="_blank" rel="noopener noreferrer">Watergrasshill &amp; Glenville</a></li><li class="parish-item" data-name="wilton"><a class="parish-link" href="wilton.html" target="_blank" rel="noopener noreferrer">Wilton</a></li></ul>
+      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="aughadown"><a class="parish-link" href="aughadown.html" target="_blank" rel="noopener noreferrer">Aughadown</a></li><li class="parish-item" data-name="ballincollig"><a class="parish-link" href="ballincollig.html" target="_blank" rel="noopener noreferrer">Ballincollig</a></li><li class="parish-item" data-name="ballineaspaig"><a class="parish-link" href="ballineaspaig.html" target="_blank" rel="noopener noreferrer">Ballineaspaig</a></li><li class="parish-item" data-name="ballinlough"><a class="parish-link" href="ballinlough.html" target="_blank" rel="noopener noreferrer">Ballinlough</a></li><li class="parish-item" data-name="ballinora"><a class="parish-link" href="ballinora.html" target="_blank" rel="noopener noreferrer">Ballinora</a></li><li class="parish-item" data-name="bantry"><a class="parish-link" href="bantry.html" target="_blank" rel="noopener noreferrer">Bantry</a></li><li class="parish-item" data-name="blackrock"><a class="parish-link" href="blackrock.html" target="_blank" rel="noopener noreferrer">Blackrock</a></li><li class="parish-item" data-name="blackrock road"><a class="parish-link" href="blackrockroad.html" target="_blank" rel="noopener noreferrer">Blackrock Road</a></li><li class="parish-item" data-name="castlehaven &amp; myross"><a class="parish-link" href="castlehavenmyross.html" target="_blank" rel="noopener noreferrer">Castlehaven &amp; Myross</a></li><li class="parish-item" data-name="curraheen road"><a class="parish-link" href="curraheenroad.html" target="_blank" rel="noopener noreferrer">Curraheen Road</a></li><li class="parish-item" data-name="glanmire"><a class="parish-link" href="glanmire.html" target="_blank" rel="noopener noreferrer">Glanmire</a></li><li class="parish-item" data-name="gurranabraher"><a class="parish-link" href="gurranabraher.html" target="_blank" rel="noopener noreferrer">Gurranabraher</a></li><li class="parish-item" data-name="kilbrittain"><a class="parish-link" href="kilbrittain.html" target="_blank" rel="noopener noreferrer">Kilbrittain</a></li><li class="parish-item" data-name="kilmurry"><a class="parish-link" href="kilmurry.html" target="_blank" rel="noopener noreferrer">Kilmurry</a></li><li class="parish-item" data-name="kinsale"><a class="parish-link" href="kinsale.html" target="_blank" rel="noopener noreferrer">Kinsale</a></li><li class="parish-item" data-name="ovens &amp; farran"><a class="parish-link" href="ovensfarran.html" target="_blank" rel="noopener noreferrer">Ovens &amp; Farran</a></li><li class="parish-item" data-name="turner&#x27;s cross"><a class="parish-link" href="turnerscross.html" target="_blank" rel="noopener noreferrer">Turner&#x27;s Cross</a></li><li class="parish-item" data-name="upper mayfield"><a class="parish-link" href="uppermayfield.html" target="_blank" rel="noopener noreferrer">Upper Mayfield</a></li><li class="parish-item" data-name="wilton"><a class="parish-link" href="wilton.html" target="_blank" rel="noopener noreferrer">Wilton</a></li></ul>
     </section>
   </div>
   <footer class="pp-footer"><div class="footer-inner"><span>© 2026 Parish Press</span><a class="pp-credits-link" href="/credits/">Photo credits</a></div></footer>

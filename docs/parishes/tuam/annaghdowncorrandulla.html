@@ -227,9 +227,15 @@
       color: #fff;
       flex: 0 0 auto;
     }
-    .pdf-inpage-backup { display: flex; gap: 8px; flex-wrap: wrap; }
-    .pdf-inpage-backup a { color: #fff; font-weight: 700; font-size: 0.85rem; }
-    .pdf-inpage-status { padding: 10px 12px; background: #1f3d3c; color: #d8f0ee; font-size: 0.9rem; }
+    /* Open PDF (left) / Download (right) buttons; same rules as the
+       pp-pdf-toolbar-style block that pdf-inpage-viewer.js injects. */
+    .pdf-inpage-toolbar .pdf-inpage-backup{display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:8px;width:100%}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-width:44px;min-height:44px;padding:8px 18px;background:#166678;color:#fff;border:2px solid #fff;border-radius:8px;font-weight:700;font-size:1rem;line-height:1.2;text-decoration:none;white-space:nowrap;cursor:pointer}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab:hover,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download:hover{background:#fff;color:#166678}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab:focus-visible,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download:focus-visible{outline:3px solid #ffd89a;outline-offset:2px}
+    .pdf-inpage-status { padding: 10px 12px; background: #166678; color: #fff; font-size: 0.9rem; }
+    html body .pdf-inpage-viewer .pdf-inpage-status{background:#166678;color:#fff;border-top:1px solid rgba(255,255,255,.2)}
+    html body .pdf-inpage-viewer .pdf-inpage-status.is-error{background:#ffd89a;color:#3b1f00;border-top-color:#8a5a00}
     .pdf-inpage-pages {
       box-sizing: border-box;
       flex: 0 0 auto;
@@ -988,7 +994,7 @@
   <div class="page">
     
     <header class="header has-hero" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/Tuam_Cathedral_of_the_Assumption_2009_09_14.jpg/1280px-Tuam_Cathedral_of_the_Assumption_2009_09_14.jpg');background-position:center 30%;">
-      <a class="back-link" href="../../dioceses/tuam/index.html" target="_blank" rel="noopener noreferrer">← Back to Tuam Archdiocese newsletters</a>
+      <a class="back-link" href="../../dioceses/tuam/index.html">← Back to Tuam Archdiocese newsletters</a>
       <p class="diocese-label">TUAM ARCHDIOCESE</p>
       <h1>Annaghdown/Corrandulla Parish Bulletin</h1>
       <p class="hero-text">Mass times, notices and parish news from Annaghdown/Corrandulla.</p>
@@ -1060,22 +1066,20 @@
 <p>E-Mail address for notices - <a href="mailto:brendanannaghdown@gmail.com" target="_blank" rel="noopener noreferrer">brendanannaghdown@gmail.com</a></p>
 <p>Webcam: Churchtv.ie/Annaghdown</p>
 <p>Defribrillator; Annaghdown National School. Eircode H91 C963</p>
-<p>Mass Intentions from: 13th – 20th December 2026</p>
-<p>Sun 13th 10am Grow in Love Mass for First Holy</p>
-<p>Communion Children.</p>
-<p>Noel Murphy Annaghdown, Months Mind.</p>
-<p>Brendan Forde, Annagh West, 1st Anniversary.</p>
-<p>Peter Newell, Barranny.</p>
-<p>John &amp; Brigid Newell, Barranny.</p>
-<p>Michael &amp; Freda (Newell) Keary, Mountbellew.</p>
-<p>Special Intention.</p>
-<p>Frank &amp; Josie Daly.</p>
+<p>Mass Intentions from: 20th – 27th December 2026</p>
 <p>Sun 20th 10am Paddy Delaney, Cutteenty.</p>
 <p>Richard &amp; Eileen Fahy, Lisheenoran &amp; all</p>
-<p>deceased of the Fahy family.</p>
+<p>deceased of the Fahy family, also deceased</p>
+<p>members of the Foley Family.</p>
 <p>Seamus Hession, Rinnaharney.</p>
 <p>Tommie, Mary &amp; James Cahill – Lisheenoran.</p>
 <p>Special Day of Worship in Annaghdown Church.</p>
+<p>Exposition In Annaghdown Church this Sunday after 10am Mass.</p>
+<p>Penitential Service at 3 pm and concluding with Benediction.</p>
+<p>Christmas Eve 7pm Mass</p>
+<p>Christmas Day 10am Mass</p>
+<p>Sun 27th 10am Pat, Kate &amp; Paddy Crowe, Baranna &amp; also</p>
+<p>remembering Michael Crowe.</p>
 <p>All masses must now be booked through the Parish Office. Phone: 091-</p>
 <p>791125. Office Hours: Monday, Tuesday &amp; Thursday 9am – 3.30pm.</p>
 <h3 class="b-head">Parish Office</h3>
@@ -1086,18 +1090,9 @@
 <p>Please include your name as a narrative to appear on our bank statement.</p>
 <p>Annaghdown Parish Priests Revenue Account: IBAN: IE85 AIBK</p>
 <p>93745219069018 BIC: AIBKIE2D</p>
-<h4 class="b-sub">Recently deceased</h4>
-<p>Please pray for Patsy Panchabaya (nee Nolan) – Canada,</p>
-<p>sister of the late Des Nolan.</p>
-<p>Annual Carol Service: Will be held on Tuesday 15th Dec at 8pm. Special Guest</p>
-<p>Sean Keane. Collection on the night for Galway Hospice. Please support.</p>
 <p>Date</p>
 <p>Reader</p>
 <p>Eucharist Child Safeguarding</p>
-<p>Sun 13th</p>
-<p>John King</p>
-<p>Aine Farragher</p>
-<p>Siobhaun Farragher</p>
 <p>Sun 20th</p>
 <p>Myles Meehan</p>
 <p>Marguerite Fitzpatrick John King</p>
@@ -1111,35 +1106,35 @@
 <p>Bridgie Forde</p>
 <p>Brid Greaney</p>
 <p>Bridgie Forde</p>
-<p>St Vincent de Paul Annual Church Gate Collection: The annual St Vincent de</p>
-<p>Paul church gate collection will take place this Sunday 13th December. Your</p>
-<p>generous support will be greatly appreciated and will help its valuable work in</p>
-<p>supporting those in need in our community. What is collected locally stays locally.</p>
-<p>Choir Practice: Choir practice will take on Monday 14th Dec and Monday 21st Dec</p>
-<p>at 7.30pm. All choir members are asked to attend. The choir would like new</p>
-<p>members to come and join them, everyone is welcome.</p>
-<p>Exposition of the Blessed Sacrament in Annaghdown Church: On Sunday 20th</p>
-<p>Dec at the conclusion of 10am Mass. Exposition will continue until 3pm. There</p>
-<p>must be persons in the church at all during the exposition. A rota sheet is</p>
-<p>available at the main door and beside the organ. Please write your name in the</p>
-<p>timeslots you can attend. Penitential Service will take place at 3pm and the</p>
-<p>service will conclude with Benediction.</p>
-<p>Annaghdown GAA Lotto results: (07/12/26) Numbers drawn: 5, 9, 17, 30.</p>
-<p>No jackpot winner. 6 match 3&#x27;s: Paul Lynch, online. Kevin Scully, online. Sheelagh</p>
-<p>Murray, online. Margaret Naughton, Lydican. John O&#x27;Neill, Kilcahill.</p>
-<p>Philomena Burke, Clonboo. Christmas voucher winners: Rose Creaven, Mary</p>
-<p>Pierce. Promoters prize: Pat Creaven. This week&#x27;s jackpot: €20,750.</p>
-<p>Corrandulla Ploughing Card Game: Is on Sunday 20th December in</p>
-<p>Cloughanover Community Centre at 7pm. Admission €10. Please ssupport.</p>
+<p>Choir Practice: Choir practice will take on Monday 21st Dec at 7.30pm. All choir</p>
+<p>members are asked to attend. The choir would like new members to come and join</p>
+<p>them, everyone is welcome.</p>
 <p>Sacrament of Reconciliation Is taking place on Tuesday 22nd December at 7pm in</p>
 <p>Corner Chapel Church. All are Welcome</p>
-<p>Christmas Masses in Annaghdown Church:</p>
-<p>Christmas Eve Mass: 7.00pm Christmas Day Mass: 10.00am</p>
-<p>Church Care Group; Following the establishment of teams to care for the church</p>
-<p>the first group will start duties in January, Mary Meehan, Aine Farragher &amp; Myles</p>
-<p>Meehan. It is envisaged that each group will be on duty for a month.</p>
-<p>Wedding Bells: Congratulations and best wishes to Una Forde &amp; Denis Drislane</p>
-<p>who were married in Annaghdown Church on Friday.</p>
+<p>Recently Baptised: We welcome into the Faith Community those recently baptised,</p>
+<p>Ellie Kay Bermingham, Cutteenty.</p>
+<p>Annaghdown Lotto results: (14-12-26) 7 - 20 - 23 - 24 No jackpot winner .4</p>
+<p>match 3&#x27;s: Breda &amp; Joe McDermott online, Elaine Collins online, Leah Tunney</p>
+<p>online &amp; Larry O&#x27;Sullivan online. Christmas voucher winners: Darragh Hanlon &amp;</p>
+<p>Caroline Farragher. Promoters prize: Peggy&#x27;s This week&#x27;s jackpot: €20,900. Thanks</p>
+<p>for your continued support.</p>
+<p>Annaghdown / Corrandulla Little Christmas Celebration: The Corrandulla Show</p>
+<p>announce the return of the Corrandulla Annaghdown Little Christmas Celebration</p>
+<p>on Monday 4th January. Returning to Lydon&#x27;s Bar and Restaurant, Knockdoe. A</p>
+<p>Ticketing system is in place to help the organisers and tickets can be</p>
+<p>purchased from Corrandulla Post Office.</p>
+<p>The</p>
+<h4 class="b-sub">Parish Office</h4>
+<p>Is closing Monday 21st at 3.30pm and will reopen on Monday</p>
+<p>30th December. Emergency calls only please during this time.</p>
+<p>Church Maintenance Envelopes: Are now available for collection at the back of</p>
+<p>the church. Please take yours and pass on any family members packs to the owners.</p>
+<p>Our beautiful church requires ongoing maintenance which is not getting cheaper. It</p>
+<p>is vital to keep our place of worship heated and in good order for the future</p>
+<p>generations.</p>
+<p>Welcome home: To all who are visiting family and friends. We wish them all</p>
+<p>health and happiness for the new year.</p>
+<p>WISHING ALL PARISHIONERS A HOLY AND BLESSED CHRISTMAS</p>
 <p>Annaghdown/Corrandulla</p></div>
       <div class="note-box">Note: The text version is made automatically from the PDF and may contain errors, so please check the original PDF.</div>
     </div>
@@ -1147,7 +1142,7 @@
     <section class="parish-section">
       <h2 class="section-heading">Other TUAM ARCHDIOCESE Parishes</h2>
       <input id="parish-filter" class="parish-filter" type="search" placeholder="Filter parishes..." aria-label="Filter parishes" />
-      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="an cheathrú rua"><a class="parish-link" href="ancheathruarua.html" target="_blank" rel="noopener noreferrer">An Cheathrú Rua</a></li><li class="parish-item" data-name="an cnoc indreabhán"><a class="parish-link" href="ancnocindreabhn.html" target="_blank" rel="noopener noreferrer">An Cnoc Indreabhán</a></li><li class="parish-item" data-name="athenry"><a class="parish-link" href="athenry.html" target="_blank" rel="noopener noreferrer">Athenry</a></li><li class="parish-item" data-name="balla-mayo abbey"><a class="parish-link" href="ballamayoabbey.html" target="_blank" rel="noopener noreferrer">Balla-Mayo Abbey</a></li><li class="parish-item" data-name="ballindine (kilvine)"><a class="parish-link" href="ballindinekilvine.html" target="_blank" rel="noopener noreferrer">Ballindine (Kilvine)</a></li><li class="parish-item" data-name="ballyhaunis (annagh)"><a class="parish-link" href="ballyhaunisannagh.html" target="_blank" rel="noopener noreferrer">Ballyhaunis (Annagh)</a></li><li class="parish-item" data-name="carnacon (burriscarra)"><a class="parish-link" href="carnacon.html" target="_blank" rel="noopener noreferrer">Carnacon (Burriscarra)</a></li><li class="parish-item" data-name="castlebar (aglish)"><a class="parish-link" href="castlebar.html" target="_blank" rel="noopener noreferrer">Castlebar (Aglish)</a></li><li class="parish-item" data-name="cummer &amp; kilmoylan"><a class="parish-link" href="cummerkilmoylan.html" target="_blank" rel="noopener noreferrer">Cummer &amp; Kilmoylan</a></li><li class="parish-item" data-name="headford-claran (killursa &amp; killower)"><a class="parish-link" href="headford.html" target="_blank" rel="noopener noreferrer">Headford-Claran (Killursa &amp; Killower)</a></li><li class="parish-item" data-name="islandeady-glenisland"><a class="parish-link" href="islandeadyglenisland.html" target="_blank" rel="noopener noreferrer">Islandeady-Glenisland</a></li><li class="parish-item" data-name="louisburgh (kilgeever)"><a class="parish-link" href="louisburghkilgeever.html" target="_blank" rel="noopener noreferrer">Louisburgh (Kilgeever)</a></li><li class="parish-item" data-name="newport (burrishoole)"><a class="parish-link" href="newportburrishoole.html" target="_blank" rel="noopener noreferrer">Newport (Burrishoole)</a></li><li class="parish-item" data-name="partry (ballyovey)"><a class="parish-link" href="partryballyovey.html" target="_blank" rel="noopener noreferrer">Partry (Ballyovey)</a></li><li class="parish-item" data-name="tuam (cathedral parish)"><a class="parish-link" href="tuamparish.html" target="_blank" rel="noopener noreferrer">Tuam (Cathedral Parish)</a></li><li class="parish-item" data-name="westport (aughaval)"><a class="parish-link" href="westportaughaval.html" target="_blank" rel="noopener noreferrer">Westport (Aughaval)</a></li></ul>
+      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="an cheathrú rua"><a class="parish-link" href="ancheathruarua.html" target="_blank" rel="noopener noreferrer">An Cheathrú Rua</a></li><li class="parish-item" data-name="an cnoc indreabhán"><a class="parish-link" href="ancnocindreabhn.html" target="_blank" rel="noopener noreferrer">An Cnoc Indreabhán</a></li><li class="parish-item" data-name="athenry"><a class="parish-link" href="athenry.html" target="_blank" rel="noopener noreferrer">Athenry</a></li><li class="parish-item" data-name="ballyhaunis (annagh)"><a class="parish-link" href="ballyhaunisannagh.html" target="_blank" rel="noopener noreferrer">Ballyhaunis (Annagh)</a></li><li class="parish-item" data-name="bekan"><a class="parish-link" href="bekan.html" target="_blank" rel="noopener noreferrer">Bekan</a></li><li class="parish-item" data-name="castlebar (aglish)"><a class="parish-link" href="castlebar.html" target="_blank" rel="noopener noreferrer">Castlebar (Aglish)</a></li><li class="parish-item" data-name="cummer &amp; kilmoylan"><a class="parish-link" href="cummerkilmoylan.html" target="_blank" rel="noopener noreferrer">Cummer &amp; Kilmoylan</a></li><li class="parish-item" data-name="glenamaddy-williamstown"><a class="parish-link" href="glenamaddywilliamstown.html" target="_blank" rel="noopener noreferrer">Glenamaddy-Williamstown</a></li><li class="parish-item" data-name="headford-claran (killursa &amp; killower)"><a class="parish-link" href="headford.html" target="_blank" rel="noopener noreferrer">Headford-Claran (Killursa &amp; Killower)</a></li><li class="parish-item" data-name="islandeady-glenisland"><a class="parish-link" href="islandeadyglenisland.html" target="_blank" rel="noopener noreferrer">Islandeady-Glenisland</a></li><li class="parish-item" data-name="louisburgh (kilgeever)"><a class="parish-link" href="louisburghkilgeever.html" target="_blank" rel="noopener noreferrer">Louisburgh (Kilgeever)</a></li><li class="parish-item" data-name="tuam (cathedral parish)"><a class="parish-link" href="tuamparish.html" target="_blank" rel="noopener noreferrer">Tuam (Cathedral Parish)</a></li><li class="parish-item" data-name="westport (aughaval)"><a class="parish-link" href="westportaughaval.html" target="_blank" rel="noopener noreferrer">Westport (Aughaval)</a></li></ul>
     </section>
   </div>
   <footer class="pp-footer"><div class="footer-inner"><span>© 2026 Parish Press</span><a class="pp-credits-link" href="/credits/">Photo credits</a></div></footer>

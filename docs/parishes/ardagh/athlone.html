@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5" />
-  <title>Athlone Bulletin — 13/12/2026</title>
+  <title>Athlone Bulletin — 20/12/2026</title>
   <link rel="icon" type="image/png" href="/favicon.png" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   
@@ -227,9 +227,15 @@
       color: #fff;
       flex: 0 0 auto;
     }
-    .pdf-inpage-backup { display: flex; gap: 8px; flex-wrap: wrap; }
-    .pdf-inpage-backup a { color: #fff; font-weight: 700; font-size: 0.85rem; }
-    .pdf-inpage-status { padding: 10px 12px; background: #1f3d3c; color: #d8f0ee; font-size: 0.9rem; }
+    /* Open PDF (left) / Download (right) buttons; same rules as the
+       pp-pdf-toolbar-style block that pdf-inpage-viewer.js injects. */
+    .pdf-inpage-toolbar .pdf-inpage-backup{display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:8px;width:100%}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-width:44px;min-height:44px;padding:8px 18px;background:#166678;color:#fff;border:2px solid #fff;border-radius:8px;font-weight:700;font-size:1rem;line-height:1.2;text-decoration:none;white-space:nowrap;cursor:pointer}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab:hover,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download:hover{background:#fff;color:#166678}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab:focus-visible,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download:focus-visible{outline:3px solid #ffd89a;outline-offset:2px}
+    .pdf-inpage-status { padding: 10px 12px; background: #166678; color: #fff; font-size: 0.9rem; }
+    html body .pdf-inpage-viewer .pdf-inpage-status{background:#166678;color:#fff;border-top:1px solid rgba(255,255,255,.2)}
+    html body .pdf-inpage-viewer .pdf-inpage-status.is-error{background:#ffd89a;color:#3b1f00;border-top-color:#8a5a00}
     .pdf-inpage-pages {
       box-sizing: border-box;
       flex: 0 0 auto;
@@ -988,12 +994,12 @@
   <div class="page">
     
     <header class="header has-hero" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/c/c7/St_Mel%27s_Cathedral%2C_Longford_%2816168208807%29.jpg/1280px-St_Mel%27s_Cathedral%2C_Longford_%2816168208807%29.jpg');background-position:center 45%;">
-      <a class="back-link" href="../../dioceses/ardagh/index.html" target="_blank" rel="noopener noreferrer">← Back to Ardagh and Clonmacnoise newsletters</a>
+      <a class="back-link" href="../../dioceses/ardagh/index.html">← Back to Ardagh and Clonmacnoise newsletters</a>
       <p class="diocese-label">ARDAGH AND CLONMACNOISE</p>
       <h1>Athlone Parish Bulletin</h1>
       <p class="hero-text">Mass times, notices and parish news from Athlone.</p>
       
-      <p class="meta">This week&#x27;s bulletin for Athlone — 13/12/2026. Also in the Ardagh and Clonmacnoise Diocese newsletters.</p>
+      <p class="meta">This week&#x27;s bulletin for Athlone — 20/12/2026. Also in the Ardagh and Clonmacnoise Diocese newsletters.</p>
       <a class="download-link-top pdf-force-download" href="athlone.pdf" download="athlone.pdf">Download (PDF)</a>
     </header>
     
@@ -1050,79 +1056,63 @@
         </div>
         <a class="ocr-open-text" href="athlone-ocr.html" target="_blank" rel="noopener noreferrer">Open text in new tab</a>
       </div>
-      <div id="ocr-panel"><header class="ocr-parish-masthead" id="ocr-parish-athlone" data-parish-name="Athlone"><h2 class="ocr-parish-name">Athlone</h2><p class="ocr-parish-date">13/12/2026</p></header>
+      <div id="ocr-panel"><header class="ocr-parish-masthead" id="ocr-parish-athlone" data-parish-name="Athlone"><h2 class="ocr-parish-name">Athlone</h2><p class="ocr-parish-date">20/12/2026</p></header>
 <p class="page-label">Page 1</p>
 <p>ANNIVERSARIES FOR THE WEEK AHEAD</p>
-<p>Monday 14th December - Sunday 20th December</p>
+<p>Monday 21st December - Sunday 27th December</p>
 <p>ST. MARY’S</p>
 <p>Mon 9:30</p>
-<p>Stephen Quinn and Dec’d members of the</p>
-<p>Quinn &amp; Lynch Families</p>
+<p>Carmel Carter</p>
 <p>Mon 1:05</p>
-<p>Michael &amp; Agnes Kerrigan, Baby Kerrigan,</p>
-<p>Frank Mehedy, Brendan McDermott,</p>
-<p>Ann Doran (née Kerrigan), Noel Cleary,</p>
-<p>Mary O’Sullivan, Joseph &amp; Nora Holohan,</p>
-<p>Michael Kerrigan and Patrick Kerrigan</p>
-<p>Tue 9:30 Mass for the People of the Parish</p>
+<p>Ellen Devery Allen</p>
+<p>Tue 9:30 Michael &amp; Mary Milton</p>
 <p>Tue</p>
 <p>1:05</p>
-<p>Sean &amp; Bridget McCoy and Dec’d members</p>
-<p>of McCoy &amp; O’Sullivan Families</p>
-<p>Wed 9:30</p>
-<p>Phoebe O’Donnell</p>
-<p>Wed 1:05</p>
 <p>Private Intention</p>
+<p>Wed 9:30</p>
+<p>Keith, Pamela &amp; Dolores Greene</p>
+<p>Wed 1:05</p>
+<p>Cathal Quinn</p>
 <p>Thurs 9:30</p>
-<p>John J. Quilty</p>
-<p>Thurs 1:05</p>
-<p>Paddy &amp; Eileen Gallagher and Dec’d members</p>
-<p>of Gallagher &amp; Pilkington Families</p>
-<p>Fri</p>
-<p>9:30</p>
-<p>Patrick McGough</p>
-<p>Fri</p>
-<p>1:05</p>
-<p>Richard O’Connor</p>
+<p>Lily, Bernie, Daniel, John, Brian &amp;</p>
+<p>Jennifer Malone</p>
+<p>Christmas Timetable</p>
+<p>Please note the last 1.05 pm Mass of the year in St. Mary’s</p>
+<p>will be on Wednesday 23th December;</p>
+<p>it will resume again on Monday 4th January, 2027.</p>
 <p>Sat 9:30</p>
 <p>Shared Mass:</p>
-<p>1. Colleen McCormack - Month’s Memory</p>
-<p>2. Edward Samuels</p>
-<p>3. Edward O’Shea and Dec’d members of</p>
-<p>Somers &amp; McKenna Families</p>
-<p>4. Private Intention</p>
-<p>5. Peter &amp; Joan Ryan</p>
+<p>1. Kitty Redington (nee Kelly)- Month’s Memory</p>
+<p>2. Carmel &amp; Lionel Francis</p>
+<p>3. Mary &amp; Jim Redmond and</p>
+<p>Mary Ann O’Connor</p>
 <p>Sun 10:00</p>
-<p>Ernest Perry - 1st Anniv.</p>
+<p>Eileen Galvin - 1st Anniv.</p>
+<p>&amp; Helen Galvin</p>
 <p>Sun 12:00</p>
-<p>Margaret Smyth - Month’s Memory</p>
+<p>Tony Conlon - Month’s Memory</p>
 <p>Sun 6:00</p>
-<p>Alan Burke</p>
+<p>Dolores McGrath - Month’s Memory</p>
 <p>OUR LADY, QUEEN OF PEACE</p>
 <p>Mon 7:00</p>
-<p>Gertrude Gavigan</p>
+<p>Bridget, Kieran &amp; Imelda Joyce and Dec’d</p>
+<p>members of Joyce Family</p>
 <p>Tue</p>
 <p>7:00</p>
-<p>Mary Devins</p>
+<p>Mass for the People of the Parish</p>
 <p>Wed 7:00</p>
-<p>Ray Doyle &amp; Billy Doyle</p>
-<p>Thurs 7:00</p>
-<p>Catherine Morgan</p>
-<p>Fri</p>
-<p>7:00</p>
-<p>Shared Mass:</p>
-<p>1. Conjetta Conlon - Month’s Memory</p>
-<p>2. Harry Kenny and Paddy, Bridie &amp; Michael Houtmeyers</p>
-<p>3. James Duffy</p>
-<p>4. Kieran Henson</p>
-<p>5. Lucy Furey</p>
-<p>6. Caroline &amp; Sarah Gilligan</p>
-<p>7. Tony Flynn</p>
-<p>8. John, Maureen &amp; Tony Gorman &amp; Pippa O’Donnell</p>
-<p>Sat</p>
-<p>7:00</p>
-<p>Bríd O’Connor - Month’s Memory</p>
-<p>Sun 10:30 Patrick &amp; Margaret McGovern</p>
+<p>Oliver Murphy &amp; Lorcan Murphy</p>
+<p>Christmas Timetable</p>
+<p>Sun 10:30 Private Intention</p>
+<p>Sun 12:00 Shared Mass:</p>
+<p>1. Manfred Walesch - 1st Anniv.</p>
+<p>2. Bill &amp; Eileen Fitzgerald, Dec’d members of</p>
+<p>O’Reilly Family and Patsy &amp; Gerry Doyle</p>
+<p>3. Private Intention</p>
+<p>CHRISTMAS DUES: For the Priests of the Parish. A second</p>
+<p>collection will be taken up at all Christmas Eve Vigil Masses</p>
+<p>and on Christmas Day. The Priests of the Parish thank you most</p>
+<p>sincerely for your continued generosity and support.</p>
 <p>ST. MARY’S PARISH</p>
 <p>CHRISTMAS TIMETABLE</p>
 <p>All Masses can be viewed online at</p>
@@ -1149,57 +1139,61 @@
 <p>Please note the last 1.05 pm Mass of the year in St. Mary’s</p>
 <p>will be on Wednesday 23rd December;</p>
 <p>it will resume again on Monday 4th January 2027.</p>
+<p>THANK YOU: The Society of St. Vincent de Paul wish to</p>
+<p>thank the Priests of the Parish, the Sacristans and all those who</p>
+<p>give their time with the collection. A special thank you to all</p>
+<p>who gave so generously. A total of €5,922.44 was raised.</p>
+<p>ENCOUNTER THE LIGHT: Come and light a candle and</p>
+<p>pray for a loved one before Our Lord in the Blessed Sacrament</p>
+<p>from 3-5 p.m. on this Sunday 20th December in St. Mary’s</p>
+<p>Church.</p>
+<p>CHRISTMAS MARKETS: Will take place at the Lough Ree</p>
+<p>Inn from this Sunday 20th until Wednesday 23rd December from</p>
+<p>5-8 pm.</p>
 <p>THIS WEEKEND’S ANNIVERSARY MASSES</p>
-<p>Saturday 12th &amp; Sunday 13th December</p>
+<p>Saturday 19th &amp; Sunday 20th December</p>
 <p>OUR LADY, QUEEN OF PEACE</p>
 <p>Sat</p>
 <p>7:00</p>
-<p>Helen Kiernan - Month’s Memory</p>
-<p>Sun 10:30 PJ Henson</p>
+<p>Bríd O’Connor - Month’s Memory</p>
+<p>Sun 10:30 Patrick &amp; Margaret McGovern</p>
 <p>Sun 12:00 Shared Mass:</p>
-<p>1. Liam Curley - 1st Anniv.</p>
-<p>2. Michael Donnelly</p>
-<p>3. Frank &amp; Mary Nestor</p>
-<p>4. Pat McCann &amp; John Marsh</p>
+<p>1. Joe Byrne - Month’s Memory</p>
+<p>2. William (Billy) Flanagan - 1st Anniv.</p>
+<p>3. Richard Bigley</p>
+<p>4. Harry &amp; Mary Rice</p>
+<p>5. Kevin Kelly</p>
 <p>ST. MARY’S</p>
-<p>Sun 10:00 Ann McCormack - 1st Anniv.</p>
-<p>Sun 12:00 Joe Flynn - Month’s Memory</p>
+<p>Sun 10:00 Ernest Perry - 1st Anniv.</p>
+<p>Sun 12:00 Margaret Smyth - Month’s Memory</p>
 <p>Sun</p>
 <p>6:00</p>
-<p>Pat Begley &amp; Dec’d members of the</p>
-<p>Begley Family</p>
+<p>Alan Burke</p>
 <p>ST. MARY’S PARISH</p>
-<p>Sunday 13th December 2026</p>
+<p>Sunday 20th December 2026</p>
 <h4 class="b-sub">Telephone</h4>
 <p><a href="tel:+353906472088" style="color:#1d4ed8;font-weight:600;">090 6472088</a></p>
 <h3 class="b-head">RECENT DEATHS</h3>
-<p>Luke Kilmartin, Ladywell, Glasson</p>
-<p>Daniel (Danny) O’Sullivan, Deepark Road</p>
-<p>Michael (Mickey) Loughman, Strand Street</p>
-<p>Sr. Muriel Fetherston, Divine Master</p>
-<p>Sr. Máire McCarrick, Dún Mhuire, Lyster Street</p>
+<p>Annie Fallon, Coolevin Park</p>
+<p>Joan Harte (née McLoughlin), Retreat Heights</p>
+<p>Shelly Greene, Rindoon Park</p>
+<p>Margaret Lyster, Harry’s Lane</p>
+<p>Patrick O’Sullivan, Lakelands, Roscommon Rd</p>
 <p>OFFERTORY COLLECTION: Thank you for your</p>
-<p>contribution to the Offertory Collection for Sunday 5th</p>
-<p>December which amounted to €3,971.22.</p>
+<p>contribution to the Offertory Collection for Sunday 13th</p>
+<p>December which amounted to €4,275.36.</p>
 <p>OFFERTORY ENVELOPES: Are ready for distribution.</p>
 <p>If you have helped before or you would like to help in</p>
 <p>delivering envelopes please contact St. Mary’s Parish</p>
 <p>Office (6472088).</p>
+<p>ANNUAL CUSTUME BARRACKS: Christmas Eve</p>
+<p>Mass at 6 p.m.</p>
 <p>PARISH RECONCILIATION SERVICE</p>
 <p>Tuesday 22nd December</p>
 <p>St. Mary’s: 8.00 pm</p>
 <h3 class="b-head">CONFESSIONS</h3>
 <p>Thursday 24th December (Christmas Eve)</p>
 <p>St. Mary’s: 12 noon to 3.00 pm</p>
-<p>Sun</p>
-<p>12:00 Shared Mass:</p>
-<p>1. Joe Byrne (Month’s Memory)</p>
-<p>2. William (Billy) Flanagan (First Anniversary)</p>
-<p>3. Richard Bigley</p>
-<p>4. Harry &amp; Mary Rice</p>
-<p>5. Kevin Kelly</p>
-<p>6. Daniel Snr &amp; Elizabeth O’Neill, Daniel Jnr &amp;</p>
-<p>Elizabeth O’Neill Mulleady</p>
 <p>Athlone</p></div>
       <div class="note-box">Note: The text version is made automatically from the PDF and may contain errors, so please check the original PDF.</div>
     </div>
@@ -1207,7 +1201,7 @@
     <section class="parish-section">
       <h2 class="section-heading">Other ARDAGH AND CLONMACNOISE Parishes</h2>
       <input id="parish-filter" class="parish-filter" type="search" placeholder="Filter parishes..." aria-label="Filter parishes" />
-      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="ardagh and moydow"><a class="parish-link" href="ardaghandmoydow.html" target="_blank" rel="noopener noreferrer">Ardagh and Moydow</a></li><li class="parish-item" data-name="carrick-on-shannon (kiltoghert)"><a class="parish-link" href="carrickonshannon.html" target="_blank" rel="noopener noreferrer">Carrick-on-Shannon (Kiltoghert)</a></li><li class="parish-item" data-name="cloghan &amp; banagher (gallen &amp; reynagh)"><a class="parish-link" href="cloghanbanagher.html" target="_blank" rel="noopener noreferrer">Cloghan &amp; Banagher (Gallen &amp; Reynagh)</a></li><li class="parish-item" data-name="cloone"><a class="parish-link" href="aughavas.html" target="_blank" rel="noopener noreferrer">Cloone</a></li><li class="parish-item" data-name="drumshanbo"><a class="parish-link" href="drumshanbo.html" target="_blank" rel="noopener noreferrer">Drumshanbo</a></li><li class="parish-item" data-name="edgeworthstown (mostrim)"><a class="parish-link" href="edgeworthstown.html" target="_blank" rel="noopener noreferrer">Edgeworthstown (Mostrim)</a></li><li class="parish-item" data-name="ferbane (tisarn &amp; fuithre)"><a class="parish-link" href="ferbane.html" target="_blank" rel="noopener noreferrer">Ferbane (Tisarn &amp; Fuithre)</a></li><li class="parish-item" data-name="kilronan (keadue, arigna, ballyfarnon)"><a class="parish-link" href="kilronan.html" target="_blank" rel="noopener noreferrer">Kilronan (Keadue, Arigna, Ballyfarnon)</a></li><li class="parish-item" data-name="kiltubrid"><a class="parish-link" href="kiltubrid.html" target="_blank" rel="noopener noreferrer">Kiltubrid</a></li><li class="parish-item" data-name="longford (templemichael)"><a class="parish-link" href="longford.html" target="_blank" rel="noopener noreferrer">Longford (Templemichael)</a></li><li class="parish-item" data-name="newtowncashel"><a class="parish-link" href="newtowncashel.html" target="_blank" rel="noopener noreferrer">Newtowncashel</a></li><li class="parish-item" data-name="newtownforbes (clonguish)"><a class="parish-link" href="newtownforbes.html" target="_blank" rel="noopener noreferrer">Newtownforbes (Clonguish)</a></li><li class="parish-item" data-name="rathowen &amp; streete"><a class="parish-link" href="rathowen.html" target="_blank" rel="noopener noreferrer">Rathowen &amp; Streete</a></li></ul>
+      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="ardagh and moydow"><a class="parish-link" href="ardaghandmoydow.html" target="_blank" rel="noopener noreferrer">Ardagh and Moydow</a></li><li class="parish-item" data-name="carrick-on-shannon (kiltoghert)"><a class="parish-link" href="carrickonshannon.html" target="_blank" rel="noopener noreferrer">Carrick-on-Shannon (Kiltoghert)</a></li><li class="parish-item" data-name="cloghan &amp; banagher (gallen &amp; reynagh)"><a class="parish-link" href="cloghanbanagher.html" target="_blank" rel="noopener noreferrer">Cloghan &amp; Banagher (Gallen &amp; Reynagh)</a></li><li class="parish-item" data-name="drumshanbo"><a class="parish-link" href="drumshanbo.html" target="_blank" rel="noopener noreferrer">Drumshanbo</a></li><li class="parish-item" data-name="edgeworthstown (mostrim)"><a class="parish-link" href="edgeworthstown.html" target="_blank" rel="noopener noreferrer">Edgeworthstown (Mostrim)</a></li><li class="parish-item" data-name="kilronan (keadue, arigna, ballyfarnon)"><a class="parish-link" href="kilronan.html" target="_blank" rel="noopener noreferrer">Kilronan (Keadue, Arigna, Ballyfarnon)</a></li><li class="parish-item" data-name="longford (templemichael)"><a class="parish-link" href="longford.html" target="_blank" rel="noopener noreferrer">Longford (Templemichael)</a></li><li class="parish-item" data-name="newtownforbes (clonguish)"><a class="parish-link" href="newtownforbes.html" target="_blank" rel="noopener noreferrer">Newtownforbes (Clonguish)</a></li><li class="parish-item" data-name="rathowen &amp; streete"><a class="parish-link" href="rathowen.html" target="_blank" rel="noopener noreferrer">Rathowen &amp; Streete</a></li></ul>
     </section>
   </div>
   <footer class="pp-footer"><div class="footer-inner"><span>© 2026 Parish Press</span><a class="pp-credits-link" href="/credits/">Photo credits</a></div></footer>

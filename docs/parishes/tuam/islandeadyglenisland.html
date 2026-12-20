@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5" />
-  <title>Islandeady-Glenisland Bulletin — 13/12/2026</title>
+  <title>Islandeady-Glenisland Bulletin</title>
   <link rel="icon" type="image/png" href="/favicon.png" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   
@@ -227,9 +227,15 @@
       color: #fff;
       flex: 0 0 auto;
     }
-    .pdf-inpage-backup { display: flex; gap: 8px; flex-wrap: wrap; }
-    .pdf-inpage-backup a { color: #fff; font-weight: 700; font-size: 0.85rem; }
-    .pdf-inpage-status { padding: 10px 12px; background: #1f3d3c; color: #d8f0ee; font-size: 0.9rem; }
+    /* Open PDF (left) / Download (right) buttons; same rules as the
+       pp-pdf-toolbar-style block that pdf-inpage-viewer.js injects. */
+    .pdf-inpage-toolbar .pdf-inpage-backup{display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:8px;width:100%}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-width:44px;min-height:44px;padding:8px 18px;background:#166678;color:#fff;border:2px solid #fff;border-radius:8px;font-weight:700;font-size:1rem;line-height:1.2;text-decoration:none;white-space:nowrap;cursor:pointer}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab:hover,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download:hover{background:#fff;color:#166678}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab:focus-visible,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download:focus-visible{outline:3px solid #ffd89a;outline-offset:2px}
+    .pdf-inpage-status { padding: 10px 12px; background: #166678; color: #fff; font-size: 0.9rem; }
+    html body .pdf-inpage-viewer .pdf-inpage-status{background:#166678;color:#fff;border-top:1px solid rgba(255,255,255,.2)}
+    html body .pdf-inpage-viewer .pdf-inpage-status.is-error{background:#ffd89a;color:#3b1f00;border-top-color:#8a5a00}
     .pdf-inpage-pages {
       box-sizing: border-box;
       flex: 0 0 auto;
@@ -988,13 +994,13 @@
   <div class="page">
     
     <header class="header has-hero" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/Tuam_Cathedral_of_the_Assumption_2009_09_14.jpg/1280px-Tuam_Cathedral_of_the_Assumption_2009_09_14.jpg');background-position:center 30%;">
-      <a class="back-link" href="../../dioceses/tuam/index.html" target="_blank" rel="noopener noreferrer">← Back to Tuam Archdiocese newsletters</a>
+      <a class="back-link" href="../../dioceses/tuam/index.html">← Back to Tuam Archdiocese newsletters</a>
       <p class="diocese-label">TUAM ARCHDIOCESE</p>
       <h1>Islandeady-Glenisland Parish Bulletin</h1>
       <p class="hero-text">Mass times, notices and parish news from Islandeady-Glenisland.</p>
       
-      <p class="meta">This week&#x27;s bulletin for Islandeady-Glenisland — 13/12/2026. Also in the Tuam Archdiocese newsletters.</p>
-      <a class="download-link-top pdf-force-download" href="islandeadyglenisland.pdf" download="islandeadyglenisland.pdf">Download (PDF)</a>
+      <p class="meta">There is no bulletin for this Sunday.</p>
+      
     </header>
     
 
@@ -1008,16 +1014,13 @@
       <p class="pdf-wait-note">This PDF is a large file. On a phone it can take a few moments to open. The box above shows how much has downloaded and says “PDF fully loaded” when it is ready.</p>
       <div class="pdf-frame-wrap" id="pdf-frame-wrap">
         <button type="button" class="fullscreen-btn" id="pdf-fullscreen-btn" aria-label="View PDF fullscreen" title="View fullscreen">⛶</button>
-        <iframe data-pdf-url="islandeadyglenisland.pdf" title="Islandeady-Glenisland bulletin PDF"></iframe>
+        <iframe data-pdf-url="" title="Islandeady-Glenisland bulletin PDF"></iframe>
         
-        <div class="pdf-inpage-viewer pdf-mobile-fallback" id="pdf-inpage-viewer" data-pdf-src="islandeadyglenisland.pdf">
+        <div class="pdf-inpage-viewer pdf-mobile-fallback" id="pdf-inpage-viewer" data-pdf-src="">
           <div class="pdf-inpage-toolbar">
-            <div class="pdf-inpage-backup">
-              <a class="pdf-open-newtab" href="islandeadyglenisland.pdf" target="_blank" rel="noopener noreferrer">Open PDF</a>
-              <a class="pdf-force-download" href="islandeadyglenisland.pdf" download="islandeadyglenisland.pdf">Download</a>
-            </div>
+            
           </div>
-          <div class="pdf-inpage-status">Loading PDF… This file can take a few moments to open.</div>
+          <div class="pdf-inpage-status">There is no bulletin for this Sunday.</div>
           <div class="pdf-inpage-pages" role="document" aria-label="Bulletin PDF pages"></div>
         </div>
       </div>
@@ -1050,190 +1053,15 @@
         </div>
         <a class="ocr-open-text" href="islandeadyglenisland-ocr.html" target="_blank" rel="noopener noreferrer">Open text in new tab</a>
       </div>
-      <div id="ocr-panel"><header class="ocr-parish-masthead" id="ocr-parish-islandeady-glenisland" data-parish-name="Islandeady-Glenisland"><h2 class="ocr-parish-name">Islandeady-Glenisland</h2><p class="ocr-parish-date">13/12/2026</p></header>
-<p class="page-label">Page 1</p>
-<h3 class="b-head">Weekday Mass</h3>
-<p>Times: Glenisland Church at 7pm &amp; Islandeady Church at 8pm.</p>
-<p>Weekend</p>
-<h3 class="b-head">Mass Times</h3>
-<p>Glenisland Church SAT 7pm &amp; Islandeady Church SUN 11am.</p>
-<p>+ + +</p>
-<p>Remembering in our Masses this week: (Sun 13th Dec – Sun 20th Dec)</p>
-<p>Sat 12th - Dom Garvey (7th Anniv) &amp; DFM.</p>
-<p>- Bridie Walsh, Rose Corrigan &amp; their parents Denis &amp; Sarah Moran.</p>
-<p>Sun 13th - Herbie O’Connor, Dooleague (Months Mind).</p>
-<p>- Edward &amp; Sabina Staunton &amp; DM of Staunton &amp; Kilcoyne Families.</p>
-<p>- Jerry &amp; Mary Brosnihan &amp; DM of Brosnihan Family, Deergrove.</p>
-<p>- Tommy Clarke, parents Martin &amp; Margaret, sister Ann &amp; Paddy-Joe.</p>
-<p>- Pat McGreal &amp; DFM.</p>
-<p>- Ellen Kelly (13th Anniv), Cornanool.</p>
-<p>- Nora Graven (4th Anniv), husband Paddy &amp; DM of Graven &amp; Walsh F.</p>
-<p>Mon 14th - 7pm Glenisland: Sacrament of Reconciliation (Christmas Penance).</p>
-<p>- 8pm Islandeady: Sacrament of Reconciliation (Christmas Penance).</p>
-<p>Tues 15th - No Mass Intentions.</p>
-<p>Wed 16th - No Mass Intentions.</p>
-<p>Thurs 17th - No Mass Intentions.</p>
-<p>Fri 18th - No Mass Intentions.</p>
-<p>Sat 19th - Mike &amp; Nora Flannery &amp; DFM.</p>
-<p>- John McLoughlin.</p>
-<p>Sun 20th - Bernie Ludden, Sheeaune.</p>
-<p>- Mary (6th Anniv) &amp; Tony Hegarty &amp; their son Adrian.</p>
-<p>- James &amp; Mary Touhy, son Paddy, grandson Seamus &amp; DM of Touhy</p>
-<p>Family, Cornagushlaune.</p>
-<p>People of God ministering / helping in CHURCH next Week: Sat 19th / Sun 20th Dec</p>
-<p>+ + +</p>
-<p>Monday</p>
-<p>Feast of St. John of the Cross, Priest.</p>
-<p>Tuesday</p>
-<p>Feast of St.</p>
-<p>Wednesday</p>
-<p>Feast of St.</p>
-<p>Thursday</p>
-<p>Feast of St.</p>
-<p>Friday</p>
-<p>Feast of St. Flannan, Bishop.</p>
-<p>Saturday</p>
-<p>Feast of St. Fachanan, Bishop.</p>
-<p>Sunday</p>
-<p>Fourth Sunday of Advent.</p>
-<p>+ + +</p>
-<p>To book a Mass or a Baptism or a Wedding in Islandeady or Glenisland please email Fr.</p>
-<p>Chris at the following address <a href="mailto:parishig2017@gmail.com" target="_blank" rel="noopener noreferrer">parishig2017@gmail.com</a></p>
-<p>+ + +</p>
-<p>Cornanool NS Christmas Raffle in the Key West this Sat 12th Dec at 8pm. All welcome.</p>
-<p>St Patrick’s Church, Islandeady &amp; the Holy Rosary Church, Glenisland.</p>
-<p>Websites: islandeady.ie /glenislandnewsflash.ie /mayo.ie /tuamarchdiocese.org</p>
-<p>RCN: 20015183</p>
-<p>Sunday 13th December 2026 – Third Sunday of Advent</p>
-<p>“There stands among you – unknown to you;</p>
-<p>the one who is coming.”</p>
-<p>Ministry:</p>
-<p>Glenisland:</p>
-<p>Islandeady:</p>
-<p>Music:</p>
-<p>Anne &amp; Choir.</p>
-<p>Noreen &amp; Choir.</p>
-<p>Readers:</p>
-<p>Leslie McNicholas.</p>
-<p>Liam Sadler.</p>
-<p>Ministers of Eucharist:</p>
-<p>John</p>
-<p>M. Reidy, B. Staunton, P. Brosnihan.</p>
-<p>Priest: Fr Chris Brennan Mob (087) 1962 674</p>
-<h4 class="b-sub">Email</h4>
-<p><a href="mailto:parishig2017@gmail.com" target="_blank" rel="noopener noreferrer">parishig2017@gmail.com</a></p>
-<p>Newsletter: Liam Keaveney Mob (087) 1361 895</p>
-<h4 class="b-sub">Email</h4>
-<p><a href="mailto:islandeadyadm@gmail.com" target="_blank" rel="noopener noreferrer">islandeadyadm@gmail.com</a></p>
-<p>The Deadline for items for inclusion in the Parish Newsletter is 12 noon each Friday.</p>
-<p>Phone or send a text message or leave a voicemail to Liam on (087) 1361 895.</p>
-<p>You can email Liam at <a href="mailto:islandeadyadm@gmail.com" target="_blank" rel="noopener noreferrer">islandeadyadm@gmail.com</a></p>
-<p>Islandeady-Glenisland Parish Newsletter</p>
-<p>Holy Rosary Church, Glenisland</p>
-<p>St. Patrick’s Church, Islandeady</p>
-<p>Islandeady-Glenisland</p>
-<hr>
-<p class="page-label">Page 2</p>
-<p>In the readings this weekend we continue our journey in Advent and look</p>
-<p>forward to Christmas as we celebrate our joy at the coming of the Lord.</p>
-<p>Joy, prayer and thanksgiving should characterise Christian worship because</p>
-<p>the man of integrity has come with good news for the poor.</p>
-<p>+ + +</p>
-<p>If anyone would like a pastoral visit by Fr. Chris to receive</p>
-<p>the Sacraments you can contact him by Phone or email &amp; make</p>
-<p>the necessary arrangements.</p>
-<p>+ + +</p>
-<p>You can still support the €5 per week DD for the new Community Centre, call Robert on</p>
-<p>(087) 614 5439/email <a href="mailto:secretary.islandeadycc@gmail.com" target="_blank" rel="noopener noreferrer">secretary.islandeadycc@gmail.com</a> or Caroline (087) 932 4646.</p>
-<p>+ + +</p>
-<p>Please remember in prayer all from the Parish who are in hospital at</p>
-<p>this time of year, those waiting for test results, those waiting for</p>
-<p>operations &amp; procedures. Remember those in Nursing Homes or living</p>
-<p>alone in their own homes and all those who selflessly care for them.</p>
-<p>There was No Winner of the last Islandeady GAA Lotto draw. The next draw</p>
-<p>takes place next Sun 20th Dec in the Key West. The Jackpot will be €13,300.</p>
-<p>Lucky Dip Prize winners:</p>
-<p>+ + +</p>
-<p>Land for Sale in Clonnan, Islandeady – Approx 9 acres. Please text (086) 199 6197 or</p>
-<p>you can email <a href="mailto:helenaom9@yahoo.co.uk" target="_blank" rel="noopener noreferrer">helenaom9@yahoo.co.uk</a> for further enquiries.</p>
-<p>Santa Claus has confirmed to Islandeady Community Council that he will be visiting</p>
-<p>all the children of Islandeady after mass at 11:45am next Sunday 20th Dec at Islandeady</p>
-<p>Comm. Centre. Reindeer &amp; Sleigh will bring Santa from Church to Community Centre.</p>
-<p>Cost is €3 per child &amp; Tea/Coffee refreshments available. All invited &amp; All Welcome.</p>
-<p>+ + +</p>
-<p>You are invited to Maria’s Milseán Christmas Cake Decorating</p>
-<p>Workshop this Wed 16th Dec at 7pm in Islandeady Community Centre.</p>
-<p>Cake prep, marzipan &amp; festive decor. Cake provided €60, bring your own</p>
-<p>cake €45. Book your place with Maria on (087) 037 5372.</p>
-<p>+ + +</p>
-<p>Follow the Star Family Christmas Experience at Knock Shrine takes place next</p>
-<p>Sunday 20th Dec from 5:30pm – 7:30pm. Sensory friendly hour from 4:30pm –</p>
-<p>5:30pm. This outdoor family experience takes place at the Creation Walk where the first</p>
-<p>Christmas comes to life. Free event. Visit <a href="https://www.knockshrine.ie" target="_blank" rel="noopener noreferrer">www.knockshrine.ie</a> for more details.</p>
-<p>+ + +</p>
-<p>Carols by Candlelight at Knock Basilica next Sunday 20th Dec from 8pm – 9pm. An</p>
-<p>evening of festive &amp; sacred music. This is a free event &amp; all are welcome. Visit</p>
-<p>Some suggestions this year to stop Christmas becoming a festival of ‘waste’.</p>
-<p>Re-gift something you love/don’t need anymore and are happy to pass on!</p>
-<p>Shop Local.online shopping leads to excessive amounts of packaging!</p>
-<p>Make your gifts.bake scones, cakes, biscuits, jam to share!</p>
-<p>Buy in Charity Shops.help others along the way!</p>
-<p>Invest in Relationships.offer to babysit, sit with an elderly person or walk a dog for</p>
-<p>someone. Invite a neighbour or someone new to the community for a coffee!</p>
-<p>+ + +</p>
-<p>Cards every Monday Night at 8:30pm in Community Centre. All welcome.</p>
-<p>Rambling House every Tues Night at 7:30pm in Comm. Centre. All welcome.</p>
-<p>Ladies Club meets every Tuesday at 8pm in Community Centre.</p>
-<p>Wed Get-Together starts at 11:30am every Wed in the Centre – All welcome.</p>
-<p>Men’s Shed is doing Yoga for next 6 weeks every Thurs at 8pm in Centre.</p>
-<p>Pole Walking every Friday Morning at 10am at Islandeady GAA Field.</p>
-<p>Islandeady Foróige meets every Friday night at 8pm in the Centre.</p>
-<p>Home-made Crafts every Friday with Mary &amp; Ann at Jack’s Cottage from 7pm.</p>
-<p>+ + +</p>
-<p>Congratulations to the Islandeady Church Choir on celebrating 3 years in existence.</p>
-<p>New members are always welcome. Christmas Carols this year will be the old</p>
-<p>familiar ones &amp; the choir would love everybody to join in at the Christmas masses.</p>
-<p>+ + +</p>
-<p>In your Prayers you are kindly asked to remember the following who died:</p>
-<p>- Sean Hopkins, Rahins.</p>
-<p>Eternal Rest grant unto him, O Lord, may he Rest in Peace, Amen.</p>
-<p>+ + +</p>
-<p>Christmas (Penance) Confessions in Glenisland this Monday 14th Dec at 7pm.</p>
-<p>Christmas (Penance) Confessions in Islandeady this Monday 14th Dec at 8pm.</p>
-<p>+ + +</p>
-<p>Christmas Schedule in Islandeady/Glenisland Parish for 2026</p>
-<p>Mon 14th Dec – Christmas Confessions – 7pm Glenisland / 8pm Islandeady.</p>
-<p>Wed 23rd Dec at 6pm Islandeady: Christmas Family Mass for Children &amp; Parents.</p>
-<p>Thursday 24th Dec (X-Mas Eve) 7pm Glenisland: Christmas Eve Vigil Mass.</p>
-<p>Thursday 24th Dec (X-Mas Eve) 9pm Islandeady: Christmas Eve Vigil Mass.</p>
-<p>Friday 25th Dec (X-Mas Day) 10am Glenisland: Christmas Morning Mass.</p>
-<p>Friday 25th Dec (X-Mas Day) 11am Islandeady: Christmas Morning Mass.</p>
-<p>+ + +</p>
-<p>Male Carer available, mornings, evenings, full days &amp; overnight if required.</p>
-<p>Dementia care, Palliative care trained, fully qualified QQI Level 5 certified. For further</p>
-<p>details please contact (085) 178 2169.</p>
-<p>+ + +</p>
-<p>Used stamps are still being collected to raise funds for the Capuchin Day Centre</p>
-<p>which feeds hundreds each day. Please leave 1cm of paper around each stamp when you</p>
-<p>remove it from an envelope. Send to Concepta Moran, Islandeady, Castlebar.</p>
-<p>+ + +</p>
-<p>Thought for the Week</p>
-<p>This Christmas may you receive the gifts that no one can wrap:</p>
-<p>Peace for your heart,</p>
-<p>Time with the people you love</p>
-<p>and the quiet joy of knowing God is near.</p>
-<p>Garda Mick Toland will hold a Community Alert Meeting in St. Aidan’s room</p>
-<p>on Mon 14th Dec from 7:15pm – 8pm to talk about issues that may be affecting</p>
-<p>people in the community &amp; the elderly in the winter months. All welcome.</p>
-<p>The next Islandeady Community Council meeting takes place this Mon 14th Dec at</p>
-<p>8:30pm in St. Aidan’s. All members kindly asked to attend.</p></div>
+      <div id="ocr-panel"><header data-issue-iso="2026-12-13" data-no-bulletin="1" class="ocr-parish-masthead" id="ocr-parish-islandeady-glenisland" data-parish-name="Islandeady-Glenisland"><h2 class="ocr-parish-name">Islandeady-Glenisland</h2></header>
+<p class="stale-note" data-no-bulletin="1">There is no bulletin for this Sunday.</p></div>
       <div class="note-box">Note: The text version is made automatically from the PDF and may contain errors, so please check the original PDF.</div>
     </div>
 
     <section class="parish-section">
       <h2 class="section-heading">Other TUAM ARCHDIOCESE Parishes</h2>
       <input id="parish-filter" class="parish-filter" type="search" placeholder="Filter parishes..." aria-label="Filter parishes" />
-      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="an cheathrú rua"><a class="parish-link" href="ancheathruarua.html" target="_blank" rel="noopener noreferrer">An Cheathrú Rua</a></li><li class="parish-item" data-name="an cnoc indreabhán"><a class="parish-link" href="ancnocindreabhn.html" target="_blank" rel="noopener noreferrer">An Cnoc Indreabhán</a></li><li class="parish-item" data-name="annaghdown/corrandulla"><a class="parish-link" href="annaghdowncorrandulla.html" target="_blank" rel="noopener noreferrer">Annaghdown/Corrandulla</a></li><li class="parish-item" data-name="athenry"><a class="parish-link" href="athenry.html" target="_blank" rel="noopener noreferrer">Athenry</a></li><li class="parish-item" data-name="balla-mayo abbey"><a class="parish-link" href="ballamayoabbey.html" target="_blank" rel="noopener noreferrer">Balla-Mayo Abbey</a></li><li class="parish-item" data-name="ballindine (kilvine)"><a class="parish-link" href="ballindinekilvine.html" target="_blank" rel="noopener noreferrer">Ballindine (Kilvine)</a></li><li class="parish-item" data-name="ballyhaunis (annagh)"><a class="parish-link" href="ballyhaunisannagh.html" target="_blank" rel="noopener noreferrer">Ballyhaunis (Annagh)</a></li><li class="parish-item" data-name="carnacon (burriscarra)"><a class="parish-link" href="carnacon.html" target="_blank" rel="noopener noreferrer">Carnacon (Burriscarra)</a></li><li class="parish-item" data-name="castlebar (aglish)"><a class="parish-link" href="castlebar.html" target="_blank" rel="noopener noreferrer">Castlebar (Aglish)</a></li><li class="parish-item" data-name="cummer &amp; kilmoylan"><a class="parish-link" href="cummerkilmoylan.html" target="_blank" rel="noopener noreferrer">Cummer &amp; Kilmoylan</a></li><li class="parish-item" data-name="headford-claran (killursa &amp; killower)"><a class="parish-link" href="headford.html" target="_blank" rel="noopener noreferrer">Headford-Claran (Killursa &amp; Killower)</a></li><li class="parish-item" data-name="louisburgh (kilgeever)"><a class="parish-link" href="louisburghkilgeever.html" target="_blank" rel="noopener noreferrer">Louisburgh (Kilgeever)</a></li><li class="parish-item" data-name="newport (burrishoole)"><a class="parish-link" href="newportburrishoole.html" target="_blank" rel="noopener noreferrer">Newport (Burrishoole)</a></li><li class="parish-item" data-name="partry (ballyovey)"><a class="parish-link" href="partryballyovey.html" target="_blank" rel="noopener noreferrer">Partry (Ballyovey)</a></li><li class="parish-item" data-name="tuam (cathedral parish)"><a class="parish-link" href="tuamparish.html" target="_blank" rel="noopener noreferrer">Tuam (Cathedral Parish)</a></li><li class="parish-item" data-name="westport (aughaval)"><a class="parish-link" href="westportaughaval.html" target="_blank" rel="noopener noreferrer">Westport (Aughaval)</a></li></ul>
+      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="an cheathrú rua"><a class="parish-link" href="ancheathruarua.html" target="_blank" rel="noopener noreferrer">An Cheathrú Rua</a></li><li class="parish-item" data-name="an cnoc indreabhán"><a class="parish-link" href="ancnocindreabhn.html" target="_blank" rel="noopener noreferrer">An Cnoc Indreabhán</a></li><li class="parish-item" data-name="annaghdown/corrandulla"><a class="parish-link" href="annaghdowncorrandulla.html" target="_blank" rel="noopener noreferrer">Annaghdown/Corrandulla</a></li><li class="parish-item" data-name="athenry"><a class="parish-link" href="athenry.html" target="_blank" rel="noopener noreferrer">Athenry</a></li><li class="parish-item" data-name="ballyhaunis (annagh)"><a class="parish-link" href="ballyhaunisannagh.html" target="_blank" rel="noopener noreferrer">Ballyhaunis (Annagh)</a></li><li class="parish-item" data-name="bekan"><a class="parish-link" href="bekan.html" target="_blank" rel="noopener noreferrer">Bekan</a></li><li class="parish-item" data-name="castlebar (aglish)"><a class="parish-link" href="castlebar.html" target="_blank" rel="noopener noreferrer">Castlebar (Aglish)</a></li><li class="parish-item" data-name="cummer &amp; kilmoylan"><a class="parish-link" href="cummerkilmoylan.html" target="_blank" rel="noopener noreferrer">Cummer &amp; Kilmoylan</a></li><li class="parish-item" data-name="glenamaddy-williamstown"><a class="parish-link" href="glenamaddywilliamstown.html" target="_blank" rel="noopener noreferrer">Glenamaddy-Williamstown</a></li><li class="parish-item" data-name="headford-claran (killursa &amp; killower)"><a class="parish-link" href="headford.html" target="_blank" rel="noopener noreferrer">Headford-Claran (Killursa &amp; Killower)</a></li><li class="parish-item" data-name="louisburgh (kilgeever)"><a class="parish-link" href="louisburghkilgeever.html" target="_blank" rel="noopener noreferrer">Louisburgh (Kilgeever)</a></li><li class="parish-item" data-name="tuam (cathedral parish)"><a class="parish-link" href="tuamparish.html" target="_blank" rel="noopener noreferrer">Tuam (Cathedral Parish)</a></li><li class="parish-item" data-name="westport (aughaval)"><a class="parish-link" href="westportaughaval.html" target="_blank" rel="noopener noreferrer">Westport (Aughaval)</a></li></ul>
     </section>
   </div>
   <footer class="pp-footer"><div class="footer-inner"><span>© 2026 Parish Press</span><a class="pp-credits-link" href="/credits/">Photo credits</a></div></footer>

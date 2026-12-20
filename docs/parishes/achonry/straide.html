@@ -227,9 +227,15 @@
       color: #fff;
       flex: 0 0 auto;
     }
-    .pdf-inpage-backup { display: flex; gap: 8px; flex-wrap: wrap; }
-    .pdf-inpage-backup a { color: #fff; font-weight: 700; font-size: 0.85rem; }
-    .pdf-inpage-status { padding: 10px 12px; background: #1f3d3c; color: #d8f0ee; font-size: 0.9rem; }
+    /* Open PDF (left) / Download (right) buttons; same rules as the
+       pp-pdf-toolbar-style block that pdf-inpage-viewer.js injects. */
+    .pdf-inpage-toolbar .pdf-inpage-backup{display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:8px;width:100%}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-width:44px;min-height:44px;padding:8px 18px;background:#166678;color:#fff;border:2px solid #fff;border-radius:8px;font-weight:700;font-size:1rem;line-height:1.2;text-decoration:none;white-space:nowrap;cursor:pointer}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab:hover,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download:hover{background:#fff;color:#166678}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab:focus-visible,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download:focus-visible{outline:3px solid #ffd89a;outline-offset:2px}
+    .pdf-inpage-status { padding: 10px 12px; background: #166678; color: #fff; font-size: 0.9rem; }
+    html body .pdf-inpage-viewer .pdf-inpage-status{background:#166678;color:#fff;border-top:1px solid rgba(255,255,255,.2)}
+    html body .pdf-inpage-viewer .pdf-inpage-status.is-error{background:#ffd89a;color:#3b1f00;border-top-color:#8a5a00}
     .pdf-inpage-pages {
       box-sizing: border-box;
       flex: 0 0 auto;
@@ -988,7 +994,7 @@
   <div class="page">
     
     <header class="header has-hero" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/1/1f/BallaghaderreenCathedral.jpg/1280px-BallaghaderreenCathedral.jpg');background-position:center 40%;">
-      <a class="back-link" href="../../dioceses/achonry/index.html" target="_blank" rel="noopener noreferrer">← Back to Achonry newsletters</a>
+      <a class="back-link" href="../../dioceses/achonry/index.html">← Back to Achonry newsletters</a>
       <p class="diocese-label">ACHONRY</p>
       <h1>Straide Parish Bulletin</h1>
       <p class="hero-text">Mass times, notices and parish news from Straide.</p>
@@ -1052,53 +1058,18 @@
       </div>
       <div id="ocr-panel"><header class="ocr-parish-masthead" id="ocr-parish-straide" data-parish-name="Straide"><h2 class="ocr-parish-name">Straide</h2></header>
 <p class="page-label">Page 1</p>
-<p>5th/ 6th:</p>
+<p>12th/ 13th:</p>
 <p>Bohola:</p>
-<p>€606.</p>
+<p>€,131.</p>
 <p>Straide:</p>
-<p>€665.</p>
+<p>€737.</p>
 <p>Thanks for all your</p>
 <p>contributions.</p>
 <p>Straide/Bohola/Shraheens Newsletter</p>
 <p>Stephen O’Mahony PP/Adm – <a href="tel:+353949384115" style="color:#1d4ed8;font-weight:600;">094-9384115</a>/<a href="tel:+353868226405" style="color:#1d4ed8;font-weight:600;">086-8226405</a> – <a href="mailto:boholaparish@gmail.com" target="_blank" rel="noopener noreferrer">boholaparish@gmail.com</a> (email for newsletter)</p>
 <p>Newsletter available on <a href="https://www.straideparish.com" target="_blank" rel="noopener noreferrer">www.straideparish.com</a> and Straide Parish Facebook page</p>
-<p>Third Sunday of Advent – 13th December 2026</p>
+<p>Fourth Sunday of Advent – 20th December 2026</p>
 <p>The Week Ahead</p>
-<p>Saturday, December 12th.</p>
-<p>7.00pm Bohola</p>
-<p>James Roche, Carroward. (Month’s Mind)</p>
-<p>Sunday, December 13th.</p>
-<p>9.30am Shraheens</p>
-<p>11.00am Straide</p>
-<p>For all the People.</p>
-<p>Fr. John Smyth and his sister Teresa, Sr Mary of the Sacred Heart.</p>
-<p>(4th &amp; 43rd Anniversaries respectively)</p>
-<p>Tom &amp; Molly Walsh, Islandeady, and their son Séan, Tralee.</p>
-<p>Ollie Flannery. (10th Anniversary)</p>
-<p>Kathleen Hughes, Knockafall.</p>
-<p>Merci Molloy, Rathcoole &amp; Tavanabeg (14th Anniversary)</p>
-<p>and her husband Dan.</p>
-<p>Marie McGeady, London.</p>
-<p>Monday, December 14th.</p>
-<p>No Mass.</p>
-<p>Tuesday, December 15th.</p>
-<p>10.00am Straide</p>
-<p>7.00 - 8.00pm</p>
-<p>7.00pm</p>
-<p>Mary Foy, Currane. (Birthday Remembrance)</p>
-<p>Adoration of the Blessed Sacrament in Straide.</p>
-<p>Bohola NS Christmas Carol Service.</p>
-<p>Wednesday, December 16th.</p>
-<p>10.00am</p>
-<p>5.00 – 9.00pm</p>
-<p>Private Intention………(Adoration follows until 12 noon)</p>
-<p>Adoration of the Blessed Sacrament. (Blessed Sacrament Chapel)</p>
-<p>Thursday, December 17th.</p>
-<p>7.30am Straide</p>
-<p>Deceased Members of Moy Davitts GAA Club.</p>
-<p>Friday, December 18th.</p>
-<p>10.0am</p>
-<p>Private Intention.</p>
 <p>Saturday, December 19th.</p>
 <p>7.00pm Bohola</p>
 <p>Stephen Jordan, Rathslevin (3rd Anniversary),</p>
@@ -1109,85 +1080,128 @@
 <p>Sunday, December 20th.</p>
 <p>9.30am Shraheens</p>
 <p>11.00am Straide</p>
+<p>5.00 - 6.00pm</p>
 <p>For all the People.</p>
 <p>Bridget Gallagher, Straide. (Month’s Mind)</p>
 <p>Mary Murray, Ummoon. (24th Anniversary)</p>
+<p>‘The Light is On’ – Christmas Confessions in Bohola and Straide.</p>
+<p>Monday, December 21st.</p>
+<p>11.00am</p>
+<p>1.00pm</p>
+<p>Teresa Dooley (née Judge), Rathruane &amp; Manchester. (1st Anniv.)</p>
+<p>Funeral Mass of Bridie Conlon, Listrisnane.</p>
+<p>Tuesday, December 22nd.</p>
+<p>7.00 - 8.00pm</p>
+<p>No Mass.</p>
+<p>Adoration of the Blessed Sacrament in Straide.</p>
+<p>Wednesday, December 23rd.</p>
+<p>10.00am Straide</p>
+<p>10.00am – 12 noon</p>
+<p>5.00 – 9.00pm</p>
+<p>Private Intention.</p>
+<h3 class="b-head">Adoration of the Blessed Sacrament</h3>
+<p>Adoration of the Blessed Sacrament. (Blessed Sacrament Chapel)</p>
+<p>Thursday, December 24th.</p>
+<p>5.00pm Straide</p>
+<p>7.00pm Bohola</p>
+<p>The Nativity of Our Lord.</p>
+<p>The Nativity of Our Lord.</p>
+<p>Friday, December 25th.</p>
+<p>9.30am Shraheens</p>
+<p>11.00am Straide</p>
+<p>11.00am Bohola</p>
+<p>Christmas Day Mass.</p>
+<p>Christmas Day Mass.</p>
+<p>Christmas Day Mass.</p>
+<p>Saturday, December 26th.</p>
+<p>7.00pm Bohola</p>
+<p>Bernadette Doyle, London &amp; Clogher (1st Anniversary),</p>
+<p>her parents Eileen &amp; M.J. and brothers Michael, John and Aidan.</p>
+<p>Joan Lomax, Barnsley, UK.</p>
+<p>Sunday, December 27th.</p>
+<p>9.30am Shraheens</p>
+<p>11.00am Straide</p>
+<p>For all the People.</p>
+<p>Kathleen &amp; Joe Earley, Knocksaxon, their son Tom,</p>
+<p>and deceased of the Earley and Burke families.</p>
 <p>All Masses in Straide (<a href="https://www.churchtv.ie/straide/" target="_blank" rel="noopener noreferrer">www.churchtv.ie/straide/</a>) and Bohola (<a href="https://www.churchtv.ie/bohola/" target="_blank" rel="noopener noreferrer">www.churchtv.ie/bohola/</a>) are live-streamed.</p>
-<h3 class="b-head">Recent Deaths</h3>
-<p>Please pray for the happy repose of the soul of Walter Geraghty, Bollingbrook Drive, Swinford, and formerly of</p>
-<p>Treenduff who died on Monday last December 7th and whose funeral took place in Bohola on Thursday followed by a private</p>
-<p>cremation. May he rest in peace.</p>
-<p>Your prayers are also requested for the happy repose of the soul of Chris Kelly, Swinford, who died on Sunday last, December 6th</p>
-<p>and whose funeral took place in Swinford on Wednesday. She was mother of Marita Byrne, Listrisnane. May she rest in peace.</p>
-<p>Wedding Bells! Congratulations to Anthony Jordan, Blackfort, Straide, and Eva McHugh, Sandyford, Dublin, who were married in</p>
-<p>The Neale on Friday last, December 11th. We wish them every blessing and many happy years of married life.</p>
-<p>Bambinelli Sunday, December 13th: This weekend we celebrate “Bambinelli Sunday” at all Masses. A suggestion is, following the</p>
-<p>blessing, take your “bambinelli” home and place it in a gift box, wrap it, and save it for Christmas. Let this be the first gift your</p>
-<p>family opens at Christmas, when together you place your Baby Jesus figure in the crib, and have a home blessing of the Nativity.</p>
+<h3 class="b-head">Recent Death</h3>
+<p>Please pray for the happy repose of the soul of Bridie Conlon, Listrisnane, who died on this Friday, December 18th.</p>
+<p>Her remains will repose at the home of her niece, Breda Kelly (F12 E625) on Sunday evening from 5 to 7pm and will arrive in</p>
+<p>Bohola Church for her funeral Mass on Monday at 1pm followed by burial in St Joseph’s Cemetery. May she rest in peace.</p>
+<p>Your prayers are also requested for the happy repose of the soul of Martin Durkin, Chicago and formerly of Carracastle, who died</p>
+<p>on Monday last December 14th. He was the brother of the late John Durkin, Carracastle and cousin of T.J. Hyland, Carracastle.</p>
+<p>May he rest in peace.</p>
 <p>Straide Rosary before Mass will continue throughout December prior to the Sunday Mass, beginning at 10.40am.</p>
-<p>Tea/Coffee Morning will take place in Straide Parochial House after the 11am Mass this Sunday. Thanks as always to the</p>
-<p>members of Straide PPC who make it happen.</p>
-<p>Bohola NS Carol Service: Bohola NS will host a Carol Service next Tuesday evening at 7.00pm in Bohola church. This has been a</p>
-<p>great occasion for the past four years and you are all invited to come along and enter the Christmas spirit. A donation box will be</p>
-<p>at the door in aid of Bohola NS.</p>
-<p>Bohola Parish Choir Practice in preparation for Christmas Eve Mass continues on this Monday evening at 7pm.</p>
-<p>Christmas Confessions: “The Light is on for You” – There will be a visiting priest in Bohola and Straide</p>
-<p>churches next Sunday, December 20th from 5pm to 6pm to hear confessions. You are encouraged to</p>
-<p>avail of this opportunity to prepare for Christmas.</p>
-<p>Advent - The Season of Holy Longing: Throughout Advent, New Pilgrim Path focuses on identifying</p>
-<p>opportunities for encounter through a range of ecumenical online resources – retreats, music,</p>
-<p>prayer, poetry, reflections, images and more. At the end of Advent, we hope we will hear – spoken to</p>
-<p>us - the words of Moses to the Israelites as they emerged from the wilderness after 30 years: “The</p>
-<p>eternal God is your refuge, and underneath are the everlasting arms.” Visit: <a href="https://www.newpilgrimpath.ie" target="_blank" rel="noopener noreferrer">www.newpilgrimpath.ie</a>.</p>
-<p>St. Vincent de Paul Pius X Kiltimagh Conference will collect at Mass in Bohola and Shraheens this</p>
-<p>weekend 12th/13th December. This is our Christmas Collection. You can donation envelopes</p>
-<p>available in church, use the QR code on the posters or donate in the SVP buckets at Mass. We thank</p>
-<p>you in advance for your support of our work in the community. Pius X Help line is <a href="tel:+353868899077" style="color:#1d4ed8;font-weight:600;">086- 8899077</a>.</p>
-<p>Society of SVP, St Patricks Conference, Foxford &amp; District Annual Collection will be taken up at Masses this weekend. SVP</p>
-<p>need your help in assisting us in what will be difficult times for some of our neighbours with basic necessities. The SVP annual</p>
-<p>collection is our primary source of income. We depend on it to meet the needs of many requiring assistance. Please give</p>
-<p>generously. VOLUNTEERS URGENTLY REQUIRED. Contact <a href="tel:+353838887777" style="color:#1d4ed8;font-weight:600;">083-8887777</a>.</p>
-<p>The 54th Edition of the Bohola Post will go on sale in all the usual outlets this week.</p>
-<p>Durkan Bohola Community Park AGM will take place in the Sheridan Memorial Community Centre on this Sunday December</p>
-<p>13th at 6pm. All are welcome.</p>
-<p>Moy Davitts 50/50 Draw: Congratulations to Tom Lavelle who won a jackpot of €484 in the Moy Davitts 50/50 draw last</p>
-<p>Saturday. Thanks to everyone who supported the draw, it is greatly appreciated. Tickets are available in the usual retail</p>
-<p>outlets and by playing on the club app(Moy Davitts GAA).</p>
-<p>Remembrance Mass: Mass to remember all deceased members of Moy Davitts GAA and their families, will be celebrated in</p>
-<p>Straide Church on Thursday next, 17th December at 7.30pm. All are welcome to attend.</p>
-<p>Family Quiz Night will take place on St. Stephen’s night in Straide Community Centre at 8pm. €10 per person, €5 for national</p>
-<p>school children. All are welcome. It is a fundraiser for Straide NS Parents Asociation.</p>
+<p>Christmas Confessions: “The Light is on for You” – There will be a visiting priest in Bohola and Straide churches this Sunday,</p>
+<p>December 20th from 5pm to 6pm to hear confessions. You are encouraged to avail of this opportunity to prepare for Christmas.</p>
+<p>Church of Ireland Carol Service with Brass Band takes place in the Church of Ireland, Foxford on this Sunday evening at 5pm. All</p>
+<p>will be most welcome.</p>
+<p>Christmas Mass of Remembrance will be celebrated next Tuesday, 22nd December at 12.15pm in the Fr Peyton Centre,</p>
+<p>Attymass. All are welcome to join us as we remember and pray for deceased members of our Fr Peyton Centre Community</p>
+<p>Tuesday Group. May they rest in the peace of Christ.</p>
+<p>Advent - The Season of Holy Longing: Throughout Advent, New Pilgrim Path focuses on identifying opportunities for encounter</p>
+<p>through a range of ecumenical online resources. At the end of Advent, we hope we will hear – spoken to us - the words of Moses</p>
+<p>to the Israelites as they emerged from the wilderness after 30 years: “The eternal God is your refuge, and underneath are the</p>
+<p>everlasting arms.” Visit: <a href="https://www.newpilgrimpath.ie" target="_blank" rel="noopener noreferrer">www.newpilgrimpath.ie</a>.</p>
+<p>Family Quiz Night will take place on St. Stephen’s night,</p>
+<p>Saturday 26th, in Straide Community Centre</p>
+<p>at 8pm. €10 per person, €5 for national school children. All are welcome. It is a fundraiser for Straide</p>
+<p>NS Parents Asociation.</p>
+<p>SVP Collection in Straide: Many thanks to all who contributed so generously to the SVP collection in</p>
+<p>Straide on Sunday, December 13th. Your kindness is much appreciated. Funds collected will go to</p>
+<p>needy families in the local area who may be experiencing financial difficulties at this time.</p>
+<p>VOLUNTEERS URGENTLY REQUIRED. Phone <a href="tel:+353838887777" style="color:#1d4ed8;font-weight:600;">083-8887777</a>.</p>
+<p>SVP Collection in Bohola/ Shraheens: Pius X St Vincent de Paul Kiltimagh thanks everyone for the</p>
+<p>generous donations we received for our Winter Collection. Every euro collected is distributed locally.</p>
+<p>Our help line is <a href="tel:+353868899077" style="color:#1d4ed8;font-weight:600;">086-8899077</a>.</p>
+<p>Christmas Gifts from Lough Derg: Joe will offer 10.30am Mass on Christmas Morning for the intentions of all who gave and</p>
+<p>received a Lough Derg Christmas Mass Bouquet. You can join in this special Mass by going to the live stream on</p>
+<p>Children&#x27;s Rosary and Eucharistic Adoration: Join us in the Apparition Chapel, Knock Shrine on Friday, 1st January from 4 to</p>
+<p>4.45pm for a special Children&#x27;s Rosary and Eucharistic Adoration to begin the New Year. All are welcome to come. Children</p>
+<p>can, if they wish, dress up as angels, shepherds, or wise men to welcome Baby Jesus. Gift of Rosary beads and treat for all</p>
+<p>who participate. Suitable for all ages from toddlers to teens, including those new to the Rosary. Children must be</p>
+<p>accompanied by a parent/guardian at all times. For questions, contact <a href="tel:+353872299623" style="color:#1d4ed8;font-weight:600;">087-2299623</a>. See <a href="https://www.ChildrensRosary.org" target="_blank" rel="noopener noreferrer">www.ChildrensRosary.org</a>.</p>
+<p>The 54th Edition of the Bohola Post is now on sale in all the usual outlets.</p>
+<p>Christmas Greetings from Moy Davitts GAA: Moy Davitts GAA wishes all our members, supporters and their families in</p>
+<p>Attymass, Bohola, Foxford and Straide a very Happy Christmas. We sincerely thank everyone who supports our club, both</p>
+<p>within our local communities and from further afield. Your continued generosity, loyalty and encouragement are deeply</p>
+<p>appreciated. Wherever you are celebrating this Christmas, we wish you and your families a peaceful Christmas and a</p>
+<p>happy and healthy New Year.</p>
 <p>Bohola NS - Deposit Return Scheme: Over the past few years, our school’s Deposit Return Scheme has been a great success,</p>
 <p>helping us to purchase additional equipment and resources for our school. We would now love to extend this initiative to the</p>
 <p>wider community. A Re-Turn collection bin is left outside the school every Friday for anyone who wishes to donate empty</p>
 <p>plastic bottles and cans. Please ensure that bottles and cans are not crushed. All funds raised will go towards purchasing</p>
 <p>sensory equipment and additional resources for our classrooms and school. Every bottle can make a difference. Your support</p>
 <p>would be greatly appreciated!</p>
-<p>Straide Women&#x27;s Group wish to thank everyone who supported the 25 Card Game in Straide Community Hall on Friday</p>
-<p>December 4th. Many thanks also to all the generous sponsors of the event. All monies raised will be donated to Prostate and</p>
-<p>Breast Cancer Research.</p>
-<p>Epilepsy Ireland sincerely thank the parishioners of Bohola, Straide and Shraheens who donated €350 to its church gate</p>
-<p>collection last weekend. Special thanks to the volunteer collectors who made it all possible.</p>
-<p>Anam Cara Mayo, the organisation that supports bereaved parents, will hold its monthly Parent Support Evening on</p>
-<p>Tuesday, 15th December at 7.30pm in the TF Royal Hotel, Castlebar. No registration needed.</p>
+<p>Help Mary&#x27;s Meals Feed a Child this Christmas: Mary&#x27;s Meals provides life-changing school meals to more than 3 million</p>
+<p>children living in some of the world&#x27;s poorest communities. The promise of a good meal brings hungry children into the</p>
+<p>classroom where they can gain an education and better opportunities for the future. It costs just €22 to feed a child with</p>
+<p>Mary&#x27;s Meals every day for a school year. We are delighted to share that each donation will have double the impact with our</p>
+<p>Double the Love campaign. Thanks to the generosity of the Tom Cunningham Trust, donations will be doubled until 11th</p>
+<p>January 2027 or until the matched funding pot has reached its limit. To donate, go to <a href="https://www.marysmeals.ie" target="_blank" rel="noopener noreferrer">www.marysmeals.ie</a> or phone 01-</p>
+<p>8535163. Every donation is greatly appreciated. Thank you.</p>
 <p>The Cathaoirleach Awards 2026 – Open for Nominations: Do you know a person or a community group who deserve to see</p>
 <p>their efforts recognised at Mayo County Council’s civic awards? The Cathaoirleach’s Awards honour and celebrate the many</p>
 <p>groups that work quietly behind the scenes to make our communities stronger, more vibrant and caring, often inspiring and</p>
 <p>motivating others to become actively involved in their communities. Details of the Cathaoirleach Awards, including the</p>
 <p>Information Booklet and Nomination Form, are available at <a href="https://www.mayo.ie/cathaoirleachsawards2026" target="_blank" rel="noopener noreferrer">www.mayo.ie/cathaoirleachsawards2026</a>.</p>
-<p>Help Mary&#x27;s Meals Feed a Child this Christmas: Mary&#x27;s Meals provides life-changing school meals to more than 3 million</p>
-<p>children living in some of the world&#x27;s poorest communities. The promise of a good meal brings hungry children into the</p>
-<p>classroom, where they can gain an education and better opportunities for the future. It costs just €22 to feed a child with</p>
-<p>Mary&#x27;s Meals every day for a school year. We are delighted to share that each donation will have double the impact with our</p>
-<p>Double the Love campaign. Thanks to the generosity of the Tom Cunningham Trust, donations will be doubled until 11th</p>
-<p>January 2027 or until the matched funding pot has reached its limit. To donate, go to <a href="https://www.marysmeals.ie" target="_blank" rel="noopener noreferrer">www.marysmeals.ie</a> or phone 01-</p>
-<p>8535163. Every donation is greatly appreciated. Thank you.</p>
-<p>Christmas Gifts from Lough Derg: Joe will offer 10:30am Mass on Christmas Morning for the intentions of all who gave and</p>
-<p>received a Lough Derg Christmas Mass Bouquet. You can join in this special Mass by going to the live stream on</p>
-<p>Gianna Care provides help to anyone experiencing an unexpected pregnancy, or who needs help following an abortion. Their</p>
-<p>trained client advocates, counsellors, nurses and doctors are there to help. See giannacare.ie.</p>
-<p>I’m trying very hard to get into the Christmas spirit</p>
-<p>but the damn cork won’t come out!</p>
+<p>Living Well Programme Castlebar is a free HSE programme which helps people living with a long-term health condition to</p>
+<p>manage their condition and improve their overall wellbeing. Anyone with any chronic illness such as diabetes, arthritis, COPD,</p>
+<p>cardiac illness, anxiety, etc. can benefit from these workshops. The next programme will commence in Castlebar on Thursday,</p>
+<p>January 21st from 10.30am to 1.00pm. The programme is delivered over six weekly workshops (2.5 hrs x 6) by trained leaders.</p>
+<p>Advance registration is required. To find out more, please contact Fiona Cunnane on <a href="tel:+353877185615" style="color:#1d4ed8;font-weight:600;">087-7185615</a> or by email at</p>
+<p><a href="mailto:fcunnane@southmayo.com" target="_blank" rel="noopener noreferrer">fcunnane@southmayo.com</a>.</p>
+<p>Walk the Camino de Santiago – The English Way: Take on the final 110km of the Camino de Santiago – The English Way – on</p>
+<p>a memorable six-day pilgrimage while raising vital funds for cancer research with Breakthrough Cancer Research. From April</p>
+<p>19th to 27th begin your journey in Ferrol, Spain, following the historic pilgrim route through beautiful estuaries, peaceful</p>
+<p>woodlands and rolling green hills. To find out more or register your interest, email <a href="mailto:edel@breakcancer.ie" target="_blank" rel="noopener noreferrer">edel@breakcancer.ie</a> or call <a href="tel:+353214226655" style="color:#1d4ed8;font-weight:600;">021-4226655</a>.</p>
+<p>A Happy Christmas to all our parishioners at home and abroad.</p>
+<p>A special welcome to all who are home for the holiday period</p>
+<p>and warm wishes go to those who can’t be home for one reason or another.</p>
+<p>May everybody be blessed with a safe, peaceful and enjoyable Christmas season.</p>
+<p>Brunette mentions that Christmas falls on a Friday this year.</p>
+<p>Blond says “I hope it’s not the 13th”!</p>
 <p>Straide &amp; Bohola</p></div>
       <div class="note-box">Note: The text version is made automatically from the PDF and may contain errors, so please check the original PDF.</div>
     </div>
@@ -1195,7 +1209,7 @@
     <section class="parish-section">
       <h2 class="section-heading">Other ACHONRY Parishes</h2>
       <input id="parish-filter" class="parish-filter" type="search" placeholder="Filter parishes..." aria-label="Filter parishes" />
-      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="achonry-mullinabreena"><a class="parish-link" href="achonrymullinabreena.html" target="_blank" rel="noopener noreferrer">Achonry-Mullinabreena</a></li><li class="parish-item" data-name="attymass"><a class="parish-link" href="attymass.html" target="_blank" rel="noopener noreferrer">Attymass</a></li><li class="parish-item" data-name="bonniconlon"><a class="parish-link" href="bonniconlon.html" target="_blank" rel="noopener noreferrer">Bonniconlon</a></li><li class="parish-item" data-name="charlestown"><a class="parish-link" href="charlestown.html" target="_blank" rel="noopener noreferrer">Charlestown</a></li><li class="parish-item" data-name="collooney"><a class="parish-link" href="collooney.html" target="_blank" rel="noopener noreferrer">Collooney</a></li><li class="parish-item" data-name="coolaney"><a class="parish-link" href="coolaney.html" target="_blank" rel="noopener noreferrer">Coolaney</a></li><li class="parish-item" data-name="foxford"><a class="parish-link" href="foxford.html" target="_blank" rel="noopener noreferrer">Foxford</a></li><li class="parish-item" data-name="gurteen"><a class="parish-link" href="gurteen.html" target="_blank" rel="noopener noreferrer">Gurteen</a></li><li class="parish-item" data-name="keash"><a class="parish-link" href="keash.html" target="_blank" rel="noopener noreferrer">Keash</a></li><li class="parish-item" data-name="killasser"><a class="parish-link" href="killasser.html" target="_blank" rel="noopener noreferrer">Killasser</a></li><li class="parish-item" data-name="kilmovee"><a class="parish-link" href="kilmovee.html" target="_blank" rel="noopener noreferrer">Kilmovee</a></li><li class="parish-item" data-name="kiltimagh"><a class="parish-link" href="kiltimagh.html" target="_blank" rel="noopener noreferrer">Kiltimagh</a></li><li class="parish-item" data-name="tourlestrane"><a class="parish-link" href="tourlestrane.html" target="_blank" rel="noopener noreferrer">Tourlestrane</a></li><li class="parish-item" data-name="tubbercurry-cloonacool"><a class="parish-link" href="tubbercurrycloonacool.html" target="_blank" rel="noopener noreferrer">Tubbercurry-Cloonacool</a></li></ul>
+      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="achonry-mullinabreena"><a class="parish-link" href="achonrymullinabreena.html" target="_blank" rel="noopener noreferrer">Achonry-Mullinabreena</a></li><li class="parish-item" data-name="ballymote"><a class="parish-link" href="ballymote.html" target="_blank" rel="noopener noreferrer">Ballymote</a></li><li class="parish-item" data-name="collooney"><a class="parish-link" href="collooney.html" target="_blank" rel="noopener noreferrer">Collooney</a></li><li class="parish-item" data-name="coolaney"><a class="parish-link" href="coolaney.html" target="_blank" rel="noopener noreferrer">Coolaney</a></li><li class="parish-item" data-name="foxford"><a class="parish-link" href="foxford.html" target="_blank" rel="noopener noreferrer">Foxford</a></li><li class="parish-item" data-name="gurteen"><a class="parish-link" href="gurteen.html" target="_blank" rel="noopener noreferrer">Gurteen</a></li><li class="parish-item" data-name="killasser"><a class="parish-link" href="killasser.html" target="_blank" rel="noopener noreferrer">Killasser</a></li><li class="parish-item" data-name="kilmovee"><a class="parish-link" href="kilmovee.html" target="_blank" rel="noopener noreferrer">Kilmovee</a></li><li class="parish-item" data-name="kiltimagh"><a class="parish-link" href="kiltimagh.html" target="_blank" rel="noopener noreferrer">Kiltimagh</a></li><li class="parish-item" data-name="tourlestrane"><a class="parish-link" href="tourlestrane.html" target="_blank" rel="noopener noreferrer">Tourlestrane</a></li><li class="parish-item" data-name="tubbercurry-cloonacool"><a class="parish-link" href="tubbercurrycloonacool.html" target="_blank" rel="noopener noreferrer">Tubbercurry-Cloonacool</a></li></ul>
     </section>
   </div>
   <footer class="pp-footer"><div class="footer-inner"><span>© 2026 Parish Press</span><a class="pp-credits-link" href="/credits/">Photo credits</a></div></footer>

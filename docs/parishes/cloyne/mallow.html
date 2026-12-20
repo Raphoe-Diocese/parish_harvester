@@ -227,9 +227,15 @@
       color: #fff;
       flex: 0 0 auto;
     }
-    .pdf-inpage-backup { display: flex; gap: 8px; flex-wrap: wrap; }
-    .pdf-inpage-backup a { color: #fff; font-weight: 700; font-size: 0.85rem; }
-    .pdf-inpage-status { padding: 10px 12px; background: #1f3d3c; color: #d8f0ee; font-size: 0.9rem; }
+    /* Open PDF (left) / Download (right) buttons; same rules as the
+       pp-pdf-toolbar-style block that pdf-inpage-viewer.js injects. */
+    .pdf-inpage-toolbar .pdf-inpage-backup{display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:8px;width:100%}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-width:44px;min-height:44px;padding:8px 18px;background:#166678;color:#fff;border:2px solid #fff;border-radius:8px;font-weight:700;font-size:1rem;line-height:1.2;text-decoration:none;white-space:nowrap;cursor:pointer}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab:hover,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download:hover{background:#fff;color:#166678}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab:focus-visible,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download:focus-visible{outline:3px solid #ffd89a;outline-offset:2px}
+    .pdf-inpage-status { padding: 10px 12px; background: #166678; color: #fff; font-size: 0.9rem; }
+    html body .pdf-inpage-viewer .pdf-inpage-status{background:#166678;color:#fff;border-top:1px solid rgba(255,255,255,.2)}
+    html body .pdf-inpage-viewer .pdf-inpage-status.is-error{background:#ffd89a;color:#3b1f00;border-top-color:#8a5a00}
     .pdf-inpage-pages {
       box-sizing: border-box;
       flex: 0 0 auto;
@@ -988,7 +994,7 @@
   <div class="page">
     
     <header class="header has-hero" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/St_Colman%27s_Cathedral%2C_Cobh.jpg/1280px-St_Colman%27s_Cathedral%2C_Cobh.jpg');background-position:center 20%;">
-      <a class="back-link" href="../../dioceses/cloyne/index.html" target="_blank" rel="noopener noreferrer">← Back to Cloyne newsletters</a>
+      <a class="back-link" href="../../dioceses/cloyne/index.html">← Back to Cloyne newsletters</a>
       <p class="diocese-label">CLOYNE</p>
       <h1>Mallow Parish Bulletin</h1>
       <p class="hero-text">Mass times, notices and parish news from Mallow.</p>
@@ -1052,50 +1058,41 @@
       </div>
       <div id="ocr-panel"><header class="ocr-parish-masthead" id="ocr-parish-mallow" data-parish-name="Mallow"><h2 class="ocr-parish-name">Mallow</h2></header>
 <p class="page-label">Page 1</p>
-<p>13TH DECEMBER 2026 ~ THIRD SUNDAY OF ADVENT – GAUDETE SUNDAY</p>
-<p>The Christmas Schedule of Masses and Confessions is available at</p>
-<p>the church doors. Please take one home with you.</p>
-<p>SOCIETY OF ST VINCENT DE PAUL 2026 ANNUAL APPEAL</p>
-<p>On the occasion of the St Vincent de Paul (SVP) annual appeal, we wish to extend our sincere thanks to</p>
-<p>Monsignor Anthony O’Brien, the priests of the parish, and our many members and volunteers for their</p>
-<p>continued support. As a voluntary organisation, almost all our funding relies on local donations – through</p>
-<p>church gate collections, one-off contributions, bequests, and the proceeds of our Vincent’s shop. On</p>
-<p>behalf of those we serve, we thank you for your ongoing support.</p>
-<p>Despite many parishioners being under financial pressure themselves, church gate collection receipts for</p>
-<p>2026 are projected to remain similar to last year’s – a testament to your generosity. Notwithstanding your</p>
-<p>financial support, the cost of living continues to spiral, as does related support provided by the SVP.</p>
-<p>Rent, electricity, heating, shopping, unexpected illnesses are typical examples of where our clients are</p>
-<p>struggling. We also see an unprecedented increase in requests for support from low and sometimes</p>
-<p>middle-income families, with parents often having to choose between food for themselves and providing</p>
-<p>heating or other essentials for their families.</p>
-<p>Your support is therefore needed more than ever this Christmas. Your ongoing generosity will enable us</p>
-<p>to give a precious bit of relief to those on the financial cliff edge or who are overwhelmed by stress and</p>
-<p>anxiety….and very importantly give them a sense of hope in knowing that there are people out there who</p>
-<p>care. If you could only see the smile and sense of relief on people’s faces when we visit to provide a</p>
-<p>listening ear and some material support, none of which would be possible without your support ….so on</p>
-<p>their behalf WE SINCERELY THANK YOU.</p>
-<p>Wishing you and your loved ones a very happy and blessed Christmas!</p>
-<p>If you need assistance, please contact <a href="tel:+3532250188" style="color:#1d4ed8;font-weight:600;">022-50188</a>, <a href="tel:+353862693571" style="color:#1d4ed8;font-weight:600;">086 2693571</a> or <a href="mailto:mallow@svp.ie" target="_blank" rel="noopener noreferrer">mallow@svp.ie</a>. Your request will be</p>
-<p>treated in strict confidence.</p>
+<p>20TH DECEMBER 2026 ~ FOURTH SUNDAY OF ADVENT</p>
+<p>FOURTH SUNDAY OF ADVENT THEME: JESUS, THE PROMISED MESSIAH</p>
+<p>The role of Mary in the Incarnation is celebrated. She is of that house of David which God promised</p>
+<p>would be built according to his plan. The plan is revealed in Jesus Christ and is now made known to all</p>
+<p>peoples as Messiah.</p>
+<p>There have been, and there are still many people who claim to be “messiahs” and “saviours” of humanity.</p>
+<p>Today’s readings tell us that there is only one true Messiah: Jesus, son of Mary.</p>
+<p>In the first reading, we see in Nathan’s prophecy that the descendants of David will inherit an eternal</p>
+<p>kingdom. In the Gospel, Jesus is presented as the Messiah. He is the King who will sit on the throne of</p>
+<p>His father David forever. The second reading is a song of praise to God for His wonderful works.</p>
+<p>In line with the theme of waiting, conversion, and hope in the Advent season, let us prepare our hearts</p>
+<p>to receive Jesus Christ the Messiah.</p>
+<p>The Parish Office will close on Tuesday 22nd December at 5 and will</p>
+<p>re-open on Thursday 7th January 2027.</p>
 <p>NOTICES</p>
-<p>The 3rd Mass for the children of the 2nd classes and their families in the “Grow in Love in the Parish”</p>
-<p>programme will be at the 10.00am and 11.00am Masses today Sunday, 13th December. Please continue</p>
-<p>to pray for them as they prepare to receive First Confession and First Holy Communion.</p>
-<p>Today is Bambinelli Sunday - Blessing of Infant Jesus figures from home cribs ahead of Christmas</p>
-<p>takes place today.</p>
-<p>Lectio Divina for Advent – An hour of prayerful communal reflection on the following Sunday’s Mass</p>
-<p>Readings at 7.30pm each Thursday of Advent, continues this Thurs., 17th Dec, in the Parish Centre, 27/28</p>
-<p>Bank Place, Mallow P51 ERK0. All welcome.</p>
-<p>Thanks to all who attended, organised and took part in our recent parish Carol Service.</p>
+<p>The Christmas schedule of Masses and Confessions is available at the porches. Please take one home</p>
+<p>with you.</p>
+<p>PLEASE NOTE - Thursday 24th Dec., (Christmas Eve) The only Mass on Christmas Eve morning</p>
+<p>will be the 10.00am Mass in St. Mary’s.</p>
 <p>Adoration Chapel – will remain closed from 4pm on Thurs., 24th Dec., (Christmas Eve) until 10.30am</p>
 <p>on Saturday morning 26th Dec.,(St. Stephen’s Day).</p>
-<p>The Annual Nativity Play will be held on this Tues., 15th Dec., in St. Mary’s Church at 7pm.</p>
-<p>Burnfort Parents Association – Christmas Bingo fundraiser on Sun., 20th Dec., in Burnfort School hall</p>
-<p>at 12.30pm after Mass. All are welcome.</p>
+<p>Rotary Mallow Remembrance Tree Appeal - Tues., 22nd in Main Street and at Supervalu Ballydaheen.</p>
+<p>The Mass for the Intentions will be on Sun., 3rd Jan., at 8.30am in St. Mary’s Church.</p>
+<p>Killavullen Parish Choir and Pastoral Council will hold an Advent Service of Prayer and Song on</p>
+<p>Mon., 21st Dec., from 7.30pm – 9.00pm in Church of St. Nicholas, Killavullen (P51 F853). The theme</p>
+<p>of the Service, appropriate for the winter solstice, will be Christ, Light of the World. All are welcome.</p>
+<p>Refreshments served afterwards.</p>
+<p>ALONE – are seeking volunteers to make a real difference to an older person as a visitation support and</p>
+<p>befriending volunteer. Join us in bringing more connection and community to older people across Ireland.</p>
+<p>See website <a href="https://www.alone.ie" target="_blank" rel="noopener noreferrer">www.alone.ie</a>.</p>
+<p>Contact <a href="mailto:volunteer@alone.ie" target="_blank" rel="noopener noreferrer">volunteer@alone.ie</a> or call 0818 222 024 for further details.</p>
 <p>FEAST DAYS THIS WEEK (Optional observance in italics)</p>
-<p>Sun 13th St Lucy, Virgin &amp; Martyr (not celebrated this year),</p>
-<p>Mon 14th St John of the Cross, Priest &amp;</p>
-<p>Doctor of the Church, Fri 18th St Flannan, Bishop</p>
+<p>Sun 20th St Fachanan, Bishop (not celebrated this year)</p>
+<p>Mon 21st St Peter Canisius, Priest and Doctor of</p>
+<p>the Church, Sat 26th St Stephen, Protomartyr</p>
 <p>THE PARISHES OF MALLOW &amp; MOURNEABBEY</p>
 <h3 class="b-head">Parish Office</h3>
 <p>St Joseph’s Parish Centre, 27/28 Bank Place, Mallow</p>
@@ -1121,8 +1118,8 @@
 <p>Saturday (vigil): 7.30pm</p>
 <p>Sunday: 8.30am &amp; 11.00am</p>
 <p>Sunday: 10.00am &amp; 12.00pm</p>
-<p>Monday – Saturday: 10.00am</p>
-<p>Monday – Friday: 9.15am</p>
+<p>Mon, Tue, Wed, Thur &amp; Sat.: 10.00am</p>
+<p>Monday – Wednesday: 9.15am</p>
 <p>Confessions Saturday after 10.00am Mass Confessions Friday after 9.15am Mass</p>
 <p>Convent of Mercy: Sunday Mass 9.30am</p>
 <p>St John the Baptist, Burnfort</p>
@@ -1137,18 +1134,36 @@
 <p>Catholic newspapers are on sale after Sunday Masses in Mallow.</p>
 <p>Society of St Vincent de Paul Contact (022)50188 or (086)2693571</p>
 <p>MASS INTENTIONS FOR COMING WEEK -</p>
-<p>MONDAY 14TH DECEMBER – SUNDAY 20TH DECEMBER</p>
-<p>St. Mary’s Church Mon Elizabeth Coakley, Tue Margaret Barrett, Wed Tom O’Connell, Sat 10am</p>
-<p>Deceased Members of Lynch Family, Sat Vigil 6.30pm Jimmy O’Flynn and Lilanne O’Flynn,</p>
-<p>Sun 11am First Anniv: Ita McNulty</p>
-<p>Church of the Resurrection Mon Anne Ryan &amp; John D. Murphy, Tue Mary O’Connell, Wed Thur</p>
-<p>Fri Sat Vigil 7.30pm Tom &amp; Ber Dempsey, Sun 10am Tom Begley, Sun 12pm Peg O’Connell</p>
-<p>St. John the Baptist, Burnfort Sun 11.30am Mary Nyhan</p>
-<p>St. Michael the Archangel, Analeentha Sun 10am John O’Sullivan</p>
-<p>Christmas Offerings for the Priests of the Parish –</p>
-<p>Where possible we would appreciate if you could hand in the Christmas Offerings next</p>
-<p>weekend, the 19th/ / 20th December for security reasons. Your offerings are very much</p>
-<p>appreciated.</p>
+<p>MONDAY 21ST DECEMBER – SUNDAY 27TH DECEMBER</p>
+<p>St. Mary’s Church Mon Christmas Remembrance: Kevin Owens, Tue Michael McCormack,</p>
+<p>Wed Claire Howard, Thur First Anniv: Laurence O’Sullivan Sat 10am Helen Healy, Sat Vigil</p>
+<p>6.30pm</p>
+<h3 class="b-head">Months Mind</h3>
+<p>Beatrice Foley, Sun 8.30am Timmy Barry, Sun 11am Jack O’Shea</p>
+<p>Church of the Resurrection Mon Pat &amp; Noreen O’Keeffe, Tue Peter Dooley Wed Donal</p>
+<p>O’Driscoll, Sat Vigil 7.30pm</p>
+<h3 class="b-head">Months Mind</h3>
+<p>Norma Walsh Sun 10am Elizabeth &amp; Jerry O’Shea Sun</p>
+<p>12pm Patrick, Kathleen, Matt &amp; Dan Joe Daly</p>
+<p>St. John the Baptist, Burnfort Sun 11.30am Clare Healy</p>
+<p>Christmas Masses and Confession Times –</p>
+<p>St. Mary’s Church, Confessions – Mon., 21st Tue., 22nd Wed., 23rd December – after 10.00am Mass.</p>
+<p>Thurs., 24th Christmas Eve – 10.30am – 2.00pm.</p>
+<p>Christmas Masses – Christmas Eve Thurs., 24th 5.00pm., 7.00pm &amp; 9.00pm.</p>
+<p>Christmas Day Fri., 25th 8.30am., &amp; 11.00am. St. Stephen’s Day Sat., 26th 10.00am &amp; Vigil Mass</p>
+<p>6.30pm.</p>
+<p>Church of the Resurrection, Confessions – Mon., 21st Tue., 22nd Wed., 23rd after 9.15am Mass.</p>
+<p>Thurs., 24th Christmas Eve – 11.00am – 2.00pm.</p>
+<p>Christmas Masses – Christmas Eve Thurs., 24th 5.00pm &amp; 7.00pm. Christmas Day Fri., 25th</p>
+<p>10.00 am &amp; 12.00 noon. St. Stephen’s Day Sat., 26th Vigil Mass 7.30pm.</p>
+<p>Mourneabbey Christmas Masses –</p>
+<p>St. Michael the Archangel Analeentha Christmas Eve, Thurs., 24th – 6.00pm</p>
+<p>Christmas Day, Fri., 25th 10.00am.</p>
+<p>St. John the Baptist, Burnfort Christmas Eve, Thurs., 24th - 7.30pm. Christmas Day, Fri., 25th</p>
+<p>11.30am. (Masses on Sunday 27th December as normal in both churches).</p>
+<p>Christmas Offerings for the Priests of the Parish may be handed in at any of the</p>
+<p>Masses this weekend or at any of the Masses over the Christmas period.</p>
+<p>Your offerings are very much appreciated.</p>
 <p>(Please make cheques payable to Mallow Catholic Church)</p>
 <p>Mallow &amp; Mourneabbey</p></div>
       <div class="note-box">Note: The text version is made automatically from the PDF and may contain errors, so please check the original PDF.</div>
@@ -1157,7 +1172,7 @@
     <section class="parish-section">
       <h2 class="section-heading">Other CLOYNE Parishes</h2>
       <input id="parish-filter" class="parish-filter" type="search" placeholder="Filter parishes..." aria-label="Filter parishes" />
-      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="charleville"><a class="parish-link" href="charleville.html" target="_blank" rel="noopener noreferrer">Charleville</a></li><li class="parish-item" data-name="cloyne"><a class="parish-link" href="cloyneparish.html" target="_blank" rel="noopener noreferrer">Cloyne</a></li><li class="parish-item" data-name="fermoy"><a class="parish-link" href="fermoy.html" target="_blank" rel="noopener noreferrer">Fermoy</a></li><li class="parish-item" data-name="killavullen &amp; annakisha"><a class="parish-link" href="killavullenannakisha.html" target="_blank" rel="noopener noreferrer">Killavullen &amp; Annakisha</a></li><li class="parish-item" data-name="midleton"><a class="parish-link" href="midleton.html" target="_blank" rel="noopener noreferrer">Midleton</a></li><li class="parish-item" data-name="mitchelstown"><a class="parish-link" href="mitchelstown.html" target="_blank" rel="noopener noreferrer">Mitchelstown</a></li></ul>
+      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="charleville"><a class="parish-link" href="charleville.html" target="_blank" rel="noopener noreferrer">Charleville</a></li><li class="parish-item" data-name="cloyne"><a class="parish-link" href="cloyneparish.html" target="_blank" rel="noopener noreferrer">Cloyne</a></li><li class="parish-item" data-name="fermoy"><a class="parish-link" href="fermoy.html" target="_blank" rel="noopener noreferrer">Fermoy</a></li><li class="parish-item" data-name="killavullen &amp; annakisha"><a class="parish-link" href="killavullenannakisha.html" target="_blank" rel="noopener noreferrer">Killavullen &amp; Annakisha</a></li><li class="parish-item" data-name="mitchelstown"><a class="parish-link" href="mitchelstown.html" target="_blank" rel="noopener noreferrer">Mitchelstown</a></li><li class="parish-item" data-name="newmarket &amp; taur"><a class="parish-link" href="newmarkettaur.html" target="_blank" rel="noopener noreferrer">Newmarket &amp; Taur</a></li></ul>
     </section>
   </div>
   <footer class="pp-footer"><div class="footer-inner"><span>© 2026 Parish Press</span><a class="pp-credits-link" href="/credits/">Photo credits</a></div></footer>

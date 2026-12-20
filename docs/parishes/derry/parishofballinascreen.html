@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5" />
-  <title>Ballinascreen (&amp; Desertmartin amalgamated) Bulletin — 13/12/2026</title>
+  <title>Ballinascreen (&amp; Desertmartin amalgamated) Bulletin — 20/12/2026</title>
   <link rel="icon" type="image/png" href="/favicon.png" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   
@@ -227,9 +227,15 @@
       color: #fff;
       flex: 0 0 auto;
     }
-    .pdf-inpage-backup { display: flex; gap: 8px; flex-wrap: wrap; }
-    .pdf-inpage-backup a { color: #fff; font-weight: 700; font-size: 0.85rem; }
-    .pdf-inpage-status { padding: 10px 12px; background: #1f3d3c; color: #d8f0ee; font-size: 0.9rem; }
+    /* Open PDF (left) / Download (right) buttons; same rules as the
+       pp-pdf-toolbar-style block that pdf-inpage-viewer.js injects. */
+    .pdf-inpage-toolbar .pdf-inpage-backup{display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:8px;width:100%}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-width:44px;min-height:44px;padding:8px 18px;background:#166678;color:#fff;border:2px solid #fff;border-radius:8px;font-weight:700;font-size:1rem;line-height:1.2;text-decoration:none;white-space:nowrap;cursor:pointer}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab:hover,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download:hover{background:#fff;color:#166678}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab:focus-visible,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download:focus-visible{outline:3px solid #ffd89a;outline-offset:2px}
+    .pdf-inpage-status { padding: 10px 12px; background: #166678; color: #fff; font-size: 0.9rem; }
+    html body .pdf-inpage-viewer .pdf-inpage-status{background:#166678;color:#fff;border-top:1px solid rgba(255,255,255,.2)}
+    html body .pdf-inpage-viewer .pdf-inpage-status.is-error{background:#ffd89a;color:#3b1f00;border-top-color:#8a5a00}
     .pdf-inpage-pages {
       box-sizing: border-box;
       flex: 0 0 auto;
@@ -988,12 +994,12 @@
   <div class="page">
     
     <header class="header has-hero" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/Derry_St._Eugene%27s_Cathedral_2019_09_29.jpg/1280px-Derry_St._Eugene%27s_Cathedral_2019_09_29.jpg');background-position:center;">
-      <a class="back-link" href="../../dioceses/derry/index.html" target="_blank" rel="noopener noreferrer">← Back to Derry newsletters</a>
+      <a class="back-link" href="../../dioceses/derry/index.html">← Back to Derry newsletters</a>
       <p class="diocese-label">DERRY</p>
       <h1>Ballinascreen (&amp; Desertmartin amalgamated) Parish Bulletin</h1>
       <p class="hero-text">Mass times, notices and parish news from Ballinascreen (&amp; Desertmartin amalgamated).</p>
       
-      <p class="meta">This week&#x27;s bulletin for Ballinascreen (&amp; Desertmartin amalgamated) — 13/12/2026. Also in the Derry Diocese newsletters.</p>
+      <p class="meta">This week&#x27;s bulletin for Ballinascreen (&amp; Desertmartin amalgamated) — 20/12/2026. Also in the Derry Diocese newsletters.</p>
       <a class="download-link-top pdf-force-download" href="parishofballinascreen.pdf" download="parishofballinascreen.pdf">Download (PDF)</a>
     </header>
     
@@ -1050,11 +1056,11 @@
         </div>
         <a class="ocr-open-text" href="parishofballinascreen-ocr.html" target="_blank" rel="noopener noreferrer">Open text in new tab</a>
       </div>
-      <div id="ocr-panel"><header class="ocr-parish-masthead" id="ocr-parish-ballinascreen-desertmartin-amalgamated" data-parish-name="Ballinascreen (&amp; Desertmartin amalgamated)"><h2 class="ocr-parish-name">Ballinascreen (&amp; Desertmartin amalgamated)</h2><p class="ocr-parish-date">13/12/2026</p></header>
+      <div id="ocr-panel"><header class="ocr-parish-masthead" id="ocr-parish-ballinascreen-desertmartin-amalgamated" data-parish-name="Ballinascreen (&amp; Desertmartin amalgamated)"><h2 class="ocr-parish-name">Ballinascreen (&amp; Desertmartin amalgamated)</h2><p class="ocr-parish-date">20/12/2026</p></header>
 <p class="page-label">Page 1</p>
 <p>BALLINASCREEN &amp; DESERTMARTIN PARISHES</p>
-<p>13 DECEMBER 2026</p>
-<p>No. 61 ~ THIRD SUNDAY OF ADVENT (GAUDETE SUNDAY)</p>
+<p>20 DECEMBER 2026</p>
+<p>No. 62 ~ FOURTH SUNDAY OF ADVENT</p>
 <h3 class="b-head">PARISH CONTACT</h3>
 <p>DETAILS</p>
 <p>Fr. Peter Madden PPVF</p>
@@ -1095,8 +1101,6 @@
 <p>0808 808 8000 / Textphone 18001 0808 808 8000.</p>
 <p>SVP HELPLINE</p>
 <p>Helpline telephone number: <a href="tel:+3537710838050" style="color:#1d4ed8;font-weight:600;">07710838050</a></p>
-<p>Anyone in need of Christmas support, please contact SVP by Telephone or Text in complete confidence by</p>
-<p>Friday 4 December.</p>
 <p>GAMBLING HELPLINE</p>
 <p>Help is available, phone: <a href="tel:+442871351329" style="color:#1d4ed8;font-weight:600;">02871351329</a></p>
 <p>SPERRIN FOODBANK</p>
@@ -1116,146 +1120,139 @@
 <p>NOTICES FOR THE BULLETIN</p>
 <p>Notices for the Bulletin should be received by 1.00 pm on Wednesday, preferably by email to:</p>
 <p><a href="mailto:ballinascreenparish@gmail.com" target="_blank" rel="noopener noreferrer">ballinascreenparish@gmail.com</a></p>
-<p>VIGIL MASSES SATURDAY 19 DECEMBER</p>
+<p>VIGIL MASSES SATURDAY 26 DECEMBER</p>
 <p>St Patrick’s, Keenaught: 4.30 pm</p>
 <p>Holy Rosary: 6.00 pm</p>
-<p>SUNDAY MASSES - 20 DECEMBER</p>
+<p>SUNDAY MASSES - 27 DECEMBER</p>
 <p>St Columba’s, Straw: 9.00 am</p>
 <p>St Mary’s, Coolcalm: 10.00 am</p>
 <p>St Patrick’s, Sixtowns: 11.00 am</p>
 <p>St Eugene’s, Moneyneena: 12 noon</p>
-<p>MASSES FOR THIS WEEK</p>
-<p>Monday 14 December</p>
-<p>10.00 am ~ Holy Rosary Church.</p>
-<p>Tuesday 15 December</p>
-<p>10.00 am ~ St Mary’s, Coolcalm.</p>
-<p>2.00 pm ~ Holy Rosary Church - St Colm&#x27;s High School Carol Service.</p>
-<p>Wednesday 16 December</p>
-<p>10.00 am ~ Holy Rosary Church.</p>
-<p>Thursday 17 December</p>
-<p>10.00 am ~ St Mary’s, Coolcalm.</p>
-<p>1.00 pm ~ St Columba’s, Straw - St Columba’s Primary School.</p>
-<p>Friday 18 December</p>
-<p>10.00 am ~ St Mary’s, Coolcalm.</p>
-<p>7.30 pm ~ Holy Rosary Church.</p>
-<p>ADVENT CONFESSIONS FOR CHRISTMAS</p>
-<p>Ballinascreen: Holy Rosary at 5.30 pm - before Vigil Mass on Saturday.</p>
-<p>Desertmartin: St. Patrick&#x27;s, Keenaught at 4.00 pm - before Vigil Mass on Saturday.</p>
-<p>Saturday 19 December - 11.00 am Sixtowns &amp; Keenaught.</p>
-<p>Advent Penitential Services:</p>
+<p>MASSES / SERVICES FOR THIS WEEK</p>
+<p>Monday 21 December</p>
+<p>10.00 am ~ Holy Rosary Church - Mass.</p>
+<p>7.30 pm ~ Holy Rosary Church - Advent Penitential Service.</p>
+<p>Tuesday 22 December</p>
+<p>10.00 am ~ St. Patrick’s, Keenaught - Mass.</p>
+<p>7.30 pm ~ St. Patrick’s, Keenaught. Advent Penitential Service.</p>
+<p>Wednesday 23 December</p>
+<p>10.00 am ~ Holy Rosary Church - Mass.</p>
+<p>Thursday 24 December - Christmas Eve</p>
+<p>10.00 am ~ St. Mary’s, Coolcalm - Confessions.</p>
+<p>10.00 am ~ Holy Rosary Church - Confessions.</p>
+<p>Christmas Eve Vigil Masses</p>
+<p>4.30 pm ~ St. Patrick’s, Keenaught.</p>
+<p>5.00 pm ~ St. Eugene’s, Moneyneena.</p>
+<p>6.00 pm ~ Holy Rosary Church.</p>
+<p>8.00 pm ~ St. Columba’s, Straw.</p>
+<p>9.00 pm ~ St. Patrick’s, Sixtowns.</p>
+<p>Friday 25 December - Christmas Day Masses</p>
+<p>9.00 am ~ St. Columba’s, Straw.</p>
+<p>10.00 am ~ St. Mary’s, Coolcalm - DDS Mass.</p>
+<p>11.00 am ~ St. Patrick’s, Sixtowns.</p>
+<p>12 noon ~ St Eugene’s, Moneyneena.</p>
+<p>ADVENT PENITENTIAL SERVICES</p>
 <p>Monday 21 December - Holy Rosary at 7.30 pm.</p>
 <p>Tuesday 22 December - St. Patrick&#x27;s, Keenaught at 7.30 pm.</p>
 <p>FEASTS OF THE WEEK</p>
-<p>Monday 14 December: St John of the Cross.</p>
-<p>Friday 18 December: St Flannan.</p>
-<p>ST COLM’S H.S. CAROL SERVICE</p>
-<p>St Colm’s High School Carol Service will be held in</p>
-<p>Tuesday 15 December at 2.00 pm in Holy Rosary Church. Everyone Welcome</p>
-<p>CHRISTMAS NATIVITY</p>
-<p>St Mary; s Primary school presents P3 &amp; P4 Christmas Nativity, It’s A Party! On</p>
-<p>Wednesday 16 December at 6.00 pm in Holy Rosary Church.</p>
-<p>Everyone Welcome.</p>
-<p>CHRISTMAS MASS AT BALLINMASCREEN FOLD</p>
+<p>Monday 21 December: St Peter Canisius.</p>
+<p>Wednesday 23 December: St John of Kanty.</p>
+<p>Friday 25 December: The Nativity of Our Lord Jesus Christ.</p>
+<p>Saturday 26 December: St. Stephen.</p>
+<p>D.D.S MASS</p>
+<p>If you wish to enrol someone in the society, please contact the Parish Office. The fee for a living or deceased member is £20.</p>
 <hr>
 <p class="page-label">Page 3</p>
-<p>Christmas mass at The Fold will be held on</p>
-<p>Thursday 17 December at 1.00 pm. Confessions from 12 noon.</p>
-<p>CHRISTMAS MASS - STRAW PRIMARY SCHOOL</p>
-<p>Christmas Mass for Starw P.S. will be held on</p>
-<p>Thursday 17 December at 1.00 pm in St Columba’s Church, Straw. Everyone Welcome.</p>
-<p>ST PATRICK’S COLLEGE - CAROL SERVICE</p>
-<p>The College Carol Service will be held on</p>
-<p>Tuesday 15 December at 7.30 pm in St Mary&#x27;s Church, Maghera. Everyone welcome.</p>
-<p>A WALK THROUGH THE CHRISTMAS STORY</p>
-<p>Join us this year for a walk through the Christmas story around St. Patrick&#x27;s Catholic Church in Crossroads, Killygordon. This self-guided tour</p>
-<p>will include different scenes set up around the Church from the Christmas story and includes a Live Crib with animals, finishing up with candlelit</p>
-<p>adoration and Christmas carols inside the Church with confessions available throughout. Refreshments served at the Parochial House. This free</p>
-<p>event will be open from 4.00 pm to 6.00 pm on Sunday, December 20th. *If you would like to help as a volunteer or donate anything, please</p>
-<p>contact the Servant Sisters-Tel.: <a href="tel:+353858763564" style="color:#1d4ed8;font-weight:600;">085 876 3564</a> or</p>
-<h4 class="b-sub">Email</h4>
-<p><a href="mailto:derryshm@homeofthemother.org" target="_blank" rel="noopener noreferrer">derryshm@homeofthemother.org</a>.</p>
+<p>The following Masses will be offered for the deceased members of the Derry Diocesan Society:</p>
+<p>Friday 25 December at 10.00 am in St Mary’s, Coolcalm and</p>
+<p>Tuesday 29 December at 10.00 am in Holy Rosary Church.</p>
+<p>ST STEPHEN’S DAY / ANNIVERSARY MASS</p>
+<p>There will be NO Anniversary Mass on</p>
+<p>Friday 25 December (Christmas Day). Names of deceased loved ones will be prayed for at Masses held</p>
+<p>on 26 &amp; 27 December or included in the Anniversary Mass on 1 January 2027.</p>
+<p>ST PATRICKS CHURCH, KEENAUGHT</p>
+<p>A webcam has been installed at St Patrick’s Church, Keenaught. It can be accessed via <a href="https://www.churchservices.tv/keenaught" target="_blank" rel="noopener noreferrer">www.churchservices.tv/keenaught</a></p>
 <p>DEATHS</p>
 <p>We extend our prayerful sympathy to the family and relatives of:</p>
-<p>Maggie McNamee, Sixtowns Rd.;</p>
-<p>Tommy Brunton, Mulnavoo;</p>
-<p>Danny McKenna, Carnamoney Lane;</p>
-<p>Doreen Ross, Kilrea.</p>
+<p>Brigid McGuigan, Fivemilestraight;</p>
+<p>Jim Higgins, Luney Road;</p>
+<p>Davy O’Kane, St Patrick’s Street.</p>
+<h3 class="b-head">MONTH&#x27;S MIND</h3>
+<p>MASS</p>
+<p>The Month&#x27;s Mind Mass for Kathleen Kelly, Sixtowns Road, will take place on</p>
+<p>Sunday 27 December at 3.00 pm in St Patrick’s Church, Sixtowns.</p>
+<p>The Month&#x27;s Mind Mass for Paul Bradley, will take place on</p>
+<p>Saturday 2 January 2027, in St. Patrick’s Church, Keenaught at 4.30pm.</p>
+<p>FIRST ANNIVERSARY MASSES</p>
+<p>The First Anniversary Mass for Brendan McBride, Corrdarragh, will take place on</p>
+<p>Friday 1 January 2027 at 7.30 pm in Holy Rosary Church.</p>
+<p>The First Anniversary Mass for Aidan Kelly, will take place on</p>
+<p>Friday 1 January 2027 at 7.30 pm in Holy Rosary Church.</p>
+<p>The First Anniversary Mass for Lily McGuigan, will take place on</p>
+<p>Saturday 2 January 2027 at 4.30 pm in St Patrick’s Church, Keenaught.</p>
 <h3 class="b-head">ANNIVERSARIES</h3>
 <p>Ballinascreen:</p>
-<p>First Anniversaries:</p>
-<p>Cathal McKenna, Glenshane Pk.;</p>
-<p>Patrick O’Neill, Disert;</p>
-<p>Sean McGlone, Moykeeran Cres.;</p>
-<p>Seamus McGuigan, Cookstown &amp; Draperstown.</p>
-<h3 class="b-head">Anniversaries</h3>
-<p>James Kelly, Drumderg Rd.;</p>
+<p>Carmel McCartan, Bancran Rd;</p>
+<p>Michael McGuigan, Moykeeran Drive;</p>
+<p>Alice Hughes, Moneyneena Rd;</p>
+<p>Briege Lawless, Cloane Rd.;</p>
+<p>Patsy Kennedy, Bancran Rd.;</p>
 <p>Bridget Stokes, Campbelltown;</p>
-<p>Carmel Cartan, Bancran Rd.;</p>
-<p>Helen Heron, Fivemilestraight;</p>
-<p>Paddy Heron, Eglinton.</p>
+<p>Henry McSorley, Leeds;</p>
+<p>May Gallagher, Cloane Rd.</p>
 <p>Desertmartin:</p>
-<p>Johnny O’Hagan;</p>
-<p>Pat O’Neill;</p>
-<p>Gerard O’Neill;</p>
-<p>Elizabeth O’Connor;</p>
-<p>Baby Jude Trainor;</p>
-<p>Annie Kelly (Dan);</p>
-<p>Mary Bridget McGovern;</p>
-<p>Frankie McCann;</p>
-<p>Agnes Walls, Luney.</p>
-<p>WEDDINGS</p>
-<p>Congratulations and best wishes for the future to:</p>
-<p>Lauren McKenna and Kevin McCallion who recently celebrated the Sacrament of Marriage in St Eugene’s Church, Moneyneena;</p>
-<p>Eimear Kelly and Martin Bradley who recently celebrated the sacrament of Marriage in Desertmartin.</p>
+<p>Eddie McGurk;</p>
+<p>Katie McGurk;</p>
+<p>Hugh McGuckin, Cranny;</p>
+<p>Joseph McHugh;</p>
+<p>Briege McGurk;</p>
+<p>Ellen McIvor;</p>
+<p>Peter Kearney;</p>
+<p>Mary McBride.</p>
 <p>BAPTISMS</p>
 <p>We welcome into God’s family through the Sacrament of Baptism:</p>
-<p>Callan Finn O&#x27;Hagan, Cullion Road;</p>
-<p>Michael Patrick Doyle, Sixtowns Road.</p>
+<p>Johnny Michael Kelly, Cordarragh Heights;</p>
+<p>Darragh Cleary, Sixtowns Road;</p>
+<p>Everly Grace McBride, Cordarragh Heights;</p>
+<p>Cahir Karl McAuley, Strawmore Road.</p>
 <p>TWELVE DAYS OF CHRISTMAS DRAW</p>
-<p>Desertmartin Parish Christmas Draw will have draws every day for the 12 days between Christmas Day and</p>
-<p>Tuesday 5 January 2026. The total</p>
-<p>prize fund is £5000. Tickets are £20 each, and are on sale at both Ballinascreen and Desertmartin Parish Offices, Heron’s Gift Shop. Moneyneena</p>
+<p>Last few days to get your tickets! Draw commences Christmas Day! Draws every day for the 12 days between Christmas Day and Tuesday</p>
+<p>5 January 2026. The total prize fund is £5000. Tickets are £20 each.</p>
+<p>Ballinascreen Parish office will be open for ticket sales on 24 December from 11.00 am to 1.00 pm. Tickets are also on sale at both</p>
+<p>Ballinascreen and Desertmartin Parish Offices, Heron’s Gift Shop, Moneyneena Ballinascreen Credit Union and after all masses in</p>
+<p>Desertmartin Churches.</p>
+<p>Everyone’s tickets will be included in all draws, giving you 33 chances to win prizes!</p>
 <hr>
 <p class="page-label">Page 4</p>
-<p>P.O. &amp; Ballinascreen Credit Union.</p>
-<p>Everyone’s tickets will be included in all draws, giving you 33 chances to win prizes!</p>
 <p>Prizes - For the first 10 days there will be 3 prizes of £100 each day. On the eleventh day there will be 2 prizes of £500, and on the</p>
 <p>twelfth and last day of Christmas there is 1 final prize of £1000.</p>
-<p>Gift a Christmas Ticket to family and friends this Christmas.</p>
-<p>CHRISTMAS HAMPER APPEAL</p>
-<p>If you would like to donate nonperishable items to the Christmas Appeal, donation points can be found in all the local schools, Centra</p>
-<p>and Devlin&#x27;s Moneyneena. The Workspace Group and at the Annual Carol Service in Holy Rosary Church on</p>
-<p>Sunday 13 December.</p>
+<p>A ticket would make a nice Christmas gift for your family and friends this Christmas time. Proceeds going towards the running of Desertmartin</p>
+<p>Parish &amp; essential work to be carried out at St. Patrick’s Keenaught.</p>
 <p>CHILDREN IN CROSSFIRE</p>
-<p>Representatives from Children in Crossfire will visit our parish on</p>
+<p>Representatives from Children in Crossfire will visit our parish this weekend,</p>
 <p>Saturday 19 and</p>
-<p>Sunday 20 December to update us on their work in Tanzania</p>
-<p>and Ethiopia. They will speak in particular about a programme they are running to provide schoolchildren in Tanzania with a daily nutritious</p>
-<p>meal. Door collections will be held after each Mass. Please support them in any way you can.</p>
-<p>ST. COLM’S HIGH SCHOOL DRAW WINNERS</p>
-<p>Congratulations to all our School Draw 2026 winners!</p>
-<p>£1000 - Rosie Taylor, Desertmartin.</p>
-<p>£500 - Annie Vaughan, Moneymore.</p>
-<p>£300 - Danny Boyle, Ballinascreen.</p>
-<p>£200 - Cathal Doyle, Sixtowns.</p>
-<p>£100 - Patricia McMaster, Draperstown.</p>
-<p>Pupil Prize Winner Charlottle Kelly.</p>
+<p>Sunday 20 December, to update us on their work</p>
+<p>in Tanzania and Ethiopia. They will speak in particular about a programme they are running to provide schoolchildren in Tanzania with a daily</p>
+<p>nutritious meal. Door collections will be held after each Mass. Please support them in any way you can.</p>
+<p>LIFELINE</p>
+<p>Lifeline can provide advice to someone concerned about an individual. Family, friends or colleagues can call Lifeline if you are worried that</p>
+<p>someone is struggling or might be thinking about suicide and you aren’t sure how to talk to them. It is Northern Ireland’s Crisis Response</p>
+<p>Helpline, available 24/7, free to call, and calls are answered by trained counsellors.</p>
+<h4 class="b-sub">Tel</h4>
+<p>0808 808 8000 / Textphone 18001 0808 808 8000.</p>
+<p>More information on the service is available at: <a href="https://www.lifelinehelpline.info" target="_blank" rel="noopener noreferrer">www.lifelinehelpline.info</a></p>
 <p>PARISH COLLECTIONS</p>
 <p>Ballinascreen:</p>
-<p>Weekly Collection - £2315</p>
-<p>Renovation Collection - £2273.47</p>
+<p>Weekly Collection - £3412</p>
+<p>Renovation Collection - £2644.21</p>
 <p>Desertmartin:</p>
-<p>Weekly Collection - £965</p>
-<p>Renovation Collection - £600</p>
+<p>Weekly Collection - £1180</p>
 <p>Thank you for your generous support which is greatly appreciated.</p>
-<p>WARM WELCOME WEDNESDAY</p>
-<p>Over 60s Christmas Luncheon Club,</p>
-<p>Wednesday 16 December from 11.00 am to 1.00 pm (food served at 12.15pm) – join us for this great</p>
-<p>community event in Workspace Community Hub, where you can catch-up and have a chat with neighbours while enjoying a free Christmas</p>
-<p>lunch. We will be joined by pupils from St Mary’s Primary School who will perform Christmas hymns and music. Free transport to the luncheon</p>
-<p>club is also available for anyone in the Ballinascreen and surrounding area who doesn’t have access to transport or has mobility issues. As places</p>
-<p>are limited, please contact Workspace on <a href="tel:+442879628113" style="color:#1d4ed8;font-weight:600;">028 7962 8113</a> by 12 noon on</p>
-<p>Monday 14 December, to book your place.</p>
+<p>Totals shown include November Standing Orders from Parishioners. If you would like to avail of this option please contact the Parish Office.</p>
+<p>THE IRISH MEN&#x27;S ROSARY</p>
+<p>Is taking place, in Draperstown on</p>
+<p>Saturday 2 January 2027 at 1.00 pm. At the Junction of St Patrick&#x27;s St. &amp; Derrynoid Road, beside Delicious</p>
+<p>Café. Everyone welcome.</p>
 <p>ST. MARY&#x27;S GRAMMAR SCHOOL CENTENARY</p>
 <p>We invite all current &amp; past pupils, staff and parents to share your memories and photographs as we celebrate 100 years of St. Mary’s. Share your</p>
 <p>story in 100-300 words, or photographs you wish to share of pupils, staff, the building or events. Email your story or photos to</p>
@@ -1264,28 +1261,38 @@
 <p>A NEW WALK - SIÚLÓID NUA</p>
 <p>Easy Peasy Walks - Siúlóidí Éasca Péasca in association with S.T.E.P.S. For 5 weeks, at 1:30 at Ballinascreen Club. Come along &amp; learn a Couple</p>
 <p>of Words of Irish (Cúpla Focal) on the walk. Upcoming dates are 7, 14 &amp; 21 December. All welcome. Fáilte roimh chách.</p>
-<p>KNOCKNAGIN HALL</p>
+<p>KNOCKNAGIN HALL COMMITTEE</p>
 <p>Boxing night Dance:</p>
 <p>Saturday 26 December from 9.00 pm to Midnight. Music by Pat McKenna Duo. Adm £7, includes refreshments.</p>
-<p>Pre-Loved popup: Keep</p>
-<p>Sunday 31 January 2027 free for Pre-Loved pop-up, from 11.00 am to 3.00 pm. Sellers tables £20. For booking contact</p>
-<p><a href="tel:+3537746895968" style="color:#1d4ed8;font-weight:600;">077 4689 5968</a> / <a href="tel:+3537887614094" style="color:#1d4ed8;font-weight:600;">078 8761 4094</a>.</p>
 <p>All other Activities have stopped for Christmas break.</p>
-<p>Sarsfield’s Accordion Band:</p>
-<p>December Draw winner: £50, Leah Higgins, Magherafelt.</p>
-<p>Free draw for paid up members: £50, Noel McGrath, Upperlands.</p>
+<p>We would like to say a huge thank you to all our wonderful volunteers, groups and patrons for your support, help, and continued involvement</p>
+<p>throughout 2026. It is very much appreciated. Wishing everyone a very happy and peaceful Christmas and a healthy and prosperous New Year.</p>
+<p>We look forward to welcoming you all back to the hall in 2027.</p>
+<p>TIRGAN HALL</p>
+<p>There is something for everyone this Boxing Day, 26 December 2026, at Tirgan Hall, for those who fancy a healthy start to your boxing day</p>
+<p>morning. Boxing Day Run (10k) - £10. Family Walk (3.5k) - £5. Registration 9.00 am. Run starts at 10.00 am.</p>
+<p>Christmas Catch Up:</p>
+<p>Sunday 27 December 2026 in Tirgan Hall from 4.30 pm. Man Utdv Nottingham Forest; Arsenal v Crystal Palace. Then</p>
+<p>music from 9.00 pm to close – Country Girls’ Night Out and Old School Hits. Everyone welcome to catch up.</p>
+<p>SIXTOWNS HISTORY AND HERITAGE GROUP</p>
+<p>Traditional Music Session takes place today,</p>
+<p>Sunday 20 December, in The Shepherds Rest at 6.00 pm. All musicians, singers and listeners</p>
+<p>welcome. Always a great night.</p>
+<p>SIXTOWNS CROSS COMMUNITY CENTRE</p>
+<p>Christmas Social Dance will be held on</p>
+<p>Monday 28 December at 9.30 pm. Music by Peter &amp; Vincy. All welcome. Refreshments Served.</p>
 <hr>
 <p class="page-label">Page 5</p>
-<p>2027 calendars on sale £7 - contact any band member. Band practice has stopped for Christmas break recommences on</p>
-<p>Thursday 14</p>
-<p>January at 7:30pm. We are keen to hear from anyone interested in learning to play Snare Drum and Accordion. No previous experience is</p>
-<p>necessary – just a willingness to learn, get involved and have some fun!</p>
-<p>SIXTOWNS HISTORY AND HERITAGE GROUP</p>
-<p>Traditional music Session takes place next</p>
-<p>Sunday 20 December in The Shepherds Rest at 6.00 pm. All musicians, singers and listeners welcome.</p>
-<p>Always a great night.</p>
-<p>CLEANING ST PATRICK’S CHURCH, KEENAUGHT</p>
-<p>Wednesday 16 December at 7.00 pm. Anyone available please come along to help clean the church for Christmas.</p>
+<p>GAELSCOIL NA SPEIRÍNÍ, STRAW</p>
+<p>Primary 1 places available from September 2027. (Your child does not need to attend Naíscoil to attend Gaelscoil).</p>
+<p>NAÍSCOIL NA SPEIRÍNÍ NURSERY UNIT, STRAW</p>
+<p>26 Full-Time Nursery Places Available from September 2027 (9.00 am to 1.30 pm). Monday-Friday. Apply online at Connect Portal. Opens</p>
+<p>on Wednesday 6 January 2027 at 12 noon and closes on Wednesday 20 January at 12 noon.</p>
+<p>OPEN DAY AT ST. PIUS X COLLEGE, MAGHERAFELT</p>
+<p>Saturday 9 January 2027.</p>
+<p>Session 1: From 9.30 am to 12 noon.</p>
+<p>Session 2: From 11.30 am to 2.00 pm.</p>
+<p>Please scan the QR code to book:</p>
 <p>PARISH BAPTISMS 2026</p>
 <p>Ballinascreen Parish:</p>
 <p>All bookings to be made via Ballinascreen Parish Office on <a href="tel:+442879628248" style="color:#1d4ed8;font-weight:600;">02879628248</a> or</p>
@@ -1296,27 +1303,36 @@
 <p>Desertmartin Parish:</p>
 <p>To book a baptism, contact Fr McCaul on <a href="tel:+442879632196" style="color:#1d4ed8;font-weight:600;">02879632196</a> or Desertmartin Parish Office on <a href="tel:+442879397047" style="color:#1d4ed8;font-weight:600;">02879397047</a>. Baptisms can be held in either church</p>
 <p>and are held at 1.30 pm on the following dates:</p>
-<p>December 20 2026</p>
 <p>January 10 &amp; 24 2027</p>
 <p>February 7 &amp; 21 2027</p>
 <p>March 7 &amp; 14 2027</p>
 <p>April 4 &amp; 18 2027</p>
-<p>NOTICES FOR THE BULLETIN</p>
-<p>Notices should be received by 1.00 pm on Wednesday, preferably emailed to <a href="mailto:ballinascreenparish@gmail.com" target="_blank" rel="noopener noreferrer">ballinascreenparish@gmail.com</a></p>
+<p>CHRISTMAS OFFICE HOURS &amp; BULLETIN DEADLINES</p>
+<p>The Parish Office will close for the Christmas holidays from</p>
+<p>Wednesday 23 December, and will reopen on</p>
+<p>Monday 4 January 2027.</p>
+<p>Please note that there will be no Parish Bulletin published on</p>
+<p>Sunday 27 December. All notices and anniversaries for the</p>
+<p>Sunday 3 January 2027</p>
+<p>bulletin must be received by 12 noon on</p>
+<p>Tuesday 22 December, preferably via email to <a href="mailto:ballinascreenparish@gmail.com" target="_blank" rel="noopener noreferrer">ballinascreenparish@gmail.com</a>.</p>
+<p>The Desertmartin Parish Office telephone line is currently out of order, please direct all enquiries and calls to the Ballinascreen Parish Office on</p>
+<p><a href="tel:+442879628248" style="color:#1d4ed8;font-weight:600;">028 7962 8248</a></p>
 <p>PARISH ANNIVERSARY MASS &amp; MONTH’S MIND MASSES</p>
 <p>If you wish to have a deceased loved one prayed for at any Anniversary Friday Mass, please email their name to the Parish Office by 1.00 pm on</p>
 <p>Wednesday of the relevant week. Notices for First Anniversary and Month&#x27;s Mind Masses should be received before 1.00 pm on Wednesday of</p>
 <p>the previous week so that, they may be printed in the Bulletin the weekend before the Anniversary Mass.</p>
+<p>NB There will be NO Anniversary Mass on Friday 25 December (Christmas Day).</p>
 <p>PRAYER FOR VOCATIONS</p>
-<p>We pray for our seminarians and the men discerning a vocation to the diocesan priesthood, that they, like John the Baptist, will be &quot;.witnesses to</p>
-<p>speak for the Light,&quot; that they will bring the loving, healing, and merciful love and peace of Christ into the world.</p></div>
+<p>We pray that our diocesan seminarians and the men considering a vocation will echo Mary&#x27;s &quot;Yes&quot; to the Lord&#x27;s call to them to serve the Church as</p>
+<p>priests.</p></div>
       <div class="note-box">Note: The text version is made automatically from the PDF and may contain errors, so please check the original PDF.</div>
     </div>
 
     <section class="parish-section">
       <h2 class="section-heading">Other DERRY Parishes</h2>
       <input id="parish-filter" class="parish-filter" type="search" placeholder="Filter parishes..." aria-label="Filter parishes" />
-      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="aghyaran"><a class="parish-link" href="parishofaghyaran.html" target="_blank" rel="noopener noreferrer">Aghyaran</a></li><li class="parish-item" data-name="ardmore"><a class="parish-link" href="ardmoreparish.html" target="_blank" rel="noopener noreferrer">Ardmore</a></li><li class="parish-item" data-name="banagher"><a class="parish-link" href="banagherparish.html" target="_blank" rel="noopener noreferrer">Banagher</a></li><li class="parish-item" data-name="bellaghy"><a class="parish-link" href="bellaghyparish.html" target="_blank" rel="noopener noreferrer">Bellaghy</a></li><li class="parish-item" data-name="buncrana"><a class="parish-link" href="buncranaparish.html" target="_blank" rel="noopener noreferrer">Buncrana</a></li><li class="parish-item" data-name="camus"><a class="parish-link" href="camusparish.html" target="_blank" rel="noopener noreferrer">Camus</a></li><li class="parish-item" data-name="cappagh (&amp; killyclogher amalgamated)"><a class="parish-link" href="cappaghparish.html" target="_blank" rel="noopener noreferrer">Cappagh (&amp; Killyclogher amalgamated)</a></li><li class="parish-item" data-name="carndonagh"><a class="parish-link" href="carndonaghparish.html" target="_blank" rel="noopener noreferrer">Carndonagh</a></li><li class="parish-item" data-name="castlederg"><a class="parish-link" href="castledergparish.html" target="_blank" rel="noopener noreferrer">Castlederg</a></li><li class="parish-item" data-name="claudy"><a class="parish-link" href="parishofclaudy.html" target="_blank" rel="noopener noreferrer">Claudy</a></li><li class="parish-item" data-name="clonleigh (strabane pastoral area)"><a class="parish-link" href="clonleighparish.html" target="_blank" rel="noopener noreferrer">Clonleigh (Strabane Pastoral Area)</a></li><li class="parish-item" data-name="clonmany"><a class="parish-link" href="clonmanyparish.html" target="_blank" rel="noopener noreferrer">Clonmany</a></li><li class="parish-item" data-name="coleraine (dunboe, macosquin, aghadowey)"><a class="parish-link" href="dmaparish.html" target="_blank" rel="noopener noreferrer">Coleraine (Dunboe, Macosquin, Aghadowey)</a></li><li class="parish-item" data-name="culdaff"><a class="parish-link" href="culdaffparish.html" target="_blank" rel="noopener noreferrer">Culdaff</a></li><li class="parish-item" data-name="drumquin"><a class="parish-link" href="drumquinparish.html" target="_blank" rel="noopener noreferrer">Drumquin</a></li><li class="parish-item" data-name="drumragh"><a class="parish-link" href="drumraghparish.html" target="_blank" rel="noopener noreferrer">Drumragh</a></li><li class="parish-item" data-name="dungiven"><a class="parish-link" href="parishofdungiven.html" target="_blank" rel="noopener noreferrer">Dungiven</a></li><li class="parish-item" data-name="errigal"><a class="parish-link" href="errigalparish.html" target="_blank" rel="noopener noreferrer">Errigal</a></li><li class="parish-item" data-name="fahan"><a class="parish-link" href="fahanparish.html" target="_blank" rel="noopener noreferrer">Fahan</a></li><li class="parish-item" data-name="granaghan"><a class="parish-link" href="granaghanparish.html" target="_blank" rel="noopener noreferrer">Granaghan</a></li><li class="parish-item" data-name="greenlough"><a class="parish-link" href="greenlough.html" target="_blank" rel="noopener noreferrer">Greenlough</a></li><li class="parish-item" data-name="holy family"><a class="parish-link" href="holyfamily-parish.html" target="_blank" rel="noopener noreferrer">Holy Family</a></li><li class="parish-item" data-name="iskaheen"><a class="parish-link" href="iskaheenparish.html" target="_blank" rel="noopener noreferrer">Iskaheen</a></li><li class="parish-item" data-name="kilrea"><a class="parish-link" href="parishofkilrea.html" target="_blank" rel="noopener noreferrer">Kilrea</a></li><li class="parish-item" data-name="lavey"><a class="parish-link" href="laveyparish.html" target="_blank" rel="noopener noreferrer">Lavey</a></li><li class="parish-item" data-name="leckpatrick"><a class="parish-link" href="leckpatrickparish.html" target="_blank" rel="noopener noreferrer">Leckpatrick</a></li><li class="parish-item" data-name="limavady"><a class="parish-link" href="limavadyparish.html" target="_blank" rel="noopener noreferrer">Limavady</a></li><li class="parish-item" data-name="maghera (derry)"><a class="parish-link" href="magheraparishderry.html" target="_blank" rel="noopener noreferrer">Maghera (Derry)</a></li><li class="parish-item" data-name="melmount (mourne)"><a class="parish-link" href="melmountparish.html" target="_blank" rel="noopener noreferrer">Melmount (Mourne)</a></li><li class="parish-item" data-name="moville"><a class="parish-link" href="movilleparish.html" target="_blank" rel="noopener noreferrer">Moville</a></li><li class="parish-item" data-name="st eugene&#x27;s cathedral (templemore)"><a class="parish-link" href="steugenescathedral.html" target="_blank" rel="noopener noreferrer">St Eugene&#x27;s Cathedral (Templemore)</a></li><li class="parish-item" data-name="st mary&#x27;s parish creggan"><a class="parish-link" href="stmarysparishcreggan.html" target="_blank" rel="noopener noreferrer">St Mary&#x27;s Parish Creggan</a></li><li class="parish-item" data-name="star of the sea (magilligan)"><a class="parish-link" href="staroftheseacatholic.html" target="_blank" rel="noopener noreferrer">Star of the Sea (Magilligan)</a></li><li class="parish-item" data-name="waterside (&amp; strathfoyle amalgamated)"><a class="parish-link" href="watersideparish.html" target="_blank" rel="noopener noreferrer">Waterside (&amp; Strathfoyle amalgamated)</a></li></ul>
+      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="aghyaran"><a class="parish-link" href="parishofaghyaran.html" target="_blank" rel="noopener noreferrer">Aghyaran</a></li><li class="parish-item" data-name="ardmore"><a class="parish-link" href="ardmoreparish.html" target="_blank" rel="noopener noreferrer">Ardmore</a></li><li class="parish-item" data-name="banagher"><a class="parish-link" href="banagherparish.html" target="_blank" rel="noopener noreferrer">Banagher</a></li><li class="parish-item" data-name="bellaghy"><a class="parish-link" href="bellaghyparish.html" target="_blank" rel="noopener noreferrer">Bellaghy</a></li><li class="parish-item" data-name="buncrana"><a class="parish-link" href="buncranaparish.html" target="_blank" rel="noopener noreferrer">Buncrana</a></li><li class="parish-item" data-name="camus"><a class="parish-link" href="camusparish.html" target="_blank" rel="noopener noreferrer">Camus</a></li><li class="parish-item" data-name="cappagh (&amp; killyclogher amalgamated)"><a class="parish-link" href="cappaghparish.html" target="_blank" rel="noopener noreferrer">Cappagh (&amp; Killyclogher amalgamated)</a></li><li class="parish-item" data-name="carndonagh"><a class="parish-link" href="carndonaghparish.html" target="_blank" rel="noopener noreferrer">Carndonagh</a></li><li class="parish-item" data-name="castlederg"><a class="parish-link" href="castledergparish.html" target="_blank" rel="noopener noreferrer">Castlederg</a></li><li class="parish-item" data-name="claudy"><a class="parish-link" href="parishofclaudy.html" target="_blank" rel="noopener noreferrer">Claudy</a></li><li class="parish-item" data-name="clonleigh (strabane pastoral area)"><a class="parish-link" href="clonleighparish.html" target="_blank" rel="noopener noreferrer">Clonleigh (Strabane Pastoral Area)</a></li><li class="parish-item" data-name="clonmany"><a class="parish-link" href="clonmanyparish.html" target="_blank" rel="noopener noreferrer">Clonmany</a></li><li class="parish-item" data-name="coleraine (dunboe, macosquin, aghadowey)"><a class="parish-link" href="dmaparish.html" target="_blank" rel="noopener noreferrer">Coleraine (Dunboe, Macosquin, Aghadowey)</a></li><li class="parish-item" data-name="culdaff"><a class="parish-link" href="culdaffparish.html" target="_blank" rel="noopener noreferrer">Culdaff</a></li><li class="parish-item" data-name="culmoe"><a class="parish-link" href="culmoreparish.html" target="_blank" rel="noopener noreferrer">Culmoe</a></li><li class="parish-item" data-name="drumquin"><a class="parish-link" href="drumquinparish.html" target="_blank" rel="noopener noreferrer">Drumquin</a></li><li class="parish-item" data-name="drumragh"><a class="parish-link" href="drumraghparish.html" target="_blank" rel="noopener noreferrer">Drumragh</a></li><li class="parish-item" data-name="dungiven"><a class="parish-link" href="parishofdungiven.html" target="_blank" rel="noopener noreferrer">Dungiven</a></li><li class="parish-item" data-name="errigal"><a class="parish-link" href="errigalparish.html" target="_blank" rel="noopener noreferrer">Errigal</a></li><li class="parish-item" data-name="fahan"><a class="parish-link" href="fahanparish.html" target="_blank" rel="noopener noreferrer">Fahan</a></li><li class="parish-item" data-name="granaghan"><a class="parish-link" href="granaghanparish.html" target="_blank" rel="noopener noreferrer">Granaghan</a></li><li class="parish-item" data-name="greenlough"><a class="parish-link" href="greenlough.html" target="_blank" rel="noopener noreferrer">Greenlough</a></li><li class="parish-item" data-name="holy family"><a class="parish-link" href="holyfamily-parish.html" target="_blank" rel="noopener noreferrer">Holy Family</a></li><li class="parish-item" data-name="iskaheen"><a class="parish-link" href="iskaheenparish.html" target="_blank" rel="noopener noreferrer">Iskaheen</a></li><li class="parish-item" data-name="kilrea"><a class="parish-link" href="parishofkilrea.html" target="_blank" rel="noopener noreferrer">Kilrea</a></li><li class="parish-item" data-name="lavey"><a class="parish-link" href="laveyparish.html" target="_blank" rel="noopener noreferrer">Lavey</a></li><li class="parish-item" data-name="leckpatrick"><a class="parish-link" href="leckpatrickparish.html" target="_blank" rel="noopener noreferrer">Leckpatrick</a></li><li class="parish-item" data-name="limavady"><a class="parish-link" href="limavadyparish.html" target="_blank" rel="noopener noreferrer">Limavady</a></li><li class="parish-item" data-name="maghera (derry)"><a class="parish-link" href="magheraparishderry.html" target="_blank" rel="noopener noreferrer">Maghera (Derry)</a></li><li class="parish-item" data-name="melmount (mourne)"><a class="parish-link" href="melmountparish.html" target="_blank" rel="noopener noreferrer">Melmount (Mourne)</a></li><li class="parish-item" data-name="moville"><a class="parish-link" href="movilleparish.html" target="_blank" rel="noopener noreferrer">Moville</a></li><li class="parish-item" data-name="st eugene&#x27;s cathedral (templemore)"><a class="parish-link" href="steugenescathedral.html" target="_blank" rel="noopener noreferrer">St Eugene&#x27;s Cathedral (Templemore)</a></li><li class="parish-item" data-name="st mary&#x27;s parish creggan"><a class="parish-link" href="stmarysparishcreggan.html" target="_blank" rel="noopener noreferrer">St Mary&#x27;s Parish Creggan</a></li><li class="parish-item" data-name="star of the sea (magilligan)"><a class="parish-link" href="staroftheseacatholic.html" target="_blank" rel="noopener noreferrer">Star of the Sea (Magilligan)</a></li><li class="parish-item" data-name="steelstown"><a class="parish-link" href="steelstownparish.html" target="_blank" rel="noopener noreferrer">Steelstown</a></li><li class="parish-item" data-name="waterside (&amp; strathfoyle amalgamated)"><a class="parish-link" href="watersideparish.html" target="_blank" rel="noopener noreferrer">Waterside (&amp; Strathfoyle amalgamated)</a></li></ul>
     </section>
   </div>
   <footer class="pp-footer"><div class="footer-inner"><span>© 2026 Parish Press</span><a class="pp-credits-link" href="/credits/">Photo credits</a></div></footer>

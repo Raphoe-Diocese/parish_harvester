@@ -227,9 +227,15 @@
       color: #fff;
       flex: 0 0 auto;
     }
-    .pdf-inpage-backup { display: flex; gap: 8px; flex-wrap: wrap; }
-    .pdf-inpage-backup a { color: #fff; font-weight: 700; font-size: 0.85rem; }
-    .pdf-inpage-status { padding: 10px 12px; background: #1f3d3c; color: #d8f0ee; font-size: 0.9rem; }
+    /* Open PDF (left) / Download (right) buttons; same rules as the
+       pp-pdf-toolbar-style block that pdf-inpage-viewer.js injects. */
+    .pdf-inpage-toolbar .pdf-inpage-backup{display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:8px;width:100%}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-width:44px;min-height:44px;padding:8px 18px;background:#166678;color:#fff;border:2px solid #fff;border-radius:8px;font-weight:700;font-size:1rem;line-height:1.2;text-decoration:none;white-space:nowrap;cursor:pointer}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab:hover,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download:hover{background:#fff;color:#166678}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab:focus-visible,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download:focus-visible{outline:3px solid #ffd89a;outline-offset:2px}
+    .pdf-inpage-status { padding: 10px 12px; background: #166678; color: #fff; font-size: 0.9rem; }
+    html body .pdf-inpage-viewer .pdf-inpage-status{background:#166678;color:#fff;border-top:1px solid rgba(255,255,255,.2)}
+    html body .pdf-inpage-viewer .pdf-inpage-status.is-error{background:#ffd89a;color:#3b1f00;border-top-color:#8a5a00}
     .pdf-inpage-pages {
       box-sizing: border-box;
       flex: 0 0 auto;
@@ -988,7 +994,7 @@
   <div class="page">
     
     <header class="header has-hero" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/a/a9/Thurles_-_Cathedral_of_the_Assumption%2C_Thurles_-_20200803112839.jpg/1280px-Thurles_-_Cathedral_of_the_Assumption%2C_Thurles_-_20200803112839.jpg');background-position:center 40%;">
-      <a class="back-link" href="../../dioceses/cashel_and_emly/index.html" target="_blank" rel="noopener noreferrer">← Back to Cashel and Emly newsletters</a>
+      <a class="back-link" href="../../dioceses/cashel_and_emly/index.html">← Back to Cashel and Emly newsletters</a>
       <p class="diocese-label">CASHEL AND EMLY</p>
       <h1>Thurles Parish Bulletin</h1>
       <p class="hero-text">Mass times, notices and parish news from Thurles.</p>
@@ -1067,51 +1073,53 @@
 <p>FOR OUR STREAMING SERVICE ON-LINE visit <a href="https://www.thurlesparish.ie" target="_blank" rel="noopener noreferrer">www.thurlesparish.ie</a>.</p>
 <p>CATHEDRAL OF THE ASSUMPTION: “RAISE THE ROOF”</p>
 <p>LOTTO INITIATIVE</p>
-<p>Weekly Lotto Draw Results December 10th:</p>
-<p>Winning Numbers 4; 8; 20; 27. The Jackpot was not won.</p>
-<p>Cash Prize of €150 to the weekly winner: John Smith, Thurles.</p>
-<p>Next Draw: December 17th - Jackpot: €14,425.00.</p>
-<p>For the Christmas Season the weekly Lucky Dip is increased to €150 for the</p>
-<p>four draws before Christmas concluding with Thursday December 24th Draw.</p>
-<p>We are deeply grateful to all who have supported to date our fundraising drive</p>
-<p>for the Cathedral Reroofing Project –- We are delighted to inform you</p>
-<p>that we now have exceeded 1.9 million! A big Míle Buíochas to all who</p>
-<p>continue to support our very worthwhile project.</p>
-<p>The lotto has assisted immensely in reaching the €1.9 million of the €2.5 million</p>
-<p>required for us to commence the Reroofing of our Cathedral. Thank you!</p>
+<p>Weekly Lotto Draw Results December 17th:</p>
+<p>Winning Numbers 14; 25; 29; 30. The Jackpot was not won.</p>
+<p>Cash Prize of €150 to the weekly winner: Elizabeth Ryan, Thurles.</p>
+<p>Next Draw: December 24th - Jackpot: €14,575.00.</p>
+<p>For the Christmas Season the weekly Lucky Dip is increased to €150 for the four</p>
+<p>draws before Christmas concluding with Thursday December 24th Draw.</p>
+<p>We are deeply grateful to all who have supported to date our fundraising drive for</p>
+<p>the Cathedral Reroofing Project –- We are delighted to inform you that we now</p>
+<p>have exceeded 1.9 million! A big Míle Buíochas to all who continue to support</p>
+<p>our very worthwhile project.</p>
+<p>The lotto has assisted immensely in reaching the €1.9 million of the €2.5 million required for</p>
+<p>us to commence the Reroofing of our Cathedral. Thank you!</p>
 <p>‘IN OUR HANDS: PRESERVING OUR CATHEDRAL’</p>
-<p>Having now commenced Phase 2 of our fundraising campaign which we hope</p>
-<p>will get us to the magic figure of €2.5 million. “In Our Hands: Preserving Our</p>
-<p>Cathedral” is a fundraising campaign that we hope will encourage people, near and far, to</p>
-<p>support the reroofing project by donating towards the cost of the slates. Our objective is to</p>
-<p>have all the necessary works to this magnificent building completed in time for the 150th</p>
-<p>anniversary of the Cathedral’s construction in 2029. You can purchase a slate or a bundle of</p>
-<p>4 – a symbolic and practical way to help reroof the Cathedral. Let us preserve our sacred</p>
-<p>Cathedral, protect its rich history and ensure it continues to inspire for generations to</p>
-<p>come! Visit <a href="https://www.inourhandsthurles.ie" target="_blank" rel="noopener noreferrer">www.inourhandsthurles.ie</a> for more information.</p>
+<p>Having now commenced Phase 2 of our fundraising campaign which we hope will get us to the</p>
+<p>magic figure of €2.5 million. “In Our Hands: Preserving Our Cathedral” is a fundraising</p>
+<p>campaign that we hope will encourage people, near and far, to support the reroofing project by</p>
+<p>donating towards the cost of the slates. Our objective is to have all the necessary works to this</p>
+<p>magnificent building completed in time for the 150th anniversary of the Cathedral’s</p>
+<p>construction in 2029. You can purchase a slate or a bundle of 4 – a symbolic and practical way</p>
+<p>to help reroof the Cathedral. Let us preserve our sacred Cathedral, protect its rich history and</p>
+<p>ensure it continues to inspire for generations to come! Visit <a href="https://www.inourhandsthurles.ie" target="_blank" rel="noopener noreferrer">www.inourhandsthurles.ie</a> for</p>
+<p>more information.</p>
+<p>THURLES CATHEDRAL CHOIR: A big Thanks to Thurles Cathedral Choir for raising</p>
+<p>€5,000 for the Cathedral Reroofing Project at their recent Gala Concert accompanied by</p>
+<p>Clonmel Concert Band.</p>
 <p>DUN LAOGHAIRE CHORAL SOCIETY: Performing Fauré Requiem, McDonagh</p>
 <p>Fire &amp; Sun &amp; other Irish favourites in the Cathedral, Sunday Feb. 7th, 3.30 p.m. Ticket</p>
-<p>Donation: €25, available at Parish Centre (0504 22225), Bookworm (0504 22257),&amp;</p>
-<p>Eventbrite</p>
-<p>CHRISTMAS RAFFLE: Tickets: €2 each or 3 for €5 now on sale at the Parish Office. A great</p>
-<p>variety of prizes. All proceeds to Cathedral Reroofing Project. Thank you for your continued</p>
-<p>support!</p>
-<p>HANDCRAFTED CHRISTMAS CARDS: Kindly made by our parishioners, Marina &amp;</p>
-<p>Moireen, available in the Parish Centre. Donations only-proceeds to Cathedral Reroofing</p>
-<p>Fund. Thurles Parish Christmas Cards (€3) &amp; Christmas Mass Bouquets (€13) also available.</p>
-<p>URSULINE SECONDARY SCHOOL CHOIR: With the students of Scoil Angela &amp; St.</p>
-<p>Angela’s Academy of Music will celebrate an evening of Christmas Carols &amp; Reflection in</p>
-<p>the Cathedral, Thursday December 17th 7.00 p.m. Donations may be offered on the night</p>
-<p>to In Our Hands Preserving our Cathedral Fundraising Project.</p>
+<p>Donation: €25, available at Parish Centre (0504 22225), Bookworm (0504 22257), &amp;</p>
+<p>Eventbrite.</p>
 <p>WEEKLY ENVELOPE CONTRIBUTION: We are very grateful for your Weekly Offertory</p>
 <p>Contributions - €3,785.00 received.</p>
+<p>URGENTLY NEEDED: Kitchen Table, Wardrobe &amp; chest of drawers – Contact Sr. Cait</p>
+<p><a href="tel:+353863916800" style="color:#1d4ed8;font-weight:600;">0863916800</a>.</p>
+<p>CAROL SERVICE: Holycross Abbey, Sunday Dec. 20th, 7.00 p.m. Donations to</p>
+<p>Holycross/Ballycahill Vincent de Paul &amp; Thurles Order of Malta.</p>
+<p>WINTER SOLSTICE: Cabragh Wetlands on Mon 21st Dec. 8pm. Join us for mythology,</p>
+<p>botany, folklore, music, drumming and song &amp; the Wetlands/Abbey Choir with Christmas</p>
+<p>Carols.</p>
 <p>CHRISTMAS 2026:</p>
-<p>CAROL SERVICE: Cathedral Sunday Dec. 20th, 7.30 p.m. We continue this century old</p>
-<p>tradition started by St. Francis of Assisi, of expressing through carols, words and dance our joy</p>
-<p>at Christmas and the Birth of our Saviour.</p>
+<p>CAROL SERVICE: Cathedral Sunday Dec. 20th, 7.30 p.m. We continue this century</p>
+<p>old tradition started by St. Francis of Assisi, of expressing through carols, words and dance</p>
+<p>our joy at Christmas and the Birth of our Saviour. Please note: Our Carol Service will</p>
+<p>be live-streamed for the benefit of the housebound and anyone not in a position</p>
+<p>to join us.</p>
 <p>CHRISTMAS CONFESSIONS:</p>
 <p>Bóthar Na Naomh: Tuesday December 22nd, 6. 00 p.m. – 8.00 p.m.</p>
-<p>Cathedral of Assumption, Thurles: Thursday December 24th, 1.30 p.m. – 4.00 p.m.</p>
+<p>Cathedral of Assumption: Thursday December 24th, 1.30 p.m. – 4.00 p.m.</p>
 <p>CHRISTMAS</p>
 <h3 class="b-head">MASS TIMES</h3>
 <p>BÓTHAR NA NAOMH CHURCH: Christmas Eve – 5.00 p.m. Christmas Day: 9.30 a.m.</p>
@@ -1121,43 +1129,41 @@
 <p>POBAL EILE PASTORAL AREA –CHRISTMAS</p>
 <h3 class="b-head">MASS TIMES</h3>
 <p>MOYNE TEMPLETUOHY PARISH</p>
-<p>Christmas Eve: Templetuohy: 7.30 p.m. Moyne: 5.30 p.m.</p>
+<p>Christmas Eve: Templetuohy: 5.30 p.m. Moyne: 7.30 p.m.</p>
 <p>Christmas Day: Moyne: 10.00 a.m. Templetuohy: 11.00 a.m.</p>
 <p>GORTNAHOE GLENGOOLE PARISH</p>
 <p>Christmas Eve: Glengoole: 6.00 p.m. Gortnahoe: 8.00 p.m.</p>
 <p>Christmas Day: Gortnahoe: 10.30 a.m.</p>
 <p>MOYCARKEY, LITTLETON, TWO MILE BORRIS</p>
 <p>Christmas Eve: Two Mile Borris: 4.00 p.m. Moycarkey: 6.30 p.m. Littleton: Midnight</p>
-<p>Christmas Day: Moycarkey: 9.00 a.m. Two Mile Borris: 10.30 a.m. Littleton: 12 Noon</p>
+<p>Christmas Day: Moycarkey: 9.00 a.m. Two Mile Borris: 10.30 a.m. Littleton: 12 Noon.</p>
+<p>SATURDAY &amp; SUNDAY DECEMBER 26th &amp; 27th</p>
+<h3 class="b-head">MASS TIMES</h3>
+<p>Cathedral: Saturday Vigil Mass: 7.00 Sunday 11.00 a.m.</p>
+<p>Bóthar na Naomh Church: Saturday 11.00 Sunday 9.30 a.m. &amp; 7.00 p.m.</p>
+<p>CLERGY COLLECTION: December 19th &amp; 20th This collection is for the support of</p>
+<p>priests, active and retired in the archdiocese. This is the last Clergy Collection for 2026 and</p>
+<p>so a very big thanks to all who contributed to our collections during the year.</p>
 <hr>
 <p>CHRISTMAS RAFFLE: Tickets on sale in the Parish Centre – all proceeds to the Cathedral</p>
 <p>Reroofing Project. Variety of Prizes. (Tickets: €2 each or 3 for €5). Raffle will take place next</p>
 <p>Wednesday, December 23rd after 11.00 a.m. Mass. Come along for a cuppa!</p>
-<p>CHRISTMAS CLERGY COLLECTION: December 19th &amp; 20th This collection is for the support</p>
-<p>of priests, active and retired in the archdiocese. This is the last Clergy Collection for 2026 and so a</p>
-<p>very big thanks to all who contributed to our collections during the year</p>
-<p>DECEMBER 2026: Each household will receive the Parish Calendar, Christmas Card &amp; package of</p>
-<p>envelopes for all Church Collections 2027 including Weekly Offertory Collection Envelopes which</p>
-<p>begin Jan. 3rd, 2026. If you do not receive a package, please contact the Parish Office.</p>
+<p>HANDCRAFTED CHRISTMAS CARDS: Kindly made by our parishioners, Marina &amp;</p>
+<p>Moireen, available in the Parish Centre. Donations only-proceeds to Cathedral Reroofing</p>
+<p>Fund. Thurles Parish Christmas Cards (€3) &amp; Christmas Mass Bouquets (€13) also available.</p>
+<p>DECEMBER 2026: Each household will receive the Parish Calendar, Christmas Card &amp;</p>
+<p>package of envelopes for all Church Collections 2027 including Weekly Offertory Collection</p>
+<p>Envelopes which begin Jan. 3rd, 2026. If you do not receive a package, please contact the</p>
+<h3 class="b-head">Parish Office</h3>
 <h3 class="b-head">PARISH OFFICE</h3>
-<p>Closed Thursday Dec.24th. Re- opens Thursday 31st.</p>
-<p>FAMILY MASS: Family Mass this Sat 12th Dec, 7.00 p.m. in the Cathedral. Theme: What have</p>
-<p>you to say for yourself? Being Bambinelli Sunday, we also invite you to bring your baby Jesus</p>
-<p>figure from the family crib for a special blessing at the Mass. Hope you can make it.</p>
-<p>NIGHT VIGIL: Dec. 12th-13th in Bóthar na Naomh Church, commencing Saturday 8.00 p.m. and</p>
-<p>concluding with 9.30 a.m. Mass &amp; Benediction Sunday. Theme: Families Priesthood &amp; World</p>
-<p>Peace. All very welcome to do an hour or more!</p>
-<p>CAROLS BY CANDLELIGHT SERVICE: Annual Carols by Candlelight Service will be held in</p>
-<p>St. Mary`s Church of Ireland Church, Thurles on</p>
-<p>Sunday 13th Dec. at 7.00 p.m. All are welcome.</p>
-<p>WINTER SOLSTICE: Cabragh Wetlands on Mon 21st Dec. 8pm. Join us for mythology,</p>
-<p>botany, folklore, music, drumming and song &amp; the Wetlands/Abbey Choir with Christmas Carols.</p>
-<p>ANAM CARA, THE ORGANISATION THAT SUPPORTS BEREAVED PARENTS:</p>
-<p>Monthly Parent Support Evening Wed. 16th Dec. 7.30 Horse &amp; Jockey Hotel.</p>
-<p>NEWLY BAPTISED: *Caolán John O’Gorman, Brisbane, Australia.</p>
+<p>Closed Thursday Dec.24th. Re- opens Thursday December 31st.</p>
+<p>NEWLY BAPTISED: *Maya Kenna Delaney-Kucmiez, Dún Lia, Loughtagalla.</p>
 <h3 class="b-head">RECENTLY DECEASED</h3>
-<p>Eileen Quigley, née O’Brien, Ballintoher Road Nenagh late of</p>
-<p>Clash, Toomevara and Ballywilliam.</p>
+<p>Patrick (Paddy-whack) Donoghue, Beechwood Lawns. Andy</p>
+<p>Murphy, Foilduff, Toor, Newport, late of Cranley House, Borrisokane. Sr. Anne Keating,</p>
+<p>Presentation Convent, Thurles &amp; Ashbrook Gardens, Portlaoise, formerly Killoughley,</p>
+<p>Tullamore. Sean Whelan, Golden. Peter McGowan, Grange, Co. Sligo. Tom Shanahan,</p>
+<p>Kilworth, Co. Cork. Con Finnerty, Tullamore.</p>
 <p>Thurles</p></div>
       <div class="note-box">Note: The text version is made automatically from the PDF and may contain errors, so please check the original PDF.</div>
     </div>
@@ -1165,7 +1171,7 @@
     <section class="parish-section">
       <h2 class="section-heading">Other CASHEL AND EMLY Parishes</h2>
       <input id="parish-filter" class="parish-filter" type="search" placeholder="Filter parishes..." aria-label="Filter parishes" />
-      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="doon"><a class="parish-link" href="doon.html" target="_blank" rel="noopener noreferrer">Doon</a></li><li class="parish-item" data-name="holycross &amp; ballycahill"><a class="parish-link" href="holycrossballycahill.html" target="_blank" rel="noopener noreferrer">Holycross &amp; Ballycahill</a></li><li class="parish-item" data-name="killenaule &amp; moyglass"><a class="parish-link" href="killenaulemoyglass.html" target="_blank" rel="noopener noreferrer">Killenaule &amp; Moyglass</a></li></ul>
+      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="doon"><a class="parish-link" href="doon.html" target="_blank" rel="noopener noreferrer">Doon</a></li><li class="parish-item" data-name="killenaule &amp; moyglass"><a class="parish-link" href="killenaulemoyglass.html" target="_blank" rel="noopener noreferrer">Killenaule &amp; Moyglass</a></li></ul>
     </section>
   </div>
   <footer class="pp-footer"><div class="footer-inner"><span>© 2026 Parish Press</span><a class="pp-credits-link" href="/credits/">Photo credits</a></div></footer>

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5" />
-  <title>Killybegs Bulletin — 13/12/2026</title>
+  <title>Killybegs Bulletin — 20/12/2026</title>
   <link rel="icon" type="image/png" href="/favicon.png" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   
@@ -227,9 +227,15 @@
       color: #fff;
       flex: 0 0 auto;
     }
-    .pdf-inpage-backup { display: flex; gap: 8px; flex-wrap: wrap; }
-    .pdf-inpage-backup a { color: #fff; font-weight: 700; font-size: 0.85rem; }
-    .pdf-inpage-status { padding: 10px 12px; background: #1f3d3c; color: #d8f0ee; font-size: 0.9rem; }
+    /* Open PDF (left) / Download (right) buttons; same rules as the
+       pp-pdf-toolbar-style block that pdf-inpage-viewer.js injects. */
+    .pdf-inpage-toolbar .pdf-inpage-backup{display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:8px;width:100%}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-width:44px;min-height:44px;padding:8px 18px;background:#166678;color:#fff;border:2px solid #fff;border-radius:8px;font-weight:700;font-size:1rem;line-height:1.2;text-decoration:none;white-space:nowrap;cursor:pointer}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab:hover,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download:hover{background:#fff;color:#166678}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab:focus-visible,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download:focus-visible{outline:3px solid #ffd89a;outline-offset:2px}
+    .pdf-inpage-status { padding: 10px 12px; background: #166678; color: #fff; font-size: 0.9rem; }
+    html body .pdf-inpage-viewer .pdf-inpage-status{background:#166678;color:#fff;border-top:1px solid rgba(255,255,255,.2)}
+    html body .pdf-inpage-viewer .pdf-inpage-status.is-error{background:#ffd89a;color:#3b1f00;border-top-color:#8a5a00}
     .pdf-inpage-pages {
       box-sizing: border-box;
       flex: 0 0 auto;
@@ -988,12 +994,12 @@
   <div class="page">
     
     <header class="header has-hero" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/e/e8/Letterkenny_-_Cathedral_of_St._Eunan_and_St._Columba_-_20190421142600.jpg/1280px-Letterkenny_-_Cathedral_of_St._Eunan_and_St._Columba_-_20190421142600.jpg');background-position:center;">
-      <a class="back-link" href="../../dioceses/raphoe/index.html" target="_blank" rel="noopener noreferrer">← Back to Raphoe newsletters</a>
+      <a class="back-link" href="../../dioceses/raphoe/index.html">← Back to Raphoe newsletters</a>
       <p class="diocese-label">RAPHOE</p>
       <h1>Killybegs Parish Bulletin</h1>
       <p class="hero-text">Mass times, notices and parish news from Killybegs.</p>
       
-      <p class="meta">This week&#x27;s bulletin for Killybegs — 13/12/2026. Also in the Raphoe Diocese newsletters.</p>
+      <p class="meta">This week&#x27;s bulletin for Killybegs — 20/12/2026. Also in the Raphoe Diocese newsletters.</p>
       <a class="download-link-top pdf-force-download" href="st-mary-of-the-visitation-church-killybegs.pdf" download="st-mary-of-the-visitation-church-killybegs.pdf">Download (PDF)</a>
     </header>
     
@@ -1050,42 +1056,31 @@
         </div>
         <a class="ocr-open-text" href="st-mary-of-the-visitation-church-killybegs-ocr.html" target="_blank" rel="noopener noreferrer">Open text in new tab</a>
       </div>
-      <div id="ocr-panel"><header class="ocr-parish-masthead" id="ocr-parish-killybegs" data-parish-name="Killybegs"><h2 class="ocr-parish-name">Killybegs</h2><p class="ocr-parish-date">13/12/2026</p></header>
+      <div id="ocr-panel"><header class="ocr-parish-masthead" id="ocr-parish-killybegs" data-parish-name="Killybegs"><h2 class="ocr-parish-name">Killybegs</h2><p class="ocr-parish-date">20/12/2026</p></header>
 <p class="page-label">Page 1</p>
-<p>First Friday Christmas Calls</p>
-<p>Fr Colm will do the First Friday Calls this</p>
-<p>Thursday &amp; Friday bringing Holy Communion &amp;</p>
-<p>the Oil of Blessing &amp; Healing.</p>
-<p>Pray for: John Ward, whose funeral is in Edeninfagh today, Sunday 1pm (father of Fr Brendan Ward);</p>
-<p>Phil Adams and Bill Masterson who died in London last week (brothers-in-law of Connie &amp; Patricia</p>
-<p>Cunningham Pray for: Anna Martin. Suaimhneas Síoraí.</p>
+<p>Pray for: Gareth Leslie, Waterfront, Killybegs &amp; Benroe, Bruckless: Funeral Mass in Killybegs</p>
+<p>Saturday 11am, with burial in Bruckless; Johnny Doherty Maghery, funeral was in Meenacross Friday</p>
+<p>(brother of Rose Boyle &amp; Ann Cunningham); Mick Hanly &amp; his daughter Susan who died recently in</p>
+<p>Manchester; John O’Rourke whose funeral took place in Mountcharles last Saturday.</p>
+<p>Pray for: Paddy &amp; Sarah Agnes Hegarty, Michael Byrne, Bridget Byrne, William Murray, Carolyn</p>
+<p>McMonagle, Mai &amp; Sean Carr, James Carr, Charlie McLaughlin, John O’Boyle, Timothy O’Boyle,</p>
+<p>Fr Kevin Hegarty, Seamus McSorley, Noel Meehan &amp; deceased family. Suaimhneas Síoraí.</p>
 <p>Liturgy of the Word for Children</p>
-<p>Sunday 20th December 11am</p>
+<p>This Sunday 20th December 11am</p>
 <p>Sunday 10th January 11am.</p>
-<p>Children’s Practices for Christmas</p>
-<p>The First Communion Children, Junior Choir</p>
-<p>and others are invited to take part in the</p>
-<p>Christmas Play at the Christmas Eve Mass at</p>
-<p>6pm. Two practices:</p>
-<p>Wednesday 16th December 6pm to 7pm</p>
-<p>(play parts will be decided)</p>
-<p>Thursday 17th December 6pm to 7pm</p>
-<p>(Dress rehearsal)</p>
-<p>Children taking part in the play must be able to</p>
-<p>attend both sessions.</p>
-<p>Sunday Collection 6th December €1,205.00</p>
-<p>Maintenance Fund 6th December €1,130.00</p>
-<p>St Mary’s Carol Service € 650.00</p>
-<p>(towards UNICEF’s Emergency Fund for Gaza</p>
-<p>Children. Fund remains open to Monday)</p>
-<p>Thank you for your ongoing generosity.</p>
-<p>25 Card Drive: €1,755 was raised for Clara</p>
-<p>House. Thank you to staff of Bay View Hotel and</p>
-<p>to all who supported &amp; donated. P.J. Leslie.</p>
-<p>Carrick Day Care Centre Christmas Party, Blue</p>
-<p>Haven Hotel, Thursday 17th December 2pm.</p>
-<p>Christmas dinner and entertainment. Adm €30.</p>
-<p>Tickets <a href="tel:+353749739354" style="color:#1d4ed8;font-weight:600;">0749739354</a> / <a href="tel:+353876419749" style="color:#1d4ed8;font-weight:600;">0876419749</a>.</p>
+<p>Sunday Collection 13th December €1,295.00</p>
+<p>Retired Clergy € 340.00</p>
+<p>UNICEF € 100.00</p>
+<p>Donations €8,800.00</p>
+<p>Maintenance Fund 13th December €1,315.00</p>
+<p>Thank You The family of the late John Bonner</p>
+<p>extend their sincere thanks to everyone who</p>
+<p>supported them throughout John’s illness and</p>
+<p>passing including staff of Letterkenny &amp;</p>
+<p>Killybegs Hospitals, Dr Bourke and all nurses,</p>
+<p>medical personnel &amp; carers. Thanks to family,</p>
+<p>friends and neighbours and all who sympathised</p>
+<p>and to Fr Colm &amp; McBrearty Funeral Directors.</p>
 <p>St. Vincent de Paul Contact No. <a href="tel:+353873507727" style="color:#1d4ed8;font-weight:600;">087 3507727</a></p>
 <p>St. Mary of the Visitation Parish, Killybegs</p>
 <p>Parish Office, Killybegs, Co. Donegal, F94 CY56</p>
@@ -1098,29 +1093,14 @@
 <h4 class="b-sub">Tel</h4>
 <p><a href="tel:+353749731013" style="color:#1d4ed8;font-weight:600;">074 9731013</a></p>
 <p>Masses and Services: Live streaming <a href="https://www.mcn.live" target="_blank" rel="noopener noreferrer">www.mcn.live</a> (link on website)</p>
-<p>Sunday 13th December 2026:</p>
-<p>Third Sunday of Advent</p>
+<p>Sunday 20th December 2026:</p>
+<p>Fourth Sunday of Advent</p>
 <p>Year B</p>
 <p>Weekday Readings:</p>
-<p>Third Week of Advent</p>
+<p>Fourth Week of Advent</p>
 <p>Masses are relayed on the webcamera: go to killybegsparish.com for a link to Online Services or mcn.live</p>
-<p>Friday 11th December:</p>
-<p>07.00pm - Philomena McBrearty (1st Anniversary)</p>
-<p>Saturday 12th December: 07.00pm - Donal Cannon (6th Anniversary)</p>
-<p>Tom Rowan (10th Anniversary)</p>
-<p>John Sharkey (Anniversary)</p>
-<p>Sunday 13th December:</p>
-<p>09.00am - Special Intentions</p>
-<p>11.00am - Mícheal Mooney (18th Anniversary)</p>
-<p>Monday 14th December:</p>
-<p>10.00am - John Breslin (60th), Con McBrearty</p>
-<p>&amp; deceased Breslin &amp; McBrearty families</p>
-<p>Tuesday 15th December:</p>
-<p>10.00am - Frank Ward R.I.P.</p>
-<p>Thursday 17th December: 10.00am - Geraldine Coleman (1st Anniversary)</p>
-<p>Friday 18th December:</p>
-<p>10.00am - Special Intentions</p>
-<p>Saturday 19th December: 07.00pm - Fr Dan Doherty (4th Anniversary)</p>
+<p>Saturday 19th December: 11.00am - Funeral Mass of Gareth Leslie R.I.P.</p>
+<p>07.00pm - Fr Dan Doherty (4th Anniversary)</p>
 <p>Margaret Gallagher (5th Anniversary)</p>
 <p>Rosaleen McGuinness (8th Anniversary)</p>
 <p>Sarah McCloskey (Anniversary)</p>
@@ -1130,38 +1110,49 @@
 <p>James &amp; Sarah O’Donnell (Anniv) &amp; Paddy O’Donnell</p>
 <p>Gerard Byrne &amp; Mickey Cannon (Anniversaries)</p>
 <p>Sunday 20th December:</p>
-<p>09.00am – Special Intentions</p>
-<p>11.00am – John Gallagher, Carricknagore (8th Anniversary)</p>
-<p>Adoration of the Blessed Sacrament on Monday 11am-7pm</p>
-<p>I.N.H.F.A.: South-West Donegal A.G.M. in Niall</p>
-<p>Mór Centre, Tues 15th December 7.30pm. The</p>
-<p>upcoming CAP reforms will be discussed and</p>
-<p>Eoin Gallagher in attendance. All welcome</p>
+<p>09.00am - Special Intentions</p>
+<p>11.00am - John Gallagher, Carricknagore (8th Anniversary)</p>
+<p>Monday 21st December:</p>
+<p>10.00am - Josephine Haughey (11th Anniversary)</p>
+<p>Tuesday 22nd December: 10.00am - Thomas Keeney (Anniversary)</p>
+<p>Christmas Eve 24th December: 06.00pm - Charlie &amp; Mary McGuinness &amp; son John (Anniversaries)</p>
+<p>08.00pm - Special Intentions</p>
+<p>10.00pm - Intentions of all Parishioners &amp; Friends</p>
+<p>Christmas Day 25th December: 09.00am - Special Intentions</p>
+<p>11.00am - John McGilloway (Anniversary)</p>
+<p>Saturday 26th December</p>
+<p>11.00am - Paddy Byrne (Anniversary)</p>
+<p>St Stephen</p>
+<p>07.00pm - Freda Gillespie (Anniversary)</p>
+<p>Seamus Meehan (7th Anniversary)</p>
+<p>Moira &amp; Vincent Mallon (Anniversaries)</p>
+<p>Sunday 27th December:</p>
+<p>09.00am – Mary &amp; Mickey Lafferty (Anniversaries)</p>
+<p>11.00am – Sean Murphy (3rd Anniversary)</p>
+<p>Adoration of the Blessed Sacrament resumes Monday 4th January 2027</p>
+<p>Vocation Society of St Joseph’s recent collection of €945. Sincere thanks to all who contributed.</p>
 <p>Fi</p>
 <p>l H</p>
 <p>Gdf M</p>
 <p>d C</p>
 <p>i</p>
 <p>(2)</p>
-<p>Entrance Hymn: Come Back to Me</p>
-<p>Come back to me with all your heart</p>
-<p>Don’t let fear keep us apart</p>
-<p>Trees do bend ‘though straight and tall</p>
-<p>So must we to others call.</p>
-<p>Chorus: Long have I waited for your coming</p>
-<p>home to me and living deeply our new life</p>
-<p>The wilderness will lead you</p>
-<p>To your heart where I will speak</p>
-<p>Integrity and justice</p>
-<p>With tenderness you shall know (Chorus)</p>
-<p>You shall sleep secure peace</p>
-<p>Faithfulness will be your joy. (Chorus)</p>
-<p>Parish Christmas Deliveries</p>
-<p>Sincere thanks to everyone for their very prompt</p>
-<p>cooperation in delivering the Parish Calendars and</p>
-<p>Newsletters &amp; Envelopes.</p>
-<p>Complimentary copies of the Calendar are</p>
-<p>available from the Parish Office.</p>
+<p>Entrance Hymn: Seek Ye First</p>
+<p>Seek ye first the Kingdom of God,</p>
+<p>and his righteousness,</p>
+<p>And all these things shall be added unto you:</p>
+<p>allelu, alleluia</p>
+<p>Chorus: Alleluia, alleluia, alleluia, allelu, alleluia</p>
+<p>Ask and it shall be given unto you,</p>
+<p>seek and ye shall find;</p>
+<p>knock and it shall be opened unto you:</p>
+<p>allelu, alleluia</p>
+<p>(Chorus)</p>
+<p>We do not live by bread alone</p>
+<p>but by ev’ry word</p>
+<p>that comes forth from the mouth of God:</p>
+<p>allelu, alleluia</p>
+<p>(Chorus)</p>
 <p>P i</p>
 <p>S h</p>
 <p>l E</p>
@@ -1169,63 +1160,67 @@
 <p>2027/ 2028</p>
 <p>Advent Service of</p>
 <p>Reconciliation:</p>
-<p>Monday 21st December</p>
-<p>7.00pm.</p>
-<p>This service will follow the usual format</p>
-<p>except that on receiving individual absolution</p>
-<p>you may depart quietly.</p>
+<p>Monday 21st December 7pm</p>
+<p>On receiving individual</p>
+<p>absolution you may depart quietly.</p>
 <p>Christmas Confessions:</p>
 <p>Saturday 19th December 6.30pm;</p>
-<p>Monday 20th &amp; Tuesday 21st after 10am Mass.</p>
-<p>Parish Choir Practice Monday 7.15pm</p>
-<p>Third Sunday of Advent</p>
-<p>The third candle is called the</p>
-<p>Shepherd’s Candle.</p>
-<p>It is pink and symbolises</p>
-<p>rejoicing, as we reflect on the</p>
-<p>joy the shepherds felt</p>
-<p>at the birth of Jesus.</p>
-<p>S.V.D.P. (Killybegs) Annual Appeal Collection</p>
-<p>will be taken up after Mass this weekend.</p>
+<p>Monday 21st &amp; Tuesday 22nd after 10am Mass.</p>
+<p>Parish Choir Practice Tuesday 7.15pm</p>
+<p>Fourth Sunday of Advent</p>
+<p>During the final week we light</p>
+<p>the Angel’s Candle and reflect</p>
+<p>on the good news of God’s love</p>
+<p>brought to us from the angel</p>
+<p>Gabriel, rejoicing in the endless</p>
+<p>love of God for us which is</p>
+<p>made apparent in the birth of his</p>
+<p>Son.</p>
+<p>Rosary at the Crib Christmas Day 6pm</p>
+<p>Community Care: Care of the Aged Line Draw</p>
+<p>Winners: 1st. Roy Adair, 2nd. Edel McCann,</p>
+<p>3rd. Western Seaboard. Thanks to all businesses</p>
+<p>who supported and everyone who bought lines.</p>
 <p>Christmas Eve Masses:</p>
 <p>6pm: with First Communion Classes</p>
 <p>&amp; Junior Choir</p>
-<p>8pm: with Confirmation Classes &amp;</p>
-<p>St Catherine’s Vocational School Choir.</p>
+<p>8pm: with Confirmation Classes &amp; Youth Choir</p>
 <p>10pm: with Parish Choir</p>
-<p>Christmas Day Masses: 9am &amp;</p>
-<p>11am with Parish Choir</p>
-<p>Sunday Missals 2027:</p>
-<p>available in Parish Office €5.</p>
+<p>Christmas Day Masses: 9am &amp; 11am</p>
+<p>Sunday Missals 2027: available, Parish Office €5.</p>
 <p>Complimentary copy available in Sacristy for all</p>
 <p>Ministers of the Word &amp; Eucharist.</p>
-<p>Killybegs Community Care</p>
-<p>Care of the Aged</p>
-<p>A huge thank you to everyone who helped</p>
-<p>make the Senior Citizens Party a success last</p>
-<p>Sundy: the Bayview Hotel &amp; Staff, Musicians</p>
-<p>Fred, Bernie, Danny &amp; Charlie, the Choir,</p>
-<p>Bonner Cannon Dancers, Santa &amp; helpers and</p>
-<p>the businesses who sponsored the prizes.</p>
-<p>Thank you very much.</p>
-<p>An Advent Thought.</p>
-<p>Late Fragment</p>
-<p>And did you get what</p>
-<p>you wanted from this life, even so?</p>
-<p>I did.</p>
-<p>And what did you want?</p>
-<p>To call myself beloved, to feel myself</p>
-<p>beloved on the earth.</p>
-<p>Raymond Carver (1939-1988)</p>
-<p>Final Hymn: Rejoice in the Lord</p>
-<p>Rejoice in the Lord always</p>
-<p>and again I say rejoice (x 2)</p>
-<p>Rejoice, rejoice and again I say rejoice (x2)</p>
-<p>Rejoice in the Lord always</p>
-<p>and again I say rejoice (x2)</p>
-<p>Rejoice, rejoice and again I say rejoice (x2)</p>
-<p>Rejoice in the Lord always</p>
-<p>and again I say rejoice.</p>
+<p>Thank you Mairead Gallagher would like to</p>
+<p>thank everyone who called to the wake &amp; funeral,</p>
+<p>sent messages of sympathy and Mass cards on the</p>
+<h3 class="b-head">recent death</h3>
+<p>of her brother Francie Cunningahm.</p>
+<p>Mass will be offered for your intentions.</p>
+<p>The public toilets at Island House are open:</p>
+<p>Christmas Eve closes 5pm; Christmas Day closed</p>
+<p>New Year’s Eve closes 5pm; New Year’s Day open</p>
+<p>Final Hymn: Silent Night</p>
+<p>Oíche Chiúin, Oíche Mhic Dé</p>
+<p>Cách’na suan, dís araon</p>
+<p>Dís is dílse faire le spéir</p>
+<p>Naíon beag geanúil ceansa is caomh</p>
+<p>Críost’na chodladh go sámh</p>
+<p>Críost’na chodladh go sámh</p>
+<p>Wishing you love, joy and hope this Christmas.</p>
+<p>Beannachtaí na Nollag oraibh uilig.</p>
+<p>As we celebrate and reflect on the mystery</p>
+<p>of the birth of the Christ Child,</p>
+<p>may we grow in faith, hope and love,</p>
+<p>and trust in the light of Christ to guide us.</p>
+<p>0</p>
+<p>Lannon&#x27;s Pharmacy open Sun 20th 11-3pm,</p>
+<p>St Stephen&#x27;s Day 12-2pm, 27th Dec 3pm-5pm.</p>
+<p>The Wonder of Christmas</p>
+<p>At Christmas we see things differently.</p>
+<p>We see people differently.</p>
+<p>We see ourselves differently.</p>
+<p>The beauty of life and humanity comes alive in us</p>
+<p>As does what we are willing to do for each other.</p>
 <p>Killybegs</p></div>
       <div class="note-box">Note: The text version is made automatically from the PDF and may contain errors, so please check the original PDF.</div>
     </div>
@@ -1233,7 +1228,7 @@
     <section class="parish-section">
       <h2 class="section-heading">Other RAPHOE Parishes</h2>
       <input id="parish-filter" class="parish-filter" type="search" placeholder="Filter parishes..." aria-label="Filter parishes" />
-      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="annagry"><a class="parish-link" href="annagryparish.html" target="_blank" rel="noopener noreferrer">Annagry</a></li><li class="parish-item" data-name="ardara"><a class="parish-link" href="ardara.html" target="_blank" rel="noopener noreferrer">Ardara</a></li><li class="parish-item" data-name="bruckless"><a class="parish-link" href="drive-1rjeey-ayy.html" target="_blank" rel="noopener noreferrer">Bruckless</a></li><li class="parish-item" data-name="cathedral"><a class="parish-link" href="steunanscathedral.html" target="_blank" rel="noopener noreferrer">Cathedral</a></li><li class="parish-item" data-name="drumholm (ballintra)"><a class="parish-link" href="drumholm-parish.html" target="_blank" rel="noopener noreferrer">Drumholm (Ballintra)</a></li><li class="parish-item" data-name="falcarragh"><a class="parish-link" href="naomhfionan.html" target="_blank" rel="noopener noreferrer">Falcarragh</a></li><li class="parish-item" data-name="gartan/termon (kilmacrenan)"><a class="parish-link" href="drive-1kna8f6t54.html" target="_blank" rel="noopener noreferrer">Gartan/Termon (Kilmacrenan)</a></li><li class="parish-item" data-name="glencolmcille (carrick &amp; meenaneary)"><a class="parish-link" href="glencolmcille.html" target="_blank" rel="noopener noreferrer">Glencolmcille (Carrick &amp; Meenaneary)</a></li><li class="parish-item" data-name="glenties"><a class="parish-link" href="drive-14alaxt4mv.html" target="_blank" rel="noopener noreferrer">Glenties</a></li><li class="parish-item" data-name="gortahork"><a class="parish-link" href="gort-a-choirce.html" target="_blank" rel="noopener noreferrer">Gortahork</a></li><li class="parish-item" data-name="inver"><a class="parish-link" href="inverparish.html" target="_blank" rel="noopener noreferrer">Inver</a></li><li class="parish-item" data-name="irish martyrs"><a class="parish-link" href="drive-1m6sogz3de.html" target="_blank" rel="noopener noreferrer">Irish Martyrs</a></li><li class="parish-item" data-name="kilbarron"><a class="parish-link" href="kilbarron.html" target="_blank" rel="noopener noreferrer">Kilbarron</a></li><li class="parish-item" data-name="kilcar"><a class="parish-link" href="st-carthas-church-kilcar-f94-h2y5.html" target="_blank" rel="noopener noreferrer">Kilcar</a></li><li class="parish-item" data-name="kincasslagh"><a class="parish-link" href="kincasslagh.html" target="_blank" rel="noopener noreferrer">Kincasslagh</a></li><li class="parish-item" data-name="milford, rathmullan &amp; kerrykeel"><a class="parish-link" href="milfordrathmullanparishes.html" target="_blank" rel="noopener noreferrer">Milford, Rathmullan &amp; Kerrykeel</a></li><li class="parish-item" data-name="newtown killea"><a class="parish-link" href="newtownkilleaparish.html" target="_blank" rel="noopener noreferrer">Newtown Killea</a></li><li class="parish-item" data-name="raphoe"><a class="parish-link" href="drive-1jmslbrliw.html" target="_blank" rel="noopener noreferrer">Raphoe</a></li><li class="parish-item" data-name="stranolar"><a class="parish-link" href="stranorlarparish.html" target="_blank" rel="noopener noreferrer">Stranolar</a></li><li class="parish-item" data-name="tawnawilly"><a class="parish-link" href="tawnawillyparish.html" target="_blank" rel="noopener noreferrer">Tawnawilly</a></li><li class="parish-item" data-name="templecrone"><a class="parish-link" href="drive-1hh7w-ew0v.html" target="_blank" rel="noopener noreferrer">Templecrone</a></li></ul>
+      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="annagry"><a class="parish-link" href="annagryparish.html" target="_blank" rel="noopener noreferrer">Annagry</a></li><li class="parish-item" data-name="ardara"><a class="parish-link" href="ardara.html" target="_blank" rel="noopener noreferrer">Ardara</a></li><li class="parish-item" data-name="bruckless"><a class="parish-link" href="drive-1rjeey-ayy.html" target="_blank" rel="noopener noreferrer">Bruckless</a></li><li class="parish-item" data-name="cathedral"><a class="parish-link" href="steunanscathedral.html" target="_blank" rel="noopener noreferrer">Cathedral</a></li><li class="parish-item" data-name="falcarragh"><a class="parish-link" href="naomhfionan.html" target="_blank" rel="noopener noreferrer">Falcarragh</a></li><li class="parish-item" data-name="glenties"><a class="parish-link" href="drive-14alaxt4mv.html" target="_blank" rel="noopener noreferrer">Glenties</a></li><li class="parish-item" data-name="irish martyrs"><a class="parish-link" href="drive-1m6sogz3de.html" target="_blank" rel="noopener noreferrer">Irish Martyrs</a></li><li class="parish-item" data-name="kilbarron"><a class="parish-link" href="kilbarron.html" target="_blank" rel="noopener noreferrer">Kilbarron</a></li><li class="parish-item" data-name="kilcar"><a class="parish-link" href="st-carthas-church-kilcar-f94-h2y5.html" target="_blank" rel="noopener noreferrer">Kilcar</a></li><li class="parish-item" data-name="kincasslagh"><a class="parish-link" href="kincasslagh.html" target="_blank" rel="noopener noreferrer">Kincasslagh</a></li><li class="parish-item" data-name="milford, rathmullan &amp; kerrykeel"><a class="parish-link" href="milfordrathmullanparishes.html" target="_blank" rel="noopener noreferrer">Milford, Rathmullan &amp; Kerrykeel</a></li><li class="parish-item" data-name="newtown killea"><a class="parish-link" href="newtownkilleaparish.html" target="_blank" rel="noopener noreferrer">Newtown Killea</a></li><li class="parish-item" data-name="raphoe"><a class="parish-link" href="drive-1jmslbrliw.html" target="_blank" rel="noopener noreferrer">Raphoe</a></li><li class="parish-item" data-name="stranolar"><a class="parish-link" href="stranorlarparish.html" target="_blank" rel="noopener noreferrer">Stranolar</a></li><li class="parish-item" data-name="tawnawilly"><a class="parish-link" href="tawnawillyparish.html" target="_blank" rel="noopener noreferrer">Tawnawilly</a></li><li class="parish-item" data-name="templecrone"><a class="parish-link" href="drive-1hh7w-ew0v.html" target="_blank" rel="noopener noreferrer">Templecrone</a></li></ul>
     </section>
   </div>
   <footer class="pp-footer"><div class="footer-inner"><span>© 2026 Parish Press</span><a class="pp-credits-link" href="/credits/">Photo credits</a></div></footer>

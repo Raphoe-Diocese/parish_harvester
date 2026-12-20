@@ -227,9 +227,15 @@
       color: #fff;
       flex: 0 0 auto;
     }
-    .pdf-inpage-backup { display: flex; gap: 8px; flex-wrap: wrap; }
-    .pdf-inpage-backup a { color: #fff; font-weight: 700; font-size: 0.85rem; }
-    .pdf-inpage-status { padding: 10px 12px; background: #1f3d3c; color: #d8f0ee; font-size: 0.9rem; }
+    /* Open PDF (left) / Download (right) buttons; same rules as the
+       pp-pdf-toolbar-style block that pdf-inpage-viewer.js injects. */
+    .pdf-inpage-toolbar .pdf-inpage-backup{display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:8px;width:100%}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-width:44px;min-height:44px;padding:8px 18px;background:#166678;color:#fff;border:2px solid #fff;border-radius:8px;font-weight:700;font-size:1rem;line-height:1.2;text-decoration:none;white-space:nowrap;cursor:pointer}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab:hover,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download:hover{background:#fff;color:#166678}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab:focus-visible,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download:focus-visible{outline:3px solid #ffd89a;outline-offset:2px}
+    .pdf-inpage-status { padding: 10px 12px; background: #166678; color: #fff; font-size: 0.9rem; }
+    html body .pdf-inpage-viewer .pdf-inpage-status{background:#166678;color:#fff;border-top:1px solid rgba(255,255,255,.2)}
+    html body .pdf-inpage-viewer .pdf-inpage-status.is-error{background:#ffd89a;color:#3b1f00;border-top-color:#8a5a00}
     .pdf-inpage-pages {
       box-sizing: border-box;
       flex: 0 0 auto;
@@ -988,7 +994,7 @@
   <div class="page">
     
     <header class="header has-hero" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/e/e8/Letterkenny_-_Cathedral_of_St._Eunan_and_St._Columba_-_20190421142600.jpg/1280px-Letterkenny_-_Cathedral_of_St._Eunan_and_St._Columba_-_20190421142600.jpg');background-position:center;">
-      <a class="back-link" href="../../dioceses/raphoe/index.html" target="_blank" rel="noopener noreferrer">← Back to Raphoe newsletters</a>
+      <a class="back-link" href="../../dioceses/raphoe/index.html">← Back to Raphoe newsletters</a>
       <p class="diocese-label">RAPHOE</p>
       <h1>Milford, Rathmullan &amp; Kerrykeel Parish Bulletin</h1>
       <p class="hero-text">Mass times, notices and parish news from Milford, Rathmullan &amp; Kerrykeel.</p>
@@ -1052,8 +1058,8 @@
       </div>
       <div id="ocr-panel"><header class="ocr-parish-masthead" id="ocr-parish-milford-rathmullan-kerrykeel" data-parish-name="Milford, Rathmullan &amp; Kerrykeel"><h2 class="ocr-parish-name">Milford, Rathmullan &amp; Kerrykeel</h2></header>
 <p class="page-label">Page 1</p>
-<p>Sunday 13th December</p>
-<p>Third Sunday</p>
+<p>Sunday 20th December</p>
+<p>Fourth Sunday</p>
 <p>of Advent</p>
 <p>Fr Stephen Gorman PP. Parochial House, Rathmullan</p>
 <p><a href="tel:+353749158156" style="color:#1d4ed8;font-weight:600;">074 9158156</a></p>
@@ -1064,42 +1070,11 @@
 <h4 class="b-sub">Email</h4>
 <p><a href="mailto:milfordkerrykeel@gmail.com" target="_blank" rel="noopener noreferrer">milfordkerrykeel@gmail.com</a></p>
 <p>Parish Website: <a href="https://www.milfordrathmullanparishes.ie" target="_blank" rel="noopener noreferrer">www.milfordrathmullanparishes.ie</a></p>
-<p>St Mary’s Church, Glenvar</p>
-<p>Saturday 12th December at 5:45pm</p>
-<p>Sarah Logue Month’s Mind Mass</p>
-<p>Moira Dugera Anniversary Mass</p>
-<p>Saturday 19th December at 5:45pm</p>
-<p>Susan Doherty Anniversary Mass</p>
 <p>Rathmullan, Milford,</p>
 <p>Glenvar, Oughterlin</p>
 <p>&amp; Kerrykeel Parish</p>
 <p>Deadline for Newsletter Notices:</p>
 <p>Please email or phone before 10am on Thursday.</p>
-<p>St Peter’s Church, Milford</p>
-<p>Webcam: <a href="https://www.churchservices.tv/milford" target="_blank" rel="noopener noreferrer">www.churchservices.tv/milford</a></p>
-<p>Saturday 12th December at 6:00pm</p>
-<p>John McGettigan Month’s Mind Mass</p>
-<p>Sunday 13th December at 11:00am</p>
-<p>Hughie Ferry Month’s Mind Mass</p>
-<p>Yvonne Ferry–Slattery Anniversary Mass</p>
-<p>Tuesday 15th December at 10:00am</p>
-<p>Ricky Lee 1st Anniversary Mass</p>
-<p>Thursday 17th December</p>
-<p>NO MASS TODAY</p>
-<p>Friday 18th December at 10:00am</p>
-<p>Michael Doherty Anniversary Mass</p>
-<p>7:00pm Advent Exposition &amp; Reconciliation</p>
-<p>Saturday 19th December at 6:00pm</p>
-<p>Jean Conlon Anniversary Mass</p>
-<p>Sunday 20th December at 11:00am</p>
-<p>Harry Conaghan Anniversary Mass</p>
-<p>Our Lady of Lourdes Church, Kerrykeel</p>
-<p>Sunday 13th December at 9:30am</p>
-<p>Martha Ward Anniversary Mass</p>
-<p>Monday 14th December at 9:30am</p>
-<p>Morning Mass</p>
-<p>Sunday 20th December at 9:30am</p>
-<h3 class="b-head">Sunday Mass</h3>
 <p>KILLYGARVAN &amp; TULLYFERN PARISH</p>
 <p>RATHMULLAN - MILFORD - OUGHTERLIN - KERRYKEEL - GLENVAR</p>
 <p>F92 E772</p>
@@ -1108,45 +1083,29 @@
 <p>F92 R8P7</p>
 <p>F92 D897</p>
 <p>Weekly Collections</p>
-<p>Rathmullan &amp; Oughterlin: €1,505</p>
-<p>St Mary’s Glenvar: €340</p>
-<p>St Peter’s Milford: €2,310</p>
-<p>this includes cheques of €600 &amp; €210</p>
-<p>Our Lady of Lourdes, Kerrykeel: €280</p>
+<p>Rathmullan &amp; Oughterlin: €1,620</p>
+<p>Donation: €500</p>
+<p>St Mary’s Glenvar: €480</p>
+<p>St Peter’s Milford: €1,825</p>
+<p>Developmemt Fund: €585</p>
+<p>Our Lady of Lourdes, Kerrykeel: €325</p>
 <p>Thank you for your generosity and continued support.</p>
-<p>St Catherine’s Church, Oughterlin</p>
-<p>Sunday 13th December at 11:00am</p>
-<p>Daniel Canning Anniversary Mass</p>
-<p>Sunday 20th December at 11:00am</p>
-<h3 class="b-head">Sunday Mass</h3>
 <p>Please remember in your Prayers</p>
+<p>Sadie Friel, Ballyboe, Rathmullan, whose Funeral Mass took</p>
+<p>place in St Joseph’s Church, Rathmullan on Saturday.</p>
+<p>Seamus McGinley, Milford, whose Funeral Mass took</p>
+<p>place in St Peter’s Church, Milford on Friday.</p>
+<p>Jim Ward, Milford, whose Funeral Mass took place in</p>
+<p>St Peter’s Church, Milford on Tuesday.</p>
+<p>Margaret Keeney, Letterkenny, formerly, Ray,</p>
+<p>Rathmullan, whose Funeral Mass took place in</p>
+<p>Letterkenny on Wednesday.</p>
+<p>Annie (Nan) Campbell, Glenties, whose Funeral Mass</p>
+<p>took place in Glenties on Wednesday.</p>
+<p>Rose Norry, who died recently in Scotland.</p>
 <h3 class="b-head">Anniversaries</h3>
-<p>Desmond Toye, George</p>
-<p>Stephen O’ Brien, Kathleen Friel,</p>
-<p>Teresa &amp; Paddy McCloskey.</p>
-<p>Eternal Rest Grant unto him O Lord</p>
-<p>St Vincent de Paul:</p>
-<p>Rathmullan:</p>
-<p><a href="tel:+353876982822" style="color:#1d4ed8;font-weight:600;">087 6982822</a></p>
-<p>Milford:</p>
-<p><a href="tel:+353860611040" style="color:#1d4ed8;font-weight:600;">086 0611040</a></p>
-<p>Please give what</p>
-<p>you can to our</p>
-<p>Christmas Appeal</p>
-<p>St Joseph’s Church, Rathmullan</p>
-<p>Webcam: <a href="https://www.churchservices.tv/rathmullan" target="_blank" rel="noopener noreferrer">www.churchservices.tv/rathmullan</a></p>
-<p>Saturday 12th December at 7:15pm</p>
-<p>Vigil Mass</p>
-<p>Sunday 13th December at 9:00am</p>
-<p>Missa Pro Populo</p>
-<p>NO MASS</p>
-<p>TUESDAY, WEDNESDAY OR THURSDAY</p>
-<p>Friday 18th December at 9:00am (Please note time)</p>
-<p>Morning Mass</p>
-<p>Saturday 19th December at 7:15pm</p>
-<p>Cathal Morrison Anniversary Mass</p>
-<p>Sunday 20th December at 9:00am</p>
-<p>Missa Pro Populo</p>
+<p>Edmund Patton, Neil McBride, Eamonn Toland</p>
+<p>&amp; Mary Dolan.</p>
 <p>Christmas 2026 Masses Times</p>
 <p>St Joseph’s Church, Rathmullan:</p>
 <p>Christmas Eve: 4:00pm &amp; 8:00pm.</p>
@@ -1165,60 +1124,98 @@
 <p>St Peter’s Church, Milford &amp; St Joseph’s Church,</p>
 <p>Rathmullan are Children’s Masses.</p>
 <p>Advent Exposition &amp; Reconciliation</p>
-<p>Exposition &amp; Reconciliation will take place in</p>
-<p>St Peter’s Church, Milford, from 7:00pm until 8:00pm,</p>
-<p>on Friday 18th December.</p>
-<p>Exposition &amp; Reconciliation will take place in</p>
 <p>Our Lady of Lourdes Church, Kerrykeel,</p>
 <p>on Monday 21st December from 7:00pm until 8:00pm.</p>
-<p>Community Carol Service</p>
-<p>There will be a Community Carol Service in</p>
-<p>The Presbyterian Church, Pier Road, Rathmullan</p>
-<p>on Wednesday 16th December at 7:00pm.</p>
-<p>Children from all our local schools are invited</p>
-<p>to join the choir. Everyone welcome.</p>
 <p>In Case of Emergency Rathmullan</p>
 <p>Fr Stephen is away at the moment. In the case of an</p>
 <p>emergency in Rathmullan, Glenvar or Oughterlin,</p>
 <p>please contact Fr Raymond in The Parochial House,</p>
 <p>Milford on <a href="tel:+353749153236" style="color:#1d4ed8;font-weight:600;">074 9153236</a> or <a href="tel:+353873647920" style="color:#1d4ed8;font-weight:600;">087 3647920</a>.</p>
-<p>St Peter’s Church, Milford Christmas Tea</p>
-<p>There will be a Christmas Tea with Mince</p>
-<p>Pies and Treats in the Oratory of St Peter’s</p>
-<p>Church, Milford after the 11:00am Mass on</p>
-<p>Sunday 20th December.</p>
-<p>All are welcome.</p>
-<p>A Blessing for The Christmas Tree in The Home</p>
-<p>God of all creation,</p>
-<p>we praise you for this tree</p>
-<p>which brings beauty and memories</p>
-<p>and the promise of life to our home.</p>
-<p>May your blessing be upon</p>
-<p>all who gather around this tree,</p>
-<p>all who keep the Christmas festival</p>
-<p>by its lights.</p>
-<p>We wait for the coming of the Christ,</p>
-<p>the days of everlasting justice</p>
-<p>and of peace.</p>
-<p>You are our God, living and reigning,</p>
-<p>forever and ever. Amen.</p>
+<h3 class="b-head">Adoration of the Blessed Sacrament</h3>
+<p>There will be NO ADORATION in Kerrykeel on</p>
+<p>Wednesday 23rd December or Wednesday 30th December.</p>
+<p>There will be NO ADORATION in Milford on</p>
+<p>Thursday 24th December or Thursday 31st December.</p>
+<p>St Joseph’s Church, Rathmullan</p>
+<p>Webcam: <a href="https://www.churchservices.tv/rathmullan" target="_blank" rel="noopener noreferrer">www.churchservices.tv/rathmullan</a></p>
+<p>Saturday 19th December at 7:15pm</p>
+<p>Cathal Morrison Anniversary Mass</p>
+<p>Sunday 20th December at 9:00am</p>
+<p>Missa Pro Populo</p>
+<p>Tuesday 22nd December at 7:00pm</p>
+<p>Service of Reconciliation &amp; Confessions</p>
+<p>Christmas Eve Thursday 24th December</p>
+<p>4:00pm Children’s Christmas Mass</p>
+<p>8:00pm Christmas Eve Mass</p>
+<p>Christmas Day Friday 25th December</p>
+<p>9:00am Joseph Patton Anniversary Mass</p>
+<p>Saturday 26th December at 7:15pm</p>
+<p>Christmas Mass Card Intentions</p>
+<p>Sunday 27th December at 9:00am</p>
+<p>Missa Pro Populo</p>
+<p>St Catherine’s Church, Oughterlin</p>
+<p>Sunday 20th December at 11:00am</p>
+<h3 class="b-head">Sunday Mass</h3>
+<p>Christmas Day Friday 25th December</p>
+<p>11:00am The Nativity of the Lord</p>
+<p>Sunday 27th December at 11:00am</p>
+<p>Mary - Anne Canning 1st Anniversary Mass</p>
+<p>St Mary’s Church, Glenvar</p>
+<p>Saturday 19th December at 5:45pm</p>
+<p>Susan Doherty Anniversary Mass</p>
+<p>Christmas Eve Thursday 24th December</p>
+<p>6:00pm Christmas Eve Mass</p>
+<p>Saturday 26th December at 5:45pm</p>
+<p>James Deeney &amp; Willie McLaughlin Anniversary Mass</p>
+<p>St Peter’s Church, Milford</p>
+<p>Webcam: <a href="https://www.churchservices.tv/milford" target="_blank" rel="noopener noreferrer">www.churchservices.tv/milford</a></p>
+<p>Saturday 19th December at 6:00pm</p>
+<p>Jean Conlon Anniversary Mass</p>
+<p>Sunday 20th December at 11:00am</p>
+<p>Harry Conaghan Anniversary Mass</p>
+<p>Tuesday 22nd December at 10:00am</p>
+<p>Cathal McTaggart Anniversary Mass</p>
+<p>Wednesday 23rd December at 7:00pm</p>
+<p>Ecumenical Christmas Carol Service</p>
+<p>Christmas Eve Thursday 24th December</p>
+<p>4:00pm Children’s Christmas Mass</p>
+<p>8:00pm Christmas Eve Mass</p>
+<p>Christmas Day Friday 25th December</p>
+<p>11:00am The Nativity of the Lord</p>
+<p>Saturday 26th December at 6:00pm</p>
+<p>James &amp; Margaret Friel &amp; Anne Ryan Anniversary Mass</p>
+<p>Sunday 27th December at 11:00am</p>
+<p>Julie Casey Anniversary Mass</p>
+<p>Our Lady of Lourdes Church, Kerrykeel</p>
+<p>Sunday 20th December at 9:30am</p>
+<h3 class="b-head">Sunday Mass</h3>
+<p>Monday 21st December at 9:30am</p>
+<p>Morning Mass</p>
+<p>7:00pm Advent Exposition &amp; Reconciliation</p>
+<p>Christmas Eve Thursday 24th December</p>
+<p>6:00pm Christmas Eve Mass</p>
+<p>Christmas Day Friday 25th December</p>
+<p>9:30am The Nativity of the Lord</p>
+<p>Sunday 27th December at 9:30am</p>
+<p>Kathleen Doherty Anniversary Mass</p>
 <p>Service of Reconciliation &amp; Confessions</p>
 <p>St Joseph’s Church, Rathmullan</p>
 <p>A Service of Reconciliation &amp; Confessions will take</p>
 <p>place in St Joseph’s Church, Rathmullan</p>
 <p>on Tuesday 22nd December at 7:00pm.</p>
-<p>Milford Foróige Club</p>
-<p>Milford Foróige Club will host a Christmas Craft Fair on</p>
-<p>20th December from 12noon-2:30pm in The Gallowglass</p>
-<p>Centre, Milford. The young people who are members of the</p>
-<p>new club would really appreciate your support during these</p>
-<p>early stages of the club. Everyone is welcome!</p>
-<p>Parish Envelopes</p>
-<p>Parish Envelopes are available for collection at the</p>
-<p>back of all Churches. Anyone who is new to the parish</p>
-<p>and would like to receive parish envelopes please</p>
-<p>contact the Parochial House.</p>
-<p>Thank you for your generosity &amp; support.</p>
+<p>Christmas Message - Killygarvan &amp; Tullyfern Parish</p>
+<p>In a Christmas message to those working in the Vatican, the Holy Father said, “Together, let us ensure that humility and</p>
+<p>simplicity increasingly become the hallmark of the Church in every aspect of its existence.” This isn’t just for them, or for</p>
+<p>priests, this message is for all of us, and all people of the world. While we can get very caught up in our planning and</p>
+<p>preparations for Christmas and may miss what Christmas really means. Let us remember that God sent us His only Son,</p>
+<p>born of Mary, in very modest and poor circumstances, surrounded by shepherds, in a small town called Bethlehem.</p>
+<p>The Holy Father is calling on each one of us, as we prepare to spend precious time with family and friends, to also</p>
+<p>remember to take time to give glory and praise to God. That glory and praise to God, and worship of God at Christmas</p>
+<p>time, can be expressed through our loving care of one another; a lonely neighbour, and elderly relative – through</p>
+<p>showing more patience and kindness to our parents, grandparents, to our children, or a visit to someone who is sick,</p>
+<p>or someone who may be struggling. As we celebrate Christmas, may we also offer modest and simple worship and glory to</p>
+<p>God, through real gestures and acts of love and kindness in our homes, our schools, our places of work, and in our</p>
+<p>communities. Wishing you all a Blessed and Peaceful Christmas. Fr Stephen &amp; Fr Raymond.</p>
 <p>Milford &amp; Rathmullan</p></div>
       <div class="note-box">Note: The text version is made automatically from the PDF and may contain errors, so please check the original PDF.</div>
     </div>
@@ -1226,7 +1223,7 @@
     <section class="parish-section">
       <h2 class="section-heading">Other RAPHOE Parishes</h2>
       <input id="parish-filter" class="parish-filter" type="search" placeholder="Filter parishes..." aria-label="Filter parishes" />
-      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="annagry"><a class="parish-link" href="annagryparish.html" target="_blank" rel="noopener noreferrer">Annagry</a></li><li class="parish-item" data-name="ardara"><a class="parish-link" href="ardara.html" target="_blank" rel="noopener noreferrer">Ardara</a></li><li class="parish-item" data-name="bruckless"><a class="parish-link" href="drive-1rjeey-ayy.html" target="_blank" rel="noopener noreferrer">Bruckless</a></li><li class="parish-item" data-name="cathedral"><a class="parish-link" href="steunanscathedral.html" target="_blank" rel="noopener noreferrer">Cathedral</a></li><li class="parish-item" data-name="drumholm (ballintra)"><a class="parish-link" href="drumholm-parish.html" target="_blank" rel="noopener noreferrer">Drumholm (Ballintra)</a></li><li class="parish-item" data-name="falcarragh"><a class="parish-link" href="naomhfionan.html" target="_blank" rel="noopener noreferrer">Falcarragh</a></li><li class="parish-item" data-name="gartan/termon (kilmacrenan)"><a class="parish-link" href="drive-1kna8f6t54.html" target="_blank" rel="noopener noreferrer">Gartan/Termon (Kilmacrenan)</a></li><li class="parish-item" data-name="glencolmcille (carrick &amp; meenaneary)"><a class="parish-link" href="glencolmcille.html" target="_blank" rel="noopener noreferrer">Glencolmcille (Carrick &amp; Meenaneary)</a></li><li class="parish-item" data-name="glenties"><a class="parish-link" href="drive-14alaxt4mv.html" target="_blank" rel="noopener noreferrer">Glenties</a></li><li class="parish-item" data-name="gortahork"><a class="parish-link" href="gort-a-choirce.html" target="_blank" rel="noopener noreferrer">Gortahork</a></li><li class="parish-item" data-name="inver"><a class="parish-link" href="inverparish.html" target="_blank" rel="noopener noreferrer">Inver</a></li><li class="parish-item" data-name="irish martyrs"><a class="parish-link" href="drive-1m6sogz3de.html" target="_blank" rel="noopener noreferrer">Irish Martyrs</a></li><li class="parish-item" data-name="kilbarron"><a class="parish-link" href="kilbarron.html" target="_blank" rel="noopener noreferrer">Kilbarron</a></li><li class="parish-item" data-name="kilcar"><a class="parish-link" href="st-carthas-church-kilcar-f94-h2y5.html" target="_blank" rel="noopener noreferrer">Kilcar</a></li><li class="parish-item" data-name="killybegs"><a class="parish-link" href="st-mary-of-the-visitation-church-killybegs.html" target="_blank" rel="noopener noreferrer">Killybegs</a></li><li class="parish-item" data-name="kincasslagh"><a class="parish-link" href="kincasslagh.html" target="_blank" rel="noopener noreferrer">Kincasslagh</a></li><li class="parish-item" data-name="newtown killea"><a class="parish-link" href="newtownkilleaparish.html" target="_blank" rel="noopener noreferrer">Newtown Killea</a></li><li class="parish-item" data-name="raphoe"><a class="parish-link" href="drive-1jmslbrliw.html" target="_blank" rel="noopener noreferrer">Raphoe</a></li><li class="parish-item" data-name="stranolar"><a class="parish-link" href="stranorlarparish.html" target="_blank" rel="noopener noreferrer">Stranolar</a></li><li class="parish-item" data-name="tawnawilly"><a class="parish-link" href="tawnawillyparish.html" target="_blank" rel="noopener noreferrer">Tawnawilly</a></li><li class="parish-item" data-name="templecrone"><a class="parish-link" href="drive-1hh7w-ew0v.html" target="_blank" rel="noopener noreferrer">Templecrone</a></li></ul>
+      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="annagry"><a class="parish-link" href="annagryparish.html" target="_blank" rel="noopener noreferrer">Annagry</a></li><li class="parish-item" data-name="ardara"><a class="parish-link" href="ardara.html" target="_blank" rel="noopener noreferrer">Ardara</a></li><li class="parish-item" data-name="bruckless"><a class="parish-link" href="drive-1rjeey-ayy.html" target="_blank" rel="noopener noreferrer">Bruckless</a></li><li class="parish-item" data-name="cathedral"><a class="parish-link" href="steunanscathedral.html" target="_blank" rel="noopener noreferrer">Cathedral</a></li><li class="parish-item" data-name="falcarragh"><a class="parish-link" href="naomhfionan.html" target="_blank" rel="noopener noreferrer">Falcarragh</a></li><li class="parish-item" data-name="glenties"><a class="parish-link" href="drive-14alaxt4mv.html" target="_blank" rel="noopener noreferrer">Glenties</a></li><li class="parish-item" data-name="irish martyrs"><a class="parish-link" href="drive-1m6sogz3de.html" target="_blank" rel="noopener noreferrer">Irish Martyrs</a></li><li class="parish-item" data-name="kilbarron"><a class="parish-link" href="kilbarron.html" target="_blank" rel="noopener noreferrer">Kilbarron</a></li><li class="parish-item" data-name="kilcar"><a class="parish-link" href="st-carthas-church-kilcar-f94-h2y5.html" target="_blank" rel="noopener noreferrer">Kilcar</a></li><li class="parish-item" data-name="killybegs"><a class="parish-link" href="st-mary-of-the-visitation-church-killybegs.html" target="_blank" rel="noopener noreferrer">Killybegs</a></li><li class="parish-item" data-name="kincasslagh"><a class="parish-link" href="kincasslagh.html" target="_blank" rel="noopener noreferrer">Kincasslagh</a></li><li class="parish-item" data-name="newtown killea"><a class="parish-link" href="newtownkilleaparish.html" target="_blank" rel="noopener noreferrer">Newtown Killea</a></li><li class="parish-item" data-name="raphoe"><a class="parish-link" href="drive-1jmslbrliw.html" target="_blank" rel="noopener noreferrer">Raphoe</a></li><li class="parish-item" data-name="stranolar"><a class="parish-link" href="stranorlarparish.html" target="_blank" rel="noopener noreferrer">Stranolar</a></li><li class="parish-item" data-name="tawnawilly"><a class="parish-link" href="tawnawillyparish.html" target="_blank" rel="noopener noreferrer">Tawnawilly</a></li><li class="parish-item" data-name="templecrone"><a class="parish-link" href="drive-1hh7w-ew0v.html" target="_blank" rel="noopener noreferrer">Templecrone</a></li></ul>
     </section>
   </div>
   <footer class="pp-footer"><div class="footer-inner"><span>© 2026 Parish Press</span><a class="pp-credits-link" href="/credits/">Photo credits</a></div></footer>

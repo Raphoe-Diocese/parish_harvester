@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5" />
-  <title>Corofin (Kilnaboy &amp; Rath, includes Crusheen, Ruan &amp; Dysart, Tubber) Bulletin</title>
+  <title>Corofin (Kilnaboy &amp; Rath, includes Crusheen, Ruan &amp; Dysart, Tubber) Bulletin — 20/12/2026</title>
   <link rel="icon" type="image/png" href="/favicon.png" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   
@@ -227,9 +227,15 @@
       color: #fff;
       flex: 0 0 auto;
     }
-    .pdf-inpage-backup { display: flex; gap: 8px; flex-wrap: wrap; }
-    .pdf-inpage-backup a { color: #fff; font-weight: 700; font-size: 0.85rem; }
-    .pdf-inpage-status { padding: 10px 12px; background: #1f3d3c; color: #d8f0ee; font-size: 0.9rem; }
+    /* Open PDF (left) / Download (right) buttons; same rules as the
+       pp-pdf-toolbar-style block that pdf-inpage-viewer.js injects. */
+    .pdf-inpage-toolbar .pdf-inpage-backup{display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:8px;width:100%}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-width:44px;min-height:44px;padding:8px 18px;background:#166678;color:#fff;border:2px solid #fff;border-radius:8px;font-weight:700;font-size:1rem;line-height:1.2;text-decoration:none;white-space:nowrap;cursor:pointer}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab:hover,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download:hover{background:#fff;color:#166678}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab:focus-visible,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download:focus-visible{outline:3px solid #ffd89a;outline-offset:2px}
+    .pdf-inpage-status { padding: 10px 12px; background: #166678; color: #fff; font-size: 0.9rem; }
+    html body .pdf-inpage-viewer .pdf-inpage-status{background:#166678;color:#fff;border-top:1px solid rgba(255,255,255,.2)}
+    html body .pdf-inpage-viewer .pdf-inpage-status.is-error{background:#ffd89a;color:#3b1f00;border-top-color:#8a5a00}
     .pdf-inpage-pages {
       box-sizing: border-box;
       flex: 0 0 auto;
@@ -988,12 +994,12 @@
   <div class="page">
     
     <header class="header has-hero" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/b/b5/Ennis_-_Ennis_Cathedral_-_20180705195117.jpg/1280px-Ennis_-_Ennis_Cathedral_-_20180705195117.jpg');background-position:center 35%;">
-      <a class="back-link" href="../../dioceses/killaloe/index.html" target="_blank" rel="noopener noreferrer">← Back to Killaloe newsletters</a>
+      <a class="back-link" href="../../dioceses/killaloe/index.html">← Back to Killaloe newsletters</a>
       <p class="diocese-label">KILLALOE</p>
       <h1>Corofin (Kilnaboy &amp; Rath, includes Crusheen, Ruan &amp; Dysart, Tubber) Parish Bulletin</h1>
       <p class="hero-text">Mass times, notices and parish news from Corofin (Kilnaboy &amp; Rath, includes Crusheen, Ruan &amp; Dysart, Tubber).</p>
       
-      <p class="meta">Bulletin for Corofin (Kilnaboy &amp; Rath, includes Crusheen, Ruan &amp; Dysart, Tubber). Also in the Killaloe Diocese newsletters.</p>
+      <p class="meta">This week&#x27;s bulletin for Corofin (Kilnaboy &amp; Rath, includes Crusheen, Ruan &amp; Dysart, Tubber) — 20/12/2026. Also in the Killaloe Diocese newsletters.</p>
       <a class="download-link-top pdf-force-download" href="corofin.pdf" download="corofin.pdf">Download (PDF)</a>
     </header>
     
@@ -1050,11 +1056,9 @@
         </div>
         <a class="ocr-open-text" href="corofin-ocr.html" target="_blank" rel="noopener noreferrer">Open text in new tab</a>
       </div>
-      <div id="ocr-panel"><header class="ocr-parish-masthead" id="ocr-parish-corofin-kilnaboy-rath-includes-crusheen-ruan-dysart-tubber" data-parish-name="Corofin (Kilnaboy &amp; Rath, includes Crusheen, Ruan &amp; Dysart, Tubber)"><h2 class="ocr-parish-name">Corofin (Kilnaboy &amp; Rath, includes Crusheen, Ruan &amp; Dysart, Tubber)</h2></header>
+      <div id="ocr-panel"><header class="ocr-parish-masthead" id="ocr-parish-corofin-kilnaboy-rath-includes-crusheen-ruan-dysart-tubber" data-parish-name="Corofin (Kilnaboy &amp; Rath, includes Crusheen, Ruan &amp; Dysart, Tubber)"><h2 class="ocr-parish-name">Corofin (Kilnaboy &amp; Rath, includes Crusheen, Ruan &amp; Dysart, Tubber)</h2><p class="ocr-parish-date">20/12/2026</p></header>
 <p class="page-label">Page 1</p>
-<p>Imeall Boirne Newsletter</p>
-<p>Third Sunday of Advent 13th December 2026</p>
-<p>IMEALL BOIRNE MASS TIMES</p>
+<p>Imeall Boirne Mass Times</p>
 <p>Saturday Vigil Mass: Boston 6:30pm - Ruan 8:00pm</p>
 <p>Sunday: Crusheen 9:30am, Corofin 11:00am</p>
 <p>Kilnaboy 9:30am (1st &amp; 3rd) Rath 9:30am (2nd &amp; 4th)</p>
@@ -1083,26 +1087,29 @@
 <p>Anne-Marie Custy</p>
 <p>Please submit items for newsletter before 1pm on Wednesday</p>
 <p>Mass of Anniversaries</p>
-<p>December 13th Rath 9.30am</p>
 <p>December 19th Boston 6.30 pm / Ruan 8pm</p>
 <p>December 20th Crusheen 9.30am/ Corofin 11am</p>
 <p>January 2nd Tubber 6.30pm / Dysart 8pm</p>
 <p>January 3rd Ballinruan 9.30am / Kilnaboy 9.30am</p>
-<p>Please contact Imeall Boirne Office with names of your</p>
-<p>loved ones for inclusion in Mass of Anniversaries.</p>
-<p>Baptism Please contact Imeall Boirne Office</p>
+<p>January 10th</p>
+<p>Rath 9.30am</p>
+<p>Please contact Imeall Boirne Office with names of</p>
+<p>your loved ones for inclusion in Mass of</p>
+<h3 class="b-head">Anniversaries</h3>
+<p>Baptism Please contact Imeall Boirne Office.</p>
 <p>Thought for the Week</p>
-<p>“I hope that real love and truth are stronger, in the</p>
-<p>end, than any evil or misfortune in the world.”</p>
-<p>Charles Dickens.</p>
-<p>Imeall Boirne Christmas Mass Bouquet</p>
-<p>Cards &amp; Calendars 2027 –</p>
-<p>available in our churches and Pastoral Area Office.</p>
+<p>“Advent is a journey towards Bethlehem.</p>
+<p>May we let ourselves be drawn by the light of</p>
+<p>God made human.” Pope Francis.</p>
 <h3 class="b-head">Sacrament of Reconciliation</h3>
 <p>Weekend Masses Dec. 19th &amp; 20th</p>
 <p>Interested in being a Eucharistic</p>
 <p>Minister? Please contact Fr Pat, Fr Des or Anne</p>
 <p>Marie in the Pastoral Area Office.</p>
+<p>Priests Christmas Collection will be taken up</p>
+<p>at Masses on 24th, 25th &amp; 27th December</p>
+<p>Thank-you for your recent donations</p>
+<p>&amp; continued support</p>
 <p>Christmas Mass Schedule 2026</p>
 <p>Christmas Eve</p>
 <p>St Joseph&#x27;s, Kilnaboy 4pm,</p>
@@ -1119,24 +1126,47 @@
 <p>11am – St. Mary&#x27;s Church, Ruan</p>
 <p>11am – St. Brigid&#x27;s Church, Corofin</p>
 <p>Imeall Boirne Pastoral Area Christmas</p>
-<p>Outreach to families in need in our</p>
-<p>Pastoral Area. If you are in a position to support</p>
-<p>our Outreach please donate vouchers for food / fuel</p>
-<p>that will be distributed by members of SVP to families</p>
-<p>at Christmas time. Vouchers can dropped into the</p>
-<p>weekly collection baskets at Masses or handed to Fr.</p>
-<p>Pat or Fr. Des or drop into the Pastoral Area Office by</p>
-<p>Sunday December 21st.</p>
-<p>Help Mary’s Meals Feed A Child This</p>
-<p>Christmas: Mary’s Meals provides life-changing</p>
-<p>school meals to more than 3 million children living in</p>
-<p>poverty To donate, go to <a href="https://www.marysmeals.ie" target="_blank" rel="noopener noreferrer">www.marysmeals.ie</a> or</p>
-<p>phone 01 853 5163. Thank-you</p>
+<p>Outreach to families in need in our Pastoral</p>
+<p>Area. If you are in a position to support our Outreach</p>
+<p>please donate vouchers for food / fuel that will be</p>
+<p>distributed by members of SVP to families at</p>
+<p>Christmas time. Vouchers can dropped into the weekly</p>
+<p>collection baskets at Masses or handed to Fr. Pat or Fr.</p>
+<p>Des or drop into the Pastoral Area Office.</p>
+<p>Have your say on the future of our Diocese</p>
+<p>Visit killaloediocese.ie to see material to assist with</p>
+<p>discernment on the future merging of Dioceses in the</p>
+<p>Munster Region. Share your thoughts, hope and</p>
+<p>concerns by completing the consultation Form.</p>
+<p>Diocesan Pastoral Council Update</p>
+<p>The DPC, made up of representatives from the pastoral</p>
+<p>areas, met on Wednesday 9th of Dec. The synodal</p>
+<p>pathway, ministry, safeguarding, pastoral planning &amp;</p>
+<p>youth ministry were on the agenda and there was also</p>
+<p>discussion on the proposed amalgamation of dioceses.</p>
+<p>Corofin &amp; Crusheen Parish Weekly</p>
+<p>Envelopes 2027</p>
+<p>Now available for collection. The Boxes are placed in</p>
+<p>the churches and if you have any query please contact</p>
+<p>the Imeall Boirne Office. Once again, a big thank you</p>
+<p>to all who support the parish with the use of the</p>
+<p>Weekly Envelopes. If any person / family wishes to</p>
+<p>begin using the Weekly Envelope Boxes please contact</p>
+<p>the Imeall Boirne Office.</p>
+<p>Blood Donation Clinic-West County Hotel</p>
+<p>Tue 29th &amp; Wed 30th December 3:50pm – 7:10pm</p>
+<p>Please phone 1800 222 111 for appointment. This</p>
+<p>Christmas, we are asking donors to give a priceless gift</p>
+<p>the gift of blood. Your donation could make a life-</p>
+<p>saving difference for patients who depend on blood</p>
+<p>transfusions throughout the holiday period.</p>
+<p>Imeall Boirne Pastoral Area Newsletter</p>
+<p>Fourth Sunday of Advent</p>
+<p>20th December 2026</p>
+<p>Corofin (Crusheen, Ruan &amp; Dysart, Tubber)</p>
+<hr>
+<p class="page-label">Page 2</p>
 <p>Tubber / Boston</p>
-<p>Saturday 12th December</p>
-<p>Boston 6.30pm Mass for the People</p>
-<p>Morning Mass Tubber Friday 9.30am</p>
-<p>Eucharistic Adoration Tubber Tuesday 7pm - 8pm</p>
 <p>Saturday 19th December</p>
 <p>Boston 6.30pm Sacrament of Reconciliation</p>
 <p>&amp; Mass of Anniversaries</p>
@@ -1146,41 +1176,82 @@
 <p>Mary Mcmahon, Teresa McMahon, Noreen McMahon,</p>
 <p>Tommy, Eileen &amp; Sr Wenceslaus &amp; Deceased</p>
 <p>Members of the Lee Family.</p>
-<p>Choir Practise Tubber Church</p>
-<p>Wednesday 16th December 7pm. All Welcome.</p>
+<p>Eucharistic Adoration Tubber Tuesday 7pm - 8pm</p>
+<p>Christmas Eve Thursday 24th December</p>
+<p>Tubber 6pm The Nativity of Our Lord</p>
+<p>Christmas Day Friday December 25th</p>
+<p>Boston 11am The Nativity of Our Lord</p>
+<p>Sunday 27th December</p>
+<p>Boston 9.30am Feast of The Holy Family</p>
 <p>Tax Reclaim We thank the many Parishioners who kindly</p>
 <p>signed the necessary form that enables the Parish under the</p>
 <p>Charities’ Act to reclaim Tax on contributions of €250 or</p>
 <p>more made to the Parish in any year. A gentle reminder to</p>
 <p>those who have yet to return the form.</p>
-<p>Corofin (Crusheen, Ruan &amp; Dysart, Tubber)</p>
-<hr>
-<p class="page-label">Page 2</p>
+<p>Ruan/Dysart</p>
+<p>Friday 18th December</p>
+<p>Ruan 7.30pm Donie McMahon RIP 1st Anniversary</p>
+<p>Saturday 19th December</p>
+<p>Ruan 8pm Sacrament of Reconciliation &amp;</p>
+<p>Mass of Anniversaries</p>
+<p>Monica Cassidy, Oliver Cassidy,</p>
+<p>Deceased Members of the Cassidy &amp; Morris Families,</p>
+<p>Michael Kerin, John Sheehan (5 Hazelgrove)</p>
+<p>Paul Howard, Joe Meaney.</p>
+<p>Monday 21st December</p>
+<p>Ruan 6.30pm Tony O&#x27;Malley RIP 1st Anniversary</p>
+<p>Morning Masses</p>
+<p>Dysart Wednesday 9.30am</p>
+<h3 class="b-head">Eucharistic Adoration</h3>
+<p>Dysart - Wed 10:00am to 1 pm/ Ruan - Wed 3:00pm to 7:00pm</p>
+<p>Christmas Eve Thursday 24th December</p>
+<p>Ruan 8pm The Nativity of Our Lord</p>
+<p>Christmas Day Friday December 25th</p>
+<p>Dysart 9.30am The Nativity of Our Lord</p>
+<p>Sunday 27th December</p>
+<p>Ruan 11am Feast of The Holy Family</p>
+<p>Tidy Towns Christmas Fair after Mass on Saturday</p>
+<p>19th December. All donations of timber, turf, silage,</p>
+<p>baking etc. will be gratefully received.</p>
+<p>Ruan Local History Group would love to hear from</p>
+<p>you if you are interested in researching and</p>
+<p>documenting local stories. Contact <a href="tel:+353868748845" style="color:#1d4ed8;font-weight:600;">086 8748845</a></p>
+<p>Toonagh National School is now accepting</p>
+<p>Enrolments for the 2027/28 school year.</p>
+<p>Contact <a href="mailto:toonaghschool@gmail.com" target="_blank" rel="noopener noreferrer">toonaghschool@gmail.com</a> or <a href="tel:+353656820143" style="color:#1d4ed8;font-weight:600;">065 6820143</a></p>
+<p>to receive an application form. Closing date for</p>
+<p>applications is February 3rd 2027.</p>
+<p>Crusheen / Ballinruan</p>
+<p>Sunday 20th December</p>
+<p>Crusheen 9.30am Sacrament of Reconciliation &amp;</p>
+<p>Mass of Anniversaries</p>
+<p>Kevin O&#x27;Brien (Cappafean) Joe Kearney,</p>
+<p>James O&#x27;Grady, Joe Butler, Michael Cullinan,</p>
+<p>Ann Cullinan, Mary &amp; Michael Fogarty &amp; Deceased</p>
+<p>Family Members, Baby Jack Griffin,</p>
+<p>Deceased Members of Crusheen GAA Club,</p>
+<p>Joe McNamara, Margaret &amp; Micheal Joe Mcmahon,</p>
+<p>Rita &amp; Joseph Cunningham (Galway)</p>
+<p>Anne Cunningham (Galway)</p>
+<h3 class="b-head">Weekday Masses</h3>
+<p>Crusheen Tuesday &amp; Wednesday 9.30am</p>
+<p>Eucharistic Adoration Crusheen Thurs 10am—8pm</p>
+<p>Christmas Eve Thursday 24th December</p>
+<p>Crusheen 8pm The Nativity of Our Lord</p>
+<p>Conor Kennedy RIP 1st Anniversary</p>
+<p>Christmas Day Friday December 25th</p>
+<p>Ballinruan 9.30am The Nativity of Our Lord</p>
+<p>Sunday 27th December</p>
+<p>Crusheen 9.30am Feast of The Holy Family</p>
 <p>Corofin / Kilnaboy / Rath</p>
-<p>Friday 11th December</p>
-<p>Corofin 7pm Nuala O&#x27;Dell RIP 1st Anniversary</p>
-<p>Saturday 12th December</p>
-<p>Corofin 11am Pat Kelly RIP Memorial Mass</p>
-<p>Followed by Burial of Ashes in Dysart Cemetery</p>
-<p>Sunday 13th December</p>
-<p>Rath 9.30am Mass of Anniversaries</p>
-<p>Paul Carroll, Johnny &amp; Bridget Carroll &amp; Deceased</p>
-<p>Family Members, Joseph Houlihan, John Ryan,</p>
-<p>Martin Ryan, Maureen Ryan,</p>
-<p>Jimmy O&#x27;Gorman (Willbrook)</p>
-<p>James O&#x27;Gorman (Baunkyle)</p>
-<p>Kitty O&#x27;Loughlin (Willbrook)</p>
-<p>Corofin 11am Mass for the People</p>
-<p>Morning Masses Corofin: Monday/Thursday/Friday 9:30am</p>
-<p>Eucharistic Adoration Corofin each Friday 10:00am - 5 pm</p>
 <p>Friday 18th December</p>
 <p>Kilnaboy 7pm Patrick Shannon RIP Month&#x27;s Mind</p>
 <p>Sunday 20th December</p>
 <p>Kilnaboy 9.30am Mass for the People</p>
 <p>&amp; Sacrament of Reconciliation</p>
-<p>Corofin 11am Sacrament of Reconciliation &amp;</p>
-<p>Mass of Anniversaries</p>
-<p>Martin Greene (Carron/Miami) 1st Anniversary</p>
+<p>Corofin 11am Mass of Anniversaries</p>
+<p>Martin Greene RIP (Carron/Miami)</p>
+<p>1st Anniversary</p>
 <p>Sean Kenny &amp; Mary Kenny,</p>
 <p>Baby Farah McGrath &amp; Baby Alex McGrath,</p>
 <p>Chris Moloney, Christy &amp; Eileen Burke &amp; Deceased</p>
@@ -1195,90 +1266,27 @@
 <p>John and Ellen Collins (Cragmoher)</p>
 <p>Paddy Neylon &amp; Deceased Family members,</p>
 <p>Tim &amp; Suzanne Collins, Ted Collins.</p>
-<p>St Brigid&#x27;s Church Cleaning will take place on</p>
-<p>Monday 14th December after 9.30am Mass.</p>
-<p>All help greatly appreciated, thank-you.</p>
+<p>Morning Masses Corofin: Monday 9:30am</p>
+<p>Eucharistic Adoration Corofin each Friday 10:00am - 5 pm</p>
+<p>Christmas Eve Thursday 24th December</p>
+<p>Kilnaboy 4pm The Nativity of Our Lord</p>
+<p>Rath 6pm The Nativity of Our Lord</p>
+<p>Christmas Day Friday December 25th</p>
+<p>Corofin 11am The Nativity of Our Lord</p>
+<p>Sunday 27th December</p>
+<p>Corofin 11am Feast of The Holy Family</p>
+<p>Christmas Céilí Corofin Hall, St Stephen&#x27;s Night</p>
+<p>8pm-11pm. Refreshments Served. All Welcome</p>
 <p>Mass of Remembrance New Year&#x27;s Eve</p>
 <p>in St. Brigid&#x27;s Church, Corofin 6pm.</p>
-<p>&#x27;Réaltbhuíonta - Constellations&#x27;</p>
-<p>a celebration of the mid-winter sky on December 19th</p>
-<p>in Teach Ceoil, Corofin at 20.30</p>
-<p>Christmas Bake Sale in aid of Kilnaboy National</p>
-<p>School. December 17th at 1pm in Kilnaboy School Hall</p>
-<p>All Welcome.</p>
-<p>Corofin &amp; Crusheen Parish Weekly</p>
-<p>Envelopes 2027</p>
-<p>Now available for collection. The Boxes are placed in</p>
-<p>the churches and if you have any query please contact</p>
-<p>the Imeall Boirne Office. Once again, a big thank you</p>
-<p>to all who support the parish with the use of the</p>
-<p>Weekly Envelopes.</p>
-<p>If any person / family wishes to begin using the</p>
-<p>Weekly Envelope Boxes please contact the Imeall</p>
-<p>Boirne Office.</p>
-<p>Crusheen / Ballinruan</p>
-<p>Sunday 13th December</p>
-<p>Crusheen 9.30am Mass for the People</p>
-<h3 class="b-head">Weekday Masses</h3>
-<p>Crusheen Tuesday &amp; Wednesday 9.30am</p>
-<p>Eucharistic Adoration Crusheen Thurs 10am—8pm</p>
-<p>Sunday 20th December</p>
-<p>Crusheen 9.30am Sacrament of Reconciliation &amp;</p>
-<p>Mass of Anniversaries</p>
-<p>Kevin O&#x27;Brien (Cappafean) Joe Kearney,</p>
-<p>James O&#x27;Grady, Joe Butler, Michael Cullinan,</p>
-<p>Ann Cullinan, Mary &amp; Michael Fogarty &amp; Deceased</p>
-<p>Family Members, Baby Jack Griffin,</p>
-<p>Deceased Members of Crusheen GAA Club,</p>
-<p>The Travelling Crib. If you would like to take part in</p>
-<p>this special Advent tradition, please contact</p>
-<p>Martha on <a href="tel:+353879147733" style="color:#1d4ed8;font-weight:600;">087 914 7733</a>.</p>
-<p>Ballinruan Community Centre Committee are</p>
-<p>holding their Christmas party on Sunday the 13th of</p>
-<p>December 2026 at 1pm. Please contact Linda on 087</p>
-<p>9584420 if you would like at attend.</p>
-<p>Inchicronan Development Group Church Gate</p>
-<p>Collection takes place on Sunday 13th December all</p>
-<p>donations gratefully received.</p>
-<p>Crusheen Choir Practice- St. Cronan&#x27;s Church,</p>
-<p>Tuesday 15th Dec at 6.30pm</p>
-<p>Crusheen Garda Station December Opening Hours</p>
-<p>15th Dec 7pm – 10pm</p>
-<p>21st Dec 12pm – 3pm</p>
-<p>Ruan/Dysart</p>
-<p>Saturday 12th December</p>
-<p>Ruan 8pm Mary Tierney RIP 1st Anniversary</p>
-<p>Morning Masses</p>
-<p>Dysart Wednesday 9.30am / Ruan Thursday 9.30am</p>
-<h3 class="b-head">Eucharistic Adoration</h3>
-<p>Dysart - Wed 10:00am to 1 pm/ Ruan - Wed 3:00pm to 7:00pm</p>
-<p>Friday 18th December</p>
-<p>Ruan 7.30pm Donie McMahon RIP 1st Anniversary</p>
-<p>Saturday 19th December</p>
-<p>Ruan 8pm Sacrament of Reconciliation &amp;</p>
-<p>Mass of Anniversaries</p>
-<p>Monica Cassidy, Oliver Cassidy,</p>
-<p>Deceased Members of the Cassidy &amp; Morris Families,</p>
-<p>Michael Kerin, John Sheehan (5 Hazelgrove)</p>
-<p>Paul Howard, Joe Meaney.</p>
-<p>Monday 21st December</p>
-<p>Ruan 6.30pm Tony O&#x27;Malley RIP 1st Anniversary</p>
-<p>Tidy Towns Christmas Fair after Mass on Saturday</p>
-<p>19th December. All donations of timber, turf, silage,</p>
-<p>baking etc. will be gratefully received.</p>
-<p>Ruan Local History Group would love to hear from</p>
-<p>you if you are interested in researching and</p>
-<p>documenting local stories. Contact <a href="tel:+353868748845" style="color:#1d4ed8;font-weight:600;">086 8748845</a></p>
-<p>Date for the Diary: Annual Toonagh Charity Walk</p>
-<p>takes place on January, 17, 2027, in aid of the Jack +</p>
-<p>Jill Foundation. More details nearer the time.</p>
 <hr>
 <p class="page-label">Page 3</p>
 <p>Today’s Scripture Readings</p>
 <p>Entrance Antiphon</p>
-<p>Rejoice in the Lord always;</p>
-<p>again I say, rejoice</p>
-<p>Indeed, the Lord is near.</p>
+<p>Drop down dew from above, you heavens,</p>
+<p>and let the clouds rain down the Just One;</p>
+<p>let the earth be opened</p>
+<p>and bring forth a Saviour.</p>
 <p>PENITENTIAL RITE</p>
 <p>P. Have mercy on us, O Lord</p>
 <p>C. For we have sinned against you.</p>
@@ -1287,157 +1295,161 @@
 <p>P. May almighty God have mercy on us,</p>
 <p>forgive us our sins, and bring us to</p>
 <p>everlasting life.</p>
-<p>A reading from the prophet Isaiah</p>
-<p>Is 61:1-2.10-11</p>
-<p>The spirit of the Lord</p>
-<p>has been given to me,</p>
-<p>for the Lord has anointed me.</p>
-<p>He has sent me to bring good news</p>
-<p>to the poor,</p>
-<p>to bind up hearts that are broken;</p>
-<p>to proclaim liberty to captives,</p>
-<p>freedom to those in prison;</p>
-<p>to proclaim a year of favour from the Lord.</p>
-<p>‘I exult for joy in the Lord,</p>
-<p>my soul rejoices in my God,</p>
-<p>for he has clothed me</p>
-<p>in the garments of salvation,</p>
-<p>he has wrapped me</p>
-<p>in the cloak of integrity,</p>
-<p>like a bridegroom wearing his wreath,</p>
-<p>like a bride adorned in her jewels.’</p>
-<p>‘For as the earth makes fresh things grow,</p>
-<p>as a garden makes seeds spring up,</p>
-<p>so will the Lord make both integrity and</p>
-<p>praise spring up in the sight of nations.’</p>
+<p>A reading from the second book of</p>
+<p>Samuel</p>
+<p>2Sm 7:1-5.8-12.14.16</p>
+<p>Once David had settled into his house and the</p>
+<p>Lord had given him rest from all the ene-</p>
+<p>mies surrounding him, the king said to the</p>
+<p>prophet Nathan, ‘Look, I am living in a house</p>
+<p>of cedar while the ark of God dwells in a tent.’</p>
+<p>Nathan said to the king, ‘Go and do all that is</p>
+<p>in your mind, for the Lord is with you.’</p>
+<p>But that very night the word of the Lord</p>
+<p>came to Nathan:</p>
+<p>‘Go and tell my servant David, “Thus</p>
+<p>the Lord speaks: Are you the man to build me</p>
+<p>a house to dwell in? I took you from the pas-</p>
+<p>ture, from following the sheep, to be leader of</p>
+<p>my people Israel; I have been with you on all</p>
+<p>your expeditions; I have cutoff all your ene-</p>
+<p>mies before you. I will give you fame as great</p>
+<p>as the fame of the greatest on earth. I will pro-</p>
+<p>vide a place for my people Israel; I will plant</p>
+<p>them there and they shall dwell in that place</p>
+<p>and never be disturbed again; nor shall the</p>
+<p>wicked continue to oppress them as they</p>
+<p>did, in the days when I appointed judges over</p>
+<p>my people Israel; I will give them rest from all</p>
+<p>their enemies. The Lord will make you great;</p>
+<p>the Lord will make you a House. And when</p>
+<p>your days are ended and you are laid to rest</p>
+<p>with your ancestors, I will preserve the off-</p>
+<p>spring of your body after you and make his</p>
+<p>sovereignty secure. I will be a father to him</p>
+<p>and he a son to me. Your House and your</p>
+<p>sovereignty will always stand secure before</p>
+<p>me and your throne be established for ever.”’</p>
 <p>The word of the Lord</p>
 <p>Responsorial Psalm</p>
-<p>My soul rejoices in my God.</p>
-<p>My soul glorifies the Lord,</p>
-<p>my spirit rejoices in God, my Saviour.</p>
-<p>He looks on his servant</p>
-<p>in her nothingness;</p>
-<p>henceforth all ages will call me blessed.</p>
-<p>R</p>
-<p>The Almighty works marvels for me.</p>
-<p>Holy his name!</p>
-<p>His mercy is from age to age,</p>
-<p>on those who fear him.</p>
-<p>R</p>
-<p>a voice that cries in the</p>
-<p>wilderness:</p>
-<p>Make a straight way for the Lord.&#x27;</p>
-<p>Now these men had been sent by the</p>
-<p>Pharisees, and they put this further ques-</p>
-<p>tion to him,&#x27;Why are you baptising if you</p>
-<p>are not the Christ, and not Elijah, and not</p>
-<p>the prophet?&#x27; John replied, &#x27;I baptise with</p>
-<p>water; but there stands among you - un-</p>
-<p>known to you - the one who is coming</p>
-<p>after me; and I am not fit to undo his san-</p>
-<p>dal-strap.&#x27; This happened at Bethany, on</p>
-<p>the far side of the Jordan, where John</p>
-<p>was baptising.</p>
+<p>Response: I will sing for ever of your love,</p>
+<p>O Lord.</p>
+<p>will be great and will be called Son of the</p>
+<p>Most High. The Lord God will give him the</p>
+<p>throne of his ancestor David; he will rule</p>
+<p>over the House of Jacob for ever and his</p>
+<p>reign will have no end.&#x27; Mary said to the</p>
+<p>angel, &#x27;Buthow can this come about, since</p>
+<p>I am a virgin?&#x27; &#x27;The Holy Spirit will come</p>
+<p>upon you&#x27; the angel answered&#x27;and the</p>
+<p>power of the Most High will cover you with</p>
+<p>its shadow. And so the child will be holy</p>
+<p>and will be called Son of God. Know this</p>
+<p>too: your kinswoman Elizabeth has, in her</p>
+<p>old age, herself conceived a son, and she</p>
+<p>whom people called barren is now in her</p>
+<p>sixth month, for nothing is impossible to</p>
+<p>God.&#x27; &#x27;I am the handmaid of the Lord,&#x27; said</p>
+<p>Mary&#x27;let what you have said be done to</p>
+<p>me.&#x27; And the angel left her.</p>
 <p>The Gospel of the Lord</p>
 <p>PROFESSION OF FAITH</p>
-<p>I believe in one God,</p>
-<p>the Father almighty,</p>
+<p>I believe in one God, the Father almighty,</p>
 <p>maker of heaven and earth, of all things</p>
 <p>visible and invisible.</p>
 <p>I believe in one Lord Jesus Christ,</p>
-<p>the Only Begotten Son of God,</p>
-<p>born of the Father before all ages.</p>
-<p>God from God, Light from Light,</p>
-<p>true God from true God, begotten, not</p>
-<p>made, consubstantial with the Father;</p>
-<p>through him all things were made.</p>
+<p>the Only Begotten Son of God, born of the</p>
+<p>Father before all ages. God from God,</p>
+<p>Light from Light, true God from true God,</p>
+<p>begotten, not made, consubstantial with the</p>
+<p>Father; through him all things were made.</p>
 <p>For us men and for our salvation</p>
 <p>he came down from heaven, and by the</p>
 <p>Holy Spirit was incarnate of the Virgin</p>
 <p>Mary, and became man. For our sake he</p>
-<p>was crucified under Pontius Pilate, he</p>
-<p>suffered death and was buried, and rose</p>
-<p>again on the third day In accordance with</p>
-<p>the Scriptures. He ascended into heav-</p>
-<p>en and is seated at the right hand of the</p>
-<p>Father. He will come again in glory to</p>
-<p>judge the living and the dead and his</p>
-<p>kingdom will have no end.</p>
+<p>was crucified under Pontius Pilate, he suf-</p>
+<p>fered death and was buried, and rose again</p>
+<p>on the third day In accordance with the</p>
+<p>Scriptures. He ascended into heaven and</p>
+<p>is seated at the right hand of the Father.</p>
+<p>He will come again in glory to judge the</p>
+<p>living and the dead and his kingdom will</p>
+<p>have no end.</p>
 <p>I believe in the Holy Spirit, the Lord, the</p>
-<p>giver of life, who proceeds from the Fa-</p>
-<p>ther and the Son, who with the Father</p>
-<p>and the Son is adored and glorified, who</p>
-<p>has spoken through the prophets.</p>
-<p>I believe in one, holy, catholic and apos-</p>
-<p>tolic Church. I confess one Baptism for</p>
-<p>the forgiveness of sins and I look forward</p>
-<p>to the resurrection of the dead and the</p>
-<p>life of the world to come. Amen</p>
+<p>giver of life, who proceeds from the Father</p>
+<p>and the Son, who with the Father and the</p>
+<p>Son is adored and glorified, who has spo-</p>
+<p>ken through the prophets.</p>
+<p>I believe in one, holy, catholic and apostolic</p>
+<p>Church. I confess one Baptism for the for-</p>
+<p>giveness of sins and I look forward to the</p>
+<p>resurrection of the dead and the life of the</p>
+<p>world to come.</p>
+<p>Amen.</p>
 <p>Communion Antiphon</p>
-<p>Say to the faint of heart:</p>
-<p>Be strong and do not fear.</p>
-<p>Behold, our God will come,</p>
-<p>And he will save us.</p>
-<p>He fills the starving with good things,</p>
-<p>sends the rich away empty.</p>
-<p>He protects Israel, his servant,</p>
-<p>remembering his mercy. R</p>
-<p>A reading from the first letter of St.</p>
-<p>Paul to the Thessalonians.</p>
-<p>1Th 5:16-24</p>
-<p>Be happy at all times; pray constantly;</p>
-<p>and for all things give thanks to God,</p>
-<p>because this is what God expects you to</p>
-<p>do in Christ Jesus.</p>
-<p>Never try to suppress the Spirit or</p>
-<p>treat the gift of prophecy with contempt;</p>
-<p>think before you do anything - hold on to</p>
-<p>what is good and avoid every form of</p>
-<p>evil.</p>
-<p>May the God of peace make you</p>
-<p>perfect and holy; and may you all be</p>
-<p>kept safe and blameless, spirit, soul and</p>
-<p>body, for the coming of our Lord Jesus</p>
-<p>Christ. God has called you and he will</p>
-<p>not fail you.</p>
-<p>The word of the Lord</p>
+<p>Behold, a Virgin shall conceive and bear</p>
+<p>a son’ And his name will be called Em-</p>
+<p>manuel.</p>
+<p>I will sing for ever of your love, O Lord;</p>
+<p>through all the ages my mouth</p>
+<p>will proclaim your truth.</p>
+<p>Of this I am sure, that your love</p>
+<p>lasts for ever,</p>
+<p>that your truth is firmly established</p>
+<p>as the heaven. R</p>
+<p>‘I have made a covenant</p>
+<p>with my chosen one;</p>
+<p>I have sworn to David my servant:</p>
+<p>I will establish your dynasty for ever</p>
+<p>and set up your throne through all ages.’</p>
+<p>R</p>
+<p>He will say to me:‘You are my father,</p>
+<p>my God, the rock who saves me.’</p>
+<p>I will keep my love for him always;</p>
+<p>for him my covenant shall endure. R</p>
+<p>A reading from the letter of St. Paul to</p>
+<p>the Romans Rom 16:25-27</p>
+<p>Glory to him who is able to give you</p>
+<p>the strength to live according to the Good</p>
+<p>News I preach, and in which I proclaim</p>
+<p>Jesus Christ, the revelation of a mystery</p>
+<p>kept secret for endless ages, but now so</p>
+<p>clear that it must be broadcast to pagans</p>
+<p>everywhere to bring them to the obedience</p>
+<p>of faith. This is only what scripture has</p>
+<p>predicted, and it is all part of the way the</p>
+<p>eternal God wants things to be. He alone</p>
+<p>is wisdom; give glory therefore to him</p>
+<p>through Jesus Christ for ever and ever.</p>
+<p>Amen.</p>
+<p>The word of the Lord.</p>
 <p>Gospel Acclamation</p>
 <p>Alleluia, alleluia!</p>
-<p>The spirit of the Lord</p>
-<p>has been given to me.</p>
-<p>He has sent me to bring good news</p>
-<p>to the poor.</p>
+<p>I am the handmaid of the Lord:</p>
+<p>let what you have said be done to me.</p>
 <p>Alleluia!</p>
 <p>A reading from the holy Gospel</p>
-<p>according to John. Jn 1:6-8.19-28</p>
-<p>A man came, sent by God.</p>
-<p>His name was John.</p>
-<p>He came as a witness,</p>
-<p>as a witness to speak for the light,</p>
-<p>so that everyone might believe through</p>
-<p>him.</p>
-<p>He was not the light,</p>
-<p>only a witness to speak for the light.</p>
-<p>This is how John appeared as a</p>
-<p>witness. When the Jews sent priests and</p>
-<p>Levites from Jerusalem to ask him,&#x27;Who</p>
-<p>are you?&#x27; he not only declared, but he</p>
-<p>declared quite openly, &#x27;I am not the</p>
-<p>Christ.&#x27; &#x27;Well then,&#x27; they asked, &#x27;are you</p>
-<p>Elijah?&#x27; &#x27;I am not,&#x27; he said. &#x27;Are you the</p>
-<p>Prophet?&#x27; He answered, So they</p>
-<p>said to him,&#x27;Who are you? We must take</p>
-<p>back an answer to those who sent us.</p>
-<p>What have you to say about yourself?&#x27;</p>
-<p>So John said, &#x27;I am, as Isaiah</p>
-<p>prophesied:</p></div>
+<p>according to Luke. Lk 1:26-38</p>
+<p>The angel Gabriel was sent by God to a</p>
+<p>town in Galilee called Nazareth, to a virgin</p>
+<p>betrothed to a man named Joseph, of the</p>
+<p>House of David; and the virgin’s name</p>
+<p>was Mary.</p>
+<p>He went in and said to her, &#x27;Rejoice, so</p>
+<p>highly favoured! The Lord is with you.&#x27;She</p>
+<p>was deeply disturbed by these words and</p>
+<p>asked herself what this greeting could</p>
+<p>mean, but the angel said to her, &#x27;Mary, do</p>
+<p>not be afraid; you have won God&#x27;s favour.</p>
+<p>Listen! You are to conceive and bear a</p>
+<p>son, and you must name him Jesus. He</p></div>
       <div class="note-box">Note: The text version is made automatically from the PDF and may contain errors, so please check the original PDF.</div>
     </div>
 
     <section class="parish-section">
       <h2 class="section-heading">Other KILLALOE Parishes</h2>
       <input id="parish-filter" class="parish-filter" type="search" placeholder="Filter parishes..." aria-label="Filter parishes" />
-      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="birr"><a class="parish-link" href="birr.html" target="_blank" rel="noopener noreferrer">Birr</a></li><li class="parish-item" data-name="bodyke (kilnoe and tuamgraney)"><a class="parish-link" href="bodyke.html" target="_blank" rel="noopener noreferrer">Bodyke (Kilnoe and Tuamgraney)</a></li><li class="parish-item" data-name="borrisokane"><a class="parish-link" href="borrisokane.html" target="_blank" rel="noopener noreferrer">Borrisokane</a></li><li class="parish-item" data-name="castleconnell and ahane"><a class="parish-link" href="castleconnell.html" target="_blank" rel="noopener noreferrer">Castleconnell and Ahane</a></li><li class="parish-item" data-name="clarecastle – ballyea (clare abbey)"><a class="parish-link" href="clarecastle.html" target="_blank" rel="noopener noreferrer">Clarecastle – Ballyea (Clare Abbey)</a></li><li class="parish-item" data-name="doonbeg (killard)"><a class="parish-link" href="doonbeg.html" target="_blank" rel="noopener noreferrer">Doonbeg (Killard)</a></li><li class="parish-item" data-name="doora-barefield (doora and kilraghtis)"><a class="parish-link" href="doorabarefield.html" target="_blank" rel="noopener noreferrer">Doora-Barefield (Doora and Kilraghtis)</a></li><li class="parish-item" data-name="ennis"><a class="parish-link" href="ennis.html" target="_blank" rel="noopener noreferrer">Ennis</a></li><li class="parish-item" data-name="inagh and kilnamona"><a class="parish-link" href="inaghkilnamona.html" target="_blank" rel="noopener noreferrer">Inagh and Kilnamona</a></li><li class="parish-item" data-name="kilkee (kilfearagh)"><a class="parish-link" href="kilkee.html" target="_blank" rel="noopener noreferrer">Kilkee (Kilfearagh)</a></li><li class="parish-item" data-name="killimer and knockerra"><a class="parish-link" href="killimer.html" target="_blank" rel="noopener noreferrer">Killimer and Knockerra</a></li><li class="parish-item" data-name="kilmaley inch &amp; connolly"><a class="parish-link" href="kilmaley.html" target="_blank" rel="noopener noreferrer">Kilmaley Inch &amp; Connolly</a></li><li class="parish-item" data-name="kilrush"><a class="parish-link" href="kilrushparish.html" target="_blank" rel="noopener noreferrer">Kilrush</a></li><li class="parish-item" data-name="lorrha and dorrha"><a class="parish-link" href="lorrha.html" target="_blank" rel="noopener noreferrer">Lorrha and Dorrha</a></li><li class="parish-item" data-name="miltown malbay (kilfarboy)"><a class="parish-link" href="miltownmalbay.html" target="_blank" rel="noopener noreferrer">Miltown Malbay (Kilfarboy)</a></li><li class="parish-item" data-name="mullagh (kilmurry-ibrickane)"><a class="parish-link" href="mullagh.html" target="_blank" rel="noopener noreferrer">Mullagh (Kilmurry-Ibrickane)</a></li><li class="parish-item" data-name="nenagh"><a class="parish-link" href="nenagh.html" target="_blank" rel="noopener noreferrer">Nenagh</a></li><li class="parish-item" data-name="newmarket-on-fergus (includes shannon &amp; sixmilebridge)"><a class="parish-link" href="newmarketonfergus.html" target="_blank" rel="noopener noreferrer">Newmarket-on-Fergus (includes Shannon &amp; Sixmilebridge)</a></li><li class="parish-item" data-name="ogonnelloe"><a class="parish-link" href="ogonnelloe.html" target="_blank" rel="noopener noreferrer">Ogonnelloe</a></li><li class="parish-item" data-name="roscrea (includes bournea and kyle &amp; knock)"><a class="parish-link" href="roscrea.html" target="_blank" rel="noopener noreferrer">Roscrea (includes Bournea and Kyle &amp; Knock)</a></li><li class="parish-item" data-name="scariff and moynoe"><a class="parish-link" href="scariff.html" target="_blank" rel="noopener noreferrer">Scariff and Moynoe</a></li></ul>
+      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="birr"><a class="parish-link" href="birr.html" target="_blank" rel="noopener noreferrer">Birr</a></li><li class="parish-item" data-name="bodyke (kilnoe and tuamgraney)"><a class="parish-link" href="bodyke.html" target="_blank" rel="noopener noreferrer">Bodyke (Kilnoe and Tuamgraney)</a></li><li class="parish-item" data-name="borrisokane"><a class="parish-link" href="borrisokane.html" target="_blank" rel="noopener noreferrer">Borrisokane</a></li><li class="parish-item" data-name="castleconnell and ahane"><a class="parish-link" href="castleconnell.html" target="_blank" rel="noopener noreferrer">Castleconnell and Ahane</a></li><li class="parish-item" data-name="clarecastle – ballyea (clare abbey)"><a class="parish-link" href="clarecastle.html" target="_blank" rel="noopener noreferrer">Clarecastle – Ballyea (Clare Abbey)</a></li><li class="parish-item" data-name="cloughjordan"><a class="parish-link" href="cloughjordan.html" target="_blank" rel="noopener noreferrer">Cloughjordan</a></li><li class="parish-item" data-name="doonbeg (killard)"><a class="parish-link" href="doonbeg.html" target="_blank" rel="noopener noreferrer">Doonbeg (Killard)</a></li><li class="parish-item" data-name="doora-barefield (doora and kilraghtis)"><a class="parish-link" href="doorabarefield.html" target="_blank" rel="noopener noreferrer">Doora-Barefield (Doora and Kilraghtis)</a></li><li class="parish-item" data-name="ennis"><a class="parish-link" href="ennis.html" target="_blank" rel="noopener noreferrer">Ennis</a></li><li class="parish-item" data-name="inagh and kilnamona"><a class="parish-link" href="inaghkilnamona.html" target="_blank" rel="noopener noreferrer">Inagh and Kilnamona</a></li><li class="parish-item" data-name="kilkee (kilfearagh)"><a class="parish-link" href="kilkee.html" target="_blank" rel="noopener noreferrer">Kilkee (Kilfearagh)</a></li><li class="parish-item" data-name="killimer and knockerra"><a class="parish-link" href="killimer.html" target="_blank" rel="noopener noreferrer">Killimer and Knockerra</a></li><li class="parish-item" data-name="kilmaley inch &amp; connolly"><a class="parish-link" href="kilmaley.html" target="_blank" rel="noopener noreferrer">Kilmaley Inch &amp; Connolly</a></li><li class="parish-item" data-name="kilrush"><a class="parish-link" href="kilrushparish.html" target="_blank" rel="noopener noreferrer">Kilrush</a></li><li class="parish-item" data-name="lorrha and dorrha"><a class="parish-link" href="lorrha.html" target="_blank" rel="noopener noreferrer">Lorrha and Dorrha</a></li><li class="parish-item" data-name="miltown malbay (kilfarboy)"><a class="parish-link" href="miltownmalbay.html" target="_blank" rel="noopener noreferrer">Miltown Malbay (Kilfarboy)</a></li><li class="parish-item" data-name="mullagh (kilmurry-ibrickane)"><a class="parish-link" href="mullagh.html" target="_blank" rel="noopener noreferrer">Mullagh (Kilmurry-Ibrickane)</a></li><li class="parish-item" data-name="nenagh"><a class="parish-link" href="nenagh.html" target="_blank" rel="noopener noreferrer">Nenagh</a></li><li class="parish-item" data-name="ogonnelloe"><a class="parish-link" href="ogonnelloe.html" target="_blank" rel="noopener noreferrer">Ogonnelloe</a></li><li class="parish-item" data-name="quin &amp; clooney"><a class="parish-link" href="quin.html" target="_blank" rel="noopener noreferrer">Quin &amp; Clooney</a></li><li class="parish-item" data-name="roscrea (includes bournea and kyle &amp; knock)"><a class="parish-link" href="roscrea.html" target="_blank" rel="noopener noreferrer">Roscrea (includes Bournea and Kyle &amp; Knock)</a></li><li class="parish-item" data-name="scariff and moynoe"><a class="parish-link" href="scariff.html" target="_blank" rel="noopener noreferrer">Scariff and Moynoe</a></li></ul>
     </section>
   </div>
   <footer class="pp-footer"><div class="footer-inner"><span>© 2026 Parish Press</span><a class="pp-credits-link" href="/credits/">Photo credits</a></div></footer>

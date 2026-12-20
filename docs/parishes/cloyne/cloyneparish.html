@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5" />
-  <title>Cloyne Bulletin — 13/12/2026</title>
+  <title>Cloyne Bulletin — 20/12/2026</title>
   <link rel="icon" type="image/png" href="/favicon.png" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   
@@ -227,9 +227,15 @@
       color: #fff;
       flex: 0 0 auto;
     }
-    .pdf-inpage-backup { display: flex; gap: 8px; flex-wrap: wrap; }
-    .pdf-inpage-backup a { color: #fff; font-weight: 700; font-size: 0.85rem; }
-    .pdf-inpage-status { padding: 10px 12px; background: #1f3d3c; color: #d8f0ee; font-size: 0.9rem; }
+    /* Open PDF (left) / Download (right) buttons; same rules as the
+       pp-pdf-toolbar-style block that pdf-inpage-viewer.js injects. */
+    .pdf-inpage-toolbar .pdf-inpage-backup{display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:8px;width:100%}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-width:44px;min-height:44px;padding:8px 18px;background:#166678;color:#fff;border:2px solid #fff;border-radius:8px;font-weight:700;font-size:1rem;line-height:1.2;text-decoration:none;white-space:nowrap;cursor:pointer}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab:hover,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download:hover{background:#fff;color:#166678}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab:focus-visible,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download:focus-visible{outline:3px solid #ffd89a;outline-offset:2px}
+    .pdf-inpage-status { padding: 10px 12px; background: #166678; color: #fff; font-size: 0.9rem; }
+    html body .pdf-inpage-viewer .pdf-inpage-status{background:#166678;color:#fff;border-top:1px solid rgba(255,255,255,.2)}
+    html body .pdf-inpage-viewer .pdf-inpage-status.is-error{background:#ffd89a;color:#3b1f00;border-top-color:#8a5a00}
     .pdf-inpage-pages {
       box-sizing: border-box;
       flex: 0 0 auto;
@@ -988,12 +994,12 @@
   <div class="page">
     
     <header class="header has-hero" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/St_Colman%27s_Cathedral%2C_Cobh.jpg/1280px-St_Colman%27s_Cathedral%2C_Cobh.jpg');background-position:center 20%;">
-      <a class="back-link" href="../../dioceses/cloyne/index.html" target="_blank" rel="noopener noreferrer">← Back to Cloyne newsletters</a>
+      <a class="back-link" href="../../dioceses/cloyne/index.html">← Back to Cloyne newsletters</a>
       <p class="diocese-label">CLOYNE</p>
       <h1>Cloyne Parish Bulletin</h1>
       <p class="hero-text">Mass times, notices and parish news from Cloyne.</p>
       
-      <p class="meta">This week&#x27;s bulletin for Cloyne — 13/12/2026. Also in the Cloyne Diocese newsletters.</p>
+      <p class="meta">This week&#x27;s bulletin for Cloyne — 20/12/2026. Also in the Cloyne Diocese newsletters.</p>
       <a class="download-link-top pdf-force-download" href="cloyneparish.pdf" download="cloyneparish.pdf">Download (PDF)</a>
     </header>
     
@@ -1050,7 +1056,7 @@
         </div>
         <a class="ocr-open-text" href="cloyneparish-ocr.html" target="_blank" rel="noopener noreferrer">Open text in new tab</a>
       </div>
-      <div id="ocr-panel"><header class="ocr-parish-masthead" id="ocr-parish-cloyne" data-parish-name="Cloyne"><h2 class="ocr-parish-name">Cloyne</h2><p class="ocr-parish-date">13/12/2026</p></header>
+      <div id="ocr-panel"><header class="ocr-parish-masthead" id="ocr-parish-cloyne" data-parish-name="Cloyne"><h2 class="ocr-parish-name">Cloyne</h2><p class="ocr-parish-date">20/12/2026</p></header>
 <p class="page-label">Page 1</p>
 <p>To t</p>
 <p>Next</p>
@@ -1065,9 +1071,10 @@
 <p>Thursday 11.00am - 2.00pm Friday 11.00am - 2.00pm</p>
 <h3 class="b-head">Notices for Newsletter</h3>
 <p>can be emailed, posted or handed in to the Parish Office before 11am on Thurs.</p>
+<p>THE PARISH OFFICE WILL BE CLOSED ON THURSDAY 24TH DECEMBER</p>
 <p>St. Colman’s, Cloyne. St. Colmcille’s, Churchtown South.</p>
 <p>Immaculate Conception, Shanagarry. Star of the Sea, Ballycotton.</p>
-<p>SUNDAY 13TH DECEMBER 2026 3RD SUNDAY OF ADVENT</p>
+<p>SUNDAY 20TH DECEMBER 2026 4TH SUNDAY OF ADVENT</p>
 <p>PASTORAL AREA CLOYNE/AGHADA PARISHES</p>
 <p>Priests: Canon Pat Linehan P.P. <a href="tel:+353214652597" style="color:#1d4ed8;font-weight:600;">021 4652597</a></p>
 <p>Fr. Brendan Mallon C.C. <a href="tel:+353857102948" style="color:#1d4ed8;font-weight:600;">085 7102948</a> <a href="tel:+353216023735" style="color:#1d4ed8;font-weight:600;">021 6023735</a></p>
@@ -1086,15 +1093,14 @@
 <p>9.00am Sunday, alternate weekends.</p>
 <p>Immaculate Conception Shanagarry: 10.15am Sunday</p>
 <hr>
-<p>Sat. 12th Dec. Ballycotton 7.30pm Sun. 13th Dec Churchtown South 9.00am</p>
 <p>Sat 19th Dec. Churchtown South 7.30pm Sun. 20th Dec. Ballycotton 9.00am</p>
 <p>Sat. 26th Dec. Ballycotton 7.30pm Sun. 27th Dec Churchtown South 9.00am</p>
+<p>Sat 2nd Jan. Churchtown South 7.30pm Sun. 3rd Jan Ballycotton 9.00am</p>
 <hr>
 <p>WEEKDAY MASSES FOR THIS COMING WEEK</p>
-<p>Cloyne: Monday, Tuesday, and Friday 9.30am. Thursday 7.30pm.</p>
-<p>No morning Mass in Cloyne on Wednesday morning</p>
-<p>Ballycotton: Tuesday and Thursday 9.30am.</p>
-<p>Shanagarry Wednesday and Friday 9.30am</p>
+<p>Cloyne: Monday, Tuesday, Wednesday and Thursday 9.30am</p>
+<p>Saturday (St Stephens Day) 11.00am</p>
+<p>Ballycotton: Tuesday 9.30am. Shanagarry Wednesday 9.30am</p>
 <p>------------------------------------------------------------- -------------------------------------------------</p>
 <h3 class="b-head">EUCHARISTIC ADORATION</h3>
 <p>Cloyne: Tue. 10.00am to 10.45am (immediately after 9.30am Mass)</p>
@@ -1104,44 +1110,16 @@
 <p>Ballycotton and Churchtown South: Saturday (before vigil Mass.)</p>
 <p>Shanagarry:</p>
 <p>After Mass on First Friday mornings</p>
-<p>PARISH ENVELOPE: The Boxes of Envelopes for the 2027 Church Collections are available in the Church Sacristies</p>
-<p>for collection this week. We ask those who usually distribute them to collect them, if possible, please. For</p>
-<p>those who haven’t been receiving a box of envelopes or are new to the parish and would like to receive a Box of</p>
-<p>Envelopes for 2027, please contact the parish office. The Envelope system is especially beneficial to the Parish if you</p>
-<p>are a tax payer, as the Parish is able to claim back the tax you have paid on your contributions if your total contribution</p>
-<p>is over €250 for the year. Thanks for your continued support.</p>
-<p>STORY TELLING WITH SANTA: Churchtown South Community Council bring Story Telling with Santa to Churchtown</p>
-<p>South Community Hall on Sun. next 13th Dec. form 3.00pm to 5.00pm. Tea, Coffee, Hot Chocolate and Cookies will</p>
-<p>be served. €10.00 per child with adult supervision essential. There will also be a Christmas Raffle. Wearing of</p>
-<p>Christmas Jumpers optional. All monies raised will go towards the upkeep of the Hall.</p>
-<p>LECTIO DIVINA: We invite you to join us for a prayerful reflection on the Sunday Gospels for</p>
-<p>Advent(called Lectio Divina) in the crying room in St Colman’s Church Cloyne at 7:30pm on Wed. 16th</p>
-<p>Dec.</p>
-<p>CHURCH COLLECTIONS: Thanks to all who contribute to the Church Collections.</p>
-<p>CHRISTMAS OFFERINGS:</p>
-<p>The Christmas Offerings can be handed in at any of the Masses over the next two weeks. We thank</p>
-<p>you for your kindness to the Priests of the Parish during the year and ask for your generosity again</p>
-<p>this Christmas. If you pay Christmas, Easter or Station Offerings by cheque we would be grateful if</p>
-<p>cheques could be made payable to “Cloyne Clerical For any Parish collections (including special</p>
-<p>Collections) cheques should be made payable to “Cloyne Parochial a/c”</p>
-<p>ANNUAL CAROL SERVICE The Annual Carol Service will take place at St Colmcille’s Church,</p>
-<p>Churchtown South on this Sunday night 13th at 7.00pm. We invite and encourage choir</p>
-<p>members from all parish choirs to take part. All are welcome to join in our Parish celebration</p>
-<p>as we prepare for Christmas.</p>
-<p>ST. VINCENT DE PAUL: The Christmas collection for the local St Vincent de Paul will be held at all parish</p>
-<p>masses during the weekend of 12th &amp; 13th December. Your donation no matter how small will make a</p>
-<p>huge difference to those in need of help especially at Christmas. Envelopes will be available in the</p>
-<p>Churches All monies collected will be distributed locally in Ballycotton, Cloyne, Shanagarry &amp;</p>
-<p>Churchtown South. .</p>
-<p>Thank you for your continued support and we wish you all a very happy Christmas. St. Colman’s SVP.</p>
-<p>REMEMBRAMCE TREE: Scoil Réalt Na Mara would like to invite you to the lighting of the Remembrance Tree on</p>
-<p>Sun, 13th Dec at 5pm. There will be complimentary Tea/Coffee/Mulled Wine &amp; Hot Chocolate for the children and</p>
-<p>music by the local choir, which you are more than welcome to join. The ribbons which you can write your loved one</p>
-<p>you want to remember can be purchased on the night, in Brodericks Shop or at our stall at the Christmas Fayre in</p>
-<p>Ballycotton Hall on Sunday, 6th December.</p>
-<p>BAPTISM: We welcome all those who were baptised recently into the Parish Community.</p>
-<p>ST. COLMAN’S CATHEDRAL CLOYNE: There will be a Candle Lit Carol Service in St. Colman’s Cathedral,</p>
-<p>Cloyne on Sunday next 20th December at 7.00pm. All welcome.</p>
+<p>CAROL SERVICE – CHURCTOWN SOUTH We wish to thank all who helped organise and those who took</p>
+<p>part in a very beautiful and memorable Carol Service in St. Colmcille’s Church, last Sunday evening, a</p>
+<p>special thanks to all our musicians and choir members. Congratulations to the children from</p>
+<p>Ballycroneen National School for their beautiful singing it was most uplifting. Thanks also to their</p>
+<p>parents and their teachers.</p>
+<p>CLOYNE PARISH NEW YEAR’S PEACE SERVICE; A one - hour Parish New Year&#x27;s Peace Service will be</p>
+<p>held in St. Colman&#x27;s Church, Cloyne on Sunday afternoon 3rd January at 4.00pm. It will consist of Prayer,</p>
+<p>Scripture, Reflection and Song. Your attendance and participation will be greatly appreciated. Our</p>
+<p>world seems to be teetering between crisis at the moment, filtering down to our own personal</p>
+<p>insecurities. We will pray for all.</p>
 <p>CHRISTMAS MASS SCHEDULE 2026</p>
 <p>Vigil Mass: Star of the Sea Ballycotton</p>
 <p>5.00pm</p>
@@ -1149,16 +1127,42 @@
 <p>6.00pm</p>
 <p>Church of the Immaculate Conception Shanagarry</p>
 <p>7.00pm</p>
-<p>St. Colmcille’s Churchtown South</p>
-<p>8.00pm</p>
-<p>Christmas Day: Star of the Sea Ballycotton</p>
-<p>9.00am</p>
-<p>St. Colmcille’s Churchtown South</p>
+<p>Christmas Day St. Colmcille’s Churchtown South</p>
 <p>9.00am</p>
 <p>Church of the Immaculate Conception Shanagarry</p>
 <p>10.15am</p>
 <p>St. Colman’s Cloyne</p>
 <p>11.30am</p>
+<p>Please note changes to the Christmas Mass schedule previously published.</p>
+<p>CHURCH COLLECTIONS: Thanks to all who contribute to the Church Collections.</p>
+<p>The collection for Cloyne Parish Development Fund will be taken up next weekend 26th and 27th December.</p>
+<p>BAPTISM: We welcome Ruadhán Martin Cullen and all those who were baptised recently into</p>
+<p>the Parish Community.</p>
+<p>CLOYNE GAA HEALTHY CLUB:</p>
+<p>Cloyne GAA Healthy Club are hosting the Annual Goal Mile on Monday December 28th at 11am starting</p>
+<p>at the GAA Complex. Walk, run or jog. All welcome. Donate on the day.</p>
+<p>WE WISH YOU ALL A HAPPY AND HOLY CHRISTMAS</p>
+<p>We hope you have known the love and care of God for you during this year.</p>
+<p>Thank you for your continued support throughout the year.</p>
+<p>May the peace of the Holy Spirit fill your Christmas.</p>
+<p>Nollaig Naofa, Beannachtaí Íosa, Nollaig chroiúil is Bliain Nua Mhaith. From: Canon Pat, Fr. Brendan, Fr. Michael and Deacon Gerard</p>
+<p>CAROLS BY CANDLELIGHT There will be Carols by Candlelight this Sun. 20th Dec. at 7.00pm in Cloyne</p>
+<p>Cathedral. Please bring a candle. All welcome. There will be a collection in aid of local charities.</p>
+<p>CONFESSIONS: After 9.30am Mass in Cloyne on Monday and Tuesday</p>
+<p>After 9.30am Mass in Ballycotton on Tuesday</p>
+<p>After 9.30am Mass in Shanagarry on Wednesday</p>
+<p>MASS TIMES FOR SUNDAY 27TH DECEMBER</p>
+<p>Ballycotton (Vigil) Saturday 26th at 7.30pm</p>
+<p>Please note there is no Vigil Mass in Cloyne next weekend</p>
+<p>Churchtown South Sunday 27th at 9.00am</p>
+<p>Shanagarry Sunday 27th at 10.15am</p>
+<p>Cloyne Sunday 27th at 11.30am</p>
+<p>CHRISTMAS OFFERINGS:</p>
+<p>The Christmas Offerings can be handed in at any of the Masses over the next two weeks. We thank you for</p>
+<p>your kindness to the Priests of the Parish during the year and ask for your generosity again this Christmas. If</p>
+<p>you pay Christmas, Easter or Station Offerings by cheque we would be grateful if cheques could be made</p>
+<p>payable to “Cloyne Clerical For any Parish collections (including special Collections) cheques should be</p>
+<p>made payable to “Cloyne Parochial a/c”</p>
 <p>Cloyne</p></div>
       <div class="note-box">Note: The text version is made automatically from the PDF and may contain errors, so please check the original PDF.</div>
     </div>
@@ -1166,7 +1170,7 @@
     <section class="parish-section">
       <h2 class="section-heading">Other CLOYNE Parishes</h2>
       <input id="parish-filter" class="parish-filter" type="search" placeholder="Filter parishes..." aria-label="Filter parishes" />
-      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="charleville"><a class="parish-link" href="charleville.html" target="_blank" rel="noopener noreferrer">Charleville</a></li><li class="parish-item" data-name="fermoy"><a class="parish-link" href="fermoy.html" target="_blank" rel="noopener noreferrer">Fermoy</a></li><li class="parish-item" data-name="killavullen &amp; annakisha"><a class="parish-link" href="killavullenannakisha.html" target="_blank" rel="noopener noreferrer">Killavullen &amp; Annakisha</a></li><li class="parish-item" data-name="mallow"><a class="parish-link" href="mallow.html" target="_blank" rel="noopener noreferrer">Mallow</a></li><li class="parish-item" data-name="midleton"><a class="parish-link" href="midleton.html" target="_blank" rel="noopener noreferrer">Midleton</a></li><li class="parish-item" data-name="mitchelstown"><a class="parish-link" href="mitchelstown.html" target="_blank" rel="noopener noreferrer">Mitchelstown</a></li></ul>
+      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="charleville"><a class="parish-link" href="charleville.html" target="_blank" rel="noopener noreferrer">Charleville</a></li><li class="parish-item" data-name="fermoy"><a class="parish-link" href="fermoy.html" target="_blank" rel="noopener noreferrer">Fermoy</a></li><li class="parish-item" data-name="killavullen &amp; annakisha"><a class="parish-link" href="killavullenannakisha.html" target="_blank" rel="noopener noreferrer">Killavullen &amp; Annakisha</a></li><li class="parish-item" data-name="mallow"><a class="parish-link" href="mallow.html" target="_blank" rel="noopener noreferrer">Mallow</a></li><li class="parish-item" data-name="mitchelstown"><a class="parish-link" href="mitchelstown.html" target="_blank" rel="noopener noreferrer">Mitchelstown</a></li><li class="parish-item" data-name="newmarket &amp; taur"><a class="parish-link" href="newmarkettaur.html" target="_blank" rel="noopener noreferrer">Newmarket &amp; Taur</a></li></ul>
     </section>
   </div>
   <footer class="pp-footer"><div class="footer-inner"><span>© 2026 Parish Press</span><a class="pp-credits-link" href="/credits/">Photo credits</a></div></footer>

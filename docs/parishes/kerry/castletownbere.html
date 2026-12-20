@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5" />
-  <title>Castletownbere Bulletin — 13/12/2026</title>
+  <title>Castletownbere Bulletin — 20/12/2026</title>
   <link rel="icon" type="image/png" href="/favicon.png" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   
@@ -227,9 +227,15 @@
       color: #fff;
       flex: 0 0 auto;
     }
-    .pdf-inpage-backup { display: flex; gap: 8px; flex-wrap: wrap; }
-    .pdf-inpage-backup a { color: #fff; font-weight: 700; font-size: 0.85rem; }
-    .pdf-inpage-status { padding: 10px 12px; background: #1f3d3c; color: #d8f0ee; font-size: 0.9rem; }
+    /* Open PDF (left) / Download (right) buttons; same rules as the
+       pp-pdf-toolbar-style block that pdf-inpage-viewer.js injects. */
+    .pdf-inpage-toolbar .pdf-inpage-backup{display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:8px;width:100%}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-width:44px;min-height:44px;padding:8px 18px;background:#166678;color:#fff;border:2px solid #fff;border-radius:8px;font-weight:700;font-size:1rem;line-height:1.2;text-decoration:none;white-space:nowrap;cursor:pointer}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab:hover,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download:hover{background:#fff;color:#166678}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab:focus-visible,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download:focus-visible{outline:3px solid #ffd89a;outline-offset:2px}
+    .pdf-inpage-status { padding: 10px 12px; background: #166678; color: #fff; font-size: 0.9rem; }
+    html body .pdf-inpage-viewer .pdf-inpage-status{background:#166678;color:#fff;border-top:1px solid rgba(255,255,255,.2)}
+    html body .pdf-inpage-viewer .pdf-inpage-status.is-error{background:#ffd89a;color:#3b1f00;border-top-color:#8a5a00}
     .pdf-inpage-pages {
       box-sizing: border-box;
       flex: 0 0 auto;
@@ -988,12 +994,12 @@
   <div class="page">
     
     <header class="header has-hero" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/Killarney_-_St._Mary%27s_Cathedral_-_20170430213818.jpg/1280px-Killarney_-_St._Mary%27s_Cathedral_-_20170430213818.jpg');background-position:center 30%;">
-      <a class="back-link" href="../../dioceses/kerry/index.html" target="_blank" rel="noopener noreferrer">← Back to Kerry newsletters</a>
+      <a class="back-link" href="../../dioceses/kerry/index.html">← Back to Kerry newsletters</a>
       <p class="diocese-label">KERRY</p>
       <h1>Castletownbere Parish Bulletin</h1>
       <p class="hero-text">Mass times, notices and parish news from Castletownbere.</p>
       
-      <p class="meta">This week&#x27;s bulletin for Castletownbere — 13/12/2026. Also in the Kerry Diocese newsletters.</p>
+      <p class="meta">This week&#x27;s bulletin for Castletownbere — 20/12/2026. Also in the Kerry Diocese newsletters.</p>
       <a class="download-link-top pdf-force-download" href="castletownbere.pdf" download="castletownbere.pdf">Download (PDF)</a>
     </header>
     
@@ -1050,49 +1056,18 @@
         </div>
         <a class="ocr-open-text" href="castletownbere-ocr.html" target="_blank" rel="noopener noreferrer">Open text in new tab</a>
       </div>
-      <div id="ocr-panel"><header class="ocr-parish-masthead" id="ocr-parish-castletownbere" data-parish-name="Castletownbere"><h2 class="ocr-parish-name">Castletownbere</h2><p class="ocr-parish-date">13/12/2026</p></header>
+      <div id="ocr-panel"><header class="ocr-parish-masthead" id="ocr-parish-castletownbere" data-parish-name="Castletownbere"><h2 class="ocr-parish-name">Castletownbere</h2><p class="ocr-parish-date">20/12/2026</p></header>
 <p class="page-label">Page 1</p>
-<p>Castletownbere/Rossmacowen/Bere Island Third Sunday of Advent</p>
+<p>Castletownbere/Rossmacowen/Bere Island Fourth Sunday of Advent</p>
 <p>Parish Newsletter</p>
-<p>13th December 2026</p>
+<p>20th December 2026</p>
 <p>The Presbytery</p>
 <h4 class="b-sub">Tel</h4>
 <p><a href="tel:+3532770849" style="color:#1d4ed8;font-weight:600;">027-70849</a> / Office 70288.</p>
 <h4 class="b-sub">Email</h4>
-<p><a href="mailto:castletownbere@dioceseofkerry.ie" target="_blank" rel="noopener noreferrer">castletownbere@dioceseofkerry.ie</a> Priest on Emergency Duty for Beara &amp; Kenmare. Fr. John Kerrin <a href="tel:+353861918246" style="color:#1d4ed8;font-weight:600;">086 1918246</a></p>
+<p><a href="mailto:castletownbere@dioceseofkerry.ie" target="_blank" rel="noopener noreferrer">castletownbere@dioceseofkerry.ie</a> Priest on Emergency Duty for Beara &amp; Kenmare. Fr. Niall Howard <a href="tel:+353879365370" style="color:#1d4ed8;font-weight:600;">087 9365370</a></p>
 <p>Please pray for those who died recently and whose anniversaries occur at this time.</p>
 <p>Sacred Heart Church Castletownbere</p>
-<p>Saturday</p>
-<p>12th Dec.</p>
-<p>6.30pm</p>
-<p>John Finbarr Sullivan Anniversary and also</p>
-<p>remembering his wife Gertie Sullivan and deceased</p>
-<p>members of the family.</p>
-<p>Sunday</p>
-<p>13th Dec.</p>
-<p>12.00pm</p>
-<p>William &amp; Sheila Harrington and deceased family</p>
-<p>members, Finaha.</p>
-<p>Tuesday</p>
-<p>15th Dec.</p>
-<p>7.00pm</p>
-<p>Daniel &amp; Margaret O’Sullivan, Main Street,</p>
-<p>Castletownbere and The Barron Family Bantry.</p>
-<p>Wednesday</p>
-<p>16th Dec.</p>
-<p>10.00am</p>
-<p>10.30-11.30</p>
-<p>Michael O’Donoghue, Corner House, Castletownbere.</p>
-<h3 class="b-head">Eucharistic Adoration</h3>
-<p>Thursday</p>
-<p>17th Dec.</p>
-<p>10.00am</p>
-<p>10.30-11.30</p>
-<p>7.00pm</p>
-<p>Don Murphy, West End, Castletownbere &amp; deceased</p>
-<p>family members.</p>
-<p>Prayer Meeting in Nun’s Chapel</p>
-<p>Penance Service</p>
 <p>Saturday</p>
 <p>19th Dec.</p>
 <p>6.30pm</p>
@@ -1101,50 +1076,86 @@
 <p>Sunday</p>
 <p>20th Dec.</p>
 <p>12.00pm</p>
+<p>John &amp; Patricia Murphy, Church Gate &amp; deceased</p>
+<p>Family members</p>
+<p>Monday</p>
+<p>21st Dec.</p>
+<p>11.30am</p>
+<p>Christmas Mass Scoil an Chroi Ro Naofa</p>
+<p>Tuesday</p>
+<p>22nd Dec.</p>
+<p>7.00pm</p>
+<p>Donal O’Sullivan, Derrymihan West 1st Anniversary</p>
+<p>Wednesday</p>
+<p>23rd Dec.</p>
+<p>10.00am</p>
+<p>10.30-11.30</p>
+<p>Kitty &amp; Denis Donegan</p>
+<h3 class="b-head">Eucharistic Adoration</h3>
+<p>Thursday</p>
+<p>24th Dec.</p>
 <p>6.00pm</p>
-<p>John &amp; Patricia Murphy, Church Gate, Castletownbere</p>
-<p>&amp; deceased family members.</p>
-<p>Nativity Pageant.</p>
+<p>9.00pm</p>
+<p>Children’s Christmas Mass:- Bartley &amp; Mary Doran,</p>
+<p>Denis &amp; Mary O’Shea &amp; Grace O’Shea</p>
+<p>Christmas Vigil Mass:- Michael &amp; Margaret Murphy,</p>
+<p>Clounaglaskin Upper</p>
+<p>Friday</p>
+<p>25th Dec.</p>
+<p>12.00pm</p>
+<p>Christmas Day Mass People of the Parish</p>
+<p>Saturday</p>
+<p>26th Dec.</p>
+<p>6.30pm</p>
+<p>James, Catherine, Finbarr &amp; Declan Mullins, Droum.</p>
+<p>Sunday</p>
+<p>27th Dec.</p>
+<p>12.00pm</p>
+<p>Mary Lotty, West End, Castletownbere Months Mind</p>
 <p>St Bartholomew’s Church Rossmacowen</p>
 <p>Sunday</p>
-<p>13th Dec.</p>
-<p>10:00am</p>
-<p>John &amp; Mary Power( The Shop), and their daughter</p>
-<p>Marian.</p>
-<p>Sunday</p>
 <p>20th Dec.</p>
-<p>10.00am</p>
+<p>10:00am</p>
 <p>Peggy O’Sullivan, Bank, Rossmacowen.</p>
+<p>Friday</p>
+<p>25th Dec.</p>
+<p>10.00am</p>
+<p>People of the Parish</p>
+<p>Sunday</p>
+<p>27th Dec.</p>
+<p>10.00am</p>
+<p>Jimmy Sullivan ( Bunnow), Anniversary</p>
 <p>St Michaels Church Bere Island</p>
 <p>Mass Live on Bere Island Community Radio 100.1fm</p>
-<p>Sunday</p>
-<p>13th Dec.</p>
-<p>10.00am</p>
-<p>Ted &amp; Kathleen Harrington and deceased family</p>
-<p>members, Derrycreveen, Bere Island</p>
-<p>Tuesday</p>
-<p>15th Dec.</p>
-<p>12.00pm</p>
-<p>Penance Service</p>
 <p>Sunday</p>
 <p>20th Dec.</p>
 <p>10.00am</p>
 <p>John &amp; Josie Sullivan, West End, Bere Island</p>
+<p>Friday</p>
+<p>25th Dec.</p>
+<p>10.00am</p>
+<p>People of the Parish</p>
+<p>Sunday</p>
+<p>27th Dec.</p>
+<p>10.00am</p>
+<p>Pat McCarthy, Ardagh 1st Anniversary</p>
+<p>Weekly envelopes can be placed in the Black Box at the back of the Church.</p>
+<p>Confessions at Sacred Heart Church Tuesday 22nd December 6.00pm – 6.45pm.</p>
 <p>Christmas Mass cards and Christmas Remembrance Cards are now available to buy in the Parish Office.</p>
-<p>Parish Office (located at left side of church) will be open Tues, Weds &amp; Thurs 10am-1.00pm.</p>
-<h3 class="b-head">Contact</h3>
-<p><a href="tel:+3532770288" style="color:#1d4ed8;font-weight:600;">027-70288</a>. All Castletownbere Masses are live streamed-</p>
+<p>Parish Office (located at left side of church) will be open Monday &amp; Tuesday 10am-1.00pm.</p>
+<p>Contact 027</p>
+<p>-70288. All Castletownbere Masses are live streamed-</p>
 <p>Ministers of the Eucharist</p>
-<p>19th/20th</p>
+<p>26th/27th</p>
 <p>Dec.</p>
-<p>Catherine Collins, Kay Breen, Catherine Mills</p>
+<p>Mary Murphy( Oakmount), Liam O’Driscoll, Ann</p>
+<p>O’Driscoll</p>
 <p>Readers</p>
-<p>19th/20th</p>
-<p>Dec.</p>
-<p>Shane Cronin, Helen O’Connor</p>
+<p>26th/27th Dec.</p>
+<p>Danny Kenny, Ann Marie Harvey</p>
 <p>Altar servers</p>
-<p>20th Dec.</p>
-<p>Jack Kenny, Finnán Browne, Max Baginiski</p>
+<p>27th Dec.</p>
+<p>Robyn Kelly, Art Duncan, Eva Mulpeter</p>
 <p>WEEK 1</p>
 <p>WEEK 2</p>
 <p>Saturday Vigil</p>
@@ -1167,33 +1178,41 @@
 <p>Ardgroom 11.30am</p>
 <p>Rossmacowen Church 10.00am</p>
 <p>Holy Days as previous week.</p>
-<p>Week 1: 12th/13th December Week 2: 19th/20th December Week 1: 26th/27th December.</p>
-<p>Weekly envelopes can be placed in the Black Box at the back of the Church.</p>
-<p>Confessions at Sacred Heart Church Every Sat at 12:00 noon or on request.</p>
-<p>Baptisms will be held on Saturdays at 2pm.</p>
-<p>*First Holy Communion Class: The First Holy Communion Class will participate in Mass</p>
-<p>on Sunday 13th December as part of their preparation for The Sacrament of Holy</p>
-<p>Communion.</p>
-<p>*Third Sunday of Advent 13th December 2026: The 3rd candle is pink and symbolizes JOY.</p>
-<p>It reminds us of the joy the world experienced at the birth of Jesus.</p>
-<p>*St Vincent de Paul: SVP is holding its annual churchgate collection on Saturday 12th and</p>
-<p>Sunday 13th December. Your support would be greatly appreciated</p>
-<p>*Nativity Pageant: The children from 2nd &amp; 6th class will perform their annual Nativity</p>
-<p>Pageant at Sacred Heart Church on Sunday 20th December at 6.00pm, accompanied by</p>
-<p>the Castletownbere Choir. The children put a great amount of time and effort into the</p>
-<p>pageant, so we would encourage all parents, family, and community members to come</p>
-<p>along and show their support.</p>
-<p>*Contribution Boxes: Contribution boxes are now available to be distributed, could</p>
-<p>distributors collect them from the Sacristy. Parishioners’ envelope numbers have been</p>
-<p>changed for 2027 as a measure to protect the privacy and confidentiality of parishioners</p>
-<p>in keeping with the principles of Please do not use the new envelopes until 2027.</p>
+<p>Week 2: 19th/20th December Week 1: 26th/27th December. Week 2: 2nd/3rd January</p>
+<p>*Fourth Sunday of Advent 13th December 2026: The furth candle, the last purple candle, is called The</p>
+<p>Angel’s Candle. It reminds us of the message of the angels “ Peace on Earth, Goodwill towards Men”.</p>
+<p>*St Vincent de Paul: Sincere thanks to the people of Beara for their very generous support in our recent</p>
+<p>St. Vincent de Paul Churchgate collection. They can be assured the money will be put to in the</p>
+<p>Beara region. Happy Christmas and a prosperous new year to all.</p>
+<p>*Nativity Pageant: The children from 2nd &amp; 6th class will perform their annual Nativity Pageant at Sacred</p>
+<p>Heart Church on</p>
+<p>Sunday 20th December at 6.00pm, accompanied by the Castletownbere Choir. The</p>
+<p>children put a great amount of time and effort into the pageant, so we would encourage all parents,</p>
+<p>family, and community members to come along and show their support.</p>
+<p>*Contribution Boxes: Contribution boxes are now available to be distributed, could distributors collect</p>
+<p>them from the Sacristy. Parishioners’ envelope numbers have been changed for 2027 as a measure to</p>
+<p>protect the privacy and confidentiality of parishioners in keeping with the principles of Please do</p>
+<p>not use the new envelopes until 2027.</p>
 <p>If desired, cheques can be made payable to Castletownbere Church Account.</p>
-<p>Castletownbere Christmas Candles and Mass Cards: Christmas Candles and Mass cards</p>
-<p>will be available to purchase before and after weekend Masses over the next few</p>
-<p>weekends.</p>
-<p>Loving God, on this Gaudete Sunday, we light the Candle of Joy and rejoice in</p>
-<p>your nearness. Fill our hearts with gladness and help us share joy with all we meet, as</p>
-<p>we prepare to welcome Christ, our Saviour, Amen.</p>
+<p>Castletownbere Christmas Candles and Mass Cards: Christmas Candles and Mass cards will be</p>
+<p>available to purchase before and after weekend Masses over the next few weekends.</p>
+<p>*Christmas Tree. You are invited to write names of absent family or friends on white side of tie tags</p>
+<p>which you will find at The Sacred Space. Please hang them on the big Christmas tree in the Sanctuary.</p>
+<p>24th December Christmas Eve. Children’s Mass Castletownbere 6.00pm</p>
+<p>24th December. Christmas Eve Vigil Mass Castletownbere 9.00pm</p>
+<p>25th December. Christmas Day Rossmacowen</p>
+<p>10.00am.</p>
+<p>25th December Christmas Day Bere Island</p>
+<p>10.00am</p>
+<p>25th December. Christmas Day Castletownbere</p>
+<p>12.00pm.</p>
+<p>*Second Collection Christmas Masses: The Christmas Dues (which supports your priests) will be taken</p>
+<p>up at all Masses in the parish on Christmas Eve and Christmas Day. Please return your Christmas dues</p>
+<p>envelope in this collection. Many thanks for your continued support during the year.</p>
+<p>Cheques can</p>
+<p>be made payable to Castletownbere Church Account.</p>
+<p>*Tralahan Annual Christmas Swim will take place on Christmas Day at 12.45pm, everyone is welcome</p>
+<p>to take a dip.</p>
 <p>God Bless, Fr. Amos (<a href="tel:+353871085431" style="color:#1d4ed8;font-weight:600;">087 1085431</a>)</p>
 <p>Castletownbere</p></div>
       <div class="note-box">Note: The text version is made automatically from the PDF and may contain errors, so please check the original PDF.</div>
@@ -1202,7 +1221,7 @@
     <section class="parish-section">
       <h2 class="section-heading">Other KERRY Parishes</h2>
       <input id="parish-filter" class="parish-filter" type="search" placeholder="Filter parishes..." aria-label="Filter parishes" />
-      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="abbeydorney"><a class="parish-link" href="abbeydorney.html" target="_blank" rel="noopener noreferrer">Abbeydorney</a></li><li class="parish-item" data-name="annascaul"><a class="parish-link" href="annascaul.html" target="_blank" rel="noopener noreferrer">Annascaul</a></li><li class="parish-item" data-name="ardfert"><a class="parish-link" href="ardfert.html" target="_blank" rel="noopener noreferrer">Ardfert</a></li><li class="parish-item" data-name="baile an fheirtearaigh"><a class="parish-link" href="baileanfheirtearaigh.html" target="_blank" rel="noopener noreferrer">Baile an Fheirtearaigh</a></li><li class="parish-item" data-name="ballydesmond"><a class="parish-link" href="ballydesmond.html" target="_blank" rel="noopener noreferrer">Ballydesmond</a></li><li class="parish-item" data-name="ballydonoghue"><a class="parish-link" href="ballydonoghue.html" target="_blank" rel="noopener noreferrer">Ballydonoghue</a></li><li class="parish-item" data-name="ballyheigue"><a class="parish-link" href="ballyheigue.html" target="_blank" rel="noopener noreferrer">Ballyheigue</a></li><li class="parish-item" data-name="beaufort"><a class="parish-link" href="beaufort.html" target="_blank" rel="noopener noreferrer">Beaufort</a></li><li class="parish-item" data-name="caherdaniel"><a class="parish-link" href="caherdaniel.html" target="_blank" rel="noopener noreferrer">Caherdaniel</a></li><li class="parish-item" data-name="cahersiveen"><a class="parish-link" href="cahersiveen.html" target="_blank" rel="noopener noreferrer">Cahersiveen</a></li><li class="parish-item" data-name="castleisland"><a class="parish-link" href="castleisland.html" target="_blank" rel="noopener noreferrer">Castleisland</a></li><li class="parish-item" data-name="castlemaine"><a class="parish-link" href="castlemaine.html" target="_blank" rel="noopener noreferrer">Castlemaine</a></li><li class="parish-item" data-name="causeway / ballyduff"><a class="parish-link" href="causeway.html" target="_blank" rel="noopener noreferrer">Causeway / Ballyduff</a></li><li class="parish-item" data-name="dingle"><a class="parish-link" href="dingle.html" target="_blank" rel="noopener noreferrer">Dingle</a></li><li class="parish-item" data-name="dromod/waterville"><a class="parish-link" href="dromod.html" target="_blank" rel="noopener noreferrer">Dromod/Waterville</a></li><li class="parish-item" data-name="dromtariffe"><a class="parish-link" href="dromtariffe.html" target="_blank" rel="noopener noreferrer">Dromtariffe</a></li><li class="parish-item" data-name="duagh"><a class="parish-link" href="duagh.html" target="_blank" rel="noopener noreferrer">Duagh</a></li><li class="parish-item" data-name="firies"><a class="parish-link" href="firies.html" target="_blank" rel="noopener noreferrer">Firies</a></li><li class="parish-item" data-name="glenbeigh"><a class="parish-link" href="glenbeigh.html" target="_blank" rel="noopener noreferrer">Glenbeigh</a></li><li class="parish-item" data-name="glenflesk"><a class="parish-link" href="glenflesk.html" target="_blank" rel="noopener noreferrer">Glenflesk</a></li><li class="parish-item" data-name="kenmare"><a class="parish-link" href="kenmare.html" target="_blank" rel="noopener noreferrer">Kenmare</a></li><li class="parish-item" data-name="kilcummin"><a class="parish-link" href="kilcummin.html" target="_blank" rel="noopener noreferrer">Kilcummin</a></li><li class="parish-item" data-name="kilgarvan"><a class="parish-link" href="kilgarvan.html" target="_blank" rel="noopener noreferrer">Kilgarvan</a></li><li class="parish-item" data-name="killeentierna"><a class="parish-link" href="killeentierna.html" target="_blank" rel="noopener noreferrer">Killeentierna</a></li><li class="parish-item" data-name="listowel"><a class="parish-link" href="listowel.html" target="_blank" rel="noopener noreferrer">Listowel</a></li><li class="parish-item" data-name="lixnaw"><a class="parish-link" href="lixnaw.html" target="_blank" rel="noopener noreferrer">Lixnaw</a></li><li class="parish-item" data-name="millstreet"><a class="parish-link" href="millstreet.html" target="_blank" rel="noopener noreferrer">Millstreet</a></li><li class="parish-item" data-name="milltown"><a class="parish-link" href="milltownkerry.html" target="_blank" rel="noopener noreferrer">Milltown</a></li><li class="parish-item" data-name="moyvane"><a class="parish-link" href="moyvane.html" target="_blank" rel="noopener noreferrer">Moyvane</a></li><li class="parish-item" data-name="our lady and st brendan&#x27;s"><a class="parish-link" href="traleestbrendans.html" target="_blank" rel="noopener noreferrer">Our Lady and St Brendan&#x27;s</a></li><li class="parish-item" data-name="rathmore"><a class="parish-link" href="rathmore.html" target="_blank" rel="noopener noreferrer">Rathmore</a></li><li class="parish-item" data-name="spa"><a class="parish-link" href="spakerry.html" target="_blank" rel="noopener noreferrer">Spa</a></li><li class="parish-item" data-name="st john&#x27;s"><a class="parish-link" href="stjohnskerry.html" target="_blank" rel="noopener noreferrer">St John&#x27;s</a></li><li class="parish-item" data-name="tarbert"><a class="parish-link" href="tarbert.html" target="_blank" rel="noopener noreferrer">Tarbert</a></li><li class="parish-item" data-name="tuosist"><a class="parish-link" href="tuosist.html" target="_blank" rel="noopener noreferrer">Tuosist</a></li><li class="parish-item" data-name="valentia"><a class="parish-link" href="valentia.html" target="_blank" rel="noopener noreferrer">Valentia</a></li></ul>
+      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="abbeydorney"><a class="parish-link" href="abbeydorney.html" target="_blank" rel="noopener noreferrer">Abbeydorney</a></li><li class="parish-item" data-name="annascaul"><a class="parish-link" href="annascaul.html" target="_blank" rel="noopener noreferrer">Annascaul</a></li><li class="parish-item" data-name="ardfert"><a class="parish-link" href="ardfert.html" target="_blank" rel="noopener noreferrer">Ardfert</a></li><li class="parish-item" data-name="baile an fheirtearaigh"><a class="parish-link" href="baileanfheirtearaigh.html" target="_blank" rel="noopener noreferrer">Baile an Fheirtearaigh</a></li><li class="parish-item" data-name="ballydesmond"><a class="parish-link" href="ballydesmond.html" target="_blank" rel="noopener noreferrer">Ballydesmond</a></li><li class="parish-item" data-name="ballyheigue"><a class="parish-link" href="ballyheigue.html" target="_blank" rel="noopener noreferrer">Ballyheigue</a></li><li class="parish-item" data-name="beaufort"><a class="parish-link" href="beaufort.html" target="_blank" rel="noopener noreferrer">Beaufort</a></li><li class="parish-item" data-name="boherbue"><a class="parish-link" href="boherbue.html" target="_blank" rel="noopener noreferrer">Boherbue</a></li><li class="parish-item" data-name="caherdaniel"><a class="parish-link" href="caherdaniel.html" target="_blank" rel="noopener noreferrer">Caherdaniel</a></li><li class="parish-item" data-name="cahersiveen"><a class="parish-link" href="cahersiveen.html" target="_blank" rel="noopener noreferrer">Cahersiveen</a></li><li class="parish-item" data-name="castlegregory"><a class="parish-link" href="castlegregory.html" target="_blank" rel="noopener noreferrer">Castlegregory</a></li><li class="parish-item" data-name="castleisland"><a class="parish-link" href="castleisland.html" target="_blank" rel="noopener noreferrer">Castleisland</a></li><li class="parish-item" data-name="castlemaine"><a class="parish-link" href="castlemaine.html" target="_blank" rel="noopener noreferrer">Castlemaine</a></li><li class="parish-item" data-name="causeway / ballyduff"><a class="parish-link" href="causeway.html" target="_blank" rel="noopener noreferrer">Causeway / Ballyduff</a></li><li class="parish-item" data-name="dingle"><a class="parish-link" href="dingle.html" target="_blank" rel="noopener noreferrer">Dingle</a></li><li class="parish-item" data-name="dromod/waterville"><a class="parish-link" href="dromod.html" target="_blank" rel="noopener noreferrer">Dromod/Waterville</a></li><li class="parish-item" data-name="dromtariffe"><a class="parish-link" href="dromtariffe.html" target="_blank" rel="noopener noreferrer">Dromtariffe</a></li><li class="parish-item" data-name="duagh"><a class="parish-link" href="duagh.html" target="_blank" rel="noopener noreferrer">Duagh</a></li><li class="parish-item" data-name="firies"><a class="parish-link" href="firies.html" target="_blank" rel="noopener noreferrer">Firies</a></li><li class="parish-item" data-name="glenflesk"><a class="parish-link" href="glenflesk.html" target="_blank" rel="noopener noreferrer">Glenflesk</a></li><li class="parish-item" data-name="kenmare"><a class="parish-link" href="kenmare.html" target="_blank" rel="noopener noreferrer">Kenmare</a></li><li class="parish-item" data-name="kilgarvan"><a class="parish-link" href="kilgarvan.html" target="_blank" rel="noopener noreferrer">Kilgarvan</a></li><li class="parish-item" data-name="killarney"><a class="parish-link" href="killarney.html" target="_blank" rel="noopener noreferrer">Killarney</a></li><li class="parish-item" data-name="killeentierna"><a class="parish-link" href="killeentierna.html" target="_blank" rel="noopener noreferrer">Killeentierna</a></li><li class="parish-item" data-name="killorglin"><a class="parish-link" href="killorglin.html" target="_blank" rel="noopener noreferrer">Killorglin</a></li><li class="parish-item" data-name="listowel"><a class="parish-link" href="listowel.html" target="_blank" rel="noopener noreferrer">Listowel</a></li><li class="parish-item" data-name="lixnaw"><a class="parish-link" href="lixnaw.html" target="_blank" rel="noopener noreferrer">Lixnaw</a></li><li class="parish-item" data-name="moyvane"><a class="parish-link" href="moyvane.html" target="_blank" rel="noopener noreferrer">Moyvane</a></li><li class="parish-item" data-name="our lady and st brendan&#x27;s"><a class="parish-link" href="traleestbrendans.html" target="_blank" rel="noopener noreferrer">Our Lady and St Brendan&#x27;s</a></li><li class="parish-item" data-name="rathmore"><a class="parish-link" href="rathmore.html" target="_blank" rel="noopener noreferrer">Rathmore</a></li><li class="parish-item" data-name="spa"><a class="parish-link" href="spakerry.html" target="_blank" rel="noopener noreferrer">Spa</a></li><li class="parish-item" data-name="tarbert"><a class="parish-link" href="tarbert.html" target="_blank" rel="noopener noreferrer">Tarbert</a></li><li class="parish-item" data-name="tuosist"><a class="parish-link" href="tuosist.html" target="_blank" rel="noopener noreferrer">Tuosist</a></li><li class="parish-item" data-name="valentia"><a class="parish-link" href="valentia.html" target="_blank" rel="noopener noreferrer">Valentia</a></li></ul>
     </section>
   </div>
   <footer class="pp-footer"><div class="footer-inner"><span>© 2026 Parish Press</span><a class="pp-credits-link" href="/credits/">Photo credits</a></div></footer>

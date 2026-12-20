@@ -1,0 +1,1465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5" />
+  <title>Waterford and Lismore Diocese text version — 20/12/2026</title>
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      background: #f3f5f4;
+      color: #141918;
+      line-height: 1.7;
+      font-size: 1.125rem;
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+      overflow-x: hidden;
+    }
+    a { color: #1a6b6b; text-decoration: underline; font-weight: 600; }
+    .page {
+      max-width: min(68ch, 100%);
+      margin: 0 auto;
+      padding: 14px 18px 40px;
+    }
+    .top {
+      display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
+      gap: 8px 14px;
+      margin-bottom: 12px;
+    }
+    .top-left { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 14px; }
+    .back-link {
+      font-size: 0.9rem; font-weight: 700;
+      color: #166678; text-decoration: none;
+    }
+    .title-line {
+      font-size: 1rem; font-weight: 700; color: #141918;
+    }
+    .font-size-controls { display: none; }
+    
+    .ocr-sticky-chrome {
+      position: relative;
+      top: auto;
+      z-index: 8;
+      background: #f3f5f4;
+      padding: 8px 0 10px;
+      margin: 0 0 8px;
+    }
+    .ocr-sticky-chrome.is-searching {
+      position: sticky;
+      top: 0;
+    }
+    .ocr-sticky-chrome .ocr-zoom-bar {
+      position: relative;
+      top: auto;
+    }
+    html.is-ocr-searching { scroll-padding-top: 10rem; }
+    mark.search-active { scroll-margin-top: 10rem; }
+    
+    
+    .scroll-top-btn {
+      position: fixed;
+      right: 16px;
+      bottom: 20px;
+      z-index: 9999;
+      width: 46px;
+      height: 46px;
+      border: 0;
+      border-radius: 999px;
+      background: #1a6b6b;
+      color: #fff;
+      font-size: 1.35rem;
+      line-height: 1;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(17, 75, 75, 0.28);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(8px);
+      transition: opacity 160ms ease, transform 160ms ease;
+    }
+    .scroll-top-btn.is-visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: none;
+    }
+    .scroll-top-btn:focus-visible {
+      outline: 3px solid #166678;
+      outline-offset: 2px;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .scroll-top-btn { transition: none; }
+    }
+    
+    .ocr-zoom-bar {
+      display: flex; justify-content: center; align-items: center; gap: 8px;
+      margin: 0 0 10px; padding: 6px 10px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid #d4ddd9; border-radius: 8px;
+    }
+    .ocr-zoom-bar button {
+      min-width: 40px; min-height: 40px; border: 1px solid #1a6b6b; border-radius: 6px;
+      background: #fff; color: #1a6b6b; font-weight: 700; font-size: 1.1rem; cursor: pointer;
+      line-height: 1;
+    }
+    .ocr-zoom-pct {
+      min-width: 3.25rem; text-align: center; font-weight: 700; font-size: 0.9rem; color: #166678;
+    }
+    .ocr-zoom-hint { display: none; font-size: 0.75rem; color: #5a6a68; }
+    @media (pointer: coarse) { .ocr-zoom-hint { display: inline; margin-left: 4px; } }
+    
+    .ocr-body {
+      background: #f3f5f4;
+      color: #141918;
+      font-family: Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, "Times New Roman", Times, serif;
+      font-size: calc(1.125rem * var(--ocr-scale, 1));
+      line-height: 1.7;
+      max-width: min(68ch, 100%);
+      margin-left: auto;
+      margin-right: auto;
+      overflow-x: hidden;
+      overflow-wrap: anywhere;
+      word-wrap: break-word;
+      hyphens: auto;
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+      touch-action: pan-x pan-y pinch-zoom;
+    }
+    .ocr-body h1, .ocr-body h2 {
+      color: #166678;
+      margin: 1.35em 0 0.45em;
+      font-weight: 700;
+      font-size: 1.22em;
+      line-height: 1.3;
+      max-width: 100%;
+    }
+    .ocr-body h2.b-title, .ocr-body .b-title {
+      font-size: 1.28em;
+      color: #0f2b5b;
+      border-bottom: 2px solid #c5d0c9;
+      padding-bottom: 0.18em;
+      margin-top: 1.5em;
+    }
+    .ocr-body h3.b-head, .ocr-body .b-head {
+      font-size: 1.2em;
+      color: #0a3333;
+      margin: 1.5em 0 0.5em;
+      padding: 0.35em 0.55em 0.35em 0.65em;
+      border-left: 4px solid #1a6b6b;
+      border-bottom: 1px solid #cfd8d4;
+      background: #e7ecea;
+      font-weight: 700;
+      line-height: 1.35;
+      max-width: 100%;
+      letter-spacing: 0.01em;
+    }
+    .ocr-body h4.b-sub, .ocr-body .b-sub {
+      font-size: 1.08em;
+      color: #145a3d;
+      margin: 1.1em 0 0.35em;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+    .ocr-body h3, .ocr-body h4 {
+      color: #1a6b6b;
+      margin: 1.2em 0 0.4em;
+      font-weight: 700;
+      line-height: 1.35;
+      max-width: 100%;
+    }
+    .ocr-body p {
+      margin: 0 0 0.95em;
+    }
+    .ocr-body h3.ocr-page-heading,
+    .ocr-body .page-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin: 1.6em 0 0.55em;
+      color: #5a6a68;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    .ocr-body p {
+      margin: 0 0 0.9em;
+      max-width: 100%;
+    }
+    .ocr-body hr {
+      border: 0;
+      border-top: 1px solid #d4ddd9;
+      margin: 1.35em 0;
+    }
+    .ocr-body strong { color: #0f2b5b; }
+    .ocr-body a {
+      color: #1554b0;
+      font-weight: 700;
+      text-decoration: underline;
+      text-decoration-thickness: 0.1em;
+      text-underline-offset: 0.16em;
+      overflow-wrap: anywhere;
+    }
+    .ocr-body a:visited { color: #6535a5; }
+    .ocr-body a:hover, .ocr-body a:focus-visible {
+      color: #103b80;
+      text-decoration-thickness: 0.15em;
+    }
+    .ocr-body a:focus-visible {
+      outline: 2px solid #103b80;
+      outline-offset: 2px;
+    }
+    .ocr-body mark {
+      background: #fef08a;
+      padding: 1px 3px;
+      border-radius: 2px;
+    }
+    .ocr-body mark.search-active {
+      background: #fde047;
+      outline: 2px solid #0f5e5e;
+    }
+    .ocr-body table.b-table {
+      border-collapse: collapse;
+      width: 100%;
+      max-width: 100%;
+      margin: 0.55em 0 1em;
+      font-size: 0.95em;
+      display: block;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .ocr-body table.b-table td, .ocr-body table.b-table th {
+      border: 1px solid #c9d4cf;
+      padding: 6px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    .ocr-body table.b-table th {
+      background: #e4ebe8;
+      color: #0f2b5b;
+    }
+    .ocr-body table.b-table tr:nth-child(even) td {
+      background: #f7f9f8;
+    }
+    .ocr-body img, .ocr-body iframe, .ocr-body video {
+      max-width: 100%;
+      height: auto;
+    }
+    .ocr-body > :first-child {
+      margin-top: 0;
+    }
+    
+    .ocr-body .ocr-parish-masthead {
+      margin: 2.1em 0 1.15em;
+      padding: 0.85em 0 0.7em;
+      border-top: 3px solid #166678;
+      border-bottom: 1px solid #c5d0c9;
+    }
+    .ocr-body .ocr-parish-masthead:first-child {
+      margin-top: 0;
+    }
+    .ocr-body h2.ocr-parish-name,
+    .ocr-body .ocr-parish-name {
+      font-family: Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, "Times New Roman", Times, serif;
+      font-size: 1.45em;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: #166678;
+      margin: 0 0 0.2em;
+      line-height: 1.25;
+      border: 0;
+      padding: 0;
+      text-transform: none;
+    }
+    .ocr-body .ocr-parish-date {
+      margin: 0;
+      font-size: 0.88rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: #5a6a68;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    .ocr-body .ocr-parish-link {
+      margin: 0.25em 0 0;
+      font-size: 0.88rem;
+    }
+    .ocr-body h3.b-head {
+      margin-top: 1.45em;
+      margin-bottom: 0.5em;
+      padding-bottom: 0.2em;
+      border-bottom: 1px solid #d4ddd9;
+      color: #0f3d3d;
+    }
+
+
+    .ocr-body {
+      padding: 4px 2px 8px;
+    }
+    .search-panel {
+      margin: 0 0 12px;
+      border: 1px solid #d4ddd9;
+      border-radius: 8px;
+      padding: 10px 12px;
+      background: rgba(255, 255, 255, 0.85);
+    }
+    .search-panel .ocr-search-bar { margin-bottom: 6px; }
+    .ocr-search-bar { position: relative; margin-bottom: 6px; }
+    .search-input {
+      width: 100%; min-height: 44px; border: 1px solid #c9d4cf; border-radius: 8px;
+      padding: 8px 36px 8px 12px; font-size: 1rem;
+      color: #141918; background: #fff;
+    }
+    .search-clear { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); width: 32px; height: 32px; border: 0; background: transparent; color: #5a6a68; font-size: 1.1rem; cursor: pointer; }
+    .search-clear[hidden] { display: none; }
+    .ocr-search-tools {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      flex-wrap: wrap;
+    }
+    .ocr-search-tools button {
+      border: 1px solid #1a6b6b; border-radius: 6px; background: #fff; color: #1a6b6b;
+      font-weight: 600; min-height: 40px; padding: 6px 12px; cursor: pointer; font-size: 0.9rem;
+    }
+    .ocr-search-tools button:disabled { color: #999; border-color: #d4ddd9; cursor: not-allowed; }
+    .match-count { color: #5a6a68; font-size: 0.85rem; font-weight: 600; }
+    .note-box {
+      margin-top: 18px;
+      color: #5a6a68;
+      font-weight: 400;
+      font-size: 0.85rem;
+      line-height: 1.5;
+      padding: 0;
+    }
+    .ocr-failed-banner {
+      margin: 12px 0;
+      padding: 12px 14px;
+      background: #fff4df;
+      border: 1px solid #f5d08d;
+      border-radius: 8px;
+      color: #713f12;
+      font-weight: 600;
+      font-size: 0.9rem;
+      line-height: 1.45;
+    }
+    body.embed-mode .top { display: none !important; }
+    body.embed-mode .page { padding-top: 8px; }
+    @media (max-width: 600px) {
+      .page { padding: 12px 14px 32px; }
+      .ocr-search-tools button { min-height: 48px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="top" id="ocr-top">
+      <div class="top-left">
+        <a class="back-link" href="waterford_and_lismore-2026-12-20.html">← Viewer</a>
+        <span class="title-line">WATERFORD AND LISMORE text version · 20/12/2026</span>
+      </div>
+    </div>
+    <div class="ocr-sticky-chrome">
+    <div class="ocr-zoom-bar" role="group" aria-label="Text zoom">
+      <button type="button" data-ocr-zoom="-1" aria-label="Zoom out">−</button>
+      <span class="ocr-zoom-pct" id="ocr-zoom-pct">100%</span>
+      <button type="button" data-ocr-zoom="1" aria-label="Zoom in">+</button>
+      <span class="ocr-zoom-hint">or pinch to zoom</span>
+    </div>
+    <div class="search-panel" role="search">
+      <div class="ocr-search-bar">
+        <input id="ocr-search" class="search-input" type="search" placeholder="Search text (mass, bingo, parish…)" aria-label="Search bulletin text" />
+        <button id="clear-search" class="search-clear" type="button" aria-label="Clear search" hidden>×</button>
+      </div>
+      <div class="ocr-search-tools">
+        <span id="ocr-match-count" class="match-count">0 matches</span>
+        <div>
+          <button id="ocr-prev" type="button" disabled>← Prev</button>
+          <button id="ocr-next" type="button" disabled>Next →</button>
+        </div>
+      </div>
+    </div>
+    </div>
+    <div class="ocr-body" id="ocr-text"><header class="ocr-parish-masthead" id="ocr-parish-ardfinnan" data-parish-name="Ardfinnan"><h2 class="ocr-parish-name">Ardfinnan</h2><p class="ocr-parish-date">20/12/2026</p></header>
+<p class="page-label">Page 1</p>
+<p>ST. CARLO ACUTIS</p>
+<p>PARISH PASTORAL AREA</p>
+<p>ARDFINNAN, BALLYBACON, GRANGE</p>
+<p>NEWCASTLE, FOURMILEWATER</p>
+<p>TOURANEENA, THE NIRE</p>
+<p>Very Rev Fr Michael Toomey / P.P. / Adm.</p>
+<p>Fr. Jim Denmead A.P. / Fr Bernard Frawley CSSr</p>
+<p>FOURTH WEEK IN ADVENT</p>
+<p>19th / 20th December 2026</p>
+<p>Website: <a href="https://www.stcarloacutisparish.ie" target="_blank" rel="noopener noreferrer">www.stcarloacutisparish.ie</a></p>
+<p>For Priest on Duty Please Call: <a href="tel:+353876564170" style="color:#1d4ed8;font-weight:600;">087- 6564170</a></p>
+<p>Please email us at: <a href="mailto:office@stcarloacutisparish.ie" target="_blank" rel="noopener noreferrer">office@stcarloacutisparish.ie</a></p>
+<p>Phone: 052 – 7464408</p>
+<p>The Parish Office, Ardfinnan, Co Tipperary, E91 W7P3</p>
+<p>MASSES THIS WEEK:</p>
+<p>SATURDAY- VIGIL 19th December 2026</p>
+<p>NEWCASTLE: Vigil Mass at 5pm</p>
+<p>ARDFINNAN: Vigil Mass 6.30pm</p>
+<p>TOURANEENA: Vigil Mass at 7pm</p>
+<p>SUNDAY 20th December 2026</p>
+<p>FOURMILEWATER: Mass at 9am</p>
+<p>GRANGE: Mass 10.30am</p>
+<p>NIRE: Mass at 11am</p>
+<p>BALLYBACON Mass 12.00 noon</p>
+<p>DIED RECENTLY</p>
+<p>Jim Power – Ballinamult</p>
+<p>Mary Liston nee Houlihan – Russelstown &amp; Waterford</p>
+<p>ST CARLO ACUTIS</p>
+<p>PARISH PASTORAL AREA</p>
+<p>CHRISTMAS SCHEDULE 2026</p>
+<p>MONDAY 21st December: (no 10am Mass)</p>
+<p>St Carlo Acutis Parish (Ardfinnan, Newcastle &amp; Fourmilewater, Touraneena)</p>
+<hr>
+<p class="page-label">Page 2</p>
+<p>6.30pm Newcastle (With Confessions available after Mass)</p>
+<p>TUESDAY 22nd December:</p>
+<p>9.30am Ardfinnan (With Confessions available after Mass)</p>
+<p>WEDNESDAY 23rd December:</p>
+<p>10am Fourmilewater (With Confessions available after Mass)</p>
+<p>CHRISTMAS MASSES</p>
+<p>CHRISTMAS EVE VIGIL MASSES:</p>
+<p>THURSDAY 24TH DECEMBER</p>
+<p>5pm – Newcastle</p>
+<p>7pm Touraneena</p>
+<p>7pm – Ardfinnan</p>
+<p>(Broadcast on <a href="https://www.churchservices.tv/ardfinnan" target="_blank" rel="noopener noreferrer">www.churchservices.tv/ardfinnan</a></p>
+<p>CHRISTMAS DAY – FRIDAY 25TH DECEMBER</p>
+<p>9am- Fourmilewater</p>
+<p>10.30am- Grange</p>
+<p>11am Nire</p>
+<p>12pm – Ballybacon</p>
+<p>SATURDAY 26TH – SUNDAY 27th</p>
+<p>As usual Saturday Vigil &amp; Sunday Mass Times</p>
+<p>Monday 28th- No Mass</p>
+<p>Tuesday 29th 9.30am Ardfinnan</p>
+<p>Wednesday 30th 10am Fourmilewater</p>
+<p>Thursday 31st 10am Newcastle</p>
+<p>Friday 1st Jan–No Mass</p>
+<h3 class="b-head">PARISH OFFICE</h3>
+<p>The Parish Office will be closed from Wednesday 23rd December and re-open on</p>
+<p>Tuesday 5th January. Please have any newsletter notes in by 22nd December. Many</p>
+<p>thanks to Orla and Noreen who do great work across our entire pastoral area.</p>
+<p>THANK YOU</p>
+<p>Many thanks for your contributions in the collections and envelopes for the upkeep</p>
+<p>of our parishes and churches in the recent collections:</p>
+<p>Ardfinnan/Ballybacon/Grange: €1,130</p>
+<hr>
+<p class="page-label">Page 3</p>
+<p>Newcastle/Fourmilewater: €1,135</p>
+<p>The Nire: €230 / Touraneena: €399</p>
+<p>FOURMILEWATER CHURCH In the lead-up to Christmas, the Parish Support Network</p>
+<p>(PSN) will once again facilitate our ‘Baubles of Hope’ initiative. Parishioners will be</p>
+<p>invited to write a personal hope, prayer or intention on the reverse of a bauble.</p>
+<p>These baubles, which will be available around the altar, will subsequently take pride</p>
+<p>of place on the Christmas trees, which our sacristan Brendan will erect in the church.</p>
+<p>It is hoped that this initiative will provide an opportunity for reflection, prayer and</p>
+<p>hope as we prepare for Christmas.</p>
+<p>Fourmilewater Parish Support Network (PSN) invites everyone for cuppa and chat</p>
+<p>after Mass on Holy Family Sunday 27th December to Ballymacarbry Community</p>
+<p>Centre. All are welcome; looking forward to seeing you.</p>
+<p>EXPOSITION OF THE BLESSED SACRAMENT</p>
+<p>This takes place in our parishes on:</p>
+<p>Tuesday’s 10-11am in Ardfinnan</p>
+<p>Friday’s 2.30-3.30 in Newcastle</p>
+<p>Everyone is welcome to come and spend some time in quiet prayer and adoration.</p>
+<p>BAPTISMS / WEDDINGS</p>
+<p>Please contact the Parish Office on</p>
+<p><a href="tel:+353527464408" style="color:#1d4ed8;font-weight:600;">052-746 4408</a></p>
+<hr>
+<header class="ocr-parish-masthead" id="ocr-parish-clonmel-ss-peter-paul" data-parish-name="Clonmel - SS Peter &amp; Paul"><h2 class="ocr-parish-name">Clonmel - SS Peter &amp; Paul</h2><p class="ocr-parish-date">20/12/2026</p></header>
+<p class="page-label">Page 4</p>
+<h3 class="b-head">Ss. Peter and Pauls, Clonmel</h3>
+<p>Parish Newsletter</p>
+<h4 class="b-sub">Sunday 20th December 2026</h4>
+<p>Fr. John Treacy PP</p>
+<p>Fr Brendan Crowley PE</p>
+<p>Fr Deo Mayanja</p>
+<p>It is a fine seasoning for joy to think of those we love.</p>
+<p>*Molere*</p>
+<p>If you are a new Parishioner or just visiting Ss Peter and Paul&#x27;s church, you are very welcome and we hope you feel at home here.</p>
+<p>If you are new to the parish, Please make yourself known to Fr John Treacy P.P, Fr Deo Mayanja or Fr Brendan Crowley</p>
+<p>Annunciations Big and Small</p>
+<p>I got stuck miles away in a small village and had no public transport.</p>
+<p>It was a pain to put. A family put me up for the night and fedme!</p>
+<p>This was an annunciation. The angels announce the coming of the Lord, favour from God.</p>
+<p>Life is full of little and big annunciations.</p>
+<p>Ways in which we bring the Son of God alive within the word.</p>
+<p>The beginning now of the resurrection event.</p>
+<p>For Mary it was in the ordinary – maybe at the well, as she went to get water.</p>
+<p>Or in her house. Any time we find genuine help, compassion, justice, all that is annunciation.</p>
+<p>It can be an annunciation of new faith and love in God.</p>
+<p>What was the overshadowing of the Holy Spirit and the Son of God in her womb.</p>
+<p>We find grace and hope in the middle of everything.</p>
+<p>Maybe like in a busy shop, the meeting with the children and the friends and the family, at Mass or prayer.</p>
+<p>It can happen in a response. If we have been gifted, we give.</p>
+<p>Someone let me out of the carpark. Someone visited me in hospital and I did the same later.</p>
+<p>Our Christmas way of giving others is a response.</p>
+<p>Don&#x27;t ask howdid you get over the Christmas, but did you let the big mystery of God&#x27;s love get deeply into us this time of year.</p>
+<p>Remember God&#x27;s presence in your live and give thanks.</p>
+<p>Welcome, Lord Jesus.</p>
+<p>The Christmas Penitential Service will take place in Ss. Peter and Pauls Church this Monday the 21st of December at 7.30pm.</p>
+<h4 class="b-sub">Priests Christmas Collection</h4>
+<p>The collection for the Priests of the Parish takes place at all Masses over Christmas.</p>
+<p>Whatever is contributed at Christmas goes directly into the Clergy Diocesan Fund, from which the priests of the Diocese are paid.</p>
+<p>We thank you for your generous and continued support of this collection over the years.</p>
+<p>Envelopes are available in both of our churches and can be handed to any of the Priests, put in the Collection Bag at Mass or handed in to the Parish Shop at any time.</p>
+<p>Thank You.</p>
+<h4 class="b-sub">The Parish Shop</h4>
+<p>Christmas Mass Bouquets, Mass cards and a full range of Christmas items are available in the shop.</p>
+<p>We are open from 9.30am to 3.30pm Monday to Friday.</p>
+<p>Christmas Mass Bouquets will be available in the Sacristy after all Masses at the Weekend.</p>
+<hr>
+<p>The Parish Shop will close on Wednesday the 23rd of December and will reopen on Monday the 4th of January at 9.30am. Mass cards will be available after masses from the Sacristy, at a cost of €10 whilst the shop is closed.</p>
+<h4 class="b-sub">Masses on Radio and On-line 109fm Radio</h4>
+<p>Clonmelpeterpaul</p>
+<p>Parish Shop 61 22138</p>
+<p>Reservation: 61 27747</p>
+<p>Pay Zone for online Donations on FB</p>
+<p>SS. Peter Pauls Clonmel</p>
+<p>and on our Webpage</p>
+<p>easy payments plus</p>
+<h4 class="b-sub">Masses this Weekend</h4>
+<p>7.30pm Paddy Hackett (Months Mind)</p>
+<p>11.00am Ursula Thornton (1st Anniv)</p>
+<p>12.30pm Nonie and Billy Byrne (Anniv), John Finbarr White (Christmas Remembrance)</p>
+<p>Church of the Resurrection</p>
+<p>10.00 am Larry O&#x27;Leary (40th Anniv)</p>
+<p>Joan Bourke (Anniv)</p>
+<h4 class="b-sub">Masses Next Weekend</h4>
+<p>Peter &amp; Paul&#x27;s Church**</p>
+<p>7.30pm Mass as Usual</p>
+<p>11.00am Tony Mullins (9th Anniv)</p>
+<p>Kevin Condon (Anniv)</p>
+<p>Betty Hew</p>
+<hr>
+<header class="ocr-parish-masthead" id="ocr-parish-killea" data-parish-name="Killea"><h2 class="ocr-parish-name">Killea</h2><p class="ocr-parish-date">20/12/2026</p></header>
+<p class="page-label">Page 5</p>
+<p>in retaining the ethos of our</p>
+<p>PARISH OF KILLEA, CROOKE &amp; FAITHLEGG</p>
+<h4 class="b-sub">Web</h4>
+<p>killeacrookefaithlegg.com / F: <a href="https://www.facebook.com/kcfparish" target="_blank" rel="noopener noreferrer">www.facebook.com/kcfparish</a></p>
+<h3 class="b-head">CONTACTS</h3>
+<p>Parish Priest: Fr P. Breen</p>
+<p><a href="tel:+35351383127" style="color:#1d4ed8;font-weight:600;">051 383 127</a></p>
+<h3 class="b-head">Parish Office</h3>
+<p><a href="tel:+35351383127" style="color:#1d4ed8;font-weight:600;">051 383 127</a></p>
+<h4 class="b-sub">Email</h4>
+<p><a href="mailto:kcfparish@gmail.com" target="_blank" rel="noopener noreferrer">kcfparish@gmail.com</a></p>
+<h3 class="b-head">MASS TIMES</h3>
+<p>Sundays</p>
+<p>Faithlegg 6.30pm (Saturday</p>
+<p>Vigil)</p>
+<p>Killea 9.30am</p>
+<p>Crooke 11.30am</p>
+<p>Weekdays</p>
+<p>unless</p>
+<p>otherwise</p>
+<p>announced</p>
+<p>Wednesday</p>
+<p>Faithlegg 11.30am</p>
+<p>Killea 7.30pm</p>
+<p>Thursday</p>
+<p>Crooke 10.00am</p>
+<p>Friday</p>
+<p>Killea 9.30am</p>
+<p>Holydays of Obligation</p>
+<p>As announced</p>
+<p>EXPOSITION OF THE BLESSED</p>
+<p>SACRAMENT</p>
+<p>Wednesdays 6.45pm-7.25pm</p>
+<p>in Holy Cross Church, Killea.</p>
+<h3 class="b-head">CONFESSIONS</h3>
+<p>9.30-10.00am</p>
+<p>on</p>
+<p>the</p>
+<p>First</p>
+<p>Saturday of the month in</p>
+<p>Killea. And on request.</p>
+<p>BAPTISMS &amp; WEDDINGS &amp;</p>
+<p>CERTIFICATES</p>
+<p>Please contact the Parish Office</p>
+<p>to request certificates or to</p>
+<p>make</p>
+<p>arrangements</p>
+<p>for</p>
+<p>baptisms and weddings.</p>
+<p>Baptisms are celebrated as</p>
+<p>follows:</p>
+<p>Killea: First Sunday of the</p>
+<p>month at 1.00pm.</p>
+<p>Faithlegg: Second Saturday of</p>
+<p>the month at 5.30pm.</p>
+<p>Crooke: Third Sunday of the</p>
+<p>month at 12.30pm.</p>
+<p>Christmas Masses 2026</p>
+<p>Thursday 24: Evening – Christmas Eve</p>
+<p>6.00pm St Nicholas, Faithlegg</p>
+<p>8.00pm Holy Cross, Killea</p>
+<p>Friday 25: Christmas Day</p>
+<p>9.30am Holy Cross, Killea</p>
+<p>11.30am St John the Baptist, Crooke</p>
+<p>Mass on Saturday 26 and Sunday 27 at the</p>
+<p>usual times.</p>
+<p>St Andrew’s Carol Service</p>
+<p>The annual Carol Service in St Andrew’s</p>
+<p>Church, Dunmore East, will take place on</p>
+<p>Monday, 21 December at 7.30pm. All are</p>
+<p>welcome.</p>
+<p>Christmas Collection</p>
+<p>Christmas Collection envelopes for the</p>
+<p>support of the priests of the diocese and</p>
+<p>parish are now available and can be</p>
+<p>returned over the coming weeks.</p>
+<p>Society of St Vincent de Paul</p>
+<p>Sincere thanks all those who contributed to</p>
+<p>the</p>
+<p>recent</p>
+<p>Christmas</p>
+<p>Appeal.</p>
+<p>The</p>
+<p>donations will be used within our parish.</p>
+<p>Nativity Scenes</p>
+<p>According to legend, St Francis of Assisi</p>
+<p>walked the streets of Greccio, Italy, in</p>
+<p>December 1223 and saw shops filled with</p>
+<p>glittery Christmas presents. People were</p>
+<p>talking about buying and selling gifts, but</p>
+<p>nobody spoke of Jesus’ birth. Francis</p>
+<p>wanted to do something that would</p>
+<p>remind the people that Christmas was the</p>
+<p>celebration of the birth of Jesus Christ</p>
+<p>(‘Christmas’ is the shortened form of</p>
+<p>‘Christ’s Mass’), so he created a live</p>
+<p>nativity scene in a cave on the outskirts of</p>
+<p>the town based on what he saw in the</p>
+<p>original cave in the Holy Land. The form of</p>
+<p>the stable differs from country to country</p>
+<p>reflecting the culture of the country.</p>
+<p>20 December 2026</p>
+<p>The Fourth Sunday</p>
+<p>in Advent</p>
+<p>SOCIETY OF</p>
+<p>ST VINCENT DE PAUL</p>
+<p>For those seeking assistance</p>
+<p>or who wish to donate:</p>
+<h4 class="b-sub">Tel</h4>
+<p><a href="tel:+35351350725" style="color:#1d4ed8;font-weight:600;">051 350 725</a></p>
+<p>E: <a href="mailto:info.southeast@svp.ie" target="_blank" rel="noopener noreferrer">info.southeast@svp.ie</a></p>
+<p>We remember in our prayers those whose</p>
+<p>anniversaries and remembrances occur</p>
+<p>about this time:</p>
+<p>Died recently: Elizabeth Moran.</p>
+<p>Breda &amp; Christopher Hannon; Josephine</p>
+<p>Elliott, John Elliott; Patrick Fitzgerald &amp;</p>
+<p>son Sean; Sean McGoldrick (1st Anniv);</p>
+<p>Damian Ryan, John Ryan &amp; Ryan Family;</p>
+<p>Baby Mary Walsh; Eily Kelly.</p>
+<p>The theme of the readings for today is the</p>
+<p>fulfilment of the promises God made so</p>
+<p>long ago.</p>
+<p>In the first reading we read of how King</p>
+<p>David lamented the fact that he was living</p>
+<p>in a fortified house while the Ark of the</p>
+<p>Covenant – which had been with the</p>
+<p>people since they left Egypt – was still</p>
+<p>housed in a tent. He resolved to build a</p>
+<p>permanent structure for the ark but the</p>
+<p>Lord sent word to him that he was to hold</p>
+<p>back from doing so. Instead, the Lord was</p>
+<p>to bless David and give him a house in the</p>
+<p>form of a line of descendants, and from this</p>
+<p>line would come one whose sovereignty</p>
+<p>would last forever.</p>
+<p>The gospel describes the unexpected way</p>
+<p>in which the promise made to David was</p>
+<p>fulfilled through the birth of the ‘Son of the</p>
+<p>Most High’ from Mary, who was betrothed</p>
+<p>to a man from the house of David and,</p>
+<p>hence, legally herself of that house, though</p>
+<p>it is also possible that Marry too was a</p>
+<p>descendent of David. Through Mary’s</p>
+<p>consent, ‘I am the handmaid of the Lord: let</p>
+<p>what you have said be done to me’, God has</p>
+<p>come to live permanently in our human</p>
+<p>nature, building a house for himself in the</p>
+<p>womb of the Virgin Mary.</p>
+<p>The Ark for the Covenant, which David</p>
+<p>wished to build of wood, took flesh in</p>
+<p>Mary who became the living Ark which</p>
+<p>carried Jesus because she had faith in God</p>
+<p>and placed her trust in him to guide her</p>
+<p>life. We too are called to have greater faith</p>
+<p>and trust in God and to be arks to carry the</p>
+<p>Good News of salvation wherever we go.</p>
+<p>Last Sunday’s basket collection:</p>
+<p>Killea €509; Crooke €406; Faithlegg €444.</p>
+<hr>
+<header class="ocr-parish-masthead" id="ocr-parish-st-joseph-st-benildus-st-mary-s" data-parish-name="St. Joseph &amp; St. Benildus &amp; St. Mary&#x27;s"><h2 class="ocr-parish-name">St. Joseph &amp; St. Benildus &amp; St. Mary&#x27;s</h2></header>
+<p class="page-label">Page 6</p>
+<h3 class="b-head">RECENTLY DECEASED</h3>
+<p>Tim Sherman, Williamstown, Waterford</p>
+<p>Brendan Walsh, Passage East, Waterford</p>
+<p>Joe Hurley, Viewmount, Waterford</p>
+<p>Martin Meaney, Powerscourt, Dunmore Road, Waterford</p>
+<p>PRAYERS ALSO RECEIVED FOR: Jim &amp; Eileen Jackman &amp;</p>
+<p>Olivia Hearne, Bridget Kennedy, Brian Fitzgerald, Anthony</p>
+<p>Coakley, Bernadette O’Shea, Tom Broderick Snr</p>
+<p>REMEMBERING IN OUR PRAYERS THIS WEEKEND</p>
+<p>19/20 DECEMBER 2026</p>
+<p>St Joseph &amp; St Benildus Church, Newtown</p>
+<p>5.45 pm:“Do this in memory” Mass &amp; Carol Service</p>
+<p>– St John of God</p>
+<p>Jack &amp; Mary Fitzpatrick (Anniversary)</p>
+<p>Vincent &amp; Brenda McElroy (Anniversary)</p>
+<p>Brendan Lea (Anniversary)</p>
+<p>Phyllis Doyle (Anniversary)</p>
+<p>10.00 am: Margaret &amp; Aidan O’Reilly (Anniversary)</p>
+<p>Michael &amp; Peggy Cullinane (Anniversary)</p>
+<p>Joan &amp; Tom Foskin (Anniversary)</p>
+<p>12 Noon: Michael, Mary &amp; Catherine Hearne (Anniv.) &amp;</p>
+<p>Michael Jnr (Recently deceased)</p>
+<p>Walter Walsh (Anniversary)</p>
+<p>Deirdre Scanlon (Anniversary)</p>
+<p>St. Mary’s Church, Ballygunner</p>
+<p>6.00 pm:“Do this in memory” Mass – Newtown &amp;</p>
+<p>Gaelscoil</p>
+<p>Tony Cummins (Month’s Mind)</p>
+<p>Stuart Gormley (Anniversary)</p>
+<p>Rosemary O’Connor (Anniversary)</p>
+<p>Margaret Power (Anniversary)</p>
+<p>11.00 am:“Do this in memory” Mass – Newtown &amp;</p>
+<p>Gaelscoil</p>
+<p>Charles Murray (Anniversary)</p>
+<p>Patrick Dalton (Anniversary)</p>
+<p>Bertie Downes &amp; Gerry McCarthy (Anniv.)</p>
+<p>Davis Family (Remembrance)</p>
+<p>REMEMBERING IN OUR PRAYERS NEXT WEEKEND</p>
+<p>26/27 DECEMBER 2026</p>
+<p>St Joseph &amp; St Benildus Church, Newtown</p>
+<p>5.45 pm:</p>
+<p>10.00 am:</p>
+<p>12 Noon: Niall Larkin (Anniversary)</p>
+<p>Colm O’Connell &amp; deceased relations &amp;</p>
+<p>friends of the O’Connell &amp; Rose families</p>
+<p>(Remembrance)</p>
+<p>St. Mary’s Church, Ballygunner</p>
+<p>6.00 pm: No Mass</p>
+<p>11.00 am: Nicholas Kennedy (Anniversary)</p>
+<p>HAPPY HOLY CHRISTMAS from all of us at the Parish Shop.</p>
+<p>We thank all our loyal customers for your support</p>
+<p>throughout the past year and look forward to seeing you in</p>
+<p>the New Year! A special thanks to our wonderful volunteers</p>
+<p>who give so generously of their precious time: Frances Doyle,</p>
+<p>Máire Cadogan, Maria O’Connor, Ann Jones and Joanne</p>
+<p>Browne. We close at lunchtime Wednesday 23 December</p>
+<p>and reopen Monday 4 January 2027.</p>
+<p>CHAIR YOGA in St Benildus Parish Centre, from Monday 11</p>
+<p>Jan to 22 Feb at 11am and from Tuesday 12 Jan to 16 Feb at</p>
+<p>11.15 am. 6 weeks €50-Contact Eleanor at <a href="tel:+353877790542" style="color:#1d4ed8;font-weight:600;">087 7790542</a>.</p>
+<p>CARE FOR OUR COMMON HOME: The festive season can</p>
+<p>be a time of great waste. Please save any uneaten vegetables</p>
+<p>and potatoes, as they make a wonderful colcannon or bubble</p>
+<p>and squeak on St Stephen&#x27;s Day.</p>
+<p>Parish of St Joseph &amp; St Benildus &amp; St Mary</p>
+<p>SUNDAY 20 DECEMBER – 4TH SUNDAY OF ADVENT</p>
+<h3 class="b-head">CONTACTS</h3>
+<p>Fr Liam Power PP <a href="tel:+353872899843" style="color:#1d4ed8;font-weight:600;">087 289 9843</a></p>
+<p>Fr Bobby Power</p>
+<p><a href="tel:+35351348077" style="color:#1d4ed8;font-weight:600;">051 348 077</a></p>
+<h3 class="b-head">Parish Office</h3>
+<p>Sacristy/Shop</p>
+<p><a href="tel:+35351348077" style="color:#1d4ed8;font-weight:600;">051 348 077</a></p>
+<h4 class="b-sub">Email</h4>
+<p><a href="mailto:parishofficejbm@gmail.com" target="_blank" rel="noopener noreferrer">parishofficejbm@gmail.com</a></p>
+<p>PARISH OFFICE OPENING HOURS</p>
+<p>Monday to Friday - 9 am to 1 pm</p>
+<p>PARISH SHOP OPENING HOURS</p>
+<p>Monday to Friday 11 am – 2 pm</p>
+<p>PARISH WEBSITE: jbmparish.com</p>
+<p>NEWSLETTER EMAIL ITEMS</p>
+<h4 class="b-sub">Email</h4>
+<p><a href="mailto:jbmnews@gmail.com" target="_blank" rel="noopener noreferrer">jbmnews@gmail.com</a> by</p>
+<p>Wednesday each week at 12 pm</p>
+<p>BAPTISMS, WEDDINGS &amp;</p>
+<p>CERTIFICATE REQUESTS</p>
+<h4 class="b-sub">Email</h4>
+<p><a href="mailto:parishofficejbm@gmail.com" target="_blank" rel="noopener noreferrer">parishofficejbm@gmail.com</a></p>
+<p>FACEBOOK PAGE</p>
+<p>benildus/</p>
+<p>LIVE STREAMING OF MASSES</p>
+<p>St Joseph’s &amp; St Benildus’ Church</p>
+<p>joseph-and-st-benildus-waterford</p>
+<p>St. Mary’s Church</p>
+<p>marys-church-waterford</p>
+<p>MASS &amp; SERVICE TIMES</p>
+<p>St Joseph’s &amp; St Benildus’ Church</p>
+<p>Mass: Sunday</p>
+<p>5.45 pm Vigil (Saturday)</p>
+<p>10.00 am – Children’s Liturgy Mass</p>
+<p>12.00 noon</p>
+<p>Mass: Monday to Friday</p>
+<p>7.30 am &amp; 10.30 am</p>
+<p>Mass: Saturday</p>
+<p>10.30 am &amp; Novena Prayer</p>
+<p>Holydays of Obligation</p>
+<p>As announced</p>
+<h3 class="b-head">Confessions</h3>
+<p>Saturday after 10.30 am Mass</p>
+<p>St Mary’s Church, Ballygunner</p>
+<p>Mass: Sunday</p>
+<p>6.00 pm Vigil (Saturday)</p>
+<p>11.00 am</p>
+<p>Holydays of Obligation</p>
+<p>As announced</p>
+<p>BOOKING</p>
+<p>MASS</p>
+<p>INTENTIONS:</p>
+<p>Requests must be made through the</p>
+<h3 class="b-head">Parish office</h3>
+<p>in person, by phone or</p>
+<p>email. Please include your name and</p>
+<p>phone number.</p>
+<p>SAFEGUARDING representatives for our</p>
+<p>Parish are Michael Maher and Mary</p>
+<p>O’Sullivan. If you have a safeguarding</p>
+<p>concern, contact the Diocesan Designated</p>
+<p>Liaison Person, Mr Stephen Plunkett: 051</p>
+<p>874199/stephen.plunkett@waterfordlis</p>
+<p>LOOP INDUCTION SYSTEM: Hearing</p>
+<p>aid users at St Joseph’s &amp; St Benildus’</p>
+<p>Church: digital aids work automatically,</p>
+<p>while others should switch to for clear</p>
+<p>PA sound.</p>
+<p>EUCHARISTIC ADORATION: Resuming</p>
+<p>on Wednesday 13 January from 11 am to</p>
+<p>2 pm at St Joseph &amp; St Benildus Church.</p>
+<p>NIGHT PRAYER OF THE CHURCH</p>
+<p>Monday, Wednesday, and Friday at 8 pm.</p>
+<p>Zoom login: 943 588 4859</p>
+<h3 class="b-head">CHURCH COLLECTION</h3>
+<p>12/13 December: € 2,019</p>
+<p>ADVENT REFLECTIONS ONLINE: Our final</p>
+<p>week of daily reflections continues online.</p>
+<p>Watch them on our website (jbmparish.com),</p>
+<p>Facebook</p>
+<p>(facebook.com/josephandbenildus/)</p>
+<p>&amp;</p>
+<p>YouTube (@jbmparishwaterford).</p>
+<p>CHRISTMAS EVE CAROLS &amp; MASS, 24</p>
+<p>DECEMBER: Join us at 7.30 pm in both of our</p>
+<p>churches, ahead of the 8 pm Mass. At St Mary&#x27;s</p>
+<p>Church, we will light the candles on the</p>
+<p>Advent wreath and enjoy short reflections</p>
+<p>and carol singing, so please come early. At St</p>
+<p>Joseph &amp; St Benildus Church, there will be</p>
+<p>carol singing. All welcome.</p>
+<p>ST STEPHEN&#x27;S DAY SWIM, SATURDAY 26</p>
+<p>DECEMBER: Join us at 12 noon at the slipway</p>
+<p>on the Strand, Dunmore East, for our annual</p>
+<p>swim in aid of our partner parish in Ishiara.</p>
+<p>Sponsorship cards are available in the church.</p>
+<p>Please support this festive and very worthy</p>
+<p>cause.</p>
+<p>WEEKLY ENVELOPES FOR 2027: If you</p>
+<p>haven’t already received your box of weekly</p>
+<p>envelopes, they are available outside the</p>
+<p>sacristy of St Joseph &amp; St Benildus Church.</p>
+<p>THE ROTA FOR ST. MARY’S READERS</p>
+<p>AND EUCHARISTIC MINISTERS is now</p>
+<p>available in the sacristy. Please check the</p>
+<p>schedule for your assigned dates for your</p>
+<p>service and arrange a swap if you cannot</p>
+<p>attend. Thank you.</p>
+<p>CHRISTMAS IN BENILDUS CONCERT,</p>
+<p>THIS MONDAY 21 DECEMBER: Join</p>
+<p>us at St Joseph &amp; St Benildus Church.</p>
+<p>Doors open at 7 pm with Christmas</p>
+<p>music on the organ, and the concert</p>
+<p>starts at 7.30 pm. Tickets are €20 from</p>
+<p>the Parish Office or Phyllis O&#x27;Shea on</p>
+<p><a href="tel:+353879293553" style="color:#1d4ed8;font-weight:600;">087 929 3553</a>. Meet three more of our</p>
+<p>performers: soprano Charlotte James</p>
+<p>from Belfast returns for her second</p>
+<p>year, singing Somewhere Over the</p>
+<p>Rainbow and Thank You for the Music.</p>
+<p>Vocalist Cilian Jacob brings a Frank</p>
+<p>Sinatra feel with Winter Wonderland</p>
+<p>and Sleigh Ride. Pianist Killian Browne,</p>
+<p>one of Ireland&#x27;s top jazz pianists,</p>
+<p>accompanies all the artists throughout</p>
+<p>the evening. Raffle tickets will be sold on</p>
+<p>the night: €5 for 1 strip, €10 for 3 strips</p>
+<p>or €20 for 8 strips. Meet all our</p>
+<p>performers</p>
+<p>at</p>
+<p>D0GI/-d6-c0D3mfjyyiv YY5h TCg/view.</p>
+<p>MERRY CHRISTMAS: Fr Liam, Fr Bobby and</p>
+<p>all in the parish of St Joseph, St Benildus &amp; St</p>
+<p>Mary wish you and your families a blessed</p>
+<p>and happy Christmas.</p>
+<p>NEXT SUNDAY’S READINGS: Gn 15:1-6;</p>
+<p>21:1-3; Ps 104:1-6.8-9; Heb 11:8.11-12.17-</p>
+<p>19; Lk 2:22-40</p>
+<hr>
+<header class="ocr-parish-masthead" id="ocr-parish-st-paul-s" data-parish-name="St. Paul&#x27;s"><h2 class="ocr-parish-name">St. Paul&#x27;s</h2></header>
+<p class="page-label">Page 7</p>
+<h3 class="b-head">ANNIVERSARIES</h3>
+<p>ST. PAUL’S</p>
+<p>ANGELA HAWKINS (MM)</p>
+<p>GEORGE DOUGLAS</p>
+<p>EDWARD O’LEARY</p>
+<p>JAMES PHELAN</p>
+<p>KATHLEEN &amp; TONY COMERFORD</p>
+<p>GERRY &amp; CLIVE NOBLETT</p>
+<p>KITTY CHESTER, BILLY BRIGGS</p>
+<p>EDDIE WALSH</p>
+<p>DENIS HAYES</p>
+<p>JACK, BRIDGET &amp; JOHN CORCORAN</p>
+<p>KATHLEEN CROKE</p>
+<p>PHIL NORTON</p>
+<p>NANCY BAILEY &amp; THE BAILEY &amp;</p>
+<p>GOUGH FAMILIES</p>
+<p>DAVE WARD</p>
+<p>MARY, WILLIAM, JOHN &amp; NIALL</p>
+<p>DOWER</p>
+<p>DAVID CULLEN</p>
+<p>BERNADETTE KEOHAN</p>
+<p>DONAL COONEY &amp; HIS WIFE BRIDIE</p>
+<p>MAURICE &amp; MARGARET CORCORAN</p>
+<p>MARY CORCORAN</p>
+<p>DANNY O’BRIEN</p>
+<p>SHARON O’BRIDN</p>
+<p>EVELYN &amp; MICHAEL LOHMUS</p>
+<p>JIMMY O’NEILL</p>
+<p>MICHAEL &amp; NELLIE BRAZIL</p>
+<p>MICHELLE O’DONOVAN</p>
+<p>ANGELA &amp; THOMAS CROKE</p>
+<p>&amp; deceased sons &amp; daughters</p>
+<p>ANNIE &amp; PATRICK HALLIGAN</p>
+<p>&amp; deceased sons &amp; daughters</p>
+<p>PHYLLIS, ALICE &amp; DAVEY HARNEY</p>
+<p>KATHLEEN &amp; TOMMY DWYER</p>
+<p>MR &amp; MRS O’CONNOR</p>
+<p>MARGARET KELLY</p>
+<p>KELLY COLLINS</p>
+<p>JOE FITZGERALD</p>
+<p>MICHAEL &amp; SHEILA McCLOSKEY</p>
+<p>MARGARET KELLY</p>
+<p>RICHARD TUBBRITT</p>
+<p>JOSIE COLLINS</p>
+<p>BERNARD, BRIDGET, PATTI &amp;</p>
+<p>MARGARET BRANNIGAN</p>
+<p>May they Rest in Peace</p>
+<p>PARISH INFORMATION</p>
+<p>Fr. Pat Fitzgerald, Parochial House 372257</p>
+<p>Sr.de Lourdes Breen <a href="tel:+3535841359" style="color:#1d4ed8;font-weight:600;">058 41359</a></p>
+<h3 class="b-head">Parish Office</h3>
+<p>Parish Centre</p>
+<p>Parish Secretary Maura Cooney 357730</p>
+<p>Open: Monday, Tuesday, Wednesday, Thursday,</p>
+<p>Friday 9.15 am to 12.45 pm. and Tuesday 2 to 3pm</p>
+<h4 class="b-sub">E-mail</h4>
+<p><a href="mailto:stpaulschurchwt@gmail.com" target="_blank" rel="noopener noreferrer">stpaulschurchwt@gmail.com</a></p>
+<h4 class="b-sub">Web</h4>
+<p><a href="https://www.stpaulsandbutlerstown.ie" target="_blank" rel="noopener noreferrer">www.stpaulsandbutlerstown.ie</a></p>
+<h4 class="b-sub">Facebook</h4>
+<p>St Pauls Church Lisduggan.</p>
+<p>Butlerstown Parish Facebook</p>
+<p>A PRAYER FOR CHRISTMAS</p>
+<p>God of all loving,</p>
+<p>bless all our encounters this Christmas.</p>
+<p>Help us to be both kind and joyful,</p>
+<p>so that all whom we meet</p>
+<p>will be the better for it.</p>
+<p>Inspire us to know when a word of</p>
+<p>witness will lift the celebration</p>
+<p>and enable family and friends to</p>
+<p>get to the heart of it all.</p>
+<p>LIVE STREAMING Mass and other services (including</p>
+<p>weddings and funeral masses) are live streamed from our</p>
+<p>churches on <a href="https://www.mcn.live/Camera/st-paul-s" target="_blank" rel="noopener noreferrer">https://www.mcn.live/Camera/st-paul-s</a></p>
+<p>and <a href="https://www.mcn.live/Camera/buttlerstown" target="_blank" rel="noopener noreferrer">https://www.mcn.live/Camera/buttlerstown</a></p>
+<p>and <a href="https://www.stpaulsandbutlerstown.ie" target="_blank" rel="noopener noreferrer">www.stpaulsandbutlerstown.ie</a>. so that the parish can</p>
+<p>extend its reach to those who cannot visit the church.</p>
+<p>This may mean that your image will be broadcast on those</p>
+<p>websites, in particular, if you are on or near the sanctuary</p>
+<p>or sit in the first three rows of the middle aisle. If you do</p>
+<p>not wish your image to be captured in this way, please sit</p>
+<p>in another area of the church. if you have concerns,</p>
+<p>please contact us.</p>
+<p>BUTLERSTOWN ANNIVERSARIES</p>
+<p>DAVEY O’BRIEN</p>
+<p>KAY, JACK &amp; DAMIEN RICHARDS</p>
+<p>ALICE DOODY</p>
+<p>MONICA CORCORAN</p>
+<p>MARGARET O’BRIE &amp; JOHN O’BRIEN</p>
+<p>May they Rest in Peace</p>
+<p>20th of DECEMBR 2026—FOURT SUNDAY OF ADVENT</p>
+<p>St Paul’s Parish is in St. Otteran’s Pastoral Area with the parishes of</p>
+<p>Ballybricken, Holy Family, St. Saviour’s, Butlerstown, Dunhill &amp; Fenor, Tramore &amp; Carbally.’</p>
+<p>PATIENT PEOPLE</p>
+<p>Advent is like a waiting room for those who take time</p>
+<p>to make an appointment with the Spirit of Christmas,</p>
+<p>the real one, that is, not the fake that’s everywhere</p>
+<p>available, twenty-four seven and in jingling tills rejoices;</p>
+<p>the one you plug in and it squawks ‘Merry Christmas’</p>
+<p>in battery-operated voices;</p>
+<p>the one whose lights get brighter and brasher with every year</p>
+<p>that goes by, as they try to outdo each other: they’ll never</p>
+<p>outshine that star in the sky.</p>
+<p>Those who have made an appointment with the true spirit of</p>
+<p>Christmas know that waiting rooms are unpopular places</p>
+<p>in today’s world of get-up-and-go.</p>
+<p>What can you do in a waiting room but wait and wait…. Till the</p>
+<p>time is right and the door to Christmas swings open and patient</p>
+<p>people gain insight to the Christian meaning of Christmas which</p>
+<p>sings out in true festive voice,</p>
+<p>‘Come! Your waiting is over!</p>
+<p>Emmanuel! God with us!</p>
+<p>Rejoice!’</p>
+<p>Reflections for Advent In Film &amp; Visual Presentations</p>
+<p>‘Preparing for the God who comes close to us’</p>
+<p>In St. Paul’s Parish Centre at 5.00 p.m. each Monday of Advent.</p>
+<p>All are Welcome to attend.</p>
+<p>St Paul&#x27;s (Butlerstown)</p>
+<hr>
+<p class="page-label">Page 8</p>
+<p>PARISHES OF ST PAUL’S &amp;</p>
+<p>BUTLERSTOWN LIVE STREAMING AND</p>
+<p>RADIO BROADCAST</p>
+<p>LIVE STREAMING FROM ST. PAUL’S</p>
+<p>LIVE STREAMING FROM BUTLERSTOWN</p>
+<p>You can also read our latest Newsletter at</p>
+<p>the above links.</p>
+<p>RADIO: Mass from St. Paul’s Church on</p>
+<p>the Radio at 107.9FM</p>
+<p>CHURCH OPENING FOR PRIVATE PRAYER</p>
+<p>St Paul’s Church weekdays 11am-1pm</p>
+<p>Butlerstown Church daily 12 to 4.00pm</p>
+<p>CHECK IT OUT For updates on events/series</p>
+<p>in the Diocese of Waterford &amp; Lismore</p>
+<p>to the web address below for the current</p>
+<p>issue of Check it out!</p>
+<p>LAST WEEK’S COLLECTION</p>
+<p>ST. PAUL’S CHURCH €1,663</p>
+<p>DONATIONS If you wish to make a</p>
+<p>donation to Parishes of St. Paul’s &amp;</p>
+<p>Butlerstown please click the</p>
+<p>Donate Button on our website.</p>
+<p>VISIT OUR WEBSITE</p>
+<p>To read our Newsletter and for all Parish</p>
+<p>News and Information</p>
+<p>PARISHES OF ST. PAUL’S &amp; BUTLERSTOWN</p>
+<p>CHRISTMAS SCHEDULE 2026</p>
+<p>DECEMBER 24th Confessions from 11.00 a.m.</p>
+<p>to 1.00 p.m. in St. Paul’s</p>
+<p>DECEMBER 24TH CHRISTMAS CAROLS</p>
+<p>6.30 p.m. Butlerstown</p>
+<p>7.30 p.m. St. Paul’s</p>
+<p>FIRST MASS OF CHRISTMAS</p>
+<p>7.00 p.m. Butlerstown</p>
+<p>8.00 p.m. St. Paul’s</p>
+<p>CHRISTMAS DAY MASSES</p>
+<p>8.30 a.m. St. Paul’s</p>
+<p>10.00 a.m. Butlerstown</p>
+<p>11.30am. St. Paul’s (Toy Mass – bring 1 huggy</p>
+<p>toy only!)</p>
+<p>DECEMBER 26TH</p>
+<p>10.30 a.m. Mass in St. Paul’s</p>
+<p>12.00 Noon Mass in Butlerstown</p>
+<p>DECEMBER 27TH Normal Weekend Schedule.</p>
+<p>FEAST OF THE EPIPHANY WEDNESDAY</p>
+<p>6th of January 2027</p>
+<p>10.00 a.m. Mass in Butlerstown</p>
+<p>11.30 a.m Mass in St. Paul’s</p>
+<p>CHRISTMAS DELIVERY THANK YOU</p>
+<p>Sincere thanks to all who helped with our</p>
+<p>deliveries throughout the year. We really</p>
+<p>appreciate your generous giving of your time</p>
+<p>MEMORIAL CHRISTMAS TREE BOWS</p>
+<p>are on sale after Masses in St Paul’s Church.</p>
+<p>Donations Accepted for each Bow. Funds</p>
+<p>Raised for the Senior Citizens Christmas Tea</p>
+<p>Party &amp; St. Paul’s Scout Group.</p>
+<p>CHRISTMAS DAY DINNER 2026FOR PEOPLE</p>
+<p>IN NEED This event has been in existence for</p>
+<p>over 80 years. It is held in St. Josephs School</p>
+<p>on The Mall from 12.30 to 14.00. The dinner</p>
+<p>is completely free of charge to anyone who</p>
+<p>would like to attend.</p>
+<p>FOURTH SUNDAY OF ADVENT</p>
+<p>The fourth and final candle to complete the</p>
+<p>Advent Wreath is the one we light to honour</p>
+<p>Jesus’ Mother. As a birth comes closer, so do</p>
+<p>we focus more and more on the mother.</p>
+<p>Mary made herself a total gift of herself to</p>
+<p>God. She trusted that the good would be</p>
+<p>achieved through what was promised and so</p>
+<p>was open to all possibilities – she gave up</p>
+<p>control for her life, to let God define her life</p>
+<p>for her!</p>
+<p>We have many duties and responsibilities in</p>
+<p>the lives that we lead, to ourselves, to others</p>
+<p>and to God. The world would be in a sorry</p>
+<p>state, if everyone did what they wanted,</p>
+<p>irrespective of anything else. If we do accept</p>
+<p>Mary’s approach, we may not find happiness</p>
+<p>and fulfilment in the eyes of the world, but</p>
+<p>we will certainly find it in the eyes of God</p>
+<p>and this is something that deep down we will</p>
+<p>recognise in ourselves already. The greatest</p>
+<p>grace in life is when what we have to do is</p>
+<p>what we want to do!</p>
+<p>Sometimes we find people saying that the</p>
+<p>loneliest time they have is at Christmas, they</p>
+<p>are really saying am feeling lonely on that</p>
+<p>day. It is caused mainly by two things:</p>
+<p>absence and emptiness. Let us spare a</p>
+<p>thought, a prayer, and maybe a visit for</p>
+<p>someone who will be on their own – and if</p>
+<p>while spending Christmas in the midst of</p>
+<p>others, we still feel lonely, let’s not worry.</p>
+<p>Our hearts are always seeking something</p>
+<p>more, or rather Someone else: in every</p>
+<p>human heart there is an empty chamber,</p>
+<p>waiting for a guest – the Guest who is God!</p>
+<p>Fr Michael, Diocese of Westminster</p>
+<p>WE REMEMBER AND WE CELEBRATE</p>
+<p>The shopping is done, all the presents are</p>
+<p>bought and wrapped, the house is clean and the</p>
+<p>tree with all its decoration is shining brightly.</p>
+<p>So what has all this hectic busyness been about?</p>
+<p>When we have a birthday in our own family,</p>
+<p>what do we do?</p>
+<p>We gather around the person whose birthday it</p>
+<p>is and as a family, then we do two things.</p>
+<p>We remember and we celebrate.</p>
+<p>We remember the date the person was born.</p>
+<p>We look back and remember the day they came</p>
+<p>into our family. Then we celebrate with them.</p>
+<p>We give thanks and celebrate the difference</p>
+<p>they have made and continue to make to our</p>
+<p>family.</p>
+<p>This is exactly what we do on Christmas Day;</p>
+<p>we remember and we celebrate.</p>
+<p>We recall and tell the story of how and when</p>
+<p>Jesus was born. We tell the story of Mary and</p>
+<p>Joseph being turned away from the inn, we</p>
+<p>remember that the angels appeared with good</p>
+<p>news and we remember how shepherds and the</p>
+<p>kings visited the stable.</p>
+<p>Then we celebrate the difference Jesus has</p>
+<p>made not only to the world,</p>
+<p>but to our personal lives.</p>
+<p>This Christmas, while all the celebrations and</p>
+<p>festivities are taking place, let’s stop,</p>
+<p>take some time and ask ourselves,</p>
+<p>What am I remembering?</p>
+<p>What am I celebrating?</p>
+<p>May the Light of Christ bless our world and fill</p>
+<p>all our homes and families, this Christmas Day</p>
+<p>and always. Amen. Michael Moore OMI</p>
+<p>May the Prince of Peace find you wherever</p>
+<p>life has placed you this Christmas.</p>
+<hr>
+<header class="ocr-parish-masthead" id="ocr-parish-tramore-carbally" data-parish-name="Tramore &amp; Carbally"><h2 class="ocr-parish-name">Tramore &amp; Carbally</h2><p class="ocr-parish-date">20/12/2026</p></header>
+<p class="page-label">Page 9</p>
+<h3 class="b-head">Tramore &amp; Carbally Parish Newslink</h3>
+<p>Sunday 20th December 2026</p>
+<h4 class="b-sub">4th Sunday of Advent</h4>
+<p>Christmas Arrangements 2026</p>
+<p>Holy Cross Church, Tramore &amp; Our Lady&#x27;s Church Carbally</p>
+<p>Sunday 20th December:</p>
+<p>Carbally: Mass of Reconciliation at 11am.</p>
+<p>Thursday 24th December: Christmas Eve</p>
+<p>Tramore: 10.00am &amp; Christmas Vigil 7.30pm</p>
+<p>Carbally: Vigil 7.30pm</p>
+<p>Friday 25th December: Christmas Day</p>
+<p>Tramore: Mass at 8.30am &amp; 11am</p>
+<p>Saturday 26th St Stephen&#x27;s Day</p>
+<p>Tramore: Mass 10am &amp; 7.30pm Vigil Feast of the Holy Family</p>
+<p>Sunday 27th Feast of the Holy Family</p>
+<p>Tramore: Mass 8.30am &amp; 11.00am</p>
+<p>Sacred Heart Church Dunhill &amp; Church of the Immaculate Conception Fenor</p>
+<p>Sunday 20th December:</p>
+<p>Dunhill: Mass of Reconciliation at 9.30am.</p>
+<p>Thursday 24th December: Christmas Eve</p>
+<p>Fenor Mass: 7.30pm Vigil</p>
+<p>Friday 25th December: Christmas Day</p>
+<p>Dunhill: Mass at 10.00am</p>
+<p>Saturday 26th St Stephens Day</p>
+<p>Fenor: 6pm Vigil (Feast of the Holy Family)</p>
+<p>COVID-19</p>
+<p>It is recommended that all Parishioners continue to sanitize their hands on entry and exit from the church</p>
+<p>Priest on Duty: <a href="tel:+353866004384" style="color:#1d4ed8;font-weight:600;">086-6004384</a></p>
+<p>Christmas Greetings</p>
+<p>Parishioners and Friends,</p>
+<p>At this time of the year, I always look forward to rewatching the 1951 film Scrooge, starring Alaistair Sim in the title role.</p>
+<p>It is my favourite film version of Charles Dickens&#x27; A Christmas Carol.</p>
+<p>Sim brilliantly plays the mean, cold, and unscrupulous banker who dismisses everything and everyone as a &quot;Humbug!</p>
+<p>Even more moving, however, is his portrayal of the reawakened Ebenezer - who, on Christmas morning after being visited by three ghosts, wakes to find he has been given a second chance to reconcile with his family, to show kindness to his assistant Bob Cratchit, and to become a more compassionate, principled man, especially toward those most in need, particularly Tiny Tim.</p>
+<p>Sim&#x27;s believable, unrestrained joy and empathy heartens me every time I watch his performance.</p>
+<p>Christmas is a time of reawakening - a season when we awaken once more to the gift of the infant Christ, and to our responsibility to serve Him in how we treat our families, our neighbours, and friends here in Tramore &amp; Carbally, Dunhill &amp; Fenor, and the wider world in which we live.</p>
+<p>More and more, like the transformed Mr. Scrooge, we are called to live every day as if it were Christmas: consciously loving and serving others, knowing that Christ is present in each person we meet.</p>
+<p>Now more than ever, our troubled world needs to rediscover the presence, message, and power of Christ, who alone can bring the peace, hope, and love that our society and global family need so desperately.</p>
+<p>As we gather in joy around our beautiful cribs, we hold in our prayers all places scarred by war, violence, poverty, and displacement, asking the Prince of Peace to bring healing to broken nations and comfort to every suffering heart, near and far.</p>
+<p>I pray that this sacred and moving season will bring you and your family&#x27;s renewal, peace, and joy, and usher in a new dawn of hope for our world.</p>
+<p>It is my privilege on behalf of Fr. Tedeusz, Fr. Issac, Deacon Brian, and our Parish Pastoral Councils to extend our gratitude to all who make life in our parishes vibrant and faithful.</p>
+<p>We are blessed with many people who share their time, talent, and gifts to make our parishes the wonderful places that they are.</p>
+<p>Many take an interest in all that is celebrated and organised, and they support us in our endeavours.</p>
+<p>We are thankful for people&#x27;s involvement and support.</p>
+<p>Everything done and given makes a difference.</p>
+<p>We thank our Sacristans, Readers, Eucharistic Ministers; Choirs, Cantors, Organists and Musicians; Church Carers, Collectors, Counters; Secretaries, Finance &amp; Building Committees, Child Protection Officers; Baptismal Teams, Prayer Groups, Parish Faith Representatives, Alpha Team, JPII Students, Cemetery/Church Grounds keepers, and those involved in Crib design, preparation, and decoration.</p>
+<p>To them and to all who help in our Parish, we say a big &quot;Thank You.</p>
+<p>Thank you for all you do throughout the year to keep the spirit of Christ alive in our parish community.</p>
+<p>Wishing you a truly blessed and peaceful Christmas and a New Year filled with Hope.</p>
+<p>Fr Richard.</p></div>
+    <p class="note-box">Made automatically from the newsletter PDF. Irish (Gaeilge) and English preserved as printed. Check mass times and names against the original PDF.</p>
+  </div>
+  <script>
+    (function () {
+      try {
+        if (new URLSearchParams(window.location.search).get('embed') === '1') {
+          document.body.classList.add('embed-mode');
+        }
+      } catch (e) {}
+    })();
+    (function () {
+      var KEY = 'ph_ocr_scale';
+      var percents = [75, 85, 100, 115, 130, 150, 175, 200];
+      var root = document.getElementById('ocr-text');
+      var label = document.getElementById('ocr-zoom-pct');
+      if (!root) return;
+      function apply(pct) {
+        root.style.setProperty('--ocr-scale', String(pct / 100));
+        if (label) label.textContent = pct + '%';
+        try { localStorage.setItem(KEY, String(pct)); } catch (e) {}
+      }
+      var saved = 100;
+      try {
+        var raw = localStorage.getItem(KEY);
+        if (raw) {
+          var n = parseFloat(raw);
+          if (n > 0 && n < 3) saved = Math.round(n * 100);
+          else if (n >= 50 && n <= 250) saved = Math.round(n);
+        }
+      } catch (e) {}
+      if (percents.indexOf(saved) < 0) {
+        saved = percents.reduce(function (best, p) {
+          return Math.abs(p - saved) < Math.abs(best - saved) ? p : best;
+        }, 100);
+      }
+      apply(saved);
+      document.querySelectorAll('[data-ocr-zoom]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var dir = parseInt(btn.getAttribute('data-ocr-zoom'), 10) || 0;
+          var idx = percents.indexOf(saved);
+          if (idx < 0) idx = percents.indexOf(100);
+          idx = Math.max(0, Math.min(percents.length - 1, idx + dir));
+          saved = percents[idx];
+          apply(saved);
+        });
+      });
+    })();
+    (function () {
+      const ocrRoot = document.getElementById('ocr-text');
+      const ocrSearch = document.getElementById('ocr-search');
+      const clearSearch = document.getElementById('clear-search');
+      const matchCount = document.getElementById('ocr-match-count');
+      const prevMatchBtn = document.getElementById('ocr-prev');
+      const nextMatchBtn = document.getElementById('ocr-next');
+      if (!ocrRoot || !ocrSearch) return;
+      const originalHtml = ocrRoot.innerHTML;
+      let ocrMatches = [];
+      let currentMatchIndex = -1;
+      function escapeRegExp(text) {
+        return text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      }
+      function scrollToMatch(idx) {
+        if (!ocrMatches.length || idx < 0 || idx >= ocrMatches.length) return;
+        ocrMatches.forEach((mark) => mark.classList.remove('search-active'));
+        ocrMatches[idx].classList.add('search-active');
+        ocrMatches[idx].scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+      function updateMatchUi() {
+        const total = ocrMatches.length;
+        if (!total) {
+          matchCount.textContent = '0 matches';
+          prevMatchBtn.disabled = true;
+          nextMatchBtn.disabled = true;
+          return;
+        }
+        matchCount.textContent = `${currentMatchIndex + 1} of ${total} matches`;
+        prevMatchBtn.disabled = false;
+        nextMatchBtn.disabled = false;
+      }
+      function applySearch(query) {
+        ocrRoot.innerHTML = originalHtml;
+        ocrMatches = [];
+        currentMatchIndex = -1;
+        if (!query) {
+          clearSearch.hidden = true;
+          updateMatchUi();
+          return;
+        }
+        clearSearch.hidden = false;
+        const regex = new RegExp(escapeRegExp(query), 'gi');
+        const walker = document.createTreeWalker(ocrRoot, NodeFilter.SHOW_TEXT, null);
+        const nodes = [];
+        while (walker.nextNode()) {
+          const node = walker.currentNode;
+          if (node.parentElement && node.parentElement.tagName !== 'MARK' && node.nodeValue.trim()) nodes.push(node);
+        }
+        nodes.forEach((node) => {
+          const text = node.nodeValue;
+          regex.lastIndex = 0;
+          if (!regex.test(text)) return;
+          regex.lastIndex = 0;
+          const fragment = document.createDocumentFragment();
+          let lastIndex = 0;
+          let match;
+          while ((match = regex.exec(text)) !== null) {
+            if (match.index > lastIndex) fragment.appendChild(document.createTextNode(text.slice(lastIndex, match.index)));
+            const mark = document.createElement('mark');
+            mark.textContent = match[0];
+            fragment.appendChild(mark);
+            ocrMatches.push(mark);
+            lastIndex = match.index + match[0].length;
+          }
+          if (lastIndex < text.length) fragment.appendChild(document.createTextNode(text.slice(lastIndex)));
+          node.parentNode.replaceChild(fragment, node);
+        });
+        ocrRoot.querySelectorAll('details.parish-block').forEach((details) => {
+          details.open = Boolean(details.querySelector('mark'));
+        });
+        if (ocrMatches.length) {
+          currentMatchIndex = 0;
+          scrollToMatch(currentMatchIndex);
+        }
+        updateMatchUi();
+      }
+      ocrSearch.addEventListener('input', (e) => applySearch(e.target.value.trim()));
+      clearSearch.addEventListener('click', () => { ocrSearch.value = ''; applySearch(''); ocrSearch.focus(); });
+      prevMatchBtn.addEventListener('click', () => {
+        if (!ocrMatches.length) return;
+        currentMatchIndex = (currentMatchIndex - 1 + ocrMatches.length) % ocrMatches.length;
+        updateMatchUi();
+        scrollToMatch(currentMatchIndex);
+      });
+      nextMatchBtn.addEventListener('click', () => {
+        if (!ocrMatches.length) return;
+        currentMatchIndex = (currentMatchIndex + 1) % ocrMatches.length;
+        updateMatchUi();
+        scrollToMatch(currentMatchIndex);
+      });
+      ocrSearch.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' && ocrMatches.length) {
+          e.preventDefault();
+          currentMatchIndex = (currentMatchIndex + 1) % ocrMatches.length;
+          updateMatchUi();
+          scrollToMatch(currentMatchIndex);
+        }
+      });
+    })();
+    
+    (function () {
+      function syncOcrSearchSticky() {
+        var chrome = document.querySelector('.ocr-sticky-chrome');
+        var input = document.getElementById('ocr-search');
+        if (!chrome || !input) return;
+        var active = Boolean((input.value || '').trim());
+        chrome.classList.toggle('is-searching', active);
+        document.documentElement.classList.toggle('is-ocr-searching', active);
+      }
+      document.addEventListener('input', function (event) {
+        if (event.target && event.target.id === 'ocr-search') syncOcrSearchSticky();
+      }, true);
+      document.addEventListener('click', function (event) {
+        if (event.target && event.target.id === 'clear-search') {
+          window.setTimeout(syncOcrSearchSticky, 0);
+        }
+      }, true);
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', syncOcrSearchSticky);
+      } else {
+        syncOcrSearchSticky();
+      }
+    })();
+    
+    
+    (function () {
+      function boot() {
+        var btn = document.getElementById('scroll-top-btn');
+        if (!btn) {
+          if (!document.body) return;
+          btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'scroll-top-btn';
+          btn.id = 'scroll-top-btn';
+          btn.setAttribute('aria-label', 'Back to top');
+          btn.textContent = '↑';
+          document.body.appendChild(btn);
+        }
+        function innerBoxes() {
+          return Array.prototype.slice.call(
+            document.querySelectorAll('.pdf-inpage-pages, #ocr-panel')
+          );
+        }
+        function maxInnerScroll() {
+          return innerBoxes().reduce(function (max, el) {
+            return Math.max(max, el.scrollTop || 0);
+          }, 0);
+        }
+        function shown() {
+          var y = window.scrollY || document.documentElement.scrollTop || 0;
+          btn.classList.toggle('is-visible', y > 80 || maxInnerScroll() > 16);
+        }
+        function shownSoon() {
+          shown();
+          if (window.requestAnimationFrame) window.requestAnimationFrame(shown);
+          else window.setTimeout(shown, 16);
+        }
+        function bindBox(el) {
+          if (!el || el.getAttribute('data-pp-scroll-top') === '1') return;
+          el.setAttribute('data-pp-scroll-top', '1');
+          el.addEventListener('scroll', shownSoon, { passive: true });
+        }
+        function bindBoxes() {
+          innerBoxes().forEach(bindBox);
+          shown();
+        }
+        window.parishPressBindScrollTopBoxes = bindBoxes;
+        if (btn.getAttribute('data-pp-bound') !== 'inner-2') {
+          btn.setAttribute('data-pp-bound', 'inner-2');
+          var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          window.addEventListener('scroll', shownSoon, { passive: true });
+          document.addEventListener('scroll', shownSoon, { capture: true, passive: true });
+          document.addEventListener('wheel', shownSoon, { capture: true, passive: true });
+          document.addEventListener('touchmove', shownSoon, { capture: true, passive: true });
+          if (window.MutationObserver && document.body) {
+            new MutationObserver(bindBoxes).observe(document.body, { childList: true, subtree: true });
+          }
+          btn.addEventListener('click', function () {
+            var behavior = reduce ? 'auto' : 'smooth';
+            window.scrollTo({ top: 0, behavior: behavior });
+            innerBoxes().forEach(function (el) {
+              el.scrollTop = 0;
+              if (el.scrollTo) el.scrollTo({ top: 0, behavior: behavior });
+            });
+            window.setTimeout(shown, reduce ? 0 : 400);
+          });
+        }
+        bindBoxes();
+      }
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', boot);
+      } else {
+        boot();
+      }
+    })();
+    
+  </script>
+  <button type="button" class="scroll-top-btn" id="scroll-top-btn" aria-label="Back to top">↑</button>
+</body>
+</html>

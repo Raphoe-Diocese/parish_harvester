@@ -227,9 +227,15 @@
       color: #fff;
       flex: 0 0 auto;
     }
-    .pdf-inpage-backup { display: flex; gap: 8px; flex-wrap: wrap; }
-    .pdf-inpage-backup a { color: #fff; font-weight: 700; font-size: 0.85rem; }
-    .pdf-inpage-status { padding: 10px 12px; background: #1f3d3c; color: #d8f0ee; font-size: 0.9rem; }
+    /* Open PDF (left) / Download (right) buttons; same rules as the
+       pp-pdf-toolbar-style block that pdf-inpage-viewer.js injects. */
+    .pdf-inpage-toolbar .pdf-inpage-backup{display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:8px;width:100%}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-width:44px;min-height:44px;padding:8px 18px;background:#166678;color:#fff;border:2px solid #fff;border-radius:8px;font-weight:700;font-size:1rem;line-height:1.2;text-decoration:none;white-space:nowrap;cursor:pointer}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab:hover,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download:hover{background:#fff;color:#166678}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab:focus-visible,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download:focus-visible{outline:3px solid #ffd89a;outline-offset:2px}
+    .pdf-inpage-status { padding: 10px 12px; background: #166678; color: #fff; font-size: 0.9rem; }
+    html body .pdf-inpage-viewer .pdf-inpage-status{background:#166678;color:#fff;border-top:1px solid rgba(255,255,255,.2)}
+    html body .pdf-inpage-viewer .pdf-inpage-status.is-error{background:#ffd89a;color:#3b1f00;border-top-color:#8a5a00}
     .pdf-inpage-pages {
       box-sizing: border-box;
       flex: 0 0 auto;
@@ -988,7 +994,7 @@
   <div class="page">
     
     <header class="header has-hero" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Cathedral_of_St._Mary_and_St._Anne%2C_Cork.jpg/1280px-Cathedral_of_St._Mary_and_St._Anne%2C_Cork.jpg');background-position:center 35%;">
-      <a class="back-link" href="../../dioceses/cork_and_ross/index.html" target="_blank" rel="noopener noreferrer">← Back to Cork and Ross newsletters</a>
+      <a class="back-link" href="../../dioceses/cork_and_ross/index.html">← Back to Cork and Ross newsletters</a>
       <p class="diocese-label">CORK AND ROSS</p>
       <h1>Blackrock Parish Bulletin</h1>
       <p class="hero-text">Mass times, notices and parish news from Blackrock.</p>
@@ -1080,30 +1086,33 @@
 <p>There are 2 Defibrillators located in the Parish,</p>
 <p>one in the village &amp; one outside Murphy’s Circle K Petrol</p>
 <p>Station. The code to operate both is 2017</p>
-<p>BLACKROCK ST VINCENT DE PAUL</p>
-<p>Fr. Michael has generously offered the poor box</p>
-<p>near the exit as a collection point for SVP.</p>
-<p>If you wish to contribute any time, it would be appreciated.</p>
 <p>Kieran O’Mahony OSA</p>
-<p>1754</p>
-<p>A brief introduction on Sunday&#x27;s readings</p>
-<p>The Papers</p>
+<p>1761</p>
+<p>A brief introduction on Sunday&#x27;s readings -</p>
 <p>BLACKROCK ST VINCENT DE PAUL</p>
-<p>Church Gate collection will take place on</p>
-<p>Week ending 13th December</p>
-<p>Your support as always is greatly appreciated.</p>
-<p>THERE WILL BE ONLY 1 COLLECTION ON THE SVP WEEKEND</p>
-<p>13/12/2026</p>
-<p>3rd Sunday of Advent</p>
+<p>This month&#x27;s Christmas collection came to €9589</p>
+<p>Many thanks for your generous support in these</p>
+<p>difficult times.</p>
+<p>Baptisms</p>
+<p>Darragh James Corbett.</p>
+<p>Zoe Rita Hayes.</p>
+<p>Welcome to the Christian Family.</p>
+<p>Deceased</p>
+<p>Dave O’Brien, Watergrasshill &amp; Blackrock</p>
+<h3 class="b-head">Rest in Peace</h3>
+<p>The Papers</p>
+<p>20/12/2026</p>
+<p>4th Sunday of Advent</p>
 <p>Gentle reminder!</p>
 <p>For those attending with young children,</p>
 <p>if required, there is a Family Room available at</p>
 <p>the top left inside the church. Thanks.</p>
 <p>Reflections</p>
-<p>SO JOHN ATTRACTS ALL</p>
-<p>OF THIS ATTENTION</p>
-<p>JUST TO GIVE</p>
-<p>IT AWAY?</p>
+<p>HEY - WHAT IF MARY</p>
+<p>HAD SAID&#x27;YOU KNOW,</p>
+<p>THIS IS NOT A GOOD</p>
+<p>TIME</p>
+<p>FOR</p>
 <p>Christian Meditation Group – A group of people from our Family</p>
 <p>of Parishes continue to meet on each Friday morning at 10.15am</p>
 <p>in the Parish Centre. After a short introduction there is 20 minutes</p>
@@ -1139,177 +1148,178 @@
 <p>To witness to God’s grace,</p>
 <p>A people he has made his own,</p>
 <p>A royal priestly race.</p>
-<p>Refrain: Rejoice! Rejoice! O Israel,</p>
-<p>To you shall come Emmanuel.</p>
-<p>First Reading</p>
-<p>(Isaiah 61:1–2, 10–11).</p>
-<p>The prophet announces good news to the oppressed, healing</p>
-<p>for the brokenhearted, and freedom for captives. It establishes</p>
-<p>that Christian joy is rooted in God&#x27;s restorative justice rather than</p>
-<p>ignoring hardship.</p>
-<p>Responsorial Psalm</p>
-<p>(Luke 1:46–54).</p>
-<p>Instead of a traditional psalm, the liturgy often uses Mary’s</p>
-<p>Magnificat. Her song celebrates God lifting up the lowly and</p>
-<p>fulfilling ancient promises.</p>
-<p>Second Reading</p>
-<p>(1 Thessalonians 5:16–24).</p>
-<p>St. Paul urges believers to &quot;rejoice always, pray without ceasing,</p>
-<p>[and] give thanks in all circumstances&quot;. He reminds the community</p>
-<p>that sustained joy comes from trusting in God’s faithfulness.</p>
+<p>First reading</p>
+<p>2 Samuel 7:1-5, 8-11, 16</p>
+<p>This important reading makes its point with wittily. King David</p>
+<p>wanted to build God a house, meaning a temple; God refuses but</p>
+<p>promises instead to built him a house, meaning dynasty to which</p>
+<p>God will always be faithful. Remember we are told in Matthew, that</p>
+<p>Joseph was “of David’s house and line”. In today’s Gospel, Luke says</p>
+<p>the same.</p>
+<p>Second reading</p>
+<p>Romans 16:25-27</p>
+<p>How you end a piece of writing is just an important as the start and</p>
+<p>today we have the very last verses of the great letter to the</p>
+<p>Romans. After all the complicated argument, Paul opens his heart</p>
+<p>in prayer.</p>
 <p>Gospel</p>
-<p>(John 1:6–8, 19–28).</p>
-<p>John the Baptist appears not as the Messiah, but as a humble</p>
-<p>witness testifying to the true Light. When questioned by religious</p>
-<p>authorities, he points away from himself, declaring he is simply a</p>
-<p>voice crying out in the wilderness to prepare the way for the Lord.</p>
-<p>I</p>
-<p>n the words of John’s Gospel, John the Baptist came as a witness,</p>
-<p>to speak for the light, the true light who was coming into the</p>
-<p>world. In this season of Advent, the Baptist points us towards the</p>
-<p>coming one and he invites us to reflect on our need of the light of</p>
-<p>Jesus in the darkness of our lives. Darkness means many things: a</p>
-<p>sense of being lost, a lack of direction, helplessness, sin or indeed</p>
-<p>lack of faith. This Christmas, may the God who said “Let light</p>
-<p>shine out of darkness,” shine in our hearts to give the light of the</p>
-<p>knowledge of the glory of God in the face of Jesus Christ</p>
-<p>(2 Corinthians 4:6).</p>
+<p>Luke 1:26-38</p>
+<p>Our attention falls naturally on the interaction between Mary and</p>
+<p>the angel. To hear is afresh, perhaps you might listen out for what</p>
+<p>is said about the baby to be born, whose birth we mark on Friday.</p>
+<p>T</p>
+<p>he season of preparation is drawing to a close. Like Mary, our</p>
+<p>getting ready involves deep listening to what God is asking of</p>
+<p>me now and an interior willingness to say“let what you have said</p>
+<p>be done to me.” What is God asking of me now, as a person, in the</p>
+<p>family, at work, and indeed within the faith community of the</p>
+<p>Church? Have I noticed a pattern of “nudges” from God calling me</p>
+<p>to a deeper, perhaps different engagement as a disciple? Are my</p>
+<p>gifts—tokens of God’s grace—fully at the service of my</p>
+<p>neighbour?</p>
 <p>Prayer</p>
-<p>We come before you in the darkness of our lives, aware of our need of</p>
-<p>Christ, the light of the world. Let us receive him in faith so that we may</p>
-<p>become witnesses to that light which has truly come into the world.</p>
-<p>1. John the Baptist came to bear witness to Jesus. Who have been</p>
-<p>the people who have borne witness to you of the good news of</p>
-<p>the gospel that God loves you— a friend, a parent, a teacher, for</p>
-<p>example? To whom have you borne that witness?</p>
-<p>2. John appears in the story as one who had the courage to be</p>
-<p>himself in the face of loud and aggressive people. He was also a</p>
-<p>person who knew his own value, did not make exaggerated claims</p>
-<p>and was content with his mission. Can you recall times when you</p>
-<p>have been able to be yourself, even in the face of criticism from</p>
-<p>others?</p>
-<p>3. John was “the voice of one crying out in the wilderness”—</p>
-<p>announcing confidently to those in the wilderness that they must</p>
-<p>not despair because God’s grace will come to them at any moment.</p>
-<p>Have you had the experience of being in the wilderness, feeling</p>
-<p>lost? From whom did you hear a voice that gave you hope? Have</p>
-<p>you been able to give hope to other people when they were in the</p>
-<p>wilderness?</p>
-<p>4. The priests and Levites challenged John the Baptist on his</p>
-<p>authority for speaking as he did and tried to put a label on him</p>
-<p>so that they could more easily dismiss what he had to say. When</p>
-<p>were you open to accept a truth from a person whom you had</p>
-<p>previously dismissed as having nothing to say to you?</p>
+<p>Great and loving God, open my ear to your word, open my heart to</p>
+<p>your call, open my life to your service. Give us all the strength to live</p>
+<p>according to the Good News of your Son, Jesus, our Lord. Amen.</p>
+<p>1. “Greetings, favoured one. The Lord is with you”. We are all favoured</p>
+<p>ones and God is with us. Sometimes we are more aware of this than</p>
+<p>others. How have you experienced being a favoured person, one</p>
+<p>blessed by God?How have you experienced God’s presence? Who</p>
+<p>has been Gabriel to you.a messenger of good news?</p>
+<p>2. “Do not be afraid.” Mary was perplexed by the words of the</p>
+<p>angel. Per- haps you too have sometimes been perplexed by life’s</p>
+<p>path and wondered what it all meant. Perhaps at times you have</p>
+<p>doubted if God was really with you. In your troubled moments who</p>
+<p>has been an “angel” helping to lower your anxiety?</p>
+<p>3. The angel told Mary that it was through her fruitfulness that</p>
+<p>she would realise the truth of the greeting. New life would come</p>
+<p>into being through her, and it would be through the Spirit of God</p>
+<p>working in her. How and where have you experienced yourself</p>
+<p>as a source of life for others? Have you at times had the sense that</p>
+<p>the Spirit of God was at work in you?</p>
+<p>4. Mary was taken by surprise by the invitation, but shedid not tell</p>
+<p>the angel she was not ready, nor ask him to return later. She was</p>
+<p>prepared to go with the invitation even though it was not the</p>
+<p>“right moment.” “Here I am Lord.” What invitations have come to you</p>
+<p>at the “wrong time” and how have you responded.</p>
+<p>5. Mary’s response serves as a model for us—as one saying “yes” to</p>
+<p>what life offers. What is it like for you to say“yes” to life? Perhaps</p>
+<p>at this moment in your life you are being invited to say “Here I am,</p>
+<p>Lord”?</p>
 <p>PRAYER</p>
-<p>O God, most high and most near, you send glad tidings to the lowly,</p>
-<p>you hide not your face from the poor; those who dwell in darkness you</p>
-<p>call into the light. Take away our blindness, remove the hardness of</p>
-<p>our hearts, and form us into a humble people, that, at the advent of</p>
-<p>your Son, we may recognise him in our midst and find joy in his saving</p>
-<p>presence. This prayer we make through him whose coming is certain,</p>
-<p>whose day draws near, your Son, Jesus Christ, who lives and reigns</p>
-<p>with you, in the unity of the Holy Spirit, God, forever and ever. Amen.</p>
-<p>Mass For The Marian Park Residents Living And Deceased is on</p>
-<p>Saturday December 19th 6pm</p>
-<p>Irish Catholic. (1). Fr. Bernard Cotter: Will lumping dioceses</p>
-<p>together help the Irish Church? (2). Editorial -- Burning churches</p>
-<p>and empty words. (3). Margaret Hickey: HSE controversy shows</p>
-<p>the disconnect between the governing elites and the people. (4).</p>
-<p>David Quinn: How secular schools would trade Catholicism for</p>
-<p>&#x27;woke&#x27; ideology. (5). Fr. Gerry O&#x27;Hanlon SJ: The gratitude still</p>
-<p>holds. -- reflections on the Irish Synodal Assembly</p>
-<p>Tablet of 5/12. (1). Catherine Pepinster: Clerical abuse. -- The.</p>
-<p>safeguarding conundrum. (2). Faith, grief and uncertainty. -- The</p>
-<p>love that remains after life. (3). Conflict in the Holy Land. -- A</p>
-<p>mirror of deception. (4). Holy Land -- Bethlehem&#x27;a city cloaked in</p>
-<p>sadness&#x27;</p>
-<p>John the Baptist: a second look…</p>
-<p>The third Sunday of Advent in Year Baffords us a second</p>
-<p>opportunity to reflect on John the Baptist. It is worth noting that</p>
-<p>all the Gospels are uneasy about John and feel the need to “locate”</p>
-<p>him carefully. The Gospel of John is a kind of extreme example of</p>
-<p>the anxiety triggered by John. You might wonder, why?</p>
-<p>Fundamentally, because John baptised Jesus, a certain historical</p>
-<p>event which could easily give the impression that John — the one</p>
-<p>giving — is somehow more important than Jesus — the one</p>
-<p>receiving. The tradition cannot dispense with John. His role is</p>
-<p>inextricably linked to Jesus — linked but yet distinct as we see in</p>
-<p>today’s Gospel reading.</p>
-<p>KOM</p>
-<p>YUP.</p>
-<p>HE IS THE VOICE,</p>
-<p>NOT THE WORD</p>
-<p>WORD!</p>
-<p>Third Sunday of Advent –</p>
-<p>This is also known as Gaudete</p>
-<p>Sunday when we light the</p>
-<p>rose-coloured candle on our</p>
-<p>Advent Wreath. It’s a brighter</p>
-<p>colour pointing to the Light of</p>
-<p>Christmas. It also signals a break</p>
-<p>in the darkness and gloom of</p>
-<p>these winter days. This year we have been blessed with very mild</p>
-<p>weather and please God, this will continue into Christmas time</p>
-<p>making things so much easier for people and families. These</p>
-<p>days, our church is a busy place as the schools rehearse for their</p>
-<p>Christmas Carol concerts. In fact schools are incredibly busy</p>
-<p>places due to involvement in carol singing, visits and concerts.</p>
-<p>It’s a lovely time of the year but also a time in which we remind</p>
-<p>ourselves of the true reason why we are so involved. We are</p>
-<p>preparing for the Birth of the Infant Jesus, the Light of the world,</p>
-<p>the Prince of Peace, our hope in a world of trauma and war. This</p>
-<p>weekend we celebrate with joy, with hope and endeavour to focus</p>
-<p>on the Birth of Jesus into our beautiful yet traumatised world.</p>
+<p>Here in our midst, O God of mystery, you disclose the secret hidden for</p>
+<p>countless ages. For you we wait; for you we listen. Upon hearing your</p>
+<p>voice may we, like Mary, embrace your will and become a dwelling fit</p>
+<p>for your Word. Grant this through Christ our Lord. Amen.</p>
+<p>Tablet Christmas Issue. (1). Patrick Hudson: A Pope in waiting.</p>
+<p>-- Pope Leo has caught the imagination of the world, but within</p>
+<p>the Church reform remains sluggish. (2). Philip Hopkins: Light in</p>
+<p>Bethlehem. -- Amid the uncertainty and violence in the Holy Land,</p>
+<p>a small Catholic charity is dedicated to providing professional and</p>
+<p>compassionate palliative care to people of all faiths. (3). The Tablet</p>
+<p>Christmas Playlist. (4) Christmas story. -- The Rapper. (5). Holy See.</p>
+<p>-- Pope assents to removal of two Eastern patriarchs.</p>
+<p>Sacred Heart Messenger (1). Pope&#x27;s intention for January. -- That</p>
+<p>the Power of Prayer might be discovered. (2). It is No Secret What</p>
+<p>God Can Do -- John Scally talks to Cliff Richard about his faith. (3).</p>
+<p>Fr. Benny Fee: Martyrs of Today. -- Titus Brandsma. (4). Fr. Brendan</p>
+<p>McManus SJ: Dolly Parton Fixed My Spiritual Life. (5). The Friar</p>
+<p>and the Sultan</p>
+<p>Irish Catholic. (1). Garry O&#x27;Sullivan: Why Pope Francis&#x27; diaries</p>
+<p>should have stayed private. (2). From Ireland to the heights</p>
+<p>of the Roman Church. -- Bishop John Magee&#x27;s influential and</p>
+<p>controversial life. (3). Pedro Esteva: &#x27;I was never angry with God&#x27;</p>
+<p>-- Olive Foley. Munster rugby star&#x27;s wife talks faith, family and</p>
+<p>missing Axel. (4). Pope Leo names first new cardinals including</p>
+<p>New York Archbishop Hicks. (5). Bishop Alan McGuckian SJ; The</p>
+<p>question that must be answered. -- Can women be ordained?</p>
+<p>Thank You</p>
+<p>Thanks to everyone who assisted in our Parish in</p>
+<p>any way during the year. Thanks to the Ministers of</p>
+<p>the Word and Eucharist, the Collectors, Sacristans,</p>
+<p>Altar Servers, Florists, the Communications and office teams.</p>
+<p>Special thanks to our Choir for their dedication and enhancing our</p>
+<p>liturgy every Sunday. Without all your support, St Michael&#x27;s would</p>
+<p>not the vibrant parish it is.</p>
+<p>Happy Christmas</p>
+<p>BUT SHE DIDN&#x27;T!</p>
+<p>GOD CALLS AND HIS</p>
+<p>PEOPLE HEED THE CALL.</p>
+<p>IT&#x27;S PRETTY</p>
+<p>STRAIGHT-FORWARD</p>
+<p>SO. YOU&#x27;RE SAYING THAY</p>
+<p>MARY&#x27;S&#x27;JUST A GIRL</p>
+<p>THAT CAN&#x27;T SAYNO!&#x27;</p>
+<p>Fourth Sunday of Advent –</p>
+<p>The circle of light on our Advent</p>
+<p>Wreath is complete this weekend.</p>
+<p>On Christmas Eve and Christmas</p>
+<p>Morning, the white candle will be</p>
+<p>placed in the centre. The Infant</p>
+<p>Jesus will be placed in the centre</p>
+<p>of our Crib, our homes, our families</p>
+<p>and our parish. Schools will close</p>
+<p>this coming week and we will</p>
+<p>complete the final few preparations so that please God, we can</p>
+<p>rest in the joy of the light, hope and joy of Christmas. We all look</p>
+<p>forward to a time of rest. These days can also be very difficult for</p>
+<p>people who find themselves on their owndue to bereavement</p>
+<p>or a change in family circumstances. Increasingly, many family</p>
+<p>members are living, working or travelling abroad and we will miss</p>
+<p>them. All the more reason that we gather together in the church as</p>
+<p>a faith community before the church crib. The church itself might</p>
+<p>be the only place that we can feel the company of others and most</p>
+<p>importantly, that God is with us in the Birth of the Infant Jesus.</p>
+<p>May the Lord bless you and your family this Christmas. May you</p>
+<p>experience the true joy of the presence of God this year.</p>
 <p>- Fr. Michael</p>
-<p>Confirmation Enrolment Ceremony will take place on this</p>
-<p>Saturday 12th December 6pm Mass. We welcome the</p>
-<p>Confirmation candidates and their families from Beaumont GNS</p>
-<p>&amp; BNS, Scoil Ursula, St. Michael’s NS and the School of the Divine</p>
-<p>Child. May the Lord bless them as they continue to prepare to</p>
-<p>receive the gift of the Holy Spirit in the Sacrament of Confirmation.</p>
-<p>Celebrating this Enrolment ceremony during a scheduled parish</p>
-<p>Mass shows that sacramental preparation is shared with families,</p>
-<p>schools and the parish.</p>
-<p>Confessions for Christmas - after weekend Masses on Saturday</p>
-<p>19th/Sunday 20th December.</p>
-<p>Christmas Dues Envelopes – have been delivered to homes last</p>
-<p>week and remain available in the church.</p>
+<p>Remembrance – Christmas is a poignant time for people and</p>
+<p>families who have been bereaved during the past year. Your</p>
+<p>loved ones who have died will be remembered at all Masses over</p>
+<p>Christmas. May they rest in the peace of the Lord and may they see</p>
+<p>the majesty of the Face of God as we celebrate the Birth of Jesus in</p>
+<p>the coming days.</p>
+<p>Confirmation Enrolment Ceremony – Congratulations and every</p>
+<p>blessing to all the Confirmation candidates who enrolled for the</p>
+<p>Sacrament at the Saturday Vigil Mass last weekend. Thanks to their</p>
+<p>families who attended and continue to support the candidates.</p>
+<p>Thanks also to the schools supporting the faith formation of the</p>
+<p>young people. Our parish community will continue to prayerfully</p>
+<p>support the candidates and their families. We look forward to</p>
+<p>celebrating their Service of Light together in the new year in</p>
+<p>preparation for the celebration of the Sacrament. May God bless</p>
+<p>all involved – Fr. Michael</p>
 <p>Christmas Masses on Thursday 24th Christmas Eve 6pm &amp;</p>
 <p>8pm. Friday 25th Christmas Day 9am &amp; 11am.</p>
 <p>Family of Parishes Calendar 2027 – available from the church.</p>
-<p>Alpha for Adults &amp; Youth Alpha – will take place in Blackrock</p>
-<p>Parish Centre commencing on 6th January 2027. – more details</p>
-<p>available soon.</p>
-<p><a href="tel:+353858735905" style="color:#1d4ed8;font-weight:600;">085 8735905</a></p>
+<p>Fr. Michael <a href="tel:+353858735905" style="color:#1d4ed8;font-weight:600;">085 8735905</a></p>
 <p><a href="mailto:frmichael@corkandross.org" target="_blank" rel="noopener noreferrer">frmichael@corkandross.org</a></p>
-<p>O</p>
-<p>n this Third Sunday of the Advent season, the theme is</p>
-<p>traditionally one of joy. The first word of the entrance hymn</p>
-<p>today is “Rejoice!” This is a tradition coming down from the old</p>
-<p>pre-Vatican Latin Mass when the first word of the Introit or</p>
-<p>entrance antiphon was Gaudete (rejoice, be glad). And so this</p>
-<p>Sunday has come to be known as ‘Gaudete Sunday’.</p>
-<p>In the past, Advent was a penitential season—there were four fast</p>
-<p>days during this period—and the celebrant of the liturgy wears</p>
-<p>vestments with the penitential colour of purple or violet. The</p>
-<p>atmosphere was deliberately sombre and penitential.</p>
-<p>So, in the middle of it all, people needed to be reminded of what</p>
-<p>they were preparing for—the very joyful occasion of the birth</p>
-<p>of Jesus. In the midst of all the penance and fasting, this Sunday</p>
-<p>was conceived as a window of joy and brightness in anticipation</p>
-<p>of what was to come. On this day, too, the violet vestments in</p>
-<p>many churches give way to a less penitential colour, a pinkish red,</p>
-<p>a toned-down violet usually described as “rose”. As a reminder,</p>
-<p>there is a similar break, ‘Laetare Sunday’, during the Lenten</p>
-<p>season.</p>
-<p>Why rejoice?</p>
-<p>And why should we be rejoicing? Because we are soon to</p>
-<p>remember that the Son of God, Jesus the Christ, came to live</p>
-<p>among us as a human being and be one of us:</p>
-<p>And the Word [who has the nature of God] became flesh and lived</p>
-<p>[literally ‘pitched his tent’] among us, and we have seen his glory, the</p>
-<p>glory as of a father’s only son, full of grace and truth. (John 1:14)</p>
-<p>Sacred Space</p>
+<p>Do This in Memory Parish Programme – We have already</p>
+<p>celebrated three of these Masses with the First Holy Communion</p>
+<p>children, their families and our parish community. We look forward</p>
+<p>to the next Mass in January. We look forward to welcoming the</p>
+<p>children over Christmas to come and pray at the church crib and</p>
+<p>we all look forward to the celebration of First Confession and First</p>
+<p>Holy Communion next year.</p>
+<p>Confessions for Christmas - after weekend Masses on this Saturday</p>
+<p>19th/Sunday 20th December.</p>
+<p>Christmas Dues Envelopes – have been delivered to homes and</p>
+<p>remain available in the church. Sincere thanks to those who have</p>
+<p>returned their Christmas Dues already.</p>
+<p>St Joseph’s SMA Parish, Blackrock Road.</p>
+<p>Temporary Christmas and New Year Opening Masses</p>
+<p>Christmas Eve Masses December 24th:</p>
+<p>6:00pm and 8:00pm</p>
+<p>Christmas Day Masses December 25th:</p>
+<p>10:00am and 12 Noon.</p>
+<p>Sunday 27th December:</p>
+<p>10:00am and 12 Noon.</p>
+<p>Friday 1st January 2027:</p>
+<p>10:00am.</p>
+<p>Sunday 3rd January 2027:</p>
+<p>10 am and 12 Noon.</p>
+<p>Further Sunday Masses will continue in Ballintemple National School</p>
+<p>Portacabin, Boreenmanna Road until further notice.</p>
 <p>Blackrock</p></div>
       <div class="note-box">Note: The text version is made automatically from the PDF and may contain errors, so please check the original PDF.</div>
     </div>
@@ -1317,7 +1327,7 @@
     <section class="parish-section">
       <h2 class="section-heading">Other CORK AND ROSS Parishes</h2>
       <input id="parish-filter" class="parish-filter" type="search" placeholder="Filter parishes..." aria-label="Filter parishes" />
-      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="aughadown"><a class="parish-link" href="aughadown.html" target="_blank" rel="noopener noreferrer">Aughadown</a></li><li class="parish-item" data-name="ballincollig"><a class="parish-link" href="ballincollig.html" target="_blank" rel="noopener noreferrer">Ballincollig</a></li><li class="parish-item" data-name="ballineaspaig"><a class="parish-link" href="ballineaspaig.html" target="_blank" rel="noopener noreferrer">Ballineaspaig</a></li><li class="parish-item" data-name="ballinhassig"><a class="parish-link" href="ballinhassig.html" target="_blank" rel="noopener noreferrer">Ballinhassig</a></li><li class="parish-item" data-name="ballinlough"><a class="parish-link" href="ballinlough.html" target="_blank" rel="noopener noreferrer">Ballinlough</a></li><li class="parish-item" data-name="ballinora"><a class="parish-link" href="ballinora.html" target="_blank" rel="noopener noreferrer">Ballinora</a></li><li class="parish-item" data-name="bantry"><a class="parish-link" href="bantry.html" target="_blank" rel="noopener noreferrer">Bantry</a></li><li class="parish-item" data-name="blackrock road"><a class="parish-link" href="blackrockroad.html" target="_blank" rel="noopener noreferrer">Blackrock Road</a></li><li class="parish-item" data-name="carraig na bhfear"><a class="parish-link" href="carraignabhfear.html" target="_blank" rel="noopener noreferrer">Carraig na bhFear</a></li><li class="parish-item" data-name="carrigaline"><a class="parish-link" href="carrigaline.html" target="_blank" rel="noopener noreferrer">Carrigaline</a></li><li class="parish-item" data-name="curraheen road"><a class="parish-link" href="curraheenroad.html" target="_blank" rel="noopener noreferrer">Curraheen Road</a></li><li class="parish-item" data-name="douglas &amp; rochestown"><a class="parish-link" href="douglasrochestown.html" target="_blank" rel="noopener noreferrer">Douglas &amp; Rochestown</a></li><li class="parish-item" data-name="enniskeane &amp; desertserges"><a class="parish-link" href="enniskeanedesertserges.html" target="_blank" rel="noopener noreferrer">Enniskeane &amp; Desertserges</a></li><li class="parish-item" data-name="glanmire"><a class="parish-link" href="glanmire.html" target="_blank" rel="noopener noreferrer">Glanmire</a></li><li class="parish-item" data-name="glounthaune"><a class="parish-link" href="glounthaune.html" target="_blank" rel="noopener noreferrer">Glounthaune</a></li><li class="parish-item" data-name="gurranabraher"><a class="parish-link" href="gurranabraher.html" target="_blank" rel="noopener noreferrer">Gurranabraher</a></li><li class="parish-item" data-name="kilbrittain"><a class="parish-link" href="kilbrittain.html" target="_blank" rel="noopener noreferrer">Kilbrittain</a></li><li class="parish-item" data-name="kilmacabea"><a class="parish-link" href="kilmacabea.html" target="_blank" rel="noopener noreferrer">Kilmacabea</a></li><li class="parish-item" data-name="kilmichael"><a class="parish-link" href="kilmichael.html" target="_blank" rel="noopener noreferrer">Kilmichael</a></li><li class="parish-item" data-name="kilmurry"><a class="parish-link" href="kilmurry.html" target="_blank" rel="noopener noreferrer">Kilmurry</a></li><li class="parish-item" data-name="passage west"><a class="parish-link" href="passagewest.html" target="_blank" rel="noopener noreferrer">Passage West</a></li><li class="parish-item" data-name="tracton abbey"><a class="parish-link" href="tractonabbey.html" target="_blank" rel="noopener noreferrer">Tracton Abbey</a></li><li class="parish-item" data-name="turner&#x27;s cross"><a class="parish-link" href="turnerscross.html" target="_blank" rel="noopener noreferrer">Turner&#x27;s Cross</a></li><li class="parish-item" data-name="upper mayfield"><a class="parish-link" href="uppermayfield.html" target="_blank" rel="noopener noreferrer">Upper Mayfield</a></li><li class="parish-item" data-name="watergrasshill &amp; glenville"><a class="parish-link" href="watergrasshillglenville.html" target="_blank" rel="noopener noreferrer">Watergrasshill &amp; Glenville</a></li><li class="parish-item" data-name="wilton"><a class="parish-link" href="wilton.html" target="_blank" rel="noopener noreferrer">Wilton</a></li></ul>
+      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="aughadown"><a class="parish-link" href="aughadown.html" target="_blank" rel="noopener noreferrer">Aughadown</a></li><li class="parish-item" data-name="ballincollig"><a class="parish-link" href="ballincollig.html" target="_blank" rel="noopener noreferrer">Ballincollig</a></li><li class="parish-item" data-name="ballineaspaig"><a class="parish-link" href="ballineaspaig.html" target="_blank" rel="noopener noreferrer">Ballineaspaig</a></li><li class="parish-item" data-name="ballinhassig"><a class="parish-link" href="ballinhassig.html" target="_blank" rel="noopener noreferrer">Ballinhassig</a></li><li class="parish-item" data-name="ballinlough"><a class="parish-link" href="ballinlough.html" target="_blank" rel="noopener noreferrer">Ballinlough</a></li><li class="parish-item" data-name="ballinora"><a class="parish-link" href="ballinora.html" target="_blank" rel="noopener noreferrer">Ballinora</a></li><li class="parish-item" data-name="bantry"><a class="parish-link" href="bantry.html" target="_blank" rel="noopener noreferrer">Bantry</a></li><li class="parish-item" data-name="blackrock road"><a class="parish-link" href="blackrockroad.html" target="_blank" rel="noopener noreferrer">Blackrock Road</a></li><li class="parish-item" data-name="castlehaven &amp; myross"><a class="parish-link" href="castlehavenmyross.html" target="_blank" rel="noopener noreferrer">Castlehaven &amp; Myross</a></li><li class="parish-item" data-name="curraheen road"><a class="parish-link" href="curraheenroad.html" target="_blank" rel="noopener noreferrer">Curraheen Road</a></li><li class="parish-item" data-name="glanmire"><a class="parish-link" href="glanmire.html" target="_blank" rel="noopener noreferrer">Glanmire</a></li><li class="parish-item" data-name="gurranabraher"><a class="parish-link" href="gurranabraher.html" target="_blank" rel="noopener noreferrer">Gurranabraher</a></li><li class="parish-item" data-name="kilbrittain"><a class="parish-link" href="kilbrittain.html" target="_blank" rel="noopener noreferrer">Kilbrittain</a></li><li class="parish-item" data-name="kilmurry"><a class="parish-link" href="kilmurry.html" target="_blank" rel="noopener noreferrer">Kilmurry</a></li><li class="parish-item" data-name="kinsale"><a class="parish-link" href="kinsale.html" target="_blank" rel="noopener noreferrer">Kinsale</a></li><li class="parish-item" data-name="ovens &amp; farran"><a class="parish-link" href="ovensfarran.html" target="_blank" rel="noopener noreferrer">Ovens &amp; Farran</a></li><li class="parish-item" data-name="turner&#x27;s cross"><a class="parish-link" href="turnerscross.html" target="_blank" rel="noopener noreferrer">Turner&#x27;s Cross</a></li><li class="parish-item" data-name="upper mayfield"><a class="parish-link" href="uppermayfield.html" target="_blank" rel="noopener noreferrer">Upper Mayfield</a></li><li class="parish-item" data-name="wilton"><a class="parish-link" href="wilton.html" target="_blank" rel="noopener noreferrer">Wilton</a></li></ul>
     </section>
   </div>
   <footer class="pp-footer"><div class="footer-inner"><span>© 2026 Parish Press</span><a class="pp-credits-link" href="/credits/">Photo credits</a></div></footer>

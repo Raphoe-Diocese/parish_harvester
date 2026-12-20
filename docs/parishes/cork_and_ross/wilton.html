@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5" />
-  <title>Wilton Bulletin — 13/12/2026</title>
+  <title>Wilton Bulletin</title>
   <link rel="icon" type="image/png" href="/favicon.png" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   
@@ -227,9 +227,15 @@
       color: #fff;
       flex: 0 0 auto;
     }
-    .pdf-inpage-backup { display: flex; gap: 8px; flex-wrap: wrap; }
-    .pdf-inpage-backup a { color: #fff; font-weight: 700; font-size: 0.85rem; }
-    .pdf-inpage-status { padding: 10px 12px; background: #1f3d3c; color: #d8f0ee; font-size: 0.9rem; }
+    /* Open PDF (left) / Download (right) buttons; same rules as the
+       pp-pdf-toolbar-style block that pdf-inpage-viewer.js injects. */
+    .pdf-inpage-toolbar .pdf-inpage-backup{display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:8px;width:100%}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-width:44px;min-height:44px;padding:8px 18px;background:#166678;color:#fff;border:2px solid #fff;border-radius:8px;font-weight:700;font-size:1rem;line-height:1.2;text-decoration:none;white-space:nowrap;cursor:pointer}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab:hover,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download:hover{background:#fff;color:#166678}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab:focus-visible,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download:focus-visible{outline:3px solid #ffd89a;outline-offset:2px}
+    .pdf-inpage-status { padding: 10px 12px; background: #166678; color: #fff; font-size: 0.9rem; }
+    html body .pdf-inpage-viewer .pdf-inpage-status{background:#166678;color:#fff;border-top:1px solid rgba(255,255,255,.2)}
+    html body .pdf-inpage-viewer .pdf-inpage-status.is-error{background:#ffd89a;color:#3b1f00;border-top-color:#8a5a00}
     .pdf-inpage-pages {
       box-sizing: border-box;
       flex: 0 0 auto;
@@ -988,12 +994,12 @@
   <div class="page">
     
     <header class="header has-hero" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Cathedral_of_St._Mary_and_St._Anne%2C_Cork.jpg/1280px-Cathedral_of_St._Mary_and_St._Anne%2C_Cork.jpg');background-position:center 35%;">
-      <a class="back-link" href="../../dioceses/cork_and_ross/index.html" target="_blank" rel="noopener noreferrer">← Back to Cork and Ross newsletters</a>
+      <a class="back-link" href="../../dioceses/cork_and_ross/index.html">← Back to Cork and Ross newsletters</a>
       <p class="diocese-label">CORK AND ROSS</p>
       <h1>Wilton Parish Bulletin</h1>
       <p class="hero-text">Mass times, notices and parish news from Wilton.</p>
       
-      <p class="meta">This week&#x27;s bulletin for Wilton — 13/12/2026. Also in the Cork and Ross Diocese newsletters.</p>
+      <p class="meta">Bulletin for Wilton. Also in the Cork and Ross Diocese newsletters.</p>
       <a class="download-link-top pdf-force-download" href="wilton.pdf" download="wilton.pdf">Download (PDF)</a>
     </header>
     
@@ -1050,20 +1056,8 @@
         </div>
         <a class="ocr-open-text" href="wilton-ocr.html" target="_blank" rel="noopener noreferrer">Open text in new tab</a>
       </div>
-      <div id="ocr-panel"><header class="ocr-parish-masthead" id="ocr-parish-wilton" data-parish-name="Wilton"><h2 class="ocr-parish-name">Wilton</h2><p class="ocr-parish-date">13/12/2026</p></header>
-<p class="page-label">Page 42</p>
-<p>PARISH CHRISTMAS CHARITY.</p>
-<p>For Christmas 2026, we will support the work of Focus</p>
-<p>Ireland. We are all aware of the challenge of</p>
-<p>homelessness in Cork. It’s important that we, as Church,</p>
-<p>are willing to identify in a public way with such a</p>
-<p>demanding charity. Let’s give our usual generous</p>
-<p>support to this charity. We are asking people, when</p>
-<p>making a donation at the Christmas Mass tree, to place</p>
-<p>a yellow ribbon on our tree.</p>
-<p>To date, from the sale of books and donations at the</p>
-<p>Christmas tree, we have collected €1,200 for Focus</p>
-<p>Ireland.</p>
+      <div id="ocr-panel"><header class="ocr-parish-masthead" id="ocr-parish-wilton" data-parish-name="Wilton"><h2 class="ocr-parish-name">Wilton</h2></header>
+<p class="page-label">Page 39</p>
 <p>TAX BACK 2027.</p>
 <p>During 2026, the parish has benefited from the Tax</p>
 <p>Back Program, receiving over €13,000 to date. From the</p>
@@ -1096,93 +1090,111 @@
 <p>The Family of Parishes Christmas Penance Service will</p>
 <p>take place here in SMA Wilton on Sunday 20th</p>
 <p>December at 5 pm.</p>
-<p>Advent and Christmas Publications.</p>
-<p>At the back of the church are a selection of publications</p>
-<p>(just €2 each) that will help people come to a deeper</p>
-<p>and prayerful understanding of the meaning of Advent</p>
-<p>and Christmas. Check them out!</p>
+<p>Living Faith.</p>
+<p>The new edition of the Living Faith is available in the</p>
+<p>Mass Office for €1.50.</p>
+<p>PARISH CHRISTMAS CHARITY.</p>
+<p>For Christmas 2026, we will support the work of Focus</p>
+<p>Ireland. We are all aware of the challenge of</p>
+<p>homelessness in Cork. It’s important that we, as Church,</p>
+<p>are willing to identify in a public way with such a</p>
+<p>demanding charity. Let’s give our usual generous</p>
+<p>support to this charity. We are asking people, when</p>
+<p>making a donation at the Christmas Mass tree, to place</p>
+<p>a yellow ribbon on our tree.</p>
+<p>To date, from the sale of books and donations at the</p>
+<p>Christmas tree, we have collected €2,595 for Focus</p>
+<p>Ireland.</p>
 <h4 class="b-sub">Telephone</h4>
 <p><a href="tel:+353214341362" style="color:#1d4ed8;font-weight:600;">021-4341362</a></p>
 <p>Website: <a href="https://www.smawilton.ie" target="_blank" rel="noopener noreferrer">www.smawilton.ie</a></p>
 <h4 class="b-sub">Email</h4>
 <p><a href="mailto:stjosephschurchwilton@sma.ie" target="_blank" rel="noopener noreferrer">stjosephschurchwilton@sma.ie</a></p>
 <p>St. Joseph’s Church Wilton</p>
-<p>Third Sunday of Advent (Cycle</p>
-<p>As we enter the third week of Advent we need to get</p>
-<p>something perfectly clear. We are not the light; we are not</p>
-<p>the source of the light either. This was something John the</p>
-<p>Baptist understood right from the beginning when we are</p>
-<p>told, “He came as a witness to testify concerning the light”.</p>
-<p>John made it clear, as we can see in our Gospel today, that</p>
-<p>he was not the one they were really looking for. Jesus was</p>
-<p>among them, but they could not recognize Him!</p>
-<p>Reflect upon this today! Is Jesus with us here and now in</p>
-<p>our midst, and do we really recognize him? Indeed, what</p>
-<p>kind of Jesus do we really believe in, follow, and commit our</p>
-<p>lives to? Think about it for yourself and see what answer</p>
-<p>you come up with?</p>
+<p>Fourth Sunday of Advent (Cycle</p>
+<p>It is difficult to enter the Christmas story because we</p>
+<p>have long been accustomed to read it uniquely as the</p>
+<p>story of Mary, and therefore outside our experience. This</p>
+<p>is clearly against the intention of Luke who gave us Mary</p>
+<p>as the model of the faithful one entering into God’s great</p>
+<p>plan for the world. Take her as a model of a church</p>
+<p>community discovering its vocation to bring Jesus into</p>
+<p>the world, or as an individual person discovering his or</p>
+<p>her personal vocation.</p>
+<p>Mary, our mother, help us to follow your way of</p>
+<p>responding to God. Help us to be sensitive to God’s</p>
+<p>initiative as you were. Help us to accept the disturbance</p>
+<p>of life that follows on meeting with God. Help us to</p>
+<p>receive the word of God and give it flesh in our every</p>
+<p>thought, word and action.</p>
 <p>Wilton</p>
 <hr>
-<p class="page-label">Page 43</p>
+<p class="page-label">Page 40</p>
 <p>ENTRANCE ANTIPHON</p>
-<p>Rejoice in the Lord always; again I say, rejoice. Indeed, the Lord is near.</p>
+<p>Drop down dew from above, you heavens, and let the clouds rain down the Just One; let the earth be opened and bring forth a Saviour.</p>
 <p>PENITENTIAL ACT</p>
-<p>I confess to almighty God and to you, my brothers and sisters, that I have greatly sinned, in my thoughts and in my words, in what I have done and in what I have failed to do, through my fault, through my fault, through my most grievous fault; therefore I ask blessed Mary ever-Virgin, all the Angels and Saints, and you, my brothers and sisters, to pray for me to the Lord our God.</p>
-<p>May almighty God have mercy on us. Amen</p>
-<p>Lord, have mercy. Lord, have mercy.</p>
-<p>Christ, have mercy. Christ, have mercy.</p>
-<p>Lord, have mercy. Lord, have mercy.</p>
+<p>You were sent to heal the contrite of heart: Lord, have mercy. Lord, have mercy.</p>
+<p>You came to call sinners: Christ, have mercy. Christ, have mercy.</p>
+<p>You are seated at the right hand of the Father to intercede for us: Lord, have mercy. Lord, have mercy.</p>
+<p>May almighty God have mercy on us. Amen.</p>
 <p>(The Gloria is omitted during Advent)</p>
 <p>OPENING PRAYER</p>
-<p>O God, who see how your people faithfully await the feast of the Lord&#x27;s.</p>
-<p>Nativity, enable us, we pray, to attain the joys of so great a salvation and to celebrate them always with solemn worship and glad rejoicing.</p>
-<p>Through our Lord Jesus Christ, your Son, who lives and reigns with you.</p>
-<h3 class="b-head">LITURGY OF THE WORD</h3>
-<p>FIRST READING Isaiah 61:1-2. 10-11</p>
-<p>A reading from the prophet Isaiah</p>
-<p>The spirit of the Lord has been given to me, for the Lord has anointed me.</p>
-<p>He has sent me to bring good news to the poor, to bind up hearts that are broken; to proclaim liberty to captives, freedom to prison in; to proclaim a year of favour from the Lord.</p>
-<p>&#x27;I exult for joy in the Lord, my soul rejoices in my God, for he has clothed me in the garments of salvation, he has wrapped me in the cloak of integrity, like a bridegroom wearing his wreath, like a bride adorned in her jewels.</p>
-<p>&#x27;For as the earth makes fresh things grow, as a garden makes seeds spring up, so will the Lord make both integrity and praise spring up in the sight of the nations.&#x27;</p>
+<p>Pour forth, we beseech you, O Lord, your grace into our hearts, that we, to whom the Incarnation of Christ your Son was made known by the message of an Angel, may by his Passion and Cross be brought to the glory of his Resurrection.</p>
+<p>Who lives and reigns with you in the unity of the Holy Spirit, one God, for ever and ever.</p>
+<p>LITURGY OF THE WORD</p>
+<h4 class="b-sub">FIRST READING 2 Samuel 7:1-5.8-12.14.16</h4>
+<p>A reading from the second book of Samuel</p>
+<p>Once David had settled into his house and the Lord had given him rest from all the enemies surrounding him, the king said to the prophet Nathan, &#x27;Look, I am living in a house of cedar while the ark of God dwells in a tent.</p>
+<p>Nathan said to the king, &#x27;Go and do all that is in your mind, for the Lord is with you.&#x27;</p>
+<p>But that very night the word of the Lord came to Nathan:</p>
+<p>&#x27;Go and tell my servant David,&quot;Thus the Lord speaks: Are you the man to build me a house to dwell in?</p>
+<p>I took you from the pasture, from following the sheep, to be leader of my people Israel; I have been with you on all your expeditions; I have cutoff all your enemies before you.</p>
+<p>I will give you fame as great as the fame of the greatest on earth.</p>
+<p>I will provide a place for my people Israel; I will plant them there and they shall dwell in that place and never be disturbed again; nor shall the wicked continue to oppress them as they did, in the days when I appointed judges over my people Israel; I will give them rest from all their enemies.</p>
+<p>The Lord will make you great; the Lord will make you a House.</p>
+<p>And when</p>
+<p>your days are ended and you are laid to rest with your ancestors, I will preserve the offspring of your body after you and make his sovereignty secure.</p>
+<p>I will be a father to him and he a son to me.</p>
+<p>Your House and your sovereignty will always stand secure before me and your throne be established for ever.&quot;&#x27;</p>
 <p>The word of the Lord. Thanks be to God.</p>
-<p>THIRD SUNDAY OF ADVENT (GAUDETE)</p>
-<p>13th December 2026</p>
-<p>The coming of Christ is a message of joy: a joy founded and rooted in God&#x27;s love and care for his people, and his promise of an eternal companionship.</p>
-<p>RESPONSORIAL PSALM (Ps. Lk. 1)</p>
-<p>R. My soul rejoices in my God.</p>
-<p>1. My soul glorifies the Lord, my spirit rejoices in God, my Saviour. He looks on his servant in his nothingness; henceforth all ages will call me blessed. (R)</p>
-<p>2. The Almighty works marvels for me. Holy his name! His mercy is from age to age, on those who fear him. (R)</p>
-<p>3. He fills the starving with good things, sends the rich away empty. He protects Israel, his servant, remembering his mercy. (R)</p>
-<p>SECOND READING 1 Thessalonians 5:16-24</p>
-<p>A reading from St. Paul&#x27;s first letter to the Thessalonians</p>
-<p>Be happy at all times; pray constantly; and for all things give thanks to God, because this is what God expects you to do in Christ Jesus.</p>
-<p>Never try to suppress the Spirit or treat the gift of prophecy with contempt; think before you do anything - hold on to what is good and avoid every form of evil.</p>
-<p>May the God of peace make you perfect and holy; and may you all be kept safe and blameless, spirit, soul and body, for the coming of our Lord Jesus Christ. God has called you and he will not fail you.</p>
+<h4 class="b-sub">RESPONSORIAL PSALM (Ps 88)</h4>
+<p>R. I will sing for ever of your love, O Lord.</p>
+<p>1. I will sing for ever of your love, O Lord; through all ages my mouth will proclaim your truth.</p>
+<p>Of this I am sure, that your love lasts for ever, that your truth is firmly established as the heavens. (R)</p>
+<p>2. &#x27;I have made a covenant with my chosen one; I have sworn to David my servant:</p>
+<p>I will establish your dynasty for ever and set up your throne through all ages.&#x27; (R)</p>
+<p>3. He will say to me:&#x27;You are my father, my God, the rock who saves me.&#x27;</p>
+<p>I will keep my love for him always; for him my covenant shall endure. (R)</p>
+<h4 class="b-sub">SECOND READING Romans 16:25-27</h4>
+<p>A reading from St. Paul&#x27;s letter to the Romans</p>
+<p>Glory to him who is able to give you the strength to live according to the Good News I preach, and in which I proclaim Jesus Christ, the revelation of a mystery kept secret for endless ages, but now so clear that it must be broadcast to pagans everywhere to bring them to the obedience of the faith.</p>
+<p>This is only what scripture has predicted, and it is all part of the way the eternal God wants things to be.</p>
+<p>He alone is wisdom; give glory therefore to him through Jesus Christ for ever and ever.</p>
+<p>Amen.</p>
 <p>The word of the Lord. Thanks be to God.</p>
-<p>GOSPEL ACCLAMATION</p>
-<p>Alleluia, alleluia! The spirit of the Lord has been given to me. He has sent me to bring good news to the poor. Alleluia!</p>
-<p>GOSPEL John 1:6-8. 19-28</p>
-<p>A reading from the holy Gospel according to John.</p>
-<p>A man came, sent by God.</p>
-<p>His name was John.</p>
-<p>He came as a witness, as a witness to speak for the light, so that everyone might believe through him.</p>
-<p>He was not the light, only a witness to speak for the light.</p>
-<p>This is how John appeared as a witness. When the Jews sent priests and Levites from Jerusalem to ask him,&#x27;Who are you?&#x27; he not only declared, but he declared quite openly, &#x27;I am not the Christ.&#x27; &#x27;Well then,&#x27; they asked, &#x27;are you Elijah?&#x27; &#x27;I am not,&#x27; he said. &#x27;Are you the Prophet?</p>
-<p>He answered, So they said to him,&#x27;Who are you?</p>
-<p>We must take back an answer to those who sent us.</p>
-<p>What have you to say about yourself?&#x27; So John said, &#x27;I am as Isaiah prophesied:</p>
-<p>a voice that cries in the wilderness: Make a straight way for the Lord.&#x27;</p>
-<p>Now these men had been sent by the Pharisees, and they put this further question to him,&#x27;Why are you baptising if you are not the Christ, and not Elijah, and not the prophet?</p>
-<p>John replied, &#x27;I baptise with water; but there stands among you - unknown to you - the one who is coming after me; and I am not fit to undo his sandal-strap.&#x27;</p>
-<p>This happened at Bethany, on the far side of the Jordan, where John was baptising.</p>
+<h4 class="b-sub">GOSPEL ACCLAMATION</h4>
+<p>Alleluia, alleluia!</p>
+<p>I am the handmaid of the Lord: let what you have said be done to me.</p>
+<p>Alleluia!</p>
+<h4 class="b-sub">GOSPEL Luke 1:26-38</h4>
+<p>A reading from the holy Gospel according to Luke</p>
+<p>The angel Gabriel was sent by God to a town in Galilee called Nazareth, to a virgin betrothed to a man named Joseph, of the House of David; and the virgin&#x27;s name was Mary.</p>
+<p>He went in and said to her, &#x27;Rejoice, so highly favoured!</p>
+<p>The Lord is with you.&#x27;She was deeply disturbed by these words and asked herself what this greeting could mean, but the angel said to her, &#x27;Mary, do not be afraid; you have won God&#x27;s favour.</p>
+<p>Listen! You are to conceive and bear a son, and you must name him Jesus.</p>
+<p>He will be great and will be called Son of the Most High.</p>
+<p>The Lord God will give him the throne of his ancestor David; he will rule over the House of Jacob for ever and his reign will have no end.</p>
+<p>Mary said to the angel, &#x27;Buthow can this come about, since I am a virgin?&#x27; &#x27;The Holy Spirit will come upon you&#x27; the angel answered&#x27;and the power of the Most High will cover you with its shadow.</p>
+<p>And so the child will be holy and will be called Son of God.</p>
+<p>Know this too: your kinswoman Elizabeth has, in her old age, herself conceived a son, and she whom people called barren is now in her sixth month, for nothing is impossible to God.&#x27; &#x27;I am the handmaid of the Lord,&#x27; said Mary&#x27;let what you have said be done to me.</p>
+<p>And the angel left her.</p>
 <p>The Gospel of the Lord.</p>
 <p>Praise to you, Lord Jesus Christ.</p>
-<p>NICENE CREED</p>
-<p>I believe in one God, the Father almighty, maker of heaven and earth, of all things visible and invisible.</p>
+<h4 class="b-sub">NICENE CREED</h4>
+<p>I believe in one God the Father almighty, maker of heaven and earth, of all things visible and invisible.</p>
 <p>I believe in one Lord Jesus Christ, the Only Begotten Son of God, born of the Father before all ages.</p>
 <p>God from God, Light from Light, true God from true God, begotten, not made, consubstantial with the Father; through him all things were made.</p>
 <p>For us men and for our salvation he came down from heaven,</p>
-<p>All bow for following three lines:</p>
 <p>and by the Holy Spirit was incarnate of the Virgin Mary, and became man.</p>
 <p>For our sake he was crucified under Pontius Pilate, he suffered death and was buried, and rose again on the third day in accordance with the Scriptures.</p>
 <p>He ascended into heaven and is seated at the right hand of the Father.</p>
@@ -1190,33 +1202,26 @@
 <p>I believe in the Holy Spirit, the Lord, the giver of life, who proceeds from the Father and the Son, who with the Father and the Son is adored and glorified, who has spoken through the prophets.</p>
 <p>I believe in one, holy, catholic and apostolic Church.</p>
 <p>I confess one Baptism for the forgiveness of sins and I look forward to the resurrection of the dead and the life of the world to come. Amen.</p>
-<h3 class="b-head">LITURGY OF THE EUCHARIST</h3>
+<p>LITURGY OF THE EUCHARIST</p>
 <p>Pray brothers and sisters.</p>
 <p>May the Lord accept the sacrifice at your hands for the praise and glory of his name, for our good and the good of all his holy Church.</p>
 <p>PRAYER OVER THE OFFERINGS</p>
-<p>May the sacrifice of our worship, Lord, we pray, be offered to you unceasingly, to complete what was begun in sacred mystery and powerfully accomplish for us your saving work.</p>
+<p>May the Holy Spirit, O Lord, sanctify these gifts laid upon your altar, just as he filled with his power the womb of the Blessed Virgin Mary.</p>
 <p>Through Christ our Lord.</p>
 <p>AFTER THE CONSECRATION</p>
 <p>We proclaim your Death, O Lord, and profess your Resurrection until you come again.</p>
 <p>COMMUNION ANTIPHON</p>
-<p>Say to the faint of heart: Be strong and do not fear. Behold, our God will come, and he will save us.</p>
+<p>Behold, a Virgin shall conceive and bear a son; and his name will be called Emmanuel.</p>
 <p>PRAYER AFTER COMMUNION</p>
-<p>We implore your mercy, Lord, that this divine sustenance may cleanse us of our faults and prepare us for the coming feasts. Through Christ our Lord.</p>
-<p>CONCLUDING RITE</p>
-<p>The Lord be with you.</p>
-<p>And with your spirit.</p>
-<p>May almighty God bless you, the Father, and the Son, and the Holy Spirit.</p>
-<p>Amen.</p>
-<p>Go in peace. Thanks be to God.</p>
-<p>Liturgical texts: concordat cum originali †Dermot Farrell, Archbishop of Dublin Other texts: cum permissu: †Dermot Farrell, Archbishop of Dublin Excerpts from the English Translation of the Roman Missal. 2010, International Commission on English in the Liturgy Corporation.</p>
-<p>All rights reserved.</p></div>
+<p>Having received this pledge of eternal redemption, we pray, almighty God, that, as the feast day of our salvation draws ever nearer, so we may press forward all the more eagerly to the worthy celebration of the mystery of your Son&#x27;s Nativity.</p>
+<p>Who lives and reigns for ever and ever.</p></div>
       <div class="note-box">Note: The text version is made automatically from the PDF and may contain errors, so please check the original PDF.</div>
     </div>
 
     <section class="parish-section">
       <h2 class="section-heading">Other CORK AND ROSS Parishes</h2>
       <input id="parish-filter" class="parish-filter" type="search" placeholder="Filter parishes..." aria-label="Filter parishes" />
-      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="aughadown"><a class="parish-link" href="aughadown.html" target="_blank" rel="noopener noreferrer">Aughadown</a></li><li class="parish-item" data-name="ballincollig"><a class="parish-link" href="ballincollig.html" target="_blank" rel="noopener noreferrer">Ballincollig</a></li><li class="parish-item" data-name="ballineaspaig"><a class="parish-link" href="ballineaspaig.html" target="_blank" rel="noopener noreferrer">Ballineaspaig</a></li><li class="parish-item" data-name="ballinhassig"><a class="parish-link" href="ballinhassig.html" target="_blank" rel="noopener noreferrer">Ballinhassig</a></li><li class="parish-item" data-name="ballinlough"><a class="parish-link" href="ballinlough.html" target="_blank" rel="noopener noreferrer">Ballinlough</a></li><li class="parish-item" data-name="ballinora"><a class="parish-link" href="ballinora.html" target="_blank" rel="noopener noreferrer">Ballinora</a></li><li class="parish-item" data-name="bantry"><a class="parish-link" href="bantry.html" target="_blank" rel="noopener noreferrer">Bantry</a></li><li class="parish-item" data-name="blackrock"><a class="parish-link" href="blackrock.html" target="_blank" rel="noopener noreferrer">Blackrock</a></li><li class="parish-item" data-name="blackrock road"><a class="parish-link" href="blackrockroad.html" target="_blank" rel="noopener noreferrer">Blackrock Road</a></li><li class="parish-item" data-name="carraig na bhfear"><a class="parish-link" href="carraignabhfear.html" target="_blank" rel="noopener noreferrer">Carraig na bhFear</a></li><li class="parish-item" data-name="carrigaline"><a class="parish-link" href="carrigaline.html" target="_blank" rel="noopener noreferrer">Carrigaline</a></li><li class="parish-item" data-name="curraheen road"><a class="parish-link" href="curraheenroad.html" target="_blank" rel="noopener noreferrer">Curraheen Road</a></li><li class="parish-item" data-name="douglas &amp; rochestown"><a class="parish-link" href="douglasrochestown.html" target="_blank" rel="noopener noreferrer">Douglas &amp; Rochestown</a></li><li class="parish-item" data-name="enniskeane &amp; desertserges"><a class="parish-link" href="enniskeanedesertserges.html" target="_blank" rel="noopener noreferrer">Enniskeane &amp; Desertserges</a></li><li class="parish-item" data-name="glanmire"><a class="parish-link" href="glanmire.html" target="_blank" rel="noopener noreferrer">Glanmire</a></li><li class="parish-item" data-name="glounthaune"><a class="parish-link" href="glounthaune.html" target="_blank" rel="noopener noreferrer">Glounthaune</a></li><li class="parish-item" data-name="gurranabraher"><a class="parish-link" href="gurranabraher.html" target="_blank" rel="noopener noreferrer">Gurranabraher</a></li><li class="parish-item" data-name="kilbrittain"><a class="parish-link" href="kilbrittain.html" target="_blank" rel="noopener noreferrer">Kilbrittain</a></li><li class="parish-item" data-name="kilmacabea"><a class="parish-link" href="kilmacabea.html" target="_blank" rel="noopener noreferrer">Kilmacabea</a></li><li class="parish-item" data-name="kilmichael"><a class="parish-link" href="kilmichael.html" target="_blank" rel="noopener noreferrer">Kilmichael</a></li><li class="parish-item" data-name="kilmurry"><a class="parish-link" href="kilmurry.html" target="_blank" rel="noopener noreferrer">Kilmurry</a></li><li class="parish-item" data-name="passage west"><a class="parish-link" href="passagewest.html" target="_blank" rel="noopener noreferrer">Passage West</a></li><li class="parish-item" data-name="tracton abbey"><a class="parish-link" href="tractonabbey.html" target="_blank" rel="noopener noreferrer">Tracton Abbey</a></li><li class="parish-item" data-name="turner&#x27;s cross"><a class="parish-link" href="turnerscross.html" target="_blank" rel="noopener noreferrer">Turner&#x27;s Cross</a></li><li class="parish-item" data-name="upper mayfield"><a class="parish-link" href="uppermayfield.html" target="_blank" rel="noopener noreferrer">Upper Mayfield</a></li><li class="parish-item" data-name="watergrasshill &amp; glenville"><a class="parish-link" href="watergrasshillglenville.html" target="_blank" rel="noopener noreferrer">Watergrasshill &amp; Glenville</a></li></ul>
+      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="aughadown"><a class="parish-link" href="aughadown.html" target="_blank" rel="noopener noreferrer">Aughadown</a></li><li class="parish-item" data-name="ballincollig"><a class="parish-link" href="ballincollig.html" target="_blank" rel="noopener noreferrer">Ballincollig</a></li><li class="parish-item" data-name="ballineaspaig"><a class="parish-link" href="ballineaspaig.html" target="_blank" rel="noopener noreferrer">Ballineaspaig</a></li><li class="parish-item" data-name="ballinhassig"><a class="parish-link" href="ballinhassig.html" target="_blank" rel="noopener noreferrer">Ballinhassig</a></li><li class="parish-item" data-name="ballinlough"><a class="parish-link" href="ballinlough.html" target="_blank" rel="noopener noreferrer">Ballinlough</a></li><li class="parish-item" data-name="ballinora"><a class="parish-link" href="ballinora.html" target="_blank" rel="noopener noreferrer">Ballinora</a></li><li class="parish-item" data-name="bantry"><a class="parish-link" href="bantry.html" target="_blank" rel="noopener noreferrer">Bantry</a></li><li class="parish-item" data-name="blackrock"><a class="parish-link" href="blackrock.html" target="_blank" rel="noopener noreferrer">Blackrock</a></li><li class="parish-item" data-name="blackrock road"><a class="parish-link" href="blackrockroad.html" target="_blank" rel="noopener noreferrer">Blackrock Road</a></li><li class="parish-item" data-name="castlehaven &amp; myross"><a class="parish-link" href="castlehavenmyross.html" target="_blank" rel="noopener noreferrer">Castlehaven &amp; Myross</a></li><li class="parish-item" data-name="curraheen road"><a class="parish-link" href="curraheenroad.html" target="_blank" rel="noopener noreferrer">Curraheen Road</a></li><li class="parish-item" data-name="glanmire"><a class="parish-link" href="glanmire.html" target="_blank" rel="noopener noreferrer">Glanmire</a></li><li class="parish-item" data-name="gurranabraher"><a class="parish-link" href="gurranabraher.html" target="_blank" rel="noopener noreferrer">Gurranabraher</a></li><li class="parish-item" data-name="kilbrittain"><a class="parish-link" href="kilbrittain.html" target="_blank" rel="noopener noreferrer">Kilbrittain</a></li><li class="parish-item" data-name="kilmurry"><a class="parish-link" href="kilmurry.html" target="_blank" rel="noopener noreferrer">Kilmurry</a></li><li class="parish-item" data-name="kinsale"><a class="parish-link" href="kinsale.html" target="_blank" rel="noopener noreferrer">Kinsale</a></li><li class="parish-item" data-name="ovens &amp; farran"><a class="parish-link" href="ovensfarran.html" target="_blank" rel="noopener noreferrer">Ovens &amp; Farran</a></li><li class="parish-item" data-name="turner&#x27;s cross"><a class="parish-link" href="turnerscross.html" target="_blank" rel="noopener noreferrer">Turner&#x27;s Cross</a></li><li class="parish-item" data-name="upper mayfield"><a class="parish-link" href="uppermayfield.html" target="_blank" rel="noopener noreferrer">Upper Mayfield</a></li></ul>
     </section>
   </div>
   <footer class="pp-footer"><div class="footer-inner"><span>© 2026 Parish Press</span><a class="pp-credits-link" href="/credits/">Photo credits</a></div></footer>

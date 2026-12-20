@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5" />
-  <title>Drumragh Bulletin — 13/12/2026</title>
+  <title>Drumragh Bulletin — 20/12/2026</title>
   <link rel="icon" type="image/png" href="/favicon.png" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   
@@ -227,9 +227,15 @@
       color: #fff;
       flex: 0 0 auto;
     }
-    .pdf-inpage-backup { display: flex; gap: 8px; flex-wrap: wrap; }
-    .pdf-inpage-backup a { color: #fff; font-weight: 700; font-size: 0.85rem; }
-    .pdf-inpage-status { padding: 10px 12px; background: #1f3d3c; color: #d8f0ee; font-size: 0.9rem; }
+    /* Open PDF (left) / Download (right) buttons; same rules as the
+       pp-pdf-toolbar-style block that pdf-inpage-viewer.js injects. */
+    .pdf-inpage-toolbar .pdf-inpage-backup{display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:8px;width:100%}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-width:44px;min-height:44px;padding:8px 18px;background:#166678;color:#fff;border:2px solid #fff;border-radius:8px;font-weight:700;font-size:1rem;line-height:1.2;text-decoration:none;white-space:nowrap;cursor:pointer}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab:hover,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download:hover{background:#fff;color:#166678}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab:focus-visible,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download:focus-visible{outline:3px solid #ffd89a;outline-offset:2px}
+    .pdf-inpage-status { padding: 10px 12px; background: #166678; color: #fff; font-size: 0.9rem; }
+    html body .pdf-inpage-viewer .pdf-inpage-status{background:#166678;color:#fff;border-top:1px solid rgba(255,255,255,.2)}
+    html body .pdf-inpage-viewer .pdf-inpage-status.is-error{background:#ffd89a;color:#3b1f00;border-top-color:#8a5a00}
     .pdf-inpage-pages {
       box-sizing: border-box;
       flex: 0 0 auto;
@@ -988,12 +994,12 @@
   <div class="page">
     
     <header class="header has-hero" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/Derry_St._Eugene%27s_Cathedral_2019_09_29.jpg/1280px-Derry_St._Eugene%27s_Cathedral_2019_09_29.jpg');background-position:center;">
-      <a class="back-link" href="../../dioceses/derry/index.html" target="_blank" rel="noopener noreferrer">← Back to Derry newsletters</a>
+      <a class="back-link" href="../../dioceses/derry/index.html">← Back to Derry newsletters</a>
       <p class="diocese-label">DERRY</p>
       <h1>Drumragh Parish Bulletin</h1>
       <p class="hero-text">Mass times, notices and parish news from Drumragh.</p>
       
-      <p class="meta">This week&#x27;s bulletin for Drumragh — 13/12/2026. Also in the Derry Diocese newsletters.</p>
+      <p class="meta">This week&#x27;s bulletin for Drumragh — 20/12/2026. Also in the Derry Diocese newsletters.</p>
       <a class="download-link-top pdf-force-download" href="drumraghparish.pdf" download="drumraghparish.pdf">Download (PDF)</a>
     </header>
     
@@ -1050,150 +1056,145 @@
         </div>
         <a class="ocr-open-text" href="drumraghparish-ocr.html" target="_blank" rel="noopener noreferrer">Open text in new tab</a>
       </div>
-      <div id="ocr-panel"><header class="ocr-parish-masthead" id="ocr-parish-drumragh" data-parish-name="Drumragh"><h2 class="ocr-parish-name">Drumragh</h2><p class="ocr-parish-date">13/12/2026</p></header>
+      <div id="ocr-panel"><header class="ocr-parish-masthead" id="ocr-parish-drumragh" data-parish-name="Drumragh"><h2 class="ocr-parish-name">Drumragh</h2><p class="ocr-parish-date">20/12/2026</p></header>
 <p class="page-label">Page 1</p>
 <p>Parish of Drumragh</p>
 <p>Sacred Heart Church, Omagh</p>
 <p>St. Mary’s Church, Drumragh</p>
-<p>13th December 2026</p>
+<p>20th December 2026</p>
 <p>Fr Paul Fraser PP</p>
 <h4 class="b-sub">E-Mail</h4>
 <p><a href="mailto:info@drumraghparish.com" target="_blank" rel="noopener noreferrer">info@drumraghparish.com</a></p>
 <p>Website: <a href="https://www.drumraghparish.com" target="_blank" rel="noopener noreferrer">www.drumraghparish.com</a></p>
 <p>Parish Office <a href="tel:+442882242092" style="color:#1d4ed8;font-weight:600;">028 82242092</a></p>
-<p>Open: Mon/Tues/Thurs 9-2pm</p>
-<p>Mass &amp; Confession Times</p>
-<p>Sacred Heart, Omagh 5.30pm Saturday Vigil, 10.00am &amp; 12.30pm</p>
-<p>St. Mary’s, Drumragh 10.30am</p>
+<p>Closed from Tuesday 22nd until 4th January</p>
+<p>A Christmas Message from Fr Paul</p>
+<p>Dear parishioners,</p>
+<p>As Christmas draws near, I find myself thinking of how the shepherds must have</p>
+<p>felt: called at short notice to somewhere new, not quite sure what to expect, and</p>
+<p>finding a welcome and great joy when they arrived.</p>
+<p>Since moving to Omagh at the end of October, I have met that same welcome.</p>
+<p>Thank you for your kindness, your patience and your prayers. These first weeks</p>
+<p>have been busy, and I am still learning names and finding my way, but I have</p>
+<p>already seen how much faith and generosity there is in this parish.</p>
+<p>So much of that goodness is done quietly. To all who serve at our liturgies, who</p>
+<p>sing, read, clean, decorate, count, visit and organise, to our parish staff and groups</p>
+<p>and to our schools: thank you. The parish lives because of you. We owe a huge</p>
+<p>debt of gratitude to Fr Kevin and Fr Malachy for the generosity they showed in</p>
+<p>taking care of the Parish over the past year and we are grateful to for the patience</p>
+<p>shown by our neighbours in Cappagh Parish during that time.</p>
+<p>There are many of you I have yet to meet, and I look forward to that in the New</p>
+<p>Year. Please do stop and say hello. I would love to hear your hopes for our parish.</p>
+<p>Christmas is not easy for everyone. If you are grieving, unwell, worried or alone</p>
+<p>this year, please know that you are in my prayers. Christ was born into a world of</p>
+<p>uncertainty, and he comes close to us in ours.</p>
+<p>To those coming home, and to anyone who has not been to church for a while, you</p>
+<p>are very welcome. There is a place for you here.</p>
+<p>May the peace of the Christ Child fill your hearts and homes. I wish you and your</p>
+<p>families a happy and holy Christmas, and every blessing in 2027.</p>
+<p>Fr Paul Fraser, PP</p>
+<p>MASS TIMES FOR CHRISTMAS</p>
+<p>Sacred Heart Church</p>
+<p>Christmas Eve 5pm &amp; 9pm</p>
+<p>Christmas Day 9.30am &amp; 12.30pm</p>
+<p>St Mary’s, Drumragh</p>
+<p>Christmas Eve 7pm</p>
+<p>Christmas Day 11am</p>
+<p>Drumragh</p>
+<hr>
+<p class="page-label">Page 2</p>
+<p>Anniversary Mass Intentions Sacred Heart Church</p>
+<p>Saturday 26th December 5.30am Eileen Gray – 1st Anniversary</p>
+<p>John Joe &amp; Michael McDonagh – Anniv.</p>
+<p>Sunday 27th December 9.30am Bridget Maguire – 1st Anniversary</p>
+<p>12.30pm Wil McNamee – Month Mind</p>
+<h3 class="b-head">Recently Deceased</h3>
+<p>Mary Conlan, Cyril Baxter, Drum Road Omagh</p>
+<p>May they rest in peace.</p>
+<p>Baptisms - We welcome into our Parish Community -</p>
+<p>Fodhla Francesca Bryan &amp; Croia Roise McCrory</p>
+<p>who were baptised on 12th December</p>
 <h3 class="b-head">Weekday Mass</h3>
-<p>Times unless otherwise announced</p>
-<p>Sacred Heart 10.00am Mon-Sat 7.30pm Thursday</p>
-<p>Eucharistic Adoration Thursday after the 10.00am Mass until 6.45pm</p>
+<p>times this week.</p>
+<p>Monday/Tuesday/Wednesday 21st, 22nd &amp; 23rd - 10 am Mass</p>
+<p>Followed by confessions after each Mass</p>
+<p>Thursday morning 24th NO Morning Mass but there will be confessions</p>
+<p>at 10am</p>
+<p>Weekend Mass Times from Saturday 26th December</p>
+<p>Sacred Heart, Omagh 5.30pm Saturday Vigil, 9.30am &amp; 12.30pm</p>
+<p>St. Mary’s, Drumragh 11.00am</p>
+<h3 class="b-head">Weekday Mass</h3>
+<p>Times W/C MONDAY 28th unless otherwise announced</p>
+<p>Sacred Heart 10.00am Mon-Sat NO EVENING MASS ON THURS 31ST</p>
+<p>NO Eucharistic Adoration on Thursday</p>
 <p>Confessions unless otherwise announced</p>
-<p>Sacred Heart</p>
-<p>Saturdays after the 10.00am Mass</p>
+<p>Sacred Heart Saturdays after the 10.00am Mass</p>
 <p>Christ the King Saturday 5.30pm – 6.20pm</p>
-<p>St Mary’s Killyclogher Saturdays after the 10.00am Mass</p>
-<p>Simbang Gabi at Sacred Heart</p>
-<p>On Friday 18th December at 6pm, Sacred Heart Church&#x27;s Filipino community</p>
-<p>will hold their traditional celebration of Simbang Gabi.</p>
-<p>Simbang Gabi (Tagalog for &quot;night Mass&quot;) is a much-loved Filipino Catholic</p>
-<p>tradition. Usually, it is the custom for nine Masses to be held, one each day from</p>
-<p>16th to 24th December. The Masses honour Mary and help us prepare for the birth</p>
-<p>of Christ.</p>
-<p>All parishioners are warmly invited to join our Filipino community for this special</p>
-<p>Advent celebration.</p>
 <p>Advent Communal Penance Service</p>
 <p>This year, for the first time in our parish, we will celebrate a communal Penance</p>
 <p>Service. We hope everyone will take the opportunity to come together for this</p>
 <p>special celebration of God’s forgiveness.</p>
 <p>We ask that everyone be seated in the church at 7.30pm for the beginning of the</p>
-<p>service.</p>
-<p>The service will begin with a Scripture reading and prayers, followed by an</p>
-<p>examination of conscience. We will then pray the Act of Contrition together.</p>
-<p>After this, everyone will come forward individually to confess their sins and receive</p>
-<p>absolution from a priest. You will then return to your seat, following the same</p>
-<p>routine as when coming forward for Holy Communion.</p>
+<p>service. The service will begin with a Scripture reading and prayers, followed by</p>
+<p>an examination of conscience. We will then pray the Act of Contrition together.</p>
+<p>After this, everyone will come forward individually to confess their sins and</p>
+<p>receive absolution from a priest. You will then return to your seat, following the</p>
+<p>same routine as when coming forward for Holy Communion.</p>
 <p>There will be a number of visiting priests available to hear confessions.</p>
 <p>Dates &amp; Times of the Services:</p>
 <p>Monday 21st December: 7.30pm in Sacred Heart Church, Omagh</p>
 <p>Tuesday 22nd December: 7.30pm in Christ the King Church, Strathroy</p>
-<p>Drumragh</p>
-<hr>
-<p class="page-label">Page 2</p>
-<p>Annual Carol Service</p>
-<p>Sunday 20th December: 6pm in St. Mary’s Church, Killyclogher.</p>
-<p>Celebrate the Christmas Story. Seasonal refreshments served after in the hall.</p>
-<p>Everyone is very welcome!</p>
-<p>Anniversary Mass Intentions Sacred Heart Church</p>
-<p>Thursday 17th December 7.30pm Eamon Baxter – Month Mind</p>
-<p>Saturday 18th December 10.00am DDS Mass</p>
-<p>Saturday 19th December 5.30am Michael McGlade – 1st Anniversary</p>
-<p>Mary Broderick – 1st Anniversary</p>
-<p>Helen Furey – 2nd Anniversary</p>
-<p>Cissie Cox – 3rd Anniversary</p>
-<h3 class="b-head">Recently Deceased</h3>
-<p>Brendan Logue, Ann McDonagh, Cathal McGrath</p>
-<p>May they rest in peace.</p>
-<p>Vocations - We pray for our seminarians and the men discerning a vocation to the</p>
-<p>diocesan priesthood, that they, like John the Baptist, will be &quot;.witnesses to speak</p>
-<p>for the Light,&quot; that they will bring the loving, healing, and merciful love and peace</p>
-<p>of Christ into the world.</p>
-<p>Bring Your Baby Jesus to Mass: Bambinelli Sunday, 13th December</p>
-<p>Today, we will hold a Bambinelli blessing. Bambinelli is Italian for &quot;little babies,&quot;</p>
-<p>and the custom comes from Rome. For many years families there have brought the</p>
-<p>Christ Child figures from their nativity sets to St Peter&#x27;s Square on this Sunday to</p>
-<p>be blessed by the Pope.</p>
-<p>Please take the baby Jesus out of your nativity set at home and bring it with you to</p>
-<p>Mass on 12/13th December. Everyone will be invited to hold up their figurines for</p>
-<p>a special blessing. Then take your Bambinello home and wrap it in a piece of cloth</p>
-<p>or paper and place it near your crib or under your Christmas tree. On Christmas,</p>
-<p>after you&#x27;ve been to Mass, place the Bambinello in the manger as a sign that Christ</p>
-<p>is coming into your home and your family.</p>
-<p>Everyone is welcome to take part, and children especially love it. If you don&#x27;t have</p>
-<p>a nativity set, come along anyway and share in the blessing.</p>
-<p>Gaudete! Rejoice, the Lord is near.</p>
-<p>St Conor’s Advent Mass</p>
-<p>Tuesday 15th December at 7pm in Sacred Heart Church. Children from P3-P7</p>
-<p>will sit with their classes, all parents, grandparents and family members are</p>
-<p>welcome.</p>
-<p>SICK VISITATION</p>
-<p>Fr Paul Fraser will visit the sick in Tamlaght Road area on Friday 18th</p>
-<p>December in the afternoon.</p>
 <hr>
 <p class="page-label">Page 3</p>
-<p>Clanabogan</p>
-<p>Development</p>
-<p>Initiative</p>
-<p>Christmas Lights switch on at Vivo</p>
-<p>Clanabogan TODAY Sunday 13th</p>
-<p>December at 5pm.</p>
-<p>Cross Community Choir with Santa as the</p>
-<p>special guest at 5.30 pm.</p>
-<p>Refreshments served and everyone welcome.</p>
-<p>Carer/Personal Assistant wanted.</p>
-<p>Supporting a lady in her early 60’s with early-onset Alzheimer’s.</p>
-<p>Looking for someone kind, patient and reliable 25 hours per week/Job share</p>
-<p>considered. 10 hours for 1 person &amp; 15 hours for another</p>
-<p>Full Driving licence &amp; Access NI check required.</p>
-<p>Direct Payment only. Interested? Get in touch – Contact <a href="tel:+3537870568391" style="color:#1d4ed8;font-weight:600;">07870568391</a></p>
-<p>The Royal National institute of the Deaf are holding their bimonthly free drop</p>
-<p>in event in the Omagh Methodist church hall on Thursday 17th December from</p>
-<p>10.30 - 12.30, come along and have your hearing checked, new batteries provided</p>
-<p>and advice on how to get the best from your aids.</p>
-<p>The St Vincent de Paul Annual Christmas collection will be taken up after all</p>
-<p>Masses this weekend - 12th &amp; 13th December.</p>
-<p>A Walk through the Christmas Story</p>
-<p>Come and join us this year for a walk through the Christmas story around St.</p>
-<p>Patrick&#x27;s Catholic Church in Crossroads, Killygordon. This self-guided tour will</p>
-<p>include different scenes set up around the Church from the Christmas story and</p>
-<p>includes a Live Crib with animals, finishing up with candlelit adoration and</p>
-<p>Christmas carols inside the Church with confessions available throughout.</p>
-<p>Hot chocolate and refreshments will be served across the road at the Parochial</p>
-<p>House. This free event will be open from 4-6pm on Sunday, December 20th.</p>
-<p>*If you would like to help as a volunteer or donate anything, please contact the</p>
-<p>Servant Sisters at <a href="tel:+353858763564" style="color:#1d4ed8;font-weight:600;">085 876 3564</a> / <a href="mailto:derryshm@homeofthemother.org" target="_blank" rel="noopener noreferrer">derryshm@homeofthemother.org</a>.</p>
-<p>The Lough Derg Christmas Mass Bouquet Card is an ideal gift for family and</p>
-<p>friends. Mgr. Joe will offer the 10:30am Mass on Christmas Morning for the</p>
-<p>intentions of all who gave and received a Lough Derg Christmas Mass</p>
-<p>Bouquet. The Special Mass will be live streamed on</p>
-<p>Irish language singing group meeting in the Tara Centre on Thursday nights</p>
-<p>from7pm - 8.30pm, new members welcome. Tel. Sean on <a href="tel:+3537979530616" style="color:#1d4ed8;font-weight:600;">07979530616</a>'</p>
-<p>Christmas Gift Idea</p>
-<p>Drumragh Parish Draw</p>
-<p>Gift Cards are available at the</p>
-<h3 class="b-head">Parish Office</h3>
-<p>(£60) until TUES</p>
-<p>22nd. An ideal Christmas Gift.</p>
-<p>Card Payments can now be</p>
-<p>accepted at the Parish Office.</p>
+<p>ANNUAL CAROL SERVICE</p>
+<p>Sunday 20th December: 6pm in St. Mary’s Church, Killyclogher. Celebrate the</p>
+<p>Christmas Story. Seasonal refreshments served after in the hall. Everyone is very</p>
+<p>welcome!</p>
+<p>Sacred Heart College Open Night 2027</p>
+<p>The Governor, Principal, staff and pupils warmly invite transfer pupils and their</p>
+<p>parents to view the extensive range of facilities during our Open Night on</p>
+<p>Thursday 14 January 2027 at 6.00pm.</p>
+<h4 class="b-sub">Telephone</h4>
+<p><a href="tel:+442882242717" style="color:#1d4ed8;font-weight:600;">02882242717</a></p>
+<p>JOHN PAUL 11 MEETING</p>
+<p>A meeting for John Paul 11 candidates will take place on Monday 21st December</p>
+<p>at 7pm in the Pastoral Centre, to prepare for commissioning and to meet the</p>
+<p>coordinators. (The meeting should last approx. 45 mins).</p>
+<p>Parish Draw Gift Cards are available to purchase at the Parish office up</p>
+<p>until 1 pm on Tuesday 22nd Dec.</p>
+<p>Card payments can now be accepted.</p>
+<p>Training Evening: Eucharistic Ministers (Church &amp; Care Homes)</p>
+<p>There will be a Evening of Training for New Eucharistic Ministers, who will serve</p>
+<p>at Mass or visit care homes or housebound parishioners. The training will take place</p>
+<p>on Tuesday 5th January 2027 at 8pm in Christ the King Church, Strathroy.</p>
+<p>Current ministers, who were unable to attend the training evenings in November,</p>
+<p>are encouraged to also attend.</p>
+<p>Adult Safeguarding Training Session</p>
+<p>There will be an Adult Safeguarding session on Monday 18th January 2027 at 7pm</p>
+<p>in The Parish Centre, Killyclogher. This training is only for parish staff and parish</p>
+<p>volunteers who have regular or direct contact with adults. If you are a volunteer in</p>
+<p>Drumragh Parish and are unsure if you need attend, please contact the parish office</p>
+<p>on <a href="tel:+442882242092" style="color:#1d4ed8;font-weight:600;">02882242092</a></p>
+<p>.</p>
+<p>Personal Prayer</p>
+<p>Heavenly Father, help us to be happy for the right reasons. Only your Son’s</p>
+<p>second coming can show us what true happiness is. The advertisers explore our</p>
+<p>weakness to convince us that happiness is having things, consuming more and</p>
+<p>more, looking young beyond our years.</p>
+<p>The stable at Bethlehem wants to show us that it lies elsewhere. Free us from false</p>
+<p>values and from our sins. Open the prisons we have made for ourselves by</p>
+<p>sending your Son, the Key of David. Amen</p>
 <hr>
 <p class="page-label">Page 4</p>
+<p>St Joseph’s Hall</p>
+<h4 class="b-sub">email</h4>
+<p><a href="mailto:stjosephshallomagh@gmail.com" target="_blank" rel="noopener noreferrer">stjosephshallomagh@gmail.com</a></p>
+<p>Booking forms and hall rates are available to download at drumraghparish.com/st.joseph’s hall</p>
+<p>HALL CLOSED UNTIL NEW YEAR EXCEPT FOR</p>
+<p>BINGO ON TUESDAY 22ND &amp; 29TH DECEMBER</p>
 <p>CRIB FESTIVAL</p>
 <p>Unfortunately, the Crib Festival was cancelled this year due to unforeseen</p>
-<p>circumstances. Some people have expressed an interest in an online version; we will</p>
-<p>share some photos and videos of the cribs with you throughout Advent via our</p>
-<p>Facebook page (Crib Festival 2026).</p>
+<p>circumstances.</p>
 <p>We still hope to raise funds for our three charities (Gaza, Ukraine and Mellon</p>
 <p>Educate)</p>
 <p>during</p>
@@ -1205,23 +1206,16 @@
 <p>Just Giving</p>
 <p>page.</p>
 <p>(<a href="https://justgiving.com/crowdfunding/cribfestival2026" target="_blank" rel="noopener noreferrer">https://justgiving.com/crowdfunding/cribfestival2026</a>)</p>
-<p>If you wish to donate it would be greatly appreciated.</p>
-<p>We would like to thank everyone who has supported the festival over previous years</p>
-<p>and for their continued kindness and generosity</p>
-<p>School Carol Services this week</p>
-<p>Monday 15th Sacred Heart College at 2.30pm</p>
-<p>Tuesday 16th CBS at 11.15am</p>
-<p>Tuesday 16th Loreto Grammar at 2.15pm</p>
-<p>Cappagh Padre Pio prayer group pilgrimage to Medjugorje.</p>
-<p>21st April - 28th of April 2027. Return flights from Derry to Mostar.</p>
-<p>Early booking before end of January is £795 pps. Limited spaces available.</p>
-<p>For more information contact Maire on 07799 112224 or Clare on <a href="tel:+3537778025587" style="color:#1d4ed8;font-weight:600;">07778025587</a></p>
-<p>Children in Crossfire&#x27;s Advent Appeal packs are available at the</p>
-<p>back of the chapel. This year, they are highlighting a programme</p>
-<p>which aims to provide a daily nutritious meal for primary school</p>
-<p>children in Tanzania&#x27;s Kondoa district. You can watch a short video by scanning</p>
-<p>the QR code. Please pick up a pack and support Children in Crossfire this</p>
-<p>Christmas.</p>
+<p>If you wish to donate it would be greatly appreciated</p>
+<p>Blood Donation - Book now for our local community blood donation session!</p>
+<p>First Presbyterian Church, Dublin Road</p>
+<p>Thursday 31st Dec 10am – 3pm The link to book an appointment is:</p>
+<p>Cappagh Padre Pio prayer group Pilgrimages 2027</p>
+<p>Medjugorje. 21st April to 28th April 2027.</p>
+<p>Flight from Derry to Mostar. Early booking before end of January is £795 pps.</p>
+<p>Italy Pilgrimage. San Giovanni, Loreto and Assisi, 15th of September to the 22nd</p>
+<p>Price is £1215pps</p>
+<p>If interested contact Maire <a href="tel:+3537799112224" style="color:#1d4ed8;font-weight:600;">07799112224</a> or <a href="tel:+3537778025587" style="color:#1d4ed8;font-weight:600;">07778025587</a></p>
 <p>Carer Required</p>
 <p>We are looking for a mature, caring and reliable person to provide support and</p>
 <p>companionship to an elderly couple in their own home in Omagh town.</p>
@@ -1229,20 +1223,24 @@
 <p>the right person. Previous experience caring for elderly desirable. Direct payments</p>
 <p>or other options available.</p>
 <p>Please contact <a href="tel:+3537715564202" style="color:#1d4ed8;font-weight:600;">07715564202</a> for further information.</p>
-<p>St Joseph’s Hall</p>
-<h4 class="b-sub">email</h4>
-<p><a href="mailto:stjosephshallomagh@gmail.com" target="_blank" rel="noopener noreferrer">stjosephshallomagh@gmail.com</a></p>
-<p>Booking forms and hall rates are available to download at drumraghparish.com/st.joseph’s hall</p>
-<p>From Christmas Day there will be a new Weekend Mass Schedule</p>
-<p>Vigil 5.30pm / 9.30am / 12.30pm</p>
-<p>St Mary’s, Drumragh 11.00am</p></div>
+<p>A Walk through the Christmas Story</p>
+<p>Come and join us this year for a walk through the Christmas story around St.</p>
+<p>Patrick&#x27;s Catholic Church in Crossroads, Killygordon. This self-guided tour will</p>
+<p>include different scenes set up around the Church from the Christmas story and</p>
+<p>includes a Live Crib with animals, finishing up with candlelit adoration and</p>
+<p>Christmas carols inside the Church with confessions available throughout.</p>
+<p>Hot chocolate and refreshments will be served across the road at the Parochial</p>
+<p>House. This free event will be open from 4-6pm on Sunday, December 20th.</p>
+<p>*If you would like to help as a volunteer or donate anything, please contact the</p>
+<p>Servant Sisters at <a href="tel:+353858763564" style="color:#1d4ed8;font-weight:600;">085 876 3564</a> / <a href="mailto:derryshm@homeofthemother.org" target="_blank" rel="noopener noreferrer">derryshm@homeofthemother.org</a>.</p>
+<p>PARISH OFFICE CLOSED FROM TUESDAY 22ND DEC UNTIL MONDAY 4TH JANUARY</p></div>
       <div class="note-box">Note: The text version is made automatically from the PDF and may contain errors, so please check the original PDF.</div>
     </div>
 
     <section class="parish-section">
       <h2 class="section-heading">Other DERRY Parishes</h2>
       <input id="parish-filter" class="parish-filter" type="search" placeholder="Filter parishes..." aria-label="Filter parishes" />
-      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="aghyaran"><a class="parish-link" href="parishofaghyaran.html" target="_blank" rel="noopener noreferrer">Aghyaran</a></li><li class="parish-item" data-name="ardmore"><a class="parish-link" href="ardmoreparish.html" target="_blank" rel="noopener noreferrer">Ardmore</a></li><li class="parish-item" data-name="ballinascreen (&amp; desertmartin amalgamated)"><a class="parish-link" href="parishofballinascreen.html" target="_blank" rel="noopener noreferrer">Ballinascreen (&amp; Desertmartin amalgamated)</a></li><li class="parish-item" data-name="banagher"><a class="parish-link" href="banagherparish.html" target="_blank" rel="noopener noreferrer">Banagher</a></li><li class="parish-item" data-name="bellaghy"><a class="parish-link" href="bellaghyparish.html" target="_blank" rel="noopener noreferrer">Bellaghy</a></li><li class="parish-item" data-name="buncrana"><a class="parish-link" href="buncranaparish.html" target="_blank" rel="noopener noreferrer">Buncrana</a></li><li class="parish-item" data-name="camus"><a class="parish-link" href="camusparish.html" target="_blank" rel="noopener noreferrer">Camus</a></li><li class="parish-item" data-name="cappagh (&amp; killyclogher amalgamated)"><a class="parish-link" href="cappaghparish.html" target="_blank" rel="noopener noreferrer">Cappagh (&amp; Killyclogher amalgamated)</a></li><li class="parish-item" data-name="carndonagh"><a class="parish-link" href="carndonaghparish.html" target="_blank" rel="noopener noreferrer">Carndonagh</a></li><li class="parish-item" data-name="castlederg"><a class="parish-link" href="castledergparish.html" target="_blank" rel="noopener noreferrer">Castlederg</a></li><li class="parish-item" data-name="claudy"><a class="parish-link" href="parishofclaudy.html" target="_blank" rel="noopener noreferrer">Claudy</a></li><li class="parish-item" data-name="clonleigh (strabane pastoral area)"><a class="parish-link" href="clonleighparish.html" target="_blank" rel="noopener noreferrer">Clonleigh (Strabane Pastoral Area)</a></li><li class="parish-item" data-name="clonmany"><a class="parish-link" href="clonmanyparish.html" target="_blank" rel="noopener noreferrer">Clonmany</a></li><li class="parish-item" data-name="coleraine (dunboe, macosquin, aghadowey)"><a class="parish-link" href="dmaparish.html" target="_blank" rel="noopener noreferrer">Coleraine (Dunboe, Macosquin, Aghadowey)</a></li><li class="parish-item" data-name="culdaff"><a class="parish-link" href="culdaffparish.html" target="_blank" rel="noopener noreferrer">Culdaff</a></li><li class="parish-item" data-name="drumquin"><a class="parish-link" href="drumquinparish.html" target="_blank" rel="noopener noreferrer">Drumquin</a></li><li class="parish-item" data-name="dungiven"><a class="parish-link" href="parishofdungiven.html" target="_blank" rel="noopener noreferrer">Dungiven</a></li><li class="parish-item" data-name="errigal"><a class="parish-link" href="errigalparish.html" target="_blank" rel="noopener noreferrer">Errigal</a></li><li class="parish-item" data-name="fahan"><a class="parish-link" href="fahanparish.html" target="_blank" rel="noopener noreferrer">Fahan</a></li><li class="parish-item" data-name="granaghan"><a class="parish-link" href="granaghanparish.html" target="_blank" rel="noopener noreferrer">Granaghan</a></li><li class="parish-item" data-name="greenlough"><a class="parish-link" href="greenlough.html" target="_blank" rel="noopener noreferrer">Greenlough</a></li><li class="parish-item" data-name="holy family"><a class="parish-link" href="holyfamily-parish.html" target="_blank" rel="noopener noreferrer">Holy Family</a></li><li class="parish-item" data-name="iskaheen"><a class="parish-link" href="iskaheenparish.html" target="_blank" rel="noopener noreferrer">Iskaheen</a></li><li class="parish-item" data-name="kilrea"><a class="parish-link" href="parishofkilrea.html" target="_blank" rel="noopener noreferrer">Kilrea</a></li><li class="parish-item" data-name="lavey"><a class="parish-link" href="laveyparish.html" target="_blank" rel="noopener noreferrer">Lavey</a></li><li class="parish-item" data-name="leckpatrick"><a class="parish-link" href="leckpatrickparish.html" target="_blank" rel="noopener noreferrer">Leckpatrick</a></li><li class="parish-item" data-name="limavady"><a class="parish-link" href="limavadyparish.html" target="_blank" rel="noopener noreferrer">Limavady</a></li><li class="parish-item" data-name="maghera (derry)"><a class="parish-link" href="magheraparishderry.html" target="_blank" rel="noopener noreferrer">Maghera (Derry)</a></li><li class="parish-item" data-name="melmount (mourne)"><a class="parish-link" href="melmountparish.html" target="_blank" rel="noopener noreferrer">Melmount (Mourne)</a></li><li class="parish-item" data-name="moville"><a class="parish-link" href="movilleparish.html" target="_blank" rel="noopener noreferrer">Moville</a></li><li class="parish-item" data-name="st eugene&#x27;s cathedral (templemore)"><a class="parish-link" href="steugenescathedral.html" target="_blank" rel="noopener noreferrer">St Eugene&#x27;s Cathedral (Templemore)</a></li><li class="parish-item" data-name="st mary&#x27;s parish creggan"><a class="parish-link" href="stmarysparishcreggan.html" target="_blank" rel="noopener noreferrer">St Mary&#x27;s Parish Creggan</a></li><li class="parish-item" data-name="star of the sea (magilligan)"><a class="parish-link" href="staroftheseacatholic.html" target="_blank" rel="noopener noreferrer">Star of the Sea (Magilligan)</a></li><li class="parish-item" data-name="waterside (&amp; strathfoyle amalgamated)"><a class="parish-link" href="watersideparish.html" target="_blank" rel="noopener noreferrer">Waterside (&amp; Strathfoyle amalgamated)</a></li></ul>
+      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="aghyaran"><a class="parish-link" href="parishofaghyaran.html" target="_blank" rel="noopener noreferrer">Aghyaran</a></li><li class="parish-item" data-name="ardmore"><a class="parish-link" href="ardmoreparish.html" target="_blank" rel="noopener noreferrer">Ardmore</a></li><li class="parish-item" data-name="ballinascreen (&amp; desertmartin amalgamated)"><a class="parish-link" href="parishofballinascreen.html" target="_blank" rel="noopener noreferrer">Ballinascreen (&amp; Desertmartin amalgamated)</a></li><li class="parish-item" data-name="banagher"><a class="parish-link" href="banagherparish.html" target="_blank" rel="noopener noreferrer">Banagher</a></li><li class="parish-item" data-name="bellaghy"><a class="parish-link" href="bellaghyparish.html" target="_blank" rel="noopener noreferrer">Bellaghy</a></li><li class="parish-item" data-name="buncrana"><a class="parish-link" href="buncranaparish.html" target="_blank" rel="noopener noreferrer">Buncrana</a></li><li class="parish-item" data-name="camus"><a class="parish-link" href="camusparish.html" target="_blank" rel="noopener noreferrer">Camus</a></li><li class="parish-item" data-name="cappagh (&amp; killyclogher amalgamated)"><a class="parish-link" href="cappaghparish.html" target="_blank" rel="noopener noreferrer">Cappagh (&amp; Killyclogher amalgamated)</a></li><li class="parish-item" data-name="carndonagh"><a class="parish-link" href="carndonaghparish.html" target="_blank" rel="noopener noreferrer">Carndonagh</a></li><li class="parish-item" data-name="castlederg"><a class="parish-link" href="castledergparish.html" target="_blank" rel="noopener noreferrer">Castlederg</a></li><li class="parish-item" data-name="claudy"><a class="parish-link" href="parishofclaudy.html" target="_blank" rel="noopener noreferrer">Claudy</a></li><li class="parish-item" data-name="clonleigh (strabane pastoral area)"><a class="parish-link" href="clonleighparish.html" target="_blank" rel="noopener noreferrer">Clonleigh (Strabane Pastoral Area)</a></li><li class="parish-item" data-name="clonmany"><a class="parish-link" href="clonmanyparish.html" target="_blank" rel="noopener noreferrer">Clonmany</a></li><li class="parish-item" data-name="coleraine (dunboe, macosquin, aghadowey)"><a class="parish-link" href="dmaparish.html" target="_blank" rel="noopener noreferrer">Coleraine (Dunboe, Macosquin, Aghadowey)</a></li><li class="parish-item" data-name="culdaff"><a class="parish-link" href="culdaffparish.html" target="_blank" rel="noopener noreferrer">Culdaff</a></li><li class="parish-item" data-name="culmoe"><a class="parish-link" href="culmoreparish.html" target="_blank" rel="noopener noreferrer">Culmoe</a></li><li class="parish-item" data-name="drumquin"><a class="parish-link" href="drumquinparish.html" target="_blank" rel="noopener noreferrer">Drumquin</a></li><li class="parish-item" data-name="dungiven"><a class="parish-link" href="parishofdungiven.html" target="_blank" rel="noopener noreferrer">Dungiven</a></li><li class="parish-item" data-name="errigal"><a class="parish-link" href="errigalparish.html" target="_blank" rel="noopener noreferrer">Errigal</a></li><li class="parish-item" data-name="fahan"><a class="parish-link" href="fahanparish.html" target="_blank" rel="noopener noreferrer">Fahan</a></li><li class="parish-item" data-name="granaghan"><a class="parish-link" href="granaghanparish.html" target="_blank" rel="noopener noreferrer">Granaghan</a></li><li class="parish-item" data-name="greenlough"><a class="parish-link" href="greenlough.html" target="_blank" rel="noopener noreferrer">Greenlough</a></li><li class="parish-item" data-name="holy family"><a class="parish-link" href="holyfamily-parish.html" target="_blank" rel="noopener noreferrer">Holy Family</a></li><li class="parish-item" data-name="iskaheen"><a class="parish-link" href="iskaheenparish.html" target="_blank" rel="noopener noreferrer">Iskaheen</a></li><li class="parish-item" data-name="kilrea"><a class="parish-link" href="parishofkilrea.html" target="_blank" rel="noopener noreferrer">Kilrea</a></li><li class="parish-item" data-name="lavey"><a class="parish-link" href="laveyparish.html" target="_blank" rel="noopener noreferrer">Lavey</a></li><li class="parish-item" data-name="leckpatrick"><a class="parish-link" href="leckpatrickparish.html" target="_blank" rel="noopener noreferrer">Leckpatrick</a></li><li class="parish-item" data-name="limavady"><a class="parish-link" href="limavadyparish.html" target="_blank" rel="noopener noreferrer">Limavady</a></li><li class="parish-item" data-name="maghera (derry)"><a class="parish-link" href="magheraparishderry.html" target="_blank" rel="noopener noreferrer">Maghera (Derry)</a></li><li class="parish-item" data-name="melmount (mourne)"><a class="parish-link" href="melmountparish.html" target="_blank" rel="noopener noreferrer">Melmount (Mourne)</a></li><li class="parish-item" data-name="moville"><a class="parish-link" href="movilleparish.html" target="_blank" rel="noopener noreferrer">Moville</a></li><li class="parish-item" data-name="st eugene&#x27;s cathedral (templemore)"><a class="parish-link" href="steugenescathedral.html" target="_blank" rel="noopener noreferrer">St Eugene&#x27;s Cathedral (Templemore)</a></li><li class="parish-item" data-name="st mary&#x27;s parish creggan"><a class="parish-link" href="stmarysparishcreggan.html" target="_blank" rel="noopener noreferrer">St Mary&#x27;s Parish Creggan</a></li><li class="parish-item" data-name="star of the sea (magilligan)"><a class="parish-link" href="staroftheseacatholic.html" target="_blank" rel="noopener noreferrer">Star of the Sea (Magilligan)</a></li><li class="parish-item" data-name="steelstown"><a class="parish-link" href="steelstownparish.html" target="_blank" rel="noopener noreferrer">Steelstown</a></li><li class="parish-item" data-name="waterside (&amp; strathfoyle amalgamated)"><a class="parish-link" href="watersideparish.html" target="_blank" rel="noopener noreferrer">Waterside (&amp; Strathfoyle amalgamated)</a></li></ul>
     </section>
   </div>
   <footer class="pp-footer"><div class="footer-inner"><span>© 2026 Parish Press</span><a class="pp-credits-link" href="/credits/">Photo credits</a></div></footer>

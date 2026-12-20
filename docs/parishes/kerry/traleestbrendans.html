@@ -227,9 +227,15 @@
       color: #fff;
       flex: 0 0 auto;
     }
-    .pdf-inpage-backup { display: flex; gap: 8px; flex-wrap: wrap; }
-    .pdf-inpage-backup a { color: #fff; font-weight: 700; font-size: 0.85rem; }
-    .pdf-inpage-status { padding: 10px 12px; background: #1f3d3c; color: #d8f0ee; font-size: 0.9rem; }
+    /* Open PDF (left) / Download (right) buttons; same rules as the
+       pp-pdf-toolbar-style block that pdf-inpage-viewer.js injects. */
+    .pdf-inpage-toolbar .pdf-inpage-backup{display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:8px;width:100%}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-width:44px;min-height:44px;padding:8px 18px;background:#166678;color:#fff;border:2px solid #fff;border-radius:8px;font-weight:700;font-size:1rem;line-height:1.2;text-decoration:none;white-space:nowrap;cursor:pointer}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab:hover,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download:hover{background:#fff;color:#166678}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab:focus-visible,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download:focus-visible{outline:3px solid #ffd89a;outline-offset:2px}
+    .pdf-inpage-status { padding: 10px 12px; background: #166678; color: #fff; font-size: 0.9rem; }
+    html body .pdf-inpage-viewer .pdf-inpage-status{background:#166678;color:#fff;border-top:1px solid rgba(255,255,255,.2)}
+    html body .pdf-inpage-viewer .pdf-inpage-status.is-error{background:#ffd89a;color:#3b1f00;border-top-color:#8a5a00}
     .pdf-inpage-pages {
       box-sizing: border-box;
       flex: 0 0 auto;
@@ -988,7 +994,7 @@
   <div class="page">
     
     <header class="header has-hero" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/Killarney_-_St._Mary%27s_Cathedral_-_20170430213818.jpg/1280px-Killarney_-_St._Mary%27s_Cathedral_-_20170430213818.jpg');background-position:center 30%;">
-      <a class="back-link" href="../../dioceses/kerry/index.html" target="_blank" rel="noopener noreferrer">← Back to Kerry newsletters</a>
+      <a class="back-link" href="../../dioceses/kerry/index.html">← Back to Kerry newsletters</a>
       <p class="diocese-label">KERRY</p>
       <h1>Our Lady and St Brendan&#x27;s Parish Bulletin</h1>
       <p class="hero-text">Mass times, notices and parish news from Our Lady and St Brendan&#x27;s.</p>
@@ -1061,131 +1067,130 @@
 <h3 class="b-head">Parish Office</h3>
 <p>Opening Hours: 9.00am – 12.30pm.</p>
 <p>Safeguarding Children in the Diocese of Kerry: If you have any concern, please contact ☎<a href="tel:+353876362780" style="color:#1d4ed8;font-weight:600;">087 6362780</a></p>
-<p>COR SEODA TIRE: will host an evening of song and poetry</p>
-<p>in aid of the Kerry Mental Health Association in Our Lady &amp; St.</p>
-<p>Brendan&#x27;s Church this Sunday Dec 13th at 7.30pm The</p>
-<p>concert will feature arrangements of Christmas Classics and</p>
-<p>much more. Tickets €15 and available at the door. All proceeds</p>
-<p>will support the Kerry Mental Health Association&#x27;s wonderful work</p>
-<p>throughout the county.</p>
-<p>MERCY MOUNTHAWK CAROL SERVICE: in Our Lady &amp;St</p>
-<p>Brendan’s Church on Tuesday next December 15th at 7.30pm.</p>
-<p>All welcome.</p>
-<p>BETHANY BREAVEMENT SUPPORT GROUP: are a voluntary</p>
-<p>community and parish-based service that aims to support</p>
-<p>bereaved adults through the grieving process. Their next meeting</p>
-<p>will be held in St John&#x27;s Parish Centre, Wednesday December 16th</p>
-<p>at 7pm. All welcome.</p>
-<p>CHIME: The National Charity for Deaf &amp; Hard of Hearing</p>
-<p>will hold an Outreach Clinic in Listowel Family Rescource Centre</p>
-<p>on Thursday December 17th from 12pm - 3pm. This is a free</p>
-<p>service on all aspects of deafness and hearing loss. For more</p>
-<p>information or to make an appointment contact Lorraine</p>
-<p><a href="tel:+353860105200" style="color:#1d4ed8;font-weight:600;">086-0105200</a>.</p>
-<p>PILGRIMAGE TO MEDJUGORJE: May 13th –20th flights from</p>
+<p>CHRISTMAS DUES: The second collection on Christmas Day</p>
+<p>will be the Christmas Dues Collection (Clergy Income). You may</p>
+<p>return your Christmas Dues Envelope to this collection or you</p>
+<p>may also give a contribution without using an envelope. Your</p>
+<p>generous support of the clergy collections during the year is very</p>
+<p>much appreciated.</p>
+<p>PARKING FOR CHRISTMAS: The Greyhound Track grounds</p>
+<p>will be available for parking on Christmas Eve. We encourage</p>
+<p>Mass-goers travelling from Oakview and Oakpark to use the</p>
+<p>Greyhound Track for parking. Your co-operation is very much</p>
+<p>appreciated.</p>
+<p>PILGRIMAGE TO MEDJUGORJE: May 13th–20th flights from</p>
 <p>Shannon to Mostar €905 if booked before January 29th €955</p>
-<p>after. Fr Teddy Linehan Spiritual Director. For more information</p>
+<p>after. Spiritual Director Fr Teddy Linehan For more information</p>
 <p>contact Bridie McCarthy <a href="tel:+353876654296" style="color:#1d4ed8;font-weight:600;">087-6654296</a></p>
 <p>SAMARITANS CHURCH GATE COLLECTION: will take place</p>
-<p>on Christmas Eve and Christmas Day.</p>
-<p>December 13th (Third Sunday of Advent)</p>
+<p>on Christmas Eve and Christmas Day. Your support is very much</p>
+<p>appreciated.</p>
+<p>BILL KIRBY MEMORIAL 4 MILE WALK: in aid of Palliative</p>
+<p>Care. Gathering at the Brogue Inn on St Stephen’s Day at 11am.</p>
+<p>Walk commencing at 11.30am. Sponsorship cards available from</p>
+<p>Michael Fox O’Connor ☎<a href="tel:+353879833075" style="color:#1d4ed8;font-weight:600;">087 9833075</a>.</p>
+<p>CAROL SERVICE: in St John&#x27;s Church, Ashe St on this</p>
+<p>Sunday evening December 20th at 6.30pm. This is an ecumenical</p>
+<p>service. All welcome.</p>
+<p>PARISH CALENDARS: are available at the doors.</p>
+<p>Please take one.</p>
+<p>December 20th (Fourth Sunday of Advent)</p>
 <h3 class="b-head">PLEASE PRAY FOR</h3>
-<p>*Rev. Fr. Pat Ahern, Clahane, Moyvane &amp;</p>
-<p>St John’s Parish Tralee.</p>
-<p>*Charles (Karl) McCarthy, Killarney &amp;</p>
-<p>Oakpark.</p>
-<p>*Tady (Timothy) Moriarty, O’ Rahilly’s Villas</p>
-<p>&amp; Cahersiveen.</p>
-<p>*Pat McKenna, Hoffman’s Tec. Basin View.</p>
-<p>*Joan Leen (nee Lynch), Kielduff.</p>
+<p>*Andrew Kerins, Ballinorig Close &amp; Kevin</p>
+<p>Barry Villas.</p>
+<p>*George Williams, London &amp; Kevin Barry Villas</p>
+<p>*Margaret Rogers (nee Brick), Caherleaheen.</p>
+<p>*Danny Coffey, Shanakill Court &amp; Mitchel’s</p>
+<p>Cresent.</p>
+<p>*Thomas Ryle Dwyer, St Brendan’s Park.</p>
+<p>*Jamie Moriarty, Caheranne Village &amp;</p>
+<p>Caherleaheen.</p>
+<p>*Philomena Colbert, Tralee, U.K &amp; Abbeyfeale.</p>
+<p>*Jerry Gleeson, Ballinorig Close, &amp; Tullamore.</p>
 <p>**And all who have died this week and also</p>
 <p>those whose anniversaries occur at this time.</p>
 <p>May they rest in peace.</p>
 <hr>
 <p>PRIEST ON DUTY for the Tralee Area this</p>
-<p>weekend is Fr Sospeter Kiprop ☎<a href="tel:+353872069656" style="color:#1d4ed8;font-weight:600;">087 2069656</a>.</p>
+<p>weekend is Fr Teddy Linehan ☎<a href="tel:+353872069656" style="color:#1d4ed8;font-weight:600;">087 2069656</a>.</p>
 <hr>
-<h3 class="b-head">PARISH OFFICE</h3>
-<p>The Parish Office is open</p>
-<p>Monday to Friday 9.00am—12.30pm.</p>
-<p>TROCAIRE GIFT VOUCHERS; An ideal</p>
+<p>PARISH OFFICE; The Parish Office will close on</p>
+<p>Wednesday December 23rd at 12.30pm and</p>
+<p>re-open on Monday January 4th at 9.00am.</p>
+<p>ADORATION PRAYER ROOM: will be closed</p>
+<p>from Wed December 23rd until Monday January 4th.</p>
+<p>The weekly adoration on Thursday December 24th &amp;</p>
+<p>31st will not take place.</p>
+<p>TROCAIRE GIFT VOUCHERS: An ideal</p>
 <p>Christmas gift! Vouchers for sale at the Parish</p>
 <p>Office. The vouchers range in value: €5 to €100.</p>
-<p>SIGNED CHRISTMAS MASS BOUQUET CARDS;</p>
+<p>SIGNED CHRISTMAS MASS BOUQUET CARDS:</p>
 <p>are available at the Parish Office.</p>
-<p>ST VINCENT de PAUL: Christmas Church gate</p>
-<p>collection will take place this weekend 12th /13th</p>
-<p>December. Your support is very much appreciated.</p>
-<p>ST. JOHN’S CEMETERY OAKVIEW: Blessing of</p>
-<p>the crib will take place in St. John’s Cemetery</p>
-<p>Oakview on this Sunday Dec. 13th after the</p>
-<p>12.30pm Mass. All welcome.</p>
-<p>BILL KIRBY MEMORIAL 4 MILE WALK; in aid of</p>
-<p>Palliative Care. Gathering at the Brogue Inn on</p>
-<p>St Stephen’s Day at 11am. Walk commencing at</p>
-<p>11.30am. Sponsorship available from Michael Fox</p>
-<p>O’Connor ☎<a href="tel:+353879833075" style="color:#1d4ed8;font-weight:600;">087 9833075</a>.</p>
 <p>Monday</p>
 <p>9.30am Parish Mass.</p>
 <p>Tuesday</p>
-<p>9.30am Betty McMahon, L/O Dublin &amp; Cobh.</p>
+<p>9.30am Bebe O’Mara, L/O Woodlee. (12th Anniv)</p>
 <p>Wed</p>
-<p>9.30am Majella Moynihan, L/O Oakpark Demesne.</p>
+<p>9.30am John O’Shea, L/O Clahane, Ballyard.</p>
 <p>Thur.</p>
-<p>9.30am Michael &amp; Chrissie Clifford, L/OSt Brendan’s Park.</p>
-<p>( Remembrance)</p>
+<p>9.30am Bridget, Alfie &amp; John Stack, L/O Listowel</p>
+<p>4.30pm Christmas Eve Vigil (Children’s Mass)</p>
+<p>6.30pm Christmas Eve Vigil.</p>
+<p>8.30pm Christmas Eve Vigil.</p>
 <p>Friday</p>
-<p>9.30am Maura O’Keeffe, L/O Rosslare.</p>
+<p>10.00am Christmas Day Mass.</p>
+<p>Christmas Day Mass.</p>
+<p>Christmas Day Mass.</p>
 <p>Saturday</p>
-<p>9.30am Darren McKenzie Vass, L/O Ballyroe.(Remb.)</p>
-<p>6.30pm Angela O’Mahony, L/O Connolly Pk. (7th Anniv)</p>
-<p>William Dunphy, L/O Carlow.</p>
-<p>Decd. Members of the O’Leary, Carr &amp; Maguire</p>
-<p>Families, L/O Caherina &amp; Strand Street.</p>
-<p>Decd. Residents of Rock Street.</p>
-<p>Maureen Brosnan, L/O Ballyroe.</p>
-<p>Willie Casey, L/O Doon.</p>
-<p>Michael &amp; Mary Quinlan &amp; their daughter Rita</p>
-<p>O’Brien, L/OSt Brendan’s Park &amp; Kenmare.</p>
-<p>Jeremiah Church, L/O Leedale. (9th Anniv)</p>
-<p>Urusla Griffin, L/OSt Brendan’s Park. (Remb.)</p>
-<p>Giannetto Liberti, L/O Italy.</p>
-<p>Michael &amp; Ellen Hannafin, L/O Leith East.</p>
-<p>Sunday 10.00am Bob &amp; Maggie O’Sullivan, L/O Leith East. (Remb)</p>
-<p>Celine Byrne, L/O Derry.</p>
-<p>Rory Doyle, L/O Cork.</p>
-<p>Brendan Moriarty, L/OSt Brendan’s Park.</p>
-<p>Decd. Members of the Keane Family,</p>
-<p>L/O Aughacasla, Cactlegregory.</p>
-<p>Maureen &amp; Martin Sheehan, L/O Dooneen,</p>
-<p>Castleisland.</p>
-<p>Michael &amp; Mary O’Sullivan, L/O Curravough.</p>
-<p>Bridie &amp; Patrick Hobbert, L/OSt John’s Park.</p>
-<p>John, Mary &amp; Bobby Miller, L/OSt Brendan’s Park.</p>
-<p>Jimmy Barrett, L/O Rock Street.</p>
-<p>11.15am Seanie &amp; Celine Hussey, L/O Dingle &amp; Dublin.</p>
-<p>12.30pm Paddy O’Looney, L/O Liscahane, Atdfert.</p>
+<p>9.30am John &amp; Maura Moynihan, L/O Rossard, Racecourse</p>
+<p>Road.</p>
+<p>6.30pm Pam &amp; Jack McCull, L/O Dunmanway.</p>
+<p>Margaret Murray, L/O Dublin &amp; Doon.</p>
+<p>Adrienne Young, L/O Causeway. (1st Anniv)</p>
+<p>John Browne, L/O Listellick.</p>
+<p>Bertie Conway &amp; his mother Julia,</p>
+<p>L/OSt Brendan’s Park.</p>
+<p>John Buckley, L/O Listellick.</p>
+<p>Josephine Horgan, L/O Ballylongford.</p>
+<p>Denis McElligott, L/O Ballinhen, Lixnaw.</p>
+<p>Julie &amp; Joseph Moriarty, &amp; their son Brendan</p>
+<p>L/O Marian Park. (Remb.)</p>
+<p>Margarett Gurnett, L/O Doon.</p>
+<p>Sunday 10.00am Renati Taddi, L/O Italy.</p>
+<p>Sean &amp; Anne Boyle, L/O Greenview Tce &amp; Sussex.</p>
+<p>Denis &amp; Maura Brosnan, L/O O Rahillys Villas.</p>
+<p>Bridie &amp; Thomas Counihan, L/O Gurrane.</p>
+<p>Kathleen Roche, L/O Woodlee. (3rd Anniv)</p>
+<p>Florrie &amp; Ciss Conway, L/O Marian Park.</p>
+<p>Martin Moriarty, L/O Boherboy,</p>
+<p>Ellen Griffin, L/O Wallstown.</p>
+<p>Martin &amp; Mai Moriarty, L/O Cahills Park.</p>
+<p>Jerry &amp; Mary O’Regan, L/O Cliff Rd. Ballyheigue.</p>
+<p>11.15am Liam O’Connor, L/O Woodlee.</p>
+<p>12.30pm Joan Kavanagh, L/O Woodlee.</p>
 <p>MASS TIMES FOR CHRISTMAS EVE/DAY</p>
 <p>*December 24th: Vigils at 4.30pm, 6.30pm, 8.30pm</p>
 <p>The 4.30pm will be the Children’s Mass.</p>
 <p>*December 25th: 10am, 11.15am, 12.30pm.</p>
-<p>NEXT WEEK’S MASS INTENTIONS Dec 14th 20th</p>
+<p>Fr. Teddy and</p>
+<p>Fr. Sospeter wish</p>
+<p>you all—every peace</p>
+<p>&amp; blessing this</p>
+<p>Christmas time.</p>
+<p>NEXT WEEK’S MASS INTENTIONS Dec 21st-27th</p>
 <p>INTRODUCTION TO THE READINGS THIS WEEKEND</p>
 <p>First Reading</p>
-<p>We hear the words that, hundreds of years later, Jesus would</p>
-<p>apply to himself, as he preached in the synagogue at Nazareth:</p>
-<p>’He has sent me to bring good news to the poor.’</p>
+<p>King David wants to bring a great house for God. But Jesus,</p>
+<p>David’s descendent, will be born in a humble manger in</p>
+<p>Bethlehem.</p>
 <p>Second Reading</p>
-<p>’Be happy, pray constantly. The two parts of this exhortation are</p>
-<p>closely related. It is in prayer that we find the strength and</p>
-<p>balance to maintain happiness.</p>
+<p>St. Paul urges us to give glory to God. This is our calling and our</p>
+<p>full happiness: the giving of glory. Life becomes glorious when</p>
+<p>we give glory.</p>
 <p>Gospel</p>
-<p>God, who is almighty, needed someone to witness to what he</p>
-<p>was doing. John the Baptist was a faithful witness.</p>
-<p>CONFESSIONS FOR CHRISTMAS</p>
-<p>Monday December 14th to Saturday December 19th</p>
-<p>each morning before Mass at 9.00am.</p>
-<p>Saturday December 19th 6.30pm – 6.15p</p>
+<p>For the second time this Advent, we hear the gospel of the</p>
+<p>Annunciation to Mary. For the second time, we hear her</p>
+<p>generous’yes’ to God’s plan.</p>
 <p>Our Lady and St Brendan&#x27;s</p></div>
       <div class="note-box">Note: The text version is made automatically from the PDF and may contain errors, so please check the original PDF.</div>
     </div>
@@ -1193,7 +1198,7 @@
     <section class="parish-section">
       <h2 class="section-heading">Other KERRY Parishes</h2>
       <input id="parish-filter" class="parish-filter" type="search" placeholder="Filter parishes..." aria-label="Filter parishes" />
-      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="abbeydorney"><a class="parish-link" href="abbeydorney.html" target="_blank" rel="noopener noreferrer">Abbeydorney</a></li><li class="parish-item" data-name="annascaul"><a class="parish-link" href="annascaul.html" target="_blank" rel="noopener noreferrer">Annascaul</a></li><li class="parish-item" data-name="ardfert"><a class="parish-link" href="ardfert.html" target="_blank" rel="noopener noreferrer">Ardfert</a></li><li class="parish-item" data-name="baile an fheirtearaigh"><a class="parish-link" href="baileanfheirtearaigh.html" target="_blank" rel="noopener noreferrer">Baile an Fheirtearaigh</a></li><li class="parish-item" data-name="ballydesmond"><a class="parish-link" href="ballydesmond.html" target="_blank" rel="noopener noreferrer">Ballydesmond</a></li><li class="parish-item" data-name="ballydonoghue"><a class="parish-link" href="ballydonoghue.html" target="_blank" rel="noopener noreferrer">Ballydonoghue</a></li><li class="parish-item" data-name="ballyheigue"><a class="parish-link" href="ballyheigue.html" target="_blank" rel="noopener noreferrer">Ballyheigue</a></li><li class="parish-item" data-name="beaufort"><a class="parish-link" href="beaufort.html" target="_blank" rel="noopener noreferrer">Beaufort</a></li><li class="parish-item" data-name="caherdaniel"><a class="parish-link" href="caherdaniel.html" target="_blank" rel="noopener noreferrer">Caherdaniel</a></li><li class="parish-item" data-name="cahersiveen"><a class="parish-link" href="cahersiveen.html" target="_blank" rel="noopener noreferrer">Cahersiveen</a></li><li class="parish-item" data-name="castleisland"><a class="parish-link" href="castleisland.html" target="_blank" rel="noopener noreferrer">Castleisland</a></li><li class="parish-item" data-name="castlemaine"><a class="parish-link" href="castlemaine.html" target="_blank" rel="noopener noreferrer">Castlemaine</a></li><li class="parish-item" data-name="castletownbere"><a class="parish-link" href="castletownbere.html" target="_blank" rel="noopener noreferrer">Castletownbere</a></li><li class="parish-item" data-name="causeway / ballyduff"><a class="parish-link" href="causeway.html" target="_blank" rel="noopener noreferrer">Causeway / Ballyduff</a></li><li class="parish-item" data-name="dingle"><a class="parish-link" href="dingle.html" target="_blank" rel="noopener noreferrer">Dingle</a></li><li class="parish-item" data-name="dromod/waterville"><a class="parish-link" href="dromod.html" target="_blank" rel="noopener noreferrer">Dromod/Waterville</a></li><li class="parish-item" data-name="dromtariffe"><a class="parish-link" href="dromtariffe.html" target="_blank" rel="noopener noreferrer">Dromtariffe</a></li><li class="parish-item" data-name="duagh"><a class="parish-link" href="duagh.html" target="_blank" rel="noopener noreferrer">Duagh</a></li><li class="parish-item" data-name="firies"><a class="parish-link" href="firies.html" target="_blank" rel="noopener noreferrer">Firies</a></li><li class="parish-item" data-name="glenbeigh"><a class="parish-link" href="glenbeigh.html" target="_blank" rel="noopener noreferrer">Glenbeigh</a></li><li class="parish-item" data-name="glenflesk"><a class="parish-link" href="glenflesk.html" target="_blank" rel="noopener noreferrer">Glenflesk</a></li><li class="parish-item" data-name="kenmare"><a class="parish-link" href="kenmare.html" target="_blank" rel="noopener noreferrer">Kenmare</a></li><li class="parish-item" data-name="kilcummin"><a class="parish-link" href="kilcummin.html" target="_blank" rel="noopener noreferrer">Kilcummin</a></li><li class="parish-item" data-name="kilgarvan"><a class="parish-link" href="kilgarvan.html" target="_blank" rel="noopener noreferrer">Kilgarvan</a></li><li class="parish-item" data-name="killeentierna"><a class="parish-link" href="killeentierna.html" target="_blank" rel="noopener noreferrer">Killeentierna</a></li><li class="parish-item" data-name="listowel"><a class="parish-link" href="listowel.html" target="_blank" rel="noopener noreferrer">Listowel</a></li><li class="parish-item" data-name="lixnaw"><a class="parish-link" href="lixnaw.html" target="_blank" rel="noopener noreferrer">Lixnaw</a></li><li class="parish-item" data-name="millstreet"><a class="parish-link" href="millstreet.html" target="_blank" rel="noopener noreferrer">Millstreet</a></li><li class="parish-item" data-name="milltown"><a class="parish-link" href="milltownkerry.html" target="_blank" rel="noopener noreferrer">Milltown</a></li><li class="parish-item" data-name="moyvane"><a class="parish-link" href="moyvane.html" target="_blank" rel="noopener noreferrer">Moyvane</a></li><li class="parish-item" data-name="rathmore"><a class="parish-link" href="rathmore.html" target="_blank" rel="noopener noreferrer">Rathmore</a></li><li class="parish-item" data-name="spa"><a class="parish-link" href="spakerry.html" target="_blank" rel="noopener noreferrer">Spa</a></li><li class="parish-item" data-name="st john&#x27;s"><a class="parish-link" href="stjohnskerry.html" target="_blank" rel="noopener noreferrer">St John&#x27;s</a></li><li class="parish-item" data-name="tarbert"><a class="parish-link" href="tarbert.html" target="_blank" rel="noopener noreferrer">Tarbert</a></li><li class="parish-item" data-name="tuosist"><a class="parish-link" href="tuosist.html" target="_blank" rel="noopener noreferrer">Tuosist</a></li><li class="parish-item" data-name="valentia"><a class="parish-link" href="valentia.html" target="_blank" rel="noopener noreferrer">Valentia</a></li></ul>
+      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="abbeydorney"><a class="parish-link" href="abbeydorney.html" target="_blank" rel="noopener noreferrer">Abbeydorney</a></li><li class="parish-item" data-name="annascaul"><a class="parish-link" href="annascaul.html" target="_blank" rel="noopener noreferrer">Annascaul</a></li><li class="parish-item" data-name="ardfert"><a class="parish-link" href="ardfert.html" target="_blank" rel="noopener noreferrer">Ardfert</a></li><li class="parish-item" data-name="baile an fheirtearaigh"><a class="parish-link" href="baileanfheirtearaigh.html" target="_blank" rel="noopener noreferrer">Baile an Fheirtearaigh</a></li><li class="parish-item" data-name="ballydesmond"><a class="parish-link" href="ballydesmond.html" target="_blank" rel="noopener noreferrer">Ballydesmond</a></li><li class="parish-item" data-name="ballyheigue"><a class="parish-link" href="ballyheigue.html" target="_blank" rel="noopener noreferrer">Ballyheigue</a></li><li class="parish-item" data-name="beaufort"><a class="parish-link" href="beaufort.html" target="_blank" rel="noopener noreferrer">Beaufort</a></li><li class="parish-item" data-name="boherbue"><a class="parish-link" href="boherbue.html" target="_blank" rel="noopener noreferrer">Boherbue</a></li><li class="parish-item" data-name="caherdaniel"><a class="parish-link" href="caherdaniel.html" target="_blank" rel="noopener noreferrer">Caherdaniel</a></li><li class="parish-item" data-name="cahersiveen"><a class="parish-link" href="cahersiveen.html" target="_blank" rel="noopener noreferrer">Cahersiveen</a></li><li class="parish-item" data-name="castlegregory"><a class="parish-link" href="castlegregory.html" target="_blank" rel="noopener noreferrer">Castlegregory</a></li><li class="parish-item" data-name="castleisland"><a class="parish-link" href="castleisland.html" target="_blank" rel="noopener noreferrer">Castleisland</a></li><li class="parish-item" data-name="castlemaine"><a class="parish-link" href="castlemaine.html" target="_blank" rel="noopener noreferrer">Castlemaine</a></li><li class="parish-item" data-name="castletownbere"><a class="parish-link" href="castletownbere.html" target="_blank" rel="noopener noreferrer">Castletownbere</a></li><li class="parish-item" data-name="causeway / ballyduff"><a class="parish-link" href="causeway.html" target="_blank" rel="noopener noreferrer">Causeway / Ballyduff</a></li><li class="parish-item" data-name="dingle"><a class="parish-link" href="dingle.html" target="_blank" rel="noopener noreferrer">Dingle</a></li><li class="parish-item" data-name="dromod/waterville"><a class="parish-link" href="dromod.html" target="_blank" rel="noopener noreferrer">Dromod/Waterville</a></li><li class="parish-item" data-name="dromtariffe"><a class="parish-link" href="dromtariffe.html" target="_blank" rel="noopener noreferrer">Dromtariffe</a></li><li class="parish-item" data-name="duagh"><a class="parish-link" href="duagh.html" target="_blank" rel="noopener noreferrer">Duagh</a></li><li class="parish-item" data-name="firies"><a class="parish-link" href="firies.html" target="_blank" rel="noopener noreferrer">Firies</a></li><li class="parish-item" data-name="glenflesk"><a class="parish-link" href="glenflesk.html" target="_blank" rel="noopener noreferrer">Glenflesk</a></li><li class="parish-item" data-name="kenmare"><a class="parish-link" href="kenmare.html" target="_blank" rel="noopener noreferrer">Kenmare</a></li><li class="parish-item" data-name="kilgarvan"><a class="parish-link" href="kilgarvan.html" target="_blank" rel="noopener noreferrer">Kilgarvan</a></li><li class="parish-item" data-name="killarney"><a class="parish-link" href="killarney.html" target="_blank" rel="noopener noreferrer">Killarney</a></li><li class="parish-item" data-name="killeentierna"><a class="parish-link" href="killeentierna.html" target="_blank" rel="noopener noreferrer">Killeentierna</a></li><li class="parish-item" data-name="killorglin"><a class="parish-link" href="killorglin.html" target="_blank" rel="noopener noreferrer">Killorglin</a></li><li class="parish-item" data-name="listowel"><a class="parish-link" href="listowel.html" target="_blank" rel="noopener noreferrer">Listowel</a></li><li class="parish-item" data-name="lixnaw"><a class="parish-link" href="lixnaw.html" target="_blank" rel="noopener noreferrer">Lixnaw</a></li><li class="parish-item" data-name="moyvane"><a class="parish-link" href="moyvane.html" target="_blank" rel="noopener noreferrer">Moyvane</a></li><li class="parish-item" data-name="rathmore"><a class="parish-link" href="rathmore.html" target="_blank" rel="noopener noreferrer">Rathmore</a></li><li class="parish-item" data-name="spa"><a class="parish-link" href="spakerry.html" target="_blank" rel="noopener noreferrer">Spa</a></li><li class="parish-item" data-name="tarbert"><a class="parish-link" href="tarbert.html" target="_blank" rel="noopener noreferrer">Tarbert</a></li><li class="parish-item" data-name="tuosist"><a class="parish-link" href="tuosist.html" target="_blank" rel="noopener noreferrer">Tuosist</a></li><li class="parish-item" data-name="valentia"><a class="parish-link" href="valentia.html" target="_blank" rel="noopener noreferrer">Valentia</a></li></ul>
     </section>
   </div>
   <footer class="pp-footer"><div class="footer-inner"><span>© 2026 Parish Press</span><a class="pp-credits-link" href="/credits/">Photo credits</a></div></footer>

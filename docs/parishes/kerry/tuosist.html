@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5" />
-  <title>Tuosist Bulletin — 13/12/2026</title>
+  <title>Tuosist Bulletin — 20/12/2026</title>
   <link rel="icon" type="image/png" href="/favicon.png" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   
@@ -227,9 +227,15 @@
       color: #fff;
       flex: 0 0 auto;
     }
-    .pdf-inpage-backup { display: flex; gap: 8px; flex-wrap: wrap; }
-    .pdf-inpage-backup a { color: #fff; font-weight: 700; font-size: 0.85rem; }
-    .pdf-inpage-status { padding: 10px 12px; background: #1f3d3c; color: #d8f0ee; font-size: 0.9rem; }
+    /* Open PDF (left) / Download (right) buttons; same rules as the
+       pp-pdf-toolbar-style block that pdf-inpage-viewer.js injects. */
+    .pdf-inpage-toolbar .pdf-inpage-backup{display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:8px;width:100%}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-width:44px;min-height:44px;padding:8px 18px;background:#166678;color:#fff;border:2px solid #fff;border-radius:8px;font-weight:700;font-size:1rem;line-height:1.2;text-decoration:none;white-space:nowrap;cursor:pointer}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab:hover,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download:hover{background:#fff;color:#166678}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab:focus-visible,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download:focus-visible{outline:3px solid #ffd89a;outline-offset:2px}
+    .pdf-inpage-status { padding: 10px 12px; background: #166678; color: #fff; font-size: 0.9rem; }
+    html body .pdf-inpage-viewer .pdf-inpage-status{background:#166678;color:#fff;border-top:1px solid rgba(255,255,255,.2)}
+    html body .pdf-inpage-viewer .pdf-inpage-status.is-error{background:#ffd89a;color:#3b1f00;border-top-color:#8a5a00}
     .pdf-inpage-pages {
       box-sizing: border-box;
       flex: 0 0 auto;
@@ -988,12 +994,12 @@
   <div class="page">
     
     <header class="header has-hero" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/Killarney_-_St._Mary%27s_Cathedral_-_20170430213818.jpg/1280px-Killarney_-_St._Mary%27s_Cathedral_-_20170430213818.jpg');background-position:center 30%;">
-      <a class="back-link" href="../../dioceses/kerry/index.html" target="_blank" rel="noopener noreferrer">← Back to Kerry newsletters</a>
+      <a class="back-link" href="../../dioceses/kerry/index.html">← Back to Kerry newsletters</a>
       <p class="diocese-label">KERRY</p>
       <h1>Tuosist Parish Bulletin</h1>
       <p class="hero-text">Mass times, notices and parish news from Tuosist.</p>
       
-      <p class="meta">This week&#x27;s bulletin for Tuosist — 13/12/2026. Also in the Kerry Diocese newsletters.</p>
+      <p class="meta">This week&#x27;s bulletin for Tuosist — 20/12/2026. Also in the Kerry Diocese newsletters.</p>
       <a class="download-link-top pdf-force-download" href="tuosist.pdf" download="tuosist.pdf">Download (PDF)</a>
     </header>
     
@@ -1050,7 +1056,7 @@
         </div>
         <a class="ocr-open-text" href="tuosist-ocr.html" target="_blank" rel="noopener noreferrer">Open text in new tab</a>
       </div>
-      <div id="ocr-panel"><header class="ocr-parish-masthead" id="ocr-parish-tuosist" data-parish-name="Tuosist"><h2 class="ocr-parish-name">Tuosist</h2><p class="ocr-parish-date">13/12/2026</p></header>
+      <div id="ocr-panel"><header class="ocr-parish-masthead" id="ocr-parish-tuosist" data-parish-name="Tuosist"><h2 class="ocr-parish-name">Tuosist</h2><p class="ocr-parish-date">20/12/2026</p></header>
 <p class="page-label">Page 1</p>
 <p>Priests of the Parish:</p>
 <p>Fr Niall Howard, Fr George</p>
@@ -1068,18 +1074,7 @@
 <p>Eucharistic Adoration at Dawros Church every</p>
 <p>Thursday from 4 p.m. to 5.30 p.m. All welcome.</p>
 <p>Priest on duty this weekend:</p>
-<p>Fr. John Kerin: <a href="tel:+353861918246" style="color:#1d4ed8;font-weight:600;">0861918246</a></p>
-<p>St Vincent de Paul is holding its annual church</p>
-<p>gate collection at masses this weekend. Your</p>
-<p>support would be greatly appreciated.</p>
-<p>Friday 11th December, Dawros 6 p.m.</p>
-<p>Séamus O’Sullivan, Drombohilly Upper.</p>
-<p>Denis Hayes and his son Colin, Dublin and</p>
-<p>Killaha.</p>
-<p>Thecla Duggan, Cork</p>
-<p>Sunday 13th December, Lauragh 10 a.m.</p>
-<p>Maureen O’Shea, The Forge, Lauragh, her</p>
-<p>husband Liam, and their son Seán.</p>
+<p>Fr. Niall Howard: <a href="tel:+353879365370" style="color:#1d4ed8;font-weight:600;">0879365370</a></p>
 <p>Friday 18th December, Dawros 6 p.m.</p>
 <p>Sunday 20th December, Lauragh 10 a.m.</p>
 <p>Maura, Paul &amp; Francie O’Shea, Droumaclarig,</p>
@@ -1088,89 +1083,100 @@
 <p>Friday 25th December – Christmas Day</p>
 <p>Lauragh 10 a.m.</p>
 <p>Dawros 11 a.m.</p>
+<p>Friday 1st January, Dawros 6 p.m.</p>
+<p>Michael and Bridget O’Shea, Derrynabrack</p>
+<p>Sunday 3rd January, Lauragh 10 a.m.</p>
+<p>Margaret Healy, Fehanaugh</p>
 <p>FOR MASS BOOKINGS</p>
 <p>Contact Helen at the Parish Office on Thursdays 12 p.m.-3</p>
 <p>p.m. on <a href="tel:+353646683107" style="color:#1d4ed8;font-weight:600;">0646683107</a>. Leave a message or send an email to</p>
 <p><a href="mailto:tuosist@dioceseofkerry.ie" target="_blank" rel="noopener noreferrer">tuosist@dioceseofkerry.ie</a> and we’ll get back to you.</p>
-<p>Parish of Tuosist Newsletter</p>
-<p>13th December 2026</p>
-<p>Third Sunday of Advent</p>
-<p>Confessions for Advent and Christmas – the priest</p>
-<p>will be available after masses during Advent. Take</p>
-<p>the opportunity to avail of the Lord’s loving mercy in</p>
-<p>your life.</p>
-<p>Travelling Crib – anyone in the parish who would</p>
-<p>like to have the crib in their home for a night during</p>
-<p>Advent, please ring Noramae Harrington <a href="tel:+353879717507" style="color:#1d4ed8;font-weight:600;">0879717507</a></p>
-<p>or Colette O’Brien <a href="tel:+353872351506" style="color:#1d4ed8;font-weight:600;">0872351506</a> to book a night, or</p>
-<p>just call into Dawros church when you’re passing and</p>
-<p>add your name and number to the list on the table</p>
-<p>inside the door for your chosen night.</p>
-<p>Oremu Sis a free spiritual app where people can</p>
-<p>share prayer intentions, support one another through</p>
-<p>prayer and pray together in communities. The app</p>
-<p>also includes a prayer book, novenas and the Rosary.</p>
-<p>Oremu Sis free to download and use. It’s available</p>
-<p>from the App Store for iPhone and from Google Play</p>
-<p>for Android. (See poster at back of church)</p>
-<p>Bethany Bereavement Support Group</p>
-<p>Bethany Bereavement Support groups are a voluntary</p>
-<p>community and parish-based service that aims to</p>
-<p>support bereaved adults through the grieving</p>
-<p>process. Next meeting will be held in St John&#x27;s Parish</p>
-<p>Centre, Tralee at 7.00 p.m. on Wednesday 16th</p>
-<p>December. All welcome.</p>
-<p>Lauragh NS are hosting a&#x27;Memories Cafe&#x27; in aid</p>
-<p>of Marymount Hospice, in Tuosist Parish Hall on</p>
-<p>Monday 21st of December from 1-4 p.m. There</p>
-<p>will be live Music from Joe Thoma and friends, the</p>
-<p>children of the school will sing some festive songs</p>
-<p>while you enjoy a cup of tea or coffee along with a</p>
-<p>few homemade festive treats. We will read out some</p>
-<p>Christmas Memories from Santa will arrive</p>
-<p>at 3 We warmly welcome everyone to attend,</p>
-<p>with all proceeds on the day going to Marymount</p>
-<p>Hospice.</p>
 <p>St. Vincent de Paul welcomes calls from anyone</p>
 <p>experiencing food shortage or financial distress. Ring</p>
 <p>SVP Beara on: <a href="tel:+353835611132" style="color:#1d4ed8;font-weight:600;">083-5611132</a></p>
 <p>All calls are treated in</p>
-<p>complete confidence.</p>
+<p>complete confidence. Sincere thanks to the people of</p>
+<p>Beara for their very generous support in our recent St.</p>
+<p>Vincent de Paul church gate collection. They can be</p>
+<p>assured the money will be put to in the</p>
+<p>Beara region. Happy Christmas and a prosperous new</p>
+<p>year to all.</p>
+<p>Parish of Tuosist Newsletter</p>
+<p>20th December 2026</p>
+<p>Fourth Sunday of Advent</p>
+<p>Confessions for Advent and Christmas – the</p>
+<p>priest will be available after masses during Advent.</p>
+<p>Take the opportunity to avail of the Lord’s loving</p>
+<p>mercy in your life.</p>
+<p>Travelling Crib – anyone in the parish who would</p>
+<p>like to have the crib in their home for a night</p>
+<p>during Advent, please ring Noramae Harrington</p>
+<p><a href="tel:+353879717507" style="color:#1d4ed8;font-weight:600;">0879717507</a> or Colette O’Brien <a href="tel:+353872351506" style="color:#1d4ed8;font-weight:600;">0872351506</a> to</p>
+<p>book a night, or just call into Dawros church when</p>
+<p>you’re passing and add your name and number to</p>
+<p>the list on the table inside the door for your chosen</p>
+<p>night.</p>
+<p>Chime Outreach Clinic in Kenmare</p>
+<p>We offer free and confidential support and advice</p>
+<p>to people who are deaf and hard of hearing.</p>
+<p>On Monday 21st December, from 10 a.m-1 p.m.</p>
+<p>Kenmare Family Resource centre (– new location),</p>
+<p>Killarney Road, Kenmare V93 EV83</p>
+<p>Services provided: Information, Assistive</p>
+<p>Technology, Minor Hearing Aid Repairs, Rights</p>
+<p>and Entitlements, Hearing Aid Batteries, €3 per</p>
+<p>pack. Call or text Lorraine on <a href="tel:+353860105200" style="color:#1d4ed8;font-weight:600;">086-0105200</a> to</p>
+<p>make an appointment. Booking is essential</p>
+<p>Lauragh NS are hosting a&#x27;Memories Cafe&#x27; in</p>
+<p>aid of Marymount Hospice, in Tuosist Parish</p>
+<p>Hall on Monday 21st of December from 1-4 p.m.</p>
+<p>There will be live Music from Joe Thoma and</p>
+<p>friends, the children of the school will sing some</p>
+<p>festive songs while you enjoy a cup of tea or coffee</p>
+<p>along with a few homemade festive treats. We will</p>
+<p>read out some Christmas Memories from</p>
+<p>Santa will arrive at 3 We warmly welcome</p>
+<p>everyone to attend, with all proceeds on the day</p>
+<p>going to Marymount Hospice.</p>
 <p>Pilgrimages to Medjugorje in 2027:</p>
 <p>Fly direct from Cork to Mostar – book before 31st</p>
 <p>January 2027 to avail of €50 discount. For further</p>
 <p>information see <a href="https://www.marian.ie" target="_blank" rel="noopener noreferrer">www.marian.ie</a></p>
-<p>Walk the Camino de Santiago – The English Way</p>
-<p>Take on the final 110km of the Camino de Santiago –</p>
-<p>The English Way – on a memorable six-day</p>
-<p>pilgrimage while raising vital funds for cancer</p>
+<p>Walk the Camino de Santiago – The English</p>
+<p>Way</p>
+<p>Take on the final 110km of the Camino de</p>
+<p>Santiago – The English Way – on a memorable six-</p>
+<p>day pilgrimage while raising vital funds for cancer</p>
 <p>research with Breakthrough Cancer Research.</p>
-<p>From 19th–27th April, begin your journey in Ferrol,</p>
-<p>Spain, following the historic pilgrim route through</p>
-<p>beautiful estuaries, peaceful woodlands and rolling</p>
-<p>green hills. To find out more or register your interest,</p>
-<p>email <a href="mailto:edel@breakcancer.ie" target="_blank" rel="noopener noreferrer">edel@breakcancer.ie</a> or call <a href="tel:+353214226655" style="color:#1d4ed8;font-weight:600;">021 422 6655</a>.</p>
+<p>From 19th–27th April, begin your journey in</p>
+<p>Ferrol, Spain, following the historic pilgrim route</p>
+<p>through beautiful estuaries, peaceful woodlands</p>
+<p>and rolling green hills. To find out more or register</p>
+<p>your interest, email <a href="mailto:edel@breakcancer.ie" target="_blank" rel="noopener noreferrer">edel@breakcancer.ie</a> or call</p>
+<p><a href="tel:+353214226655" style="color:#1d4ed8;font-weight:600;">021 422 6655</a>.</p>
 <p>THE CAHA CENTRE</p>
-<p>Crochet in Tuosist Community Complex Tuesday</p>
-<p>12 January 10-11.30am. All new and experienced</p>
-<p>crocheters welcome.</p>
-<p>Lauragh Community Centre – Thursdays at 2</p>
-<p>p.m. – Move Well Live Well - Easy fitness for older</p>
-<p>people. Build strength, mobility and balance with</p>
-<p>chair-based routines and enjoy a cup of tea and chat</p>
-<p>with the class before you go home. €10 drop in per</p>
-<p>week. Will resume on Thursday 14 January</p>
-<p>Low or no-cost counselling, family support, SAS</p>
-<p>alarms, photocopying / printing / help with form-</p>
-<p>filling available. Contact Kathryn, Caha Centre on</p>
-<p><a href="tel:+35327760909" style="color:#1d4ed8;font-weight:600;">027-760909</a> or <a href="tel:+353879144427" style="color:#1d4ed8;font-weight:600;">087-9144427</a></p>
-<p>Bingo Every Wednesday in Tuosist Community</p>
-<p>Complex at 8.15 p.m. Special Christmas Bingo</p>
-<p>Wednesday 23 December. New and visiting players</p>
-<p>are welcome. Light refreshments provided. Bingo</p>
-<p>resumes on 6th January.</p>
 <p>No Community Coffee Morning on Sunday 27</p>
 <p>December</p>
+<p>Crochet in Tuosist Community Complex</p>
+<p>Tuesday 12 January 10-11.30am. All new and</p>
+<p>experienced crocheters welcome.</p>
+<p>Lauragh Community Centre – Thursdays at 2</p>
+<p>p.m. – Move Well Live Well - Easy fitness for</p>
+<p>older people. Build strength, mobility and balance</p>
+<p>with chair-based routines and enjoy a cup of tea</p>
+<p>and chat with the class before you go home. €10</p>
+<p>drop in per week. Will resume on Thursday 14</p>
+<p>January</p>
+<p>Low or no-cost counselling, family support, SAS</p>
+<p>alarms, photocopying / printing / help with</p>
+<p>form-filling available. Contact Kathryn, Caha</p>
+<p>Centre on <a href="tel:+35327760909" style="color:#1d4ed8;font-weight:600;">027-760909</a> or 087-</p>
+<p>9144427</p>
+<p>Bingo Every Wednesday in Tuosist Community</p>
+<p>Complex at 8.15 p.m. Special Christmas Bingo</p>
+<p>Wednesday 23 December. New and visiting</p>
+<p>players are welcome. Light refreshments provided.</p>
+<p>Bingo resumes on 6th January.</p>
 <p>Tuosist</p></div>
       <div class="note-box">Note: The text version is made automatically from the PDF and may contain errors, so please check the original PDF.</div>
     </div>
@@ -1178,7 +1184,7 @@
     <section class="parish-section">
       <h2 class="section-heading">Other KERRY Parishes</h2>
       <input id="parish-filter" class="parish-filter" type="search" placeholder="Filter parishes..." aria-label="Filter parishes" />
-      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="abbeydorney"><a class="parish-link" href="abbeydorney.html" target="_blank" rel="noopener noreferrer">Abbeydorney</a></li><li class="parish-item" data-name="annascaul"><a class="parish-link" href="annascaul.html" target="_blank" rel="noopener noreferrer">Annascaul</a></li><li class="parish-item" data-name="ardfert"><a class="parish-link" href="ardfert.html" target="_blank" rel="noopener noreferrer">Ardfert</a></li><li class="parish-item" data-name="baile an fheirtearaigh"><a class="parish-link" href="baileanfheirtearaigh.html" target="_blank" rel="noopener noreferrer">Baile an Fheirtearaigh</a></li><li class="parish-item" data-name="ballydesmond"><a class="parish-link" href="ballydesmond.html" target="_blank" rel="noopener noreferrer">Ballydesmond</a></li><li class="parish-item" data-name="ballydonoghue"><a class="parish-link" href="ballydonoghue.html" target="_blank" rel="noopener noreferrer">Ballydonoghue</a></li><li class="parish-item" data-name="ballyheigue"><a class="parish-link" href="ballyheigue.html" target="_blank" rel="noopener noreferrer">Ballyheigue</a></li><li class="parish-item" data-name="beaufort"><a class="parish-link" href="beaufort.html" target="_blank" rel="noopener noreferrer">Beaufort</a></li><li class="parish-item" data-name="caherdaniel"><a class="parish-link" href="caherdaniel.html" target="_blank" rel="noopener noreferrer">Caherdaniel</a></li><li class="parish-item" data-name="cahersiveen"><a class="parish-link" href="cahersiveen.html" target="_blank" rel="noopener noreferrer">Cahersiveen</a></li><li class="parish-item" data-name="castleisland"><a class="parish-link" href="castleisland.html" target="_blank" rel="noopener noreferrer">Castleisland</a></li><li class="parish-item" data-name="castlemaine"><a class="parish-link" href="castlemaine.html" target="_blank" rel="noopener noreferrer">Castlemaine</a></li><li class="parish-item" data-name="castletownbere"><a class="parish-link" href="castletownbere.html" target="_blank" rel="noopener noreferrer">Castletownbere</a></li><li class="parish-item" data-name="causeway / ballyduff"><a class="parish-link" href="causeway.html" target="_blank" rel="noopener noreferrer">Causeway / Ballyduff</a></li><li class="parish-item" data-name="dingle"><a class="parish-link" href="dingle.html" target="_blank" rel="noopener noreferrer">Dingle</a></li><li class="parish-item" data-name="dromod/waterville"><a class="parish-link" href="dromod.html" target="_blank" rel="noopener noreferrer">Dromod/Waterville</a></li><li class="parish-item" data-name="dromtariffe"><a class="parish-link" href="dromtariffe.html" target="_blank" rel="noopener noreferrer">Dromtariffe</a></li><li class="parish-item" data-name="duagh"><a class="parish-link" href="duagh.html" target="_blank" rel="noopener noreferrer">Duagh</a></li><li class="parish-item" data-name="firies"><a class="parish-link" href="firies.html" target="_blank" rel="noopener noreferrer">Firies</a></li><li class="parish-item" data-name="glenbeigh"><a class="parish-link" href="glenbeigh.html" target="_blank" rel="noopener noreferrer">Glenbeigh</a></li><li class="parish-item" data-name="glenflesk"><a class="parish-link" href="glenflesk.html" target="_blank" rel="noopener noreferrer">Glenflesk</a></li><li class="parish-item" data-name="kenmare"><a class="parish-link" href="kenmare.html" target="_blank" rel="noopener noreferrer">Kenmare</a></li><li class="parish-item" data-name="kilcummin"><a class="parish-link" href="kilcummin.html" target="_blank" rel="noopener noreferrer">Kilcummin</a></li><li class="parish-item" data-name="kilgarvan"><a class="parish-link" href="kilgarvan.html" target="_blank" rel="noopener noreferrer">Kilgarvan</a></li><li class="parish-item" data-name="killeentierna"><a class="parish-link" href="killeentierna.html" target="_blank" rel="noopener noreferrer">Killeentierna</a></li><li class="parish-item" data-name="listowel"><a class="parish-link" href="listowel.html" target="_blank" rel="noopener noreferrer">Listowel</a></li><li class="parish-item" data-name="lixnaw"><a class="parish-link" href="lixnaw.html" target="_blank" rel="noopener noreferrer">Lixnaw</a></li><li class="parish-item" data-name="millstreet"><a class="parish-link" href="millstreet.html" target="_blank" rel="noopener noreferrer">Millstreet</a></li><li class="parish-item" data-name="milltown"><a class="parish-link" href="milltownkerry.html" target="_blank" rel="noopener noreferrer">Milltown</a></li><li class="parish-item" data-name="moyvane"><a class="parish-link" href="moyvane.html" target="_blank" rel="noopener noreferrer">Moyvane</a></li><li class="parish-item" data-name="our lady and st brendan&#x27;s"><a class="parish-link" href="traleestbrendans.html" target="_blank" rel="noopener noreferrer">Our Lady and St Brendan&#x27;s</a></li><li class="parish-item" data-name="rathmore"><a class="parish-link" href="rathmore.html" target="_blank" rel="noopener noreferrer">Rathmore</a></li><li class="parish-item" data-name="spa"><a class="parish-link" href="spakerry.html" target="_blank" rel="noopener noreferrer">Spa</a></li><li class="parish-item" data-name="st john&#x27;s"><a class="parish-link" href="stjohnskerry.html" target="_blank" rel="noopener noreferrer">St John&#x27;s</a></li><li class="parish-item" data-name="tarbert"><a class="parish-link" href="tarbert.html" target="_blank" rel="noopener noreferrer">Tarbert</a></li><li class="parish-item" data-name="valentia"><a class="parish-link" href="valentia.html" target="_blank" rel="noopener noreferrer">Valentia</a></li></ul>
+      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="abbeydorney"><a class="parish-link" href="abbeydorney.html" target="_blank" rel="noopener noreferrer">Abbeydorney</a></li><li class="parish-item" data-name="annascaul"><a class="parish-link" href="annascaul.html" target="_blank" rel="noopener noreferrer">Annascaul</a></li><li class="parish-item" data-name="ardfert"><a class="parish-link" href="ardfert.html" target="_blank" rel="noopener noreferrer">Ardfert</a></li><li class="parish-item" data-name="baile an fheirtearaigh"><a class="parish-link" href="baileanfheirtearaigh.html" target="_blank" rel="noopener noreferrer">Baile an Fheirtearaigh</a></li><li class="parish-item" data-name="ballydesmond"><a class="parish-link" href="ballydesmond.html" target="_blank" rel="noopener noreferrer">Ballydesmond</a></li><li class="parish-item" data-name="ballyheigue"><a class="parish-link" href="ballyheigue.html" target="_blank" rel="noopener noreferrer">Ballyheigue</a></li><li class="parish-item" data-name="beaufort"><a class="parish-link" href="beaufort.html" target="_blank" rel="noopener noreferrer">Beaufort</a></li><li class="parish-item" data-name="boherbue"><a class="parish-link" href="boherbue.html" target="_blank" rel="noopener noreferrer">Boherbue</a></li><li class="parish-item" data-name="caherdaniel"><a class="parish-link" href="caherdaniel.html" target="_blank" rel="noopener noreferrer">Caherdaniel</a></li><li class="parish-item" data-name="cahersiveen"><a class="parish-link" href="cahersiveen.html" target="_blank" rel="noopener noreferrer">Cahersiveen</a></li><li class="parish-item" data-name="castlegregory"><a class="parish-link" href="castlegregory.html" target="_blank" rel="noopener noreferrer">Castlegregory</a></li><li class="parish-item" data-name="castleisland"><a class="parish-link" href="castleisland.html" target="_blank" rel="noopener noreferrer">Castleisland</a></li><li class="parish-item" data-name="castlemaine"><a class="parish-link" href="castlemaine.html" target="_blank" rel="noopener noreferrer">Castlemaine</a></li><li class="parish-item" data-name="castletownbere"><a class="parish-link" href="castletownbere.html" target="_blank" rel="noopener noreferrer">Castletownbere</a></li><li class="parish-item" data-name="causeway / ballyduff"><a class="parish-link" href="causeway.html" target="_blank" rel="noopener noreferrer">Causeway / Ballyduff</a></li><li class="parish-item" data-name="dingle"><a class="parish-link" href="dingle.html" target="_blank" rel="noopener noreferrer">Dingle</a></li><li class="parish-item" data-name="dromod/waterville"><a class="parish-link" href="dromod.html" target="_blank" rel="noopener noreferrer">Dromod/Waterville</a></li><li class="parish-item" data-name="dromtariffe"><a class="parish-link" href="dromtariffe.html" target="_blank" rel="noopener noreferrer">Dromtariffe</a></li><li class="parish-item" data-name="duagh"><a class="parish-link" href="duagh.html" target="_blank" rel="noopener noreferrer">Duagh</a></li><li class="parish-item" data-name="firies"><a class="parish-link" href="firies.html" target="_blank" rel="noopener noreferrer">Firies</a></li><li class="parish-item" data-name="glenflesk"><a class="parish-link" href="glenflesk.html" target="_blank" rel="noopener noreferrer">Glenflesk</a></li><li class="parish-item" data-name="kenmare"><a class="parish-link" href="kenmare.html" target="_blank" rel="noopener noreferrer">Kenmare</a></li><li class="parish-item" data-name="kilgarvan"><a class="parish-link" href="kilgarvan.html" target="_blank" rel="noopener noreferrer">Kilgarvan</a></li><li class="parish-item" data-name="killarney"><a class="parish-link" href="killarney.html" target="_blank" rel="noopener noreferrer">Killarney</a></li><li class="parish-item" data-name="killeentierna"><a class="parish-link" href="killeentierna.html" target="_blank" rel="noopener noreferrer">Killeentierna</a></li><li class="parish-item" data-name="killorglin"><a class="parish-link" href="killorglin.html" target="_blank" rel="noopener noreferrer">Killorglin</a></li><li class="parish-item" data-name="listowel"><a class="parish-link" href="listowel.html" target="_blank" rel="noopener noreferrer">Listowel</a></li><li class="parish-item" data-name="lixnaw"><a class="parish-link" href="lixnaw.html" target="_blank" rel="noopener noreferrer">Lixnaw</a></li><li class="parish-item" data-name="moyvane"><a class="parish-link" href="moyvane.html" target="_blank" rel="noopener noreferrer">Moyvane</a></li><li class="parish-item" data-name="our lady and st brendan&#x27;s"><a class="parish-link" href="traleestbrendans.html" target="_blank" rel="noopener noreferrer">Our Lady and St Brendan&#x27;s</a></li><li class="parish-item" data-name="rathmore"><a class="parish-link" href="rathmore.html" target="_blank" rel="noopener noreferrer">Rathmore</a></li><li class="parish-item" data-name="spa"><a class="parish-link" href="spakerry.html" target="_blank" rel="noopener noreferrer">Spa</a></li><li class="parish-item" data-name="tarbert"><a class="parish-link" href="tarbert.html" target="_blank" rel="noopener noreferrer">Tarbert</a></li><li class="parish-item" data-name="valentia"><a class="parish-link" href="valentia.html" target="_blank" rel="noopener noreferrer">Valentia</a></li></ul>
     </section>
   </div>
   <footer class="pp-footer"><div class="footer-inner"><span>© 2026 Parish Press</span><a class="pp-credits-link" href="/credits/">Photo credits</a></div></footer>

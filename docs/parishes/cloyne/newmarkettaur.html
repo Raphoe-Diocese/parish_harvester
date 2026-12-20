@@ -29,7 +29,7 @@
     }
     .diocese-label {
       margin: 0 0 8px;
-      color: #14524f;
+      color: #166678;
       font-size: 0.8rem;
       letter-spacing: 0.14em;
       text-transform: uppercase;
@@ -37,7 +37,7 @@
     }
     h1 {
       margin: 0 0 8px;
-      color: #14524f;
+      color: #166678;
       font-family: Georgia, "Times New Roman", serif;
       font-size: clamp(1.55rem, 3.2vw, 2.15rem);
       font-weight: 700;
@@ -46,6 +46,44 @@
       line-height: 1.25;
     }
     .meta { color: #6b7280; font-size: 0.92rem; margin-bottom: 10px; }
+    /* Hero photo behind the page title (diocese cathedral or parish church). */
+    html, body { overflow-x: hidden; }
+    .page:has(> .header.has-hero) { padding-top: 0; }
+    .header.has-hero > a.back-link {
+      position: absolute; top: 14px; left: 18px; z-index: 1; margin: 0;
+      color: #fff; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+    }
+    .header.has-hero {
+      margin-left: calc(50% - 50vw);
+      margin-right: calc(50% - 50vw);
+      position: relative;
+      overflow: hidden;
+      border: 0;
+      background-color: #166678;
+      background-size: cover;
+      background-repeat: no-repeat;
+      padding: clamp(70px, 14vw, 150px) 20px 22px;
+      color: #fff;
+    }
+    .header.has-hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(8, 38, 36, 0.30) 0%, rgba(8, 38, 36, 0.62) 45%, rgba(8, 38, 36, 0.86) 100%);
+    }
+    .header.has-hero > * { position: relative; }
+    .header.has-hero .diocese-label { color: #cfe8e6; }
+    .header.has-hero h1 { color: #fff; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45); }
+    .header.has-hero .meta { color: #dcecea; }
+    .header.has-hero .stale-note { color: #ffd89a; }
+    .header.has-hero .download-link-top {
+      background: #fff;
+      color: #166678;
+      padding: 8px 18px;
+      border-radius: 4px;
+    }
+    .hero-text { color: #eef8f7; font-size: 1.05rem; margin: 0 auto 10px; max-width: 40rem; }
+    .hero-credit { color: #6b7686; font-size: 0.72rem; text-align: center; max-width: 960px; margin: 8px auto 22px; padding: 0 18px; }
     .stale-note {
       color: #7a3b00;
       font-size: 1rem;
@@ -113,7 +151,7 @@
       flex: 0 0 auto;
       margin-left: 8px;
       padding: 8px 14px;
-      background: #14524f;
+      background: #166678;
       color: #fff;
       font-weight: 700;
       font-size: 0.95rem;
@@ -122,7 +160,7 @@
       border-radius: 6px;
       white-space: nowrap;
     }
-    .ocr-open-text:hover { background: #0e3b39; color: #fff; }
+    .ocr-open-text:hover { background: #11525f; color: #fff; }
     .pdf-wait-note {
       display: none;
       margin: 0 0 10px;
@@ -185,13 +223,19 @@
       justify-content: flex-start;
       gap: 8px;
       padding: 8px 10px;
-      background: #14524f;
+      background: #166678;
       color: #fff;
       flex: 0 0 auto;
     }
-    .pdf-inpage-backup { display: flex; gap: 8px; flex-wrap: wrap; }
-    .pdf-inpage-backup a { color: #fff; font-weight: 700; font-size: 0.85rem; }
-    .pdf-inpage-status { padding: 10px 12px; background: #1f3d3c; color: #d8f0ee; font-size: 0.9rem; }
+    /* Open PDF (left) / Download (right) buttons; same rules as the
+       pp-pdf-toolbar-style block that pdf-inpage-viewer.js injects. */
+    .pdf-inpage-toolbar .pdf-inpage-backup{display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:8px;width:100%}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-width:44px;min-height:44px;padding:8px 18px;background:#166678;color:#fff;border:2px solid #fff;border-radius:8px;font-weight:700;font-size:1rem;line-height:1.2;text-decoration:none;white-space:nowrap;cursor:pointer}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab:hover,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download:hover{background:#fff;color:#166678}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab:focus-visible,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download:focus-visible{outline:3px solid #ffd89a;outline-offset:2px}
+    .pdf-inpage-status { padding: 10px 12px; background: #166678; color: #fff; font-size: 0.9rem; }
+    html body .pdf-inpage-viewer .pdf-inpage-status{background:#166678;color:#fff;border-top:1px solid rgba(255,255,255,.2)}
+    html body .pdf-inpage-viewer .pdf-inpage-status.is-error{background:#ffd89a;color:#3b1f00;border-top-color:#8a5a00}
     .pdf-inpage-pages {
       box-sizing: border-box;
       flex: 0 0 auto;
@@ -336,6 +380,12 @@
       .az-expand { display: none; }
     }
 
+    html body .pdf-frame-wrap,html body .pdf-standalone-shell,html body .pdf-frame-wrap.is-native-pdf,html body .pdf-standalone-shell.is-native-pdf,html body.is-native-pdf .pdf-standalone-shell,html body .pdf-inpage-viewer,html body .pdf-mobile-fallback,html body #panel-pdf.az-expanded .pdf-inpage-viewer{height:auto!important;min-height:0!important;max-height:none!important}
+    html body .pdf-inpage-pages,html body #panel-pdf.az-expanded .pdf-inpage-pages{height:auto!important;min-height:450px!important;max-height:none!important;aspect-ratio:210/305}
+    html body #ocr-panel,html body #panel-ocr.az-expanded #ocr-panel{height:auto!important;min-height:450px!important;max-height:none!important;aspect-ratio:210/297}
+    html body .az-expand{display:none!important}
+    
+
 
     /* Search comes first in the OCR block and reads like the JUMP TO bar, so
        a reader cannot scroll past it looking for "where is the search". */
@@ -355,7 +405,7 @@
       font-weight: 700;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: #14524f;
+      color: #166678;
     }
     .search-input {
       flex: 1 1 auto;
@@ -450,7 +500,7 @@
       transform: none;
     }
     .scroll-top-btn:focus-visible {
-      outline: 3px solid #14524f;
+      outline: 3px solid #166678;
       outline-offset: 2px;
     }
     @media (prefers-reduced-motion: reduce) {
@@ -474,7 +524,7 @@
       font-weight: 700;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: #14524f;
+      color: #166678;
     }
     .az-letter {
       min-width: 30px;
@@ -521,11 +571,11 @@
       color: #5a6a68;
       font-style: italic;
     }
-    .diocese-intro .intro-count { font-weight: 600; color: #14524f; }
+    .diocese-intro .intro-count { font-weight: 600; color: #166678; }
     .diocese-intro h3 {
       margin: 14px 0 8px;
       font-size: 0.92rem;
-      color: #14524f;
+      color: #166678;
     }
     .diocese-intro .intro-stale-note { color: #5a6a68; font-size: 0.9rem; }
     .diocese-intro .intro-names {
@@ -567,7 +617,7 @@
       font-weight: 700;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: #14524f;
+      color: #166678;
     }
     .ocr-zoom-bar button {
       min-width: 34px; height: 30px; border: 1px solid #cfdedd; border-radius: 4px;
@@ -575,7 +625,7 @@
     }
     .ocr-zoom-bar button:hover { background: #1a6b6b; border-color: #1a6b6b; color: #fff; }
     .ocr-zoom-pct {
-      min-width: 3.2rem; text-align: center; font-weight: 700; font-size: 0.9rem; color: #14524f;
+      min-width: 3.2rem; text-align: center; font-weight: 700; font-size: 0.9rem; color: #166678;
     }
     .ocr-zoom-hint { display: none; font-size: 0.75rem; color: #5a6a68; }
     @media (pointer: coarse) { .ocr-zoom-hint { display: inline; margin-left: 6px; } }
@@ -598,7 +648,7 @@
       touch-action: pan-x pan-y pinch-zoom;
     }
     #ocr-panel h1, #ocr-panel h2 {
-      color: #14524f;
+      color: #166678;
       margin: 1.35em 0 0.45em;
       font-weight: 700;
       font-size: 1.22em;
@@ -722,7 +772,7 @@
     #ocr-panel .ocr-parish-masthead {
       margin: 2.1em 0 1.15em;
       padding: 0.85em 0 0.7em;
-      border-top: 3px solid #14524f;
+      border-top: 3px solid #166678;
       border-bottom: 1px solid #c5d0c9;
     }
     #ocr-panel .ocr-parish-masthead:first-child {
@@ -734,7 +784,7 @@
       font-size: 1.45em;
       font-weight: 700;
       letter-spacing: 0.02em;
-      color: #14524f;
+      color: #166678;
       margin: 0 0 0.2em;
       line-height: 1.25;
       border: 0;
@@ -804,7 +854,7 @@
       border: 0;
     }
     .parish-section h2.section-heading {
-      color: #14524f;
+      color: #166678;
       font-size: 1.15rem;
       margin-bottom: 16px;
     }
@@ -853,22 +903,13 @@
     .parish-link:hover { text-decoration: underline; }
     .empty-state { margin: 0 0 12px; color: #6b7280; font-size: 0.95rem; text-align: center; }
 
-    footer {
-      margin-top: 40px;
-      background: #114b4b;
-      color: white;
-      padding: 16px 20px;
-    }
-    .footer-inner {
-      max-width: 960px;
-      margin: 0 auto;
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      font-size: 0.88rem;
-    }
-    .footer-inner a { color: #d8f0ee; font-weight: 600; }
+    
+    footer.pp-footer { margin-top: 40px; background: #166678; color: white; padding: 16px 20px; }
+    footer.pp-footer .footer-inner { max-width: 960px; margin: 0 auto; display: flex; justify-content: flex-start; align-items: baseline; gap: 18px; flex-wrap: wrap; font-size: 0.88rem; }
+    footer.pp-footer .footer-inner a { color: #d8f0ee; font-weight: 600; }
+    footer.pp-footer .footer-inner a.pp-credits-link { font-size: 0.7rem; font-weight: 400; color: #9cc3bf; text-decoration: none; }
+    footer.pp-footer .footer-inner a.pp-credits-link:hover { text-decoration: underline; }
+
 
     @media (max-width: 1024px) {
       /* Harvest + OCR both call this generator — keep both panels here.
@@ -951,25 +992,26 @@
 </head>
 <body>
   <div class="page">
-    <a class="back-link" href="../../dioceses/cloyne/index.html" target="_blank" rel="noopener noreferrer">← Back to Cloyne Diocese bulletin</a>
-    <header class="header">
+    
+    <header class="header has-hero" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/St_Colman%27s_Cathedral%2C_Cobh.jpg/1280px-St_Colman%27s_Cathedral%2C_Cobh.jpg');background-position:center 20%;">
+      <a class="back-link" href="../../dioceses/cloyne/index.html">← Back to Cloyne newsletters</a>
       <p class="diocese-label">CLOYNE</p>
       <h1>Newmarket &amp; Taur Parish Bulletin</h1>
-      <p class="stale-note">Latest bulletin we have: 08/11/2026 (not this week)</p>
+      <p class="hero-text">Mass times, notices and parish news from Newmarket &amp; Taur.</p>
       
-      <p class="meta">This is the newsletter from 29/11/2026 — this week&#x27;s isn&#x27;t online yet.</p>
-      <a class="download-link-top pdf-force-download" href="newmarkettaur.pdf" download="newmarkettaur.pdf">Download PDF</a>
+      <p class="meta">Bulletin for Newmarket &amp; Taur. Also in the Cloyne Diocese newsletters.</p>
+      <a class="download-link-top pdf-force-download" href="newmarkettaur.pdf" download="newmarkettaur.pdf">Download (PDF)</a>
     </header>
     
 
     <div class="mobile-jump" aria-label="Mobile bulletin shortcuts">
-      <a class="mobile-jump-btn" href="#panel-ocr">Tap to go to plain text bulletin ↓</a>
+      <a class="mobile-jump-btn" href="#panel-ocr">Tap to read the text version ↓</a>
     </div>
 
-    <h2 class="section-heading">Bulletin — Original PDF Version</h2>
+    <h2 class="section-heading">Original PDF</h2>
     <div id="panel-pdf" class="viewer-block">
       
-      <p class="pdf-wait-note">This collated bulletin is a large file. On a phone it can take a few moments to open. The box above shows how much has downloaded and says “PDF fully loaded” when it is ready.</p>
+      <p class="pdf-wait-note">This PDF is a large file. On a phone it can take a few moments to open. The box above shows how much has downloaded and says “PDF fully loaded” when it is ready.</p>
       <div class="pdf-frame-wrap" id="pdf-frame-wrap">
         <button type="button" class="fullscreen-btn" id="pdf-fullscreen-btn" aria-label="View PDF fullscreen" title="View fullscreen">⛶</button>
         <iframe data-pdf-url="newmarkettaur.pdf" title="Newmarket &amp; Taur bulletin PDF"></iframe>
@@ -987,13 +1029,13 @@
       </div>
     </div>
 
-    <h2 class="section-heading">Bulletin — OCR Extracted Plain Text</h2>
+    <h2 class="section-heading">Text version</h2>
     <div id="panel-ocr" class="viewer-block">
       <div class="ocr-sticky-chrome">
       <div class="ocr-search-bar">
         <label class="ocr-search-label" for="ocr-search">Search</label>
-        <input id="ocr-search" class="search-input" type="search" placeholder="Search OCR text — a parish, a name, a Mass time" aria-label="Search OCR text" />
-        <button id="clear-search" class="search-clear" type="button" aria-label="Clear OCR search" hidden>×</button>
+        <input id="ocr-search" class="search-input" type="search" placeholder="Search the text — a parish, a name, a Mass time" aria-label="Search the text" />
+        <button id="clear-search" class="search-clear" type="button" aria-label="Clear search" hidden>×</button>
       </div>
       <div class="ocr-search-tools">
         <span id="ocr-match-count" class="match-count">0 matches</span>
@@ -1023,93 +1065,175 @@
 <h4 class="b-sub">Parish Office</h4>
 <p><a href="tel:+3532922679" style="color:#1d4ed8;font-weight:600;">029-22679</a></p>
 <h4 class="b-sub">email</h4>
-<p><a href="mailto:newmarketparishoffice@gmail.com" target="_blank" rel="noopener noreferrer">newmarketparishoffice@gmail.com</a> Items for the News Letter can be handed into the Parish Office no later that 1.30pm on Thursdays or you cane-mail <a href="mailto:newmarketparishoffice@gmail.com" target="_blank" rel="noopener noreferrer">newmarketparishoffice@gmail.com</a></p>
-<p>FIRST FRIDAY:</p>
-<p>Is next Friday, 4th December. 10am mass in Newmarket will be offered as November masses for the dead.</p>
-<p>Fr. Francis will make his Christmas visits during the coming week.</p>
-<p>FEAST OF THE IMMACULATE CONCEPTION</p>
-<p>Will be celebrated on Tuesday, 8th December at 10am in Newmarket Church.</p>
+<p><a href="mailto:newmarketparishoffice@gmail.com" target="_blank" rel="noopener noreferrer">newmarketparishoffice@gmail.com</a></p>
+<p>Items for the News Letter can be handed into the Parish Office no later that 1.30pm on Thursdays or you cane-mail <a href="mailto:newmarketparishoffice@gmail.com" target="_blank" rel="noopener noreferrer">newmarketparishoffice@gmail.com</a></p>
+<p>LAST WEEKEND’S COLLECTION:</p>
+<p>Envelopes:</p>
+<p>€ 3,066.00</p>
+<p>Shrines:</p>
+<p>€ 435.00</p>
+<p>Immaculate Conception: € 774.00</p>
+<p>MASS ON THE LONGEST NIGHT:</p>
+<p>Christmas can be a painful time for some.</p>
+<p>For people who are dealing with grief,</p>
+<p>significant life changes, the holiday blues, and</p>
+<p>other challenges, this time of year can be</p>
+<p>especially difficult. On Monday, 21st</p>
+<p>December, the longest night, we will have mass</p>
+<p>at 7.30pm in Newmarket Church. You are</p>
+<p>welcome to join with us in sharing and hearing</p>
+<p>prayers, scripture, and music that acknowledge</p>
+<p>that God’s presence is for those who mourn and</p>
+<p>for those who struggle.</p>
+<p>CONFESSIONS FOR CHRISTMAS:</p>
+<p>Fr. Francis will be available after 10am mass on</p>
+<p>Wednesday, 23rd December.</p>
+<p>CHRISTMAS</p>
+<h3 class="b-head">MASS TIMES</h3>
+<p>Christmas Eve: Taur 5pm.</p>
+<p>Newmarket 7.30pm</p>
+<p>Christmas Day: Taur @10am.</p>
+<p>Newmarket 11.30am</p>
+<p>CHRISTMAS WISHES:</p>
+<p>Fr. Francis would like to wish you and your</p>
+<p>families a very happy and peaceful Christmas</p>
+<p>and to thank you all for your kindness,</p>
+<p>generosity and support in 2026.</p>
 <p>PARISH WEEKLY ENVELOPES:</p>
-<p>The new envelope year commences on 3rd January 2027. Your box and card will be delivered over the next couple of weeks.</p>
-<p>Sincere thanks for your continuous support.</p>
-<p>If you haven&#x27;t received a box previously and would like to join please contact the parish office on <a href="tel:+3532922679" style="color:#1d4ed8;font-weight:600;">029-22679</a> .</p>
-<p>PARISH RADIO:</p>
-<p>If you no longer require the use of the parish radio, can you please return it to the sacristy or Parish office at your convenience. Thank you.</p>
-<p>SHINE YOUR LIGHT:</p>
-<p>If you find a light illuminating in the darkness Don’t keep it hidden, But hold it high for all to see.</p>
-<p>If you find the key To all the people living in bondage, Don’t let them continue to drag their shackles – Set the people free.</p>
-<p>If you find sheep wandering lost without a shepherd, Grab your staff and lead.</p>
-<p>You don’t need to be perfect or experienced – The starving don’t need a royal banquet, Just someone to feed.</p>
-<p>If you come across fields Where harvests are few and far between, Don’t be afraid to sow – To replace scorched earth with pastures of green.</p>
-<p>And if you find the royal highway, Don’t just tell others where it’sat.</p>
-<p>For words carry no weight If they’re not attached to acts. 29TH NOVEMBER 2026.</p>
-<p>FIRST SUNDAY OF ADVENT</p>
+<p>The new envelope year commences on 3rd January</p>
+<p>2027. Your box and card will be delivered over</p>
+<p>the next couple of weeks. Sincere thanks</p>
+<p>for your continuous support. If you haven&#x27;t</p>
+<p>received a box previously and would like to join</p>
+<p>please contact the parish office on <a href="tel:+3532922679" style="color:#1d4ed8;font-weight:600;">029-22679</a>.</p>
+<p>MEDJUGORJE PILGRIMAGE:</p>
+<p>26th May to 2nd June ex Cork. Contact Pat on</p>
+<p><a href="tel:+353872505528" style="color:#1d4ed8;font-weight:600;">087-2505528</a> for more information.</p>
 <h3 class="b-head">MASS INTENTIONS</h3>
 <p>THIS WEEKEND:</p>
-<p>Saturday, 7.30pm: Paddy O’Connor, Duarigle.</p>
-<p>Eddie Cussen, Mountkeeffe. Eugene McCarthy, Guiney’s Terrace.</p>
-<p>Josephine Hartnett, Scarteen and Commons.</p>
-<p>Sunday, 10am: Special Intention Get Well Intention.</p>
-<p>Sunday, 11.30am: Special Intention.</p>
+<p>Saturday, 7.30pm:</p>
+<p>Paul Brosnan, Main Street.</p>
+<p>Tom Browne, Church Street.</p>
+<p>Jeremiah and Hannah Angland,</p>
+<p>Knockduff Lower.</p>
+<p>Margaret and Denis McCarthy,</p>
+<p>Church Street and The Island.</p>
+<p>Sunday, 10am:</p>
+<p>Deceased members of the Murphy, Lucey,</p>
+<p>Philpott Families, Leamington Spa and San</p>
+<p>Francisco.</p>
+<p>Tom Healy, Kilworth.</p>
+<p>Steve Payne, San Francisco.</p>
+<p>Sunday, 11.30am:</p>
+<p>Tony Boydd, John and Mary Brosnan</p>
+<p>and deceased family members.</p>
+<h3 class="b-head">Months mind</h3>
+<p>mass for the late</p>
+<p>Mick O’ Brien, Main Street and Ballydehob</p>
 <p>NEXT WEEKEND:</p>
-<p>Saturday, 7.30pm: Micháel Murphy, Glenlara.</p>
-<p>Patsy and Eileen Lane, Ballyduane. Jeremiah O’Donoghue, Charleville Road.</p>
-<p>Sunday, 10am: Sunday, 11.30am: Denis and Joan Mullane, Lower Road.</p>
-<p>LAST WEEKEND’S COLLECTION:</p>
-<p>Envelopes: € 1,900.00 Shrines: € 215.00 Baptism: We welcome into our Christian community, Michaela Forrest.</p>
-<p>CHRISTMAS MASS BOUQUETS:</p>
-<p>Signed by Fr. Francis are now available in the</p>
-<h3 class="b-head">Parish Office</h3>
-<p>as well as other types of cards. ONE SENTENCE SERMON: The rule in the army is,“All present or accounted for.” Should not the same rule be effective in the army of the Lord?</p>
-<p>DEMENTIA CAFÉ:</p>
-<p>Will be held in the Culturlann, Newmarket on Thursday, 3rd December at 11am with Christmas themed acitivities, music and refreshments.</p>
-<p>Learn about dementia, Challenge your brain., meet others, have fun.</p>
-<p>Register on <a href="tel:+353867871818" style="color:#1d4ed8;font-weight:600;">086-7871818</a> .</p>
-<p>DUHALLOW AC 5K ROAD RACE:</p>
-<p>Will take place in Newmarket on Sunday, December 6th.</p>
-<p>Traffic diversions will be in place from 12noon - 3pm. DUHALLOW CHORAL SOCIETY: Performances in December Tuesday, 1st at 8pm: The Cultúrlann, Newmarket.</p>
-<p>Tickets at door or ticketstop.ie. Friday, 11th at 8pm: St. Patrick’s Church, Ballydesmond.</p>
-<p>In aid of Ballydesmond National School. Tickets: <a href="tel:+353879933234" style="color:#1d4ed8;font-weight:600;">0879933234</a> / <a href="tel:+353879119253" style="color:#1d4ed8;font-weight:600;">0879119253</a> / <a href="tel:+353647751351" style="color:#1d4ed8;font-weight:600;">0647751351</a></p>
-<p>Tuesday, 15th at 8pm: St. Joseph’s Church, Meelin.</p>
-<p>In aid of Meelin Hall. Tickets from Quinlan&#x27;s Bar, PO &amp; Credit Union, Newmarket Sunday, 20th at 7pm: Church of the Immaculate Conception, Kanturk, with special guests Kerry Scotia Ensemble.</p>
-<p>Tickets from choir members, Ticketstop or at the door.</p>
+<p>Saturday, 7.30pm:</p>
+<p>Bridie Angland, Scarteen.</p>
+<p>Eileen Kiely, Coolagh.</p>
+<p>Private Intention.</p>
+<p>Sunday, 10am:</p>
+<p>Benny Robert O’Keeffe, his wife Julia and</p>
+<p>deceased family members, Glenlara.</p>
+<p>Sunday, 11.30am:</p>
+<p>Tim and Joan O’Donoghue, Lower Road</p>
+<p>and deceased family members.</p>
+<p>Dan, Nora and Mary O’Connell, The Island.</p>
+<h3 class="b-head">PARISH OFFICE</h3>
+<p>Please note the parish office will close</p>
+<p>at 11am on Christmas Eve.</p>
+<p>ALONE:</p>
+<p>The national organisation that enables older</p>
+<p>people to age at home, are looking for</p>
+<p>Telephone Support &amp; Befriending and</p>
+<p>Visitation Support and Befriending Volunteers</p>
+<p>to support older people in the community.</p>
+<p>1 hour per week – please call <a href="tel:+353861677512" style="color:#1d4ed8;font-weight:600;">086-1677512</a></p>
+<p>or email <a href="mailto:volunteer@alone.ie" target="_blank" rel="noopener noreferrer">volunteer@alone.ie</a>. If you or an</p>
+<p>Older Person you know is in need of support</p>
+<p>call 0818 222 024, seven days a week 8 am to</p>
+<p>8 pm or see ALONE.ie/Volunteer.</p>
 <p>SHORT BUT SWEET:</p>
-<p>A little boy walked into his Dad’s room just as his Dad finished reading the Bible.</p>
-<p>The son asked, “What are you reading?’ The Father replied, “I am reading the book of Revelation, the last book of the Holy Bible.” The little boy curiously asked, “What’s it about?</p>
-<p>His dad replied, “It’s about God’s final battle against evil.” The little boy excitedly asked, “Whowon?” The Father stooped down to his level and said, “Godwon.”</p>
-<p>SOME THOUGHTS S FOR THE WEEK:</p>
-<p>“Most Christians are being crucified on a cross between two thieves: Yesterday’s regret and Tomorrow’s worries.” Warren Wiersbe “Be wary of liking or disregarding someone’s song simply because of who they are.</p>
-<p>Don’t allow prejudgments to close your mind.</p>
-<p>Keep your ears open and listen. Even liars can speak the truth, even friends can lead us astray.</p>
-<p>Hear the song, not the singer.” Philip Sudo “Have you been called to go out on a limb for God?</p>
-<p>You can bet it won’t be easy. Limb- climbing has never been easy.</p>
-<p>Ask Joseph. Or, better yet, ask Jesus. He knows better than anyone the cost of hanging on a tree.” Max Lucado “The first rule of dealing with drama: don’t hang around people who are constantly creating drama.</p>
-<p>The second rule: never forget the first one.” Mark Manson “Have patience with all things, but chiefly have patience with yourself.</p>
-<p>Do not lose courage in considering your own imperfections but in- stantly set about remedying them — every day begin the task anew.” Francois de Sales “It’s:‘Ididabad thing,’ not ‘I am a badper- son.’It’s:‘I tried and failed,’ not ‘I am a failure.</p>
-<p>It’s: ‘I did it wrong,” not “I am wrong.</p>
-<p>How you talk to yourself defines your Self.</p>
-<p>Be careful what you say.” Mark Manson “Your mind is open for business.</p>
-<p>Who’s getting the best table?” John Dabell “Other things may change us, but we start and end with the family.” Anthony Brandt “You are richer than 93 percent of people.</p>
-<p>Not in money, but in time. Over 108 billion people have lived throughout history. 93 percent of them are dead.</p>
-<p>You have what every king and queen, every pharaoh and ruler, every CEO and celebrity of the past would give all their wealth and power for: Today.” James Clear Newmarket &amp; Taur <a href="https://www.newmarketparish.com/" target="_blank" rel="noopener noreferrer">https://www.newmarketparish.com/</a></p></div>
-      <div class="note-box">Note: The plain text OCR version is auto-generated and may contain errors so it is always best to double-check with the original PDF.</div>
+<p>A family celebrated Christmas every year with</p>
+<p>a birthday party for Jesus. An extra chair of</p>
+<p>honour at the table became the family’s</p>
+<p>reminder of Jesus’ presence. A cake with</p>
+<p>candles, along with the singing of “Happy</p>
+<p>Birthday” expressed the family’s joy in Jesus’</p>
+<p>presence.</p>
+<p>One year on Christmas afternoon a visitor to</p>
+<p>the home asked the five-year-old girl,</p>
+<p>“Did you get everything you wanted for</p>
+<p>Christmas?” After a moment’s hesitation,</p>
+<p>she answered, “No, but it’s not my birthday,</p>
+<p>It’s Jesus’ birthday!”</p>
+<p>DUHALLOW CHORAL SOCIETY:</p>
+<p>Invites you to their final Christmas Concert</p>
+<p>on Sunday 20th, December at 7pm in the</p>
+<p>Church of the Immaculate Conception,</p>
+<p>Kanturk featuring an evening of festive music</p>
+<p>and song with special guests, Kerry Scotia</p>
+<p>Ensemble. All are very welcome, children are</p>
+<p>free. Tickets available from choir members,</p>
+<p>on the night.</p>
+<p>ONE SENTENCE SERMON:</p>
+<p>God meets us where we are, not where we</p>
+<p>pretend to be!</p>
+<p>SOME THOUGHTS FOR THE WEEK:</p>
+<p>“I learned that life is not just a destination but</p>
+<p>a journey. While the expedition can be long</p>
+<p>and arduous, it can be full of beauty and</p>
+<p>pleasure as well.” Wayne Holmes</p>
+<p>“Self – trust is the first secret of success.”</p>
+<p>Ralph Waldo Emerson</p>
+<p>“Money is only a tool. It will take you</p>
+<p>wherever you wish, but it will not replace you</p>
+<p>as the driver.” Ayn Rand</p>
+<p>“Be good for something while you live and it is</p>
+<p>in your power.” Marcus Aurelius</p>
+<p>“Not he who has much is rich, but he who</p>
+<p>gives much.” Erich Fromm</p>
+<p>“A life making mistakes is not only more</p>
+<p>honourable but more useful than a life spent</p>
+<p>doing nothing.” George Bernard Shaw</p>
+<p>“They had drifted apart, as people do when</p>
+<p>they promise to stay in touch; the ones who are</p>
+<p>going to stay in touch don’t need to promise.”</p>
+<p>Edward St. Aubyn</p>
+<p>“Things cost what they cost–travel costs</p>
+<p>delays, fame costs critics, kids cost noise, etc</p>
+<p>etc–and the sooner you learn to pay these taxes</p>
+<p>gladly, the happier you will be.”</p>
+<p>Ryan Holiday</p>
+<p>“Happiness is when what you think, what you</p>
+<p>say, and what you do are in harmony.”</p>
+<p>Mahatma Gandhi</p>
+<p>“The future is called “perhaps”; which is the</p>
+<p>only possible thing to call the future. And the</p>
+<p>important thing is not to allow that to scare</p>
+<p>you.” Tennessee Williams</p>
+<p>“The valley of the shadow of death holds no</p>
+<p>darkness for the child of God. There must be</p>
+<p>light, else there could be no shadow. Jesus is</p>
+<p>the light. He has overcome death.”</p>
+<p>Dwight Moody</p>
+<p>“There will be obstacles. There will be</p>
+<p>doubters. There will be mistakes. But with hard</p>
+<p>work, there are no limits.” Michael Phelps</p>
+<p>Newmarket &amp; Taur</p></div>
+      <div class="note-box">Note: The text version is made automatically from the PDF and may contain errors, so please check the original PDF.</div>
     </div>
 
     <section class="parish-section">
       <h2 class="section-heading">Other CLOYNE Parishes</h2>
       <input id="parish-filter" class="parish-filter" type="search" placeholder="Filter parishes..." aria-label="Filter parishes" />
-      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="ballyhea"><a class="parish-link" href="ballyhea.html" target="_blank" rel="noopener noreferrer">Ballyhea</a></li><li class="parish-item" data-name="carrigtwohill"><a class="parish-link" href="carrigtwohill.html" target="_blank" rel="noopener noreferrer">Carrigtwohill</a></li><li class="parish-item" data-name="cloyne"><a class="parish-link" href="cloyneparish.html" target="_blank" rel="noopener noreferrer">Cloyne</a></li><li class="parish-item" data-name="fermoy"><a class="parish-link" href="fermoy.html" target="_blank" rel="noopener noreferrer">Fermoy</a></li><li class="parish-item" data-name="killavullen &amp; annakisha"><a class="parish-link" href="killavullenannakisha.html" target="_blank" rel="noopener noreferrer">Killavullen &amp; Annakisha</a></li><li class="parish-item" data-name="mallow"><a class="parish-link" href="mallow.html" target="_blank" rel="noopener noreferrer">Mallow</a></li><li class="parish-item" data-name="mitchelstown"><a class="parish-link" href="mitchelstown.html" target="_blank" rel="noopener noreferrer">Mitchelstown</a></li></ul>
+      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="charleville"><a class="parish-link" href="charleville.html" target="_blank" rel="noopener noreferrer">Charleville</a></li><li class="parish-item" data-name="cloyne"><a class="parish-link" href="cloyneparish.html" target="_blank" rel="noopener noreferrer">Cloyne</a></li><li class="parish-item" data-name="fermoy"><a class="parish-link" href="fermoy.html" target="_blank" rel="noopener noreferrer">Fermoy</a></li><li class="parish-item" data-name="killavullen &amp; annakisha"><a class="parish-link" href="killavullenannakisha.html" target="_blank" rel="noopener noreferrer">Killavullen &amp; Annakisha</a></li><li class="parish-item" data-name="mallow"><a class="parish-link" href="mallow.html" target="_blank" rel="noopener noreferrer">Mallow</a></li><li class="parish-item" data-name="mitchelstown"><a class="parish-link" href="mitchelstown.html" target="_blank" rel="noopener noreferrer">Mitchelstown</a></li></ul>
     </section>
   </div>
-  <footer>
-    <div class="footer-inner">
-      <span>© 2026 Parish Press</span>
-      <div style="display:flex;gap:14px;flex-wrap:wrap;">
-        <a href="https://github.com/Frankytyrone/parish_harvester" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="https://buymeacoffee.com/frankytyrone" target="_blank" rel="noopener noreferrer">Donate</a>
-      </div>
-    </div>
-  </footer>
+  <footer class="pp-footer"><div class="footer-inner"><span>© 2026 Parish Press</span><a class="pp-credits-link" href="/credits/">Photo credits</a></div></footer>
 
   <script>
     // PDF fullscreen shortcut (the browser's own PDF viewer already
@@ -1660,6 +1784,7 @@
     
   </script>
   <script type="application/json" id="parish-page-index">{}</script>
+  <p class="hero-credit">St Colman&#x27;s Cathedral, Cobh — Photo: DeFacto / Wikimedia Commons / CC BY-SA 4.0</p>
   <button type="button" class="scroll-top-btn" id="scroll-top-btn" aria-label="Back to top">↑</button>
 </body>
 </html>

@@ -29,7 +29,7 @@
     }
     .diocese-label {
       margin: 0 0 8px;
-      color: #14524f;
+      color: #166678;
       font-size: 0.8rem;
       letter-spacing: 0.14em;
       text-transform: uppercase;
@@ -37,7 +37,7 @@
     }
     h1 {
       margin: 0 0 8px;
-      color: #14524f;
+      color: #166678;
       font-family: Georgia, "Times New Roman", serif;
       font-size: clamp(1.55rem, 3.2vw, 2.15rem);
       font-weight: 700;
@@ -59,7 +59,7 @@
       position: relative;
       overflow: hidden;
       border: 0;
-      background-color: #14524f;
+      background-color: #166678;
       background-size: cover;
       background-repeat: no-repeat;
       padding: clamp(70px, 14vw, 150px) 20px 22px;
@@ -78,7 +78,7 @@
     .header.has-hero .stale-note { color: #ffd89a; }
     .header.has-hero .download-link-top {
       background: #fff;
-      color: #14524f;
+      color: #166678;
       padding: 8px 18px;
       border-radius: 4px;
     }
@@ -151,7 +151,7 @@
       flex: 0 0 auto;
       margin-left: 8px;
       padding: 8px 14px;
-      background: #14524f;
+      background: #166678;
       color: #fff;
       font-weight: 700;
       font-size: 0.95rem;
@@ -160,7 +160,7 @@
       border-radius: 6px;
       white-space: nowrap;
     }
-    .ocr-open-text:hover { background: #0e3b39; color: #fff; }
+    .ocr-open-text:hover { background: #11525f; color: #fff; }
     .pdf-wait-note {
       display: none;
       margin: 0 0 10px;
@@ -223,13 +223,19 @@
       justify-content: flex-start;
       gap: 8px;
       padding: 8px 10px;
-      background: #14524f;
+      background: #166678;
       color: #fff;
       flex: 0 0 auto;
     }
-    .pdf-inpage-backup { display: flex; gap: 8px; flex-wrap: wrap; }
-    .pdf-inpage-backup a { color: #fff; font-weight: 700; font-size: 0.85rem; }
-    .pdf-inpage-status { padding: 10px 12px; background: #1f3d3c; color: #d8f0ee; font-size: 0.9rem; }
+    /* Open PDF (left) / Download (right) buttons; same rules as the
+       pp-pdf-toolbar-style block that pdf-inpage-viewer.js injects. */
+    .pdf-inpage-toolbar .pdf-inpage-backup{display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:8px;width:100%}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-width:44px;min-height:44px;padding:8px 18px;background:#166678;color:#fff;border:2px solid #fff;border-radius:8px;font-weight:700;font-size:1rem;line-height:1.2;text-decoration:none;white-space:nowrap;cursor:pointer}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab:hover,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download:hover{background:#fff;color:#166678}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab:focus-visible,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download:focus-visible{outline:3px solid #ffd89a;outline-offset:2px}
+    .pdf-inpage-status { padding: 10px 12px; background: #166678; color: #fff; font-size: 0.9rem; }
+    html body .pdf-inpage-viewer .pdf-inpage-status{background:#166678;color:#fff;border-top:1px solid rgba(255,255,255,.2)}
+    html body .pdf-inpage-viewer .pdf-inpage-status.is-error{background:#ffd89a;color:#3b1f00;border-top-color:#8a5a00}
     .pdf-inpage-pages {
       box-sizing: border-box;
       flex: 0 0 auto;
@@ -374,6 +380,12 @@
       .az-expand { display: none; }
     }
 
+    html body .pdf-frame-wrap,html body .pdf-standalone-shell,html body .pdf-frame-wrap.is-native-pdf,html body .pdf-standalone-shell.is-native-pdf,html body.is-native-pdf .pdf-standalone-shell,html body .pdf-inpage-viewer,html body .pdf-mobile-fallback,html body #panel-pdf.az-expanded .pdf-inpage-viewer{height:auto!important;min-height:0!important;max-height:none!important}
+    html body .pdf-inpage-pages,html body #panel-pdf.az-expanded .pdf-inpage-pages{height:auto!important;min-height:450px!important;max-height:none!important;aspect-ratio:210/305}
+    html body #ocr-panel,html body #panel-ocr.az-expanded #ocr-panel{height:auto!important;min-height:450px!important;max-height:none!important;aspect-ratio:210/297}
+    html body .az-expand{display:none!important}
+    
+
 
     /* Search comes first in the OCR block and reads like the JUMP TO bar, so
        a reader cannot scroll past it looking for "where is the search". */
@@ -393,7 +405,7 @@
       font-weight: 700;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: #14524f;
+      color: #166678;
     }
     .search-input {
       flex: 1 1 auto;
@@ -488,7 +500,7 @@
       transform: none;
     }
     .scroll-top-btn:focus-visible {
-      outline: 3px solid #14524f;
+      outline: 3px solid #166678;
       outline-offset: 2px;
     }
     @media (prefers-reduced-motion: reduce) {
@@ -512,7 +524,7 @@
       font-weight: 700;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: #14524f;
+      color: #166678;
     }
     .az-letter {
       min-width: 30px;
@@ -559,11 +571,11 @@
       color: #5a6a68;
       font-style: italic;
     }
-    .diocese-intro .intro-count { font-weight: 600; color: #14524f; }
+    .diocese-intro .intro-count { font-weight: 600; color: #166678; }
     .diocese-intro h3 {
       margin: 14px 0 8px;
       font-size: 0.92rem;
-      color: #14524f;
+      color: #166678;
     }
     .diocese-intro .intro-stale-note { color: #5a6a68; font-size: 0.9rem; }
     .diocese-intro .intro-names {
@@ -605,7 +617,7 @@
       font-weight: 700;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: #14524f;
+      color: #166678;
     }
     .ocr-zoom-bar button {
       min-width: 34px; height: 30px; border: 1px solid #cfdedd; border-radius: 4px;
@@ -613,7 +625,7 @@
     }
     .ocr-zoom-bar button:hover { background: #1a6b6b; border-color: #1a6b6b; color: #fff; }
     .ocr-zoom-pct {
-      min-width: 3.2rem; text-align: center; font-weight: 700; font-size: 0.9rem; color: #14524f;
+      min-width: 3.2rem; text-align: center; font-weight: 700; font-size: 0.9rem; color: #166678;
     }
     .ocr-zoom-hint { display: none; font-size: 0.75rem; color: #5a6a68; }
     @media (pointer: coarse) { .ocr-zoom-hint { display: inline; margin-left: 6px; } }
@@ -636,7 +648,7 @@
       touch-action: pan-x pan-y pinch-zoom;
     }
     #ocr-panel h1, #ocr-panel h2 {
-      color: #14524f;
+      color: #166678;
       margin: 1.35em 0 0.45em;
       font-weight: 700;
       font-size: 1.22em;
@@ -760,7 +772,7 @@
     #ocr-panel .ocr-parish-masthead {
       margin: 2.1em 0 1.15em;
       padding: 0.85em 0 0.7em;
-      border-top: 3px solid #14524f;
+      border-top: 3px solid #166678;
       border-bottom: 1px solid #c5d0c9;
     }
     #ocr-panel .ocr-parish-masthead:first-child {
@@ -772,7 +784,7 @@
       font-size: 1.45em;
       font-weight: 700;
       letter-spacing: 0.02em;
-      color: #14524f;
+      color: #166678;
       margin: 0 0 0.2em;
       line-height: 1.25;
       border: 0;
@@ -842,7 +854,7 @@
       border: 0;
     }
     .parish-section h2.section-heading {
-      color: #14524f;
+      color: #166678;
       font-size: 1.15rem;
       margin-bottom: 16px;
     }
@@ -892,7 +904,7 @@
     .empty-state { margin: 0 0 12px; color: #6b7280; font-size: 0.95rem; text-align: center; }
 
     
-    footer.pp-footer { margin-top: 40px; background: #114b4b; color: white; padding: 16px 20px; }
+    footer.pp-footer { margin-top: 40px; background: #166678; color: white; padding: 16px 20px; }
     footer.pp-footer .footer-inner { max-width: 960px; margin: 0 auto; display: flex; justify-content: flex-start; align-items: baseline; gap: 18px; flex-wrap: wrap; font-size: 0.88rem; }
     footer.pp-footer .footer-inner a { color: #d8f0ee; font-weight: 600; }
     footer.pp-footer .footer-inner a.pp-credits-link { font-size: 0.7rem; font-weight: 400; color: #9cc3bf; text-decoration: none; }
@@ -982,13 +994,12 @@
   <div class="page">
     
     <header class="header has-hero" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/2/2c/County_Sligo_-_Cathedral_of_the_Immaculate_Conception%2C_Sligo_-_20240616012546.jpg/1280px-County_Sligo_-_Cathedral_of_the_Immaculate_Conception%2C_Sligo_-_20240616012546.jpg');background-position:center 35%;">
-      <a class="back-link" href="../../dioceses/elphin/index.html" target="_blank" rel="noopener noreferrer">← Back to Elphin newsletters</a>
+      <a class="back-link" href="../../dioceses/elphin/index.html">← Back to Elphin newsletters</a>
       <p class="diocese-label">ELPHIN</p>
       <h1>Boyle Parish Bulletin</h1>
-      <p class="stale-note">Latest bulletin we have is not from this week</p>
       <p class="hero-text">Mass times, notices and parish news from Boyle.</p>
       
-      <p class="meta">Latest bulletin we have is not from this week.</p>
+      <p class="meta">Bulletin for Boyle. Also in the Elphin Diocese newsletters.</p>
       <a class="download-link-top pdf-force-download" href="boyle.pdf" download="boyle.pdf">Download (PDF)</a>
     </header>
     
@@ -1048,59 +1059,89 @@
       <div id="ocr-panel"><header class="ocr-parish-masthead" id="ocr-parish-boyle" data-parish-name="Boyle"><h2 class="ocr-parish-name">Boyle</h2></header>
 <p class="page-label">Page 1</p>
 <p>St Joseph’s Church, Boyle</p>
-<p>Second Sunday of Advent 6th December 2026</p>
+<p>Fourth Sunday of Advent 20th December 2026</p>
 <h3 class="b-head">Sunday Mass</h3>
 <p>Times: Sat. Vigil 7.30pm and Sunday 9.30am and 11.30am</p>
 <h3 class="b-head">Weekday Mass</h3>
-<p>Times: Monday - Saturday: 10:00am and Friday 10am and 7.30pm Confession: Saturday after 10 a.m.</p>
-<p>Mass in the Confession room. Adoration in the Adoration Room from 11 a.m. to 7 p.m.</p>
-<h3 class="b-head">Daily Mass</h3>
-<p>Intentions for Week</p>
-<p>Monday 7th to</p>
-<p>Sunday 12th December</p>
+<p>Times: Monday - Saturday: 10:00am and</p>
+<p>Friday 10am and 7.30pm</p>
+<p>Confession: Saturday after 10 a.m. Mass in the Confession room.</p>
+<p>Adoration in the Adoration Room from 11 a.m. to 7 p.m. Daily</p>
+<p>Mass Intentions for Week Monday 21st to Sunday 27th December</p>
 <h3 class="b-head">Contacts</h3>
-<p>Fr. John Gannon P.P: <a href="tel:+353719662218" style="color:#1d4ed8;font-weight:600;">071 966 2218</a></p>
-<p>Fr. Jonas Rebamontan C.C: <a href="tel:+353719662012" style="color:#1d4ed8;font-weight:600;">071 966 2012</a></p>
+<p>Fr. John Gannon P.P:</p>
+<p><a href="tel:+353719662218" style="color:#1d4ed8;font-weight:600;">071 966 2218</a></p>
+<p>Fr. Jonas Rebamontan C.C:</p>
+<p><a href="tel:+353719662012" style="color:#1d4ed8;font-weight:600;">071 966 2012</a></p>
 <h3 class="b-head">Parish Office</h3>
-<p>&amp; Sacristy: <a href="tel:+353719662643" style="color:#1d4ed8;font-weight:600;">071 966 2643</a> 24hr Duty</p>
+<p>&amp; Sacristy:</p>
+<p><a href="tel:+353719662643" style="color:#1d4ed8;font-weight:600;">071 966 2643</a></p>
+<p>24hr Duty</p>
 <h4 class="b-sub">Tel</h4>
 <p><a href="tel:+353868262643" style="color:#1d4ed8;font-weight:600;">086 826 2643</a></p>
 <h4 class="b-sub">Email</h4>
-<p><a href="mailto:office@boyleparish.ie" target="_blank" rel="noopener noreferrer">office@boyleparish.ie</a> Offertory Collection amounted to €1844.22 on</p>
-<p>Sunday 29th November. Feast of the Immaculate Conception is</p>
-<p>Tuesday 8th December.</p>
-<h4 class="b-sub">Mass Times</h4>
-<p>7.30 p.m. Vigil on</p>
-<p>Monday 7th December and</p>
-<p>Tuesday 8th December 9.30 a.m. and 11.30 a.m.</p>
-<p>Please note: Prayer group will not meet on Monday morning 7th December.</p>
-<p>Advent Evening Prayer: ADVENT Evening Prayer (led by Patrick Oshie) will take place here in St. Joseph’s Church this</p>
-<p>Sunday 6th December and will continue each Sunday during Advent from 6 to 7 p.m.</p>
-<p>All are welcome. Please note this is the last weekend to enrol your child for First Holy Communion and Confirmation.</p>
-<p>Public Rosary: Rosary in honour of Our Lady on Saturday December 12th at 3 p.m. on The Crescent, Boyle.</p>
-<p>All are welcome. Ecumenical Carol Service: The Annual Ecumenical Carol Service will be held in Boyle Church of Ireland Church on</p>
-<p>Thursday 17th December at 8 p.m. A collection in aid of Mayo/Roscommon Hospice will take place on the night. Christmas Confessions: On</p>
-<p>Saturday 19th December there will be a number of Priests available for Confessions here in St. Joseph’s Church.</p>
-<p>Confessions will begin after the 11 a.m.</p>
-<p>Mass and will continue until 4 p.m. We invite you to avail of this opportunity.</p>
-<p>Mary’s Meals: Mary’s Meals provides school meals to more than 3 million children living in some of the world’s poorest communities.</p>
-<p>It costs €22 to feed a child with Mary&#x27;s Meals every day for a school year.</p>
-<p>Each donation will have double the impact with the Double the Love campaign – donations will be doubled until 11th January 2027. To donate, go to <a href="https://www.marysmeals.ie" target="_blank" rel="noopener noreferrer">www.marysmeals.ie</a> or phone 01 853 5163. Found: A set of keys found in the grounds of the church on Monday.</p>
-<p>They can be collected from the Sacristy here in the church.</p>
-<p>Monday 10 a.m. Vigil 7.30 p.m. Martin and Gertie Mullaney Angela Cregg</p>
-<p>Tuesday 9.30 a.m. 11.30 a.m. Johnny and Delia Tivnan and Molly O’Hara Enda Lavin, Des and Eileen Kelly</p>
+<p><a href="mailto:office@boyleparish.ie" target="_blank" rel="noopener noreferrer">office@boyleparish.ie</a></p>
+<p>Offertory Collection amounted to €2078.35 on Sunday 13th December.</p>
+<p>Advent Evening Prayer Please Note Change of Time:</p>
+<p>Please note change of time for ADVENT Evening Prayer this Sunday</p>
+<p>(led by Patrick Oshie) is from 5 to 6 p.m. All are welcome</p>
+<p>Christmas Invitation:</p>
+<p>An invitation to all to join us in St. Joseph’s for Christmas Masses,</p>
+<p>Christmas Eve at 9.30 p.m. with Blessing of crib.</p>
+<p>Christmas Day at 9.30 a.m. and 11.30 a.m.</p>
+<h3 class="b-head">Eucharistic Adoration</h3>
+<p>The Adoration Chapel will close at 7 p.m. on Wednesday 23rd December</p>
+<p>and will reopen again at 11 a.m. on Saturday 2nd January.</p>
+<p>Please note: Mass at 12 noon on St Stephen’s Day.</p>
+<p>St Stephen’s Day Treasure Hunt:</p>
+<p>The traditional Treasure Hunt in aid of Mayo Roscommon Hospice takes</p>
+<p>place from 2.30pm on St Stephen’s Day at Lough Key Forest &amp; Activity</p>
+<p>Park. Make your donation and pick up your clues outside the Visitor</p>
+<p>Centre. Gather in Dodd’s Bar afterwards to hand in sheets and debate</p>
+<p>the answers!</p>
+<p>A huge thanks to all who donated to St. Joseph&#x27;s Conference,</p>
+<p>St. Vincent de Paul, Boyle annual appeal recently. Your contributions</p>
+<p>are greatly appreciated. All donations received are distributed locally</p>
+<p>and will go a long way in easing the burden for so many.</p>
+<p>Boyle GAA &amp; LGFA Table Quiz:</p>
+<p>The Christmas Table Quiz takes place this year in St Joseph’s Hall on</p>
+<p>Monday 28th December at 7.30pm. Entry €10 per person - children half</p>
+<p>price. Test your general knowledge and enjoy a great social occasion.</p>
+<p>Our 13th Christmas 5k fun walk/run for RPM Autism West will take</p>
+<p>place again in Lough Key on Sunday December 27th at 2pm registration</p>
+<p>from 1.30pm. All money raised in donated to RPM which pays for</p>
+<p>individual or group sessions with a trained RPM practitioner.</p>
+<p>Thank you for your great support every year, Majella McCrann Frizzell.</p>
+<p>Monday 10 a.m.</p>
+<p>Willie and Patricia Daly and The Deceased</p>
+<p>Family Members</p>
+<p>Tuesday 10.00 a.m.</p>
+<p>Michael and Mary Kate Hanmore</p>
 <p>Wednesday 10 a.m.</p>
 <p>Thursday 10 a.m.</p>
-<p>Friday 10 a.m. 7.30 p.m. John and Molly Shanley Michael and Mary Corcoran John Egan Carmel McGuire &amp; Deceased Family Members John Joe and Catherine O’ Beirne Jim Toman</p>
-<p>Saturday 10 a.m. Vigil 7.30 p.m. John Joe McKenna Margaret and John McKenna Mary McDermott</p>
-<p>Sunday 9.30 a.m. 11.30 a.m John Cryan (1st Anniversary) Bridget and Thomas Cummins Hal Cawley Boyle <a href="https://www.boyleparish.ie/newsletter/" target="_blank" rel="noopener noreferrer">https://www.boyleparish.ie/newsletter/</a></p></div>
+<p>9.30 p.m.</p>
+<p>Christmas Eve</p>
+<p>9.30 a.m.</p>
+<p>11.30 a.m</p>
+<p>Christmas Day</p>
+<p>Christmas Day</p>
+<p>Saturday 12 noon</p>
+<p>Vigil 7.30 p.m.</p>
+<p>St Stephen’s Day</p>
+<p>Sunday 9.30 a.m.</p>
+<p>11.30 a.m</p>
+<p>People of the Parish</p>
+<p>Tommy Simon</p>
+<p>Josephine Medland</p>
+<p>Sheila Regan</p>
+<p>Boyle</p></div>
       <div class="note-box">Note: The text version is made automatically from the PDF and may contain errors, so please check the original PDF.</div>
     </div>
 
     <section class="parish-section">
       <h2 class="section-heading">Other ELPHIN Parishes</h2>
       <input id="parish-filter" class="parish-filter" type="search" placeholder="Filter parishes..." aria-label="Filter parishes" />
-      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="ahamlish"><a class="parish-link" href="ahamlish.html" target="_blank" rel="noopener noreferrer">Ahamlish</a></li><li class="parish-item" data-name="ahascragh"><a class="parish-link" href="ahascragh.html" target="_blank" rel="noopener noreferrer">Ahascragh</a></li><li class="parish-item" data-name="athlone"><a class="parish-link" href="athloneelphin.html" target="_blank" rel="noopener noreferrer">Athlone</a></li><li class="parish-item" data-name="ballygar"><a class="parish-link" href="ballygar.html" target="_blank" rel="noopener noreferrer">Ballygar</a></li><li class="parish-item" data-name="drumcliffe"><a class="parish-link" href="drumcliffe.html" target="_blank" rel="noopener noreferrer">Drumcliffe</a></li><li class="parish-item" data-name="roscommon"><a class="parish-link" href="roscommon.html" target="_blank" rel="noopener noreferrer">Roscommon</a></li><li class="parish-item" data-name="sligo cathedral"><a class="parish-link" href="sligocathedral.html" target="_blank" rel="noopener noreferrer">Sligo Cathedral</a></li></ul>
+      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="ahascragh"><a class="parish-link" href="ahascragh.html" target="_blank" rel="noopener noreferrer">Ahascragh</a></li><li class="parish-item" data-name="maugherow"><a class="parish-link" href="maugherow.html" target="_blank" rel="noopener noreferrer">Maugherow</a></li><li class="parish-item" data-name="roscommon"><a class="parish-link" href="roscommon.html" target="_blank" rel="noopener noreferrer">Roscommon</a></li><li class="parish-item" data-name="sligo cathedral"><a class="parish-link" href="sligocathedral.html" target="_blank" rel="noopener noreferrer">Sligo Cathedral</a></li></ul>
     </section>
   </div>
   <footer class="pp-footer"><div class="footer-inner"><span>© 2026 Parish Press</span><a class="pp-credits-link" href="/credits/">Photo credits</a></div></footer>

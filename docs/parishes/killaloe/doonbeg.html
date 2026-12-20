@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5" />
-  <title>Doonbeg (Killard) Bulletin — 13/12/2026</title>
+  <title>Doonbeg (Killard) Bulletin</title>
   <link rel="icon" type="image/png" href="/favicon.png" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   
@@ -227,9 +227,15 @@
       color: #fff;
       flex: 0 0 auto;
     }
-    .pdf-inpage-backup { display: flex; gap: 8px; flex-wrap: wrap; }
-    .pdf-inpage-backup a { color: #fff; font-weight: 700; font-size: 0.85rem; }
-    .pdf-inpage-status { padding: 10px 12px; background: #1f3d3c; color: #d8f0ee; font-size: 0.9rem; }
+    /* Open PDF (left) / Download (right) buttons; same rules as the
+       pp-pdf-toolbar-style block that pdf-inpage-viewer.js injects. */
+    .pdf-inpage-toolbar .pdf-inpage-backup{display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:8px;width:100%}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-width:44px;min-height:44px;padding:8px 18px;background:#166678;color:#fff;border:2px solid #fff;border-radius:8px;font-weight:700;font-size:1rem;line-height:1.2;text-decoration:none;white-space:nowrap;cursor:pointer}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab:hover,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download:hover{background:#fff;color:#166678}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab:focus-visible,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download:focus-visible{outline:3px solid #ffd89a;outline-offset:2px}
+    .pdf-inpage-status { padding: 10px 12px; background: #166678; color: #fff; font-size: 0.9rem; }
+    html body .pdf-inpage-viewer .pdf-inpage-status{background:#166678;color:#fff;border-top:1px solid rgba(255,255,255,.2)}
+    html body .pdf-inpage-viewer .pdf-inpage-status.is-error{background:#ffd89a;color:#3b1f00;border-top-color:#8a5a00}
     .pdf-inpage-pages {
       box-sizing: border-box;
       flex: 0 0 auto;
@@ -988,12 +994,12 @@
   <div class="page">
     
     <header class="header has-hero" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/b/b5/Ennis_-_Ennis_Cathedral_-_20180705195117.jpg/1280px-Ennis_-_Ennis_Cathedral_-_20180705195117.jpg');background-position:center 35%;">
-      <a class="back-link" href="../../dioceses/killaloe/index.html" target="_blank" rel="noopener noreferrer">← Back to Killaloe newsletters</a>
+      <a class="back-link" href="../../dioceses/killaloe/index.html">← Back to Killaloe newsletters</a>
       <p class="diocese-label">KILLALOE</p>
       <h1>Doonbeg (Killard) Parish Bulletin</h1>
       <p class="hero-text">Mass times, notices and parish news from Doonbeg (Killard).</p>
       
-      <p class="meta">This week&#x27;s bulletin for Doonbeg (Killard) — 13/12/2026. Also in the Killaloe Diocese newsletters.</p>
+      <p class="meta">Bulletin for Doonbeg (Killard). Also in the Killaloe Diocese newsletters.</p>
       <a class="download-link-top pdf-force-download" href="doonbeg.pdf" download="doonbeg.pdf">Download (PDF)</a>
     </header>
     
@@ -1050,32 +1056,13 @@
         </div>
         <a class="ocr-open-text" href="doonbeg-ocr.html" target="_blank" rel="noopener noreferrer">Open text in new tab</a>
       </div>
-      <div id="ocr-panel"><header class="ocr-parish-masthead" id="ocr-parish-doonbeg-killard" data-parish-name="Doonbeg (Killard)"><h2 class="ocr-parish-name">Doonbeg (Killard)</h2><p class="ocr-parish-date">13/12/2026</p></header>
+      <div id="ocr-panel"><header class="ocr-parish-masthead" id="ocr-parish-doonbeg-killard" data-parish-name="Doonbeg (Killard)"><h2 class="ocr-parish-name">Doonbeg (Killard)</h2></header>
 <p class="page-label">Page 1</p>
-<p>DOONBEG PARISH NEWSLETTER</p>
-<p>13 December 2026</p>
-<p>Third Sunday of Advent/B</p>
-<p>Pastoral Area Clergy</p>
-<p>Fr. Gerry Kenny Co-PP. Kilkee <a href="tel:+353659056580" style="color:#1d4ed8;font-weight:600;">065-9056580</a></p>
-<p>Fr. Michael Casey Co-PP. Cross <a href="tel:+353659058008" style="color:#1d4ed8;font-weight:600;">065-9058008</a></p>
-<p>Fr. Ignatius McCormack Co-PP. <a href="tel:+353862777139" style="color:#1d4ed8;font-weight:600;">086-2777139</a></p>
-<p>(Doonbeg, Kilkee, Carrigaholt, Kilballyowen)</p>
-<p>Masses from Doonbeg Church are live streamed on the parish webcam at</p>
+<p>Doonbeg Church are live streamed on the parish webcam at</p>
 <p>Mass intentions can be booked at Kilkee Parish Office by phone at <a href="tel:+353659056580" style="color:#1d4ed8;font-weight:600;">065-9056580</a></p>
 <p>or by email at <a href="mailto:office@kilkeeparish.com" target="_blank" rel="noopener noreferrer">office@kilkeeparish.com</a></p>
 <h3 class="b-head">Mass Intentions</h3>
 <p>Doonbeg Church (Livestream on Parish Webcam)</p>
-<p>Thursday 10th December 7pm</p>
-<p>Michael &amp; John Devine, Whitestrand</p>
-<p>Saturday 12th December 7pm</p>
-<p>Michael Killeen, Clounagarnane (1st Anniversary)</p>
-<p>Patrick &amp; Mary Killeen, Clounagarnane</p>
-<p>Mary Carton (nee Killeen) USA &amp; Clounagarnane</p>
-<p>Leish Killeen, Askeaton &amp; Clounagarnane</p>
-<p>Johnny O’Neill, Mountrivers</p>
-<p>Mary Bridget Collins (nee Stack) Carrowmore Nth. &amp; Leamington Spa &amp; deceased</p>
-<p>family members</p>
-<p>Joe, Breid, Paddy, Sr. Barnabas Kett, Farrihy &amp; deceased family members</p>
 <p>Thursday 17th December 7pm</p>
 <p>Special Intention</p>
 <p>Saturday 19th December 7pm</p>
@@ -1085,122 +1072,136 @@
 <p>Pat &amp; Nellie Lillis, Shragh</p>
 <p>Martha Shanahan, Carrowmore Nth. (2nd Anniversary)</p>
 <p>Ann Whelan, Shragh</p>
+<p>Thursday 24th December - Christmas Eve 8pm</p>
+<p>Doonbeg Parish Christmas Mass Bouquet Intentions</p>
+<p>Saturday 26th December 7pm</p>
+<p>Chris &amp; Vera Downes, Bealaha</p>
+<p>Paddy &amp; Mary Hanrahan, Bansha</p>
+<p>Bridie Austin</p>
+<p>Maureen Hanrahan, Bansha</p>
+<p>Anne Haugh, Caherlean</p>
 <p>Bealaha Church</p>
-<p>Tuesday 15th December 7pm</p>
-<p>James &amp; Mary Cunningham, Knocknagore</p>
-<p>Pray for the repose of the soul of Nancy Downes, Killard Road, Doonbeg who died</p>
-<p>recently. We offer our sincere sympathy, support and prayers her family, relatives and</p>
-<p>friends at this time. May she rest in peace.</p>
+<p>Tuesday 22nd December - 7pm</p>
+<p>Special Intention</p>
+<p>Friday 25th December - Christmas Day 11am</p>
+<p>Doonbeg Parish Christmas Mass Bouquet Intentions</p>
+<p>Tuesday 29th December 7pm</p>
+<p>Deceased members of the Downes family, Bansha</p>
+<p>DOONBEG PARISH NEWSLETTER</p>
+<p>20th December 2026 Fourth Sunday of Advent/A</p>
+<p>Pastoral Area Clergy</p>
+<p>Fr. Gerry Kenny Co-PP. Kilkee <a href="tel:+353659056580" style="color:#1d4ed8;font-weight:600;">065-9056580</a></p>
+<p>Fr. Michael Casey Co-PP. Cross <a href="tel:+353659058008" style="color:#1d4ed8;font-weight:600;">065-9058008</a></p>
+<p>Fr. Ignatius McCormack Co-PP <a href="tel:+353862777139" style="color:#1d4ed8;font-weight:600;">086-2777139</a></p>
+<p>(Doonbeg, Kilkee, Carrigaholt, Killballyowen)</p>
 <p>Eucharistic Adoration in Doonbeg Church every Tuesday 10am - 12 noon</p>
-<p>Doonbeg Christmas Mass Bouquet Cards</p>
-<p>Cards are available in the sacristy at mass time, at Hayes’, McInerney’s &amp; DCD</p>
-<p>Office. Donations €3 per card. Our Christmas mass in the parish will be offered for</p>
-<p>the intentions of those to whom you have the Mass Bouquet for.</p>
-<p>Signed Mass cards for special occasions &amp; for the deceased are available in the sacristy of</p>
-<p>Doonbeg &amp; Bealaha Churches at Mass times. Donation for each Mass intention is €10</p>
-<p>Donations for the two weeks</p>
-<p>Weekly Collection: €760</p>
-<p>Trocaire: €100</p>
-<p>Priests Collection: €125</p>
-<p>Donation: €300</p>
-<p>toiletries towels &amp; kitchen essentials.</p>
-<p>Gift donations are also welcome</p>
-<p>including toiletries &amp; make up gift</p>
-<p>sets, toys, vouchers, lego etc. Every</p>
-<p>donation, no matter now big or small,</p>
-<p>will help bring a little comfort &amp;</p>
-<p>Christmas cheer to families supported</p>
-<p>by Clare Haven. Contact Nuala</p>
-<p>Flanagan on <a href="tel:+353861589394" style="color:#1d4ed8;font-weight:600;">086-1589394</a> for more</p>
-<p>details.</p>
-<p>Annual Keep ‘er Lit Run on Friday</p>
-<p>18th December starting at Mullagh</p>
-<p>sports field. €20 per vehicle -</p>
-<p>tractors/lorries/vans/cars welcome. All</p>
-<p>drivers must hold a valid licence.</p>
-<p>Registration from 5.30pm, kids lights</p>
-<p>up tractor run 6.45pm. Run leaving at</p>
-<p>7pm sharp.</p>
-<p>St. Vincent de Paul annual</p>
-<p>collection will be taken up at all</p>
-<p>masses on 12th &amp; 13th December.</p>
-<p>Envelopes will be available at the</p>
-<p>Church doors and can be handed in at</p>
-<p>your convenience. Please support so</p>
-<p>that others can be helped this</p>
-<p>Christmas, as it is a difficult time for</p>
-<p>many families.</p>
-<p>Advent Dolly Treasure Hunt adopt</p>
-<p>a dolly &amp; find a friend at Kilkee</p>
-<p>Library. A handmade collection of</p>
-<p>knitted dolls, made by a local artist,</p>
-<p>will be hiding all around the library.</p>
-<p>Explore the bookshelves to spot a</p>
-<p>hidden knitted friend. If you find it you</p>
-<p>can take it home to keep! Running</p>
-<p>from 1st to 23rd December during</p>
-<p>library opening hours. Children from 1</p>
-<p>year to 12 years are welcome.</p>
-<p>Cleaner available for regular</p>
-<p>cleaning, deep &amp; general cleaning.</p>
-<p>Contact Camila on <a href="tel:+353833533366" style="color:#1d4ed8;font-weight:600;">083 353 3366</a>.</p>
-<p>Doonbeg Bingo every Friday at</p>
-<p>8.30pm in the hall. Doors open at</p>
-<p>7.30pm. Please support.</p>
+<p>Signed Mass cards for special occasions and for the deceased are available in the sacristy of</p>
+<p>Doonbeg and Bealaha Churches at Mass times. Donation for each Mass intention is €10.</p>
+<p>Pray for the repose of the soul of Paddy Whelan, Shragh &amp; Ennis who died</p>
+<p>recently. We offer our sincere sympathy, support and prayers to his family,</p>
+<p>relatives and friends at this time. May he rest in peace.</p>
+<p>Senior Citizen’s Christmas Party -</p>
+<p>thanks to all senior citizens who</p>
+<p>attended the party last Tuesday, 8th</p>
+<p>December at Igoe’s. A huge thank you</p>
+<p>to Caroline &amp; Mick for kindly hosting the</p>
+<p>event every year, to the wonderful</p>
+<p>volunteers who helped to make the day</p>
+<p>so special, to Patsy &amp; Ollie and the</p>
+<p>children who provided such lovely</p>
+<p>entertainment. Thanks also to the</p>
+<p>children of Clohanes school for creating</p>
+<p>hand made Christmas cards for every</p>
+<p>guest. And finally, a heartfelt thank</p>
+<p>you to each and every person who</p>
+<p>supported our recent coffee morning.</p>
+<p>Your generosity helped to make this</p>
+<p>gathering possible. It’s wonderful to</p>
+<p>see our community come together.</p>
+<p>West Clare Drama Festival 2027 will</p>
+<p>run from 6th to 14th March in Doonbeg</p>
+<p>Hall. Season tickets available online at</p>
+<p>PJ Murrihy’s CD is available in the</p>
+<p>shops &amp; pubs in Doonbeg. CD includes</p>
+<p>his new song, Doonbeg is Calling Me,</p>
+<p>which tells the story of an emigrant</p>
+<p>coming home.</p>
+<p>The Flying Magpies - limited copies</p>
+<p>available. Contacts DCD office on 065</p>
+<p>9055028.</p>
+<p>Kilrush Advent Reconciliation</p>
+<p>Service in Kilrush Church on</p>
+<p>Monday 21st December at 7.30pm. A</p>
+<p>number of priests from West Clare</p>
+<p>parishes will be available for confession</p>
+<p>in preparation for Christmas.</p>
+<p>Fun Walk/Run – 5k and 10k Walk/Run</p>
+<p>on Thursday 31st December at 12pm.</p>
+<p>Proceeds for Kilkee Sub Aqua Club</p>
+<p>Search &amp; Recovery. Registration at the</p>
+<p>bandstand at 11am, €10 per person &amp;</p>
+<p>€20 per family</p>
+<p>Doonbeg Bingo Friday nights at</p>
+<p>8.30pm in the hall. Vouchers for sale at</p>
+<p>DCD Office, Hayes’ or at the door.</p>
+<p>Doors open at 7.30pm.</p>
 <p>NO BINGO ON CHRISTMAS DAY</p>
 <p>8PM START ON NEW YEARS DAY</p>
-<p>with additional prize money on the</p>
+<p>With additional prize money on the</p>
 <p>night</p>
 <h3 class="b-head">COMMUNITY NOTICES</h3>
-<p>Doonbeg Community Defibrillator Local Responder: <a href="tel:+353657050112" style="color:#1d4ed8;font-weight:600;">065 7050112</a></p>
-<p>Lotto Draw: Numbers: 13, 14, 16, 27</p>
-<p>Winners of €25 – Michael Honan,</p>
-<p>Doonbeg; Denis McGrath, Portlaoise;</p>
-<p>Sean Clancy, Kilrush; Ann Burke, c/o</p>
-<p>O’Dwyer’s; Ellen O’Connor, c/o Jimmy</p>
-<p>Normoyle. Next draw is on Tuesday 15th</p>
-<p>December at 10am live on FB. Jackpot</p>
-<p>€8,600. Play online <a href="https://www.doonbeg.info" target="_blank" rel="noopener noreferrer">www.doonbeg.info</a></p>
+<p>Lotto Draw Numbers 11, 16, 20, 26</p>
+<p>€25 Winners: Grace Greene, Farrihy;</p>
+<p>Betty Condon, Doonbeg; Aine Killeen,</p>
+<p>Newtown; Christine Young, USA; Gerry</p>
+<p>Honan, The Quay. Next draw is on</p>
+<p>Tuesday 22nd December at 10am live</p>
+<p>on FB. Jackpot €8,700. Please note that</p>
+<p>there is no lotto draw on Tuesday, 29th</p>
+<p>December. Play online ww.doonbeg.info</p>
+<p>Discounts available - annual ticket €90</p>
+<p>(save €14) or 3 for €5 for 26 weeks for</p>
+<p>€100 (save €30)</p>
+<p>DCD Office will re-open on Tuesday,</p>
+<p>5th January at 8.30am.</p>
+<p>Christmas Choir Practice on</p>
+<p>Saturday 19th December at 2pm in the</p>
+<p>church for adults and children</p>
+<p>Christmas Day Swim at 12 noon at</p>
+<p>the White Strand. €10 entry fee,</p>
+<p>proceeds to Laura Lynn and Doonbeg</p>
+<p>Playground. Prizes on the day for best</p>
+<p>novelty costume for junior (U18yrs) and</p>
+<p>senior.</p>
+<p>Medal Presentations to the U21 and</p>
+<p>Junior teams and the Ladies</p>
+<p>Intermediate team (2025 Shield</p>
+<p>winners) will take place on Friday 1st</p>
+<p>January at 8.30pm at The Igoe Inn. All</p>
+<p>welcome</p>
 <p>Doonbeg Remembrance Tree is in</p>
 <p>place in the Sensory Garden in the</p>
 <p>village. Christmas cards on sale in</p>
 <p>McInerney’s &amp; Hayes’ at €5 each. For</p>
-<p>each card sold a personalised bow will be</p>
-<p>placed on the tree and mass will be</p>
+<p>each card sold a personalised bow will</p>
+<p>be placed on the tree and mass will be</p>
 <p>offered for their intentions on 31st</p>
 <p>December. This is a thoughtful way to</p>
 <p>remember those who are dear to us and</p>
 <p>all those who are no longer with us. All</p>
 <p>proceeds go towards the annual day trip</p>
 <p>for Doonbeg Active Retired.</p>
-<p>Christmas Day Swim at 12 noon at</p>
-<p>the White Strand. €10 entry fee,</p>
-<p>proceeds to Laura Lynn and Doonbeg</p>
-<p>Playground. Prizes on the day for best</p>
-<p>novelty costume for junior (4 –18) and</p>
-<p>senior.</p>
-<p>Doonbeg Drama Festival 2027</p>
-<p>Season tickets available online at</p>
-<p>This would make an ideal Christmas gift.</p>
-<p>Kilrush Advent Reconciliation</p>
-<p>Service in Kilrush Church on Monday</p>
-<p>21st December at 7.30pm. A number of</p>
-<p>priests from West Clare parishes will be</p>
-<p>available for confession in preparation</p>
-<p>for Christmas.</p>
-<p>Pilates/Yogalates in Doonbeg Hall.</p>
-<p>Yogalates on Tuesday morning from</p>
-<p>10am–11.30am. Pilates on Tuesday</p>
-<p>evening 6.30pm-7.30pm. Contact</p>
-<p>Deirdre (Better My Body) on 087</p>
-<p>2093006 for further details.</p>
-<p>Clare Haven Services is appealing for</p>
-<p>donations of new, unused items to help</p>
-<p>support women &amp; children. Items needed</p>
-<p>include new clothing for women,</p>
-<p>teenagers &amp; children; bedlinen, duvets,</p>
-<p>towels &amp; kitchen essentials. Gift</p>
-<p>donations are also welcome including</p>
+<p>Local History classes have finished</p>
+<p>for 2026 but will resume again on</p>
+<p>Thursday 21st January at 11am in</p>
+<p>Doonbeg hall. If anyone would like to</p>
+<p>join, please contact Antoinette on</p>
+<p><a href="tel:+353860752014" style="color:#1d4ed8;font-weight:600;">086-0752014</a>.</p>
+<p>St. Vincent de Paul would like to</p>
+<p>thank anyone who supported the church</p>
+<p>gate collection in Doonbeg last Saturday</p>
+<p>night.</p>
+<p>Wishing all our Parishioners a Happy Christmas</p>
 <p>Doonbeg (Killard)</p></div>
       <div class="note-box">Note: The text version is made automatically from the PDF and may contain errors, so please check the original PDF.</div>
     </div>
@@ -1208,7 +1209,7 @@
     <section class="parish-section">
       <h2 class="section-heading">Other KILLALOE Parishes</h2>
       <input id="parish-filter" class="parish-filter" type="search" placeholder="Filter parishes..." aria-label="Filter parishes" />
-      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="birr"><a class="parish-link" href="birr.html" target="_blank" rel="noopener noreferrer">Birr</a></li><li class="parish-item" data-name="bodyke (kilnoe and tuamgraney)"><a class="parish-link" href="bodyke.html" target="_blank" rel="noopener noreferrer">Bodyke (Kilnoe and Tuamgraney)</a></li><li class="parish-item" data-name="borrisokane"><a class="parish-link" href="borrisokane.html" target="_blank" rel="noopener noreferrer">Borrisokane</a></li><li class="parish-item" data-name="castleconnell and ahane"><a class="parish-link" href="castleconnell.html" target="_blank" rel="noopener noreferrer">Castleconnell and Ahane</a></li><li class="parish-item" data-name="clarecastle – ballyea (clare abbey)"><a class="parish-link" href="clarecastle.html" target="_blank" rel="noopener noreferrer">Clarecastle – Ballyea (Clare Abbey)</a></li><li class="parish-item" data-name="corofin (kilnaboy &amp; rath, includes crusheen, ruan &amp; dysart, tubber)"><a class="parish-link" href="corofin.html" target="_blank" rel="noopener noreferrer">Corofin (Kilnaboy &amp; Rath, includes Crusheen, Ruan &amp; Dysart, Tubber)</a></li><li class="parish-item" data-name="doora-barefield (doora and kilraghtis)"><a class="parish-link" href="doorabarefield.html" target="_blank" rel="noopener noreferrer">Doora-Barefield (Doora and Kilraghtis)</a></li><li class="parish-item" data-name="ennis"><a class="parish-link" href="ennis.html" target="_blank" rel="noopener noreferrer">Ennis</a></li><li class="parish-item" data-name="inagh and kilnamona"><a class="parish-link" href="inaghkilnamona.html" target="_blank" rel="noopener noreferrer">Inagh and Kilnamona</a></li><li class="parish-item" data-name="kilkee (kilfearagh)"><a class="parish-link" href="kilkee.html" target="_blank" rel="noopener noreferrer">Kilkee (Kilfearagh)</a></li><li class="parish-item" data-name="killimer and knockerra"><a class="parish-link" href="killimer.html" target="_blank" rel="noopener noreferrer">Killimer and Knockerra</a></li><li class="parish-item" data-name="kilmaley inch &amp; connolly"><a class="parish-link" href="kilmaley.html" target="_blank" rel="noopener noreferrer">Kilmaley Inch &amp; Connolly</a></li><li class="parish-item" data-name="kilrush"><a class="parish-link" href="kilrushparish.html" target="_blank" rel="noopener noreferrer">Kilrush</a></li><li class="parish-item" data-name="lorrha and dorrha"><a class="parish-link" href="lorrha.html" target="_blank" rel="noopener noreferrer">Lorrha and Dorrha</a></li><li class="parish-item" data-name="miltown malbay (kilfarboy)"><a class="parish-link" href="miltownmalbay.html" target="_blank" rel="noopener noreferrer">Miltown Malbay (Kilfarboy)</a></li><li class="parish-item" data-name="mullagh (kilmurry-ibrickane)"><a class="parish-link" href="mullagh.html" target="_blank" rel="noopener noreferrer">Mullagh (Kilmurry-Ibrickane)</a></li><li class="parish-item" data-name="nenagh"><a class="parish-link" href="nenagh.html" target="_blank" rel="noopener noreferrer">Nenagh</a></li><li class="parish-item" data-name="newmarket-on-fergus (includes shannon &amp; sixmilebridge)"><a class="parish-link" href="newmarketonfergus.html" target="_blank" rel="noopener noreferrer">Newmarket-on-Fergus (includes Shannon &amp; Sixmilebridge)</a></li><li class="parish-item" data-name="ogonnelloe"><a class="parish-link" href="ogonnelloe.html" target="_blank" rel="noopener noreferrer">Ogonnelloe</a></li><li class="parish-item" data-name="roscrea (includes bournea and kyle &amp; knock)"><a class="parish-link" href="roscrea.html" target="_blank" rel="noopener noreferrer">Roscrea (includes Bournea and Kyle &amp; Knock)</a></li><li class="parish-item" data-name="scariff and moynoe"><a class="parish-link" href="scariff.html" target="_blank" rel="noopener noreferrer">Scariff and Moynoe</a></li></ul>
+      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="birr"><a class="parish-link" href="birr.html" target="_blank" rel="noopener noreferrer">Birr</a></li><li class="parish-item" data-name="bodyke (kilnoe and tuamgraney)"><a class="parish-link" href="bodyke.html" target="_blank" rel="noopener noreferrer">Bodyke (Kilnoe and Tuamgraney)</a></li><li class="parish-item" data-name="borrisokane"><a class="parish-link" href="borrisokane.html" target="_blank" rel="noopener noreferrer">Borrisokane</a></li><li class="parish-item" data-name="castleconnell and ahane"><a class="parish-link" href="castleconnell.html" target="_blank" rel="noopener noreferrer">Castleconnell and Ahane</a></li><li class="parish-item" data-name="clarecastle – ballyea (clare abbey)"><a class="parish-link" href="clarecastle.html" target="_blank" rel="noopener noreferrer">Clarecastle – Ballyea (Clare Abbey)</a></li><li class="parish-item" data-name="cloughjordan"><a class="parish-link" href="cloughjordan.html" target="_blank" rel="noopener noreferrer">Cloughjordan</a></li><li class="parish-item" data-name="corofin (kilnaboy &amp; rath, includes crusheen, ruan &amp; dysart, tubber)"><a class="parish-link" href="corofin.html" target="_blank" rel="noopener noreferrer">Corofin (Kilnaboy &amp; Rath, includes Crusheen, Ruan &amp; Dysart, Tubber)</a></li><li class="parish-item" data-name="doora-barefield (doora and kilraghtis)"><a class="parish-link" href="doorabarefield.html" target="_blank" rel="noopener noreferrer">Doora-Barefield (Doora and Kilraghtis)</a></li><li class="parish-item" data-name="ennis"><a class="parish-link" href="ennis.html" target="_blank" rel="noopener noreferrer">Ennis</a></li><li class="parish-item" data-name="inagh and kilnamona"><a class="parish-link" href="inaghkilnamona.html" target="_blank" rel="noopener noreferrer">Inagh and Kilnamona</a></li><li class="parish-item" data-name="kilkee (kilfearagh)"><a class="parish-link" href="kilkee.html" target="_blank" rel="noopener noreferrer">Kilkee (Kilfearagh)</a></li><li class="parish-item" data-name="killimer and knockerra"><a class="parish-link" href="killimer.html" target="_blank" rel="noopener noreferrer">Killimer and Knockerra</a></li><li class="parish-item" data-name="kilmaley inch &amp; connolly"><a class="parish-link" href="kilmaley.html" target="_blank" rel="noopener noreferrer">Kilmaley Inch &amp; Connolly</a></li><li class="parish-item" data-name="kilrush"><a class="parish-link" href="kilrushparish.html" target="_blank" rel="noopener noreferrer">Kilrush</a></li><li class="parish-item" data-name="lorrha and dorrha"><a class="parish-link" href="lorrha.html" target="_blank" rel="noopener noreferrer">Lorrha and Dorrha</a></li><li class="parish-item" data-name="miltown malbay (kilfarboy)"><a class="parish-link" href="miltownmalbay.html" target="_blank" rel="noopener noreferrer">Miltown Malbay (Kilfarboy)</a></li><li class="parish-item" data-name="mullagh (kilmurry-ibrickane)"><a class="parish-link" href="mullagh.html" target="_blank" rel="noopener noreferrer">Mullagh (Kilmurry-Ibrickane)</a></li><li class="parish-item" data-name="nenagh"><a class="parish-link" href="nenagh.html" target="_blank" rel="noopener noreferrer">Nenagh</a></li><li class="parish-item" data-name="ogonnelloe"><a class="parish-link" href="ogonnelloe.html" target="_blank" rel="noopener noreferrer">Ogonnelloe</a></li><li class="parish-item" data-name="quin &amp; clooney"><a class="parish-link" href="quin.html" target="_blank" rel="noopener noreferrer">Quin &amp; Clooney</a></li><li class="parish-item" data-name="roscrea (includes bournea and kyle &amp; knock)"><a class="parish-link" href="roscrea.html" target="_blank" rel="noopener noreferrer">Roscrea (includes Bournea and Kyle &amp; Knock)</a></li><li class="parish-item" data-name="scariff and moynoe"><a class="parish-link" href="scariff.html" target="_blank" rel="noopener noreferrer">Scariff and Moynoe</a></li></ul>
     </section>
   </div>
   <footer class="pp-footer"><div class="footer-inner"><span>© 2026 Parish Press</span><a class="pp-credits-link" href="/credits/">Photo credits</a></div></footer>
