@@ -1,0 +1,80 @@
+name: Proof report
+
+# READ-ONLY. For every chosen parish, shows what its website held this week:
+# every method tried, every file found (link, date, sha256), and why a bulletin
+# was or was not taken. Writes nothing to the repo, deploys nothing, calls no
+# paid API. The result is an uploaded artifact (summary.md first).
+# Manual start only: there is deliberately no schedule trigger.
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: 'Harvest Sunday, YYYY-MM-DD (blank = most recent Sunday, Dublin time)'
+        required: false
+        default: ''
+      keys:
+        description: "Parish keys separated by spaces, or 'all', or 'failed' (failed + stale_rejected + skipped from Bulletins/report.json)"
+        required: false
+        default: 'failed'
+      force:
+        description: 'Re-run parishes even if evidence already exists (true/false)'
+        required: false
+        default: 'false'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: proof-report
+  cancel-in-progress: false
+
+jobs:
+  proof:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+          cache-dependency-path: requirements.txt
+      - name: Install dependencies
+        run: |
+          set -euo pipefail
+          pip install -r requirements.txt
+          python -m playwright install --with-deps chromium
+      - name: Run the proof report
+        env:
+          INPUT_TARGET: ${{ github.event.inputs.target }}
+          INPUT_KEYS: ${{ github.event.inputs.keys }}
+          INPUT_FORCE: ${{ github.event.inputs.force }}
+        run: |
+          set -euo pipefail
+          TARGET="${INPUT_TARGET}"
+          if [ -z "${TARGET}" ]; then
+            TARGET="$(TZ=Europe/Dublin python -c "from datetime import date,timedelta;t=date.today();print(t-timedelta(days=(t.weekday()+1)%7))")"
+          fi
+          if ! [[ "${TARGET}" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]]; then echo "bad target"; exit 1; fi
+          KEYS="${INPUT_KEYS:-failed}"
+          ARGS=(--target "${TARGET}" --out proof-out --workers 4)
+          if [ "${KEYS}" = "failed" ]; then
+            ARGS+=(--from-report failed,stale_rejected,skipped)
+          elif [ "${KEYS}" = "all" ]; then
+            ARGS+=(--keys all)
+          else
+            if ! [[ "${KEYS}" =~ ^[A-Za-z0-9_\ -]+$ ]]; then echo "bad keys"; exit 1; fi
+            read -r -a KEYARR <<< "${KEYS}"
+            ARGS+=(--keys "${KEYARR[@]}")
+          fi
+          if [ "${INPUT_FORCE}" = "true" ]; then ARGS+=(--force); fi
+          python scripts/proof_report.py "${ARGS[@]}"
+          head -c 60000 proof-out/summary.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Upload the proof
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: proof-report
+          path: proof-out
+          if-no-files-found: warn
+          retention-days: 30
