@@ -865,3 +865,54 @@ def test_FC_genuine_masthead_records_what_each_reader_said(tmp_path):
     assert ev["verdict"] == "PRESENT" and not cand["heading_conflict"] and not cand["double_issue"]
     assert cand["heading_target"] == cand["heading_plain"] == "2026-12-20"
     assert "plain masthead reader 20/12/2026" in pr.render_why(ev)
+
+
+# ---------------------------------------------------------------------------
+# Single-reader dates must sit in the heading
+# ---------------------------------------------------------------------------
+
+def plain_reader_silent(monkeypatch):
+    real = pr.heading_date_in_pdf_bytes
+    monkeypatch.setattr(pr, "heading_date_in_pdf_bytes", lambda data, **kw: real(data, **kw) if kw.get("target") else None)
+
+
+def test_FD_single_reader_date_on_a_non_heading_line_is_never_present(tmp_path):
+    cases = {"xmas": ["Weekly notices for our community", "Christmas Mass times from 20 December 2026"],
+             "confessions": ["Welcome", "Confessions Sunday 20 December 2026 after Mass"]}
+    for n, (name, text) in enumerate(cases.items()):
+        blob = make_pdf(1, text)
+        assert pr.heading_date_in_pdf_bytes(blob, target=TARGET) == TARGET and pr.heading_date_in_pdf_bytes(blob) is None  # really one reader
+        for label, href in (("This week's bulletin", "/f/this-week.pdf"), ("Bulletin 20/12/2026", "/f/Bulletin-20-12-2026.pdf")):
+            ev = typo_site(tmp_path / f"{n}{len(label)}", label, href, key=f"sr{n}", heading=text)
+            assert ev["verdict"] == "UNPROVEN", (name, label)
+            cand = ev["candidates"][0]
+            assert cand["proved"] is False and cand["rejected_reason"] == "heading_unconfirmed"
+            assert "only one reader found a date, and it was not in the heading" in cand["problem"]
+            assert text[1] in cand["problem"] and "needs a person" in cand["problem"]
+
+
+def test_FD_genuine_single_reader_heading_is_present_and_listed_for_checking_by_eye(tmp_path, monkeypatch):
+    # (a) real layout where only the target-aware reader sees the date, and the date line is a bare heading
+    blob = make_pdf(1, ["Weekly notices for our community", "20 December 2026"])
+    assert pr.heading_date_in_pdf_bytes(blob, target=TARGET) == TARGET and pr.heading_date_in_pdf_bytes(blob) is None
+    ev = typo_site(tmp_path / "a", "This week's bulletin", "/f/this-week.pdf", key="gh", heading=["Weekly notices for our community", "20 December 2026"])
+    assert ev["verdict"] == "PRESENT" and ev["confirmation"] == "single_reader_heading"
+    # (b) the liturgical-name heading with the plain reader silent
+    plain_reader_silent(monkeypatch)
+    ev2 = typo_site(tmp_path / "b", "This week's bulletin", "/f/this-week.pdf", key="gl", heading=["Welcome", "4th Sunday of Advent 20 December 2026"])
+    assert ev2["verdict"] == "PRESENT" and ev2["confirmation"] == "single_reader_heading"
+    assert ev2["found"]["heading_plain"] is None and ev2["found"]["heading_target"] == "2026-12-20"
+    why = pr.render_why(ev2)
+    assert "single_reader_heading" in why
+    rows = [pr.summary_row(ev2)]
+    md = pr.render_summary({"target": "2026-12-20", "notes": [], "not_run": [],
+                            "counts": {"parishes": 1, "expected": 1, "not_run": 0, "missed": 0, "regular_now_missing": 0, "UNPROVEN": 0, "ABSENT": 0, "PRESENT": 1},
+                            "parishes": rows})
+    assert "PRESENT - only one reader confirmed the date (check by eye) (1)" in md
+    assert "FOUND and published (0)" in md
+
+
+def test_FD_two_reader_agreement_is_unchanged(tmp_path):
+    ev = typo_site(tmp_path, "Bulletin 20/12/2026", "/f/Bulletin-20-12-2026.pdf", key="two")
+    assert ev["verdict"] == "PRESENT" and ev["confirmation"] == "heading_confirmed"
+    assert ev["candidates"][0]["single_reader"] is False
