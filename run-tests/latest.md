@@ -1,10 +1,10 @@
-# Run tests — run 50855506674
+# Run tests — run 50859141637
 
-- Title: Merge pull request #836 from Raphoe-Diocese/claude/dundrum-roles-809-v2
-- Event: push · branch main · commit a6418685
-- Started: 2026-12-21T17:14:45Z · updated: 2026-12-21T17:20:38Z
+- Title: DRAFT: stop "send your notices in" lines being read as the bulletin date (Leighlin, 20/12)
+- Event: pull_request · branch claude/fix-date-ahead-leighlin-inver · commit 0b55a3ad
+- Started: 2026-12-21T17:33:44Z · updated: 2026-12-21T17:38:22Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50855506674
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50859141637
 
 ## Jobs
 
@@ -13,4 +13,4 @@
 ## Warnings and errors (0)
 
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50855506674) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50859141637) for details.
