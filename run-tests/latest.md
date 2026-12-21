@@ -1,10 +1,10 @@
-# Run tests — run 50810288378
+# Run tests — run 50811378337
 
-- Title: DRAFT: read-only proof report for every parish (why a bulletin was or was not taken)
-- Event: pull_request · branch claude/proof-report · commit 9c012be5
-- Started: 2026-12-21T13:23:18Z · updated: 2026-12-21T13:28:18Z
+- Title: Merge pull request #837 from Raphoe-Diocese/claude/proof-report
+- Event: push · branch main · commit 1d1b0252
+- Started: 2026-12-21T13:29:21Z · updated: 2026-12-21T13:34:22Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50810288378
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50811378337
 
 ## Jobs
 
@@ -13,4 +13,4 @@
 ## Warnings and errors (0)
 
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50810288378) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50811378337) for details.
