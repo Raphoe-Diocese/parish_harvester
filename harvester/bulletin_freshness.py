@@ -579,7 +579,9 @@ def heading_dates_in_text(text: str) -> list[date]:
 
     lines = _nonempty_text_lines(text)
     for index, line in enumerate(lines):
-        if _BULLETIN_HEADING_RE.search(line) and not _NOTICE_ABOUT_OTHER_ISSUE_RE.search(line):
+        if _NOTICE_ABOUT_OTHER_ISSUE_RE.search(line):
+            continue
+        if _BULLETIN_HEADING_RE.search(line):
             add(extract_date_from_string(line) or _irish_month_date_from_line(line))
             for offset in _ADJACENT_DATE_LINE_OFFSETS:
                 neighbour_index = index + offset

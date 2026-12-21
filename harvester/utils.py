@@ -2514,30 +2514,10 @@ def mcn_newsletter_stated_date(payload: dict | None) -> date | None:
     if not isinstance(newsletter, dict):
         return None
     for key in ("newsLetterTitle", "newsLetterName"):
-        title = str(newsletter.get(key) or "")
-        found = _first_date_of_issue_range_title(title) or extract_date_from_string(title)
+        found = extract_date_from_string(str(newsletter.get(key) or ""))
         if found is not None:
             return found
     return mcn_newsletter_upload_sunday(payload)
-
-
-_TITLE_RANGE_SPLIT_RE = re.compile(r"\s+(?:-|–|—|to|and|&)\s+", re.I)
-
-
-def _first_date_of_issue_range_title(title: str) -> date | None:
-    """Start of a two-date title ("20th December 2026 - 10th January 2027").
-
-    A multi-week Christmas paper starts on the earlier Sunday. Reading the
-    whole title returned the LAST date, so the paper was rejected as
-    date-ahead. Only a title of two full dates within 28 days is a range.
-    """
-    parts = _TITLE_RANGE_SPLIT_RE.split(title or "")
-    if len(parts) != 2:
-        return None
-    first, second = (extract_date_from_string(part) for part in parts)
-    if first is None or second is None or not 0 < (second - first).days <= 28:
-        return None
-    return first
 
 
 def mcn_newsletter_upload_sunday(payload: dict | None) -> date | None:
