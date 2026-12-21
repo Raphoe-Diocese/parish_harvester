@@ -3919,6 +3919,7 @@ async def _try_predicted_dated_pdf(
     weeks_back: int = 8,
     weeks_ahead: int = 0,
     parish_name: str = "",
+    rewrite_yyyymmdd_prefix: bool = False,
 ) -> tuple[str, str] | None:
     """Try rewrite_date_url guesses for *target_date* and nearby Sundays.
 
@@ -3929,9 +3930,11 @@ async def _try_predicted_dated_pdf(
     """
     current = predicted_dated_upload_urls(
         example_url, target_date, weeks_back=0, weeks_ahead=weeks_ahead,
+        rewrite_yyyymmdd_prefix=rewrite_yyyymmdd_prefix,
     )
     candidates = predicted_dated_upload_urls(
         example_url, target_date, weeks_back=weeks_back, weeks_ahead=weeks_ahead,
+        rewrite_yyyymmdd_prefix=rewrite_yyyymmdd_prefix,
     )
     tried = {quote_http_url(u) for u in current}
     # Test this week's filename variations before stepping back to old issues.
@@ -4106,6 +4109,7 @@ async def _try_http_recipe_document_fallbacks(
                 target_date,
                 weeks_back=weeks_back,
                 weeks_ahead=weeks_ahead,
+                rewrite_yyyymmdd_prefix=bool(recipe.get("date_prefix_yyyymmdd")),
             )
             if predicted:
                 return await _accept_pin(predicted)
@@ -6888,6 +6892,7 @@ async def replay_recipe(
             weeks_back=weeks_back,
             weeks_ahead=weeks_ahead,
             parish_name=str(recipe.get("display_name") or ""),
+            rewrite_yyyymmdd_prefix=bool(recipe.get("date_prefix_yyyymmdd")),
         )
         if found:
             pin_url, pin_kind = found
@@ -6986,6 +6991,7 @@ async def replay_recipe(
                 weeks_back=weeks_back,
                 weeks_ahead=weeks_ahead,
                 parish_name=str(recipe.get("display_name") or ""),
+                rewrite_yyyymmdd_prefix=bool(recipe.get("date_prefix_yyyymmdd")),
             )
             if predicted:
                 return dest, predicted[1], predicted[0]
