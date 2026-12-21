@@ -1,10 +1,10 @@
-# Run tests — run 50926147036
+# Run tests — run 50929108102
 
-- Title: Merge pull request #844 from Raphoe-Diocese/claude/keep-checked-chris…
-- Event: push · branch main · commit 5a409b82
-- Started: 2026-12-21T23:33:03Z · updated: 2026-12-21T23:38:07Z
+- Title: Keep every parish's Drive archive address; add missing Christmas conf…
+- Event: pull_request · branch claude/christmas-confessions-2212 · commit 2b18428d
+- Started: 2026-12-21T23:50:35Z · updated: 2026-12-21T23:56:07Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50926147036
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50929108102
 
 ## Jobs
 
@@ -13,4 +13,4 @@
 ## Warnings and errors (0)
 
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50926147036) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50929108102) for details.
