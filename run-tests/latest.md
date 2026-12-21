@@ -1,10 +1,10 @@
-# Run tests — run 50855238777
+# Run tests — run 50855393592
 
-- Title: Merge pull request #838 from Raphoe-Diocese/claude/fix-page-count-limit
-- Event: push · branch main · commit 913aeea1
-- Started: 2026-12-21T17:13:22Z · updated: 2026-12-21T17:14:14Z
+- Title: Merge pull request #839 from Raphoe-Diocese/claude/fix-shared-file-guard
+- Event: push · branch main · commit 6d2bd89e
+- Started: 2026-12-21T17:14:11Z · updated: 2026-12-21T17:14:49Z
 - Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50855238777
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50855393592
 
 ## Jobs
 
@@ -15,4 +15,4 @@
 
 - failure: 2
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50855238777) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50855393592) for details.
