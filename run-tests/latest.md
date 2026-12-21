@@ -1,10 +1,10 @@
-# Run tests — run 50899338260
+# Run tests — run 50901984685
 
-- Title: Merge pull request #841 from Raphoe-Diocese/claude/fix-timeouts-ferba…
-- Event: push · branch main · commit e11f5c75
-- Started: 2026-12-21T21:07:37Z · updated: 2026-12-21T21:12:50Z
+- Title: DRAFT: add a short "date doubt" list for a person to check (report only, changes nothing)
+- Event: pull_request · branch claude/date-doubt-list · commit bca49a57
+- Started: 2026-12-21T21:21:17Z · updated: 2026-12-21T21:26:56Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50899338260
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50901984685
 
 ## Jobs
 
@@ -13,4 +13,4 @@
 ## Warnings and errors (0)
 
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50899338260) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50901984685) for details.
