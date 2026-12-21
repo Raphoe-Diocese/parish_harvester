@@ -1,18 +1,16 @@
-# Run tests — run 50855393592
+# Run tests — run 50855506674
 
-- Title: Merge pull request #839 from Raphoe-Diocese/claude/fix-shared-file-guard
-- Event: push · branch main · commit 6d2bd89e
-- Started: 2026-12-21T17:14:11Z · updated: 2026-12-21T17:14:49Z
-- Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50855393592
+- Title: Merge pull request #836 from Raphoe-Diocese/claude/dundrum-roles-809-v2
+- Event: push · branch main · commit a6418685
+- Started: 2026-12-21T17:14:45Z · updated: 2026-12-21T17:20:38Z
+- Result: **success**
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50855506674
 
 ## Jobs
 
-- test: cancelled
-    - step 'Run actions/checkout@v5': cancelled
+- test: success
 
-## Warnings and errors (2)
+## Warnings and errors (0)
 
-- failure: 2
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50855393592) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50855506674) for details.
