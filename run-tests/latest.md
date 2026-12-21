@@ -1,10 +1,10 @@
-# Run tests — run 50907560467
+# Run tests — run 50912424672
 
-- Title: DRAFT: Tullamore Christmas Masses and 24 Dec confessions (picture page, 20/12/2026)
-- Event: pull_request · branch claude/christmas-tullamore-2012 · commit 656f29f9
-- Started: 2026-12-21T21:50:39Z · updated: 2026-12-21T21:55:46Z
+- Title: Merge pull request #834 from Raphoe-Diocese/claude/christmas-tullamor…
+- Event: push · branch main · commit fe54be10
+- Started: 2026-12-21T22:16:36Z · updated: 2026-12-21T22:21:50Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50907560467
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50912424672
 
 ## Jobs
 
@@ -13,4 +13,4 @@
 ## Warnings and errors (0)
 
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50907560467) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50912424672) for details.
