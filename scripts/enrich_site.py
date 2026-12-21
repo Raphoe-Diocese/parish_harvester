@@ -2015,7 +2015,7 @@ def _curated_display_issue(cur: dict) -> str:
     return _issue_uk(cur.get("newsletter_date"))
 
 
-def kept_times_entry(cur: dict, today: date, year: int) -> dict | None:
+def kept_times_entry(cur: dict, today: date, year: int, *, automatic: bool = False) -> dict | None:
     """The curated parish entry with every item naming its issue, or None when it may not be kept.
 
     Frank 14/12/2026: "keep Christmas Mass times that have been published, as they will be correct unless
@@ -2024,19 +2024,25 @@ def kept_times_entry(cur: dict, today: date, year: int) -> dict | None:
     times. A newer newsletter WITHOUT times, an older-issue label, a withheld file or a wrong/undated file
     never removes it. Wrong Christmas year, an issue before CARRYOVER_MIN_ISSUE or after today, and
     "none-printed" are never kept.
+
+    ``automatic`` applies Frank's rule to checked entries nobody flagged (see _add_kept_times): the flag and
+    the evidence block are not needed, every other limit is the same, and confessions already past are left out.
     """
     try:
         issue = date.fromisoformat(cur.get("newsletter_date") or "")
     except (TypeError, ValueError):
         return None
     ev = cur.get("evidence")
-    if (cur.get("keep_until_newer") is not True or not isinstance(ev, dict) or ev.get("issue") != issue.isoformat()
-            or cur.get("status") == "none-printed" or cur.get("native_source_url")
+    flagged = (cur.get("keep_until_newer") is True and isinstance(ev, dict) and ev.get("issue") == issue.isoformat())
+    if ((not flagged and not automatic) or cur.get("status") == "none-printed" or cur.get("native_source_url")
             or issue.year != year or issue < CARRYOVER_MIN_ISSUE or issue > today):
         return None
     out = dict(cur)
     for lst in ("services", "confessions"):
         out[lst] = [{**it, "from_issue": issue.isoformat()} for it in cur.get(lst) or []]
+    if automatic:
+        out["confessions"] = [it for it in out["confessions"]
+                              if (it.get("end_date") or it.get("date") or "") >= today.isoformat()]
     out.pop("from_issue", None)
     return out
 
@@ -2077,14 +2083,28 @@ def _add_kept_times(site: Path, parishes: dict, curated: dict, by_diocese: dict,
     """Add kept times (see kept_times_entry) unless a newsletter as new as the kept issue has its own Mass times.
 
     A newer or same-date entry made only of notices (carol service, confessions) does not replace them: both are
-    shown, each block labelled with its own newsletter date. Entries from an older issue give way to the kept ones."""
+    shown, each block labelled with its own newsletter date. Entries from an older issue give way to the kept ones.
+
+    A checked entry nobody flagged is kept too (21/12/2026: a late, replaced or wrong file made checked times of
+    29 parishes vanish). That automatic rule only fills a gap: never where the page already shows any Mass time for
+    the parish, where a reviewed publisher schedule covers it, where its bulletin is withheld, or where ``keep_until_newer`` is set to false."""
+    scheduled = {(r["folder"], r["key"]) for r in publisher_schedules(today, year)}
     for folder, cur_parishes in curated.items():
         for key, cur in cur_parishes.items():
-            if not (isinstance(cur, dict) and cur.get("keep_until_newer")):
+            if not isinstance(cur, dict):
+                continue
+            automatic = not cur.get("keep_until_newer")
+            if automatic and (
+                    cur.get("keep_until_newer") is False or (folder, key) in scheduled
+                    or not any(s.get("day") in ("Christmas Eve", "Christmas Day") for s in cur.get("services") or [])
+                    or any(any(e["times"].values()) for entries in by_diocese.values() for e in entries if e["key"] == key)):
                 continue
             row = parishes.get(key)
-            kept = kept_times_entry(cur, today, year)
+            kept = kept_times_entry(cur, today, year, automatic=automatic)
             page = site / "parishes" / folder / f"{key}.html"
+            ocr_page = page.with_name(f"{key}-ocr.html")
+            if automatic and ocr_page.is_file() and bulletin_withheld(ocr_page.read_text(encoding="utf-8", errors="replace")):
+                continue  # held back on purpose: only a parish flagged with its own evidence overrides that
             if kept is None or not row or _status_diocese_folder(row) != folder or not page.is_file():
                 continue
             issue = date.fromisoformat(kept["newsletter_date"])
@@ -2116,8 +2136,8 @@ def _add_kept_times(site: Path, parishes: dict, curated: dict, by_diocese: dict,
             if key not in counted:
                 current_by_diocese[diocese] = current_by_diocese.get(diocese, 0) + 1
             published = newsletter_date(row)
-            newer = bool(published and published > issue and row.get("outcome") == "ok"
-                         and not newsletter_problem(row, today))
+            newer = automatic or bool(published and published > issue and row.get("outcome") == "ok"
+                                      and not newsletter_problem(row, today))
             by_diocese.setdefault(diocese, []).append({
                 "key": key, "name": name, "folder": folder, "href": f"/parishes/{folder}/{key}.html",
                 "ocr_href": f"/parishes/{folder}/{key}.html", "date_uk": _curated_display_issue(kept),
