@@ -1,10 +1,10 @@
-# Run tests — run 50811378337
+# Run tests — run 50841079797
 
-- Title: Merge pull request #837 from Raphoe-Diocese/claude/proof-report
-- Event: push · branch main · commit 1d1b0252
-- Started: 2026-12-21T13:29:21Z · updated: 2026-12-21T13:34:22Z
+- Title: DRAFT: let Borris and Portlaoise through the page-count limit (missed on 20/12)
+- Event: pull_request · branch claude/fix-page-count-limit · commit 5d1c932b
+- Started: 2026-12-21T16:02:41Z · updated: 2026-12-21T16:07:47Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50811378337
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50841079797
 
 ## Jobs
 
@@ -13,4 +13,4 @@
 ## Warnings and errors (0)
 
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50811378337) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50841079797) for details.
