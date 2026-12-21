@@ -19,7 +19,9 @@ from scripts import christmas_publisher_schedules as cps, enrich_site as es
 
 ROOT = Path(__file__).parents[1]
 NOW = date(2026, 12, 19)
-REGISTER = json.loads((ROOT / "parishes/parish_status.json").read_text())["parishes"]
+# Frozen register rows of the 13/12/2026 harvest: every review here is pinned to that week's bulletin, and the
+# live register is rewritten by each Sunday harvest (new hashes; some parishes' PDFs are dropped).
+REGISTER = json.loads((ROOT / "tests/fixtures/register_2026_12_13.json").read_text())["parishes"]
 CONFIG = ROOT / "parishes/christmas_publisher_schedules.json"
 
 KEYS = (
@@ -413,10 +415,12 @@ def _site(tmp_path, keys=KEYS):
         p = tmp_path / "parishes" / review["folder"]
         p.mkdir(parents=True, exist_ok=True)
         (p / f"{key}.html").write_text("<p>Fixture</p>")
-        shutil.copy(ROOT / f"docs/parishes/{review['folder']}/{key}.pdf", p / f"{key}.pdf")
         archived = tmp_path / cps.archive_path(review["folder"], key, review["bulletin_date"], 2026).lstrip("/")
         archived.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy(ROOT / "docs" / archived.relative_to(tmp_path), archived)
+        # The parish's "current" file is the permanent archived copy of the 13/12 issue, not the live
+        # docs/parishes/<folder>/<key>.pdf, which each Sunday harvest replaces or drops.
+        shutil.copy(archived, p / f"{key}.pdf")
         status[key] = dict(REGISTER[key])
     return status
 

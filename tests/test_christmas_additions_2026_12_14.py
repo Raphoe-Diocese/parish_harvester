@@ -250,15 +250,21 @@ def test_added_entries_are_the_13_12_issue_with_every_printed_mass():
         assert {s["day"] for s in row["services"]} <= {"Christmas Eve", "Christmas Day", "St Stephen's Day"}, key
 
 
+# The 13/12/2026 issue text of each parish above (and the PDF where a row is pdf_verified), frozen from the repo
+# before the 20/12/2026 harvest (commit 8facf62d78).  The live docs/parishes/ files are replaced every Sunday, so
+# checking these rows against them stopped meaning "found in the 13/12 issue" once the next issue arrived.
+# Email addresses are redacted and the PDFs hold only the page text.
+ISSUE_13_12 = ROOT / "tests/fixtures/issue_2026_12_13"
+
+
 def test_added_entries_quotes_are_found_in_the_13_12_issue_text(tmp_path):
-    status = json.loads((ROOT / "parishes/parish_status.json").read_text(encoding="utf-8"))
-    target = date.fromisoformat(status["target_date"])
+    target = date(2026, 12, 20)
     for key, (folder, _) in ADDED.items():
         row = _parishes(folder)[key]
-        assert status["parishes"][key]["bulletin_date_uk"] in ("13/12/2026", None), key
+        assert (ISSUE_13_12 / "parishes" / folder / f"{key}-ocr.html").is_file(), key
         one = tmp_path / f"{folder}.json"
         one.write_text(json.dumps({"diocese": folder, "edition": "2026-12-13", "parishes": {key: row}}), encoding="utf-8")
-        errors, _ = cc.check_file(one, ROOT / "docs", target)
+        errors, _ = cc.check_file(one, ISSUE_13_12, target)
         assert not errors, (key, errors)
 
 
