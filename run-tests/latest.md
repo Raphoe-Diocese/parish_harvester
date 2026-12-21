@@ -1,10 +1,10 @@
-# Run tests — run 50877452220
+# Run tests — run 50879728917
 
-- Title: Merge pull request #840 from Raphoe-Diocese/claude/fix-date-ahead-lei…
-- Event: push · branch main · commit 87edf11c
-- Started: 2026-12-21T19:10:54Z · updated: 2026-12-21T19:15:45Z
+- Title: DRAFT: stop Ferbane and Howth timing out by guessing only the current Sunday's file
+- Event: pull_request · branch claude/fix-timeouts-ferbane-howth · commit 7cc5eb73
+- Started: 2026-12-21T19:23:03Z · updated: 2026-12-21T19:28:44Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50877452220
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50879728917
 
 ## Jobs
 
@@ -13,4 +13,4 @@
 ## Warnings and errors (0)
 
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50877452220) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50879728917) for details.
