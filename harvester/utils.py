@@ -999,14 +999,41 @@ def antrim_doubled_month_pdf_urls(example_url: str, week: date) -> list[str]:
     return out
 
 
+_YYYYMMDD_PREFIX_RE = re.compile(r"^(20\d{2})(\d{2})(\d{2})(?=[\s_\-])")
+
+
+def rewrite_yyyymmdd_filename_prefix(url: str, week: date) -> str:
+    """Set a leading YYYYMMDD file-name prefix to *week* (no-op if absent).
+
+    rewrite_date_url never touches this prefix, so a Ferbane guess for 27
+    December kept the old 20261108 prefix and could never match.
+    """
+    parsed = urlparse(url)
+    directory, sep, name = unquote(parsed.path).rpartition("/")
+    match = _YYYYMMDD_PREFIX_RE.match(name)
+    if not match:
+        return url
+    try:
+        date(int(match.group(1)), int(match.group(2)), int(match.group(3)))
+    except ValueError:
+        return url
+    new_name = f"{week:%Y%m%d}" + name[8:]
+    return parsed._replace(path=f"{directory}{sep}{new_name}").geturl()
+
+
 def predicted_dated_upload_urls(
     example_url: str,
     target: date,
     *,
     weeks_back: int = 8,
     weeks_ahead: int = 0,
+    rewrite_yyyymmdd_prefix: bool = False,
 ) -> list[str]:
     """Rewrite a dated upload URL for *target* and nearby Sundays.
+
+    *rewrite_yyyymmdd_prefix* (recipe key ``date_prefix_yyyymmdd``, opt-in)
+    also moves a leading 8-digit YYYYMMDD file-name prefix to each guessed
+    Sunday (Ferbane: ``20261220 20 December 2026.pdf``).
 
     Tries *weeks_ahead* future Sundays first (default 0 so urls[0] stays
     the current Sunday), then *target*, then the previous *weeks_back*
@@ -1028,6 +1055,8 @@ def predicted_dated_upload_urls(
         if ordinary:
             _add(ordinary)
         rewritten = rewrite_date_url(example_url, week)
+        if rewrite_yyyymmdd_prefix:
+            rewritten = rewrite_yyyymmdd_filename_prefix(rewritten, week)
         forms = [rewritten, *month_name_filename_variants(rewritten)]
         forms.extend(month_first_sunday_upload_urls(example_url, week))
         for form in forms:

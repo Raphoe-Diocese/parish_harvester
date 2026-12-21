@@ -13,8 +13,8 @@
   ],
   "timeout_ms": 30000,
   "total_timeout_s": 90,
-  "weeks_ahead": 1,
-  "example_url": "https://howthparish.ie/wp-content/uploads/2026/11/Sunday-8-Nov-2026.pdf",
+  "weeks_ahead": 0,
+  "example_url": "https://howthparish.ie/wp-content/uploads/2026/12/Sunday-20-Dec-2026.pdf",
   "steps": [
     {
       "action": "download",
@@ -22,7 +22,8 @@
     }
   ],
   "operator_notes": [
-    "08/11/2026: /newsletter/ kept Sunday-1-Nov-2026.pdf in /2026/10/. Proved https://howthparish.ie/wp-content/uploads/2026/11/Sunday-8-Nov-2026.pdf GET 200 application/pdf 430131 bytes magic %PDF. Sunday-8th-November-2026.pdf 404. start_url is the PDF."
+    "08/11/2026: /newsletter/ kept Sunday-1-Nov-2026.pdf in /2026/10/. Proved https://howthparish.ie/wp-content/uploads/2026/11/Sunday-8-Nov-2026.pdf GET 200 application/pdf 430131 bytes magic %PDF. Sunday-8th-November-2026.pdf 404. start_url is the PDF.",
+    "21/12/2026: 20/12 harvest hit 'Total timeout exceeded'. Cause: weeks_ahead 1 tried 27 December (10 guesses) then 20-December forms before the real Sunday-20-Dec-2026.pdf, each miss up to 12s. Fix: example_url is the 20 Dec file, weeks_ahead 0 and weeks_back 0 so the first guess is the right one."
   ],
   "do_not": [
     "Do not start on /newsletter/ — that listing kept 1 November.",
@@ -33,5 +34,6 @@
   "bulletin_layout": {
     "strategy": "newest_dated",
     "position": "top"
-  }
+  },
+  "weeks_back": 0
 }

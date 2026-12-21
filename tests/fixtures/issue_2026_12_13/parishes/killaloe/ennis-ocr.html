@@ -1,0 +1,1171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5" />
+  <title>Ennis text version</title>
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      background: #f3f5f4;
+      color: #141918;
+      line-height: 1.7;
+      font-size: 1.125rem;
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+      overflow-x: hidden;
+    }
+    a { color: #1a6b6b; text-decoration: underline; font-weight: 600; }
+    .page {
+      max-width: min(68ch, 100%);
+      margin: 0 auto;
+      padding: 14px 18px 40px;
+    }
+    .top {
+      display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
+      gap: 8px 14px;
+      margin-bottom: 12px;
+    }
+    .top-left { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 14px; }
+    .back-link {
+      font-size: 0.9rem; font-weight: 700;
+      color: #166678; text-decoration: none;
+    }
+    .title-line {
+      font-size: 1rem; font-weight: 700; color: #141918;
+    }
+    .font-size-controls { display: none; }
+    
+    .ocr-sticky-chrome {
+      position: relative;
+      top: auto;
+      z-index: 8;
+      background: #f3f5f4;
+      padding: 8px 0 10px;
+      margin: 0 0 8px;
+    }
+    .ocr-sticky-chrome.is-searching {
+      position: sticky;
+      top: 0;
+    }
+    .ocr-sticky-chrome .ocr-zoom-bar {
+      position: relative;
+      top: auto;
+    }
+    html.is-ocr-searching { scroll-padding-top: 10rem; }
+    mark.search-active { scroll-margin-top: 10rem; }
+    
+    
+    .scroll-top-btn {
+      position: fixed;
+      right: 16px;
+      bottom: 20px;
+      z-index: 9999;
+      width: 46px;
+      height: 46px;
+      border: 0;
+      border-radius: 999px;
+      background: #1a6b6b;
+      color: #fff;
+      font-size: 1.35rem;
+      line-height: 1;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(17, 75, 75, 0.28);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(8px);
+      transition: opacity 160ms ease, transform 160ms ease;
+    }
+    .scroll-top-btn.is-visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: none;
+    }
+    .scroll-top-btn:focus-visible {
+      outline: 3px solid #166678;
+      outline-offset: 2px;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .scroll-top-btn { transition: none; }
+    }
+    
+    .ocr-zoom-bar {
+      display: flex; justify-content: center; align-items: center; gap: 8px;
+      margin: 0 0 10px; padding: 6px 10px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid #d4ddd9; border-radius: 8px;
+    }
+    .ocr-zoom-bar button {
+      min-width: 40px; min-height: 40px; border: 1px solid #1a6b6b; border-radius: 6px;
+      background: #fff; color: #1a6b6b; font-weight: 700; font-size: 1.1rem; cursor: pointer;
+      line-height: 1;
+    }
+    .ocr-zoom-pct {
+      min-width: 3.25rem; text-align: center; font-weight: 700; font-size: 0.9rem; color: #166678;
+    }
+    .ocr-zoom-hint { display: none; font-size: 0.75rem; color: #5a6a68; }
+    @media (pointer: coarse) { .ocr-zoom-hint { display: inline; margin-left: 4px; } }
+    
+    .ocr-body {
+      background: #f3f5f4;
+      color: #141918;
+      font-family: Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, "Times New Roman", Times, serif;
+      font-size: calc(1.125rem * var(--ocr-scale, 1));
+      line-height: 1.7;
+      max-width: min(68ch, 100%);
+      margin-left: auto;
+      margin-right: auto;
+      overflow-x: hidden;
+      overflow-wrap: anywhere;
+      word-wrap: break-word;
+      hyphens: auto;
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+      touch-action: pan-x pan-y pinch-zoom;
+    }
+    .ocr-body h1, .ocr-body h2 {
+      color: #166678;
+      margin: 1.35em 0 0.45em;
+      font-weight: 700;
+      font-size: 1.22em;
+      line-height: 1.3;
+      max-width: 100%;
+    }
+    .ocr-body h2.b-title, .ocr-body .b-title {
+      font-size: 1.28em;
+      color: #0f2b5b;
+      border-bottom: 2px solid #c5d0c9;
+      padding-bottom: 0.18em;
+      margin-top: 1.5em;
+    }
+    .ocr-body h3.b-head, .ocr-body .b-head {
+      font-size: 1.2em;
+      color: #0a3333;
+      margin: 1.5em 0 0.5em;
+      padding: 0.35em 0.55em 0.35em 0.65em;
+      border-left: 4px solid #1a6b6b;
+      border-bottom: 1px solid #cfd8d4;
+      background: #e7ecea;
+      font-weight: 700;
+      line-height: 1.35;
+      max-width: 100%;
+      letter-spacing: 0.01em;
+    }
+    .ocr-body h4.b-sub, .ocr-body .b-sub {
+      font-size: 1.08em;
+      color: #145a3d;
+      margin: 1.1em 0 0.35em;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+    .ocr-body h3, .ocr-body h4 {
+      color: #1a6b6b;
+      margin: 1.2em 0 0.4em;
+      font-weight: 700;
+      line-height: 1.35;
+      max-width: 100%;
+    }
+    .ocr-body p {
+      margin: 0 0 0.95em;
+    }
+    .ocr-body h3.ocr-page-heading,
+    .ocr-body .page-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin: 1.6em 0 0.55em;
+      color: #5a6a68;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    .ocr-body p {
+      margin: 0 0 0.9em;
+      max-width: 100%;
+    }
+    .ocr-body hr {
+      border: 0;
+      border-top: 1px solid #d4ddd9;
+      margin: 1.35em 0;
+    }
+    .ocr-body strong { color: #0f2b5b; }
+    .ocr-body a {
+      color: #1554b0;
+      font-weight: 700;
+      text-decoration: underline;
+      text-decoration-thickness: 0.1em;
+      text-underline-offset: 0.16em;
+      overflow-wrap: anywhere;
+    }
+    .ocr-body a:visited { color: #6535a5; }
+    .ocr-body a:hover, .ocr-body a:focus-visible {
+      color: #103b80;
+      text-decoration-thickness: 0.15em;
+    }
+    .ocr-body a:focus-visible {
+      outline: 2px solid #103b80;
+      outline-offset: 2px;
+    }
+    .ocr-body mark {
+      background: #fef08a;
+      padding: 1px 3px;
+      border-radius: 2px;
+    }
+    .ocr-body mark.search-active {
+      background: #fde047;
+      outline: 2px solid #0f5e5e;
+    }
+    .ocr-body table.b-table {
+      border-collapse: collapse;
+      width: 100%;
+      max-width: 100%;
+      margin: 0.55em 0 1em;
+      font-size: 0.95em;
+      display: block;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .ocr-body table.b-table td, .ocr-body table.b-table th {
+      border: 1px solid #c9d4cf;
+      padding: 6px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    .ocr-body table.b-table th {
+      background: #e4ebe8;
+      color: #0f2b5b;
+    }
+    .ocr-body table.b-table tr:nth-child(even) td {
+      background: #f7f9f8;
+    }
+    .ocr-body img, .ocr-body iframe, .ocr-body video {
+      max-width: 100%;
+      height: auto;
+    }
+    .ocr-body > :first-child {
+      margin-top: 0;
+    }
+    
+    .ocr-body .ocr-parish-masthead {
+      margin: 2.1em 0 1.15em;
+      padding: 0.85em 0 0.7em;
+      border-top: 3px solid #166678;
+      border-bottom: 1px solid #c5d0c9;
+    }
+    .ocr-body .ocr-parish-masthead:first-child {
+      margin-top: 0;
+    }
+    .ocr-body h2.ocr-parish-name,
+    .ocr-body .ocr-parish-name {
+      font-family: Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, "Times New Roman", Times, serif;
+      font-size: 1.45em;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: #166678;
+      margin: 0 0 0.2em;
+      line-height: 1.25;
+      border: 0;
+      padding: 0;
+      text-transform: none;
+    }
+    .ocr-body .ocr-parish-date {
+      margin: 0;
+      font-size: 0.88rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: #5a6a68;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    .ocr-body .ocr-parish-link {
+      margin: 0.25em 0 0;
+      font-size: 0.88rem;
+    }
+    .ocr-body h3.b-head {
+      margin-top: 1.45em;
+      margin-bottom: 0.5em;
+      padding-bottom: 0.2em;
+      border-bottom: 1px solid #d4ddd9;
+      color: #0f3d3d;
+    }
+
+
+    .ocr-body {
+      padding: 4px 2px 8px;
+    }
+    .search-panel {
+      margin: 0 0 12px;
+      border: 1px solid #d4ddd9;
+      border-radius: 8px;
+      padding: 10px 12px;
+      background: rgba(255, 255, 255, 0.85);
+    }
+    .search-panel .ocr-search-bar { margin-bottom: 6px; }
+    .ocr-search-bar { position: relative; margin-bottom: 6px; }
+    .search-input {
+      width: 100%; min-height: 44px; border: 1px solid #c9d4cf; border-radius: 8px;
+      padding: 8px 36px 8px 12px; font-size: 1rem;
+      color: #141918; background: #fff;
+    }
+    .search-clear { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); width: 32px; height: 32px; border: 0; background: transparent; color: #5a6a68; font-size: 1.1rem; cursor: pointer; }
+    .search-clear[hidden] { display: none; }
+    .ocr-search-tools {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      flex-wrap: wrap;
+    }
+    .ocr-search-tools button {
+      border: 1px solid #1a6b6b; border-radius: 6px; background: #fff; color: #1a6b6b;
+      font-weight: 600; min-height: 40px; padding: 6px 12px; cursor: pointer; font-size: 0.9rem;
+    }
+    .ocr-search-tools button:disabled { color: #999; border-color: #d4ddd9; cursor: not-allowed; }
+    .match-count { color: #5a6a68; font-size: 0.85rem; font-weight: 600; }
+    .note-box {
+      margin-top: 18px;
+      color: #5a6a68;
+      font-weight: 400;
+      font-size: 0.85rem;
+      line-height: 1.5;
+      padding: 0;
+    }
+    .ocr-failed-banner {
+      margin: 12px 0;
+      padding: 12px 14px;
+      background: #fff4df;
+      border: 1px solid #f5d08d;
+      border-radius: 8px;
+      color: #713f12;
+      font-weight: 600;
+      font-size: 0.9rem;
+      line-height: 1.45;
+    }
+    body.embed-mode .top { display: none !important; }
+    body.embed-mode .page { padding-top: 8px; }
+    @media (max-width: 600px) {
+      .page { padding: 12px 14px 32px; }
+      .ocr-search-tools button { min-height: 48px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="top" id="ocr-top">
+      <div class="top-left">
+        <a class="back-link" href="ennis.html" target="_blank" rel="noopener noreferrer">← Viewer</a>
+        <span class="title-line">ENNIS text version</span>
+      </div>
+    </div>
+    <div class="ocr-sticky-chrome">
+    <div class="ocr-zoom-bar" role="group" aria-label="Text zoom">
+      <button type="button" data-ocr-zoom="-1" aria-label="Zoom out">−</button>
+      <span class="ocr-zoom-pct" id="ocr-zoom-pct">100%</span>
+      <button type="button" data-ocr-zoom="1" aria-label="Zoom in">+</button>
+      <span class="ocr-zoom-hint">or pinch to zoom</span>
+    </div>
+    <div class="search-panel" role="search">
+      <div class="ocr-search-bar">
+        <input id="ocr-search" class="search-input" type="search" placeholder="Search text (mass, bingo, parish…)" aria-label="Search bulletin text" />
+        <button id="clear-search" class="search-clear" type="button" aria-label="Clear search" hidden>×</button>
+      </div>
+      <div class="ocr-search-tools">
+        <span id="ocr-match-count" class="match-count">0 matches</span>
+        <div>
+          <button id="ocr-prev" type="button" disabled>← Prev</button>
+          <button id="ocr-next" type="button" disabled>Next →</button>
+        </div>
+      </div>
+    </div>
+    </div>
+    <div class="ocr-body" id="ocr-text"><header class="ocr-parish-masthead" id="ocr-parish-ennis" data-parish-name="Ennis"><h2 class="ocr-parish-name">Ennis</h2></header>
+<p class="page-label">Page 14</p>
+<h3 class="b-head">ENNIS PARISH</h3>
+<p>ABBEY PASTORAL AREA</p>
+<h4 class="b-sub">ENNIS - CLARECASTLE - DOORA BAREFIELD - QUINN</h4>
+<p>PARISH OFFICE, STATION ROAD, ENNIS - OPENING HOURS: MONDAY-FRIDAY 09.00 - 17.00</p>
+<p>PHONE: <a href="tel:+353656824043" style="color:#1d4ed8;font-weight:600;">065-6824043</a> -</p>
+<h4 class="b-sub">EMAIL</h4>
+<p><a href="mailto:redacted@example.invalid" target="_blank" rel="noopener noreferrer">redacted@example.invalid</a> -</p>
+<h4 class="b-sub">WEBPAGE</h4>
+<p><a href="https://WWW.ENNISPARISH.COM" target="_blank" rel="noopener noreferrer">WWW.ENNISPARISH.COM</a></p>
+<p>SOCIAL MEDIA: FACEBOOK.COM/ENNISPARISH</p>
+<p>PRESBYTERY PHONE NUMBERS: CATHEDRAL 6824043 - ST. JOSEPH&#x27;S 6829534 - CLOUGHLEIGH 6797489 - FRIARY 6828751</p>
+<p>PRIEST ON DUTY - TOM FITZPATRICK - PHONE - <a href="tel:+353656869098" style="color:#1d4ed8;font-weight:600;">065 6869098</a></p>
+<p>SUNDAY OF ADVENT - GAUDETE SUNDAY - YEAR B</p>
+<p>A MOMENT TO CELEBRATE OUR EXPECTANT JOY</p>
+<p>Bambinelli Sunday is a beautiful tradition celebrated on the Third Sunday of Advent, known as Gaudete Sunday.</p>
+<p>The Sunday of Joy when we wear rose vestments and when children and families bring the figures of the Baby Jesus from their Nativity scenes to the church to be blessed by the priest.</p>
+<p>The word Bambinelli means &quot;little babies&quot; in Italian.</p>
+<p>This tradition reminds us of the true meaning of Christmas and helps us prepare our hearts to welcome Jesus into our lives.</p>
+<p>The blessing of the Baby Jesus figures is more than simply a special ceremony.</p>
+<p>It reminds us that Jesus came into the world as a tiny, innocent baby, bringing love, peace, hope and joy to everyone.</p>
+<p>Just as we prepare our homes by putting up Christmas decorations and setting up the crib, we must also prepare our hearts through prayer, kindness, forgiveness and helping others.</p>
+<p>To help us prepare, all are invited to our Advent Reconciliation Service with the opportunity for individual confession which will take place in the Cathedral on this Monday night December 14th at 7.30pm. The little figure of Baby Jesus reminds us that even something small can bring great happiness and hope.</p>
+<p>A PRAYER WHEN PLACING THE INFANT JESUS INTO THE CRIB</p>
+<p>*Loving God, you loved us so much that you sent Jesus your Son to be our brother and Saviour.</p>
+<p>Bless this figure of the Infant Jesus and the crib we have prepared, that they may be a sign of your love and your presence in our home.</p>
+<p>Lord, give your blessing to all who will gather here this Christmas, especially our family and friends, and remember those who cannot be with us.</p>
+<p>Help us to share your joy and live with generous hearts as we look to the infant Jesus - God-with-us - in all we do.*</p>
+<p>*Amen.*</p>
+<h3 class="b-head">MASS TIMES</h3>
+<table class="b-table">
+<tr><th>CHRIST RÍ CHURCH CLOUGHLEIGH</th><th>SS. PETER &amp; PAUL CATHEDRAL</th><th>ST. JOSEPH'S CHURCH</th><th>FRIARY CHURCH</th></tr>
+<tr><td>Mon - Fri: 09.30</td><td>Mon - Fri 07.40 - 11.00 &amp; 19.30</td><td>Mon - Fri: 10.30</td><td>Mon - Sat: 10.00</td></tr>
+<tr><td>Sun: 11.00</td><td>Sat 11.00 &amp; Vigil 18.30</td><td>Sat: 10.30 &amp; Vigil 19.00</td><td>Sat: Vigil 19.30</td></tr>
+<tr><td></td><td>Sun 08.00 - 9.30 &amp; 11.30</td><td>Sun: 10.00 &amp; 11.45</td><td>Sun: 10.30</td></tr>
+<tr><td></td><td></td><td></td><td>POOR CLARES</td></tr>
+<tr><td></td><td></td><td></td><td>Daily: 07.45</td></tr>
+</table>
+<h3 class="b-head">SACRAMENT OF RECONCILIATION</h3>
+<p>Cathedral: Mon-Fri: 19.00 - 19.25</p>
+<p>Sat: after vigil Mass</p>
+<p>Friary: Tues, Fri &amp; Sat: 11.00-12.00</p>
+<h3 class="b-head">ADORATION OF THE BLESSED SACRAMENT</h3>
+<p>Monday - Friday from 17.00 - 19.00</p>
+<p>Ss. Peter &amp; Paul, Cathedral.</p>
+<p>SACRAMENT OF BAPTISM</p>
+<p>Contact the Parish Office to arrange a meeting with our Baptismal Team who will help you organise your child&#x27;s baptism.</p>
+<hr>
+<p class="page-label">Page 15</p>
+<p>St. Joseph’s</p>
+<p>Remembered in Masses this Week:</p>
+<p>Sat 7pm: Mary Murphy Jordan, Ashfield Park.</p>
+<p>Seán &amp; Ciss McInerney, Shannon Park.</p>
+<p>Sun 13th 10am: Michael O’Connor, Oak Park.</p>
+<p>Seán &amp; Vera Moloney, ‘Rahona’, Tulla Rd.</p>
+<p>David McMahon, Lissycasey &amp; Downes Family,</p>
+<p>Knockalough.</p>
+<p>11.45am: Krystian Kowalik Chicago. MM</p>
+<p>Bill &amp; Margaret Hanrahan, Ashfield Park.</p>
+<p>Margaret Mee, Miltown Malbay.</p>
+<p>Mon 10.30am: Eileen Leydon, London.</p>
+<p>Tues 10.30am: No intention booked.</p>
+<p>Wed 10.30am: John Leydon, Sligo.</p>
+<p>Thu 10.30am: No intention booked.</p>
+<p>Fri 10.30am: Elizabeth &amp; Thomas Nugent.</p>
+<p>Sat: 10.30am: No Mass—Lay led Liturgy.</p>
+<p>7pm: Mary O’Doherty, Corrovorrin. MM.</p>
+<p>Myra &amp; Patrick Kearney, Brookville, Lahinch Rd.</p>
+<p>Sun 20th 10am: Seán O’Boyle, Castlerock.</p>
+<p>Catherine &amp; Michael Griffin, Maurice’s Mills.</p>
+<p>11.45am: Seán Dee, Cloverhill, Tulla Rd.</p>
+<p>Cathedral</p>
+<p>Remembered in Masses this Week:</p>
+<p>6.30pm: Gerry Woods, Iniscarragh. MM.</p>
+<p>Teresa Corcoran, Highfield Park. 1st Anniv.</p>
+<p>Teresa Browne, Clonteen, Ballyalla. 1st Anniv.</p>
+<p>James Langan, Limerick Rd.</p>
+<p>Dr. Donough Moylan, Bindon St.</p>
+<p>Peggy Corry, Loughville.</p>
+<p>Anthony &amp; Lena Summerly, Considine Rd.</p>
+<p>Paddy &amp; Amy Molloy, Dalcassian Park.</p>
+<p>Sun 13th 8am: Leyden Families, Carmody St. &amp;</p>
+<p>Cloughleigh Rd.</p>
+<p>9.30am: Donal O’Brien, Turnpike Rd.</p>
+<p>Paddy, Maura &amp; Peter Keane, Kilrush Rd.</p>
+<p>Don Farrell, Cahercalla Estate.</p>
+<p>Lucy Leahy, Ruan.</p>
+<p>11.30am: Loreto Ryan, Shallee Drive.</p>
+<p>Joe &amp; Mai Nevin, Loughville.</p>
+<p>Mary O’Neill, Dysart.</p>
+<p>Donal &amp; Phil Cahill, Hazelgrove, Roslevan.</p>
+<p>Ignatius McCarthy, Tulla Road.</p>
+<p>Barry Connellan, ‘St. Finbarrs’, Ard na Gréine.</p>
+<p>Jim Whyms, Cusack Rd.</p>
+<p>Holy Souls.</p>
+<p>Liam Slattery &amp; Torpey Family, St. Michael’s Villas.</p>
+<p>Mon: 7.40am: No intention booked.</p>
+<p>11am: No intention booked.</p>
+<p>7.30pm: Penitential Service.</p>
+<p>Tues:7.40am Book of Intentions.</p>
+<p>11am: Bridie &amp; Paddy Fleming, Tipperary.</p>
+<p>7.30pm: Ella Burke, Phoenix Court &amp; Mill Rd.</p>
+<p>Mike Stokes, Limerick.</p>
+<p>Wed 7.40am: No intention booked.</p>
+<p>11am: Austin &amp; Nancy Mooney, Cornmarket St.</p>
+<p>Valentine Hogan, UK &amp; St. Flannan’s Tce.</p>
+<p>Sheila &amp; Tom Coote, St. Michael’s Villas.</p>
+<p>7.30pm: John &amp; Brid Daly, Parnell St. &amp; Collins Park.</p>
+<p>Bridget &amp; John Stokes, Limerick.</p>
+<p>Gerry Hassett, Clonboula, Connolly.</p>
+<p>Thurs 7.40am: Joseph Whelan.</p>
+<p>Brian, Tessie &amp; Brian Jr. Kelly, Limerick Rd.</p>
+<p>11am: Denis, Mary &amp; Pat Joe Kelly, Kanturk, Connolly.</p>
+<p>Michael McGuane, Corrovorrin Drive.</p>
+<p>7.30pm: Baby Bradley Timothy McDonagh. MM.</p>
+<p>Tess &amp; Frank White, Clare Rd.</p>
+<p>Michael &amp; Beenie Fitzpatrick, Clonroadmore.</p>
+<p>Fri 7.40am: Lily Lawson, London &amp; Glasgow.</p>
+<p>11am: Tommy Lorrigan, College Park.</p>
+<p>7.30pm: No Mass - Cantare Concert.</p>
+<p>Sat:11am: Susie Moroney, Dalcassian Park. 1st Anniv.</p>
+<p>Michael Quinn, Ivy Hill, Gort Rd. 1st Anniv.</p>
+<p>Vivian Thomas Lee, Gallows Hill, Fr. Tim Kennedy,</p>
+<p>Lee &amp; Kennedy Families.</p>
+<p>Colin Barton, Cahercalla Heights.</p>
+<p>6.30pm: Frances &amp; Michael McInerney, Parnell St.</p>
+<p>Gertrude &amp; Patrick Vaughan, The Market.</p>
+<p>James &amp; Lil Gleeson &amp; Colette O’Donovan,</p>
+<p>McNamara Park.</p>
+<p>Sun 20th 8am: Mass for the People.</p>
+<p>9.30am: Michael Bugler, Ballygireen,</p>
+<p>Newmarket-on-Fergus.</p>
+<p>11.30am: Kathleen Murphy, Rockmount. MM.</p>
+<p>Ita McCarthy, New Rd. 1st Anniv.</p>
+<p>Philomena Houlihan, Hermitage. 1st Anniv.</p>
+<p>Joe Callinan, Gallows Hill.</p>
+<p>Christine O’Sullivan, Shragh &amp; London.</p>
+<p>John Costin, Gallows Hill.</p>
+<p>Cuffe Family, Mayo.</p>
+<p>Maureen Martin, Woodstock View, Shanaway Rd.</p>
+<p>Cloughleigh</p>
+<p>Remembered in Masses this</p>
+<p>Week:</p>
+<p>Sun 11am: Patricia Begley</p>
+<p>(nee Molloy), Tralee &amp; Ennis. MM.</p>
+<p>Tue 9.30am: Book of Intentions.</p>
+<p>Newly Baptised</p>
+<p>We welcome into the Christian Community through the</p>
+<p>Sacrament of Baptism: Cathal Micheál McNamara.</p>
+<p>Ecumenical Carol Service</p>
+<p>We</p>
+<p>welcome</p>
+<p>President</p>
+<p>Catherine Connolly and her</p>
+<p>husband, Ennis Native, Brian</p>
+<p>McEnery</p>
+<p>to</p>
+<p>our</p>
+<p>annual</p>
+<p>Ecumenical Carol Service which</p>
+<p>takes place this Sunday Evening</p>
+<p>at 7pm in the Cathedral.</p>
+<p>We ask everybody to be seated in the Cathedral by</p>
+<p>6.45pm before the President arrives.</p>
+<p>Parking Restrictions</p>
+<p>Parking will be restricted in the upper deck of the</p>
+<p>Cathedral from 1pm on Sunday until after the Carol</p>
+<p>Service.</p>
+<p>——————————————————————————————————--</p>
+<p>Bambenelli Sunday</p>
+<p>This Sunday the third in the</p>
+<p>Advent Season is also known</p>
+<p>as Bambenelli Sunday when</p>
+<p>all parishioners and especially</p>
+<p>children, are invited to bring</p>
+<p>the Baby Jesus figure from</p>
+<p>their home crib to be blessed</p>
+<p>at all masses in the parish as a blessing to you and</p>
+<p>your family at Christmas.</p>
+<p>On returning home after the blessing, the blessed</p>
+<p>figurine should be ‘gift wrapped’, placed under the</p>
+<p>tree, or in another suitable location.</p>
+<p>On Christmas Day it should be the first gift to be</p>
+<p>opened, helping the children to make the connection</p>
+<p>between the gifts they receive on Christmas Day and</p>
+<p>the greatest gift that any of us can receive, Jesus.</p>
+<p>——————————————————————————————————-</p>
+<p>Diocesan Pastoral Council update</p>
+<p>The DPC made up on representatives from the</p>
+<p>pastoral areas met on Wednesday 9th December.</p>
+<p>The</p>
+<p>synodal</p>
+<p>pathway,</p>
+<p>ministry,</p>
+<p>safeguarding,</p>
+<p>catechesis, communications, pastoral planning, youth</p>
+<p>ministry, Migrants, Refugees, Justice and Peace were</p>
+<p>on the agenda and there was also discussion on the</p>
+<p>proposed amalgamation of dioceses. Next meeting is</p>
+<p>in February, 2027.</p>
+<p>——————————————————————————————————--</p>
+<p>Please note that due to the Penitential Rite on</p>
+<p>Monday and the Cantare Concert on Friday, there</p>
+<p>will be no evening Mass on Monday and Friday</p>
+<p>this week.</p>
+<p>Priest on Duty 13th December, 2026</p>
+<p>Contact Fr Tom Fitzpatrick Tel <a href="tel:+353656869098" style="color:#1d4ed8;font-weight:600;">065 6869098</a></p>
+<p>Cathedral Renovation Appeal</p>
+<p>In the past week Fr. Tom wishes to</p>
+<p>acknowledge donations of €200</p>
+<p>€100 &amp; €50.</p>
+<p>We thank the many people who</p>
+<p>have made once off contributions to</p>
+<p>this appeal.</p>
+<p>New Readers’ Rota &amp; St. Paul’s</p>
+<p>Sunday</p>
+<p>Missals</p>
+<p>available</p>
+<p>in</p>
+<p>Sacristy for collection.</p>
+<p>We have received copies of the</p>
+<p>Missal for 2027 and invite our</p>
+<p>Readers of the Word to collect their</p>
+<p>copy with their new roster for the</p>
+<p>coming year.</p>
+<p>A small number of copies are</p>
+<p>available for sale from the Parish</p>
+<p>Office at a cost of €8. An ideal</p>
+<p>Christmas Gift for housebound</p>
+<p>parishioners who watch or listen to</p>
+<p>mass.</p>
+<p>——————————————————————--</p>
+<p>Cathedral Clean Up</p>
+<p>A word of gratitude to all who</p>
+<p>responded and helped with the</p>
+<p>clean up of the Cathedral last</p>
+<p>Wednesday.</p>
+<p>——————————————————————-</p>
+<p>Advent Reconciliation Ceremony</p>
+<p>The Abbey Pastoral Area will hold</p>
+<p>its Advent Reconciliation Service</p>
+<p>with the opportunity for individual</p>
+<p>confession in the Cathedral on this</p>
+<p>Monday Night at 7.30pm.</p>
+<p>Twelve priests will be available for</p>
+<h3 class="b-head">confession</h3>
+<p>on</p>
+<p>the</p>
+<p>night.</p>
+<p>An excellent opportunity to prepare</p>
+<p>spiritually for Christmas.</p>
+<p>——————————————————————-</p>
+<p>St. Flannan’s Day</p>
+<p>Friday next 18th December is the</p>
+<p>Feast of St. Flannan, our Diocesan</p>
+<p>Patron.</p>
+<p>Bishop Fintan will celebrate Mass</p>
+<p>with the priests of the Diocese and</p>
+<p>students from St. Flannan’s College</p>
+<p>on Friday at 1pm in the College</p>
+<p>Chapel to celebrate the Feast Day.</p>
+<hr>
+<p class="page-label">Page 16</p>
+<h3 class="b-head">REST IN PEACE</h3>
+<p>Nora O’Loughlin, Old Gort Road,</p>
+<p>Patsy Gilligan, St. Senan’s Road,</p>
+<p>Damian O’Connell, Considine Road</p>
+<p>&amp; Ballyclough, Cork,</p>
+<p>Nellie Twomey, Macroom, Co. Cork,</p>
+<p>Mother of Dr. Edel Twomey, Cahercalla Road,</p>
+<p>Jim McNicholas, Roslevan.</p>
+<p>The St. Vincent de Paul Society will hold a</p>
+<p>Church Door Collection at all Masses in the par-</p>
+<p>ish on Sunday 13th December and the vigil</p>
+<p>masses on Saturday 12th.</p>
+<p>Your support is very much appreciated.</p>
+<p>———————————————————————————————</p>
+<p>St. Anthony’s Herald</p>
+<p>The Christmas Edition of St. Anthony’s Herald</p>
+<p>supporting</p>
+<p>the</p>
+<p>missionary</p>
+<p>work</p>
+<p>of</p>
+<p>the</p>
+<p>Franciscan Friars is available for sale in both the</p>
+<p>Friary and the Cathedral for €2.</p>
+<p>———————————————————————————————</p>
+<p>Priests’ Christmas Collection</p>
+<p>The Christmas Collection for the Priests of the</p>
+<p>Pastoral Area who serve the parish will be taken</p>
+<p>up at all Masses on Christmas Eve and Christ-</p>
+<p>mas Day. Your generosity is very much appreci-</p>
+<p>ated. Envelopes are now available in all church-</p>
+<p>es and in the Parish Office.</p>
+<p>Church Envelopes 2027</p>
+<p>In</p>
+<p>recent</p>
+<p>days</p>
+<p>thanks</p>
+<p>to</p>
+<p>our</p>
+<p>Parish</p>
+<p>Representatives the annual box of envelopes</p>
+<p>with the parish calendar for 2027 are being</p>
+<p>distributed.</p>
+<p>Our thanks to those Parish Reps who do this</p>
+<p>very important and valuable work for the parish.</p>
+<p>Our thanks also to those who use envelopes. No</p>
+<p>matter where you go to Mass, the envelope used</p>
+<p>makes its way back to the home parish.</p>
+<p>For any changes or updates, please contact the</p>
+<h3 class="b-head">Parish Office</h3>
+<p>These boxes enable the parish to make a claim</p>
+<p>to Revenue each year for tax rebates.</p>
+<p>—————————</p>
+<p>Parking in the Cathedral Grounds</p>
+<p>We are aware that church parking can be a</p>
+<p>challenge for our parishioners due to others</p>
+<p>using our grounds for unrelated church business</p>
+<p>and prolonged parking.</p>
+<p>We are monitoring the situation and will have</p>
+<p>further updates in the New Year.</p>
+<p>Thank you for your patience and understanding</p>
+<p>and please be respectful of the needs of others</p>
+<p>when parking.</p>
+<p>A HEARTFELT THANK YOU</p>
+<p>With deep gratitude, we acknowledge and thank all who have contributed to the recent</p>
+<p>upgrading of the Cathedral heating system and the paving, drainage and tarmac of the</p>
+<p>Grounds. The work has been a true labour of love carried out with skill, patience and</p>
+<p>generosity.</p>
+<p>We are especially grateful to M. Fitzgibbon &amp; Co., our contractors and their sub-contractors, to</p>
+<p>Michael &amp; Susan, Martin and Darragh and all their team.</p>
+<p>To Paddy Coleman, Richie Robinson and Elaine Casey of Coleman &amp; Co., David McLoughlin,</p>
+<p>Quantity Surveyor, Moloney Fox Electrical &amp; Gas and all their colleagues whose expertise and</p>
+<p>hard work have brought these improvements to completion.</p>
+<p>We thank our good neighbours in Holy Family School and the Old Ground Hotel for making</p>
+<p>parking available to clergy and parish staff.</p>
+<p>We acknowledge the patience and understanding of parishioners and visitors over the last five</p>
+<p>months during the disruption.</p>
+<p>Final figures are not yet available for this project, but it will cost over €800,000 to complete the</p>
+<p>work. We thank the many people who have made and continue to make contributions to the</p>
+<p>appeal.</p>
+<p>We are very grateful to Benefact Trust, a UK based charity who gave us a grant of £83,000</p>
+<p>sterling for the work.</p>
+<p>May the improved heating, pathway, drainage and grounds serve not only the practical needs</p>
+<p>of our Cathedral but also the spiritual life of all who come here to pray, worship and gather.</p>
+<p>With sincere thanks and appreciation</p>
+<p>Tom Ryan, PP,</p>
+<p>—————————————————————————————————————————————————————————————————————————</p>
+<p>Holy Family Schools’ Charity Evening</p>
+<p>Holy Family Schools are delighted to announce a Charity Evening with a screening of</p>
+<p>the internationally acclaimed film ‘People, Places and Things’ with Ennis Native and</p>
+<p>actress Denise Gough on Friday 8th January in Glór.</p>
+<p>Tickets €30 which will include the screening, post show Q&amp;A with Denise and a post</p>
+<p>show Wine and Canapé reception in the Old Ground Hotel.</p>
+<p>The perfect Christmas present and helping a good cause. Book tickets at glor.ie</p>
+<p>Masses for Christmas in Ennis Parish</p>
+<p>Christmas Eve Christmas Day</p>
+<p>4.30pm Cathedral 7.45am Poor Clares</p>
+<p>5pm</p>
+<p>St. Joseph’s 8am Cathedral</p>
+<p>5.30pm</p>
+<p>Cloughleigh</p>
+<p>8.45am Ennis Hospital</p>
+<p>6.30pm Cathedral</p>
+<p>9.30am Cathedral</p>
+<p>7pm St. Joseph’s</p>
+<p>10am St. Joseph’s</p>
+<p>8pm Friary</p>
+<p>10.30am Friary</p>
+<p>8.30pm Cloughleigh</p>
+<p>11am</p>
+<p>Cloughleigh</p>
+<p>9pm</p>
+<p>Cathedral</p>
+<p>11.30am Cathedral</p>
+<p>11.45am St. Joseph’s</p>
+<hr>
+<p class="page-label">Page 17</p>
+<p>Today’s Scripture Readings</p>
+<p>Entrance Antiphon</p>
+<p>Rejoice in the Lord always;</p>
+<p>again I say, rejoice</p>
+<p>Indeed, the Lord is near.</p>
+<p>PENITENTIAL RITE</p>
+<p>P. Have mercy on us, O Lord</p>
+<p>C. For we have sinned against you.</p>
+<p>P. Show us, O Lord, your mercy.</p>
+<p>C. And grant us your salvation.</p>
+<p>P. May almighty God have mercy on us,</p>
+<p>forgive us our sins, and bring us to</p>
+<p>everlasting life.</p>
+<p>A reading from the prophet Isaiah</p>
+<p>Is 61:1-2.10-11</p>
+<p>The spirit of the Lord</p>
+<p>has been given to me,</p>
+<p>for the Lord has anointed me.</p>
+<p>He has sent me to bring good news</p>
+<p>to the poor,</p>
+<p>to bind up hearts that are broken;</p>
+<p>to proclaim liberty to captives,</p>
+<p>freedom to those in prison;</p>
+<p>to proclaim a year of favour from the Lord.</p>
+<p>‘I exult for joy in the Lord,</p>
+<p>my soul rejoices in my God,</p>
+<p>for he has clothed me</p>
+<p>in the garments of salvation,</p>
+<p>he has wrapped me</p>
+<p>in the cloak of integrity,</p>
+<p>like a bridegroom wearing his wreath,</p>
+<p>like a bride adorned in her jewels.’</p>
+<p>‘For as the earth makes fresh things grow,</p>
+<p>as a garden makes seeds spring up,</p>
+<p>so will the Lord make both integrity and</p>
+<p>praise spring up in the sight of nations.’</p>
+<p>The word of the Lord</p>
+<p>Responsorial Psalm</p>
+<p>My soul rejoices in my God.</p>
+<p>My soul glorifies the Lord,</p>
+<p>my spirit rejoices in God, my Saviour.</p>
+<p>He looks on his servant</p>
+<p>in her nothingness;</p>
+<p>henceforth all ages will call me blessed.</p>
+<p>R</p>
+<p>The Almighty works marvels for me.</p>
+<p>Holy his name!</p>
+<p>His mercy is from age to age,</p>
+<p>on those who fear him.</p>
+<p>R</p>
+<p>a voice that cries in the</p>
+<p>wilderness:</p>
+<p>Make a straight way for the Lord.&#x27;</p>
+<p>Now these men had been sent by the</p>
+<p>Pharisees, and they put this further ques-</p>
+<p>tion to him,&#x27;Why are you baptising if you</p>
+<p>are not the Christ, and not Elijah, and not</p>
+<p>the prophet?&#x27; John replied, &#x27;I baptise with</p>
+<p>water; but there stands among you - un-</p>
+<p>known to you - the one who is coming</p>
+<p>after me; and I am not fit to undo his san-</p>
+<p>dal-strap.&#x27; This happened at Bethany, on</p>
+<p>the far side of the Jordan, where John</p>
+<p>was baptising.</p>
+<p>The Gospel of the Lord</p>
+<p>PROFESSION OF FAITH</p>
+<p>I believe in one God,</p>
+<p>the Father almighty,</p>
+<p>maker of heaven and earth, of all things</p>
+<p>visible and invisible.</p>
+<p>I believe in one Lord Jesus Christ,</p>
+<p>the Only Begotten Son of God,</p>
+<p>born of the Father before all ages.</p>
+<p>God from God, Light from Light,</p>
+<p>true God from true God, begotten, not</p>
+<p>made, consubstantial with the Father;</p>
+<p>through him all things were made.</p>
+<p>For us men and for our salvation</p>
+<p>he came down from heaven, and by the</p>
+<p>Holy Spirit was incarnate of the Virgin</p>
+<p>Mary, and became man. For our sake he</p>
+<p>was crucified under Pontius Pilate, he</p>
+<p>suffered death and was buried, and rose</p>
+<p>again on the third day In accordance with</p>
+<p>the Scriptures. He ascended into heav-</p>
+<p>en and is seated at the right hand of the</p>
+<p>Father. He will come again in glory to</p>
+<p>judge the living and the dead and his</p>
+<p>kingdom will have no end.</p>
+<p>I believe in the Holy Spirit, the Lord, the</p>
+<p>giver of life, who proceeds from the Fa-</p>
+<p>ther and the Son, who with the Father</p>
+<p>and the Son is adored and glorified, who</p>
+<p>has spoken through the prophets.</p>
+<p>I believe in one, holy, catholic and apos-</p>
+<p>tolic Church. I confess one Baptism for</p>
+<p>the forgiveness of sins and I look forward</p>
+<p>to the resurrection of the dead and the</p>
+<p>life of the world to come. Amen</p>
+<p>Communion Antiphon</p>
+<p>Say to the faint of heart:</p>
+<p>Be strong and do not fear.</p>
+<p>Behold, our God will come,</p>
+<p>And he will save us.</p>
+<p>He fills the starving with good things,</p>
+<p>sends the rich away empty.</p>
+<p>He protects Israel, his servant,</p>
+<p>remembering his mercy. R</p>
+<p>A reading from the first letter of St.</p>
+<p>Paul to the Thessalonians.</p>
+<p>1Th 5:16-24</p>
+<p>Be happy at all times; pray constantly;</p>
+<p>and for all things give thanks to God,</p>
+<p>because this is what God expects you to</p>
+<p>do in Christ Jesus.</p>
+<p>Never try to suppress the Spirit or</p>
+<p>treat the gift of prophecy with contempt;</p>
+<p>think before you do anything - hold on to</p>
+<p>what is good and avoid every form of</p>
+<p>evil.</p>
+<p>May the God of peace make you</p>
+<p>perfect and holy; and may you all be</p>
+<p>kept safe and blameless, spirit, soul and</p>
+<p>body, for the coming of our Lord Jesus</p>
+<p>Christ. God has called you and he will</p>
+<p>not fail you.</p>
+<p>The word of the Lord</p>
+<p>Gospel Acclamation</p>
+<p>Alleluia, alleluia!</p>
+<p>The spirit of the Lord</p>
+<p>has been given to me.</p>
+<p>He has sent me to bring good news</p>
+<p>to the poor.</p>
+<p>Alleluia!</p>
+<p>A reading from the holy Gospel</p>
+<p>according to John. Jn 1:6-8.19-28</p>
+<p>A man came, sent by God.</p>
+<p>His name was John.</p>
+<p>He came as a witness,</p>
+<p>as a witness to speak for the light,</p>
+<p>so that everyone might believe through</p>
+<p>him.</p>
+<p>He was not the light,</p>
+<p>only a witness to speak for the light.</p>
+<p>This is how John appeared as a</p>
+<p>witness. When the Jews sent priests and</p>
+<p>Levites from Jerusalem to ask him,&#x27;Who</p>
+<p>are you?&#x27; he not only declared, but he</p>
+<p>declared quite openly, &#x27;I am not the</p>
+<p>Christ.&#x27; &#x27;Well then,&#x27; they asked, &#x27;are you</p>
+<p>Elijah?&#x27; &#x27;I am not,&#x27; he said. &#x27;Are you the</p>
+<p>Prophet?&#x27; He answered, So they</p>
+<p>said to him,&#x27;Who are you? We must take</p>
+<p>back an answer to those who sent us.</p>
+<p>What have you to say about yourself?&#x27;</p>
+<p>So</p>
+<p>John</p>
+<p>said,</p>
+<p>&#x27;I</p>
+<p>am,</p>
+<p>as</p>
+<p>Isaiah</p>
+<p>prophesied:</p>
+<hr></div>
+    <p class="note-box">Made automatically from the newsletter PDF. Irish (Gaeilge) and English preserved as printed. Check mass times and names against the original PDF.</p>
+  </div>
+  <script>
+    (function () {
+      try {
+        if (new URLSearchParams(window.location.search).get('embed') === '1') {
+          document.body.classList.add('embed-mode');
+        }
+      } catch (e) {}
+    })();
+    (function () {
+      var KEY = 'ph_ocr_scale';
+      var percents = [75, 85, 100, 115, 130, 150, 175, 200];
+      var root = document.getElementById('ocr-text');
+      var label = document.getElementById('ocr-zoom-pct');
+      if (!root) return;
+      function apply(pct) {
+        root.style.setProperty('--ocr-scale', String(pct / 100));
+        if (label) label.textContent = pct + '%';
+        try { localStorage.setItem(KEY, String(pct)); } catch (e) {}
+      }
+      var saved = 100;
+      try {
+        var raw = localStorage.getItem(KEY);
+        if (raw) {
+          var n = parseFloat(raw);
+          if (n > 0 && n < 3) saved = Math.round(n * 100);
+          else if (n >= 50 && n <= 250) saved = Math.round(n);
+        }
+      } catch (e) {}
+      if (percents.indexOf(saved) < 0) {
+        saved = percents.reduce(function (best, p) {
+          return Math.abs(p - saved) < Math.abs(best - saved) ? p : best;
+        }, 100);
+      }
+      apply(saved);
+      document.querySelectorAll('[data-ocr-zoom]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var dir = parseInt(btn.getAttribute('data-ocr-zoom'), 10) || 0;
+          var idx = percents.indexOf(saved);
+          if (idx < 0) idx = percents.indexOf(100);
+          idx = Math.max(0, Math.min(percents.length - 1, idx + dir));
+          saved = percents[idx];
+          apply(saved);
+        });
+      });
+    })();
+    (function () {
+      const ocrRoot = document.getElementById('ocr-text');
+      const ocrSearch = document.getElementById('ocr-search');
+      const clearSearch = document.getElementById('clear-search');
+      const matchCount = document.getElementById('ocr-match-count');
+      const prevMatchBtn = document.getElementById('ocr-prev');
+      const nextMatchBtn = document.getElementById('ocr-next');
+      if (!ocrRoot || !ocrSearch) return;
+      const originalHtml = ocrRoot.innerHTML;
+      let ocrMatches = [];
+      let currentMatchIndex = -1;
+      function escapeRegExp(text) {
+        return text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      }
+      function scrollToMatch(idx) {
+        if (!ocrMatches.length || idx < 0 || idx >= ocrMatches.length) return;
+        ocrMatches.forEach((mark) => mark.classList.remove('search-active'));
+        ocrMatches[idx].classList.add('search-active');
+        ocrMatches[idx].scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+      function updateMatchUi() {
+        const total = ocrMatches.length;
+        if (!total) {
+          matchCount.textContent = '0 matches';
+          prevMatchBtn.disabled = true;
+          nextMatchBtn.disabled = true;
+          return;
+        }
+        matchCount.textContent = `${currentMatchIndex + 1} of ${total} matches`;
+        prevMatchBtn.disabled = false;
+        nextMatchBtn.disabled = false;
+      }
+      function applySearch(query) {
+        ocrRoot.innerHTML = originalHtml;
+        ocrMatches = [];
+        currentMatchIndex = -1;
+        if (!query) {
+          clearSearch.hidden = true;
+          updateMatchUi();
+          return;
+        }
+        clearSearch.hidden = false;
+        const regex = new RegExp(escapeRegExp(query), 'gi');
+        const walker = document.createTreeWalker(ocrRoot, NodeFilter.SHOW_TEXT, null);
+        const nodes = [];
+        while (walker.nextNode()) {
+          const node = walker.currentNode;
+          if (node.parentElement && node.parentElement.tagName !== 'MARK' && node.nodeValue.trim()) nodes.push(node);
+        }
+        nodes.forEach((node) => {
+          const text = node.nodeValue;
+          regex.lastIndex = 0;
+          if (!regex.test(text)) return;
+          regex.lastIndex = 0;
+          const fragment = document.createDocumentFragment();
+          let lastIndex = 0;
+          let match;
+          while ((match = regex.exec(text)) !== null) {
+            if (match.index > lastIndex) fragment.appendChild(document.createTextNode(text.slice(lastIndex, match.index)));
+            const mark = document.createElement('mark');
+            mark.textContent = match[0];
+            fragment.appendChild(mark);
+            ocrMatches.push(mark);
+            lastIndex = match.index + match[0].length;
+          }
+          if (lastIndex < text.length) fragment.appendChild(document.createTextNode(text.slice(lastIndex)));
+          node.parentNode.replaceChild(fragment, node);
+        });
+        ocrRoot.querySelectorAll('details.parish-block').forEach((details) => {
+          details.open = Boolean(details.querySelector('mark'));
+        });
+        if (ocrMatches.length) {
+          currentMatchIndex = 0;
+          scrollToMatch(currentMatchIndex);
+        }
+        updateMatchUi();
+      }
+      ocrSearch.addEventListener('input', (e) => applySearch(e.target.value.trim()));
+      clearSearch.addEventListener('click', () => { ocrSearch.value = ''; applySearch(''); ocrSearch.focus(); });
+      prevMatchBtn.addEventListener('click', () => {
+        if (!ocrMatches.length) return;
+        currentMatchIndex = (currentMatchIndex - 1 + ocrMatches.length) % ocrMatches.length;
+        updateMatchUi();
+        scrollToMatch(currentMatchIndex);
+      });
+      nextMatchBtn.addEventListener('click', () => {
+        if (!ocrMatches.length) return;
+        currentMatchIndex = (currentMatchIndex + 1) % ocrMatches.length;
+        updateMatchUi();
+        scrollToMatch(currentMatchIndex);
+      });
+      ocrSearch.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' && ocrMatches.length) {
+          e.preventDefault();
+          currentMatchIndex = (currentMatchIndex + 1) % ocrMatches.length;
+          updateMatchUi();
+          scrollToMatch(currentMatchIndex);
+        }
+      });
+    })();
+    
+    (function () {
+      function syncOcrSearchSticky() {
+        var chrome = document.querySelector('.ocr-sticky-chrome');
+        var input = document.getElementById('ocr-search');
+        if (!chrome || !input) return;
+        var active = Boolean((input.value || '').trim());
+        chrome.classList.toggle('is-searching', active);
+        document.documentElement.classList.toggle('is-ocr-searching', active);
+      }
+      document.addEventListener('input', function (event) {
+        if (event.target && event.target.id === 'ocr-search') syncOcrSearchSticky();
+      }, true);
+      document.addEventListener('click', function (event) {
+        if (event.target && event.target.id === 'clear-search') {
+          window.setTimeout(syncOcrSearchSticky, 0);
+        }
+      }, true);
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', syncOcrSearchSticky);
+      } else {
+        syncOcrSearchSticky();
+      }
+    })();
+    
+    
+    (function () {
+      function boot() {
+        var btn = document.getElementById('scroll-top-btn');
+        if (!btn) {
+          if (!document.body) return;
+          btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'scroll-top-btn';
+          btn.id = 'scroll-top-btn';
+          btn.setAttribute('aria-label', 'Back to top');
+          btn.textContent = '↑';
+          document.body.appendChild(btn);
+        }
+        function innerBoxes() {
+          return Array.prototype.slice.call(
+            document.querySelectorAll('.pdf-inpage-pages, #ocr-panel')
+          );
+        }
+        function maxInnerScroll() {
+          return innerBoxes().reduce(function (max, el) {
+            return Math.max(max, el.scrollTop || 0);
+          }, 0);
+        }
+        function shown() {
+          var y = window.scrollY || document.documentElement.scrollTop || 0;
+          btn.classList.toggle('is-visible', y > 80 || maxInnerScroll() > 16);
+        }
+        function shownSoon() {
+          shown();
+          if (window.requestAnimationFrame) window.requestAnimationFrame(shown);
+          else window.setTimeout(shown, 16);
+        }
+        function bindBox(el) {
+          if (!el || el.getAttribute('data-pp-scroll-top') === '1') return;
+          el.setAttribute('data-pp-scroll-top', '1');
+          el.addEventListener('scroll', shownSoon, { passive: true });
+        }
+        function bindBoxes() {
+          innerBoxes().forEach(bindBox);
+          shown();
+        }
+        window.parishPressBindScrollTopBoxes = bindBoxes;
+        if (btn.getAttribute('data-pp-bound') !== 'inner-2') {
+          btn.setAttribute('data-pp-bound', 'inner-2');
+          var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          window.addEventListener('scroll', shownSoon, { passive: true });
+          document.addEventListener('scroll', shownSoon, { capture: true, passive: true });
+          document.addEventListener('wheel', shownSoon, { capture: true, passive: true });
+          document.addEventListener('touchmove', shownSoon, { capture: true, passive: true });
+          if (window.MutationObserver && document.body) {
+            new MutationObserver(bindBoxes).observe(document.body, { childList: true, subtree: true });
+          }
+          btn.addEventListener('click', function () {
+            var behavior = reduce ? 'auto' : 'smooth';
+            window.scrollTo({ top: 0, behavior: behavior });
+            innerBoxes().forEach(function (el) {
+              el.scrollTop = 0;
+              if (el.scrollTo) el.scrollTo({ top: 0, behavior: behavior });
+            });
+            window.setTimeout(shown, reduce ? 0 : 400);
+          });
+        }
+        bindBoxes();
+      }
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', boot);
+      } else {
+        boot();
+      }
+    })();
+    
+  </script>
+  <button type="button" class="scroll-top-btn" id="scroll-top-btn" aria-label="Back to top">↑</button>
+</body>
+</html>

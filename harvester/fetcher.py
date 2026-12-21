@@ -392,6 +392,9 @@ def calculate_url(entry: ParishEntry, target: date) -> str:
 # Download helpers
 # ---------------------------------------------------------------------------
 
+HARD_MAX_BULLETIN_PAGES = 100
+
+
 def recipe_max_bulletin_pages(recipe_meta: dict | None) -> int:
     """Return the page-count ceiling for a parish recipe.
 
@@ -409,8 +412,11 @@ def recipe_max_bulletin_pages(recipe_meta: dict | None) -> int:
         return default
     if value < 1:
         return default
-    # Hard ceiling so a typo cannot accept a full parish magazine.
-    return min(value, 50)
+    # Hard ceiling so a typo cannot accept a full parish magazine or a whole
+    # diocese. 100 (was 50): Portlaoise's Christmas-week 20/12/2026 weekly
+    # was 80 pages (its normal one is about 24-27), so 50 could never accept
+    # it. The default stays 4; only a recipe that names its own limit gets more.
+    return min(value, HARD_MAX_BULLETIN_PAGES)
 
 
 def _is_real_pdf(

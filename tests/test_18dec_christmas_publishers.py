@@ -9,7 +9,9 @@ from scripts import enrich_site as es, listing_completeness as audit
 
 NOW = date(2026, 12, 18)
 KEYS = {"limerick": ("stjohnscathedral", "ourladyoftherosary"), "tuam": ("westportaughaval", "glenamaddywilliamstown"), "elphin": ("roscommon",)}
-REGISTER = json.loads((Path(__file__).parents[1] / "parishes/parish_status.json").read_text())["parishes"]
+# The reviewed lines are pinned to the 13/12/2026 issue, so the test uses the register rows of that week
+# (frozen), not the live register, which the Sunday harvest rewrites every week.
+REGISTER = json.loads((Path(__file__).parent / "fixtures/register_2026_12_13.json").read_text())["parishes"]
 
 
 def test_verified_sources_render_in_reader_draft_and_copy(tmp_path):
