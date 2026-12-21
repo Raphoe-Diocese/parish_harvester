@@ -1,10 +1,10 @@
-# Run tests — run 50794940073
+# Run tests — run 50795756102
 
-- Title: DRAFT: stop 7 tests depending on live weekly files (red since the 20/12 harvest)
-- Event: pull_request · branch claude/fix-old-failing-tests · commit 858ee30e
-- Started: 2026-12-21T11:54:43Z · updated: 2026-12-21T12:00:31Z
+- Title: DRAFT: show Dundrum's Cantor, Folk Group and Choir labels with each Mass (#809), rebuilt on current main
+- Event: pull_request · branch claude/dundrum-roles-809-v2 · commit ac6f4049
+- Started: 2026-12-21T11:59:54Z · updated: 2026-12-21T12:04:20Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50794940073
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50795756102
 
 ## Jobs
 
@@ -13,4 +13,4 @@
 ## Warnings and errors (0)
 
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50794940073) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50795756102) for details.
