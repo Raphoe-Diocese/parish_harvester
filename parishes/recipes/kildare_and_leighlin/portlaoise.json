@@ -12,7 +12,7 @@
   "recorded_date": "2026-11-10",
   "timeout_ms": 45000,
   "total_timeout_s": 120,
-  "max_bulletin_pages": 28,
+  "max_bulletin_pages": 90,
   "steps": [
     {
       "action": "goto",
@@ -22,7 +22,8 @@
   "operator_notes": [
     "03/10/2026: /current-newsletter/ redirects to the current dated PDF. Do not pin the dated file.",
     "29/10/2026: redirect was a 24-page file. Harvest failed Too many pages (max 4). Keep max_bulletin_pages 28.",
-    "10/11/2026: /newsletters/ lists Nov-8th-online.pdf. GET 200 application/pdf 10535417 bytes. Filename date 08/11/2026. Do not pin the dated filename."
+    "10/11/2026: /newsletters/ lists Nov-8th-online.pdf. GET 200 application/pdf 10535417 bytes. Filename date 08/11/2026. Do not pin the dated filename.",
+    "21/12/2026: 20/12 harvest failed Too many pages 80 (max 28). Christmas-week weekly; normal is 24-27 pages. max_bulletin_pages 90 (hard ceiling 100). Check the file if it is ever far bigger."
   ],
   "do_not": [
     "Do not pin a dated filename.",
