@@ -1,10 +1,10 @@
-# Run tests — run 50859141637
+# Run tests — run 50877452220
 
-- Title: DRAFT: stop "send your notices in" lines being read as the bulletin date (Leighlin, 20/12)
-- Event: pull_request · branch claude/fix-date-ahead-leighlin-inver · commit 0b55a3ad
-- Started: 2026-12-21T17:33:44Z · updated: 2026-12-21T17:38:22Z
+- Title: Merge pull request #840 from Raphoe-Diocese/claude/fix-date-ahead-lei…
+- Event: push · branch main · commit 87edf11c
+- Started: 2026-12-21T19:10:54Z · updated: 2026-12-21T19:15:45Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50859141637
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50877452220
 
 ## Jobs
 
@@ -13,4 +13,4 @@
 ## Warnings and errors (0)
 
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50859141637) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50877452220) for details.
