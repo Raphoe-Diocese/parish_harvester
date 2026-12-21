@@ -2,6 +2,7 @@
 import hashlib
 import importlib.util
 import json
+import shutil
 import sys
 from datetime import date
 from pathlib import Path
@@ -145,18 +146,33 @@ def test_new_or_changed_christmas_reviews_have_source_evidence(tmp_path):
     # The strict validator ran against the matching archives listed in the receipt.
     # Require the full check again for every changed row, even held notes
     # and inactive parishes which are deliberately outside the public gate.
+    #
+    # These rows were reviewed on the 06/12 and 13/12 issues.  The live docs/parishes/ files are replaced by
+    # every Sunday harvest (a PDF can even be dropped), so each row is checked against the frozen text/PDF of
+    # that week (tests/fixtures/issue_2026_12_13, taken before the 20/12 harvest; emails redacted, PDFs keep
+    # only their page text) and the date of that harvest.  Committed "-issue-" evidence files of kept rows are
+    # permanent, so those still come from docs/.
     archive = json.loads((ROOT / "tests/fixtures/christmas_review_receipts.json").read_text())
-    target = date.fromisoformat(json.loads((ROOT / "parishes/parish_status.json").read_text())["target_date"])
+    target = date(2026, 12, 13)
+    frozen = ROOT / "tests/fixtures/issue_2026_12_13/parishes"
     for path in sorted((ROOT / "parishes/christmas_2026").glob("*.json")):
         data = json.loads(path.read_text(encoding="utf-8"))
-        data["parishes"] = {
-            key: row for key, row in data["parishes"].items()
-            if archive["rows"].get(f"{path.stem}/{key}") != _review_digest(row)
-        }
-        if data["parishes"]:
+        for key, row in data["parishes"].items():
+            if archive["rows"].get(f"{path.stem}/{key}") == _review_digest(row):
+                continue
+            site = tmp_path / f"{path.stem}-{key}" / "site"
+            folder = site / "parishes" / path.stem
+            folder.mkdir(parents=True)
+            for src in (frozen / path.stem).glob(f"{key}.*"):
+                shutil.copy(src, folder / src.name)
+            for src in (frozen / path.stem).glob(f"{key}-ocr.html"):
+                shutil.copy(src, folder / src.name)
+            for src in (ROOT / "docs/parishes" / path.stem).glob(f"{key}-issue-*"):
+                shutil.copy(src, folder / src.name)
+            assert (folder / f"{key}-ocr.html").is_file(), (path.stem, key, "no frozen 13/12 text")
             changed = tmp_path / path.name
-            changed.write_text(json.dumps(data), encoding="utf-8")
-            errors, _ = cc.check_file(changed, ROOT / "docs", target)
+            changed.write_text(json.dumps({**data, "parishes": {key: row}}), encoding="utf-8")
+            errors, _ = cc.check_file(changed, site, target)
             assert not errors, errors
 
 
