@@ -55,9 +55,18 @@ def join(folder_map: dict, dirs: list[dict], previous: dict | None = None) -> di
             pid = ids.get(f"{dname}/{pname}") or (old_parishes.get(key) or {}).get("folder_id") or ""
             if pid:
                 row["parishes"][key] = {"name": pname, "folder_id": pid}
+        # A parish with no newsletter this week keeps its address: its older issues are still in Drive.
+        # (Until 21/12/2026 it was dropped, and 181 parishes lost their archive link.)
+        for key, known in old_parishes.items():
+            if key not in row["parishes"] and (known or {}).get("folder_id"):
+                row["parishes"][key] = known
+        row["parishes"] = dict(sorted(row["parishes"].items()))
         if row["folder_id"]:
             out[slug] = row
-    return out
+    for slug, old in previous.items():  # a diocese with nothing this week
+        if slug not in out and (old or {}).get("folder_id"):
+            out[slug] = old
+    return dict(sorted(out.items()))
 
 
 def opens_without_sign_in(folder_id: str, name: str = "", timeout: float = 20.0) -> bool:
