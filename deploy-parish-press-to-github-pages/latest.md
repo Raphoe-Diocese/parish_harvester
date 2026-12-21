@@ -1,10 +1,10 @@
-# Deploy Parish Press to GitHub Pages — run 50917239485
+# Deploy Parish Press to GitHub Pages — run 50926147024
 
-- Title: Merge pull request #843 from Raphoe-Diocese/claude/christmas-five-par…
-- Event: push · branch main · commit 03dc54be
-- Started: 2026-12-21T22:42:49Z · updated: 2026-12-21T22:48:29Z
+- Title: Merge pull request #844 from Raphoe-Diocese/claude/keep-checked-chris…
+- Event: push · branch main · commit 5a409b82
+- Started: 2026-12-21T23:33:03Z · updated: 2026-12-21T23:38:39Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50917239485
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50926147024
 
 ## Jobs
 
@@ -15,4 +15,4 @@
 
 - warning: 1
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50917239485) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50926147024) for details.
