@@ -206,6 +206,10 @@ def publisher_schedules(today, year, config=None):
                 valid = bool(exact_bulletin(u) and (mode == "bulletin" or row.get("pdf_excerpt")))
             else:
                 valid = False
+            note = row.get("note")
+            if note is not None and not (isinstance(note, str) and review_text(note)
+                                         and review_text(note) in review_text(row["excerpt"])):
+                valid = False  # A role label must be printed in the quoted evidence.
             fragment = row.get("superseded_ocr_fragment")
             if fragment is not None:
                 valid = (valid and mirrored and bool(review_text(fragment))
