@@ -57,7 +57,8 @@ def test_every_archived_file_exists_and_matches_its_pinned_hash():
 
 
 def test_archive_url_is_pinned_for_schedule_services_and_confessions():
-    assert len({r["key"] for r in cps.publisher_schedules(NOW, 2026)} & {r["key"] for r in ALL}) == len(ALL)
+    latest = max(date.fromisoformat(r["checked_on"]) for r in ALL)  # an entry only counts from the day it was checked
+    assert len({r["key"] for r in cps.publisher_schedules(latest, 2026)} & {r["key"] for r in ALL}) == len(ALL)
     for r in ALL:
         base = "https://www.parishpress.ie" + cps.archive_path(r["folder"], r["key"], r["bulletin_date"], 2026)
         assert r["schedule_url"] == base

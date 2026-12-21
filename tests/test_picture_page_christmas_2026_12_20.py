@@ -2,8 +2,8 @@
 
 Tullamore (Meath): the Christmas timetable is a picture on the 20/12/2026 bulletin. Two readers read it
 separately and agreed on every line; it was then checked by eye on a 170 dpi render of the parish's own page.
-Left out on purpose: the Monday 21 "Reconciliation Day" note (no confession time printed), the Penitential
-Service at 12 noon on 24 Dec (not a confession time), St Stephen's Day and 27 Dec (not Christmas Eve or Day).
+The 24 Dec morning Masses and the 12 noon Penitential Service were added on 21 Dec, as other parishes show them.
+Left out on purpose: the Monday 21 "Reconciliation Day" note (no confession time printed), St Stephen's Day and 27 Dec (not Christmas Eve or Day).
 """
 from datetime import date
 import html
@@ -25,6 +25,8 @@ ISSUE = "2026-12-20"
 KEYS = ("tullamore",)
 EXPECTED = {
     "tullamore": {
+        ("eve", "", "07:45"),
+        ("eve", "", "10:00"),
         ("eve", "", "17:00"),
         ("eve", "", "19:00"),
         ("eve", "", "21:00"),
@@ -38,7 +40,7 @@ EXPECTED = {
     },
 }
 EXPECTED_CONFESSIONS = {
-    "tullamore": {("2026-12-24", None, ("14:00", "16:00"))},
+    "tullamore": {("2026-12-24", None, ("12:00",)), ("2026-12-24", None, ("14:00", "16:00"))},
 }
 REVIEWS = {r["key"]: r for r in json.loads(CONFIG.read_text(encoding="utf-8")) if r["key"] in KEYS}
 
@@ -136,8 +138,8 @@ def test_added_times_render_once_in_reader_draft_and_copy(tmp_path):
             line = _line(row)
             assert line in reader, (key, line)
             twins = sum(_line(s) == line for s in review["services"])
-            # a venue-less "Mass, 11.30am" is also the tail of "Durrow: Mass, 11.30am": do not count that one
-            whole = re.compile(r"(?<!Durrow: )(?<!Hospital: )" + re.escape(line)) if not row.get("venue") else re.compile(re.escape(line))
+            # a venue-less "Mass, 11.30am" is also the tail of "Durrow: Mass, 11.30am" or "Morning Mass, 10am": do not count those
+            whole = re.compile(r"(?<!Durrow: )(?<!Hospital: )(?<!Morning )" + re.escape(line)) if not row.get("venue") else re.compile(re.escape(line))
             assert len(whole.findall(visible)) == twins and len(whole.findall(shared)) == twins, (key, line)
 
 
