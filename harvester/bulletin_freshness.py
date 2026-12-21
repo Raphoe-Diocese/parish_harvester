@@ -412,6 +412,14 @@ _BULLETIN_HEADING_RE = re.compile(
 # "RAPHOE PARISH NEWSLETTER" on the next line). Long body/memorial lines
 # stay out even when they sit next to the heading.
 _ADJACENT_DATE_LINE_OFFSETS = (-1, 1, -2, 2)
+# A notice ABOUT other newsletters is not this paper's heading. Leighlin
+# 20/12/2026: "All Notices including Anniversaries for the newsletter dated
+# 27th Dec and 3rd Jan 2027 must be into the Parish Office by ..." put 03/01/2027
+# in the heading list and the 20 December paper was rejected as date-ahead.
+_NOTICE_ABOUT_OTHER_ISSUE_RE = re.compile(
+    r"(?i)\bfor\s+(?:the\s+|our\s+)?(?:next\s+|following\s+|coming\s+)?"
+    r"(?:parish\s+)?(?:newsletter|bulletin)s?\b"
+)
 _MAX_ADJACENT_DATE_LINE_CHARS = 80
 _MAX_ADJACENT_DATE_LINE_WORDS = 12
 _ADJACENT_BODY_PARAGRAPH_RE = re.compile(
@@ -571,7 +579,7 @@ def heading_dates_in_text(text: str) -> list[date]:
 
     lines = _nonempty_text_lines(text)
     for index, line in enumerate(lines):
-        if _BULLETIN_HEADING_RE.search(line):
+        if _BULLETIN_HEADING_RE.search(line) and not _NOTICE_ABOUT_OTHER_ISSUE_RE.search(line):
             add(extract_date_from_string(line) or _irish_month_date_from_line(line))
             for offset in _ADJACENT_DATE_LINE_OFFSETS:
                 neighbour_index = index + offset
