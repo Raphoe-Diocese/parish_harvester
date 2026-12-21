@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-20T20:36:21.082909+00:00",
+  "generated_at": "2026-12-21T02:37:42.149769+00:00",
   "target_date": "2026-12-20",
   "total_unresolved_leads": 801,
   "window_start": 0,
@@ -956,8 +956,8 @@
       "status_hint": "found_website",
       "source_type": "website",
       "verdict": "not_verified",
-      "reason": "unreachable_or_too_large",
-      "fetch_error": "ssl"
+      "reason": "no_current_dated_file_with_valid_bytes",
+      "candidate_links": 0
     },
     {
       "parish": "shinrone",
@@ -3863,16 +3863,10 @@
       "seed": "https://carrigtwohillparish.ie/wp-content/uploads/2025/12/22nd-December-4th-Sunday-Advent.pdf",
       "status_hint": "stale_rejected",
       "source_type": "website",
-      "verdict": "candidate_verified_masthead",
-      "reason": "PDF masthead and link match target Sunday; parish identity still needs harvest check",
+      "verdict": "not_verified",
+      "reason": "no_current_dated_file_with_valid_bytes",
       "fallback_website": "https://carrigtwohillparish.ie/",
-      "found_by": "scanner",
-      "found_on": "https://carrigtwohillparish.ie/",
-      "document_url": "https://carrigtwohillparish.ie/wp-content/uploads/2026/12/4h-Sunday-Advent-20th-December.pdf",
-      "file_kind": "pdf",
-      "issue_date": "2026-12-20",
-      "bytes": 497591,
-      "masthead_verified": true
+      "candidate_links": 0
     },
     {
       "parish": "churchtownliscarroll",
@@ -5287,7 +5281,7 @@
       "bytes": 480448,
       "issue_date": "2026-12-20",
       "masthead_verified": true,
-      "found_by": "site_discovery:remembered_page",
+      "found_by": "site_discovery:start_page",
       "found_on": "https://www.dunboynekilbrideparish.org/",
       "reason": "Harvest site search found a PDF with the target-Sunday masthead; parish identity still needs harvest check"
     },
@@ -6878,9 +6872,15 @@
       "seed": "https://ballyheaparish.com/",
       "status_hint": "found_website",
       "source_type": "website",
-      "verdict": "not_verified",
-      "reason": "no_current_dated_file_with_valid_bytes",
-      "candidate_links": 64
+      "verdict": "candidate_verified_masthead",
+      "found_by": "scanner",
+      "found_on": "https://ballyheaparish.com/History/Archive/",
+      "document_url": "https://ballyheaparish.com/resources/Newsletter-26/Newsletter-2026-12-20.pdf",
+      "file_kind": "pdf",
+      "issue_date": "2026-12-20",
+      "bytes": 170847,
+      "masthead_verified": true,
+      "reason": "PDF masthead and link match target Sunday; parish identity still needs harvest check"
     },
     {
       "parish": "doneraile",
@@ -7371,8 +7371,8 @@
       "status_hint": "found_website",
       "source_type": "website",
       "verdict": "not_verified",
-      "reason": "no_current_dated_file_with_valid_bytes",
-      "candidate_links": 0
+      "reason": "unreachable_or_too_large",
+      "fetch_error": "timeout"
     },
     {
       "parish": "harringtonstreet",
@@ -7948,9 +7948,16 @@
       "seed": "https://www.clonesparish.com/uploads/downloads/Sunday 20th December 2026.pdf",
       "status_hint": "failed",
       "source_type": "website",
-      "verdict": "not_verified",
-      "reason": "unreachable_or_too_large",
-      "fetch_error": "http_503"
+      "verdict": "candidate_verified_masthead",
+      "fallback_website": "https://www.clonesparish.com/",
+      "found_by": "scanner",
+      "found_on": "https://www.clonesparish.com/",
+      "document_url": "https://www.clonesparish.com/uploads/downloads/bulletin-sun-20th-dec-2026-20261218180320-550.pdf",
+      "file_kind": "pdf",
+      "issue_date": "2026-12-20",
+      "bytes": 276216,
+      "masthead_verified": true,
+      "reason": "PDF masthead and link match target Sunday; parish identity still needs harvest check"
     },
     {
       "parish": "youghal",
@@ -9200,14 +9207,14 @@
   ],
   "summary": {
     "probed": 801,
-    "verified_candidate_links": 85,
-    "not_verified": 716,
+    "verified_candidate_links": 86,
+    "not_verified": 715,
     "probe_exceptions": 0,
     "requires_masthead_check": 25,
-    "masthead_verified": 60,
+    "masthead_verified": 61,
     "total_checked_this_week": 863,
-    "total_verified_links_this_week": 95,
-    "total_masthead_verified_this_week": 65,
+    "total_verified_links_this_week": 96,
+    "total_masthead_verified_this_week": 66,
     "total_candidates_needing_identity_review": 5
   }
 }
