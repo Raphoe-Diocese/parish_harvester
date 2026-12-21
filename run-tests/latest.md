@@ -1,10 +1,10 @@
-# Run tests — run 50901984685
+# Run tests — run 50907560467
 
-- Title: DRAFT: add a short "date doubt" list for a person to check (report only, changes nothing)
-- Event: pull_request · branch claude/date-doubt-list · commit bca49a57
-- Started: 2026-12-21T21:21:17Z · updated: 2026-12-21T21:26:56Z
+- Title: DRAFT: Tullamore Christmas Masses and 24 Dec confessions (picture page, 20/12/2026)
+- Event: pull_request · branch claude/christmas-tullamore-2012 · commit 656f29f9
+- Started: 2026-12-21T21:50:39Z · updated: 2026-12-21T21:55:46Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50901984685
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50907560467
 
 ## Jobs
 
@@ -13,4 +13,4 @@
 ## Warnings and errors (0)
 
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50901984685) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50907560467) for details.
