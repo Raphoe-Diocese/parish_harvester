@@ -162,6 +162,8 @@ def test_a_masthead_for_last_week_is_never_excused(notice):
     "No newsletter on 20th & 27th December 2026",
     "Parish Office closed: Saturday 19th December 2026 - Sunday 3rd January 2027",
     "Carol Service: Sunday 20th December 2026",
+    "Christmas Fair: Sunday 20th December 2026",
+    "Santa visits the hall on Sunday 20th December 2026",
 ])
 def test_a_notice_is_not_a_title_when_the_masthead_is_a_picture(notice):
     assert not ok(LAST_WEEK + CHRISTMAS + "\n" + notice)
