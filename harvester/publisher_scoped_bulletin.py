@@ -119,7 +119,7 @@ def proved_bulletin(profile: str, body: bytes, target: date) -> bool:
     if not body.startswith(b"%PDF-") or len(body) > _PDF_LIMIT:
         return False
     try:
-        pages = _pdf_page_texts(PdfReader(io.BytesIO(body)), 1, body)
+        pages = _pdf_page_texts(PdfReader(io.BytesIO(body)), 2 if profile == "youghal" else 1, body)
     except Exception:
         return False
     first = "\n".join(line.strip() for line in pages[0].splitlines() if line.strip()) if pages else ""
