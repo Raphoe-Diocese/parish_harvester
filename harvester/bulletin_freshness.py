@@ -3007,7 +3007,7 @@ def weighed_as_this_week(pages: list[str], target: date, url: str | None = None)
     ahead = {(d.day, d.month) for d in (target + timedelta(days=n) for n in range(1, 8))}
     last_week = [target - timedelta(days=n) for n in range(1, 9)]
     days_gone: set[date] = set()
-    full_date = church = False
+    full_date = church = heading = False
     coming: set[tuple[int, int]] = set()
     against = ""
     for number, line in enumerate(lines):
@@ -3024,6 +3024,9 @@ def weighed_as_this_week(pages: list[str], target: date, url: str | None = None)
         here = [n for n in church_sundays_named(line) if n[0] != "feast"]
         this_church = any(is_church_sunday(n, target) for n in here) and not told
         church = church or this_church
+        # A heading is short, or is at the top. In a sentence the same words may be an event.
+        placed = len(line) < 45 or number < 12
+        heading = heading or (this_church and placed)
         dates = _dates_on_line(line)
         for day, month, year in dates:
             if (day, month) in weekend and year is not None:
@@ -3033,6 +3036,7 @@ def weighed_as_this_week(pages: list[str], target: date, url: str | None = None)
                 ends = _range_ends_on(line, day)
                 if day == target.day and not money and not told and not ends:
                     full_date = True
+                    heading = heading or placed
             if (day, month) in ahead and year in (None, target.year, target.year + 1):
                 coming.add((day, month))
             if not (paid if year else excused) and not against and (day, month) in {(d.day, d.month) for d in week_ago} and year in (None, target.year):
@@ -3069,6 +3073,10 @@ def weighed_as_this_week(pages: list[str], target: date, url: str | None = None)
     right, wrong = _weekdays_fit(lines, target)
     if wrong > right:
         return False, "its days of the week belong to another year"
+    # A masthead that is a picture leaves only the body to go by (Faughart, Donaghmede,
+    # tried 22/12/2026): then the paper must also run through the coming week.
+    if not heading and not named_full and len(coming) < 3:
+        return False, "no heading names this Sunday"
     signs = [label for label, on in (
         ("full date", full_date), ("church Sunday", church), ("file name", named_day or named_full),
         ("days of the week fit", right >= 1), ("the week ahead", len(coming) >= 2)) if on]
