@@ -326,6 +326,10 @@ def keep_this_weeks_good(
             new_proven, why = proven_current(result.file_path, result.url, target)
         if source is None:
             if ok and not stale:
+                if outdated and _same_paper(row, result, new_proven, why):
+                    # The very file the full run accepted: a stray old date in its text must not drop it.
+                    result.diagnosis = {**own, "second_look": "same paper: fresh download used"}
+                    continue
                 if new_proven:
                     note = "replaced" if outdated else "gained"
                     result.diagnosis = {**own, "second_look": f"{note}: {why}"}

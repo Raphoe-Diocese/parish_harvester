@@ -70,3 +70,22 @@ def test_the_20_december_full_run_is_marked():
         pytest.skip("a later harvest has replaced that week")
     marked = [r for r in data["parishes"].values() if r.get("full_run_week") == "2026-12-20"]
     assert len(marked) == 1335
+
+
+def test_the_same_file_again_is_never_dropped_for_a_stray_old_date(tmp_path):
+    """Nine good papers (Tullamore, Enniskillen, Athlone ...) carry an old date in their text."""
+    import hashlib
+    old_text = "St Mary Parish Newsletter\nSunday 13th December 2026"
+    published = tmp_path / "docs/parishes/meath/tullamore.pdf"
+    fresh = tmp_path / "raw/tullamore.pdf"
+    for path in (published, fresh):
+        path.parent.mkdir(parents=True, exist_ok=True)
+        _pdf(path, old_text)
+    row = {"outcome": "ok", "url": "https://example.org/a.pdf", "last_pdf_week": "2026-12-20",
+           "full_run_week": "2026-12-20", "last_pdf_sha256": hashlib.sha256(fresh.read_bytes()).hexdigest()}
+    status = tmp_path / "status.json"
+    status.write_text(json.dumps({"target_date": "2026-12-20", "parishes": {"tullamore": row}}))
+    results = [FetchResult(key="tullamore", display_name="Tullamore", status="ok", url="https://example.org/b.pdf",
+                           file_path=fresh, file_type="pdf")]
+    keep_this_weeks_good(results, date(2026, 12, 20), tmp_path / "raw", status, tmp_path / "docs/parishes")
+    assert results[0].status == "ok" and results[0].file_path == fresh
