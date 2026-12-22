@@ -604,6 +604,7 @@ def generate_report(
                 "file_type": r.file_type,
                 **_bulletin_date_fields(r.url, pdf_path=r.file_path, target=target),
                 **_file_evidence(dest or r.file_path, target),
+                **_second_look_note(r),
             }
             downloaded.append(entry)
         elif r.status == "html_link":
@@ -700,6 +701,14 @@ def generate_report(
     report_txt.write_text("\n".join(lines), encoding="utf-8")
 
     return report
+
+
+def _second_look_note(r: "FetchResult") -> dict:
+    """What a re-run kept, replaced or gained, and why (keep_this_week)."""
+    diag = r.diagnosis if isinstance(getattr(r, "diagnosis", None), dict) else {}
+    if diag.get("rule"):
+        return {"second_look": f"rule {diag['rule']}: {diag.get('why', '')}; not taken: {diag.get('refused_url', '')}"}
+    return {"second_look": diag["second_look"]} if diag.get("second_look") else {}
 
 
 def _failure_text(r: "FetchResult") -> str:
