@@ -28,6 +28,11 @@ def test_last_weeks_paper_is_still_outside(monkeypatch):
     assert keep._dated_outside_week(Path("x.pdf"), SUNDAY)
 
 
+def test_an_older_heading_is_never_excused(monkeypatch):
+    _pages(monkeypatch, "St Mary's Parish\nSunday 6th December 2026\nSunday 20th December 2026" + BODY)
+    assert keep._dated_outside_week(Path("x.pdf"), SUNDAY)
+
+
 def test_a_dead_website_gets_two_tries_not_three(monkeypatch, tmp_path):
     tries = []
 
