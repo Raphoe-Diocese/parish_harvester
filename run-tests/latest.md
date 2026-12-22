@@ -1,10 +1,10 @@
-# Run tests — run 51103441798
+# Run tests — run 51106311262
 
-- Title: Merge pull request #846 from Raphoe-Diocese/claude/fix-lost-parishes-…
-- Event: push · branch main · commit 03d1c0c9
-- Started: 2026-12-22T16:01:07Z · updated: 2026-12-22T16:07:25Z
+- Title: Raphoe: keep this week's paper in both records
+- Event: pull_request · branch claude/raphoe-second-record · commit 263d9aaf
+- Started: 2026-12-22T16:13:30Z · updated: 2026-12-22T16:18:30Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/51103441798
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/51106311262
 
 ## Jobs
 
@@ -13,4 +13,4 @@
 ## Warnings and errors (0)
 
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/51103441798) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/51106311262) for details.
