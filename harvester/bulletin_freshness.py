@@ -1428,8 +1428,11 @@ def file_name_dated_elsewhere(url: str | None, target: date) -> bool:
     """True when the file's own name (not its upload folder) carries a full date from another week."""
     from .utils import extract_date_from_string
 
-    name = unquote(urlparse(str(url or "")).path).rsplit("/", 1)[-1]
+    path = unquote(urlparse(str(url or "")).path)
+    name = path.rsplit("/", 1)[-1]
     named = extract_date_from_string(name) if name else None
+    if named is not None and re.search(r"(?<!\d)\d{6}(?!\d)", name):
+        named = extract_date_from_string(path)  # the folder settles 261220 (year first)
     return named is not None and abs((named - target).days) > 6
 
 
@@ -2981,7 +2984,9 @@ def weighed_as_this_week(pages: list[str], target: date, url: str | None = None)
     name_dates = [] if _range_ends_on(name, target.day) else _dates_on_line(name)
     named_day = any((d, m) in weekend and y in (None, target.year) for d, m, y in name_dates)
     named_full = any((d, m) in weekend and y == target.year for d, m, y in name_dates) or bool(name_dates) and (
-        extract_date_from_string(name.replace(" ", "-")) in (target, saturday))
+        extract_date_from_string(name.replace(" ", "-")) in (target, saturday)
+        # Loughlinstown /2026/12/Dec-20th.pdf: the folder it was uploaded to gives the year.
+        or (named_day and f"/{target:%Y/%m}/" in str(url or "")))
     # In December the only year printed is often the new one ("A happy 2027").
     printed_years = {target.year, target.year + 1} if target.month == 12 else {target.year}
     if not named_full and not {int(y) for y in _FULL_YEAR_RE.findall(text)} & printed_years:

@@ -2865,6 +2865,8 @@ def _score_http_scrape_pdf_hrefs(
     An undated href whose URL changed vs last harvest is scored as the
     harvest Sunday for ranking only — that does not stamp bulletin_date.
     """
+    from .bulletin_freshness import range_covering_target
+
     scored: list[tuple[date, str]] = []
     ahead = target_date + timedelta(days=_HTTP_SCRAPE_AHEAD_DAYS)
     for href in hrefs:
@@ -2904,6 +2906,9 @@ def _score_http_scrape_pdf_hrefs(
         # the upload filename: an archive may title a 14–21 November issue
         # while storing the PDF under an opaque or misleading name.
         if labels and _date_in_explicit_bulletin_range(labels.get(href, ""), target_date):
+            found = target_date
+        elif range_covering_target(href.rsplit("/", 1)[-1], target_date):
+            # Clondalkin "Sunday-20th-and-27th-December-2026.pdf" is this Sunday's too, not only the 27th's.
             found = target_date
         else:
             found = _http_scrape_item_date(href, target_date)
@@ -6750,13 +6755,6 @@ async def replay_recipe(
             if url := candidate_url(profile, links, target_date):
                 body = await asyncio.to_thread(fetch_document, profile, url, listing=False)
                 if body and await asyncio.to_thread(proved_bulletin, profile, body, target_date):
-                    if profile == "youghal":
-                        # This publisher offers a labelled monthly issue, not a
-                        # dated Sunday issue. Never pass it to the weekly gate
-                        # that can infer a week from a changed opaque link.
-                        raise UnverifiedParishMediaError(
-                            "Publisher's genuine monthly newsletter needs a monthly listing; no Sunday issue date"
-                        )
                     dest.write_bytes(body)
                     return dest, "pdf", url
         raise UnverifiedParishMediaError("No current bulletin from the verified parish publisher")
