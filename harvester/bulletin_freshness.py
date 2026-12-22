@@ -1221,10 +1221,11 @@ _CHURCH_NOTICE_RE = re.compile(
 def church_sunday_on_page(page: str, target: date) -> tuple[date | None, str]:
     """Is the church Sunday printed as a heading on this page the harvest Sunday?
 
-    Returns (target, "liturgical") only when a heading names this church Sunday, no
-    heading names a different one, and something beside it rules out another
-    year: the printed year, or the right reading year (A, B or C) with this
-    weekend's date on the page. The name alone comes round every year.
+    Returns (target, "church_name") only when a heading names this church Sunday, no
+    heading names a different one, and the title itself rules out another year: it
+    prints this year, or the right reading year (A, B or C) with this weekend's
+    date. The name alone comes round every year. "church_name" is never strong
+    enough to overrule a source dated in another week.
     (None, "other") when the headings name only a different Sunday, (None, "ahead")
     when they name only one of the next two. (None, "") when the page does not say. A Sunday mentioned inside a sentence is ignored.
     """
@@ -1258,35 +1259,41 @@ def church_sunday_on_page(page: str, target: date) -> tuple[date | None, str]:
     if other:
         return None, ""  # the page names two Sundays: it proves neither
     letter = liturgical_cycle_letter(target)
-    weekend = {target - timedelta(days=1), target}
+    this_weekend = {(day.day, day.strftime("%b").lower()) for day in (target - timedelta(days=1), target)}
     for i in this_week:
-        near = " ".join(lines[max(0, i - 2):i + 3])
-        years = {int(year) for year in _FULL_YEAR_RE.findall(near)}
-        letters = cycle_letters_named(near)
+        # The title block: the line with the name, and the lines beside it that
+        # hold nothing but a date, a year or a reading year. "Carol Service 19th
+        # December" or "envelopes for 2026" beside it says nothing about the issue.
+        title = [lines[i]] + [
+            line for line in lines[max(0, i - 2):i] + lines[i + 1:i + 3]
+            if not re.search(r"[^\W\d_]{2,}", _CHURCH_HEADING_FILLER_RE.sub(" ", line))
+        ]
+        block = " \n ".join(title)
+        years = {int(year) for year in _FULL_YEAR_RE.findall(block)}
+        letters = cycle_letters_named(lines[i]) | cycle_letters_named(
+            " \n ".join(line for line in title[1:] if re.search(r"(?i)\b(?:year|cycle)\b", line)))
+        days = {(int(a or d), (b or c)[:3].lower()) for a, b, c, d in _DAY_AND_MONTH_RE.findall(block)}
+        near = " \n ".join(lines[max(0, i - 2):i + 3])
+        near_years = {int(year) for year in _FULL_YEAR_RE.findall(near)}
         if (years and target.year not in years) or (letters and letter not in letters):
             continue
-        def days(text: str) -> set[tuple[int, str]]:
-            return {(int(a or d), (b or c)[:3].lower()) for a, b, c, d in _DAY_AND_MONTH_RE.findall(text)}
-
-        this_weekend = {(day.day, day.strftime("%b").lower()) for day in weekend}
         # Four Derry parishes printed "Third Sunday of Advent, Year B, 6th December
-        # 2026" (06/12/2026). A day beside the name that is not this weekend wins.
-        if days(near) and not days(near) & this_weekend:
+        # 2026" (06/12/2026). A day in the title that is not this weekend wins.
+        if days and not days & this_weekend:
             continue
-        if days(lines[i]) and not days(lines[i]) & this_weekend:
-            continue
-        if years:
-            return target, "liturgical"
-        # The reading year comes round every three years, so it also needs this
-        # weekend's date somewhere on the page and no page of older years only.
-        page_years = {int(year) for year in _FULL_YEAR_RE.findall(page)}
-        if letters and _dated_this_weekend(page, target) and (
-            not page_years or page_years & {target.year, target.year + 1}
-        ):
-            return target, "liturgical"
-        # The name with only a day and month proves nothing: "Fourth Sunday of
-        # Advent, Lotto 19th December" fits a 2025 paper just as well.
+        if any(int(year) == target.year for year in _TITLE_YEAR_RE.findall(block)):
+            return target, "church_name"
+        # Year B comes round every three years, so it needs this weekend's date too.
+        if letters and days and not (near_years and target.year not in near_years):
+            return target, "church_name"
     return None, ""
+
+
+# A year that belongs to a date or to the church Sunday, not "envelopes for 2026".
+_TITLE_YEAR_RE = re.compile(
+    rf"(?i)(?:\b(?:{_MONTH_WORDS})|\b(?:advent|christmas|lent|easter|time|sunday)|\b(?:year|cycle)\s+[abc]|\([abc]\)"
+    r"|\d{1,2}[./-]\d{1,2}[./-]|\d(?:st|nd|rd|th)?)[\s,.:()\u2013-]*(20\d{2})\b"
+)
 
 
 def _dated_this_weekend(page: str, target: date) -> bool:
@@ -1303,6 +1310,9 @@ def _dated_this_weekend(page: str, target: date) -> bool:
     bare = {int(day) for day in re.findall(
         rf"(?i)\b(?:sat|sun)(?:urday|day)?\.?,?\s+(\d{{1,2}})(?:st|nd|rd|th)?\b(?![.:]\d)(?!\s*(?:am|pm|{_MONTH_WORDS})\b)",
         text)}
+    # "Sunday the 20th", "20th - 10am Mass": a day with no month beside it.
+    bare |= {int(day) for day in re.findall(
+        rf"(?i)\b(\d{{1,2}})(?:st|nd|rd|th)\b(?!\s*(?:of\s+)?(?:{_MONTH_WORDS}|sun|week|anniv|birthday)\w*)", text)}
     return bool(dated & weekend or bare & {day for day, _ in weekend})
 
 
@@ -1507,8 +1517,8 @@ def saved_bulletin_issue_date(
     if not ocr_text.strip():
         return None, ""
     ocr_found, ocr_way = issue_date_from_pages([ocr_text], target, url=None)
-    if ocr_way == "liturgical" and file_name_dated_elsewhere(url, target):
-        return None, ""
+    if ocr_way == "church_name":
+        return (None, "") if file_name_dated_elsewhere(url, target) else (ocr_found, ocr_way)
     if ocr_found is not None and ocr_way in {"front_page", "liturgical"}:
         return ocr_found, "ocr"
     return None, ""

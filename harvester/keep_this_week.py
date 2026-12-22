@@ -234,9 +234,9 @@ def proven_current(pdf: Path | None, url: str, target: date) -> tuple[bool, str]
     heading = _first_heading_dates(pages, target)
     if heading and not any(start <= d <= end for d in heading):
         return False, f"heading date {heading[0].isoformat()} is not this weekend"
-    if way in {"liturgical", "ocr"} and file_name_dated_elsewhere(url, target):
+    if way == "church_name" and file_name_dated_elsewhere(url, target):
         return False, "file name is dated in another week"
-    if found is not None and (heading or way == "liturgical"):
+    if found is not None and (heading or way in {"liturgical", "church_name"}):
         return True, f"printed date {found.isoformat()} ({way})"
     named = extract_date_from_string(name)
     if named is not None and start <= named <= end:

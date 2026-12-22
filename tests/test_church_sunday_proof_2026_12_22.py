@@ -32,13 +32,13 @@ def test_real_wordings(wording):
 
 
 @pytest.mark.parametrize("page", [
-    "St Mary's Parish\nFourth Sunday of Advent\nYear B\nSaturday 19th December",
+    "St Mary's Parish\nFourth Sunday of Advent\nYear B\nSunday 20th December",
     "Parish Newsletter\n20th December 2026\nForth Sunday of Advent",
     "19/20 Dec\nFourth Sunday of Advent (B)",
-    "St X\nFourth Sunday of Advent Year B\nSunday 20th 10am",
+    "Fourth Sunday of Advent, 2026",
 ])
 def test_proved(page):
-    assert bf.church_sunday_on_page(page, ADVENT_4) == (ADVENT_4, "liturgical")
+    assert bf.church_sunday_on_page(page, ADVENT_4) == (ADVENT_4, "church_name")
 
 
 @pytest.mark.parametrize("page", [
@@ -49,6 +49,11 @@ def test_proved(page):
     "Fourth Sunday of Advent\nLotto draw 19th December",
     "Fourth Sunday of Advent - Lotto 19th December",
     "Fourth Sunday of Advent\nSaturday 20th December\nCarol Service in the church",
+    "St X\nFourth Sunday of Advent\nChurch envelopes for 2026 are now available",
+    "St X\nFourth Sunday of Advent\nCharity No 2026",
+    "Fourth Sunday of Advent - envelopes for 2026",
+    "St X\nFourth Sunday of Advent Year B\nCarol Service 19th December",
+    "St X\nFourth Sunday of Advent\n(b) Christmas cribs\nCarols 19th December",
     "St X Parish\nFourth Sunday of Advent Year B",  # 2023 was Year B too
     "Fourth Sunday of Advent Year B\n20th December\nAccounts 2023",
     "4 Week Advent Journey With Sycamore, 2026",
@@ -93,6 +98,8 @@ def test_not_refused(page):
     ("First Sunday after Christmas\nSaturday 7pm", date(2026, 12, 27)),
     ("1st Sunday in Ordinary Time\nSunday 10am", date(2027, 1, 10)),
     ("First Sunday of Christmas Year B\nSunday 27th December\nSunday 3rd", date(2027, 1, 3)),
+    ("Parish December\nFirst Sunday of Advent\nSunday the 20th", ADVENT_4),
+    ("Parish December\nFirst Sunday of Advent\n20th - 10am Mass", ADVENT_4),
     ("St X Parish December 2026\nFirst Sunday of Advent\nSunday 20th 10am", ADVENT_4),
 ])
 def test_other_names_and_long_issues_are_not_refused(page, target):
@@ -100,7 +107,7 @@ def test_other_names_and_long_issues_are_not_refused(page, target):
 
 
 def test_church_name_does_not_beat_a_file_named_last_year():
-    page = "Fourth Sunday of Advent, Year B\nSunday 20th"
+    page = "Fourth Sunday of Advent, Year B\nSunday 20th December"
     assert bf.issue_date_from_pages([page], ADVENT_4, url="https://x.ie/b-21st-Dec-2025.pdf")[0] is None
     assert bf.issue_date_from_pages([page], ADVENT_4, url="https://x.ie/uploads/2020/06/latest.pdf")[0] == ADVENT_4
 
@@ -149,4 +156,17 @@ def test_scanned_paper_named_for_another_year(monkeypatch, tmp_path, name):
     assert bf.saved_bulletin_issue_date(pdf, target=ADVENT_4, url="https://x.ie/" + name)[0] is None
     assert not keep_this_week.proven_current(pdf, "https://x.ie/" + name, ADVENT_4)[0]
     result = FetchResult(key="b", display_name="B", status="ok", url="https://x.ie/" + name, file_path=pdf)
+    assert bf.freshness_verdict_for_ok_result(result, ADVENT_4).status != "fresh"
+
+
+@pytest.mark.parametrize("url", [
+    "https://x.ie/get.pdf?bulletin_date=2025-12-21", "https://x.ie/uploads/2025/12/Newsletter-21st-December.pdf",
+])
+def test_church_name_never_overrules_an_old_source(monkeypatch, tmp_path, url):
+    from harvester.fetcher import FetchResult
+
+    pdf = tmp_path / "b.pdf"
+    pdf.write_bytes(b"%PDF-1.4")
+    monkeypatch.setattr(bf, "read_pdf_page_texts", lambda *a, **k: ["Fourth Sunday of Advent (B)\n20 Dec"])
+    result = FetchResult(key="b", display_name="B", status="ok", url=url, file_path=pdf)
     assert bf.freshness_verdict_for_ok_result(result, ADVENT_4).status != "fresh"
