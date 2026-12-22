@@ -1753,16 +1753,20 @@ def _issue_uk(iso: str) -> str:
 
 
 _FULL_CLOCK = re.compile(r"\d{1,2}(?:[.:]\d\d)?\s?[ap]\.?\s?m\.?", re.I)
-_LONE_CLOCK = re.compile(r"\d{1,2}(?:\s?[.:]?\s?\d\d)?\s?(?:[ap]\.?\s?m\.?)?", re.I)
+_LONE_CLOCK = re.compile(r"(\d{1,2}?)(?:\s?[.:]?\s?(\d\d))?\s?(?:[ap]\.?\s?m\.?)?", re.I)
 
 
 def _cur_time(svc: dict) -> str:
-    """The time as the newsletter prints it; a bare "7.30", "11 00" or "8 00pm" is written out from the checked 24-hour time."""
+    """The time as the newsletter prints it; a bare "7.30", "11 00" or "8 00pm" is written out from the checked 24-hour time.
+    The printed time always wins: when the two are not the same clock, it is shown as it stands."""
     printed = (svc.get("time") or "").strip()
     clock = re.fullmatch(r"([01]\d|2[0-3]):([0-5]\d)", svc.get("time_24") or "")
-    if not clock or _FULL_CLOCK.fullmatch(printed) or not _LONE_CLOCK.fullmatch(printed):
+    lone = _LONE_CLOCK.fullmatch(printed)
+    if not clock or _FULL_CLOCK.fullmatch(printed) or not lone:
         return printed
     hour, minute = int(clock[1]), clock[2]
+    if (int(lone[1]) % 12, lone[2] or "00") != (hour % 12, minute):
+        return printed
     if minute == "00" and hour in (0, 12):
         return "12 noon" if hour else "midnight"
     return f"{(hour - 1) % 12 + 1}{':' + minute if minute != '00' else ''}{'am' if hour < 12 else 'pm'}"
