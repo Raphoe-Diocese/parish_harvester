@@ -47,6 +47,12 @@ async def one(browser, e, sem):
                 r = await ctx.request.get(f"https://{h}/wp-json/wp/v2/media?per_page=25&orderby=date&order=desc&_fields=date,source_url,mime_type", timeout=20000)
                 if r.ok: done[f"media {h}"] = {"o": [["media", m["source_url"], m["date"] + " " + m["mime_type"]] for m in await r.json()]}
             except Exception: pass
+        for n, u in enumerate(w.get("peek") or []):
+            try:
+                r = await ctx.request.get(u, timeout=40000); body = await r.body()
+                Path("trial-out/files").mkdir(parents=True, exist_ok=True)
+                Path(f"trial-out/files/peek{n}-{e.key}.pdf").write_bytes(body); done[f"peek {u}"] = {"o": [["peek", u, f"{r.status} {len(body)}"]]}
+            except Exception as exc: done[f"peek {u}"] = {"error": str(exc)[:200], "o": []}
         await ctx.close(); return e.key, done
 async def run():
     async with async_playwright() as p:
