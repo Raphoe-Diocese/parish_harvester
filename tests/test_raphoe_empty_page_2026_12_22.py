@@ -26,6 +26,8 @@ def _picture(path: Path) -> Path:
     ("Raphoe\nSORRY, NO POSTS FOUND\n\u00a9 2026 Parish of Raphoe", True),
     ("404. That\u2019s an error. The requested URL was not found on this server.", True),
     ("Raphoe Parish Newsletter\nSunday 20 December 2026\nMass 9am", False),
+    ("Sunday 20 December 2026\nThe parish office is temporarily unavailable over Christmas", False),
+    ("Sunday 20 December 2026\nThe church hall is under maintenance. Access denied to the car park", False),
     ("", False),
 ])
 def test_picture_of_an_empty_page_is_refused(monkeypatch, tmp_path, words, refused):
