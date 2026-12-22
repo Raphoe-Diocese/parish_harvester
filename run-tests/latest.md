@@ -1,10 +1,10 @@
-# Run tests — run 51003477124
+# Run tests — run 51006703330
 
 - Title: DRAFT: a rerun can only make things better; Passage West, Tracton Abbey and Dunboyne fixes
-- Event: pull_request · branch claude/fix-lost-parishes-2212 · commit d2e86b8d
-- Started: 2026-12-22T07:46:18Z · updated: 2026-12-22T07:51:30Z
+- Event: pull_request · branch claude/fix-lost-parishes-2212 · commit 3ab9e3d8
+- Started: 2026-12-22T08:05:23Z · updated: 2026-12-22T08:10:54Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/51003477124
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/51006703330
 
 ## Jobs
 
@@ -13,4 +13,4 @@
 ## Warnings and errors (0)
 
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/51003477124) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/51006703330) for details.
