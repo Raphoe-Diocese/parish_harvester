@@ -1223,8 +1223,8 @@ def church_sunday_on_page(page: str, target: date) -> tuple[date | None, str]:
 
     Returns (target, "liturgical") only when a heading names this church Sunday, no
     heading names a different one, and something beside it rules out another
-    year: the printed year, the right reading year (A, B or C), or the day and
-    month of this weekend. The name alone comes round every year.
+    year: the printed year, or the right reading year (A, B or C) with this
+    weekend's date on the page. The name alone comes round every year.
     (None, "other") when the headings name only a different Sunday, (None, "ahead")
     when they name only one of the next two. (None, "") when the page does not say. A Sunday mentioned inside a sentence is ignored.
     """
@@ -1275,18 +1275,35 @@ def church_sunday_on_page(page: str, target: date) -> tuple[date | None, str]:
             continue
         if days(lines[i]) and not days(lines[i]) & this_weekend:
             continue
-        if years or letters:
+        if years:
             return target, "liturgical"
-        # Without a year, the day counts only as part of the heading: on the same
-        # line, or on a line that is nothing but the date. "Carol Service Saturday
-        # 20th December" fits a 2025 paper just as well.
-        heading = [lines[i]] + [
-            line for line in lines[max(0, i - 1):i] + lines[i + 1:i + 2]
-            if not re.search(r"[^\W\d_]{2,}", _CHURCH_HEADING_FILLER_RE.sub(" ", line))
-        ]
-        if days(" ".join(heading)) & this_weekend:
+        # The reading year comes round every three years, so it also needs this
+        # weekend's date somewhere on the page and no page of older years only.
+        page_years = {int(year) for year in _FULL_YEAR_RE.findall(page)}
+        if letters and _dated_this_weekend(page, target) and (
+            not page_years or page_years & {target.year, target.year + 1}
+        ):
             return target, "liturgical"
+        # The name with only a day and month proves nothing: "Fourth Sunday of
+        # Advent, Lotto 19th December" fits a 2025 paper just as well.
     return None, ""
+
+
+def _dated_this_weekend(page: str, target: date) -> bool:
+    """True when the page prints this Saturday's or Sunday's date anywhere."""
+    text = " ".join(page.split())
+    months = {name[:3].lower(): number for number, name in enumerate(_MONTH_WORDS.split("|")[:12], start=1)}
+    weekend = {(day.day, day.month) for day in (target - timedelta(days=1), target)}
+    dated = {(int(a or d), months[(b or c)[:3].lower()]) for a, b, c, d in _DAY_AND_MONTH_RE.findall(text)}
+    # "19th/20th December": the first day has no month of its own.
+    dated |= {(int(a), months[b[:3].lower()]) for a, b in re.findall(
+        rf"(?i)\b(\d{{1,2}})(?:st|nd|rd|th)?\s*(?:/|&|and|-|\u2013)\s*\d{{1,2}}(?:st|nd|rd|th)?\s+({_MONTH_WORDS})\b", text)}
+    dated |= {(int(a), int(b)) for a, b in re.findall(r"\b(\d{1,2})[./-](\d{1,2})[./-](?:20)?\d{2}\b", text)}
+    # "Sunday 20th 10am" in a monthly issue. Not "Sat 19.00" and not "Sunday 20th September".
+    bare = {int(day) for day in re.findall(
+        rf"(?i)\b(?:sat|sun)(?:urday|day)?\.?,?\s+(\d{{1,2}})(?:st|nd|rd|th)?\b(?![.:]\d)(?!\s*(?:am|pm|{_MONTH_WORDS})\b)",
+        text)}
+    return bool(dated & weekend or bare & {day for day, _ in weekend})
 
 
 def church_sunday_refusal(page: str, target: date) -> str:
@@ -1316,14 +1333,7 @@ def church_sunday_refusal(page: str, target: date) -> str:
                 continue
             if printed.weekday() != 6 and not _FULL_YEAR_RE.search(line):
                 return f"church Sunday beside Sunday {printed.day}/{printed.month}, which is not a Sunday in {target.year}"
-    text = " ".join(lines)
-    weekend = {(day.day, day.month) for day in (target - timedelta(days=1), target)}
-    dated = {(int(a or d), months[(b or c)[:3].lower()]) for a, b, c, d in _DAY_AND_MONTH_RE.findall(text)}
-    dated |= {(int(a), int(b)) for a, b in re.findall(r"\b(\d{1,2})[./-](\d{1,2})[./-](?:20)?\d{2}\b", text)
-              if int(b) <= 12}
-    # "Sunday 20th 10am" in a monthly issue has no month beside the day.
-    bare = {int(day) for day in re.findall(r"(?i)\b(?:sat|sun)(?:urday|day)?\.?,?\s+(\d{1,2})(?:st|nd|rd|th)?\b", text)}
-    if not dated & weekend and not bare & {day for day, _ in weekend}:
+    if not _dated_this_weekend(page, target):
         return "names a different church Sunday and nothing is dated this weekend"
     return ""
 
@@ -1497,6 +1507,8 @@ def saved_bulletin_issue_date(
     if not ocr_text.strip():
         return None, ""
     ocr_found, ocr_way = issue_date_from_pages([ocr_text], target, url=None)
+    if ocr_way == "liturgical" and file_name_dated_elsewhere(url, target):
+        return None, ""
     if ocr_found is not None and ocr_way in {"front_page", "liturgical"}:
         return ocr_found, "ocr"
     return None, ""
