@@ -693,6 +693,9 @@ def check_bulletin_freshness(url: str, target: date) -> FreshnessVerdict:
     * fresh   — date in the bulletin week, or up to MAX_STALE_DAYS ahead of target
     * stale   — date before the bulletin week, or more than MAX_STALE_DAYS ahead
     """
+    if range_covering_target(unquote(urlparse(url or "").path).rsplit("/", 1)[-1], target):
+        # Clondalkin "Sunday-20th-and-27th-December-2026.pdf" is current on both Sundays.
+        return FreshnessVerdict("fresh", target, "file_name_range_covers_target", 0)
     extracted = extract_bulletin_date(url)
     if extracted is None:
         # Yearless "Sunday-9th-August.pdf" / "5th-July.pdf" (no calendar
@@ -1676,7 +1679,8 @@ def pdf_body_heading_verdict(
     text = read_pdf_text_head(path)
     if not text.strip():
         return None
-    if weighed_as_this_week([text], target, url)[0]:
+    # Page by page: Murragh's later pages (20/12/2026) name other Sundays; the first two decide.
+    if weighed_as_this_week(read_pdf_page_texts(path, 2), target, url)[0]:
         return FreshnessVerdict(status="fresh", extracted_date=target, reason="whole_paper_weighed", days_from_target=0)
     finglas_issue = greater_finglas_issue_date(text)
     if finglas_issue is not None:
@@ -2969,7 +2973,9 @@ def _range_ends_on(line: str, day: int) -> bool:
     return bool(re.search(rf"(?i)(?:\bto|\buntil|\btill|\d(?:st|nd|rd|th)?\s*[–-])\s*(?:sun\w*\s+)?{day}(?:st|nd|rd|th)?\b", line))
 
 
-def weighed_as_this_week(pages: list[str], target: date, url: str | None = None) -> tuple[bool, str]:
+def weighed_as_this_week(
+    pages: list[str], target: date, url: str | None = None, *, schedule_is_enough: bool = False,
+) -> tuple[bool, str]:
     """True when the whole paper, taken together, can only be the harvest Sunday's.
 
     Either this Sunday's full date (with the year) and one more sign, or the church
@@ -3037,6 +3043,13 @@ def weighed_as_this_week(pages: list[str], target: date, url: str | None = None)
                 if day == target.day and not money and not told and not ends:
                     full_date = True
                     heading = heading or placed
+                # Dunboyne: "Saturday 19th December 2026 - Sunday 27th December 2026".
+                if day == saturday.day and len(dates) == 2 and dates[1][2] is not None and not money:
+                    last = dates[1]
+                    ends_on = [d for d in (target + timedelta(days=n) for n in range(5, 22))
+                               if (d.day, d.month, d.year) == last]
+                    if dates[0][0] == saturday.day and ends_on:
+                        full_date = heading = True
             if (day, month) in ahead and year in (None, target.year, target.year + 1):
                 coming.add((day, month))
             if not (paid if year else excused) and not against and (day, month) in {(d.day, d.month) for d in week_ago} and year in (None, target.year):
@@ -3073,6 +3086,10 @@ def weighed_as_this_week(pages: list[str], target: date, url: str | None = None)
     right, wrong = _weekdays_fit(lines, target)
     if wrong > right:
         return False, "its days of the week belong to another year"
+    this_sunday = any(
+        weekday[:3].lower() == "sun" and int(day) == target.day and (not month or month[:3].lower() == target.strftime("%b").lower())
+        for line in lines for weekday, day, month in _WEEKDAY_DATE_RE.findall(line)
+    )
     # A masthead that is a picture leaves only the body to go by (Faughart, Donaghmede,
     # tried 22/12/2026): then the paper must also run through the coming week.
     if not heading and not named_full and len(coming) < 3:
@@ -3083,6 +3100,10 @@ def weighed_as_this_week(pages: list[str], target: date, url: str | None = None)
     proved = (
         (full_date and len(signs) >= 2)
         or (church and right >= 1 and not wrong)
+        # Youghal: no title date at all, but its Masses start this Sunday and run on day by day.
+        # Only where the publisher itself labels the link "This week's": elsewhere last
+        # week's paper with a Christmas timetable could pass (Sandymount, tried 22/12/2026).
+        or (schedule_is_enough and this_sunday and right >= 4 and len(coming) >= 4 and not wrong)
         # Clara, Mohill, Bonnybrook: the date and year are only in the paper's own file name.
         or (named_full and right >= 2 and not wrong)
     )

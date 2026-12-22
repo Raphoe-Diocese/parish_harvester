@@ -94,3 +94,18 @@ def test_ordinary_weeks(target, good, old):
 ])
 def test_last_weeks_masthead_is_never_excused(top):
     assert not ok(top + "\nConfessions Sunday 20th December 2026\nVigil Thursday 24th December")
+
+
+def test_two_sunday_papers():
+    dunboyne = "Sunday 9 am Kathleen Reilly\nSaturday 19th December 2026 \u2013 Sunday 27th December 2026\nFriday 8th January 2027"
+    assert ok(dunboyne)
+    from harvester.bulletin_freshness import check_bulletin_freshness
+
+    name = "https://x.ie/2026/12/Parish-Newsletter-Sunday-20th-and-27th-December-2026.pdf"
+    assert check_bulletin_freshness(name, SUNDAY).status == "fresh"
+
+
+def test_a_christmas_timetable_alone_is_not_enough():
+    text = "Sunday 20th 4pm\nMonday 21st December 7.30pm\nTuesday 22nd December\nThursday 24th December\nFriday 25th December\nSunday 3rd January 2027"
+    assert not ok(text)
+    assert weighed_as_this_week([text + PAD], SUNDAY, schedule_is_enough=True)[0]
