@@ -176,7 +176,10 @@ _ALWAYS_NON_BULLETIN_RE = re.compile(
     r"gdpr|\bprivacy\b|privacy[-_\s]?policy|wedding[-_\s]?parish|\bwedding\b|"
     r"order[-_\s]?of[-_\s]?mass|giftaid|gift[-_\s]?aid|"
     r"financial[-_\s]?statement|income[-_\s]?(?:&|and)?[-_\s]?expenditure|"
-    r"dataentry|data[-_\s]?entry|new[-_\s]?parishioner|parishioner[-_\s]?form",
+    r"dataentry|data[-_\s]?entry|new[-_\s]?parishioner|parishioner[-_\s]?form|"
+    # LOOK! is a children's leaflet many parishes post beside the newsletter; the
+    # diocese's safeguarding newsletter went up as Sutton's (14/12 and 20/12/2026).
+    r"/look[-_\s!]+(?:sunday|\d)|safeguarding[-_\s]*newsletter",
     re.IGNORECASE,
 )
 _NON_BULLETIN_RE = re.compile(
@@ -2862,6 +2865,8 @@ def _score_http_scrape_pdf_hrefs(
     An undated href whose URL changed vs last harvest is scored as the
     harvest Sunday for ranking only — that does not stamp bulletin_date.
     """
+    from .bulletin_freshness import range_covering_target
+
     scored: list[tuple[date, str]] = []
     ahead = target_date + timedelta(days=_HTTP_SCRAPE_AHEAD_DAYS)
     for href in hrefs:
@@ -2901,6 +2906,9 @@ def _score_http_scrape_pdf_hrefs(
         # the upload filename: an archive may title a 14–21 November issue
         # while storing the PDF under an opaque or misleading name.
         if labels and _date_in_explicit_bulletin_range(labels.get(href, ""), target_date):
+            found = target_date
+        elif range_covering_target(href.rsplit("/", 1)[-1], target_date):
+            # Clondalkin "Sunday-20th-and-27th-December-2026.pdf" is this Sunday's too, not only the 27th's.
             found = target_date
         else:
             found = _http_scrape_item_date(href, target_date)
@@ -4772,7 +4780,7 @@ def _extract_scored_upload_images(
     target_date: date,
 ) -> list[tuple[date, str]]:
     """Newest-first bulletin page images from raw HTML/JSON text (no Playwright)."""
-    from .bulletin_freshness import extract_bulletin_date
+    from .bulletin_freshness import extract_bulletin_date, wrong_year_slip
 
     scored: list[tuple[date, str]] = []
     seen: set[str] = set()
@@ -4812,6 +4820,8 @@ def _extract_scored_upload_images(
         found = extract_date_from_string(name) or extract_bulletin_date(url)
         if found is None:
             continue
+        if wrong_year_slip(name, target_date):
+            found = target_date
         if found <= target_date + timedelta(days=3):
             scored.append((found, url))
     # Squarespace ?format=json / HTML embeds Newsletter_YYYYMMDD.png on CDN.
@@ -4876,6 +4886,8 @@ async def _try_http_scrape_newest_images(
     (stacked August scans on /bulletin), and Squarespace Church Newsletter
     image posts (Newtowncashel ``?format=json``). Never opens a browser.
     """
+    from .bulletin_freshness import wrong_year_slip
+
     listing_result = await asyncio.to_thread(
         _fetch_bytes_with_retries,
         listing_url,
@@ -4930,6 +4942,8 @@ async def _try_http_scrape_newest_images(
     if not image_bytes:
         return None
     await _images_bytes_to_pdf(dest, image_bytes)
+    if wrong_year_slip(urlparse(source_url).path.rsplit("/", 1)[-1], target_date):
+        source_url = url_with_stated_issue_date(source_url, target_date)
     return source_url, "image_to_pdf"
 
 
@@ -6747,15 +6761,9 @@ async def replay_recipe(
             if url := candidate_url(profile, links, target_date):
                 body = await asyncio.to_thread(fetch_document, profile, url, listing=False)
                 if body and await asyncio.to_thread(proved_bulletin, profile, body, target_date):
-                    if profile == "youghal":
-                        # This publisher offers a labelled monthly issue, not a
-                        # dated Sunday issue. Never pass it to the weekly gate
-                        # that can infer a week from a changed opaque link.
-                        raise UnverifiedParishMediaError(
-                            "Publisher's genuine monthly newsletter needs a monthly listing; no Sunday issue date"
-                        )
                     dest.write_bytes(body)
-                    return dest, "pdf", url
+                    # Proven from its own text just now; its last printed date is 3 January.
+                    return dest, "pdf", url_with_stated_issue_date(url, target_date) if profile == "youghal" else url
         raise UnverifiedParishMediaError("No current bulletin from the verified parish publisher")
 
     if site_type == "publisher_parish_document":

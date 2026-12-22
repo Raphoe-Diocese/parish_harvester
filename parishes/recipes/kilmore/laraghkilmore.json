@@ -6,15 +6,14 @@
   "start_url": "http://laraghparish.com/wp/newsletter/",
   "site_type": "http_scrape_newest_pdf",
   "href_patterns": [
-    ".pdf",
-    "October",
-    "September",
-    "uploads"
+    "st-",
+    "nd-",
+    "rd-",
+    "th-"
   ],
   "timeout_ms": 45000,
   "total_timeout_s": 180,
-  "recorded_date": "2026-10-07",
-  "example_url": "http://laraghparish.com/wp/wp-content/uploads/2026/10/4th-October-2026.pdf",
+  "recorded_date": "2026-12-22",
   "steps": [
     {
       "action": "goto",
@@ -22,10 +21,7 @@
     }
   ],
   "operator_notes": [
-    "07/10/2026: diocese card had no file. Live host laraghparish.com/wp/newsletter/ lists dated PDFs.",
-    "Proved 4th-October-2026.pdf GET 200 application/pdf 369407 bytes %PDF. PDF text: St Brigid's Parish, Laragh, 4th October 2026, 27th Sunday in Ordinary Time.",
-    "Score the filename. Do not pin the dated name.",
-    "13/12/2026: held before the harvest after the 2023 Lenten programme was published as the 06/12 newsletter (Frank 13/12/2026)."
+    "22/12/2026: Weekly files are named by date (20th-December-2026.pdf). The Lenten programme is not dated and is never taken."
   ],
   "do_not": [
     "Do not pin 4th-October-2026.pdf.",
@@ -35,6 +31,11 @@
     "strategy": "newest_dated",
     "position": "top"
   },
-  "skip": true,
-  "reason": "Held 13/12/2026: the link picked the 2023 Lenten programme instead of the newsletter. Fix the link, with a test harvest, before switching back on."
+  "skip": false,
+  "playbook_type": "direct_download",
+  "status": "active",
+  "href_skip_patterns": [
+    "lent",
+    "programme"
+  ]
 }

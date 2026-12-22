@@ -1,0 +1,36 @@
+{
+  "version": 2,
+  "parish_key": "tractonabbey",
+  "display_name": "Tracton Abbey",
+  "diocese": "cork_and_ross",
+  "shared_bulletin_with": [
+    "carrigaline",
+    "monkstown-cork",
+    "crosshaven",
+    "passagewest"
+  ],
+  "start_url": "https://ourparish.ie/newsletters",
+  "site_type": "http_scrape_newest_pdf",
+  "href_patterns": [
+    "/images/"
+  ],
+  "timeout_ms": 45000,
+  "total_timeout_s": 180,
+  "recorded_date": "2026-12-22",
+  "steps": [
+    {
+      "action": "goto",
+      "url": "https://ourparish.ie/newsletters"
+    }
+  ],
+  "operator_notes": [
+    "22/12/2026: same OurParish family paper as carrigaline (see carrigaline.json). Without a recipe this parish only printed the listing web page, which failed on 20/12/2026."
+  ],
+  "do_not": [
+    "Do not pin a dated PDF."
+  ],
+  "bulletin_layout": {
+    "strategy": "newest_dated",
+    "position": "top"
+  }
+}

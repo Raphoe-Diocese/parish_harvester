@@ -182,6 +182,35 @@ def _build_parish_header_pdf(
     return buf
 
 
+def already_stamped(path: Path) -> bool:
+    """True when page 1 already carries our header strip (a published copy).
+
+    Looks for bold 9pt text exactly where _build_parish_header_pdf draws the
+    parish name. The strip is real text even on a scanned page.
+    """
+    try:
+        import pymupdf
+
+        with pymupdf.open(str(path)) as doc:
+            page = doc[0]
+            height = page.mediabox.height
+            back = ~page.transformation_matrix
+            for block in page.get_text("dict")["blocks"]:
+                for line in block.get("lines", []):
+                    for span in line["spans"]:
+                        at = pymupdf.Point(span["origin"]) * back
+                        if (
+                            "Bold" in span["font"]
+                            and abs(span["size"] - 9) < 0.2
+                            and abs(at.x - _HEADER_SIDE_MARGIN) < 1.5
+                            and abs(height - at.y - _HEADER_TOP_MARGIN - 8) < 1.5
+                        ):
+                            return True
+    except Exception:
+        return False
+    return False
+
+
 def _link_dates_this_week_over_old_notice(url: str | None, too_old: date, target: date) -> bool:
     """The harvest's own rule: a this-week date in the file's link path beats
     an old date read from the paper when that date is older than last Sunday
@@ -367,9 +396,16 @@ def stitch_mega_pdf(
                 tidy_report = None
                 advert_flags: list[bool] = []
                 tidy_tmp = None
+                # A kept published copy was tidied and headed when it was
+                # published; neither is done to it again.
+                stamped = already_stamped(pdf_path)
                 try:
                     from harvester import pdf_tidy
 
+                    if stamped:
+                        advert_set = set(pdf_tidy.analyse(pdf_path, target)[0].advert)
+                        advert_flags = [i in advert_set for i in range(len(reader.pages))]
+                        raise StopIteration
                     tidy_tmp = Path(tempfile.mkstemp(suffix=".pdf", prefix=f"tidy_{parish_key}_")[1])
                     tidy_report = pdf_tidy.tidy_pdf(pdf_path, tidy_tmp, target)
                     if tidy_report is None:
@@ -383,6 +419,8 @@ def stitch_mega_pdf(
                         advert_flags = [i in advert_set for i in tidy_report.kept]
                     else:
                         advert_flags = [i in advert_set for i in range(len(reader.pages))]
+                except StopIteration:
+                    pass
                 except Exception as exc:
                     print(f"    ⚠️  {parish_key}: tidy skipped ({type(exc).__name__}: {exc})")
                     tidy_report = None
@@ -404,7 +442,7 @@ def stitch_mega_pdf(
                             continue
                     except Exception:
                         pass  # Leave image-only/unreadable content to the normal checks.
-                    if idx == 0:
+                    if idx == 0 and not stamped:
                         page_w = float(page.mediabox.width)
                         page_h = float(page.mediabox.height)
                         header_pdf = _build_parish_header_pdf(

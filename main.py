@@ -339,7 +339,7 @@ def main() -> int:
 
             kept = keep_this_weeks_good(results, target, RAW_DIR)
             if kept:
-                print(f"  📌 Kept this week's newsletter for {len(kept)} parish(es) whose re-run failed: {', '.join(kept)}")
+                print(f"  📌 Kept this week's newsletter for {len(kept)} parish(es) whose re-run failed or proved nothing: {', '.join(kept)}")
 
         ok_count = sum(1 for r in results if r.status == "ok")
         html_count = sum(1 for r in results if r.status == "html_link")
@@ -491,6 +491,8 @@ def main() -> int:
             report_json=REPORT_JSON,
             report_txt=REPORT_TXT,
             target=target,
+            # Only the all-dioceses run (one matrix slice per diocese) gets here.
+            full_run=True,
         )
         stitch_results = all_results
 

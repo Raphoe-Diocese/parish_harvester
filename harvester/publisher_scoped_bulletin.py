@@ -1,5 +1,6 @@
 """Small publisher-specific selectors for bulletin files with similar neighbours."""
 from datetime import date
+from html import unescape
 import io
 import re
 import subprocess
@@ -8,7 +9,7 @@ from urllib.parse import urlsplit
 
 from pypdf import PdfReader
 
-from .bulletin_freshness import _pdf_page_texts, heading_date_in_pdf_bytes
+from .bulletin_freshness import _pdf_page_texts, heading_date_in_pdf_bytes, weighed_as_this_week
 
 GL = "https://parishestogether.ie/notices/newsletters"
 YO = "https://www.youghalcatholicparish.com/"
@@ -93,7 +94,7 @@ def candidate_url(profile: str, links: list[tuple[str, str]], target: date) -> s
             continue
         if parsed.scheme != "https" or parsed.query or parsed.fragment:
             continue
-        label = " ".join(text.split())
+        label = " ".join(unescape(text).split())  # Wix writes "This week&#x27;s"
         month = target.strftime("%B")
         if profile == "glounthaune":
             # Use only the publisher's matching issue link. Do not fetch a
@@ -105,13 +106,17 @@ def candidate_url(profile: str, links: list[tuple[str, str]], target: date) -> s
         elif profile == "youghal":
             if (parsed.netloc == "www.youghalcatholicparish.com"
                     and re.fullmatch(r"/_files/ugd/[0-9a-f]{6}_[0-9a-f]{32}\.pdf", parsed.path)
-                    and re.fullmatch(rf"(?:Download )?{month} {target.year} Parish Newsletter", label, re.I)):
+                    and re.fullmatch(rf"(?:Download )?(?:{month} {target.year}|This week['’]s) Parish Newsletter", label, re.I)):
                 hits.add(url)
         elif profile == "stmarysparishcreggan":
             if (parsed.netloc == "files.leadconnectorhq.com"
                     and re.fullmatch(r"/file/[0-9a-f]{24}/[a-zA-Z0-9_.-]+\.pdf", parsed.path)
                     and re.fullmatch(rf"Sunday {target.day}(?:st|nd|rd|th)? {month}(?: {target.year})?", label, re.I)):
                 hits.add(url)
+    if profile == "youghal" and len(hits) > 1:
+        # "December 2026 Parish Newsletter" (monthly) and "This week's Parish Newsletter" are both up.
+        weekly = {url for url, text in links if url in hits and "this week" in text.lower()}
+        hits = weekly or hits
     return next(iter(hits)) if len(hits) == 1 else None
 
 
@@ -119,7 +124,7 @@ def proved_bulletin(profile: str, body: bytes, target: date) -> bool:
     if not body.startswith(b"%PDF-") or len(body) > _PDF_LIMIT:
         return False
     try:
-        pages = _pdf_page_texts(PdfReader(io.BytesIO(body)), 1, body)
+        pages = _pdf_page_texts(PdfReader(io.BytesIO(body)), 2 if profile == "youghal" else 1, body)
     except Exception:
         return False
     first = "\n".join(line.strip() for line in pages[0].splitlines() if line.strip()) if pages else ""
@@ -136,7 +141,8 @@ def proved_bulletin(profile: str, body: bytes, target: date) -> bool:
     if profile == "youghal":
         # Publisher link proves the month only; a Sunday date must never be
         # created from an opaque hash. Check this is a real parish bulletin.
-        return bool(re.match(r"Parish of Youghal\b", first, re.I) and re.search(r"(?m)^(?:Weekday Masses|Saturday evening|Sunday morning)\b", first, re.I))
+        # "This week's Parish Newsletter" (20/12/2026) can be left up: the paper itself must show this Sunday.
+        return bool(re.search(r"\bYoughal\b", first, re.I) and weighed_as_this_week(pages, target, schedule_is_enough=True)[0])
     if profile == "stmarysparishcreggan":
         return bool(
             re.search(r"Parish of St Mary['’]s\s+Creggan\b", first[:2000], re.I)

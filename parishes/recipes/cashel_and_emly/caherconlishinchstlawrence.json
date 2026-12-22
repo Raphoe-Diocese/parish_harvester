@@ -2,22 +2,29 @@
   "parish_key": "caherconlishinchstlawrence",
   "display_name": "Caherconlish & Inch St. Lawrence",
   "diocese": "cashel_and_emly",
-  "recorded_date": "2026-12-04",
-  "start_url": "https://ccpp.ie/newsletter/",
+  "recorded_date": "2026-12-22",
+  "start_url": "https://ccpp.ie/events.php?type=newsletters",
   "site_type": "http_scrape_newest_pdf",
   "playbook_type": "direct_download",
   "steps": [
     {
       "action": "goto",
-      "url": "https://ccpp.ie/newsletter/"
+      "url": "https://ccpp.ie/events.php?type=newsletters"
     }
   ],
   "version": 2,
   "href_patterns": [
-    "/content/newsletters/"
+    "content/newsletters/"
   ],
-  "example_url": "https://ccpp.ie/content/newsletters/parish_notes_wk48_-_26.11.26.pdf",
   "operator_notes": [
-    "04/12/2026: own website ccpp.ie found. Weekly parish_notes_wkNN_-_DD.MM.YY.pdf; the date is the Thursday before the Sunday."
-  ]
+    "22/12/2026: Named by week number and Thursday (wk51_-_17.12.26 is for 20/12/2026)."
+  ],
+  "status": "active",
+  "skip": false,
+  "bulletin_layout": {
+    "strategy": "newest_dated",
+    "position": "top"
+  },
+  "timeout_ms": 45000,
+  "total_timeout_s": 180
 }

@@ -447,6 +447,8 @@ def extract_date_from_string(text: str) -> date | None:
     # encoded, the "20" of "%20" joined the day and read as the year 2013.
     if text and "%" in text:
         text = unquote(text)
+    # "Vol-14-7-20-December-2026" is volume 14, number 7 (Murragh), not 14/7/2020.
+    text = re.sub(r"(?i)\bvol(?:ume)?[\s._-]*\d{1,3}[\s._-]+(?:(?:no|issue)[\s._-]*)?\d{1,3}(?=[\s._-]+\d{1,2}(?:st|nd|rd|th)?[\s._-]+[a-z]{3})", "", text or "")
     text = drop_times_after_months(join_split_years(text))
     irish = _irish_october_date(text)
     if irish:
@@ -546,6 +548,13 @@ def extract_date_from_string(text: str) -> date | None:
         try:
             year = 2000 + int(m.group(3))
             parsed = date(year, int(m.group(2)), int(m.group(1)))
+            # St John's Tralee: /2026/12/newsletter-261220.pdf is 20/12/2026 written
+            # year first, not 26/12/2020. The upload folder settles it.
+            folder = re.search(r"/(20\d{2})/(0[1-9]|1[0-2])/", text)
+            if folder and year != int(folder[1]) and 2000 + int(m.group(1)) == int(folder[1]):
+                year_first = date(int(folder[1]), int(m.group(2)), year - 2000) if year > 2000 else None
+                if year_first and abs(year_first.month - int(folder[2])) <= 1:
+                    return year_first
             return prefer_upload_folder_year(text, parsed)
         except ValueError:
             pass

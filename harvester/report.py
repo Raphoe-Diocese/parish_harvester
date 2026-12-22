@@ -514,6 +514,7 @@ def generate_report(
     report_json: Path,
     report_txt: Path,
     target: date,
+    full_run: bool = False,
 ) -> dict:
     """
     Move downloaded PDFs from raw_dir to current_dir, write report files.
@@ -616,7 +617,9 @@ def generate_report(
                 "file_type": r.file_type,
                 **_bulletin_date_fields(r.url, pdf_path=r.file_path, target=target),
                 **_file_evidence(dest or r.file_path, target),
+                **_second_look_note(r),
             }
+            _keep_fingerprint(entry, r)
             downloaded.append(entry)
         elif r.status == "html_link":
             html_links.append({
@@ -636,7 +639,7 @@ def generate_report(
                 "parish": r.key,
                 "display_name": r.display_name,
                 "url": r.url,
-                "error": r.error,
+                "error": _failure_text(r),
                 **({"diagnosis": r.diagnosis} if getattr(r, "diagnosis", None) else {}),
             })
 
@@ -659,6 +662,11 @@ def generate_report(
     }
 
     reconcile_report_with_recipes(report)
+    if full_run:
+        # keep_this_week asks for proof only after an all-dioceses run has
+        # tried a parish this week. Kept beside the rows, not in them, so the
+        # referees that rebuild a row cannot drop it.
+        report["full_run_weeks"] = {r.key: str(target) for r in results}
     # The human-readable report must agree with the deduplicated JSON; the
     # old local bucket variables predated reconciliation and overcounted OK.
     downloaded = report["downloaded"]
@@ -714,6 +722,33 @@ def generate_report(
     return report
 
 
+def _second_look_note(r: "FetchResult") -> dict:
+    """What a re-run kept, replaced or gained, and why (keep_this_week)."""
+    diag = r.diagnosis if isinstance(getattr(r, "diagnosis", None), dict) else {}
+    if diag.get("rule"):
+        return {"second_look": f"rule {diag['rule']}: {diag.get('why', '')}; not taken: {diag.get('refused_url', '')}"}
+    return {"second_look": diag["second_look"]} if diag.get("second_look") else {}
+
+
+def _keep_fingerprint(entry: dict, r: "FetchResult") -> None:
+    """A kept published copy reports the fingerprint of the accepted download."""
+    diag = r.diagnosis if isinstance(getattr(r, "diagnosis", None), dict) else {}
+    evidence = diag.get("kept_evidence")
+    if evidence:
+        entry.pop("last_pdf_text_sha256", None)
+        entry.update(evidence)
+
+
+def _failure_text(r: "FetchResult") -> str:
+    """A failed row must never have an empty reason (Kildare, 20/12/2026)."""
+    if r.error:
+        return r.error
+    if r.status == "ok":
+        return (f"Download reported success but the file was not there when the report "
+                f"was written ({r.file_path or 'no file path'})")
+    return f"Harvest ended with status '{r.status}' and gave no reason"
+
+
 def _result_to_report_entry(
     r: "FetchResult", current_dir: Path, target: date | None = None
 ) -> tuple[str, dict | None]:
@@ -753,6 +788,7 @@ def _result_to_report_entry(
             **_bulletin_date_fields(r.url, pdf_path=r.file_path, target=target),
             **_file_evidence(dest or r.file_path, target),
         }
+        _keep_fingerprint(entry, r)
         diag = r.diagnosis if isinstance(getattr(r, "diagnosis", None), dict) else {}
         if diag.get("recovery") == "site_discovery":
             # Stitch writes this into parishes/site_patterns.json so the Brain
@@ -781,7 +817,7 @@ def _result_to_report_entry(
         "parish": r.key,
         "display_name": r.display_name,
         "url": r.url,
-        "error": r.error,
+        "error": _failure_text(r),
     }
 
 
@@ -843,6 +879,8 @@ def merge_diocese_reports(reports: list[dict]) -> dict:
         src_date = str(src.get("target_date") or "").strip()
         if src_date and (not out["target_date"] or src_date > str(out["target_date"])):
             out["target_date"] = src_date
+        if src.get("full_run_weeks"):
+            out.setdefault("full_run_weeks", {}).update(src["full_run_weeks"])
         keys: list[str] = []
         for section in ("downloaded", "html_links", "skipped", "failed", "stale_rejected"):
             for item in src.get(section) or []:
@@ -957,6 +995,7 @@ def keep_this_weeks_downloads(
     Returns the keys kept.
     """
     from .fetcher import FetchResult
+    from .keep_this_week import kept_evidence
 
     try:
         report = json.loads(Path(report_path).read_text(encoding="utf-8"))
@@ -986,7 +1025,11 @@ def keep_this_weeks_downloads(
             url=str(entry.get("url") or r.url),
             file_path=proof,
             file_type=str(entry.get("file_type") or "pdf"),
-            diagnosis={"kept_from_earlier_run": True, "this_run_error": (r.error or r.stale_reason or "")[:300]},
+            diagnosis={
+                "kept_from_earlier_run": True,
+                "this_run_error": (r.error or r.stale_reason or "")[:300],
+                "kept_evidence": kept_evidence(entry, target.isoformat()),
+            },
         )
         kept.append(r.key)
     return kept

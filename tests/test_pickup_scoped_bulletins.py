@@ -31,10 +31,10 @@ def test_scope_and_explicit_target():
 
 @pytest.mark.parametrize("profile,url,label,file,returns", [
     ("glounthaune", GL, "13 December 2026", "cork_and_ross/glounthaune", True),
-    ("youghal", YO, "Download December 2026 Parish Newsletter", "cloyne/youghal", False),
+    ("youghal", YO, "Download December 2026 Parish Newsletter", "cloyne/youghal", True),
     ("stmarysparishcreggan", CR, "Sunday 13th December", "derry/stmarysparishcreggan", True),
 ])
-def test_replay_is_bounded_and_monthly_issue_does_not_become_weekly(tmp_path, monkeypatch, profile, url, label, file, returns):
+def test_replay_is_bounded_and_only_a_proved_issue_is_saved(tmp_path, monkeypatch, profile, url, label, file, returns):
     dest = tmp_path / "test.pdf"
     calls = []
 
@@ -51,7 +51,9 @@ def test_replay_is_bounded_and_monthly_issue_does_not_become_weekly(tmp_path, mo
     monkeypatch.setattr(scoped, "proved_bulletin", lambda *a: a[0] == profile and a[2] == SUNDAY)
     path = Path(__file__).parents[1] / "parishes/recipes" / (file + ".json")
     if returns:
-        assert asyncio.run(replay.replay_recipe(path, dest, None, target_date=SUNDAY)) == (dest, "pdf", url)
+        # Youghal's paper prints no date of its own, so the proven Sunday goes with it.
+        given = f"{url}?bulletin_date={SUNDAY.isoformat()}" if profile == "youghal" else url
+        assert asyncio.run(replay.replay_recipe(path, dest, None, target_date=SUNDAY)) == (dest, "pdf", given)
         assert dest.read_bytes() == b"%PDF-checked"
     else:
         with pytest.raises(replay.UnverifiedParishMediaError, match="no Sunday issue date"):
@@ -69,12 +71,15 @@ def test_wrong_masthead_or_week_does_not_prove_a_glounthaune_issue(monkeypatch):
         assert scoped.proved_bulletin("glounthaune", b"%PDF-genuine", SUNDAY) == expected
 
 
-def test_youghal_needs_both_parish_masthead_and_bulletin_content(monkeypatch):
+def test_youghal_must_show_this_sunday_itself(monkeypatch):
+    # Weekly since December 2026; "This week's Parish Newsletter" can be left up after its week.
+    body = ("\nParish Newsletter\nTel: 024 92270\nMass 10am\nAnniversaries\nConfessions\nCollection\n" + "Notices for the parish. " * 25)
     monkeypatch.setattr(scoped, "PdfReader", lambda b: object())
     for text, expected in [
-        ("PARISH OF YOUGHAL\nSaturday evening\nHoly Family 7.00pm", True),
-        ("PARISH OF YOUGHAL\nThird Sunday of Advent, Year B", False),
-        ("PARISH OF CARRAIG\nSaturday evening\nMass 7pm", False),
+        (f"PARISH OF YOUGHAL\nThird Sunday of Advent 2026\nSunday {SUNDAY.day}th December 2026" + body, True),
+        ("PARISH OF YOUGHAL\nSecond Sunday of Advent\nSunday 6th December 2026" + body, False),
+        ("PARISH OF YOUGHAL\nSaturday evening\nHoly Family 7.00pm", False),
+        (f"PARISH OF CARRAIG\nSunday {SUNDAY.day}th December 2026" + body, False),
     ]:
         monkeypatch.setattr(scoped, "_pdf_page_texts", lambda *a: [text])
         assert scoped.proved_bulletin("youghal", b"%PDF-checked", SUNDAY) == expected

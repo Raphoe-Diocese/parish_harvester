@@ -6,27 +6,19 @@
   "start_url": "https://www.dioceseofkerry.ie/parish/fossa/",
   "site_type": "http_scrape_newest_pdf",
   "href_patterns": [
-    ".pdf",
-    "Newsletter",
-    "Sunday",
-    "ordinary",
-    "Ordinary",
-    "October",
-    "November",
-    "Oct",
-    "uploads",
-    "Publication"
+    "Sunday-of-",
+    "Sunday-in-",
+    "Sunday-1",
+    "Sunday-2"
   ],
   "href_skip_patterns": [
     "statement",
-    "Financial",
-    "donate"
+    "Financial"
   ],
   "max_bulletin_pages": 8,
   "timeout_ms": 45000,
   "total_timeout_s": 180,
-  "recorded_date": "2026-10-29",
-  "example_url": "https://www.dioceseofkerry.ie/wp-content/uploads/2026/10/30th-Sunday-in-ordinary-time-24.25-Oct.-2026.pdf",
+  "recorded_date": "2026-12-22",
   "steps": [
     {
       "action": "goto",
@@ -34,9 +26,7 @@
     }
   ],
   "operator_notes": [
-    "29/10/2026 directory hunt: 30th-Sunday-in-ordinary-time-24.25-Oct.-2026.pdf is 25/10/2026 (HEAD 200 application/pdf). Score filename on the Kerry diocese parish card. Do not pin the dated filename.",
-    "29/10/2026 harvest: Too many pages 5 (max 4) — set max_bulletin_pages 8.",
-    "13/12/2026: held before the harvest after an old June issue (11th Sunday) stamped as this week's was published as the 06/12 newsletter (Frank 13/12/2026)."
+    "22/12/2026: Its own page on the diocese site lists each week, named after the church Sunday. Newest dated wins."
   ],
   "do_not": [
     "Do not pin the dated PDF.",
@@ -48,6 +38,7 @@
     "strategy": "newest_dated",
     "position": "top"
   },
-  "skip": true,
-  "reason": "Held 13/12/2026: the link picked an old June issue (11th Sunday) stamped as this week's instead of the newsletter. Fix the link, with a test harvest, before switching back on."
+  "skip": false,
+  "playbook_type": "direct_download",
+  "status": "active"
 }
