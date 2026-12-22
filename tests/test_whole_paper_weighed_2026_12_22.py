@@ -192,3 +192,13 @@ def test_youghal_takes_this_weeks_paper_when_the_monthly_is_up_too():
     base = "https://www.youghalcatholicparish.com/_files/ugd/2e9a08_"
     links = [(base + "4" * 32 + ".pdf", "December 2026 Parish Newsletter"), (base + "5" * 32 + ".pdf", "This week's Parish Newsletter")]
     assert candidate_url("youghal", links, SUNDAY) == links[1][0]
+
+
+def test_volume_numbers_and_code_apostrophes():
+    from harvester.publisher_scoped_bulletin import candidate_url
+    from harvester.utils import extract_date_from_string
+
+    assert extract_date_from_string("Vol-14-7-20-December-2026.pdf") == SUNDAY
+    assert extract_date_from_string("Vol-14-6-13-December-2026.pdf") == date(2026, 12, 13)
+    link = "https://www.youghalcatholicparish.com/_files/ugd/2e9a08_" + "5" * 32 + ".pdf"
+    assert candidate_url("youghal", [(link, "Download This week&#x27;s Parish Newsletter")], SUNDAY) == link

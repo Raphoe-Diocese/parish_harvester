@@ -1869,13 +1869,13 @@ def text_date_before_harvest_week(text: str, target: date) -> date | None:
     return max(before)
 
 
-def pdf_date_before_harvest_week(path: Path, target: date) -> date | None:
+def pdf_date_before_harvest_week(path: Path, target: date, url: str | None = None) -> date | None:
     """Own printed date when this PDF must stay out of the collated book.
 
     The front page decides. A later page does not replace a front page that
     is already dated before this week. When the front page has no issue
     date, a later page can still show that the paper is old. No printed
-    date returns None. The file name and the harvest Sunday are not used.
+    date returns None. The harvest Sunday is not used; the file name only helps weigh the paper.
     """
     try:
         pages = read_pdf_page_texts(Path(path), max_pages=4)
@@ -1883,7 +1883,7 @@ def pdf_date_before_harvest_week(path: Path, target: date) -> date | None:
         return None
     if not pages or not any(page.strip() for page in pages):
         return None
-    if weighed_as_this_week(pages, target)[0]:
+    if weighed_as_this_week(pages, target, url)[0]:
         return None
     front = text_date_before_harvest_week(pages[0], target)
     if front is not None:
@@ -2379,7 +2379,7 @@ def freshness_verdict_for_ok_result(
     for path in candidates:
         if not path.exists():
             continue
-        too_old = pdf_date_before_harvest_week(path, target)
+        too_old = pdf_date_before_harvest_week(path, target, url or None)
         if too_old is not None:
             if _issue_schedule_covers_target_sunday(path, target, too_old):
                 return FreshnessVerdict(

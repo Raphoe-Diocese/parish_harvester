@@ -447,6 +447,8 @@ def extract_date_from_string(text: str) -> date | None:
     # encoded, the "20" of "%20" joined the day and read as the year 2013.
     if text and "%" in text:
         text = unquote(text)
+    # "Vol-14-7-20-December-2026" is volume 14, number 7 (Murragh), not 14/7/2020.
+    text = re.sub(r"(?i)\bvol(?:ume)?[\s._-]*\d{1,3}[\s._-]+(?:(?:no|issue)[\s._-]*)?\d{1,3}(?=[\s._-]+\d{1,2}(?:st|nd|rd|th)?[\s._-]+[a-z]{3})", "", text or "")
     text = drop_times_after_months(join_split_years(text))
     irish = _irish_october_date(text)
     if irish:
