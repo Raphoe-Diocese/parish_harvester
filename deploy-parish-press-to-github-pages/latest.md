@@ -1,10 +1,10 @@
-# Deploy Parish Press to GitHub Pages — run 51197293408
+# Deploy Parish Press to GitHub Pages — run 51201877322
 
-- Title: Merge pull request #850 from Raphoe-Diocese/claude/christmas-masses
-- Event: push · branch main · commit cb983360
-- Started: 2026-12-22T23:25:25Z · updated: 2026-12-22T23:33:12Z
+- Title: Deploy Parish Press to GitHub Pages
+- Event: workflow_dispatch · branch main · commit 00591c37
+- Started: 2026-12-22T23:51:10Z · updated: 2026-12-22T23:57:58Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/51197293408
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/51201877322
 
 ## Jobs
 
@@ -15,4 +15,4 @@
 
 - warning: 1
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/51197293408) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/51201877322) for details.
