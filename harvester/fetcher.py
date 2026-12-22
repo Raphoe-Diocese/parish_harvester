@@ -3122,6 +3122,7 @@ async def fetch_parish(
         int(host_profile.get("total_timeout_s", TOTAL_TIMEOUT_S)),
     )
     timeout_diag = _timeout_diagnosis(recipe_meta, host_profile)
+    timeouts = 0
     for attempt in range(total_attempts):
         try:
             async with asyncio.timeout(parish_timeout_s):
@@ -3171,6 +3172,14 @@ async def fetch_parish(
             )
         except Exception as exc:
             last_error = str(exc) or f"{type(exc).__name__} with no message"
+
+        # A website that used up its whole time twice is not answering this machine. A third go
+        # only holds up the rest: Dublin took over an hour and a half on 22/12/2026. A later run,
+        # on another machine, is what brings it in.
+        timeouts += last_error == "Total timeout exceeded"
+        if timeouts >= 2:
+            print(f"  ⏭️  {entry.key}: no answer in two full tries; left for the next run")
+            break
 
         if attempt < total_attempts - 1:
             print(
