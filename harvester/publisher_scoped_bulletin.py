@@ -8,7 +8,7 @@ from urllib.parse import urlsplit
 
 from pypdf import PdfReader
 
-from .bulletin_freshness import _pdf_page_texts, heading_date_in_pdf_bytes
+from .bulletin_freshness import _pdf_page_texts, heading_date_in_pdf_bytes, weighed_as_this_week
 
 GL = "https://parishestogether.ie/notices/newsletters"
 YO = "https://www.youghalcatholicparish.com/"
@@ -105,7 +105,7 @@ def candidate_url(profile: str, links: list[tuple[str, str]], target: date) -> s
         elif profile == "youghal":
             if (parsed.netloc == "www.youghalcatholicparish.com"
                     and re.fullmatch(r"/_files/ugd/[0-9a-f]{6}_[0-9a-f]{32}\.pdf", parsed.path)
-                    and re.fullmatch(rf"(?:Download )?{month} {target.year} Parish Newsletter", label, re.I)):
+                    and re.fullmatch(rf"(?:Download )?(?:{month} {target.year}|This week['’]s) Parish Newsletter", label, re.I)):
                 hits.add(url)
         elif profile == "stmarysparishcreggan":
             if (parsed.netloc == "files.leadconnectorhq.com"
@@ -136,6 +136,11 @@ def proved_bulletin(profile: str, body: bytes, target: date) -> bool:
     if profile == "youghal":
         # Publisher link proves the month only; a Sunday date must never be
         # created from an opaque hash. Check this is a real parish bulletin.
+        # "This week's Parish Newsletter" (20/12/2026) can be left up: the paper itself must show this Sunday.
+        if weighed_as_this_week(pages, target)[0]:
+            return bool(re.search(r"\bYoughal\b", first, re.I))
+        if re.search(r"\b(?:Sunday|Sun)\b[^\n]*\b\d{1,2}(?:st|nd|rd|th)\b", first[:1500], re.I):
+            return False
         return bool(re.match(r"Parish of Youghal\b", first, re.I) and re.search(r"(?m)^(?:Weekday Masses|Saturday evening|Sunday morning)\b", first, re.I))
     if profile == "stmarysparishcreggan":
         return bool(

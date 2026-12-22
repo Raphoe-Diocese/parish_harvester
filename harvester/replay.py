@@ -176,7 +176,10 @@ _ALWAYS_NON_BULLETIN_RE = re.compile(
     r"gdpr|\bprivacy\b|privacy[-_\s]?policy|wedding[-_\s]?parish|\bwedding\b|"
     r"order[-_\s]?of[-_\s]?mass|giftaid|gift[-_\s]?aid|"
     r"financial[-_\s]?statement|income[-_\s]?(?:&|and)?[-_\s]?expenditure|"
-    r"dataentry|data[-_\s]?entry|new[-_\s]?parishioner|parishioner[-_\s]?form",
+    r"dataentry|data[-_\s]?entry|new[-_\s]?parishioner|parishioner[-_\s]?form|"
+    # LOOK! is a children's leaflet many parishes post beside the newsletter; the
+    # diocese's safeguarding newsletter went up as Sutton's (14/12 and 20/12/2026).
+    r"/look[-_\s!]+(?:sunday|\d)|safeguarding[-_\s]*newsletter",
     re.IGNORECASE,
 )
 _NON_BULLETIN_RE = re.compile(

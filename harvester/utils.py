@@ -546,6 +546,13 @@ def extract_date_from_string(text: str) -> date | None:
         try:
             year = 2000 + int(m.group(3))
             parsed = date(year, int(m.group(2)), int(m.group(1)))
+            # St John's Tralee: /2026/12/newsletter-261220.pdf is 20/12/2026 written
+            # year first, not 26/12/2020. The upload folder settles it.
+            folder = re.search(r"/(20\d{2})/(0[1-9]|1[0-2])/", text)
+            if folder and year != int(folder[1]) and 2000 + int(m.group(1)) == int(folder[1]):
+                year_first = date(int(folder[1]), int(m.group(2)), year - 2000) if year > 2000 else None
+                if year_first and abs(year_first.month - int(folder[2])) <= 1:
+                    return year_first
             return prefer_upload_folder_year(text, parsed)
         except ValueError:
             pass

@@ -2953,7 +2953,7 @@ def weighed_as_this_week(pages: list[str], target: date, url: str | None = None)
 
     lines = [" ".join(line.split()) for page in pages[:2] for line in _nonempty_text_lines(page)]
     text = " ".join(lines)
-    if len(re.sub(r"\W", "", text)) < 400 or file_name_dated_elsewhere(url, target):
+    if len(re.sub(r"\W", "", text)) < 400:
         return False, ""
     saturday, week_ago = target - timedelta(days=1), {target - timedelta(days=n) for n in (7, 8)}
     weekend = {(d.day, d.month) for d in (saturday, target)}
@@ -2995,6 +2995,12 @@ def weighed_as_this_week(pages: list[str], target: date, url: str | None = None)
         for named in here:
             if len(line) < 60 and not is_near(named, range(4)) and not against:
                 against = f"names another church Sunday: {line[:60]}"
+    # Rathdrum named its 20/12/2026 paper "20-December-2027": only next year's date on
+    # the same day, and this Sunday's full date on the paper, is taken as a slip.
+    if file_name_dated_elsewhere(url, target):
+        slip = full_date and any((d, m) in weekend and y == target.year + 1 for d, m, y in name_dates)
+        if not slip:
+            return False, "the file name is dated in another week"
     if against and not (title and not against.startswith("names")):
         return False, against
     right, wrong = _weekdays_fit(lines, target)
@@ -3003,5 +3009,10 @@ def weighed_as_this_week(pages: list[str], target: date, url: str | None = None)
     signs = [label for label, on in (
         ("full date", full_date), ("church Sunday", church), ("file name", named_day or named_full),
         ("days of the week fit", right >= 1), ("the week ahead", len(coming) >= 2)) if on]
-    proved = (full_date and len(signs) >= 2) or (church and right >= 1 and not wrong)
+    proved = (
+        (full_date and len(signs) >= 2)
+        or (church and right >= 1 and not wrong)
+        # Clara, Mohill, Bonnybrook: the date and year are only in the paper's own file name.
+        or (named_full and right >= 2 and not wrong)
+    )
     return proved, " + ".join(signs)
