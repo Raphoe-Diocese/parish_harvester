@@ -41,6 +41,8 @@ for bucket in ("downloaded", "html_links", "skipped", "failed", "stale_rejected"
                         png.unlink()
                 row["chars"] = len(text)
                 row["first_lines"] = re.sub(r"\S+@\S+", "[email]", re.sub(r"\s+", " ", text))[:1500]
+            if pdf.is_file() and key == "drive-1jmslbrliw":
+                import shutil; shutil.copy(pdf, out / "raphoe.pdf")
             rows[key] = {"bucket": bucket, **row}
 (out / f"{diocese}-{part}.json").write_text(json.dumps({"exit": code, "seconds": round(time.time() - t), "asked": mine, "rows": rows}, indent=1))
 print("asked", len(mine), "downloaded", sum(r["bucket"] == "downloaded" for r in rows.values()))
