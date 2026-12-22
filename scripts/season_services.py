@@ -28,7 +28,7 @@ import re
 import subprocess
 import sys
 import tempfile
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -238,19 +238,21 @@ def _church_as_printed(church: str, quote: str, text: str, own_name: str) -> str
     """The part of the reader's church name that is printed beside the time; '' for the parish's own name; else unchanged."""
     if check.fold(church) and (check.fold(church) in own_name or own_name and own_name in check.fold(church)):
         return ""  # the parish's name stands above its Masses anyway
-    whole = check.fold(text)
-    at = whole.find(check.fold(quote))
-    near = whole[max(0, at - check.WINDOW): at + len(check.fold(quote)) + check.WINDOW] if at >= 0 else ""
+    whole, letters = check._folded(text)
+    at, size = whole.find(check.fold(quote)), len(check.fold(quote))
+    near = text[letters[max(0, at - check.WINDOW)]: letters[min(len(letters), at + size + check.WINDOW) - 1] + 1] if at >= 0 and size else ""
     parts = [p.strip() for p in church.split(",") if p.strip()]
     kept = [p for p in parts if check.church_words(p) and check.church_named(p, near)]
-    return ", ".join(kept) if kept and len(kept) < len(parts) else church
+    # "Sacred Heart Church, Omagh" with only the church beside the time: the church. Both far apart: the church as well.
+    return kept[0] if kept and len(parts) > 1 else church
 
 
 def _columns(line: str) -> list[str]:
     return [re.sub(r"\s+", " ", x).strip(" |") for x in re.split(r" {3,}", line) if x.strip(" |")]
 
 
-def _from_text(clock: str, church: str, kind_conf: bool, item: dict, number: str, lines: list[str], text: str, own_name: str) -> str:
+def _from_text(clock: str, church: str, kind_conf: bool, item: dict, number: str, lines: list[str], text: str, own_name: str,
+               others=()) -> str:
     """Fill in the item from the newsletter's text; returns the problem, '' when the newsletter bears it out."""
     m = re.fullmatch(r"(\d+)(?:@(\d+))?", number)
     n = int(m[1]) if m else -1
@@ -261,15 +263,16 @@ def _from_text(clock: str, church: str, kind_conf: bool, item: dict, number: str
     if not quote:
         return "no quote"
     item.update(time=_printed_time(clock, lines[at]), source=quote, church=church)
-    if m and m[2] and church and int(m[2]) < len(lines) and check.church_named(church, check.fold(lines[int(m[2])])):
+    if m and m[2] and church and int(m[2]) < len(lines) and (
+            check.church_named(church, lines[int(m[2])]) or check.church_named(church, f"{lines[int(m[2])]} {quote}")):
         item["church_source"] = lines[int(m[2])][:300]
     errs: list[str] = []
-    check._check_service(item, "", kind_conf, text, errs, set())
+    check._check_service(item, "", kind_conf, text, errs, set(), others=others)
     if errs and church and all("church" in e for e in errs):
         item["church"], errs = _church_as_printed(church, quote, text, own_name), []
         if item["church"] == church:
             return "the church is not named near that time"
-        check._check_service(item, "", kind_conf, text, errs, set())
+        check._check_service(item, "", kind_conf, text, errs, set(), others=others)
     return errs[0].strip(": ") if errs else ""
 
 
@@ -297,14 +300,15 @@ def _from_layout(clock: str, church: str, item: dict, number: str, pdf: Path, pa
         # the narrowest printed words that name the church: its own column, the heading, then the whole line
         tries = [*parts, *(f"{h} … {parts[0]}" for h in [*_columns(heading), flat(heading)] if h), flat(line(m[1], m[2])),
                  f"{flat(heading)} … {flat(line(m[1], m[2]))}"]
-        good = next((q for q in tries if check.church_named(church, check.fold(q))), "")
+        good = next((q for q in tries if check.church_named(church, q)), "")
         if good:
             quote = good
         else:
-            named = [p.strip() for p in church.split(",") if check.church_words(p) and check.church_named(p, check.fold(tries[-1]))]
-            if named:
-                church = ", ".join(named)
-                quote = next(q for q in tries if check.church_named(church, check.fold(q)))
+            named = [p.strip() for p in church.split(",") if check.church_words(p) and check.church_named(p, tries[-1])]
+            # as much of the name as one printed line bears out: both parts of it, else the first that is there
+            told = next(((c, q) for c in dict.fromkeys([", ".join(named), *named]) if c for q in tries if check.church_named(c, q)), None)
+            if told:
+                church, quote = told
             elif own_name and check.fold(church) and (check.fold(church) in own_name or own_name in check.fold(church)):
                 church = ""
             else:
@@ -313,20 +317,43 @@ def _from_layout(clock: str, church: str, item: dict, number: str, pdf: Path, pa
     return ""
 
 
+_DAY_WORDS = {
+    (12, 24): re.compile(r"christmas eve|o[ií]che nollag|\b24\s?(?:th)?\b(?!\s*[.:]\s*\d)|\bthu(?:rs?)?(?:day)?\b", re.I),
+    (12, 25): re.compile(r"christmas (?:day|morning)|l[áa] nollag|\b25\s?(?:th)?\b(?!\s*[.:]\s*\d)|\bfri(?:day)?\b", re.I),
+    (12, 26): re.compile(r"st\.? stephen|st\.? stephan|\b26\s?(?:th)?\b(?!\s*[.:]\s*\d)|\bsat(?:urday)?\b", re.I),
+    (12, 27): re.compile(r"holy family|\b27\s?(?:th)?\b(?!\s*[.:]\s*\d)|\bsun(?:day)?\b", re.I),
+    (12, 22): re.compile(r"\b22\s?(?:nd)?\b(?!\s*[.:]\s*\d)|\btue(?:s(?:day)?)?\b", re.I),
+    (12, 23): re.compile(r"\b23\s?(?:rd)?\b(?!\s*[.:]\s*\d)|\bwed(?:nesday)?\b", re.I),
+}
+
+
+def _wrong_day(day: date, words: str) -> str:
+    """The words a reader copied off a picture name another day and not this one."""
+    if (day.month, day.day) not in _DAY_WORDS:
+        return ""
+    named = {d for d, rx in _DAY_WORDS.items() if rx.search(words)}
+    after = day + timedelta(days=1)
+    if (after.month, after.day) in named and re.search(r"vigil|midnight", words, re.I):
+        return ""  # the vigil of Sunday 27th is printed under that Sunday
+    return "the printed words are for another day" if named and (day.month, day.day) not in named else ""
+
+
 def services_of(rows: list[list[str]], lines: list[str], text: str, parish: str = "", *, pdf: Path | None = None,
                 shared: bool = False) -> tuple[list[dict], list[dict], list[str]]:
     """(services, confessions, what was left out and why) for one newsletter; ``shared``: other parishes use the same paper."""
     own_name = "" if shared else check.fold(parish)
     pages: dict[int, list[str]] = {}
+    churches = sorted({row[2] for row in rows if row[2] not in ("", "-")})
     services, confessions, left = [], [], []
     seen: set[tuple] = set()
     for code, clock, church, kind, number, note, words in rows:
         if clock == "none":
             continue
         shown = "|".join((code, clock, church, kind, number, note))
-        m = re.fullmatch(r"(\d{2}):([0-5]\d)\??", clock)
+        doubtful, clock = clock.endswith("?"), clock.rstrip("?")
+        m = re.fullmatch(r"(\d{2}):([0-5]\d)", clock)
         conf = code in ("K22", "K23", "K24")
-        if "UNSURE" in note.upper() or not m or not (conf or code in DAYS):
+        if doubtful or "UNSURE" in note.upper() or not m or not (conf or code in DAYS):
             left.append(f"{shown}: {'reader not sure' if m else 'cannot be read'}")
             continue
         church = "" if church in ("-", "") else church.strip(" .,:;")
@@ -341,11 +368,11 @@ def services_of(rows: list[list[str]], lines: list[str], text: str, parish: str 
         if number.startswith("eye:") and number[4:].isdigit():
             item.update(time=_printed_time(clock[:5], words), pdf_verified=True, pdf_page=int(number[4:]), pdf_quote=words)
             problem = ("" if item["time"] else "that time is not in the printed words") or (
-                "" if not church or check.church_named(church, check.fold(words)) else "the church is not in the printed words")
+                "" if not church or check.church_named(church, words) else "the church is not in the printed words") or _wrong_day(day, words)
         elif ":" in number and pdf is not None:
             problem = _from_layout(clock[:5], church, item, number, pdf, pages, own_name)
         else:
-            problem = _from_text(clock[:5], church, conf, item, number, lines, text, own_name)
+            problem = _from_text(clock[:5], church, conf, item, number, lines, text, own_name, churches)
         if not problem and (wrong := check.weekday_problems(item.get("pdf_quote") or "")):
             problem = f"the newsletter's weekday and date do not go together ({', '.join(wrong)})"
         if not problem and shared and not item["church"]:

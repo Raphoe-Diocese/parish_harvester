@@ -44,7 +44,7 @@
     '<a role="menuitem" data-how="email" href="mailto:?subject=' + enc(title) + "&body=" + enc(url) + '"><span class="ic" style="background:#5f6b7a">@</span>Email</a>' +
     '<button type="button" role="menuitem" data-how="copy"><span class="ic" style="background:#1a6b6b">⧉</span>Copy link</button>' +
     "</div>";
-  var card = document.getElementById("pp-this-week"), here = document.querySelector("[data-pp-share-here]");
+  var card = document.getElementById("pp-this-week"), here = document.getElementById("pp-share-here");
   if (here) {  // a place kept for it on the page: never on top of the words
     box.style.cssText = "position:relative;left:auto;bottom:auto;z-index:auto;width:fit-content";
     here.appendChild(box);

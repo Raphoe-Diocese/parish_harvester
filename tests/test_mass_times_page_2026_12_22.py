@@ -136,9 +136,9 @@ def test_the_main_find_box_knows_the_town_too():
 
 def test_the_share_button_has_its_own_place_on_these_pages():
     out = diocese(entry("navan", "Navan", ["Mass, 6pm"]))
-    assert out.count("data-pp-share-here") == 1
+    assert out.count('id="pp-share-here"') == 1
     script = (ROOT / "docs/assets/share.js").read_text(encoding="utf-8")
-    assert "[data-pp-share-here]" in script
+    assert 'getElementById("pp-share-here")' in script
 
 
 def test_fonts_and_styles_come_from_our_own_site():
@@ -187,7 +187,7 @@ def test_every_neighbour_named_in_the_table_really_prints_those_churches():
     assert len(pairs) >= 100
     for place, pair in pairs.items():
         folder, key = pair["from"].split("/")
-        printed = {s["church"] for s in data[folder][key]["services"]}
+        printed = {s["church"] for s in [*data[folder][key]["services"], *data[folder][key]["confessions"]]}
         assert place.split("/")[1] in status, place
         assert set(pair["churches"]) <= printed, (place, set(pair["churches"]) - printed)
 

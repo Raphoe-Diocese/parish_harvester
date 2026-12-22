@@ -17,6 +17,7 @@ import "./reader_feedback_honeypot.mjs";
 import "./signup_box.mjs";
 import "./pdf_draw_retry.mjs";
 import "./share_analytics.mjs";
+import "./mass_times_find.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
 

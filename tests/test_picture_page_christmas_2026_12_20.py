@@ -105,9 +105,14 @@ def test_every_excerpt_contains_its_clock_and_page_is_the_printed_one():
             assert c["url"].endswith(f"{key}-{ISSUE}.pdf#page=1"), (key, c["url"])
 
 
+# The newsletter of 20/12/2026 as the register had it that week: the review is for exactly these bytes.
+PINNED = {"tullamore": "25c1dc6fb462676ceb2f20afbfa20fe63f78ffe8763eec4cd238cc34a019895d"}
+
+
 def test_pinned_to_the_register_hash_and_an_archived_copy():
+    assert set(REVIEWS) == set(PINNED)
     for key, review in REVIEWS.items():
-        assert review["bulletin_date"] == ISSUE, key
+        assert (review["bulletin_date"], review["register_pdf_sha256"]) == (ISSUE, PINNED[key]), key
         if REGISTER[key]["last_pdf_week"] == ISSUE:  # the register moves on with the next Sunday's newsletter
             assert review["register_pdf_sha256"] == REGISTER[key]["last_pdf_sha256"], key
         assert review["register_mirror"] is True and "bulletin_url" not in review

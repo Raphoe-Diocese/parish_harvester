@@ -117,7 +117,7 @@ def card_rows(raw: str):
     for tag, card in re.findall(r'<article class="px"([^>]*)>(.*?)</article>', raw, re.S):
         title = re.search(r"<h3>(.*?)</h3>", card, re.S)
         only = re.search(r'data-c="([^"]*)"', tag)
-        for heading, rows in re.findall(r'<h4 class="day">(.*?)</h4><ul class="rows">(.*?)</ul>', card, re.S):
+        for heading, rows in re.findall(r'<h4 class="day">(.*?)</h4>((?:<p class="(?:miss|near)">[^<]*</p>|<ul class="rows">.*?</ul>)+)', card, re.S):
             for li in re.findall(r"<li\b[^>]*>(.*?)</li>", rows, re.S):
                 time = re.search(r'<span class="t[^"]*">(.*?)</span>', li, re.S)
                 where = re.search(r'<span class="w( k)?">(.*?)(?:<small>(.*?)</small>)?</span></li>', li + "</li>", re.S)

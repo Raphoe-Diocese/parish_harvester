@@ -1,11 +1,12 @@
 {
- "note": "Parishes with no newsletter of their own this week whose Christmas Masses are printed in a neighbour's newsletter. Each pair was checked by hand on 22/12/2026: the churches named here belong to that parish. The build copies the neighbour's checked lines for these churches only, and drops them as soon as the parish has times of its own. \"whole\": the newsletter kept under the neighbour's name this week is really this parish's own (Edgeworthstown's page holds the Rathowen & Streete newsletter), so the neighbour does not show those lines.",
+ "note": "parishes: a parish with no newsletter of its own here, the neighbour whose newsletter prints its Masses, and the names that newsletter gives to this parish's own churches (checked by hand; whole = the paper filed under the neighbour is really this parish's; beside = its own newsletter prints only its neighbours' Masses; newer = its own last newsletter here is older than the neighbour's). own: for a newsletter that prints several parishes' Masses, a word or phrase from the name of each church of the parish itself; the other churches are shown after them as nearby.",
  "year": 2026,
  "parishes": {
   "achonry/bohola": {
    "from": "achonry/straide",
    "churches": [
-    "Bohola"
+    "Bohola",
+    "Shraheens"
    ]
   },
   "ardagh/leganballycloghan": {
@@ -38,12 +39,16 @@
   "armagh/louth": {
    "from": "armagh/darveranddromiskin",
    "churches": [
-    "Louth"
+    "Louth",
+    "Stonetown"
    ]
   },
   "armagh/togher": {
    "from": "armagh/termonfechin",
    "churches": [
+    "Dillonstown",
+    "Dysart",
+    "St. Borchill's Church, Dysart",
     "Togher"
    ]
   },
@@ -99,6 +104,8 @@
   "clogher/clontibret": {
    "from": "clogher/castleblayney",
    "churches": [
+    "All Saints Church, Doohamlet",
+    "All Saints, Doohamlet",
     "St Mary's Clontibret",
     "St Michael's Annyalla",
     "St Michael's Church Annyalla",
@@ -108,7 +115,8 @@
   "clogher/latton": {
    "from": "clogher/ballybay",
    "churches": [
-    "St Mary's, Latton"
+    "St Mary's, Latton",
+    "St Patrick's, Bawn"
    ]
   },
   "clonfert/duniryabbey": {
@@ -188,8 +196,16 @@
   "down_and_connor/ballintoy": {
    "from": "down_and_connor/ballycastleparish",
    "churches": [
+    "Ballinlea",
     "Ballintoy"
    ]
+  },
+  "down_and_connor/ballymoneyparish": {
+   "from": "down_and_connor/portstewartparish",
+   "churches": [
+    "Our Lady & St Patrick's, Ballymoney"
+   ],
+   "newer": true
   },
   "down_and_connor/christtheredeemer": {
    "from": "down_and_connor/saintannesparish",
@@ -279,6 +295,14 @@
     "Dolphin's Barn"
    ]
   },
+  "dublin/donaghmedeclongriffinbalgriffin": {
+   "from": "dublin/ayrfield",
+   "churches": [
+    "Donaghmede",
+    "Holy Trinity, Donaghmede"
+   ],
+   "beside": true
+  },
   "dublin/drumcondra": {
    "from": "dublin/ballymunroad",
    "churches": [
@@ -325,6 +349,7 @@
   "dublin/newtownpark": {
    "from": "dublin/foxrock",
    "churches": [
+    "Guardian Angels Church, Newtownpark Avenue",
     "Newtownpark Church"
    ]
   },
@@ -379,6 +404,7 @@
   "kerry/ballylongford": {
    "from": "kerry/tarbert",
    "churches": [
+    "Asdee",
     "Ballylongford"
    ]
   },
@@ -391,7 +417,8 @@
   "kildare_and_leighlin/doonane": {
    "from": "kildare_and_leighlin/arles",
    "churches": [
-    "Doonane"
+    "Doonane",
+    "Mayo"
    ]
   },
   "kildare_and_leighlin/graignamanagh": {
@@ -444,12 +471,15 @@
   "killaloe/feakle": {
    "from": "killaloe/scariff",
    "churches": [
-    "Feakle"
+    "Feakle",
+    "Kilclaren"
    ]
   },
   "killaloe/kilcolman": {
    "from": "killaloe/birr",
    "churches": [
+    "Ballybrit/St. John the Baptist",
+    "Coolderry/St. Ita's",
     "Kilcolman/St Coleman"
    ]
   },
@@ -463,7 +493,8 @@
   "killaloe/kinnitty": {
    "from": "killaloe/birr",
    "churches": [
-    "Kinnitty/St. Flannans"
+    "Kinnitty/St. Flannans",
+    "Roscomroe/St Molua's"
    ]
   },
   "killaloe/mountshannon": {
@@ -496,7 +527,8 @@
   "killaloe/shinrone": {
    "from": "killaloe/birr",
    "churches": [
-    "Shinrone/St. Mary's"
+    "Shinrone/St. Mary's",
+    "The Pike/St. Patricks"
    ]
   },
   "killaloe/silvermines": {
@@ -621,7 +653,7 @@
   "raphoe/rathmullan": {
    "from": "raphoe/milfordrathmullanparishes",
    "churches": [
-    "Rathmullan",
+    "St Joseph's Church",
     "St Joseph's Church, Rathmullan",
     "St Mary's Church, Glenvar",
     "Star of the Sea Church, Glenvar"
@@ -644,13 +676,17 @@
   "tuam/kilmeena": {
    "from": "tuam/westportaughaval",
    "churches": [
+    "Fahy",
     "Kilmeena"
    ]
   },
   "tuam/newportburrishoole": {
    "from": "tuam/westportaughaval",
    "churches": [
-    "Newport"
+    "Mulranny",
+    "Newport",
+    "Shramore",
+    "Tiernaur"
    ]
   },
   "waterford_and_lismore/butlerstown": {
@@ -682,8 +718,324 @@
   "waterford_and_lismore/touraneena": {
    "from": "waterford_and_lismore/ardfinnan",
    "churches": [
+    "Nire",
     "Touraneena"
    ]
   }
+ },
+ "own": {
+  "ardagh/kilronan": [
+   "Ballyfarnon",
+   "Keadue",
+   "Arigna"
+  ],
+  "armagh/clogherhead": [
+   "Clogherhead",
+   "Walshestown"
+  ],
+  "armagh/monasterboice": [
+   "Tenure",
+   "Fieldstown"
+  ],
+  "armagh/termonfechin": [
+   "Termonfeckin",
+   "Termonfechin",
+   "Sandpit"
+  ],
+  "clonfert/loughrea": [
+   "St Brendans Cathedral",
+   "Carmelite"
+  ],
+  "clonfert/tynagh": [
+   "Tynagh",
+   "Killeen"
+  ],
+  "cloyne/carrigtwohill": [
+   "Carrigtwohill"
+  ],
+  "cork_and_ross/ballincollig": [
+   "Ballincollig",
+   "St Mary & St Johns"
+  ],
+  "cork_and_ross/ballinhassig": [
+   "Ballyheada",
+   "Goggins Hill",
+   "Ballygarvan"
+  ],
+  "cork_and_ross/ballinlough": [
+   "Our Lady of Lourdes"
+  ],
+  "cork_and_ross/ballinora": [
+   "Ballinora"
+  ],
+  "cork_and_ross/blackrock": [
+   "St Michaels"
+  ],
+  "cork_and_ross/carrigaline": [
+   "Carrigaline",
+   "Ringaskiddy",
+   "The Oratory"
+  ],
+  "cork_and_ross/crosshaven": [
+   "Crosshaven"
+  ],
+  "cork_and_ross/glounthaune": [
+   "Glounthaune",
+   "Knockraha",
+   "Little Island"
+  ],
+  "cork_and_ross/kilmurry": [
+   "Kilmurry",
+   "Canovee",
+   "Cloughduv"
+  ],
+  "cork_and_ross/kinsale": [
+   "Friary Church",
+   "Parish Church"
+  ],
+  "cork_and_ross/ovensfarran": [
+   "Ovens",
+   "Farran"
+  ],
+  "cork_and_ross/passagewest": [
+   "Passage West"
+  ],
+  "cork_and_ross/tractonabbey": [
+   "Minane Bridge",
+   "Nohoval"
+  ],
+  "derry/bellaghyparish": [
+   "Bellaghy",
+   "Ballyscullion"
+  ],
+  "derry/camusparish": [
+   "Immaculate Conception",
+   "Sacred Heart"
+  ],
+  "derry/clonleighparish": [
+   "Murlog",
+   "Clonleigh"
+  ],
+  "derry/dmaparish": [
+   "St Johns",
+   "Aghadowey",
+   "Dunboe"
+  ],
+  "derry/errigalparish": [
+   "St Marys",
+   "St Josephs"
+  ],
+  "derry/greenlough": [
+   "Greenlough"
+  ],
+  "derry/leckpatrickparish": [
+   "Cloughcor",
+   "Glenmornan"
+  ],
+  "down_and_connor/derriaghycatholicparish": [
+   "St Colmans",
+   "St Patricks"
+  ],
+  "down_and_connor/holyrosaryparishbelfast": [
+   "Holy Rosary"
+  ],
+  "down_and_connor/ourladyqueenofpeacekilwee": [
+   "Our Lady Queen of Peace"
+  ],
+  "down_and_connor/portstewartparish": [
+   "Portstewart"
+  ],
+  "down_and_connor/saintannesparish": [
+   "St Annes"
+  ],
+  "down_and_connor/stbrigidsparishbelfast": [
+   "St Brigids"
+  ],
+  "down_and_connor/stmacnissirandalstown": [
+   "Randalstown"
+  ],
+  "down_and_connor/stteresasparish": [
+   "St Teresas",
+   "Church of the Holy Spirit",
+   "St Matthias"
+  ],
+  "dublin/ayrfield": [
+   "Ayrfield"
+  ],
+  "dublin/ballymunroad": [
+   "Ballymun Road"
+  ],
+  "dublin/bayside": [
+   "Church of the Resurrection"
+  ],
+  "dublin/blackrockdublin": [
+   "St John the Baptist"
+  ],
+  "dublin/donaghmedeclongriffinbalgriffin": [
+   "Donaghmede"
+  ],
+  "dublin/donoreavenue": [
+   "St Teresas"
+  ],
+  "dublin/edenmore": [
+   "Edenmore"
+  ],
+  "dublin/glasnevin": [
+   "Our Lady of Dolours"
+  ],
+  "dublin/howth": [
+   "Howth",
+   "Church of the Assumption"
+  ],
+  "dublin/johnstownkilliney": [
+   "Johnstown",
+   "St Stephens"
+  ],
+  "dublin/larkhillwhitehallandsantry": [
+   "Whitehall",
+   "Santry"
+  ],
+  "dublin/laurellodge": [
+   "Laurel Lodge"
+  ],
+  "dublin/meadowbrook": [
+   "Meadowbrook"
+  ],
+  "dublin/portmarnock": [
+   "St Annes",
+   "St Sylvesters"
+  ],
+  "elphin/drumcliffe": [
+   "Rathcormac"
+  ],
+  "elphin/maugherow": [
+   "Maugherow"
+  ],
+  "ferns/enniscorthystaidans": [
+   "St Aidans"
+  ],
+  "ferns/enniscorthystsenans": [
+   "St Senans",
+   "St Senan"
+  ],
+  "kerry/baileanfheirtearaigh": [
+   "Dún Chaoin",
+   "Séipéal na Carraige",
+   "Naomh Uinseann"
+  ],
+  "kerry/caherdaniel": [
+   "Castlecove",
+   "Loher",
+   "Lohar",
+   "Caherdaniel"
+  ],
+  "kerry/dromod": [
+   "Cillín Liath",
+   "St Finians"
+  ],
+  "kildare_and_leighlin/killeigh": [
+   "Killeigh",
+   "Raheen",
+   "Ballinagar"
+  ],
+  "kildare_and_leighlin/mountmellick": [
+   "Parish Church",
+   "St Josephs",
+   "Clonaghadoo"
+  ],
+  "kildare_and_leighlin/mountrath": [
+   "Mountrath",
+   "The Hollow"
+  ],
+  "killaloe/bodyke": [
+   "Bodyke",
+   "Tuamgraney"
+  ],
+  "killaloe/borrisokane": [
+   "Aglish",
+   "Borrisokane"
+  ],
+  "killaloe/killimer": [
+   "Knockerra",
+   "Killimer"
+  ],
+  "killaloe/lorrha": [
+   "Lorrha",
+   "Rathcabbin"
+  ],
+  "killaloe/miltownmalbay": [
+   "Miltown",
+   "Moy"
+  ],
+  "killaloe/mullagh": [
+   "Coore",
+   "Quilty",
+   "Mullagh"
+  ],
+  "killaloe/ogonnelloe": [
+   "St Moluas",
+   "St Marys"
+  ],
+  "killaloe/quin": [
+   "Clooney",
+   "Quin",
+   "Maghera"
+  ],
+  "killaloe/scariff": [
+   "Scariff",
+   "Clonusker"
+  ],
+  "kilmore/dromahair": [
+   "Dromahair",
+   "Newtownmanor",
+   "Killargue"
+  ],
+  "kilmore/inishmagrath": [
+   "Drumkeeran",
+   "Tarmon"
+  ],
+  "meath/bohermeen": [
+   "Cortown",
+   "Bohermeen",
+   "Boyerstown"
+  ],
+  "meath/curraha": [
+   "Curraha"
+  ],
+  "meath/johnstown": [
+   "Johnstown",
+   "Walterstown"
+  ],
+  "meath/kingscourt": [
+   "Kingscourt",
+   "Muff",
+   "Corlea"
+  ],
+  "ossory/inistioge": [
+   "Inistioge",
+   "Rower",
+   "Clodiagh"
+  ],
+  "ossory/stmaryscathedralossory": [
+   "St Marys Cathedral",
+   "Capuchin",
+   "Black Abbey"
+  ],
+  "ossory/thomastown": [
+   "Thomastown"
+  ],
+  "raphoe/ardara": [
+   "Ardara"
+  ],
+  "raphoe/drive-14alaxt4mv": [
+   "Fintown",
+   "Edeninfagh",
+   "Éadan Fhionn Fraoich"
+  ],
+  "tuam/westportaughaval": [
+   "Westport",
+   "Lecanvey",
+   "Drummin"
+  ]
  }
 }

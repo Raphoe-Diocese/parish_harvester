@@ -1752,8 +1752,24 @@ def _issue_uk(iso: str) -> str:
     return f"{iso[8:10]}/{iso[5:7]}/{iso[:4]}" if re.fullmatch(r"\d{4}-\d{2}-\d{2}", iso or "") else ""
 
 
+_FULL_CLOCK = re.compile(r"\d{1,2}(?:[.:]\d\d)?\s?[ap]\.?\s?m\.?", re.I)
+_LONE_CLOCK = re.compile(r"\d{1,2}(?:\s?[.:]?\s?\d\d)?\s?(?:[ap]\.?\s?m\.?)?", re.I)
+
+
+def _cur_time(svc: dict) -> str:
+    """The time as the newsletter prints it; a bare "7.30", "11 00" or "8 00pm" is written out from the checked 24-hour time."""
+    printed = (svc.get("time") or "").strip()
+    clock = re.fullmatch(r"([01]\d|2[0-3]):([0-5]\d)", svc.get("time_24") or "")
+    if not clock or _FULL_CLOCK.fullmatch(printed) or not _LONE_CLOCK.fullmatch(printed):
+        return printed
+    hour, minute = int(clock[1]), clock[2]
+    if minute == "00" and hour in (0, 12):
+        return "12 noon" if hour else "midnight"
+    return f"{(hour - 1) % 12 + 1}{':' + minute if minute != '00' else ''}{'am' if hour < 12 else 'pm'}"
+
+
 def _cur_line(svc: dict, issue: str = "") -> str:
-    church, kind, time = (svc.get("church") or "").strip(), svc.get("kind") or "Service", svc.get("time") or ""
+    church, kind, time = (svc.get("church") or "").strip(), svc.get("kind") or "Service", _cur_time(svc)
     line = f"{church}: {kind}, {time}" if church else f"{kind}, {time}"
     if svc.get("note"):
         line += f" ({svc['note'].strip()})"
@@ -2622,28 +2638,62 @@ def _parishes_without_times(site: Path, parishes: dict, slug: str, have: set[str
 NEIGHBOURS = Path(__file__).resolve().parents[1] / "parishes"
 
 
+def _neighbour_table(table: Path) -> tuple[dict, dict]:
+    """(parish -> where its Masses are printed, parish -> its own churches) from the checked table; a bad row is left out, never fatal."""
+    try:
+        data = json.loads(table.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}, {}
+    data = data if isinstance(data, dict) else {}
+
+    def names(value) -> list[str]:
+        return [x for x in value if isinstance(x, str) and x.strip()] if isinstance(value, list) else []
+
+    def place(value) -> bool:
+        return isinstance(value, str) and value.count("/") == 1
+
+    pairs, own = {}, {}
+    for key, pair in (data.get("parishes") or {}).items() if isinstance(data.get("parishes"), dict) else ():
+        if place(key) and isinstance(pair, dict) and place(pair.get("from")) and names(pair.get("churches")):
+            pairs[key] = {**pair, "churches": names(pair["churches"])}
+        else:
+            print(f"  (Christmas neighbours: the row for {key!r} cannot be read, left out)", file=sys.stderr)
+    for key, churches in (data.get("own") or {}).items() if isinstance(data.get("own"), dict) else ():
+        if place(key) and names(churches):
+            own[key] = names(churches)
+    return pairs, own
+
+
 def add_neighbours(site: Path, parishes: dict, data: dict, year: int, table: Path | None = None) -> int:
     """Masses of a parish that has no newsletter here, taken from the neighbour's newsletter that prints them.
 
     ``parishes/christmas_neighbours_YEAR.json`` names, for each such parish, the neighbour and the churches that are this parish's own
     (checked by hand).  Only lines the neighbour's entry already shows are copied, and never over times of the parish's own.
+    The same table says which churches on a shared newsletter are the parish's own, so its card shows those first.
     """
-    try:
-        pairs = json.loads((table or NEIGHBOURS / f"christmas_neighbours_{year}.json").read_text(encoding="utf-8"))["parishes"]
-    except (OSError, ValueError, KeyError):
-        return 0
+    pairs, own_churches = _neighbour_table(table or NEIGHBOURS / f"christmas_neighbours_{year}.json")
     by_diocese = data["by_diocese"]
     entries = {(e["folder"], e["key"]): e for es in by_diocese.values() for e in es if any(e["times"].values()) and e.get("curated")}
+    for (folder, key), entry in entries.items():
+        if f"{folder}/{key}" in own_churches:
+            entry["own"] = own_churches[f"{folder}/{key}"]
     added = 0
     for place, pair in pairs.items():
         folder, key = place.split("/")
         source = entries.get(tuple(pair["from"].split("/")))
-        if source is None or (folder, key) in entries or key not in parishes:
+        if source is None or key not in parishes:
             continue
+        if not pair.get("whole"):
+            source["guests"] = [*source.get("guests", []), *pair["churches"]]
         diocese = _diocese_short(parishes[key].get("diocese") or folder.replace("_", " ").title())
-        if any(e["key"] == key and any(e["times"].values()) for e in by_diocese.get(diocese, [])):
-            continue
         ours = tuple(f"{church}: " for church in pair["churches"])
+        here = [e for e in by_diocese.get(diocese, []) if e["key"] == key and any(e["times"].values())]
+        # "beside": the parish's own newsletter prints only its neighbours' Masses. Its own are added until it prints them itself.
+        # "newer": the last newsletter we have of the parish itself is older than the neighbour's, which then speaks for it.
+        beside = pair.get("beside") and not any(line.startswith(ours) for e in here for lines in e["times"].values() for line in lines)
+        newer = pair.get("newer") and all((_entry_issue_date(e) or date.min) < (_entry_issue_date(source) or date.min) for e in here)
+        if here and not beside and not newer:
+            continue
         times, urls, sources = {}, {}, {}
         for day, lines in source["times"].items():
             mine = [i for i, line in enumerate(lines) if line.startswith(ours)]
@@ -2652,6 +2702,8 @@ def add_neighbours(site: Path, parishes: dict, data: dict, year: int, table: Pat
             sources[day] = [x[i] for i in mine if i < len(x)] if (x := (source.get("time_sources") or {}).get(day)) else []
         if not any(times.values()):
             continue
+        if newer:
+            by_diocese[diocese] = [e for e in by_diocese[diocese] if e not in here]
         notices = [(item, url) for item, url in zip(source.get("items") or [], source.get("item_urls") or [])
                    if item[1].split(": ", 1)[-1].startswith(ours)]
         name = re.sub(r"\s*\(bulletin with [^)]*\)", "", html.unescape(parishes[key].get("display_name") or key))
@@ -2660,7 +2712,7 @@ def add_neighbours(site: Path, parishes: dict, data: dict, year: int, table: Pat
         href = own if (site / own.lstrip("/")).is_file() else source["href"]
         data["slug_for"].setdefault(diocese, FOLDER_TO_DIOCESE_SLUG.get(folder, folder.replace("_", "-")))
         by_diocese.setdefault(diocese, []).append({
-            "key": key, "folder": folder, "name": _CHRISTMAS_PARISH_NAMES.get((folder, key, name), name),
+            "key": key, "folder": folder, "name": here[0]["name"] if here else _CHRISTMAS_PARISH_NAMES.get((folder, key, name), name),
             "href": href, "ocr_href": href, "date_uk": source["date_uk"], "curated": True,
             **({} if pair.get("whole") else {"printed_in": (source["name"], source["href"])}), "times": times, "time_urls": urls, "time_sources": sources,
             "items": [item for item, _ in notices], "item_urls": [url for _, url in notices]})
@@ -2668,7 +2720,7 @@ def add_neighbours(site: Path, parishes: dict, data: dict, year: int, table: Pat
             for entries_there in by_diocese.values():
                 if source in entries_there:
                     entries_there.remove(source)
-        added += 1
+        added += not here
     return added
 
 

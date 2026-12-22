@@ -112,9 +112,9 @@ def test_a_weekday_that_does_not_fit_the_date_is_left_out():
 
 
 def test_the_checker_reads_a_church_by_its_telling_words():
-    assert check.church_named("St Mary's, Stewartstown", check.fold("St Mary’s Church, Stewartstown"))
-    assert not check.church_named("St Mary's, Stewartstown", check.fold("St Mary’s Church, Coalisland"))
-    assert not check.church_named("Church", check.fold("the parish hall"))
+    assert check.church_named("St Mary's, Stewartstown", "St Mary’s Church, Stewartstown")
+    assert not check.church_named("St Mary's, Stewartstown", "St Mary’s Church, Coalisland")
+    assert not check.church_named("Church", "the parish hall")
 
 
 def test_a_reading_replaces_the_old_entry_but_never_one_checked_by_eye(tmp_path, monkeypatch):

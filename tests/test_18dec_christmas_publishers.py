@@ -52,7 +52,7 @@ def test_verified_sources_render_in_reader_draft_and_copy(tmp_path, monkeypatch)
         shared = re.search(r'<textarea[^>]*id="pp-plain"[^>]*>(.*?)</textarea>', draft, re.S)[1]
         for time in times:
             time = written(time)
-            assert time in seen(reader)
+            assert seen(reader).count(time) == [written(t) for t in times].count(time)  # "10.00am" and "10am" are never two Masses
             assert html.unescape(re.sub(r"<[^>]+>", "", draft.split("<textarea", 1)[0])).count(time) == 1
             assert html.unescape(shared).count(time) == 1
         assert audit.check_diocese(tmp_path, folder, NOW, "not-needed")["publisher_differences"] == []

@@ -218,6 +218,17 @@ def test_both_published_tables_use_the_correct_church_and_day(tmp_path, monkeypa
         assert "SVP" not in card["Tawnawilly"]
 
 
+def test_noon_range_in_confessions_is_not_a_christmas_eve_mass():
+    schedule = """<p>Confessions for Christmas. Kiskeam Church on 21 December at 8.00pm.</p>
+    <p>Boherbue Church - Christmas Eve - 12:00 noon - 1.00pm.</p>
+    <p>for Christmas Eve Kiskeam at 7.00pm. Boherbue at 8.30pm.</p>
+    <p>for Christmas Day Kiskeam at 10.00am. Boherbue at 11.30am.</p>"""
+    assert mod.christmas_mass_times(schedule) == {
+        "eve": ["Kiskeam at 7.00pm. Boherbue at 8.30pm"],
+        "day": ["Kiskeam at 10.00am. Boherbue at 11.30am"],
+    }
+
+
 def _day(card, day):
     """{(time, church)} a reader sees under one day of a parish's card."""
     rows = card.split(f'<h4 class="day">{day}', 1)[1].split("</ul>", 1)[0]

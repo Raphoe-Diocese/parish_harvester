@@ -25,7 +25,7 @@ _CHECKERS_WORDS = re.compile(
     r"|headings?|conflicts?|labels?|labelled|spelling|partnership|pastoral area|family of parishes|cluster|read from"
     r"|verified|filed|already past|not specified|exact start|as usual in|venues?|church(?:es)? (?:not|names?|per)|this line"
     r"|joint|vicariate|neighbouring|sessions?|per|see|parish of|same|listed|given|gives|source|text|omits?|drops?"
-    r"|intentions?|confirm(?:ed)?|unsure|as printed|found|further times|may have)\b|[|\"“”]",
+    r"|intentions?|confirm(?:ed)?|unsure|as printed|found|further times|may have|normal (?:weekend|weekday|sunday) times?)\b|[|\"“”]",
     re.I,
 )
 _SAYS_NOTHING = re.compile(
@@ -51,21 +51,28 @@ def reader_note(note: str) -> str:
 _CLOCK = re.compile(
     r"(?<![\d.:])(?:(?P<mid>(?:12(?:[.:]00)?\s*)?mid-?night|(?:12(?:[.:]00)?\s*)a\.?\s?m\b\.?)"
     r"|(?P<noon>(?:12(?:[.:]00)?\s*)?(?:noon|mid-?day)|12(?:[.:]00)?\s*p\.?\s?m\b\.?)"
-    r"|(?P<h>1[0-2]|0?[1-9])(?:\s?[.:]\s?(?P<m>[0-5]\d))?\s*(?P<ap>[ap])\.?\s?m\b\.?"
+    r"|(?P<h>1[0-2]|0?[1-9])(?:\s?[.:]\s?(?P<m>[0-5]\d)|\s(?P<m1>00|15|30|45))?\s*(?P<ap>[ap])\.?\s?m\b\.?"
+    r"|(?P<h3>1[3-9]|2[0-3])[.:](?P<m3>[0-5]\d)(?![\d.:])"
     r"|(?P<h2>1[0-2]|0?[1-9])[.:](?P<m2>[0-5]\d)(?![\d.:]))",
     re.I,
 )
+# "6-7pm", "10.30 to 1pm": it starts at the first of the two.
+_RANGE = re.compile(
+    r"(?<![\d.:])(?P<h>1[0-2]|0?[1-9])(?:\s?[.:]\s?(?P<m>[0-5]\d))?\s*(?:[-–—]|to)\s*"
+    r"(?P<to>1[0-2]|0?[1-9])(?:\s?[.:]\s?(?P<tm>[0-5]\d))?\s*(?P<ap>[ap])\.?\s?m\b", re.I)
 
 
 def nice_time(text: str) -> str:
-    """'6.00 p.m.' -> '6pm', '12.00 noon' -> '12 noon', '9:30-10am' -> '9:30–10am'. Words around a clock stay."""
+    """'6.00 p.m.' -> '6pm', '17:00' -> '5pm', '12.00 noon' -> '12 noon', '9:30-10am' -> '9:30–10am'. Words around a clock stay."""
 
     def one(m: re.Match) -> str:
         if m["mid"]:
             return "Midnight"
         if m["noon"]:
             return "12 noon"
-        hour, minute, ap = m["h"] or m["h2"], m["m"] or m["m2"], (m["ap"] or "").lower()
+        if m["h3"]:
+            return f"{int(m['h3']) - 12}{':' + m['m3'] if m['m3'] != '00' else ''}pm"
+        hour, minute, ap = m["h"] or m["h2"], m["m"] or m["m1"] or m["m2"], (m["ap"] or "").lower()
         return f"{int(hour)}{':' + minute if minute and minute != '00' else ''}{ap + 'm' if ap else '' if minute != '00' else ':00'}"
 
     out = _CLOCK.sub(one, " ".join((text or "").split()))
@@ -74,19 +81,32 @@ def nice_time(text: str) -> str:
     return out[:1].upper() + out[1:] if out else out
 
 
-def _minutes(text: str) -> int:
-    """For putting the Masses of a day in order. A midnight Mass on Christmas Eve is the last of the day."""
+def _minutes(text: str, eve: bool = False) -> int:
+    """For putting the Masses of a day in order. A midnight Mass on Christmas Eve is the last of the day.
+
+    A clock with no am or pm is an evening on Christmas Eve and a morning on other days, unless the hour says otherwise.
+    """
     m = _CLOCK.search(text or "")
     if not m:
         return 24 * 60 + 30
+    span = _RANGE.search(text)
+    if span and span.start() <= m.start():
+        half = 12 if span["ap"].lower() == "p" else 0
+        begin = (int(span["h"]) % 12 + half) * 60 + int(span["m"] or 0)
+        end = (int(span["to"]) % 12 + half) * 60 + int(span["tm"] or 0)
+        return begin if begin <= end else begin + (12 * 60 if half == 0 else -12 * 60)
     if m["mid"]:
         return 24 * 60
     if m["noon"]:
         return 12 * 60
+    if m["h3"]:
+        return int(m["h3"]) * 60 + int(m["m3"])
     hour, ap = int(m["h"] or m["h2"]), (m["ap"] or "").lower()
     if ap:
         hour = hour % 12 + (12 if ap == "p" else 0)
-    return hour * 60 + int(m["m"] or m["m2"] or 0)
+    elif hour < (10 if eve else 7):
+        hour += 12
+    return hour * 60 + int(m["m"] or m["m1"] or m["m2"] or 0)
 
 
 # ── One printed line -> its time, church and kind ───────────────────────
@@ -113,7 +133,7 @@ _PLACE_CLOCKS = (
 _PLACE_IN_TIME = re.compile(r"^(?P<place>[^\d]{3,60}?)(?:,| at)\s+(?P<when>\d.*)$")
 
 
-def split_line(line: str) -> list[dict]:
+def split_line(line: str, eve: bool = False) -> list[dict]:
     """[{t, sort, place, kind, note}] for a checked line; [{raw}] when the words can only be shown as printed."""
     text = _ISSUE.sub("", " ".join((line or "").split()))
     if m := _CHECKED.match(text):
@@ -123,22 +143,22 @@ def split_line(line: str) -> list[dict]:
         when, place = when.strip(" .,;"), (m["place"] or "").strip(" .,;")
         if not place and (inside := _PLACE_IN_TIME.match(when)):  # "Confessions, Sacred Heart Church, Roscommon, 2.00 - 3.00 p.m."
             place, when = inside["place"].strip(" .,;"), inside["when"]
-        kind = "" if _PLAIN_KINDS.fullmatch(m["kind"]) or (m["kind"].lower() == "midnight mass" and _minutes(when) == 24 * 60) else m["kind"]
+        kind = "" if _PLAIN_KINDS.fullmatch(m["kind"]) or (m["kind"].lower() == "midnight mass" and _minutes(when, eve) == 24 * 60) else m["kind"]
         note = reader_note(note)
         if note.lower() == kind.lower():
             note = ""
-        return [{"t": nice_time(when), "sort": _minutes(when), "place": place, "kind": kind, "note": note}]
+        return [{"t": nice_time(when), "sort": _minutes(when, eve), "place": place, "kind": kind, "note": note}]
     raw = re.sub(r"^[\s*•·\-–—:;,.]+", "", text).strip(" ,;")
     while raw.count(")") > raw.count("(") and raw.endswith(")"):
         raw = raw[:-1].rstrip()
     if raw.startswith("(") and raw.count("(") > raw.count(")"):
         raw = raw[1:].lstrip()
     if m := _KIND_CLOCK.match(raw) or _CLOCK_KIND.match(raw):
-        return split_line(f'{m["kind"]}, {m["when"]}')
+        return split_line(f'{m["kind"]}, {m["when"]}', eve)
     for place, times in [("", raw), *((m["place"], m["rest"]) for p in _PLACE_CLOCKS if (m := p.match(raw)))]:
         if _ONLY_CLOCKS.match(times):
-            return [{"t": nice_time(c.group(0)), "sort": _minutes(c.group(0)), "place": place, "kind": "", "note": ""} for c in _CLOCK.finditer(times)]
-    return [{"raw": raw, "sort": _minutes(raw)}] if raw else []
+            return [{"t": nice_time(c.group(0)), "sort": _minutes(c.group(0), eve), "place": place, "kind": "", "note": ""} for c in _CLOCK.finditer(times)]
+    return [{"raw": raw, "sort": _minutes(raw, eve)}] if raw else []
 
 
 def clean_line(line: str) -> str:
@@ -171,28 +191,58 @@ def _row(row: dict, what: str = "Mass") -> str:
             + (f"<small>{small}</small>" if small else "") + "</span></li>")
 
 
-def _day_rows(lines: list[str], urls: list[str] | None = None) -> list[dict]:
-    """The Masses of a day in order of time. One printed twice is shown once."""
+def _same_mass(a: dict, b: dict, other_paper: bool = False) -> bool:
+    """One Mass written twice: same clock and church, and no two different names for what it is."""
+    if "raw" in a or "raw" in b:
+        return a.get("raw") == b.get("raw")
+    if a["sort"] != b["sort"] or a["t"] != b["t"]:
+        return False
+    x, y = a["kind"].lower(), b["kind"].lower()
+    if x != y and ((x and y) or not (x or y).endswith("mass")):
+        return False
+    p, q = key_words(a["place"]), key_words(b["place"])
+    return p == q or other_paper and (not p or not q or f" {p} " in f" {q} " or f" {q} " in f" {p} ")
+
+
+def _day_rows(lines: list[str], urls: list[str] | None = None, eve: bool = False, near=None) -> list[dict]:
+    """The Masses of a day in order of time. One printed twice is shown once, in its fuller form."""
     rows: list[dict] = []
     for n, line in enumerate(lines):
-        for row in split_line(line):
-            if row not in [{k: v for k, v in r.items() if k != "url"} for r in rows]:
-                rows.append({**row, "url": urls[n] if urls and n < len(urls) else ""})
+        for row in split_line(line, eve):
+            row = {**row, "url": urls[n] if urls and n < len(urls) else "", "near": bool(near and near(row.get("place") or ""))}
+            twin = next((i for i, r in enumerate(rows) if _same_mass(row, r)), None)
+            if twin is None:
+                rows.append(row)
+            elif "t" in row and len(row["kind"] + row["note"]) > len(rows[twin]["kind"] + rows[twin]["note"]):
+                rows[twin] = row
     return sorted(rows, key=lambda r: r["sort"])
 
 
-def one_church(lines: list[str]) -> str:
+def near_test(entry: dict):
+    """Tells whether a church on this parish's card belongs to another parish whose Masses the same newsletter prints."""
+    own = [f" {key_words(x)} " for x in entry.get("own") or []]
+    guests = {key_words(x) for x in entry.get("guests") or []}
+    if not own and not guests:
+        return None
+    return lambda place: bool(key_words(place)) and (
+        key_words(place) in guests or bool(own) and not any(x in f" {key_words(place)} " for x in own))
+
+
+def one_church(rows: list[dict]) -> str:
     """The church, when every line names the same one: it is then said once, under the parish's name."""
-    rows = _day_rows(lines)
     names = {key_words(r.get("place") or "") for r in rows}
     return rows[0]["place"] if len(rows) > 1 and len(names) == 1 and rows[0].get("place") else ""
 
 
-def _rows(lines: list[str], urls: list[str] | None = None, church: str = "", what: str = "Mass") -> str:
-    rows = _day_rows(lines, urls)
+def _rows(rows: list[dict], church: str = "", what: str = "Mass") -> str:
+    """The parish's own Masses, then those of its neighbours that the same newsletter prints."""
     if church:
         rows = [{**r, "place": ""} if "raw" not in r else r for r in rows]
-    return f'<ul class="rows">{"".join(_row(r, what) for r in rows)}</ul>' if rows else ""
+    own, near = [r for r in rows if not r.get("near")], [r for r in rows if r.get("near")]
+    out = f'<ul class="rows">{"".join(_row(r, what) for r in own)}</ul>' if own else ""
+    if near:
+        out += f'<p class="near">Nearby, from the same newsletter</p><ul class="rows">{"".join(_row(r, what) for r in near)}</ul>'
+    return out
 
 
 # ── Other days: "St Stephen's Day: ...", "Sun 27 Dec: ...", "Confessions, Wed 23 Dec: ..." ──
@@ -229,13 +279,15 @@ def day_heading(d: date) -> str:
     return f"{html.escape(name)} <span>{full}</span>" if name else full
 
 
-def _days(dated: list[tuple[date, bool, str, str]]) -> str:
+def _days(dated: list[tuple]) -> str:
+    """dated: (day, is confession, line, link, the test for a neighbour's church) ..."""
     out = []
     for d in sorted({x[0] for x in dated}):
         for conf in (False, True):
-            here = [(line, url) for day, c, line, url in dated if day == d and c == conf]
+            here = [x for x in dated if x[0] == d and x[1] == conf]
             if here:
-                rows = _rows([line for line, _ in here], [url for _, url in here], what="Confessions" if conf else "Mass")
+                rows = _rows(_day_rows([x[2] for x in here], [x[3] for x in here], (d.month, d.day) == (12, 24), here[0][4]),
+                             what="Confessions" if conf else "Mass")
                 out.append(f'<h4 class="day">{"Confessions, " if conf else ""}{day_heading(d)}</h4>{rows}')
     return "".join(out)
 
@@ -261,19 +313,33 @@ def parishes(entries: list[dict]) -> list[list[dict]]:
 
 
 def _joined(groups: list[list[dict]]) -> list[list[dict]]:
-    """Neighbouring parishes that print one timetable between them stand on one card, under all their names."""
+    """Neighbouring parishes that print one timetable between them stand on one card, under all their names.
+
+    Only when every line names its church and each parish has just the one newsletter here: "Mass, 6pm" in two
+    newsletters is two Masses. Confessions and notices that only one of them prints are kept.
+    """
     out: list[list[dict]] = []
     at: dict[tuple, int] = {}
     for g in groups:
         first = g[0]
         lines = [_ISSUE.sub("", line) for day in ("eve", "day") for line in first["times"][day]]
+        named = len(lines) >= 3 and len(g) == 1 and all(r.get("place") for line in lines for r in split_line(line))
         same = (first.get("folder"), first.get("date_uk"), *sorted(lines))
-        if len(lines) < 3 or same not in at:
-            at.setdefault(same, len(out))
+        if not named or same not in at:
+            if named:
+                at[same] = len(out)
             out.append(g)
             continue
-        host = out[at[same]]
-        host[0] = {**host[0], "with": [*host[0].get("with", []), first]}
+        host = out[at[same]][0]
+        items, urls = [*(host.get("items") or [])], [*(host.get("item_urls") or [])]
+        urls += [""] * (len(items) - len(urls))
+        for n, item in enumerate(first.get("items") or []):
+            if item not in items:
+                items.append(item)
+                urls.append((first.get("item_urls") or [])[n] if n < len(first.get("item_urls") or []) else "")
+        own = [*(host.get("own") or []), *(first.get("own") or [])] if host.get("own") and first.get("own") else []
+        guests = [x for x in dict.fromkeys([*(host.get("guests") or []), *(first.get("guests") or [])])]
+        out[at[same]][0] = {**host, "with": [*host.get("with", []), first], "items": items, "item_urls": urls, "own": own, "guests": guests}
     return out
 
 
@@ -339,29 +405,47 @@ def _source(e: dict) -> str:
     return line
 
 
+def _slot(group: list[dict], slot: str) -> tuple[list[dict], list[dict]]:
+    """(the Masses of Christmas Eve or Day, the newsletters they came from).
+
+    The newest newsletter that prints a Mass of this parish for the day speaks for it. When the newest one has only a
+    carol service, or only its neighbours' Masses, the next one is asked as well.
+    """
+    rows: list[dict] = []
+    used: list[dict] = []
+    for e in group:
+        new = [r for r in _day_rows(e["times"][slot], (e.get("time_urls") or {}).get(slot), slot == "eve", near_test(e))
+               if not any(_same_mass(r, x, other_paper=True) for x in rows)]
+        if new:
+            rows += new
+            used.append(e)
+        if any(not r["near"] and ("raw" in r or not r["kind"] or r["kind"].lower().endswith("mass")) for r in new):
+            break
+    return sorted(rows, key=lambda r: r["sort"]), used
+
+
 def card(group: list[dict], *, today: date, year: int, diocese: str = "") -> str:
     first = group[0]
     used: list[dict] = []
     parts = []
-    places: list[str] = []
-    shown = {slot: next((e for e in group if e["times"][slot]), None) for slot in ("eve", "day")}
-    church = one_church([line for slot, e in shown.items() if e is not None for line in e["times"][slot]])
+    slots = {slot: _slot(group, slot) for slot in ("eve", "day")}
+    church = one_church([r for rows, _ in slots.values() for r in rows])
+    places = {near: [r["place"] for rows, _ in slots.values() for r in rows if r.get("place") and bool(r.get("near")) == near] for near in (False, True)}
     for slot, name in (("eve", "Christmas Eve"), ("day", "Christmas Day")):
-        e = shown[slot]
-        if e is not None:
-            if e not in used:
-                used.append(e)
-            places += [r["place"] for line in e["times"][slot] for r in split_line(line) if r.get("place")]
-            parts.append(f'<h4 class="day">{name} <span>{date(year, 12, 24 if slot == "eve" else 25):%A}</span></h4>{_rows(e["times"][slot], (e.get("time_urls") or {}).get(slot), church)}')
+        rows, papers = slots[slot]
+        used += [e for e in papers if e not in used]
+        where = "for this parish in that newsletter" if first.get("printed_in") else "in this newsletter"
+        if rows:
+            none = "" if any(not r.get("near") for r in rows) else '<p class="miss">We found none for this parish.</p>'
+            parts.append(f'<h4 class="day">{name} <span>{date(year, 12, 24 if slot == "eve" else 25):%A}</span></h4>{none}{_rows(rows, church)}')
         elif has_masses(group):
-            where = "for this parish in that newsletter" if first.get("printed_in") else "in this newsletter"
             parts.append(f'<p class="miss">We found no {name} times {where}.</p>')
-    dated: list[tuple[date, bool, str, str]] = []
+    dated: list[tuple] = []
     loose: list[tuple[str, str]] = []
     seen_days: set[tuple[date, bool]] = set()
     for e in group:  # newest first: a day already given by a newer newsletter is not repeated from an older one
         mine, rest = other_days(e, year)
-        new = [x for x in mine if x[0] >= today and (x[0], x[1]) not in seen_days]
+        new = [(*x, near_test(e)) for x in mine if x[0] >= today and (x[0], x[1]) not in seen_days]
         seen_days |= {(x[0], x[1]) for x in new}
         dated += new
         # Notices the automatic reading picked out of the text are too rough to stand beside checked Mass times.
@@ -387,13 +471,15 @@ def card(group: list[dict], *, today: date, year: int, diocese: str = "") -> str
     called = names(group)
     linked = [f'<a href="{html.escape(e["href"])}">{html.escape(e["name"])}</a>' for e in (first, *first.get("with", []))]
     title = linked[0] if len(linked) == 1 else ", ".join(linked[:-1]) + " and " + linked[-1]
-    find = key_words(" ".join([*called, where, *places, *(_towns()[1].get((folder, e["key"]), "") for e in (first, *first.get("with", []))), diocese]))
+    find = key_words(" ".join([*called, where, *places[False], *(_towns()[1].get((folder, e["key"]), "") for e in (first, *first.get("with", []))), diocese]))
+    nearby = key_words(" ".join(dict.fromkeys(places[True])))
     said = key_words(" ".join(called))
     # data-c: the one church of every Mass here, whether the parish's name already says it or the line under it does
     only = f' data-c="{html.escape(church)}"' if church else ""
     under = ", ".join(x for x in ("" if key_words(church) in said else html.escape(church), "" if where and key_words(where) in said else html.escape(where),
                                   html.escape(f"{diocese} diocese") if diocese else "") if x)
-    return (f'<article class="px" data-n="{html.escape("|".join(key_words(n) for n in called))}" data-k="{html.escape(find)}"{only}>'
+    return (f'<article class="px" data-n="{html.escape("|".join(key_words(n) for n in called))}" data-k="{html.escape(find)}"{only}'
+            + (f' data-z="{html.escape(nearby)}"' if nearby else "") + ">"
             f"<h3>{title}</h3>"
             + (f'<p class="dio">{under}</p>' if under else "")
             + "".join(parts) + f'<p class="from">{sources}</p></article>')
@@ -419,7 +505,7 @@ def diocese_page(name: str, slug: str, entries: list[dict], missing: list[tuple[
     n = how_many([g for g in groups if has_masses(g)])
     said = f"{n} parish{'' if n == 1 else 'es'} with times so far." if cards else "No times found yet."
     out = [f'<a class="back" href="/christmas/">← All of Ireland</a><h1>Christmas Mass times {year} in {html.escape(name)}</h1>',
-           f'<p class="lead">{said}</p>{CARE}<div class="top"><span data-pp-share-here></span></div>']
+           f'<p class="lead">{said}</p>{CARE}<div class="top"><span id="pp-share-here"></span></div>']
     if len(cards) > 8:
         out.append(_find("Your parish, church or town"))
     out.append('<div id="px-rest">')
@@ -452,5 +538,5 @@ def ireland_page(dioceses: list[tuple[str, str, list[dict]]], *, today: date, ye
             every.append(f'<details id="{slug}"><summary>{html.escape(name)}, {count}</summary><div class="board">{"".join(cards)}</div></details>')
     return (f'<h1>Christmas Mass times {year}</h1><p class="lead">Christmas Eve and Christmas Day Masses from {total} parishes across Ireland.</p>{CARE_FIRST}'
             f'{_find("Your parish, church or town")}<div id="px-rest"><h2>Or choose a diocese</h2><ul class="dios">{"".join(links)}</ul>'
-            f'<div class="top" style="margin-top:22px"><span data-pp-share-here></span></div><p class="care">{CARE_MORE}</p>'
+            f'<div class="top" style="margin-top:22px"><span id="pp-share-here"></span></div><p class="care">{CARE_MORE}</p>'
             f'<div class="every"><h2>The whole list on one page</h2>{"".join(every)}</div></div>')
