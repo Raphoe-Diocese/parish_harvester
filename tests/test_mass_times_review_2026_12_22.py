@@ -60,8 +60,8 @@ def test_a_newer_line_we_could_not_split_hides_an_earlier_mass_only_when_it_is_a
     old = entry("navan", "Navan", ["St Mary's: Mass, 6pm"], date_uk="13/12/2026")
     carols = entry("navan", "Navan", ["Carols by candlelight at 4pm"], date_uk="20/12/2026")
     assert "St Mary's: Mass, 6pm" in seen(diocese(carols, old))
-    vigil = entry("navan", "Navan", ["Vigil Mass at 5pm in St Mary's with the choir"], date_uk="20/12/2026")
-    assert "St Mary's: Mass, 6pm" not in seen(diocese(vigil, old))
+    for line in ("Vigil Mass at 5pm in St Mary's with the choir", "Midnight in St Mary's Church and 9pm at Kilcoo", "St Mary's 5pm and Kilcoo 8pm"):
+        assert "St Mary's: Mass, 6pm" not in seen(diocese(entry("navan", "Navan", [line], date_uk="20/12/2026"), old)), line
 
 
 def test_the_same_mass_under_two_names_is_one_line():

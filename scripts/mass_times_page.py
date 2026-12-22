@@ -406,6 +406,14 @@ def _source(e: dict) -> str:
 
 
 _A_MASS = re.compile(r"\b(?:mass|masses|vigil|aifreann|aifrinn)\b", re.I)
+_SOMETHING_ELSE = re.compile(r"\b(?:carols?|confessions?|reconciliation|penitential|concert|play|pageant|adoration|rosary|prayers?|blessing|service|swim|open)\b", re.I)
+
+
+def _is_mass(row: dict) -> bool:
+    """A line that could not be split stands for a Mass unless its own words say it is something else."""
+    if "raw" in row:
+        return bool(_A_MASS.search(row["raw"])) or not _SOMETHING_ELSE.search(row["raw"])
+    return not row["kind"] or row["kind"].lower().endswith("mass")
 
 
 def _slot(group: list[dict], slot: str) -> tuple[list[dict], list[dict]]:
@@ -422,7 +430,7 @@ def _slot(group: list[dict], slot: str) -> tuple[list[dict], list[dict]]:
         if new:
             rows += new
             used.append(e)
-        if any(not r["near"] and (_A_MASS.search(r["raw"]) if "raw" in r else not r["kind"] or r["kind"].lower().endswith("mass")) for r in new):
+        if any(not r["near"] and _is_mass(r) for r in new):
             break
     return sorted(rows, key=lambda r: r["sort"]), used
 
