@@ -227,9 +227,15 @@
       color: #fff;
       flex: 0 0 auto;
     }
-    .pdf-inpage-backup { display: flex; gap: 8px; flex-wrap: wrap; }
-    .pdf-inpage-backup a { color: #fff; font-weight: 700; font-size: 0.85rem; }
-    .pdf-inpage-status { padding: 10px 12px; background: #1f3d3c; color: #d8f0ee; font-size: 0.9rem; }
+    /* Open PDF (left) / Download (right) buttons; same rules as the
+       pp-pdf-toolbar-style block that pdf-inpage-viewer.js injects. */
+    .pdf-inpage-toolbar .pdf-inpage-backup{display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:8px;width:100%}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-width:44px;min-height:44px;padding:8px 18px;background:#166678;color:#fff;border:2px solid #fff;border-radius:8px;font-weight:700;font-size:1rem;line-height:1.2;text-decoration:none;white-space:nowrap;cursor:pointer}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab:hover,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download:hover{background:#fff;color:#166678}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab:focus-visible,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download:focus-visible{outline:3px solid #ffd89a;outline-offset:2px}
+    .pdf-inpage-status { padding: 10px 12px; background: #166678; color: #fff; font-size: 0.9rem; }
+    html body .pdf-inpage-viewer .pdf-inpage-status{background:#166678;color:#fff;border-top:1px solid rgba(255,255,255,.2)}
+    html body .pdf-inpage-viewer .pdf-inpage-status.is-error{background:#ffd89a;color:#3b1f00;border-top-color:#8a5a00}
     .pdf-inpage-pages {
       box-sizing: border-box;
       flex: 0 0 auto;
@@ -988,13 +994,12 @@
   <div class="page">
     
     <header class="header has-hero" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/Tuam_Cathedral_of_the_Assumption_2009_09_14.jpg/1280px-Tuam_Cathedral_of_the_Assumption_2009_09_14.jpg');background-position:center 30%;">
-      <a class="back-link" href="../../dioceses/tuam/index.html" target="_blank" rel="noopener noreferrer">← Back to Tuam Archdiocese newsletters</a>
+      <a class="back-link" href="../../dioceses/tuam/index.html">← Back to Tuam Archdiocese newsletters</a>
       <p class="diocese-label">TUAM ARCHDIOCESE</p>
       <h1>Carnacon (Burriscarra) Parish Bulletin</h1>
-      <p class="stale-note">This is the newsletter from 06/12/2026 — this week&#x27;s isn&#x27;t online yet</p>
       <p class="hero-text">Mass times, notices and parish news from Carnacon (Burriscarra).</p>
       
-      <p class="meta">This is the newsletter from 06/12/2026 — this week&#x27;s isn&#x27;t online yet.</p>
+      <p class="meta">Bulletin for Carnacon (Burriscarra). Also in the Tuam Archdiocese newsletters.</p>
       <a class="download-link-top pdf-force-download" href="carnacon.pdf" download="carnacon.pdf">Download (PDF)</a>
     </header>
     
@@ -1053,137 +1058,160 @@
       </div>
       <div id="ocr-panel"><header class="ocr-parish-masthead" id="ocr-parish-carnacon-burriscarra" data-parish-name="Carnacon (Burriscarra)"><h2 class="ocr-parish-name">Carnacon (Burriscarra)</h2></header>
 <p class="page-label">Page 1</p>
-<p>Ballintubber Abbey, Carnacon Church &amp; Killawalla Church 13th December — 20th December 2026</p>
+<p>Ballintubber Abbey, Carnacon Church &amp; Killawalla Church 20th December — 27th December 2026</p>
 <p>Ballintubber Parish Office <a href="tel:+353949030934" style="color:#1d4ed8;font-weight:600;">094-9030934</a> . Fr. Michael Farragher P.P. <a href="tel:+353949360205" style="color:#1d4ed8;font-weight:600;">094-9360205</a> .</p>
 <h4 class="b-sub">Email</h4>
 <p><a href="mailto:info@ballintubberabbey.ie" target="_blank" rel="noopener noreferrer">info@ballintubberabbey.ie</a></p>
 <p>Ballintubber Abbey Masses can be viewed live on <a href="https://www.ballintubberabbey.ie/live-services/" target="_blank" rel="noopener noreferrer">www.ballintubberabbey.ie/live-services/</a> or on Church TV</p>
-<p>Sunday 13th December 11.00am Michael Dempsey. (Anniv)</p>
-<p>Chris Barnicle. (Birthday Remembrance)</p>
-<p>Bridie &amp; Pat McGoff &amp; DM of McGoff &amp; Scanlon Families.</p>
-<p>Ciss, Paddy, Kitty &amp; John Mulroe, Creevagh.</p>
-<p>Tuesday 15th December 7.30pm Delia &amp; Edward Dooley.</p>
-<p>. Ann O’Flaherty &amp; DM of Flaherty &amp; Moran Families, Boston &amp; Ballintubber.</p>
-<p>Caroline Goldspring, Midleton.</p>
-<p>. Deceased staff &amp; family Members of Michael Davitt House, Castlebar.</p>
-<p>Friday 18th December 7.30pm Jack Ryan, Cortoon &amp; DMF</p>
-<p>DM Of Cortoon Village.</p>
-<p>Fr Frank Fahey.</p>
-<p>D.M. of Dunne &amp; Comerford Families.</p>
-<p>Sunday 20th December 11.00am Teresa (Anniv) &amp; Patrick O’Connor, Cranmore.</p>
+<p>Sunday 20th December 11.00am Martin Donnelly, Midleton &amp; Banogues.</p>
+<p>Teresa (Anniv) &amp; Patrick O’Connor, Cranmore.</p>
 <p>Bridie Gibbons, Claremorris.</p>
 <p>James Whyte, Manchester.</p>
 <p>Mary &amp; Michael Newell, Cortoon.</p>
 <p>.</p>
-<p>Saturday 12th December 7.30pm</p>
-<p>Alan Finnegan, Rostigue.</p>
-<p>Paddy &amp; Annie Staunton &amp; DM of Staunton &amp; McHugh Families, Rostigue.</p>
-<p>DM of Prendergast, Connor &amp; Staunton Families, Mountpleasant.</p>
-<p>. Seamus Corbett &amp; DM of Corbett &amp; Flynn Families, Moorehall.</p>
-<p>Monday 15th December 8.00pm</p>
-<p>Martin Derrig, Dromore.</p>
-<p>Paul Clancy.</p>
-<p>Fr Michael Noone.</p>
-<p>Wednesday 16th December 8.00pm</p>
-<p>Bernadette Howard. .</p>
-<p>Pat Conlon.</p>
-<p>Prendergast Family, Irishtown.</p>
+<p>Sara &amp; Bill Clayton.</p>
+<p>John &amp; Mary Thomas.</p>
+<p>Paddy Thomas.</p>
+<p>Tuesday 22nd December 7.30pm Margaret Gibbon</p>
+<p>Paddy Keaveney, Glasgort.</p>
+<p>Sheila Staunton, Skehanagh.</p>
+<p>Thursday 24th December 8.00pm Tom Richardson, Derrywash.</p>
+<p>Christmas Eve. Masie &amp; Tom Keenan &amp; DM of Keenan, Vahey &amp; Learnahan Families.</p>
+<p>Bridie Bourke, Newtown.</p>
+<p>Friday 25th December 11.00am</p>
+<p>Fr Frank Fahey.</p>
+<p>Christmas Day</p>
+<p>Sean Coyne, Knockaraha.</p>
+<p>Sean Horan, Knockaraha.</p>
+<p>Sunday 27th December 11.00am Mark Munnelly, Buncam.</p>
+<p>Dolores McTigue, Ballinrobe.</p>
+<p>Ann Elliot, Westport.</p>
+<p>DM McHugh Family, Castlebar.</p>
 <p>Saturday 19th December 7.30pm</p>
 <p>Patsy Fulham, Drogheda.</p>
 <p>.</p>
 <p>Thomas &amp; Margaret Costello, Towerhill.</p>
 <p>Josephine Hall, Ballyvary.</p>
-<p>.</p>
+<p>Sean Murphy &amp; DMF, Moorehall.</p>
+<p>Monday 21st December 8.00pm</p>
+<p>Pat &amp; Thomas Walsh, Mountpeasant.</p>
+<p>Brendan McLoughlin, Tiernaur.</p>
+<p>Mass Bouquet.</p>
+<p>Wednesday 23rd December 8.00pm</p>
+<p>Gertie Tighe, Hollymount.</p>
+<p>MS McGuigan</p>
+<p>Mass Bouquet.</p>
+<p>Thursday 24th December 6.30pm</p>
+<p>Mike &amp; Kathleen Golden, Moorehall.</p>
+<p>Christmas Eve.</p>
+<p>Kathleen, &amp; Frank Murray, Donegal.</p>
+<p>Dylan Warde, Donegal.</p>
+<p>John &amp; Margaret Gibbons, Annies.</p>
+<p>Mary Staunton, Castlecarra.</p>
+<p>Johnny Kerrigan &amp; DMF, Parks.</p>
+<p>Friday 25th December 9.00am</p>
+<p>Mass Bouquet.</p>
+<p>Christmas Day</p>
+<p>Tommy Joe Walsh &amp; DMF, Curlisduane.</p>
+<p>Mary (1st Anniv) Tom &amp; Mary Jennings &amp; DM Lovern Family, Towerhill &amp; Moneen.</p>
+<p>Saturday 26th December 7.30pm</p>
+<p>Tommie Kerrigan, Towerhill.</p>
+<p>Mell &amp; Mike Pake Hughes, Towerhill.</p>
+<p>Mass Bouquet.</p>
 <p>Ballintubber Abbey</p>
 <p>St Mary’s Church, Carnacon</p>
-<p>Sunday 13th December 10.00am</p>
-<p>Richard &amp; Margaret Walsh &amp; DMF, Parks.</p>
-<p>Patrick &amp; Margaret Molloy, Achill.</p>
-<p>Martin &amp; Joan Bowes, Tipperary.</p>
-<p>Eileen Kidd, Harrow, London.</p>
-<p>Patrick Tracey &amp; DM Treacy &amp; Heanue Families, Derrenascoobe.</p>
-<p>Martin &amp; Mary Carroll, Killawullaun.</p>
-<p>Thursday 17th December 7.00pm</p>
-<p>Catherine Barrett, Breaffy</p>
-<p>Michael, Sarah &amp; Laurence Morahan, Derrendafderg.</p>
-<p>.</p>
-<p>Private Intention.</p>
 <p>Sunday 20th December 10.00am Johnny, Patrick &amp; Bridget, Heneghan, Derrendafderg.</p>
 <p>Mike &amp; Mai Tuohy, Derrynacanna.</p>
 <p>Dee Feehan &amp; Shaun Audley. (10th Anniv)</p>
+<p>Philip &amp; Catherine Derig &amp; DMF, Croaghrim.</p>
+<p>Thursday 24th December 5.00pm</p>
+<p>Michael Heneghan, Cloonee.</p>
+<p>Christmas Eve</p>
+<p>Annie, Willie &amp; Martin Cannon &amp; DMF.</p>
+<p>Paddy &amp; Noreen McGing, England &amp; Croaghrim</p>
+<p>Michael Walsh, Killawalla.</p>
+<p>Mary &amp; Johnny Gavin, Killawullaun.</p>
+<p>Michael &amp; Julia Ludden &amp; DMF, Balloor.</p>
+<p>Friday 25th December 10.00am</p>
+<p>Mary &amp; Peter Lydon &amp; DMF, Kiltharshane.</p>
+<p>Christmas Day.</p>
+<p>Walter Carter, Mountdaisy.</p>
+<p>Tony McDonnell, Hollymount.(M.C.)</p>
+<p>Anthony, Annie &amp; Michael Walsh, Killawalla.</p>
+<p>Nancy &amp; Johnny Walsh &amp; DM of Walsh &amp; Kelly Families, Killawalla.</p>
+<p>Sunday 27th December 10.00am Lily Keane, Cloonee.</p>
+<p>Nancy Gibbons, St Louis &amp; DM of Keane &amp; Walsh Families, Killawulaun. .</p>
+<p>.</p>
+<p>Eddie, Mary &amp; Pat Hallinan Kinuary.</p>
+<p>Owen Keane, Maam</p>
+<p>Sunday 27th December 5.00pm Tom Tracey, Killawalla (1st Anniv)</p>
 <p>St Patrick’s Church, Killawalla</p>
-<p>Church Weekly Collection 6th De-</p>
-<p>cember</p>
-<p>Carnacon €650</p>
-<p>Killawalla €831</p>
-<p>Ballintubber €725</p>
+<p>Church Weekly Collection 13th December</p>
+<p>Carnacon €1,001</p>
+<p>Killawalla €871</p>
+<p>Ballintubber €1,525</p>
 <p>READERS</p>
 <p>Carnacon</p>
-<p>19th December 7.30pm Maureen</p>
-<p>Murphy.</p>
 <p>24th December 6.30pm</p>
-<p>Ruth Halli-</p>
-<p>nan.</p>
+<p>Ruth Hallinan.</p>
 <p>25th December 9.00am</p>
-<p>Agnes Lar-</p>
-<p>kin.</p>
-<p>26th December 7.30pm Fiona</p>
-<p>McLoughlin.</p>
+<p>Agnes Larkin.</p>
+<p>26th December 7.30pm Fiona McLoughlin.</p>
+<p>2nd January 7.30pm</p>
+<p>Sheila Gilligan.</p>
 <p>Killawalla</p>
-<p>20th December 10am</p>
-<p>Mary</p>
-<p>Gavin.</p>
 <p>24th December 5.00pm Mary Hallinan.</p>
 <p>25th December 10am</p>
 <p>Bridget Malone.</p>
 <p>27th December 10am</p>
 <p>Aine Carter.</p>
+<p>3rd January 10am</p>
+<p>Katie Carter.</p>
 <p>Ballintubber</p>
-<p>20th December 11.00am Martha McDonnell.</p>
 <p>24th December 8.00pm Neomi Derrig.</p>
 <p>25th December 11.00am Sean McHugh.</p>
 <p>27th December 11.00am Eoghan Flatley.</p>
+<p>3rd January 11.00am Rhea Summerville.</p>
 <p>EUCHARISTIC MINISTERS</p>
 <p>Carnacon</p>
-<p>19th December 7.30pm Marie Hughes.</p>
 <p>24th December 6.30pm</p>
 <p>Mary McGuinness.</p>
 <p>25th December 9.00 a.m. Ann Gill.</p>
 <p>26th December 7.30pm Nora Conroy.</p>
+<p>2nd January 7.30pm</p>
+<p>Mary O’Malley.</p>
 <p>Killawalla</p>
-<p>20th December 10.00am Margaret Fergus.</p>
 <p>24th December 5.00pm Ann Lyons.</p>
 <p>25th December 10.00am Marian Tuffy.</p>
 <p>27th December 10.00am Marian Basquill.</p>
+<p>3rd January 10.00am</p>
+<p>Donna Cannon.</p>
 <p>Ballintubber</p>
-<p>20th December 11.00am Ann Flathley.</p>
 <p>24th December 8.00pm Kathleen McNally.</p>
-<p>25th December 11.00am Breege</p>
-<p>Feerick</p>
-<p>27th December 11.00am Con</p>
-<p>Lydon.</p>
+<p>25th December 11.00am Breege Feerick</p>
+<p>27th December 11.00am Con Lydon.</p>
+<p>3rd January 11.00am</p>
+<p>Ann McEvilly.</p>
 <p>ALTAR SERVERS:</p>
 <p>Carnacon</p>
-<p>19th December 7.30pm T4. . Oisin Geddes, Delia</p>
-<p>Mai &amp; Amber Malone.</p>
 <p>24th December 6.30pm T1. Sarah Devlin, Katelyn</p>
 <p>Gill, Roisin McGinty &amp; Kaley Ormsby.</p>
 <p>25th December 9.00am T2. Zoe Burke, Sarah Feer-</p>
 <p>ick, Fiadh Vahey &amp; Aoife Prendergast.</p>
 <p>26th December 7.30pm T3. Finn Mulroe, Niamh</p>
 <p>Hallinan &amp; Cian Walsh.</p>
+<p>2nd January 7.30pm T4. Oisin Geddes, Delia Mai</p>
+<p>&amp; Amber Malone.</p>
 <p>Killawalla</p>
-<p>20th December 10.00am T4 Matthew Carter &amp;</p>
-<p>David Corcoran.</p>
 <p>24th December 5.00pm T1 Sam McGing, Aaron</p>
 <p>Breslin &amp; Darragh Langan.</p>
 <p>25th December 10.00am T2 Jack Jennings, Evan</p>
 <p>Hallinan &amp; Naoise Conway.</p>
 <p>27th December 10.00am T3 Mikey Cannon, Myles</p>
 <p>McHale &amp; Malachy McGing.</p>
+<p>3rd January 10.00am T4 Matthew Carter &amp; Da-</p>
+<p>vid Corcoran.</p>
 <p>Ballintubber</p>
-<p>20th December 11.00am T 2 Vivenne Hallinan,</p>
-<p>Caoimhe Feeney, Ivana Loftus, Alyssa Murray,</p>
 <p>24th December 8.00pm T3, Sophie Dolan, Ruby</p>
 <p>Thomas, Clodagh McDonagh &amp; Daire Cannon.</p>
 <p>25th December 11.00am T4 Elinda Gilligan,</p>
@@ -1191,74 +1219,43 @@
 <p>Ella Finnerty</p>
 <p>27th December 11.00am T 5 Ava Johnson &amp; Ruby</p>
 <p>&amp; John Staunton, Cade Lally.</p>
+<p>3rd January 11.00am T1 Emily Heneghan, Rian</p>
+<p>Jordan, Braxton Kelly &amp; Aoife Flatley</p>
 <p>SACRISTY ROTA Carnacon</p>
-<p>19th December 7.30pm Tony Roper.</p>
 <p>24th December 6.30pm Kevin Hughes.</p>
 <p>25th December 9.00am Rita Nestor.</p>
 <p>26th December 7.30pm Christine Hughes.</p>
+<p>2nd January 7.30pm Ronan Mannion.</p>
 <p>Killawalla</p>
-<p>20th December 10.00am Mary Hallinan.</p>
 <p>24th December 5.00pm Aine Carter.</p>
 <p>25th December 10.00am Bernie Conway.</p>
-<p>27th December 10.00am Bernie Dermody</p>
+<p>27th December 10.00am Bernie Dermody.</p>
+<p>3rd January 10.00am Louise O’Malley.</p>
 <p>Ballintubber</p>
-<p>20th December 11.00am Assumpta Feeney.</p>
 <p>24th December 8.00pm Tracey Thomas.</p>
 <p>25th December 11.00am Catherine Feeney.</p>
 <p>27th December 11.00am Sandra Staunton.</p>
-<p>Basket Collectors For December</p>
-<p>Carnacon: Sean &amp; Saoirse Mannion.</p>
-<p>Killawalla: Eamon Chambers &amp; Pat Gavin.</p>
-<p>Ballintubber: Jenna Haran &amp; Aine Berry.</p>
-<p>Nollaig na mBan – Last few tickets remaining!</p>
-<p>Nollaig na mBan (Women’s Christmas) on Saturday 9</p>
-<p>January 2027 at Corley’s Abbey Lodge, from 5pm.</p>
-<p>Tickets on line at <a href="https://www.ballintubberabey.ie" target="_blank" rel="noopener noreferrer">www.ballintubberabey.ie</a> €46.50,</p>
-<p>with proceeds between Ballintubber Abbey and Mayo</p>
-<p>Roscommon Hospice.</p>
-<p>Ballintubber Tractor Run Sunday 20th of December.</p>
-<p>Registration from 3pm and take off at 4.30pm. Vol-</p>
-<p>unteers needed, preferably Transition Year students</p>
-<p>who would be willing to lend a hand on the day.</p>
-<p>Ballintubber Abbey Choir &amp; Mayo Male Voice Choir</p>
-<p>Christmas Concert Sunday 13th Dec.at</p>
-<p>7.30pm. Donations at the door or</p>
-<p>online. All go towards the preservation</p>
-<p>and upkeep of the Abbey.</p>
-<p>25 Card Game Fundraiser in aid of Gaelscoil Mhuire</p>
-<p>na nGrás/Burriscarra N.S. Thursday 17th December</p>
-<p>2026, 8PM, Carnacon Community Centre, F12NY38.</p>
-<p>Admission €10.</p>
+<p>3rd January 11.00am</p>
+<p>Ann Flatley.</p>
 <p>Confessions for Christmas. After Masses from</p>
 <p>Dec 17th to 23rd. In all our churches.</p>
-<p>Recent Wedding</p>
-<p>Congratulations are extended to</p>
-<p>David McHale &amp; Cathriona</p>
-<p>Flynn, who were married on</p>
-<p>Saturday 12th December in Holy Trinity Abbey.</p>
-<p>We wish them health &amp; happiness.</p>
-<p>Ballintubber Abbey Visitor Centre &amp; Gift Shop.</p>
-<p>Open Daily. A selection of Souvenirs, Gifts, Books</p>
-<p>and Cards.</p>
-<p>Mass Cards &amp; Get Well Card now available.</p>
-<p>Guided Tours Available 7 Days.</p>
-<p>Christmas Mass Times in</p>
-<p>our Parish.</p>
-<p>Killawalla:</p>
-<p>Christmas Eve</p>
-<p>5.00pm</p>
-<p>Christmas Day</p>
-<p>10.00am</p>
-<p>Carnacon:</p>
-<p>Christmas Eve</p>
-<p>6.30pm</p>
-<p>Christmas Day</p>
-<p>9.00am</p>
-<p>Ballintubber:</p>
-<p>Christmas Eve</p>
-<p>8.00pm</p>
-<p>Christmas Day</p>
-<p>11.00am</p>
+<p>Fr Farragher will do Christmas</p>
+<p>Communion Calls on Tuesday</p>
+<p>22nd and there will be no calls in</p>
+<p>January.</p>
+<p>Wishing all in our</p>
+<p>Parishioners and visitors a Very Hap-</p>
+<p>py and Holy Christmas. Hope Santa</p>
+<p>Comes to all the Boys &amp; Girls</p>
+<p>Ballintubber Church Envelopes are available at</p>
+<p>the top of the Abbey for Collection. I would like</p>
+<p>to thank you all for your continued support.</p>
+<h3 class="b-head">Recent Death</h3>
+<p>Please remember in your prayers</p>
+<p>Seamus Burke, Kilfaul, Partry, uncle of</p>
+<p>Caroline McGing, Kinuary.</p>
+<p>May he rest in peace.</p>
+<p>Ballint</p>
 <p>Carnacon (Burriscarra)</p></div>
       <div class="note-box">Note: The text version is made automatically from the PDF and may contain errors, so please check the original PDF.</div>
     </div>
@@ -1266,7 +1263,7 @@
     <section class="parish-section">
       <h2 class="section-heading">Other TUAM ARCHDIOCESE Parishes</h2>
       <input id="parish-filter" class="parish-filter" type="search" placeholder="Filter parishes..." aria-label="Filter parishes" />
-      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="an cheathrú rua"><a class="parish-link" href="ancheathruarua.html" target="_blank" rel="noopener noreferrer">An Cheathrú Rua</a></li><li class="parish-item" data-name="an cnoc indreabhán"><a class="parish-link" href="ancnocindreabhn.html" target="_blank" rel="noopener noreferrer">An Cnoc Indreabhán</a></li><li class="parish-item" data-name="annaghdown/corrandulla"><a class="parish-link" href="annaghdowncorrandulla.html" target="_blank" rel="noopener noreferrer">Annaghdown/Corrandulla</a></li><li class="parish-item" data-name="athenry"><a class="parish-link" href="athenry.html" target="_blank" rel="noopener noreferrer">Athenry</a></li><li class="parish-item" data-name="balla-mayo abbey"><a class="parish-link" href="ballamayoabbey.html" target="_blank" rel="noopener noreferrer">Balla-Mayo Abbey</a></li><li class="parish-item" data-name="ballindine (kilvine)"><a class="parish-link" href="ballindinekilvine.html" target="_blank" rel="noopener noreferrer">Ballindine (Kilvine)</a></li><li class="parish-item" data-name="ballyhaunis (annagh)"><a class="parish-link" href="ballyhaunisannagh.html" target="_blank" rel="noopener noreferrer">Ballyhaunis (Annagh)</a></li><li class="parish-item" data-name="castlebar (aglish)"><a class="parish-link" href="castlebar.html" target="_blank" rel="noopener noreferrer">Castlebar (Aglish)</a></li><li class="parish-item" data-name="cummer &amp; kilmoylan"><a class="parish-link" href="cummerkilmoylan.html" target="_blank" rel="noopener noreferrer">Cummer &amp; Kilmoylan</a></li><li class="parish-item" data-name="headford-claran (killursa &amp; killower)"><a class="parish-link" href="headford.html" target="_blank" rel="noopener noreferrer">Headford-Claran (Killursa &amp; Killower)</a></li><li class="parish-item" data-name="islandeady-glenisland"><a class="parish-link" href="islandeadyglenisland.html" target="_blank" rel="noopener noreferrer">Islandeady-Glenisland</a></li><li class="parish-item" data-name="louisburgh (kilgeever)"><a class="parish-link" href="louisburghkilgeever.html" target="_blank" rel="noopener noreferrer">Louisburgh (Kilgeever)</a></li><li class="parish-item" data-name="newport (burrishoole)"><a class="parish-link" href="newportburrishoole.html" target="_blank" rel="noopener noreferrer">Newport (Burrishoole)</a></li><li class="parish-item" data-name="partry (ballyovey)"><a class="parish-link" href="partryballyovey.html" target="_blank" rel="noopener noreferrer">Partry (Ballyovey)</a></li><li class="parish-item" data-name="tuam (cathedral parish)"><a class="parish-link" href="tuamparish.html" target="_blank" rel="noopener noreferrer">Tuam (Cathedral Parish)</a></li><li class="parish-item" data-name="westport (aughaval)"><a class="parish-link" href="westportaughaval.html" target="_blank" rel="noopener noreferrer">Westport (Aughaval)</a></li></ul>
+      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="an cheathrú rua"><a class="parish-link" href="ancheathruarua.html" target="_blank" rel="noopener noreferrer">An Cheathrú Rua</a></li><li class="parish-item" data-name="an cnoc indreabhán"><a class="parish-link" href="ancnocindreabhn.html" target="_blank" rel="noopener noreferrer">An Cnoc Indreabhán</a></li><li class="parish-item" data-name="annaghdown/corrandulla"><a class="parish-link" href="annaghdowncorrandulla.html" target="_blank" rel="noopener noreferrer">Annaghdown/Corrandulla</a></li><li class="parish-item" data-name="athenry"><a class="parish-link" href="athenry.html" target="_blank" rel="noopener noreferrer">Athenry</a></li><li class="parish-item" data-name="ballyhaunis (annagh)"><a class="parish-link" href="ballyhaunisannagh.html" target="_blank" rel="noopener noreferrer">Ballyhaunis (Annagh)</a></li><li class="parish-item" data-name="bekan"><a class="parish-link" href="bekan.html" target="_blank" rel="noopener noreferrer">Bekan</a></li><li class="parish-item" data-name="castlebar (aglish)"><a class="parish-link" href="castlebar.html" target="_blank" rel="noopener noreferrer">Castlebar (Aglish)</a></li><li class="parish-item" data-name="cummer &amp; kilmoylan"><a class="parish-link" href="cummerkilmoylan.html" target="_blank" rel="noopener noreferrer">Cummer &amp; Kilmoylan</a></li><li class="parish-item" data-name="glenamaddy-williamstown"><a class="parish-link" href="glenamaddywilliamstown.html" target="_blank" rel="noopener noreferrer">Glenamaddy-Williamstown</a></li><li class="parish-item" data-name="headford-claran (killursa &amp; killower)"><a class="parish-link" href="headford.html" target="_blank" rel="noopener noreferrer">Headford-Claran (Killursa &amp; Killower)</a></li><li class="parish-item" data-name="louisburgh (kilgeever)"><a class="parish-link" href="louisburghkilgeever.html" target="_blank" rel="noopener noreferrer">Louisburgh (Kilgeever)</a></li><li class="parish-item" data-name="tuam (cathedral parish)"><a class="parish-link" href="tuamparish.html" target="_blank" rel="noopener noreferrer">Tuam (Cathedral Parish)</a></li><li class="parish-item" data-name="westport (aughaval)"><a class="parish-link" href="westportaughaval.html" target="_blank" rel="noopener noreferrer">Westport (Aughaval)</a></li></ul>
     </section>
   </div>
   <footer class="pp-footer"><div class="footer-inner"><span>© 2026 Parish Press</span><a class="pp-credits-link" href="/credits/">Photo credits</a></div></footer>

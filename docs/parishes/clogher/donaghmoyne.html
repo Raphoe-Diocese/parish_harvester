@@ -227,9 +227,15 @@
       color: #fff;
       flex: 0 0 auto;
     }
-    .pdf-inpage-backup { display: flex; gap: 8px; flex-wrap: wrap; }
-    .pdf-inpage-backup a { color: #fff; font-weight: 700; font-size: 0.85rem; }
-    .pdf-inpage-status { padding: 10px 12px; background: #1f3d3c; color: #d8f0ee; font-size: 0.9rem; }
+    /* Open PDF (left) / Download (right) buttons; same rules as the
+       pp-pdf-toolbar-style block that pdf-inpage-viewer.js injects. */
+    .pdf-inpage-toolbar .pdf-inpage-backup{display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:8px;width:100%}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-width:44px;min-height:44px;padding:8px 18px;background:#166678;color:#fff;border:2px solid #fff;border-radius:8px;font-weight:700;font-size:1rem;line-height:1.2;text-decoration:none;white-space:nowrap;cursor:pointer}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab:hover,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download:hover{background:#fff;color:#166678}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab:focus-visible,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download:focus-visible{outline:3px solid #ffd89a;outline-offset:2px}
+    .pdf-inpage-status { padding: 10px 12px; background: #166678; color: #fff; font-size: 0.9rem; }
+    html body .pdf-inpage-viewer .pdf-inpage-status{background:#166678;color:#fff;border-top:1px solid rgba(255,255,255,.2)}
+    html body .pdf-inpage-viewer .pdf-inpage-status.is-error{background:#ffd89a;color:#3b1f00;border-top-color:#8a5a00}
     .pdf-inpage-pages {
       box-sizing: border-box;
       flex: 0 0 auto;
@@ -988,13 +994,12 @@
   <div class="page">
     
     <header class="header has-hero" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/2/2b/St_Macartans_Cathedral_Monaghan_Ireland.jpg/1280px-St_Macartans_Cathedral_Monaghan_Ireland.jpg');background-position:center 30%;">
-      <a class="back-link" href="../../dioceses/clogher/index.html" target="_blank" rel="noopener noreferrer">← Back to Clogher newsletters</a>
+      <a class="back-link" href="../../dioceses/clogher/index.html">← Back to Clogher newsletters</a>
       <p class="diocese-label">CLOGHER</p>
       <h1>Donaghmoyne Parish Bulletin</h1>
-      <p class="stale-note">This is the newsletter from 08/11/2026 — this week&#x27;s isn&#x27;t online yet</p>
       <p class="hero-text">Mass times, notices and parish news from Donaghmoyne.</p>
       
-      <p class="meta">This is the newsletter from 08/11/2026 — this week&#x27;s isn&#x27;t online yet.</p>
+      <p class="meta">Bulletin for Donaghmoyne. Also in the Clogher Diocese newsletters.</p>
       <a class="download-link-top pdf-force-download" href="donaghmoyne.pdf" download="donaghmoyne.pdf">Download (PDF)</a>
     </header>
     
@@ -1054,63 +1059,65 @@
       <div id="ocr-panel"><header class="ocr-parish-masthead" id="ocr-parish-donaghmoyne" data-parish-name="Donaghmoyne"><h2 class="ocr-parish-name">Donaghmoyne</h2></header>
 <p class="page-label">Page 1</p>
 <p>Donaghmoyne Masses.</p>
-<p>Saturday 12th December 7.30 p.m. Mass.</p>
-<p>A.M. Ena McDaid, Beagh.</p>
-<p>A.M. Connolly Family, Cloughvalley &amp; Cordrummands</p>
-<p>also Maureen &amp; Paddy Lynott, Swords, Mary &amp; Peter Mc</p>
-<p>Mahon, Emyvale.</p>
 <p>Sunday 20th December 10.00 a.m. Mass.</p>
 <p>1st A.M. Helen McBride, Drumdreeney.</p>
 <p>A.M. Tommy Duffy, Lisnagunnion.</p>
 <p>A.M. James Martin &amp; Julia Forbes, Lurganboys.</p>
-<p>A.M. Edward &amp; Mary Hamill, son Sean &amp; deceased</p>
-<p>Hamill Family, Monagirr.</p>
+<p>A.M. Edward &amp; Mary Hamill, son Sean &amp; deceased Hamill</p>
+<p>Family, Monagirr.</p>
+<p>Thursday 24th December Christmas Eve 6.00 p.m. Mass</p>
+<p>Friday 25th December Christmas Day 9.00 a.m. Mass.</p>
+<p>A.M. Patrick, Margaret, Annie &amp; Simon Ruddy also Mary</p>
+<p>&amp; James Maguire.</p>
+<p>A.M. James &amp; Mary Traynor, Lisnamoyle &amp; deceased</p>
+<p>Carolan Family, Magheracloone.</p>
+<p>Saturday 26th December 7.30 p.m. Mass.</p>
+<p>A.M. Frank Keenan, Cullentraduff also deceased Keenan &amp;</p>
+<p>Martin Families.</p>
 <p>Lisdoonan Masses.</p>
-<p>Sunday 13th December 10.00 a.m. Mass.</p>
-<p>1st A.M. Patrick McGarrell, Drummondetra,</p>
-<p>Carrickmacross, formerly Bocks Lower.</p>
-<p>R.M. Jim &amp; Francie Rooney, Crossalare.</p>
-<p>A.M. Conor McSkeane, Tusker.</p>
-<p>3rd A.M. Noeleen Murnaghan, Lisdoonan &amp; remembering</p>
-<p>her daughter, Catherine Murnaghan.</p>
-<p>A.M. Eamon &amp; Katie McCoy, Lisgall.</p>
-<p>A.M. Mary &amp; John Cawley &amp; deceased McGarrell Family,</p>
-<p>Bocks Lower.</p>
 <p>Saturday 19th December 7.30 p.m. Mass.</p>
 <p>A.M. Patrick &amp; Catherine Finnegan &amp; deceased Family</p>
 <p>members, Paste.</p>
-<p>Booking of Masses: Call the office on <a href="tel:+353429743617" style="color:#1d4ed8;font-weight:600;">042- 9743617</a></p>
-<p>from 9am-1pm. Mondays &amp; Wednesdays alternatively,</p>
-<p>pleasee-mail <a href="mailto:donaghmoyne@clogherparishes.ie" target="_blank" rel="noopener noreferrer">donaghmoyne@clogherparishes.ie</a></p>
-<p>Broomfield-Sunday 13th Dec 11.30 a.m. Mass.</p>
-<p>R.M. Anna, Peter &amp; Minnie Finnegan, Edengilrevy &amp;</p>
-<p>deceased Finnegan &amp; Kelly Families.</p>
-<p>A.M. Danny, Bridget &amp; Christopher Mooney &amp; deceased</p>
-<p>Mooney Family, Knockreagh &amp; Keeneraboys also</p>
-<p>deceased Reilly Family, Drumlandrick.</p>
-<p>A.M. Mary &amp; Michael Shevlin &amp; their son Tom Shevlin.</p>
-<p>A.M. Patrick (Paddy) Caulfield, Fincarn.</p>
-<p>Monday- Friday 9.00am. Mass.</p>
-<p>Wednesday 16th December – Aughnafarcon</p>
-<p>School Mass for Christmas at 10.00 a.m.</p>
-<p>Wednesday 16th December – Carol Service by</p>
-<p>Lisdoonan N.S. at 7.00 p.m.</p>
-<p>Thursday 17th December – Carol Service by</p>
-<p>Broomfield N.S. at 6.30 p.m.</p>
-<p>Sunday 20th Dec 11.30 a.m. Mass.</p>
-<p>A.M. McBride &amp; Goodman Families, Drumdreeney.</p>
-<p>A.M. Jack Burns &amp; deceased Burns Family, Derryilan.</p>
-<p>A.M. John &amp; Bridget Duffy, sons Sean &amp; Pierce, daughter</p>
-<p>Nuala &amp; deceased Duffy Family, Knockreagh.</p>
-<p>A.M. Patrick &amp; James McGeough &amp; deceased Mc</p>
-<p>Geough Family, Knockreagh.</p>
+<p>Thursday 24th December Christmas Eve 4.30 p.m. Mass.</p>
+<p>Friday 25th December Christmas Day 10.00 a.m. Mass.</p>
+<p>Sunday 27th December 10.00 a.m. Mass.</p>
+<p>3rd A.M. Kathleen Duffy, Tusker.</p>
 <p>Baptisms - St. Patrick’s, Broomfield 12.30 p.m.</p>
 <p>Sunday 03rd &amp; Saturday 23rd January 2027.</p>
 <p>Sunday 07th &amp; Saturday 27th February.</p>
 <p>Sunday 14th &amp; Saturday 27th March.</p>
 <p>Sunday 11th &amp; Saturday 24th April.</p>
+<p>*Please be present five minutes before Baptism*</p>
+<p>Broomfield Masses</p>
+<p>Sunday 20th December 11.30 a.m. Mass.</p>
+<p>A.M. McBride &amp; Goodman Families, Drumdreeney.</p>
+<p>A.M. Jack Burns &amp; deceased Burns Family, Derrilan.</p>
+<p>A.M. John &amp; Bridget Duffy, sons Sean &amp; Pierce,</p>
+<p>daughter Nuala &amp; deceased Duffy Family,</p>
+<p>Knockreagh.</p>
+<p>A.M. Patrick &amp; James McGeough &amp; deceased Mc</p>
+<p>Geough Family, Knockreagh.</p>
+<p>A.M. Kathleen Morris-McCaughey, Corrateean.</p>
+<p>A.M. Anthony Woods, Lisagore &amp; deceased Woods &amp;</p>
+<p>Garvey Families, Drummonreagh.</p>
+<p>Monday- Wednesday 9.00 a.m. Mass.</p>
+<p>Thursday 24th December Christmas Eve 7.30pm Mass</p>
+<p>A.M. Owen &amp; Josie Woods, Mickey &amp; Mary -</p>
+<p>Teresa Woods &amp; deceased Woods Family, Crover.</p>
+<p>Friday 25th December Christmas Day 11.00 a.m. Mass.</p>
+<p>A.M. Sadie McNally, Drumherriff also Owen &amp; Nan</p>
+<p>Sullivan, Latton.</p>
+<p>A.M. Margaret &amp; Mick Fee &amp; deceased Fee Family,</p>
+<p>Cornahavla.</p>
+<p>Sunday 27th December 11.30 a.m. Mass.</p>
+<p>A.M. Terence &amp; Mary Callan, Drumillard, Broomfield</p>
+<p>also Marie Meegan, Corravoo.</p>
+<p>A.M. Una Cunningham, Thornford Lodge, Broomfield.</p>
+<p>Booking of Masses: Call the office on <a href="tel:+353429743617" style="color:#1d4ed8;font-weight:600;">042- 9743617</a></p>
+<p>from 9am-1pm. Mondays &amp; Wednesdays or e-mail</p>
+<p><a href="mailto:donaghmoyne@clogherparishes.ie" target="_blank" rel="noopener noreferrer">donaghmoyne@clogherparishes.ie</a></p>
 <p>Donaghmoyne Parish</p>
-<p>Third Sunday of Advent – Sunday 13th December 2026.</p>
+<p>Fourth Sunday of Advent – Sunday 20th December 2026.</p>
 <p>Mission Statement: Our Parish is a Christ-centred community. In Baptism, we are challenged by the Spirit to</p>
 <p>live &amp; share the Gospel message. We value the gifts &amp; talents of each of our Parishioners &amp; invite them to use</p>
 <p>these in responding to Christ’s invitation to all of us to follow him in spreading the Good News.</p>
@@ -1129,21 +1136,22 @@
 <p>Sacrament of Confirmation 2027 at 11.00 am: Saturday 17th April in Broomfield Church.</p>
 <p>1st Holy Communion 2027 at 11am: Donaghmoyne 1st May. / Lisdoonan 8th May. / Broomfield &amp;</p>
 <p>Aughnafarcon 15th May.</p>
-<p>Confessions for Christmas: Donaghmoyne –</p>
-<p>Saturday 12th December after 7,30 p.m. Mass. Lisdoonan</p>
+<p>Confessions for Christmas: Lisdoonan –</p>
 <p>Saturday 19th December after 7.30 p.m. Mass – Broomfield</p>
 <p>Sunday 20th December after 11.30 a.m. Mass.</p>
 <p>Confessions in Carrickmacross Church on Sunday 20th December at 5.00 p.m.</p>
 <p>Confessions in Castleblayney Church on Sunday 20th December at 6.00 p.m.</p>
 <p>It is important for all of us to make a good Confession for Christmas to be at peace with God and ourselves.</p>
-<p>Masses for Christmas - Christmas Eve - Thursday 24th December - Lisdoonan 4.30 p.m.</p>
-<p>Donaghmoyne 6.00 p.m. Broomfield 7.30 p.m.</p>
+<p>Masses for Christmas - Christmas Eve - Thursday 24th December:</p>
+<p>Lisdoonan 4.30 p.m. Donaghmoyne 6.00 p.m. Broomfield 7.30 p.m.</p>
 <p>Christmas Day</p>
 <p>Friday 25th December / Donaghmoyne 9 a.m. / Lisdoonan 10 a.m./Broomfield 11am Mass</p>
-<p>Away from home for Christmas. As we welcome all who are coming home for Christmas, we think of those</p>
-<p>who will be away from home. This weekend a Board will be placed in Broomfield Church beside the Altar.</p>
-<p>Please write the name of your loved one who will be away from home on a sticky note (provided) and stick it</p>
-<p>on the Board. All named will be remembered at Masses in Broomfield Church over the Christmas season.</p>
+<p>Away from home for Christmas: As we welcome all coming home for Christmas, we think of those away</p>
+<p>from home. A White Board is in Broomfield Church beside the Altar. Please write the name of your loved one</p>
+<p>away from home on a sticky note (provided) and stick it on the Board. All named will be remembered at</p>
+<p>Masses in Broomfield Church over the Christmas Season.</p>
+<p>Happy Christmas: As we express our most sincere gratitude to all involved in the Parish, preparing for</p>
+<p>Christmas, Fathers Linus and Michael wish one and all a very Happy Christmas &amp; New Year 2027</p>
 <p>Parish Pastoral Group: As a part of its work in building Community, members hope to visit neighbours</p>
 <p>living on their own, in the spirit of Christmas, during the next few weeks.</p>
 <p>Saint Vincent de Paul Church gate collection:</p>
@@ -1154,36 +1162,33 @@
 <p>Irish For The Joy Of It! (FREE): Come along for a relaxed hour of rediscovering, enjoying &amp; bringing a</p>
 <p>little Gaeilge back into our lives. Venue: The Library Gate House Castleblayney each</p>
 <p>Wednesday 6-7 pm.</p>
-<p>Help Mary’s Meals Feed A Child This Christmas. Give Hope with double Love.:</p>
-<p>Mary’s Meals provides life-changing school meals to more than 3 million children living in some of the</p>
-<p>world’s poorest communities. It costs just €22 to feed a child with Mary&#x27;s Meals every day for a school</p>
-<p>year. To donate, go to <a href="https://www.marysmeals.ie" target="_blank" rel="noopener noreferrer">www.marysmeals.ie</a> call 01 853 5163. Each donation is greatly appreciated. Thank you.</p>
 <p>Opportunity for Young Adults in Rome: The Pontifical Irish College Lay Formation Programme:</p>
 <p>Further information and applications details can be found at <a href="https://irishcollege.org/lay/" target="_blank" rel="noopener noreferrer">https://irishcollege.org/lay/</a></p>
 <p>Children&#x27;s Christmas Choir: Children from 2nd class upwards are invited to sing in a mini–Carol Service</p>
-<p>before Broomfield&#x27;s Christmas Day Mass at 10.40am. Practices will be</p>
-<p>Tues 15th Dec 7.45pm and Sun</p>
-<p>20th Dec 12.30pm. If your child would like to take part and can attend practice, please text Paula Woods on</p>
-<p><a href="tel:+353879149754" style="color:#1d4ed8;font-weight:600;">0879149754</a>. *Parents are kindly asked to stay and sign consent forms.</p>
-<p>Youth 2000 Christmas Retreat: 11th-13th December 2026. To register, visit youth2000.ie or follow</p>
-<p>@Youth2000Ireland.&quot;</p>
+<p>before Broomfield&#x27;s Christmas Day Mass at 10.40am. Practices will be 7.45pm</p>
+<p>Sun 20th Dec 12.30pm.</p>
+<p>If your child would like to take part &amp; can attend practice, please text Paula Woods on <a href="tel:+353879149754" style="color:#1d4ed8;font-weight:600;">0879149754</a>.</p>
+<p>*Parents are kindly asked to stay and sign consent forms.</p>
 <p>Christmas Charity Market: Carrickmacross Workhouse,</p>
-<p>Sunday 13th &amp; 20th December, 10am–5pm, in</p>
-<p>aid of Cuan Mhuire, Ballybay. Shop for Christmas gifts, stocking fillers, electronics, bed linen, cosmetics,</p>
-<p>Christmas wreaths and much more. All at wholesale prices – limited stock available. Tickets also available for</p>
-<p>Ireland’s largest hamper raffle. Shop local, give generously &amp; make a difference this Christmas. All welcome.</p>
-<p>Penance Service: (Confessions for Christmas) in St. Joseph’s Church, Carrickmacross on</p>
-<p>Sunday 20th</p>
-<p>December 2026 at 5.00pm, with priests from neighbouring parishes assisting with the celebration of the</p>
-<h3 class="b-head">Sacrament of Reconciliation</h3>
-<p>Rosary Procession For Life - Join the Procession through Belfast City Centre on the Feast of Our Lady of</p>
-<p>Guadalupe,</p>
-<p>Saturday 12th December. Meet at St Malachy&#x27;s Church, Alfred Street at 4.15 p.m.</p>
-<p>Rejoice Together: Join us for Carols, Music &amp; Scripture, featuring our 3 Church Choirs with supporting</p>
-<p>Soloists on</p>
-<p>Wednesday 16th December at 7.30pm in St Joseph’s Church, Carrickmacross. All welcome!</p>
-<p>Please pray for Christians in both the Holy Land and Gaza who are being persecuted for their faith that they</p>
-<p>may be given freedom to practice their faith and enjoy peace for Christmas.</p>
+<p>Sunday 20th December, 10am–5pm, in aid of</p>
+<p>Cuan Mhuire, Ballybay. Shop for Christmas gifts, stocking fillers, electronics, bed linen, cosmetics, Christmas</p>
+<p>wreaths and much more. All at wholesale prices – limited stock available. Tickets also available for Ireland’s</p>
+<p>largest hamper raffle. Shop local, give generously &amp; make a difference this Christmas. All welcome.</p>
+<p>Penance Service: (Confessions for Christmas) St. Joseph’s Church, Carrickmacross</p>
+<p>Sunday 20th December</p>
+<p>5.00pm, Priests from neighbouring parishes assisting with the celebration of the Sacrament of Reconciliation.</p>
+<p>The Fr Noel Conlon Charitable Trust – Thank You: Fr Noel Conlon and his committee would like to thank</p>
+<p>everyone who joined us for our annual charity walk in Carlingford, and to all for donations. €8,000 was</p>
+<p>raised, with €4,000 donated to the Capuchin Day Centre and €4,000 to Pieta, Carrickmacross. A special</p>
+<p>word of thanks goes to the Conlon family for generously providing the food and refreshments on the day.</p>
+<p>Mobile Podiatry Services – Routine Podiatry treatments provided in the comfort of your own home. For more</p>
+<p>information, please contact Néamh on <a href="tel:+353860684946" style="color:#1d4ed8;font-weight:600;">086 068 4946</a>.</p>
+<p>Please pray for Sean Collins, Innishannon, Cork, father of Eamonn Collins, Clonavogey, who died recently.</p>
+<p>May God grant him eternal rest and comfort his family in grief.</p>
+<p>The 60th World of Peace will be celebrated throughout the Church on</p>
+<p>Friday 1st January 2027 – the Feast of</p>
+<p>Mary, Mother of God. The theme this year, set by pope Leo XIV is –“ Disarming Technology, Serving</p>
+<p>Peace: Politics as Preventative Responsibility”.</p>
 <hr>
 <p class="page-label">Page 3</p>
 <p>Lourdes Youth Pilgrimage 2027 – Expressions of Interest Now Open</p>
@@ -1195,21 +1200,62 @@
 <p>more and complete the expression of interest form, please visit <a href="https://www.clogherdonoige.org/lourdes" target="_blank" rel="noopener noreferrer">www.clogherdonoige.org/lourdes</a> by</p>
 <p>Wednesday 23 December 2026. Families and parishioners are warmly encouraged to pass this invitation on to</p>
 <p>a young person who might like to take part.</p>
-<p>ALONE Volunteers Needed - Could you spare an hour a week to support an older person in your</p>
-<p>community? ALONE is looking for volunteers to provide friendship and companionship to older people who</p>
-<p>may be experiencing loneliness or isolation. Full training and ongoing support are provided, and volunteering</p>
-<p>can make a real difference in someone&#x27;s life. For more information, please contact: Caroline Maguire,</p>
-<p>Volunteer Support Officer- ALONE,</p>
-<h4 class="b-sub">Email</h4>
-<p>Caroline. <a href="mailto:Maguire@alone.ie" target="_blank" rel="noopener noreferrer">Maguire@alone.ie</a></p>
-<p>Phone: <a href="tel:+353834177119" style="color:#1d4ed8;font-weight:600;">083-4177119</a></p></div>
+<p>Irish Red Cross Monaghan: Opening a Community cafe in Carrickmacross Family Resource Centre,9 Farney</p>
+<p>Street, A81DX04 (Little church). Each second &amp; fourth Saturday of the Month starting Saturday</p>
+<p>9th &amp; 23rd January. February 13th &amp; 27th etc. From 11:00am to 12:30pm, everyone welcome, no cost</p>
+<p>involved. Irene Kerr Irish Red Cross Community Support Officer <a href="tel:+353876152455" style="color:#1d4ed8;font-weight:600;">087 615 2455</a>.</p>
+<p>Minor Injury Unit at Monaghan Hospital - PLEASE NOTE LAST PATIENT CHECK IN IS 7PM –</p>
+<p>patients will not be seen if they arrive after 7pm – Closed 25th &amp; 26th December. Please see website</p>
+<p>years and over.</p>
+<p>Be Alert: There continues to be fraudulent scams and alerts via telephone calls, emails etc.4 Please continue to</p>
+<p>be aware and cautious of any unexpected activity or communication to you and to your vulnerable family</p>
+<p>members.</p>
+<p>Joint Christmas Message 2026: The Light of Christ Consoles and Transforms us.</p>
+<p>“Console my people, console them,” says your God. (Isaiah 40:1)</p>
+<p>This message from the prophet Isaiah, which we read during Advent, speak with particular tenderness to our troubled</p>
+<p>world. They are words of comfort addressed to a people who know uncertainty, suffering and fear. They remind us</p>
+<p>that, even in the darkest moments of human history, God does not abandon his people. He draws near, offering</p>
+<p>consolation, hope; opening a way towards a different future.</p>
+<p>We celebrate Christmas this year against a deeply unsettling global backdrop. Wars and conflicts continue to devastate</p>
+<p>communities and shatter lives. New weapons and rapidly advancing technologies raise profound questions about the</p>
+<p>future of humanity and the ethical responsibilities we all share. In many parts of our world, fear overshadows trust,</p>
+<p>and, as a result, too often the dignity of others is forgotten. For so many people, the realities of poverty, displacement,</p>
+<p>loneliness, bereavement and insecurity make the promise of peace seem distant.</p>
+<hr>
+<p class="page-label">Page 4</p>
+<p>Yet it is precisely into a world such as this that God sends his Son.</p>
+<p>The Christmas story is not a story of power asserting itself, nor of a world suddenly free from its troubles. It is the</p>
+<p>story of God entering our human condition in the vulnerability of a child, born in humble circumstances in Bethlehem.</p>
+<p>In Jesus Christ, the light of God shines into the darkness, not by ignoring the suffering of the world, but by entering</p>
+<p>into it and transforming it from within.</p>
+<p>Isaiah’s promise of consolation finds its deepest fulfilment in Christ. His light has the power to change how we see</p>
+<p>one another and how we live together. As followers of Christ, we are called on to be bearers of his light in our daily</p>
+<p>lives.</p>
+<p>But how do we become bearers of Christ’s light? Perhaps it begins with simple but significant choices – often close</p>
+<p>to home: reaching out to someone who is lonely or grieving; welcoming the stranger and making room for those who</p>
+<p>feel excluded; helping to bring food and other necessities to those who are in need, working with those in our local</p>
+<p>communities who bring hope to people and families all year round. It means forgiving where relationships have been</p>
+<p>wounded. It means challenging words and actions that diminish the dignity of others and supporting all who work for</p>
+<p>peace, justice and reconciliation. Above all, it means refusing to allow fear to have the last word.</p>
+<p>As we gather around the crib this Christmas, may we allow the light of Christ to reach the places in our own lives</p>
+<p>where there is darkness, anxiety or hurt. May the consolation of Christ strengthen those who are weary and bring</p>
+<p>renewed courage to all who feel overwhelmed by the challenges of our times.</p>
+<p>The light of Christ consoles and transforms us. It shines in the darkness, and the darkness has not overcome it (cf John</p>
+<p>1:5).</p>
+<p>May the birth of Jesus Christ renew our hearts, deepen our compassion and inspire us to become bearers of hope and</p>
+<p>consolation to one another.</p>
+<p>A blessed and peaceful Christmas to you and to all those you love.</p>
+<p>+Larry Duffy</p>
+<p>+Ian Ellis</p>
+<p>Roman Catholic Bishop of Clogher</p>
+<p>Church of Ireland Bishop of Clogher</p></div>
       <div class="note-box">Note: The text version is made automatically from the PDF and may contain errors, so please check the original PDF.</div>
     </div>
 
     <section class="parish-section">
       <h2 class="section-heading">Other CLOGHER Parishes</h2>
       <input id="parish-filter" class="parish-filter" type="search" placeholder="Filter parishes..." aria-label="Filter parishes" />
-      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="ballybay (tullycorbet)"><a class="parish-link" href="ballybay.html" target="_blank" rel="noopener noreferrer">Ballybay (Tullycorbet)</a></li><li class="parish-item" data-name="carrickmacross (machaire rois)"><a class="parish-link" href="carrickmacross.html" target="_blank" rel="noopener noreferrer">Carrickmacross (Machaire Rois)</a></li><li class="parish-item" data-name="castleblayney (muckno, includes clontibret)"><a class="parish-link" href="castleblayney.html" target="_blank" rel="noopener noreferrer">Castleblayney (Muckno, includes Clontibret)</a></li><li class="parish-item" data-name="corcaghan-threemilehouse (kilmore &amp; drumsnatt)"><a class="parish-link" href="corcaghanthreemilehouse.html" target="_blank" rel="noopener noreferrer">Corcaghan-Threemilehouse (Kilmore &amp; Drumsnatt)</a></li><li class="parish-item" data-name="donagh"><a class="parish-link" href="donagh.html" target="_blank" rel="noopener noreferrer">Donagh</a></li><li class="parish-item" data-name="dromore"><a class="parish-link" href="dromore.html" target="_blank" rel="noopener noreferrer">Dromore</a></li><li class="parish-item" data-name="enniskillen (st michael&#x27;s parish)"><a class="parish-link" href="enniskillen.html" target="_blank" rel="noopener noreferrer">Enniskillen (St Michael&#x27;s Parish)</a></li><li class="parish-item" data-name="errigal truagh"><a class="parish-link" href="errigaltruagh.html" target="_blank" rel="noopener noreferrer">Errigal Truagh</a></li><li class="parish-item" data-name="fintona (donacavey)"><a class="parish-link" href="fintona.html" target="_blank" rel="noopener noreferrer">Fintona (Donacavey)</a></li><li class="parish-item" data-name="irvinestown (devenish)"><a class="parish-link" href="irvinestown.html" target="_blank" rel="noopener noreferrer">Irvinestown (Devenish)</a></li><li class="parish-item" data-name="killanny"><a class="parish-link" href="killanny.html" target="_blank" rel="noopener noreferrer">Killanny</a></li><li class="parish-item" data-name="lisnaskea-maguiresbridge (aghalurcher)"><a class="parish-link" href="lisnaskeamaguiresbridge.html" target="_blank" rel="noopener noreferrer">Lisnaskea-Maguiresbridge (Aghalurcher)</a></li><li class="parish-item" data-name="magheracloone"><a class="parish-link" href="magheracloone.html" target="_blank" rel="noopener noreferrer">Magheracloone</a></li><li class="parish-item" data-name="monaghan &amp; rackwallace (includes tyholland)"><a class="parish-link" href="monaghanrackwallace.html" target="_blank" rel="noopener noreferrer">Monaghan &amp; Rackwallace (includes Tyholland)</a></li><li class="parish-item" data-name="roslea"><a class="parish-link" href="roslea.html" target="_blank" rel="noopener noreferrer">Roslea</a></li><li class="parish-item" data-name="tempo (pobal)"><a class="parish-link" href="tempo.html" target="_blank" rel="noopener noreferrer">Tempo (Pobal)</a></li></ul>
+      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="ballybay (tullycorbet)"><a class="parish-link" href="ballybay.html" target="_blank" rel="noopener noreferrer">Ballybay (Tullycorbet)</a></li><li class="parish-item" data-name="carrickmacross (machaire rois)"><a class="parish-link" href="carrickmacross.html" target="_blank" rel="noopener noreferrer">Carrickmacross (Machaire Rois)</a></li><li class="parish-item" data-name="castleblayney (muckno, includes clontibret)"><a class="parish-link" href="castleblayney.html" target="_blank" rel="noopener noreferrer">Castleblayney (Muckno, includes Clontibret)</a></li><li class="parish-item" data-name="clones"><a class="parish-link" href="clones.html" target="_blank" rel="noopener noreferrer">Clones</a></li><li class="parish-item" data-name="corcaghan-threemilehouse (kilmore &amp; drumsnatt)"><a class="parish-link" href="corcaghanthreemilehouse.html" target="_blank" rel="noopener noreferrer">Corcaghan-Threemilehouse (Kilmore &amp; Drumsnatt)</a></li><li class="parish-item" data-name="derrygonnelly (botha)"><a class="parish-link" href="derrygonnelly.html" target="_blank" rel="noopener noreferrer">Derrygonnelly (Botha)</a></li><li class="parish-item" data-name="donagh"><a class="parish-link" href="donagh.html" target="_blank" rel="noopener noreferrer">Donagh</a></li><li class="parish-item" data-name="dromore"><a class="parish-link" href="dromore.html" target="_blank" rel="noopener noreferrer">Dromore</a></li><li class="parish-item" data-name="enniskillen (st michael&#x27;s parish)"><a class="parish-link" href="enniskillen.html" target="_blank" rel="noopener noreferrer">Enniskillen (St Michael&#x27;s Parish)</a></li><li class="parish-item" data-name="errigal truagh"><a class="parish-link" href="errigaltruagh.html" target="_blank" rel="noopener noreferrer">Errigal Truagh</a></li><li class="parish-item" data-name="fintona (donacavey)"><a class="parish-link" href="fintona.html" target="_blank" rel="noopener noreferrer">Fintona (Donacavey)</a></li><li class="parish-item" data-name="irvinestown (devenish)"><a class="parish-link" href="irvinestown.html" target="_blank" rel="noopener noreferrer">Irvinestown (Devenish)</a></li><li class="parish-item" data-name="lisnaskea-maguiresbridge (aghalurcher)"><a class="parish-link" href="lisnaskeamaguiresbridge.html" target="_blank" rel="noopener noreferrer">Lisnaskea-Maguiresbridge (Aghalurcher)</a></li><li class="parish-item" data-name="magheracloone"><a class="parish-link" href="magheracloone.html" target="_blank" rel="noopener noreferrer">Magheracloone</a></li><li class="parish-item" data-name="monaghan &amp; rackwallace (includes tyholland)"><a class="parish-link" href="monaghanrackwallace.html" target="_blank" rel="noopener noreferrer">Monaghan &amp; Rackwallace (includes Tyholland)</a></li><li class="parish-item" data-name="newtownbutler (galloon)"><a class="parish-link" href="newtownbutler.html" target="_blank" rel="noopener noreferrer">Newtownbutler (Galloon)</a></li><li class="parish-item" data-name="roslea"><a class="parish-link" href="roslea.html" target="_blank" rel="noopener noreferrer">Roslea</a></li><li class="parish-item" data-name="tempo (pobal)"><a class="parish-link" href="tempo.html" target="_blank" rel="noopener noreferrer">Tempo (Pobal)</a></li></ul>
     </section>
   </div>
   <footer class="pp-footer"><div class="footer-inner"><span>© 2026 Parish Press</span><a class="pp-credits-link" href="/credits/">Photo credits</a></div></footer>

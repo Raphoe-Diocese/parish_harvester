@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5" />
-  <title>Donaghmore Bulletin — 06/12/2026</title>
+  <title>Donaghmore Bulletin — 20/12/2026</title>
   <link rel="icon" type="image/png" href="/favicon.png" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   
@@ -29,7 +29,7 @@
     }
     .diocese-label {
       margin: 0 0 8px;
-      color: #14524f;
+      color: #166678;
       font-size: 0.8rem;
       letter-spacing: 0.14em;
       text-transform: uppercase;
@@ -37,7 +37,7 @@
     }
     h1 {
       margin: 0 0 8px;
-      color: #14524f;
+      color: #166678;
       font-family: Georgia, "Times New Roman", serif;
       font-size: clamp(1.55rem, 3.2vw, 2.15rem);
       font-weight: 700;
@@ -59,7 +59,7 @@
       position: relative;
       overflow: hidden;
       border: 0;
-      background-color: #14524f;
+      background-color: #166678;
       background-size: cover;
       background-repeat: no-repeat;
       padding: clamp(70px, 14vw, 150px) 20px 22px;
@@ -78,7 +78,7 @@
     .header.has-hero .stale-note { color: #ffd89a; }
     .header.has-hero .download-link-top {
       background: #fff;
-      color: #14524f;
+      color: #166678;
       padding: 8px 18px;
       border-radius: 4px;
     }
@@ -151,7 +151,7 @@
       flex: 0 0 auto;
       margin-left: 8px;
       padding: 8px 14px;
-      background: #14524f;
+      background: #166678;
       color: #fff;
       font-weight: 700;
       font-size: 0.95rem;
@@ -160,7 +160,7 @@
       border-radius: 6px;
       white-space: nowrap;
     }
-    .ocr-open-text:hover { background: #0e3b39; color: #fff; }
+    .ocr-open-text:hover { background: #11525f; color: #fff; }
     .pdf-wait-note {
       display: none;
       margin: 0 0 10px;
@@ -223,13 +223,19 @@
       justify-content: flex-start;
       gap: 8px;
       padding: 8px 10px;
-      background: #14524f;
+      background: #166678;
       color: #fff;
       flex: 0 0 auto;
     }
-    .pdf-inpage-backup { display: flex; gap: 8px; flex-wrap: wrap; }
-    .pdf-inpage-backup a { color: #fff; font-weight: 700; font-size: 0.85rem; }
-    .pdf-inpage-status { padding: 10px 12px; background: #1f3d3c; color: #d8f0ee; font-size: 0.9rem; }
+    /* Open PDF (left) / Download (right) buttons; same rules as the
+       pp-pdf-toolbar-style block that pdf-inpage-viewer.js injects. */
+    .pdf-inpage-toolbar .pdf-inpage-backup{display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:8px;width:100%}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-width:44px;min-height:44px;padding:8px 18px;background:#166678;color:#fff;border:2px solid #fff;border-radius:8px;font-weight:700;font-size:1rem;line-height:1.2;text-decoration:none;white-space:nowrap;cursor:pointer}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab:hover,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download:hover{background:#fff;color:#166678}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab:focus-visible,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download:focus-visible{outline:3px solid #ffd89a;outline-offset:2px}
+    .pdf-inpage-status { padding: 10px 12px; background: #166678; color: #fff; font-size: 0.9rem; }
+    html body .pdf-inpage-viewer .pdf-inpage-status{background:#166678;color:#fff;border-top:1px solid rgba(255,255,255,.2)}
+    html body .pdf-inpage-viewer .pdf-inpage-status.is-error{background:#ffd89a;color:#3b1f00;border-top-color:#8a5a00}
     .pdf-inpage-pages {
       box-sizing: border-box;
       flex: 0 0 auto;
@@ -374,6 +380,12 @@
       .az-expand { display: none; }
     }
 
+    html body .pdf-frame-wrap,html body .pdf-standalone-shell,html body .pdf-frame-wrap.is-native-pdf,html body .pdf-standalone-shell.is-native-pdf,html body.is-native-pdf .pdf-standalone-shell,html body .pdf-inpage-viewer,html body .pdf-mobile-fallback,html body #panel-pdf.az-expanded .pdf-inpage-viewer{height:auto!important;min-height:0!important;max-height:none!important}
+    html body .pdf-inpage-pages,html body #panel-pdf.az-expanded .pdf-inpage-pages{height:auto!important;min-height:450px!important;max-height:none!important;aspect-ratio:210/305}
+    html body #ocr-panel,html body #panel-ocr.az-expanded #ocr-panel{height:auto!important;min-height:450px!important;max-height:none!important;aspect-ratio:210/297}
+    html body .az-expand{display:none!important}
+    
+
 
     /* Search comes first in the OCR block and reads like the JUMP TO bar, so
        a reader cannot scroll past it looking for "where is the search". */
@@ -393,7 +405,7 @@
       font-weight: 700;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: #14524f;
+      color: #166678;
     }
     .search-input {
       flex: 1 1 auto;
@@ -488,7 +500,7 @@
       transform: none;
     }
     .scroll-top-btn:focus-visible {
-      outline: 3px solid #14524f;
+      outline: 3px solid #166678;
       outline-offset: 2px;
     }
     @media (prefers-reduced-motion: reduce) {
@@ -512,7 +524,7 @@
       font-weight: 700;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: #14524f;
+      color: #166678;
     }
     .az-letter {
       min-width: 30px;
@@ -559,11 +571,11 @@
       color: #5a6a68;
       font-style: italic;
     }
-    .diocese-intro .intro-count { font-weight: 600; color: #14524f; }
+    .diocese-intro .intro-count { font-weight: 600; color: #166678; }
     .diocese-intro h3 {
       margin: 14px 0 8px;
       font-size: 0.92rem;
-      color: #14524f;
+      color: #166678;
     }
     .diocese-intro .intro-stale-note { color: #5a6a68; font-size: 0.9rem; }
     .diocese-intro .intro-names {
@@ -605,7 +617,7 @@
       font-weight: 700;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: #14524f;
+      color: #166678;
     }
     .ocr-zoom-bar button {
       min-width: 34px; height: 30px; border: 1px solid #cfdedd; border-radius: 4px;
@@ -613,7 +625,7 @@
     }
     .ocr-zoom-bar button:hover { background: #1a6b6b; border-color: #1a6b6b; color: #fff; }
     .ocr-zoom-pct {
-      min-width: 3.2rem; text-align: center; font-weight: 700; font-size: 0.9rem; color: #14524f;
+      min-width: 3.2rem; text-align: center; font-weight: 700; font-size: 0.9rem; color: #166678;
     }
     .ocr-zoom-hint { display: none; font-size: 0.75rem; color: #5a6a68; }
     @media (pointer: coarse) { .ocr-zoom-hint { display: inline; margin-left: 6px; } }
@@ -636,7 +648,7 @@
       touch-action: pan-x pan-y pinch-zoom;
     }
     #ocr-panel h1, #ocr-panel h2 {
-      color: #14524f;
+      color: #166678;
       margin: 1.35em 0 0.45em;
       font-weight: 700;
       font-size: 1.22em;
@@ -760,7 +772,7 @@
     #ocr-panel .ocr-parish-masthead {
       margin: 2.1em 0 1.15em;
       padding: 0.85em 0 0.7em;
-      border-top: 3px solid #14524f;
+      border-top: 3px solid #166678;
       border-bottom: 1px solid #c5d0c9;
     }
     #ocr-panel .ocr-parish-masthead:first-child {
@@ -772,7 +784,7 @@
       font-size: 1.45em;
       font-weight: 700;
       letter-spacing: 0.02em;
-      color: #14524f;
+      color: #166678;
       margin: 0 0 0.2em;
       line-height: 1.25;
       border: 0;
@@ -842,7 +854,7 @@
       border: 0;
     }
     .parish-section h2.section-heading {
-      color: #14524f;
+      color: #166678;
       font-size: 1.15rem;
       margin-bottom: 16px;
     }
@@ -892,7 +904,7 @@
     .empty-state { margin: 0 0 12px; color: #6b7280; font-size: 0.95rem; text-align: center; }
 
     
-    footer.pp-footer { margin-top: 40px; background: #114b4b; color: white; padding: 16px 20px; }
+    footer.pp-footer { margin-top: 40px; background: #166678; color: white; padding: 16px 20px; }
     footer.pp-footer .footer-inner { max-width: 960px; margin: 0 auto; display: flex; justify-content: flex-start; align-items: baseline; gap: 18px; flex-wrap: wrap; font-size: 0.88rem; }
     footer.pp-footer .footer-inner a { color: #d8f0ee; font-weight: 600; }
     footer.pp-footer .footer-inner a.pp-credits-link { font-size: 0.7rem; font-weight: 400; color: #9cc3bf; text-decoration: none; }
@@ -982,13 +994,12 @@
   <div class="page">
     
     <header class="header has-hero" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/e/e0/Newry_Cathedral_-_geograph.org.uk_-_1497510.jpg');background-position:center 30%;">
-      <a class="back-link" href="../../dioceses/dromore/index.html" target="_blank" rel="noopener noreferrer">← Back to Dromore newsletters</a>
+      <a class="back-link" href="../../dioceses/dromore/index.html">← Back to Dromore newsletters</a>
       <p class="diocese-label">DROMORE</p>
       <h1>Donaghmore Parish Bulletin</h1>
-      <p class="stale-note">This is the newsletter from 06/12/2026 — this week&#x27;s isn&#x27;t online yet</p>
       <p class="hero-text">Mass times, notices and parish news from Donaghmore.</p>
       
-      <p class="meta">This is the newsletter from 06/12/2026 — this week&#x27;s isn&#x27;t online yet.</p>
+      <p class="meta">This week&#x27;s bulletin for Donaghmore — 20/12/2026. Also in the Dromore Diocese newsletters.</p>
       <a class="download-link-top pdf-force-download" href="donaghmore.pdf" download="donaghmore.pdf">Download (PDF)</a>
     </header>
     
@@ -1045,13 +1056,13 @@
         </div>
         <a class="ocr-open-text" href="donaghmore-ocr.html" target="_blank" rel="noopener noreferrer">Open text in new tab</a>
       </div>
-      <div id="ocr-panel"><header class="ocr-parish-masthead" id="ocr-parish-donaghmore" data-parish-name="Donaghmore"><h2 class="ocr-parish-name">Donaghmore</h2><p class="ocr-parish-date">06/12/2026</p></header>
+      <div id="ocr-panel"><header class="ocr-parish-masthead" id="ocr-parish-donaghmore" data-parish-name="Donaghmore"><h2 class="ocr-parish-name">Donaghmore</h2><p class="ocr-parish-date">20/12/2026</p></header>
 <p class="page-label">Page 1</p>
 <p>DONAGHMORE</p>
 <p>PARISH BULLETIN</p>
-<p>6TH DECEMBER 2026</p>
-<p>SECOND SUNDAY OF ADVENT</p>
-<p>Donaghmore Parish Oĸce</p>
+<p>20TH DECEMBER 2026</p>
+<p>FOURTH SUNDAY OF ADVENT</p>
+<p>Donaghmore Parish Office</p>
 <p>Saint John’s Church</p>
 <p>2 Moneymore Road</p>
 <p>Glenn, Newry</p>
@@ -1059,31 +1070,41 @@
 <h4 class="b-sub">Email</h4>
 <p><a href="mailto:donaghmoreparish@dromorediocese.org" target="_blank" rel="noopener noreferrer">donaghmoreparish@dromorediocese.org</a></p>
 <p>MASSES IN DONAGHMORE PARISH THIS COMING WEEK</p>
-<p>Sunday 6th December-10.00 am Saint Mary’s Barr</p>
-<p>Monday 7th December—9.00 am Saint Mary’s Barr</p>
-<p>Tuesday 8th December— Feast of the Immaculate Conception</p>
-<p>9.00 am Saint Mary’s Church Barr</p>
-<p>7.00 pm Saint John’s Church, Glenn</p>
-<p>Wednesday 9th December—NO MASS</p>
-<p>Thursday 10th December — 9.00 am Saint John’s Church Glenn</p>
-<p>Friday 11th December—9.00 am Saint John’s Church, Glenn</p>
-<p>Followed by Adoration of the Blessed Sacrament</p>
-<p>Saturday 12th December—6.00 pm Vigil Mass St John’s Church,</p>
-<p>Glenn</p>
-<p>SICK/HOUSEBOUND</p>
-<p>Anyone who wishes to have Fr Kevin call to their home please</p>
-<p>contact the parish oĸce with a day and time that suits.</p>
+<p>Sunday 20th December-10.00 am Saint Mary’s Barr</p>
+<p>Monday 21st December—9.00 am Saint Mary’s Barr</p>
+<p>Monday 21st December PENITENTIAL SERVICE</p>
+<p>St John the Evangelist Church Glenn 7.00 pm</p>
+<p>Tuesday 22nd December— 9.00 am Saint Mary’s Church Barr</p>
+<p>Wednesday 23rd December—NO MASS</p>
+<p>Thursday 24th December — 9.00 am Saint John’s Church Glenn</p>
+<p>CHRISTMAS EVE</p>
+<p>Thursday 24th December Family Mass</p>
+<p>6.00 pm St John the Evangelist Church Glenn</p>
+<p>Thursday 24th December Christmas Night Mass</p>
+<p>9.00 pm St John the Evangelist Church Glenn</p>
+<p>CHRISTMAS DAY</p>
+<p>Friday 25th December Christmas Day Mass</p>
+<p>10.00 am St Mary’s Church Barr</p>
+<p>ST STEPHEN’S DAY</p>
+<p>Saturday 26th December</p>
+<p>10.00 am St Mary’s Church, Barr</p>
+<p>Saturday 26th December Vigil Mass The Holy Family</p>
+<p>6.00 pm St John the Evangelist Church Glenn</p>
+<p>Sunday 27th December The Holy Family</p>
+<p>10.00 am St Mary’s Church, Barr</p>
+<p>From Monday 28 December until 4 January</p>
+<p>weekday Masses will be at 10.00 am</p>
 <p>EXTRA-ORDINARY MINISTERS OF HOLY COMMUNION</p>
-<p>Saint John’s Church Glenn - Saturday</p>
+<p>Saint John’s Church Glenn - Saturday evening</p>
 <p>December—Fiona Murphy &amp; Michelle Lowery</p>
 <p>January—Brea Friel &amp; Donna Lyons</p>
 <p>Saint Mary’s Church, Barr- Sunday morning</p>
 <p>December—Gerard Brooks &amp; Carmel Murphy</p>
-<p>January –Eva Kerr &amp; Pat McMahon</p>
+<p>January-Eva Kerr &amp; Pat McMahon</p>
 <p>MINISTERS OF THE WORD</p>
 <p>Saint John’s Church, Glenn - Saturday evening</p>
 <p>December—Michael Kerr</p>
-<p>January—Declan McConaghy</p>
+<p>January—Grainne Rafferty</p>
 <p>Saint Mary’s Church, Barr- Sunday morning</p>
 <p>December—Clodagh Strain-McDonnell</p>
 <p>January –Margaret Devlin</p>
@@ -1100,8 +1121,8 @@
 <p>N.I. Childline: 0800 1111</p>
 <p>DONAGHMORE PARISH</p>
 <p>Envelopes and Standing Orders</p>
-<p>29th November 2026 Weekly £ 924.00</p>
-<p>Loose Plate £ 133.50</p>
+<p>13th December 2026 Weekly £ 874.00</p>
+<p>Loose Plate £ 230.00</p>
 <p>Thank you for your continued generosity.</p>
 <p>ACCORD NI:</p>
 <p>MARRIAGE PREPARATION PROGRAMME</p>
@@ -1110,10 +1131,10 @@
 <p>preparation course we offer is designed</p>
 <p>with you in mind. Your Marriage</p>
 <p>Preparation Course offers both of you the</p>
-<p>opportunity to reŇect on how you</p>
+<p>opportunity to reflect on how you</p>
 <p>communicate, to explore your</p>
 <p>understanding of commitment, how to</p>
-<p>manage conŇict, how to be responsible</p>
+<p>manage conflict, how to be responsible</p>
 <p>parents and live the sacrament of</p>
 <p>marriage.</p>
 <p>You can book your Marriage Preparation</p>
@@ -1134,105 +1155,97 @@
 <p>Church Webcam&#x27;s now have the facility to record.</p>
 <p>If requested, Funeral and Occasion Masses can be recorded. Booking is</p>
 <p>essential. To enable the programme to be activated prior notice is</p>
-<p>required. Please contact the Parish Oĸce to arrange.</p>
+<p>required. Please contact the Parish Office to arrange.</p>
 <p>Glenn GAC Lotto Draw Sunday</p>
-<p>Sunday 29th November 2026</p>
+<p>Sunday 13th December 2026</p>
 <p>Winning Numbers</p>
-<p>3, 11, 28, 34</p>
+<p>8, 12,13,28</p>
 <p>No Jackpot Winner</p>
-<p>1 Match 3 Winner £ 50 each</p>
-<p>Catherine Kennedy</p>
-<p>Next Week’s Jackpot £ 15,300</p>
-<p>Next Draw Sunday 6th December 2026</p>
-<p>PARISH OFFICE OPENING HOURS: MONDAY, TUESDAY 9.30 AM TO 1.00 PM, FRIDAY 10 AM TO 1.00 PM</p>
-<p>Please make contact with staī by telephone on <a href="tel:+442830821549" style="color:#1d4ed8;font-weight:600;">028 30821549</a> or by email.</p>
+<p>5 Match 3 Winner £ 10 each</p>
+<p>John Magee, Kevin O’Hare, Treise Lively,</p>
+<p>Cathal Skeffington, Mark Turley</p>
+<p>Next Week’s Jackpot £ 15,500</p>
+<p>Next Draw Sunday 20th December 2026</p>
+<p>****PARISH OFFICE OPENING HOURS:</p>
+<p>MONDAY 21ST, TUESDAY 22ND &amp; WEDNESDAY 23RD DECEMBER— 9.30 AM TO 1.00</p>
+<p>Please make contact with staff by telephone on <a href="tel:+442830821549" style="color:#1d4ed8;font-weight:600;">028 30821549</a> or by email.</p>
 <p>Anniversary Masses can be booked by</p>
 <p>telephone or email. If you have queries regarding Baptisms, Marriages or other future event, please telephone or email the</p>
-<p>oĸce. All items to be included in the Parish Bulletin should be forwarded to the Parish Oĸce by 12noon on Wednesday.</p>
-<p>WARRENPOINT KINT &amp; KNATTER GROUP</p>
-<p>Christmas gift idea….</p>
-<p>Aran Jumpers for sale with all proceeds going to</p>
-<p>the following charities:-</p>
-<p>Newry Homeless, Evora Hospice and Life and Times.</p>
-<p>Contact Phil Colgan on <a href="tel:+3537557097795" style="color:#1d4ed8;font-weight:600;">07557097795</a>.</p>
+<p>office. All items to be included in the Parish Bulletin should be forwarded to the Parish Office by 12noon on Wednesday.</p>
 <p>PARISH COUNCIL MEMBERS</p>
 <p>Chair: Gary Lyons, Committee: Fr Kevin Conway, Jan Hall, Elaine</p>
 <p>Hamilton, Deirdre Kennedy, Bernie Kerr, Barney Mackin, Donal</p>
 <p>McNally, Denis Murtagh, Bernie Smyth, Gervase Strain, Hugh Turley.</p>
 <p>PARISH ANNIVERSARIES AND INTENTIONS</p>
-<p>Saturday 5th December 6 pm St John’s Glenn</p>
-<p>Eddie O’Hare, Derrycraw Road</p>
-<p>Agnes McCrink, Dromantine</p>
-<p>Sunday 6th December 10 am St Mary’s Barr</p>
-<p>Rosena Rice, Lisserboy Road</p>
-<p>1st Anniversary John Murphy, Ballylough Road</p>
-<p>Louise McSherry, School Road and Erik Rodder</p>
-<p>Pat O’Connor, Lurganare</p>
-<p>Paddy O’Hare and May Wade, Ballylough</p>
-<p>Tom and Maureen Mackin and Deceased Members</p>
-<p>of the Mackin and Convery Families</p>
-<p>Jim, Roseann, Veronica and Patrick Guiney</p>
-<p>Saturday 12th December 6 pm St John’s Glenn</p>
-<p>Nuala McConville, Carrickrovaddy Road</p>
-<p>Harry and Mary Murtagh, Kennedy Villas</p>
-<p>Pat Dan, Kathleen, Babs and Lal Sands,</p>
-<p>Nora, Jim and Ursula O’Hare, Agnes McConville,</p>
-<p>Ella McCourt, Marie and John Browne</p>
-<p>Sunday 13th December 10 am St Mary’s Barr</p>
-<p>Maureen, Michael and Fidelma Cranney, Glenn</p>
+<p>Saturday 19th December 6 pm St John’s Glenn</p>
+<p>First Anniv Maura Byrne, Lurganare and</p>
+<p>Francie Byrne, Lurganare</p>
+<p>JP and Martina Morgan and Deceased Members of</p>
+<p>the Morgan Family.</p>
+<p>John Sands, Derrycraw Road</p>
+<p>Sunday 20th December 10 am St Mary’s Barr</p>
+<p>Mass is offered for the sick and housebound</p>
+<p>Saturday 26th December 6 pm St John’s Glenn</p>
+<p>No Masses Booked</p>
+<p>Sunday 27th December 10 am St Mary’s Barr</p>
+<p>Pat Kennedy, Lurganare</p>
 <p>May their souls and the souls of all the</p>
 <p>faithful departed, through the mercy of God,</p>
 <h3 class="b-head">rest in peace</h3>
-<p>Amen</p>
+<p>. Amen</p>
 <p>BARR PARISH CENTRE The Parish Centre in</p>
 <p>Barr is available for use by groups or</p>
 <p>members of the community. The Centre</p>
 <p>has excellent kitchen facilities, with</p>
 <p>disabled access and toilet. Anyone wishing</p>
 <p>to use the Centre should contact the Parish</p>
-<p>Oĸce or Fr Kevin.</p>
-<p>GIVING TREE FOR ST VINCENT de PAUL</p>
-<p>Following the success, in previous years, of our ‘Giving Trees’ for</p>
-<p>St Vincent de Paul, there will be a Giving Tree in both churches.</p>
-<p>Simply take a label, buy a gift and wrap it, attach the label on the gift and</p>
-<p>place under the Giving Tree. Gifts can be left during weekday or weekend</p>
-<p>Masses or in the parish office during opening hours.</p>
-<p>Your support is very much appreciated. Clodagh and Deirdre</p>
-<p>Donaghmore Parish &amp; Glenn GAC</p>
-<p>welcome over 65’s to the annual</p>
-<p>Young at Heart Dinner</p>
-<p>On Sunday 6th December in Glenn Club at 3.00 pm</p>
+<p>Office or Fr Kevin.</p>
+<p>SICK/HOUSEBOUND</p>
+<p>Anyone who wishes to have Fr Kevin call to their</p>
+<p>home please contact the parish office with a day and</p>
+<p>time that suits.</p>
+<h3 class="b-head">RECENTLY DECEASED</h3>
+<p>As a parish community we offer our sincere sympathy and prayers</p>
+<p>to Seána Miller, Barr Hill, on the death of her mother Lily Jennings.</p>
+<p>We extend our sympathies to Seána’s father Brian, sister Cherril, brothers</p>
+<p>Damian and Gary and the extended family circle.</p>
+<p>May Lily rest in eternal peace.</p>
+<p>BAPTISM</p>
+<p>Through the Sacrament of Baptism,</p>
+<p>we welcome into our Christian community:</p>
+<p>Rossa Fionn Millar, Gantry Lane, Newry</p>
+<p>May the Holy Spirit always guide Rossa and light his path in life.</p>
+<p>Advent is a season of expectant</p>
+<p>waiting and spiritual preparation</p>
+<p>not just for celebrating Jesus’s birth</p>
+<p>at Christmas,</p>
+<p>but also for his Second Coming and</p>
+<p>his everyday arrival in our lives.</p>
+<p>WARRENPOINT KINT &amp; KNATTER GROUP</p>
+<p>Christmas gift idea….</p>
+<p>Aran Jumpers for sale with all proceeds going to</p>
+<p>the following charities:-</p>
+<p>Newry Homeless, Evora Hospice and Life and</p>
+<p>Times. Contact Phil Colgan on <a href="tel:+3537557097795" style="color:#1d4ed8;font-weight:600;">07557097795</a>.</p>
 <p>CATHOLIC CHURCH WEDDING NOTICE PERIOD</p>
 <p>In the Catholic Church, the minimum notice period for a wedding</p>
 <p>ceremony is six months. This allows couples to gather necessary</p>
-<p>paperwork, such as baptismal/conĮrmation certiĮcates and statutory</p>
+<p>paperwork, such as baptismal/confirmation certificates and statutory</p>
 <p>declarations of freedom, and to prepare for the actual celebration of the</p>
 <p>sacrament in church. It is important to give notice to the State Registrar.</p>
-<p>Pope’s Intention for December</p>
-<p>For single-parent families</p>
-<p>Let us pray for families experiencing the absence of a mother or</p>
-<p>father, that they may Įnd support and accompaniment in the Church,</p>
-<p>and help and strength in the Faith during diĸcult times.</p>
-<p>BOOK LAUNCH—150TH ANNIVERSARY COMMEMORATIVE BOOK</p>
-<p>The Parish of Donaghmore is delighted to announce the launch of a</p>
-<p>commemorative book celebrating the</p>
-<p>150th Anniversary of St John the Evangelist Church, Glenn.</p>
-<p>This beautifully produced publication records the memorable celebrations</p>
-<p>held on Mission Sunday, 18 October 2026, and includes photographs,</p>
-<p>reflections, and highlights from this historic occasion in the life of our</p>
-<p>parish.</p>
-<p>The launch will take place in the</p>
-<p>Parish Centre after the 10.00am Mass on</p>
-<p>Sunday 13 December.</p>
-<p>Price: £10 per copy.</p>
-<p>A USB flash drive containing the recording</p>
-<p>of the Anniversary Mass will also be</p>
-<p>available for purchase.</p>
-<p>This special book is a lasting record of 150</p>
-<p>years of faith, community, prayer, and</p>
-<p>mission in Glenn and will make a treasured</p>
-<p>keepsake for parishioners, families, and</p>
-<p>friends of the parish.</p>
+<p>150TH ANNIVERSARY COMMEMORATIVE</p>
+<p>BOOK</p>
+<p>This beautifully produced publication records</p>
+<p>the memorable celebrations held on Mission</p>
+<p>Sunday, 18 October 2026, and includes</p>
+<p>photographs, reflections, and highlights</p>
+<p>from this historic occasion in the life of our</p>
+<p>parish. Price: £10 per copy.</p>
+<p>A USB flash drive containing the recording of the Anniversary Mass is</p>
+<p>also available for purchase. This special book is a lasting record of 150</p>
+<p>years of faith, community, prayer, and mission in Glenn and will make a</p>
+<p>treasured keepsake for parishioners, families, and friends of the parish.</p>
+<p>Books and USB are available from the Parish Office.</p>
 <p>Donaghmore</p></div>
       <div class="note-box">Note: The text version is made automatically from the PDF and may contain errors, so please check the original PDF.</div>
     </div>
@@ -1240,7 +1253,7 @@
     <section class="parish-section">
       <h2 class="section-heading">Other DROMORE Parishes</h2>
       <input id="parish-filter" class="parish-filter" type="search" placeholder="Filter parishes..." aria-label="Filter parishes" />
-      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="clonduff (hilltown)"><a class="parish-link" href="clonduff.html" target="_blank" rel="noopener noreferrer">Clonduff (Hilltown)</a></li><li class="parish-item" data-name="dromara"><a class="parish-link" href="dromara.html" target="_blank" rel="noopener noreferrer">Dromara</a></li><li class="parish-item" data-name="dromore"><a class="parish-link" href="dromoreparish.html" target="_blank" rel="noopener noreferrer">Dromore</a></li><li class="parish-item" data-name="drumgath (rathfriland)"><a class="parish-link" href="drumgath.html" target="_blank" rel="noopener noreferrer">Drumgath (Rathfriland)</a></li><li class="parish-item" data-name="moyraverty (craigavon)"><a class="parish-link" href="moyraverty.html" target="_blank" rel="noopener noreferrer">Moyraverty (Craigavon)</a></li><li class="parish-item" data-name="newry"><a class="parish-link" href="newry.html" target="_blank" rel="noopener noreferrer">Newry</a></li><li class="parish-item" data-name="seapatrick (banbridge)"><a class="parish-link" href="seapatrick.html" target="_blank" rel="noopener noreferrer">Seapatrick (Banbridge)</a></li><li class="parish-item" data-name="st mary’s clonallon (burren)"><a class="parish-link" href="stmarysclonallon.html" target="_blank" rel="noopener noreferrer">St Mary’s Clonallon (Burren)</a></li><li class="parish-item" data-name="st patrick’s clonallon (mayobridge)"><a class="parish-link" href="mayobridge.html" target="_blank" rel="noopener noreferrer">St Patrick’s Clonallon (Mayobridge)</a></li><li class="parish-item" data-name="st paul&#x27;s lurgan (shankill)"><a class="parish-link" href="lurganstpauls.html" target="_blank" rel="noopener noreferrer">St Paul&#x27;s Lurgan (Shankill)</a></li><li class="parish-item" data-name="st peter&#x27;s lurgan (shankill)"><a class="parish-link" href="lurganstpeters.html" target="_blank" rel="noopener noreferrer">St Peter&#x27;s Lurgan (Shankill)</a></li></ul>
+      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="clonduff (hilltown)"><a class="parish-link" href="clonduff.html" target="_blank" rel="noopener noreferrer">Clonduff (Hilltown)</a></li><li class="parish-item" data-name="dromara"><a class="parish-link" href="dromara.html" target="_blank" rel="noopener noreferrer">Dromara</a></li><li class="parish-item" data-name="dromore"><a class="parish-link" href="dromoreparish.html" target="_blank" rel="noopener noreferrer">Dromore</a></li><li class="parish-item" data-name="drumgath (rathfriland)"><a class="parish-link" href="drumgath.html" target="_blank" rel="noopener noreferrer">Drumgath (Rathfriland)</a></li><li class="parish-item" data-name="moyraverty (craigavon)"><a class="parish-link" href="moyraverty.html" target="_blank" rel="noopener noreferrer">Moyraverty (Craigavon)</a></li><li class="parish-item" data-name="newry"><a class="parish-link" href="newry.html" target="_blank" rel="noopener noreferrer">Newry</a></li><li class="parish-item" data-name="seapatrick (banbridge)"><a class="parish-link" href="seapatrick.html" target="_blank" rel="noopener noreferrer">Seapatrick (Banbridge)</a></li><li class="parish-item" data-name="st mary’s clonallon (burren)"><a class="parish-link" href="stmarysclonallon.html" target="_blank" rel="noopener noreferrer">St Mary’s Clonallon (Burren)</a></li><li class="parish-item" data-name="st patrick’s clonallon (mayobridge)"><a class="parish-link" href="mayobridge.html" target="_blank" rel="noopener noreferrer">St Patrick’s Clonallon (Mayobridge)</a></li><li class="parish-item" data-name="st paul&#x27;s lurgan (shankill)"><a class="parish-link" href="lurganstpauls.html" target="_blank" rel="noopener noreferrer">St Paul&#x27;s Lurgan (Shankill)</a></li><li class="parish-item" data-name="st peter&#x27;s lurgan (shankill)"><a class="parish-link" href="lurganstpeters.html" target="_blank" rel="noopener noreferrer">St Peter&#x27;s Lurgan (Shankill)</a></li><li class="parish-item" data-name="tullylish"><a class="parish-link" href="tullylish.html" target="_blank" rel="noopener noreferrer">Tullylish</a></li></ul>
     </section>
   </div>
   <footer class="pp-footer"><div class="footer-inner"><span>© 2026 Parish Press</span><a class="pp-credits-link" href="/credits/">Photo credits</a></div></footer>

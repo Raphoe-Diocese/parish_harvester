@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5" />
-  <title>Drumcliffe Bulletin</title>
+  <title>Drumcliffe Bulletin — 20/12/2026</title>
   <link rel="icon" type="image/png" href="/favicon.png" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   
@@ -29,7 +29,7 @@
     }
     .diocese-label {
       margin: 0 0 8px;
-      color: #14524f;
+      color: #166678;
       font-size: 0.8rem;
       letter-spacing: 0.14em;
       text-transform: uppercase;
@@ -37,7 +37,7 @@
     }
     h1 {
       margin: 0 0 8px;
-      color: #14524f;
+      color: #166678;
       font-family: Georgia, "Times New Roman", serif;
       font-size: clamp(1.55rem, 3.2vw, 2.15rem);
       font-weight: 700;
@@ -59,7 +59,7 @@
       position: relative;
       overflow: hidden;
       border: 0;
-      background-color: #14524f;
+      background-color: #166678;
       background-size: cover;
       background-repeat: no-repeat;
       padding: clamp(70px, 14vw, 150px) 20px 22px;
@@ -78,7 +78,7 @@
     .header.has-hero .stale-note { color: #ffd89a; }
     .header.has-hero .download-link-top {
       background: #fff;
-      color: #14524f;
+      color: #166678;
       padding: 8px 18px;
       border-radius: 4px;
     }
@@ -151,7 +151,7 @@
       flex: 0 0 auto;
       margin-left: 8px;
       padding: 8px 14px;
-      background: #14524f;
+      background: #166678;
       color: #fff;
       font-weight: 700;
       font-size: 0.95rem;
@@ -160,7 +160,7 @@
       border-radius: 6px;
       white-space: nowrap;
     }
-    .ocr-open-text:hover { background: #0e3b39; color: #fff; }
+    .ocr-open-text:hover { background: #11525f; color: #fff; }
     .pdf-wait-note {
       display: none;
       margin: 0 0 10px;
@@ -223,13 +223,19 @@
       justify-content: flex-start;
       gap: 8px;
       padding: 8px 10px;
-      background: #14524f;
+      background: #166678;
       color: #fff;
       flex: 0 0 auto;
     }
-    .pdf-inpage-backup { display: flex; gap: 8px; flex-wrap: wrap; }
-    .pdf-inpage-backup a { color: #fff; font-weight: 700; font-size: 0.85rem; }
-    .pdf-inpage-status { padding: 10px 12px; background: #1f3d3c; color: #d8f0ee; font-size: 0.9rem; }
+    /* Open PDF (left) / Download (right) buttons; same rules as the
+       pp-pdf-toolbar-style block that pdf-inpage-viewer.js injects. */
+    .pdf-inpage-toolbar .pdf-inpage-backup{display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:8px;width:100%}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-width:44px;min-height:44px;padding:8px 18px;background:#166678;color:#fff;border:2px solid #fff;border-radius:8px;font-weight:700;font-size:1rem;line-height:1.2;text-decoration:none;white-space:nowrap;cursor:pointer}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab:hover,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download:hover{background:#fff;color:#166678}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab:focus-visible,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download:focus-visible{outline:3px solid #ffd89a;outline-offset:2px}
+    .pdf-inpage-status { padding: 10px 12px; background: #166678; color: #fff; font-size: 0.9rem; }
+    html body .pdf-inpage-viewer .pdf-inpage-status{background:#166678;color:#fff;border-top:1px solid rgba(255,255,255,.2)}
+    html body .pdf-inpage-viewer .pdf-inpage-status.is-error{background:#ffd89a;color:#3b1f00;border-top-color:#8a5a00}
     .pdf-inpage-pages {
       box-sizing: border-box;
       flex: 0 0 auto;
@@ -374,6 +380,12 @@
       .az-expand { display: none; }
     }
 
+    html body .pdf-frame-wrap,html body .pdf-standalone-shell,html body .pdf-frame-wrap.is-native-pdf,html body .pdf-standalone-shell.is-native-pdf,html body.is-native-pdf .pdf-standalone-shell,html body .pdf-inpage-viewer,html body .pdf-mobile-fallback,html body #panel-pdf.az-expanded .pdf-inpage-viewer{height:auto!important;min-height:0!important;max-height:none!important}
+    html body .pdf-inpage-pages,html body #panel-pdf.az-expanded .pdf-inpage-pages{height:auto!important;min-height:450px!important;max-height:none!important;aspect-ratio:210/305}
+    html body #ocr-panel,html body #panel-ocr.az-expanded #ocr-panel{height:auto!important;min-height:450px!important;max-height:none!important;aspect-ratio:210/297}
+    html body .az-expand{display:none!important}
+    
+
 
     /* Search comes first in the OCR block and reads like the JUMP TO bar, so
        a reader cannot scroll past it looking for "where is the search". */
@@ -393,7 +405,7 @@
       font-weight: 700;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: #14524f;
+      color: #166678;
     }
     .search-input {
       flex: 1 1 auto;
@@ -488,7 +500,7 @@
       transform: none;
     }
     .scroll-top-btn:focus-visible {
-      outline: 3px solid #14524f;
+      outline: 3px solid #166678;
       outline-offset: 2px;
     }
     @media (prefers-reduced-motion: reduce) {
@@ -512,7 +524,7 @@
       font-weight: 700;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: #14524f;
+      color: #166678;
     }
     .az-letter {
       min-width: 30px;
@@ -559,11 +571,11 @@
       color: #5a6a68;
       font-style: italic;
     }
-    .diocese-intro .intro-count { font-weight: 600; color: #14524f; }
+    .diocese-intro .intro-count { font-weight: 600; color: #166678; }
     .diocese-intro h3 {
       margin: 14px 0 8px;
       font-size: 0.92rem;
-      color: #14524f;
+      color: #166678;
     }
     .diocese-intro .intro-stale-note { color: #5a6a68; font-size: 0.9rem; }
     .diocese-intro .intro-names {
@@ -605,7 +617,7 @@
       font-weight: 700;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: #14524f;
+      color: #166678;
     }
     .ocr-zoom-bar button {
       min-width: 34px; height: 30px; border: 1px solid #cfdedd; border-radius: 4px;
@@ -613,7 +625,7 @@
     }
     .ocr-zoom-bar button:hover { background: #1a6b6b; border-color: #1a6b6b; color: #fff; }
     .ocr-zoom-pct {
-      min-width: 3.2rem; text-align: center; font-weight: 700; font-size: 0.9rem; color: #14524f;
+      min-width: 3.2rem; text-align: center; font-weight: 700; font-size: 0.9rem; color: #166678;
     }
     .ocr-zoom-hint { display: none; font-size: 0.75rem; color: #5a6a68; }
     @media (pointer: coarse) { .ocr-zoom-hint { display: inline; margin-left: 6px; } }
@@ -636,7 +648,7 @@
       touch-action: pan-x pan-y pinch-zoom;
     }
     #ocr-panel h1, #ocr-panel h2 {
-      color: #14524f;
+      color: #166678;
       margin: 1.35em 0 0.45em;
       font-weight: 700;
       font-size: 1.22em;
@@ -760,7 +772,7 @@
     #ocr-panel .ocr-parish-masthead {
       margin: 2.1em 0 1.15em;
       padding: 0.85em 0 0.7em;
-      border-top: 3px solid #14524f;
+      border-top: 3px solid #166678;
       border-bottom: 1px solid #c5d0c9;
     }
     #ocr-panel .ocr-parish-masthead:first-child {
@@ -772,7 +784,7 @@
       font-size: 1.45em;
       font-weight: 700;
       letter-spacing: 0.02em;
-      color: #14524f;
+      color: #166678;
       margin: 0 0 0.2em;
       line-height: 1.25;
       border: 0;
@@ -842,7 +854,7 @@
       border: 0;
     }
     .parish-section h2.section-heading {
-      color: #14524f;
+      color: #166678;
       font-size: 1.15rem;
       margin-bottom: 16px;
     }
@@ -892,7 +904,7 @@
     .empty-state { margin: 0 0 12px; color: #6b7280; font-size: 0.95rem; text-align: center; }
 
     
-    footer.pp-footer { margin-top: 40px; background: #114b4b; color: white; padding: 16px 20px; }
+    footer.pp-footer { margin-top: 40px; background: #166678; color: white; padding: 16px 20px; }
     footer.pp-footer .footer-inner { max-width: 960px; margin: 0 auto; display: flex; justify-content: flex-start; align-items: baseline; gap: 18px; flex-wrap: wrap; font-size: 0.88rem; }
     footer.pp-footer .footer-inner a { color: #d8f0ee; font-weight: 600; }
     footer.pp-footer .footer-inner a.pp-credits-link { font-size: 0.7rem; font-weight: 400; color: #9cc3bf; text-decoration: none; }
@@ -982,13 +994,12 @@
   <div class="page">
     
     <header class="header has-hero" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/2/2c/County_Sligo_-_Cathedral_of_the_Immaculate_Conception%2C_Sligo_-_20240616012546.jpg/1280px-County_Sligo_-_Cathedral_of_the_Immaculate_Conception%2C_Sligo_-_20240616012546.jpg');background-position:center 35%;">
-      <a class="back-link" href="../../dioceses/elphin/index.html" target="_blank" rel="noopener noreferrer">← Back to Elphin newsletters</a>
+      <a class="back-link" href="../../dioceses/elphin/index.html">← Back to Elphin newsletters</a>
       <p class="diocese-label">ELPHIN</p>
       <h1>Drumcliffe Parish Bulletin</h1>
-      <p class="stale-note">This is the newsletter from 06/12/2026 — this week&#x27;s isn&#x27;t online yet</p>
       <p class="hero-text">Mass times, notices and parish news from Drumcliffe.</p>
       
-      <p class="meta">This is the newsletter from 06/12/2026 — this week&#x27;s isn&#x27;t online yet.</p>
+      <p class="meta">This week&#x27;s bulletin for Drumcliffe — 20/12/2026. Also in the Elphin Diocese newsletters.</p>
       <a class="download-link-top pdf-force-download" href="drumcliffe.pdf" download="drumcliffe.pdf">Download (PDF)</a>
     </header>
     
@@ -1045,65 +1056,73 @@
         </div>
         <a class="ocr-open-text" href="drumcliffe-ocr.html" target="_blank" rel="noopener noreferrer">Open text in new tab</a>
       </div>
-      <div id="ocr-panel"><header class="ocr-parish-masthead" id="ocr-parish-drumcliffe" data-parish-name="Drumcliffe"><h2 class="ocr-parish-name">Drumcliffe</h2></header>
-<p class="page-label">Page 1</p>
-<p>Second Sunday of Advent Sunday</p>
-<p>6th December 2026 We Remember and Pray for those whose anniversaries occur at this time</p>
-<p>Sat 5th Dec 7.00 p.m: Joe Murphy and deceased members of the Murphy family and Antoine Pellieter Winnie, Chris and Maura Branley</p>
-<p>Sun 6th Dec 10.30 a.m: Missie Costello Mary and John Keavney</p>
-<p>Mon 7th Dec 7.00 p.m: Dominic &amp; Eugene Branley and deceased members of the Branley family</p>
-<p>Tue 8th Dec 10.30 a.m: John Martyn</p>
-<p>Thu 10th Dec 10.00 a.m: Anne Hever (Months Mind)</p>
-<p>Sat 12th Dec 7.00pm: Kevin, Maura and Padraig McGowan Tommy &amp; Bea Gilmartin and their son Paddy Joe</p>
-<p>Tue 15th Dec 10.00am: Barbara Gay Doehring Thought for the Week - Feast of the Immaculate Conception We celebrate Mary who, from the first instant of her existence in the womb was ‘by a singular grace and privilege of almighty God’, preserved free from all stain of original sin.</p>
-<p>Like Mary, we too have been called in our own special way to give birth to Jesus in our lives and in our environment.</p>
-<p>We too have been called to say‘Yes’- an unconditional ‘Yes’ to following Jesus.</p>
-<p>Now is the time for us to renew that pledge with Mary’s help and example.</p>
-<p>Carol Service</p>
-<p>Tuesday 15th December 7pm St Colmcille’s Season of Advent Confession every Saturday from 4 - 4.30pm in St. Colmcille’s, Rathcormac Feast of the Immaculate Conception</p>
-<p>Tuesday 8th December - Holy Day of Obligation</p>
-<p>Mon 7th Dec Vigil Mass 7pm - St Colmcille’s</p>
-<p>Tue 8th Dec Mass 10.30am - St Colmcille’s Mass 12 Noon - St Patrick’s Christmas Reconciliation Service Sligo Cluster of Parishes Reconciliation Service for Christmas will take place at Holy Cross Friary, Sligo on 16th December at 7.30pm. Short introduction, music and many priests available for individual Confession.</p>
-<p>Please come along as part of your preparation for Christmas.</p>
-<p>All welcome. The Way of Gentleness: A faith enrichment journey for Advent continues on 7th Dec and 14th Decat 8pm at St. Patrick’s Church, Strandhill, Co. Sligo.</p>
-<p>Online attendance also at: churchservices – There is Adoration of the Blessed Sacrament in St. Colmcille’s Church every Sunday from 4-5pm. All welcome.</p>
-<p>RESPONSIBLE STEWARDSHIP: OFFERINGS FOR 29th November 2026 - € 2280.00. Thank you for your generosity.</p>
-<p>Thank you to the very many parishioners who have returned the Endurance Charity Tax forms. There are still a number, who because of their generous giving to the parish over the year more than €250 in total for all contributions) could allow us, to gain financially through the Charity Tax and so we ask you please to return your Charity Tax form as soon as possible.</p>
-<p>If you have mislaid your form there are copies at the entrance to the Church.</p>
-<p>Returning these forms have no further cost to yourselves and every benefit to the parish.</p>
-<p>Thank you. Visit Santa&#x27;s Funderland at Feeney’s Garden Centre on the 5th,6th,12th,13th and 19th of December, from 4.00 p.m to 7.00 p.m.</p>
-<p>Just call in or pre book a place at <a href="tel:+353719193555" style="color:#1d4ed8;font-weight:600;">0719193555</a> . All proceeds go to Shout, Sligo Hospital oncology Unit Trust. DRP CAA/LGFA AGM Is taking place in the Old School, Rathcormac on</p>
-<p>Sunday 6th December at 7.00 p.m. Carney Village will be switching on their Christmas Lights on</p>
-<p>Tuesday 8th December at 7pm. All welcome &amp; Santa Clause is due to make an appearance.</p>
-<p>Advent for Young Adults: Advent – Hope in the Waiting is the title of a series of four evenings in the month of Dec for young adults at St. Joseph’s Young Adult Community, Temple St, Sligo.</p>
-<p>The evening event continues on</p>
-<p>Tuesday 8th, 15th and 22nd December at 7pm. All welcome.</p>
-<p>To register: <a href="mailto:youth@achonryelphin.ie" target="_blank" rel="noopener noreferrer">youth@achonryelphin.ie</a> Patrick Feeney live in concert: A candlelit evening of Gospel Music with Patrick Feeney will take place in St Patricks Church Maugherow on</p>
-<p>Fri 11th Dec at 7.30pm. Enjoy uplifting and inspirational music in a beautiful setting of a candlelit church as we celebrate the Christmas season together.</p>
-<p>All proceeds will support Maugherow Hall and Church improvements.</p>
-<p>Afterwards Guests are warmly invited to Maugherow Hall for tea, coffee and festive refreshments.</p>
-<p>Tickets available on Eventbrite and also in Dunleaveys shop and Carney Checkout or by contacting any of the company directors of Maugherow Ballinfull Community Partnership CLG. Anam Cara: Online Bereavement Information Evening takes place on</p>
-<p>Wed 9th Dec. The event is open to all parents whose child or children have died.</p>
-<p>To register: <a href="https://bit.ly/4j9pLvp" target="_blank" rel="noopener noreferrer">https://bit.ly/4j9pLvp</a> For further information: email <a href="mailto:info@anamcara.ie" target="_blank" rel="noopener noreferrer">info@anamcara.ie</a> or call <a href="tel:+353852888888" style="color:#1d4ed8;font-weight:600;">085 288 8888</a> . Guided Prayer Afternoon Takes place at Fr Peyton Centre, Attymass, Ballina Co. Mayo F26 X884 on Thursday, December 10th from 2pm to 4.30pm. The afternoon will in- clude: rosary, meditation, silent time and Mass.</p>
-<p>For further information contact: Fina <a href="tel:+3539645374" style="color:#1d4ed8;font-weight:600;">096 45374</a> / <a href="tel:+353876816821" style="color:#1d4ed8;font-weight:600;">087 681 6821</a></p>
-<p>Eight-Night Bible Course: A guided journey through the Bible for anyone who would like to become more confident in reading, understanding, and praying with the Bible, delivered by Deacon Frank McGuinness.</p>
-<p>Takes place in Summerhill College, Sligo on Tues evenings from 7:30pm – 9:30pm, beginning on 26th Jan and continuing until 16th March 2027. Cost €100 includes free Bible and course notes.</p>
+      <div id="ocr-panel"><header class="ocr-parish-masthead" id="ocr-parish-drumcliffe" data-parish-name="Drumcliffe"><h2 class="ocr-parish-name">Drumcliffe</h2><p class="ocr-parish-date">20/12/2026</p></header>
+<p class="page-label">Page 10</p>
+<h3 class="b-head">Fourth Sunday of Advent</h3>
+<p>Sunday 20th December 2026</p>
+<h4 class="b-sub">ST. COLMCILLE&#x27;S, / ST PATRICK&#x27;S</h4>
+<p>We Remember and Pray for those whose anniversaries occur at this time</p>
+<p>Sat 19th Dec 7.00pm: Paddy Kerigan</p>
+<p>Sun 20th Dec 10.30am: Martin Furey</p>
+<p>Mary Kate &amp; John and Jack &amp; Pat Coggins and deceased members of Coggins Family</p>
+<p>Patricia O&#x27; Hara</p>
+<p>Sat 26th Dec 7.00pm: Roddy Feeney</p>
+<p>Thu 31st Dec 10.00am: Bernard &amp; Teresa Lydon</p>
+<p>Thought for the Week</p>
+<p>Let us check to see if Jesus is on our list this Christmas and if we have a special gift in mind for him.</p>
+<p>We all know the pleasure of finding the right present for our husband or wife, for our children, a good friend, a parent.</p>
+<p>What special gift are we giving to Jesus this year to honour his birth, and what do we expect from God?</p>
+<p>God wants to give each of us a heart filled with love.</p>
+<p>We wish all of our parishioners a happy and blessed Christmas</p>
+<h4 class="b-sub">Confessions in preparation for Christmas</h4>
+<p>St. Colmcille&#x27;s, Rathcormac: Monday 21st December at 7pm- 8pm</p>
+<p>St. Patrick&#x27;s, Maugherow: Tuesday 22nd December at 7pm- 8pm</p>
+<h4 class="b-sub">Christmas Arrangements</h4>
+<p>Christmas Eve Mass, Thursday 24th December:</p>
+<p>St. Patrick&#x27;s, Maugherow: 7pm</p>
+<p>St Colmcille&#x27;s, Rathcormac: 9pm</p>
+<p>Christmas Day Mass, Friday 25th December</p>
+<p>St. Colmcille&#x27;s, Rathcormac: 10.30am</p>
+<p>St. Patrick&#x27;s, Maugherow: 12noon</p>
+<p>There is Adoration of the Blessed Sacrament in St. Colmcille&#x27;s Church every Sunday from 4-5pm. All welcome.</p>
+<p>RESPONSIBLE STEWARDSHIP: OFFERINGS FOR 13th December 2026 - € 1093.00. Thank you for your generosity.</p>
+<p>We wish a warm welcome and blessed Christmas to those who are at home with family and to those who are visiting friends in our community.</p>
+<p>We remember, pray for and thank all who will provide emergency services over the Christmas season</p>
+<p>St. Stephen&#x27;s Day Swim at Roughly! Join us at 1pm on St. Stephen&#x27;s Day for our annual festive dip!</p>
+<p>This year, we&#x27;re proud to support Croí - Heart &amp; Stroke Charity and SHOUT. Sponsorship cards are available from Dunleavy&#x27;s Shop, or call <a href="tel:+353868616981" style="color:#1d4ed8;font-weight:600;">086 861 6981</a> to get involved.</p>
+<p>Everyone is welcome, whether you&#x27;re taking the plunge or cheering from the shore!</p>
+<p>See you at Roughly!</p>
+<p>Hope in the Waiting</p>
+<p>Advent - Hope in the Waiting, a series of evenings for young adults, concludes this Tuesday December at St. Joseph&#x27;s Young Adult Community, Temple St, Sligo.</p>
+<p>The evening commences at 7pm and is led by Fr. Michael Dunleavy, OP. All welcome.</p>
+<p>To register: <a href="mailto:youth@achonryelphin.ie" target="_blank" rel="noopener noreferrer">youth@achonryelphin.ie</a></p>
+<p>World Day of Peace</p>
+<p>The World Day of Peace will be celebrated on January - the Feast of Mary, Mother of God.</p>
+<p>The theme this year, set by Pope Leo XIV, is &quot;Disarming Technology, Serving Peace: Politics as Preventive Responsibility&quot;. This resonates very much with his pontificate and also flows from his first encyclical letter, Magnifica Humanitas, on safeguarding the human person in the time of artificial intelligence.</p>
+<p>Read Pope Leo&#x27;s full message on <a href="https://www.achonryelphin.ie" target="_blank" rel="noopener noreferrer">www.achonryelphin.ie</a> The World Day for Peace offers each of us an opportunity to pray for peace throughout the world, to reflect on our shared responsibility to be peacemakers and to renew our commitment to building communities rooted in peace, justice, solidarity and reconciliation</p>
+<p>Eight-Night Bible Course:</p>
+<p>A guided journey through the Bible for anyone who would like to become more confident in reading, understanding, and praying with the Bible, delivered by Deacon Frank McGuinness.</p>
+<p>Takes place in Summerhill College, Sligo on Tues evenings from 7:30pm - 9:30pm, beginning on Jan and continuing March 2027. Cost €100 includes free Bible and course notes.</p>
 <p>Booking essential. Please contact Frank on <a href="tel:+353879880690" style="color:#1d4ed8;font-weight:600;">087 9880690</a> / <a href="mailto:frankmcguinness@hotmail.com" target="_blank" rel="noopener noreferrer">frankmcguinness@hotmail.com</a> or visit <a href="https://www.rediscoverthebible.ie" target="_blank" rel="noopener noreferrer">www.rediscoverthebible.ie</a> Absolute beginners are most welcome!</p>
-<p>Mary’s Meals provides school meals to more than 3 million children living in some of the world’s poorest communities.</p>
+<p>Save the Date: Catholic Marriage Encounter Weekend</p>
+<p>Takes place at St. Mary&#x27;s, Knock, Co. Mayo from</p>
+<p>Friday 9th to</p>
+<p>Sunday 11th April 2027. This residential weekend starts at 7.30pm on Friday and finishes at 4.30pm on Sunday and is open to all married couples.</p>
+<p>Online booking only at <a href="https://www.marriageencounter.ie" target="_blank" rel="noopener noreferrer">www.marriageencounter.ie</a></p>
+<p>Mary&#x27;s Meals</p>
+<p>Mary&#x27;s Meals provides school meals to more than 3 million children living in some of the world&#x27;s poorest communities.</p>
 <p>It costs €22 to feed a child with Mary&#x27;s Meals every day for a school year.</p>
-<p>Each donation will have double the impact with the Double the Love campaign – donations will be doubled until 11th January 2027 or until the matched funding pot has reached its limit.</p>
 <p>To donate, go to <a href="https://www.marysmeals.ie" target="_blank" rel="noopener noreferrer">www.marysmeals.ie</a> or phone 01 853 5163.</p>
 <p>Contact Details: Parish Phone Numbers - <a href="tel:+353719142779" style="color:#1d4ed8;font-weight:600;">071 9142779</a></p>
 <p>Mobile <a href="tel:+353872457011" style="color:#1d4ed8;font-weight:600;">087 2457011</a> . <a href="mailto:E-mail.drumcliffrathc@gmail.com" target="_blank" rel="noopener noreferrer">E-mail.drumcliffrathc@gmail.com</a> Parish Secretary hours: Tues &amp; Thurs 9am - 2pm</p>
-<p>St. Colmcille’s, /St Patrick’s</p>
-<p>Drumcliffe <a href="https://drumcliffmaugherow.ie/wp-content/uploads/2026/12/Second-Sunday-of-Advent-6th-Dec.-2026.docx" target="_blank" rel="noopener noreferrer">https://drumcliffmaugherow.ie/wp-content/uploads/2026/12/Second-Sunday-of-Advent-6th-Dec.-2026.docx</a></p></div>
+<hr></div>
       <div class="note-box">Note: The text version is made automatically from the PDF and may contain errors, so please check the original PDF.</div>
     </div>
 
     <section class="parish-section">
       <h2 class="section-heading">Other ELPHIN Parishes</h2>
       <input id="parish-filter" class="parish-filter" type="search" placeholder="Filter parishes..." aria-label="Filter parishes" />
-      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="ahamlish"><a class="parish-link" href="ahamlish.html" target="_blank" rel="noopener noreferrer">Ahamlish</a></li><li class="parish-item" data-name="ahascragh"><a class="parish-link" href="ahascragh.html" target="_blank" rel="noopener noreferrer">Ahascragh</a></li><li class="parish-item" data-name="athlone"><a class="parish-link" href="athloneelphin.html" target="_blank" rel="noopener noreferrer">Athlone</a></li><li class="parish-item" data-name="ballygar"><a class="parish-link" href="ballygar.html" target="_blank" rel="noopener noreferrer">Ballygar</a></li><li class="parish-item" data-name="boyle"><a class="parish-link" href="boyle.html" target="_blank" rel="noopener noreferrer">Boyle</a></li><li class="parish-item" data-name="roscommon"><a class="parish-link" href="roscommon.html" target="_blank" rel="noopener noreferrer">Roscommon</a></li><li class="parish-item" data-name="sligo cathedral"><a class="parish-link" href="sligocathedral.html" target="_blank" rel="noopener noreferrer">Sligo Cathedral</a></li></ul>
+      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="ahamlish"><a class="parish-link" href="ahamlish.html" target="_blank" rel="noopener noreferrer">Ahamlish</a></li><li class="parish-item" data-name="ahascragh"><a class="parish-link" href="ahascragh.html" target="_blank" rel="noopener noreferrer">Ahascragh</a></li><li class="parish-item" data-name="athlone"><a class="parish-link" href="athloneelphin.html" target="_blank" rel="noopener noreferrer">Athlone</a></li><li class="parish-item" data-name="ballygar"><a class="parish-link" href="ballygar.html" target="_blank" rel="noopener noreferrer">Ballygar</a></li><li class="parish-item" data-name="boyle"><a class="parish-link" href="boyle.html" target="_blank" rel="noopener noreferrer">Boyle</a></li><li class="parish-item" data-name="maugherow"><a class="parish-link" href="maugherow.html" target="_blank" rel="noopener noreferrer">Maugherow</a></li><li class="parish-item" data-name="roscommon"><a class="parish-link" href="roscommon.html" target="_blank" rel="noopener noreferrer">Roscommon</a></li><li class="parish-item" data-name="sligo cathedral"><a class="parish-link" href="sligocathedral.html" target="_blank" rel="noopener noreferrer">Sligo Cathedral</a></li></ul>
     </section>
   </div>
   <footer class="pp-footer"><div class="footer-inner"><span>© 2026 Parish Press</span><a class="pp-credits-link" href="/credits/">Photo credits</a></div></footer>

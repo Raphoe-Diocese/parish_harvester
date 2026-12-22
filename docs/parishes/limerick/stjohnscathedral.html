@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5" />
-  <title>St John&#x27;s (Cathedral) Bulletin — 13/12/2026</title>
+  <title>St John&#x27;s (Cathedral) Bulletin — 20/12/2026</title>
   <link rel="icon" type="image/png" href="/favicon.png" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   
@@ -227,9 +227,15 @@
       color: #fff;
       flex: 0 0 auto;
     }
-    .pdf-inpage-backup { display: flex; gap: 8px; flex-wrap: wrap; }
-    .pdf-inpage-backup a { color: #fff; font-weight: 700; font-size: 0.85rem; }
-    .pdf-inpage-status { padding: 10px 12px; background: #1f3d3c; color: #d8f0ee; font-size: 0.9rem; }
+    /* Open PDF (left) / Download (right) buttons; same rules as the
+       pp-pdf-toolbar-style block that pdf-inpage-viewer.js injects. */
+    .pdf-inpage-toolbar .pdf-inpage-backup{display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:8px;width:100%}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-width:44px;min-height:44px;padding:8px 18px;background:#166678;color:#fff;border:2px solid #fff;border-radius:8px;font-weight:700;font-size:1rem;line-height:1.2;text-decoration:none;white-space:nowrap;cursor:pointer}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab:hover,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download:hover{background:#fff;color:#166678}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab:focus-visible,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download:focus-visible{outline:3px solid #ffd89a;outline-offset:2px}
+    .pdf-inpage-status { padding: 10px 12px; background: #166678; color: #fff; font-size: 0.9rem; }
+    html body .pdf-inpage-viewer .pdf-inpage-status{background:#166678;color:#fff;border-top:1px solid rgba(255,255,255,.2)}
+    html body .pdf-inpage-viewer .pdf-inpage-status.is-error{background:#ffd89a;color:#3b1f00;border-top-color:#8a5a00}
     .pdf-inpage-pages {
       box-sizing: border-box;
       flex: 0 0 auto;
@@ -988,13 +994,12 @@
   <div class="page">
     
     <header class="header has-hero" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/Limerick_-_St_Johns_Cathedral_-_20240120031001.jpg/1280px-Limerick_-_St_Johns_Cathedral_-_20240120031001.jpg');background-position:center 30%;">
-      <a class="back-link" href="../../dioceses/limerick/index.html" target="_blank" rel="noopener noreferrer">← Back to Limerick newsletters</a>
+      <a class="back-link" href="../../dioceses/limerick/index.html">← Back to Limerick newsletters</a>
       <p class="diocese-label">LIMERICK</p>
       <h1>St John&#x27;s (Cathedral) Parish Bulletin</h1>
-      <p class="stale-note">This is the newsletter from 06/12/2026 — this week&#x27;s isn&#x27;t online yet</p>
       <p class="hero-text">Mass times, notices and parish news from St John&#x27;s (Cathedral).</p>
       
-      <p class="meta">This is the newsletter from 06/12/2026 — this week&#x27;s isn&#x27;t online yet.</p>
+      <p class="meta">This week&#x27;s bulletin for St John&#x27;s (Cathedral) — 20/12/2026. Also in the Limerick Diocese newsletters.</p>
       <a class="download-link-top pdf-force-download" href="stjohnscathedral.pdf" download="stjohnscathedral.pdf">Download (PDF)</a>
     </header>
     
@@ -1051,7 +1056,7 @@
         </div>
         <a class="ocr-open-text" href="stjohnscathedral-ocr.html" target="_blank" rel="noopener noreferrer">Open text in new tab</a>
       </div>
-      <div id="ocr-panel"><header class="ocr-parish-masthead" id="ocr-parish-st-john-s-cathedral" data-parish-name="St John&#x27;s (Cathedral)"><h2 class="ocr-parish-name">St John&#x27;s (Cathedral)</h2><p class="ocr-parish-date">13/12/2026</p></header>
+      <div id="ocr-panel"><header class="ocr-parish-masthead" id="ocr-parish-st-john-s-cathedral" data-parish-name="St John&#x27;s (Cathedral)"><h2 class="ocr-parish-name">St John&#x27;s (Cathedral)</h2><p class="ocr-parish-date">20/12/2026</p></header>
 <p class="page-label">Page 1</p>
 <p>Priests of the Parish</p>
 <p>Canon Gerard Garrett</p>
@@ -1079,117 +1084,126 @@
 <p>Recently Baptised</p>
 <p>We welcome into the Christian</p>
 <p>community</p>
-<p>Grace McMahon</p>
-<p>Elijah Bailey Ryan</p>
-<h3 class="b-head">Recently Deceased</h3>
-<p>Brendan Kennedy RIP</p>
-<p>Maureen Fleming RIP</p>
-<p>Dermot Clancy RIP</p>
-<p>May they rest in eternal peace.</p>
+<p>Seán O’Callaghan</p>
+<p>Kyron Collopy</p>
 <p>Split the Pot Draw</p>
 <p>Congratulations to</p>
-<p>Fidelma Dillon</p>
+<p>Niall Kelly</p>
 <p>winner of last weekends draw.</p>
+<p>Draw envelopes available at</p>
+<p>the back of the church.</p>
+<p>All proceeds go towards</p>
+<p>maintenance of the Church.</p>
+<p>We thank you for your</p>
+<p>continued support throughout</p>
+<p>the year.</p>
 <hr>
 <p>Scan QR code to donate</p>
-<p>Newsletter Sunday 13th Dec 2026</p>
-<p>Reflection: The joy of Gaudete Sunday is different from the</p>
-<p>fleeting cheer of holiday shopping or parties. In the first reading,</p>
-<p>Isaiah speaks to a people still rebuilding after exile, surrounded by</p>
-<p>poverty and disappointment. Yet he rejoices because God has not</p>
-<p>abandoned them. Christian joy does not require our lives to be</p>
-<p>problem-free; it comes from trusting that God is actively working</p>
-<p>to heal and restore us right in the middle of our struggles.</p>
-<p>In the Gospel, John the Baptist gives us a blueprint for finding</p>
-<p>peace in a noisy, self-focused world. When priests and Levites</p>
-<p>press him for a title, John resists the temptation to claim status or</p>
-<p>draw attention to himself. He knows who he is, and just as im-</p>
-<p>portantly, who he is not. By stepping out of the spotlight and</p>
-<p>pointing toward Jesus, John models a liberating humility: we do not</p>
-<p>have to be the saviour of every situation; we are simply called to be</p>
-<p>witnesses to the light.</p>
-<p>John tells the crowd, &quot;There is one among you whom you do not</p>
-<p>recognize&quot;. Often, we miss God&#x27;s presence because we hold tightly</p>
-<p>to our own expectations of how He should show up. Cultivating an</p>
-<p>open heart free from rigid preconceptions allows us to be surprised</p>
-<p>by grace, especially in the quiet, ordinary moments and in the</p>
-<p>people around us.</p>
+<p>Newsletter Sunday 20th Dec 2026</p>
+<p>Reflection:</p>
+<p>This Sunday we read the story of the angel Gabriel’s announce-</p>
+<p>ment to Mary about the birth of Jesus. This story is found only in</p>
+<p>Luke’s Gospel. On this fourth Sunday of Advent, the liturgy shifts</p>
+<p>our attention from John the Baptist to Mary, the mother of Jesus.</p>
+<p>Both John and Mary serve as important figures for our reflection</p>
+<p>during the season of Advent; they both played instrumental</p>
+<p>roles in preparing the way for Jesus. Last week we reflected on</p>
+<p>John the Baptist’s announcement that the Savior was among us,</p>
+<p>although not yet recognized. This week we reflect upon Mary’s</p>
+<p>example of faith and obedience to God, traits which permitted her</p>
+<p>to receive the angel’s message that God’s Son would be born as a</p>
+<p>human person, as one of us.</p>
 <h3 class="b-head">Mass Intentions</h3>
-<p>Saturday 12th 6pm Vigil Mass</p>
-<p>Nuala O’Loughlin-</p>
-<p>16th Anniv.</p>
-<p>Mary Kenihan</p>
-<p>Jack Meagher</p>
-<p>Peter &amp; Rosaleen Hayes</p>
-<p>Dolores Healy</p>
+<p>Saturday 19th 6pm Vigil Mass</p>
+<p>Michael O’Neill -</p>
+<h3 class="b-head">months mind</h3>
+<p>&amp; also remembering his wife</p>
+<p>Miriam O’Neill.</p>
+<p>Drucilla McMahon-</p>
 <p>1st Anniv</p>
-<p>Eddie Caulfield</p>
+<p>Deceased members of Reeves Family</p>
+<p>Sheehan Family - Christmas rem</p>
+<p>Michael &amp; Margaret McNamara RIP</p>
+<p>Andy McNamara</p>
+<p>Dermot Walsh</p>
+<p>John Sheehan</p>
+<p>Joan Lipper</p>
+<p>John Sheehan</p>
+<p>Dawn Casey</p>
+<p>-</p>
+<p>Anniv</p>
+<p>Peggy Whelan</p>
+<p>-</p>
+<p>Anniv</p>
+<hr>
+<p>Sunday 20th December 10.30am Mass</p>
+<p>Mary Murphy</p>
+<p>-</p>
 <p>1st Anniv</p>
-<p>James McNamara</p>
-<p>B/day Rem</p>
-<p>Paddy Ryan</p>
+<p>Rita McNamara -</p>
 <p>Anniv</p>
-<p>Rose Clancy</p>
+<p>Declan &amp; Eileen Loughran - RIP</p>
+<p>Ned Chambers &amp; Jim Rochford -</p>
+<p>RIP</p>
+<p>Dermot Walsh -</p>
+<p>RIP Anniv</p>
+<hr>
+<p>Sunday 20th December 12 noon Mass</p>
+<p>Elizabeth, Gary, Andrew &amp; Louise Tucker</p>
+<p>John Lipper</p>
+<p>May &amp; John Hegarty</p>
+<p>Gerard, Christy and Patrick Lillis</p>
+<p>Betty O’Connell (nee Scanlon - Anniv</p>
+<p>Sean Clancy</p>
+<p>Paddy Wallace -</p>
 <p>Anniv</p>
-<p>Gerard O’Shea B/day Rem</p>
-<hr>
-<p>Sunday 13th 10.30am Mass</p>
-<p>Mary &amp; Patrick Buckley RIP Anniv</p>
-<p>Maris Jurka 3rd Anniv</p>
-<p>Don &amp; Anna Rose</p>
-<p>Peggy McGrath</p>
-<p>Mary Ryan (nee Troy)</p>
-<hr>
-<p>Sunday 13th 12 noon Mass</p>
-<p>Bill &amp; Peggy Reeves</p>
-<p>Maura Casey</p>
-<p>Griffin Family - Maria, Johnny, Joe</p>
-<p>and Ettie.</p>
-<p>Alphonsus Heffernan</p>
-<p>Mary &amp; Patrick Hickey</p>
-<p>Mary &amp; Sonny Sheehan</p>
-<p>Sean Clancy - 10th Anniv</p>
-<p>Jimmy &amp; Michael O’Dwyer</p>
+<p>Dermot Walsh</p>
+<p>Brian Gorman</p>
+<p>-</p>
+<p>B/Day Rem</p>
+<p>William &amp; Mary Costelloe - Anniv</p>
+<p>Saints of the Week</p>
+<p>Mon 21st</p>
+<p>St Peter</p>
+<p>Wed 23rd St John of Canty</p>
+<p>Friday 25th Christmas Day</p>
+<p>Sat 26th St Stephen Day</p>
 <p>Church Notices:</p>
-<p>Church gate collection Fuel for the Poor will be taken up</p>
-<p>this weekend. Thank you for your support.</p>
-<hr>
-<p>Cancelled: Dec Vocations Holy Hour at the Cathedral —</p>
-<p>Wednesday the 16th Dec Holy Hour at the Cathedral has</p>
-<p>been cancelled due to the many holiday activities of the</p>
-<p>season. At home, please say an extra prayer for vocations!</p>
-<hr>
-<p>Reconciliation Service—at Milford Church on Tuesday</p>
-<p>15th December at 7.30pm. All are welcome to attend.</p>
-<hr>
-<p>The planned giving envelopes for 2027 will</p>
-<p>be available from next weekend (19th &amp;</p>
-<p>20th Dec). When parishioners use the</p>
-<p>envelope, and contribute a minimum of</p>
-<p>€250 in the year, the parish can apply to</p>
-<p>the Revenue Commissioners who will</p>
+<p>The planned giving envelopes for 2027 will be</p>
+<p>available this weekend (19th &amp; 20th Dec).</p>
+<p>Collection at the grand piano after all masses</p>
+<p>When parishioners use the envelope, and</p>
+<p>contribute a minimum of €250 in the year,</p>
+<p>the parish can apply to the Revenue Commissioners who will</p>
 <p>return to us the tax you have paid on that income, to the</p>
 <p>tune of 30%. This is a very substantial sum of money contrib-</p>
 <p>uted to the parish each year. We encourage everyone who</p>
 <p>contributes to do so in this way, and of course, we thank you</p>
 <p>for your continued loyal &amp; generous support of the parish.</p>
-<p>Walk the Camino de Santiago – The English Way</p>
-<p>Take on the final 110km of the Camino de Santiago – The</p>
-<p>English Way – on a memorable six-day pilgrimage while</p>
-<p>raising vital funds for cancer research with</p>
-<p>Breakthrough Cancer Research.</p>
-<p>From 19th–27th April, begin your journey in Ferrol, Spain,</p>
-<p>following the historic pilgrim route through beautiful</p>
-<p>estuaries, peaceful woodlands and rolling green hills.</p>
-<p>To find out more or register your interest, email</p>
-<p><a href="mailto:edel@breakcancer.ie" target="_blank" rel="noopener noreferrer">edel@breakcancer.ie</a> or call <a href="tel:+353214226655" style="color:#1d4ed8;font-weight:600;">021 422 6655</a>.</p>
-<p>Part-time Cook/Housekeeper.</p>
-<p>A part-time (20 hours Monday to Friday)</p>
-<p>cook/housekeeper is required for St John&#x27;s</p>
-<p>Presbytery. Applications please to: The Very</p>
-<p>Reverend Administrator, Cathedral House,</p>
-<p>Cathedral Place, Limerick or by email</p>
-<p>to: <a href="mailto:admin@stjohnscathedrallimerick.com" target="_blank" rel="noopener noreferrer">admin@stjohnscathedrallimerick.com</a></p>
+<p>Available on apple &amp; spotify</p>
+<p>Christmas Mass Times and Confessions</p>
+<p>Monday 21st - Wednesday 23rd December</p>
+<p>Mass 10am, 5.45pm</p>
+<p>Confessions after each Mass</p>
+<p>Thursday 24th December</p>
+<p>Mass 10am</p>
+<p>Confessions after Mass</p>
+<p>Christmas Eve</p>
+<p>Mass 4.30pm (Cantor)</p>
+<p>Christmas Carols at 6.30pm</p>
+<p>Mass 7pm (Senior Choir)</p>
+<p>Friday 25th December</p>
+<p>Christmas Day</p>
+<p>Mass 8am, 10.30am (Folk Group)</p>
+<p>12 noon (Senior Choir)</p>
+<p>Saturday 26th - Sunday 27th December</p>
+<h3 class="b-head">Mass times</h3>
+<p>as normal for the Weekend</p>
+<p>Monday 28th December - Friday 1st January</p>
+<p>Mass 10am only (no evening Mass)</p>
+<p>Saturday 2nd January</p>
+<h3 class="b-head">Mass times</h3>
+<p>resume as normal</p>
 <p>St John&#x27;s (Cathedral)</p></div>
       <div class="note-box">Note: The text version is made automatically from the PDF and may contain errors, so please check the original PDF.</div>
     </div>
@@ -1197,7 +1211,7 @@
     <section class="parish-section">
       <h2 class="section-heading">Other LIMERICK Parishes</h2>
       <input id="parish-filter" class="parish-filter" type="search" placeholder="Filter parishes..." aria-label="Filter parishes" />
-      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="adare"><a class="parish-link" href="adare.html" target="_blank" rel="noopener noreferrer">Adare</a></li><li class="parish-item" data-name="donaghmore - knockea - roxboro"><a class="parish-link" href="donaghmoreknockearoxboro.html" target="_blank" rel="noopener noreferrer">Donaghmore - Knockea - Roxboro</a></li><li class="parish-item" data-name="monaleen"><a class="parish-link" href="monaleen.html" target="_blank" rel="noopener noreferrer">Monaleen</a></li><li class="parish-item" data-name="our lady of the rosary"><a class="parish-link" href="ourladyoftherosary.html" target="_blank" rel="noopener noreferrer">Our Lady of the Rosary</a></li><li class="parish-item" data-name="shanagolden - robertstown - foynes"><a class="parish-link" href="shanagoldenrobertstownfoynes.html" target="_blank" rel="noopener noreferrer">Shanagolden - Robertstown - Foynes</a></li><li class="parish-item" data-name="st joseph&#x27;s"><a class="parish-link" href="stjosephs.html" target="_blank" rel="noopener noreferrer">St Joseph&#x27;s</a></li><li class="parish-item" data-name="st nicholas"><a class="parish-link" href="stnicholas.html" target="_blank" rel="noopener noreferrer">St Nicholas</a></li></ul>
+      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="adare"><a class="parish-link" href="adare.html" target="_blank" rel="noopener noreferrer">Adare</a></li><li class="parish-item" data-name="ardagh - carrickerry"><a class="parish-link" href="ardaghcarrickerry.html" target="_blank" rel="noopener noreferrer">Ardagh - Carrickerry</a></li><li class="parish-item" data-name="christ the king"><a class="parish-link" href="christtheking.html" target="_blank" rel="noopener noreferrer">Christ the King</a></li><li class="parish-item" data-name="donaghmore - knockea - roxboro"><a class="parish-link" href="donaghmoreknockearoxboro.html" target="_blank" rel="noopener noreferrer">Donaghmore - Knockea - Roxboro</a></li><li class="parish-item" data-name="monaleen"><a class="parish-link" href="monaleen.html" target="_blank" rel="noopener noreferrer">Monaleen</a></li><li class="parish-item" data-name="our lady of the rosary"><a class="parish-link" href="ourladyoftherosary.html" target="_blank" rel="noopener noreferrer">Our Lady of the Rosary</a></li><li class="parish-item" data-name="shanagolden - robertstown - foynes"><a class="parish-link" href="shanagoldenrobertstownfoynes.html" target="_blank" rel="noopener noreferrer">Shanagolden - Robertstown - Foynes</a></li><li class="parish-item" data-name="st joseph&#x27;s"><a class="parish-link" href="stjosephs.html" target="_blank" rel="noopener noreferrer">St Joseph&#x27;s</a></li><li class="parish-item" data-name="st nicholas"><a class="parish-link" href="stnicholas.html" target="_blank" rel="noopener noreferrer">St Nicholas</a></li></ul>
     </section>
   </div>
   <footer class="pp-footer"><div class="footer-inner"><span>© 2026 Parish Press</span><a class="pp-credits-link" href="/credits/">Photo credits</a></div></footer>

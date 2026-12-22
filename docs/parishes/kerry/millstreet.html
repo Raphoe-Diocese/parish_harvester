@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5" />
-  <title>Millstreet Bulletin — 13/12/2026</title>
+  <title>Millstreet Bulletin</title>
   <link rel="icon" type="image/png" href="/favicon.png" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   
@@ -227,9 +227,15 @@
       color: #fff;
       flex: 0 0 auto;
     }
-    .pdf-inpage-backup { display: flex; gap: 8px; flex-wrap: wrap; }
-    .pdf-inpage-backup a { color: #fff; font-weight: 700; font-size: 0.85rem; }
-    .pdf-inpage-status { padding: 10px 12px; background: #1f3d3c; color: #d8f0ee; font-size: 0.9rem; }
+    /* Open PDF (left) / Download (right) buttons; same rules as the
+       pp-pdf-toolbar-style block that pdf-inpage-viewer.js injects. */
+    .pdf-inpage-toolbar .pdf-inpage-backup{display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:8px;width:100%}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-width:44px;min-height:44px;padding:8px 18px;background:#166678;color:#fff;border:2px solid #fff;border-radius:8px;font-weight:700;font-size:1rem;line-height:1.2;text-decoration:none;white-space:nowrap;cursor:pointer}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab:hover,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download:hover{background:#fff;color:#166678}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab:focus-visible,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download:focus-visible{outline:3px solid #ffd89a;outline-offset:2px}
+    .pdf-inpage-status { padding: 10px 12px; background: #166678; color: #fff; font-size: 0.9rem; }
+    html body .pdf-inpage-viewer .pdf-inpage-status{background:#166678;color:#fff;border-top:1px solid rgba(255,255,255,.2)}
+    html body .pdf-inpage-viewer .pdf-inpage-status.is-error{background:#ffd89a;color:#3b1f00;border-top-color:#8a5a00}
     .pdf-inpage-pages {
       box-sizing: border-box;
       flex: 0 0 auto;
@@ -988,13 +994,12 @@
   <div class="page">
     
     <header class="header has-hero" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/Killarney_-_St._Mary%27s_Cathedral_-_20170430213818.jpg/1280px-Killarney_-_St._Mary%27s_Cathedral_-_20170430213818.jpg');background-position:center 30%;">
-      <a class="back-link" href="../../dioceses/kerry/index.html" target="_blank" rel="noopener noreferrer">← Back to Kerry newsletters</a>
+      <a class="back-link" href="../../dioceses/kerry/index.html">← Back to Kerry newsletters</a>
       <p class="diocese-label">KERRY</p>
       <h1>Millstreet Parish Bulletin</h1>
-      <p class="stale-note">Latest bulletin we have is not from this week</p>
       <p class="hero-text">Mass times, notices and parish news from Millstreet.</p>
       
-      <p class="meta">Latest bulletin we have is not from this week.</p>
+      <p class="meta">Bulletin for Millstreet. Also in the Kerry Diocese newsletters.</p>
       <a class="download-link-top pdf-force-download" href="millstreet.pdf" download="millstreet.pdf">Download (PDF)</a>
     </header>
     
@@ -1051,53 +1056,92 @@
         </div>
         <a class="ocr-open-text" href="millstreet-ocr.html" target="_blank" rel="noopener noreferrer">Open text in new tab</a>
       </div>
-      <div id="ocr-panel"><header class="ocr-parish-masthead" id="ocr-parish-millstreet" data-parish-name="Millstreet"><h2 class="ocr-parish-name">Millstreet</h2><p class="ocr-parish-date">13/12/2026</p></header>
+      <div id="ocr-panel"><header class="ocr-parish-masthead" id="ocr-parish-millstreet" data-parish-name="Millstreet"><h2 class="ocr-parish-name">Millstreet</h2></header>
 <p class="page-label">Page 1</p>
 <p>PARISH NEWSLETTER</p>
 <p>BALLYDALY-CULLEN-MILLSTREET</p>
-<p>THIRD SUNDAY OF ADVENT</p>
-<p>13th December 2026</p>
-<p>Canon John Fitzgerald, P.P.</p>
-<p>Telephone Nos.: Landline: <a href="tel:+3532970043" style="color:#1d4ed8;font-weight:600;">029 70043</a> &amp; Mobile: <a href="tel:+353877752948" style="color:#1d4ed8;font-weight:600;">087 775 2948</a></p>
+<p>FOURTH SUNDAY OF ADVENT – 20TH DECEMBER, 2026</p>
+<p>Canon John Fitzgerald P.P.</p>
+<p>Tel Nos. Millstreet <a href="tel:+3532970043" style="color:#1d4ed8;font-weight:600;">029-70043</a>/Mobile <a href="tel:+353877752948" style="color:#1d4ed8;font-weight:600;">087-7752948</a></p>
 <h4 class="b-sub">Email</h4>
-<p>millstreet @dioceseofkerry.ie</p>
-<p>Website: <a href="https://www.dioceseofkerry.ie" target="_blank" rel="noopener noreferrer">www.dioceseofkerry.ie</a></p>
-<p>All Masses are live streamed on <a href="https://www.churchservices.tv/millstreet" target="_blank" rel="noopener noreferrer">www.churchservices.tv/millstreet</a></p>
-<p>Parish Opening Hours</p>
-<p>Monday, Tuesday, Wednesday and Friday</p>
-<p>10.00am to 1.00pm &amp; 2.00pm to 5pm</p>
-<h3 class="b-head">Recent deaths</h3>
-<p>Billy Hickey, Cullen.</p>
-<p>Mass Intentions for THIS WEEKEND:</p>
-<p>Saturday 12th December:</p>
-<p>Millstreet 6.15 p.m: David Barrett, Canon O’Donovan Centre &amp; Tullig (1st Anniversary); John</p>
-<p>Kelleher, Station Road &amp; his father John; Daniel O’Connell, Millstreet &amp; Clonbanin.</p>
-<p>We welcome Millstreet Pipe Band to our Vigil Mass this weekend and thank them for their involvement in</p>
-<p>our Church ceremonies during the year.</p>
-<p>Sunday 13th December:</p>
-<p>Cullen 9. 30 a.m: Jerry O’Leary, Mologhroe; Michael &amp; Margaret Murphy, Rathcoole; Paddy &amp;</p>
-<p>Helen Morris, Cork; Noel Lehane, Two Gneeves; George Forde, Lislehane; Willie Joe Forde,</p>
-<p>Mologhroe.</p>
-<p>Millstreet 11.30 a.m: Martin O’Connell, Mountleader (1st Anniversary) &amp; his father Daniel O’Connell,</p>
-<p>West End; Donie Casey, Cloghoulamore.</p>
-<p>ANNIVERSARIES: Michael O’Riordan, Tullig; Kit &amp; Ted Radley, Minor Row; Patrick Buicke,</p>
-<p>Murphy’s Terrace; Maurice Fitzgerald, Cloghoula; Paddy &amp; Julia Buckley, Carrigacooleen; Denis &amp;</p>
-<p>Margaret Kelleher, Claraghatlea; Kathy &amp; Denis Kiely, Ballydaly; Timmy Keane, Coolikerane; Con</p>
-<p>Buckley, Dooneen; William Buckley, Lislehane; Peg Murphy, Lisnaboy; Francie Herlihy, Glountane;</p>
-<p>J.J. Singleton, Cullen; William O’Brien, Nohovaldaly; Jack Murphy, Cahirdowney; Mary &amp; the</p>
-<p>deceased members of the O’Shea Family, Killarney; Joan &amp; Mary Murphy, Waterville; Michael &amp;</p>
-<p>Rosemary Kelleher, Australia; Martin Lawlor, Millstreet &amp; Manchester; Oliver O’Leary, London &amp;</p>
-<p>Murphy’s Terrace.</p>
-<p>Mass Intentions for NEXT WEEKEND:</p>
+<p><a href="mailto:millstreet@dioceseofkerry.ie" target="_blank" rel="noopener noreferrer">millstreet@dioceseofkerry.ie</a> <a href="https://www.dioceseofkerry.ie" target="_blank" rel="noopener noreferrer">www.dioceseofkerry.ie</a></p>
+<p>All Masses are live streamed on <a href="https://www.churchservices.ie/millstreet" target="_blank" rel="noopener noreferrer">www.churchservices.ie/millstreet</a></p>
+<h3 class="b-head">PARISH OFFICE</h3>
+<p>OPENING HOURS: Monday-Tuesday-Wednesday-Friday</p>
+<p>10.00 a.m. – 1.00 p.m. &amp; 2.00-5.00 p.m.</p>
+<h3 class="b-head">RECENT DEATHS</h3>
+<p>Michael Fleming, Cullen; Tadhgie O’Sullivan, Rathduane;</p>
+<p>Danny O’Leary, Curragh; Mary Sheehan, Priest’s Cross &amp; New York.</p>
+<p>MASS INTENTIONS FOR THIS WEEKEND:</p>
 <p>Saturday 19th December:</p>
-<p>Millstreet</p>
-<hr>
-<p class="page-label">Page 2</p>
-<p>Millstreet 6.15 p.m: John, Patrick &amp; Lucy Murphy, Mallow.</p>
+<p>Millstreet 6.15 p.m:</p>
+<p>John, Patrick &amp; Lucy Murphy, Mallow.</p>
 <p>Sunday 20th December:</p>
-<p>Ballydaly 9. 30 a.m: Donnchna Murphy, Ballydaly; Tom “Eoinín” O’Sullivan, Gortavehy.</p>
-<p>Millstreet 11.30 a.m: Tom Barrett, Killowen; Matt Murphy, Killarney Road.</p>
-<p>Rotas for Next Weekend 19th &amp; 20th December</p>
+<p>Ballydaly 9. 30 a.m: Donnchna Murphy, Ballydaly;</p>
+<p>Tom “Eoinin” O’Sullivan, Gortavehy.</p>
+<p>Millstreet 11.30 a.m: Tom Barrett, Killowen;</p>
+<p>Matt Murphy, Killarney Road.</p>
+<h3 class="b-head">ANNIVERSARIES</h3>
+<p>Timmy Kelleher, Gurraneduff; Luke &amp; Han O’Keeffe,</p>
+<p>Tanyard; Ursula Manley, The Square; Noreen Dennehy, Church Street; Timmy Duggan,</p>
+<p>West End; John B “Shamrock” Murphy, West End &amp; the deceased members of the</p>
+<p>Murphy &amp; Burke Families; Paul Fitzgerald Jnr., Clara Road; Pat, Patricia &amp; Liam Kelly,</p>
+<p>Coomlogane; Ann Brolly, Liscahane &amp; her brother John Buckley; Dan &amp; Mary</p>
+<p>O’Connor, Cloghoulabeg; Mary Casey, Carrigacooleen; John O’Riordan, Knocknakilla;</p>
+<p>Denis O’Riordan, Knocknakilla &amp; St. Joseph’s Gardens; Helen Moynihan, Lackadota;</p>
+<p>Con &amp; Bridie O’Riordan, Gortavehy; Eugene McSweeney, Mologhroe; Jack &amp; the</p>
+<p>deceased members of the Hickey family, Knocknagullane; Deceased members of the</p>
+<p>Leahy Family, Macroom; Frank &amp; Eileen Ryan, Millstreet &amp; Douglas; Eugene, Teresa</p>
+<p>&amp; Desmond Sweeney, Dublin; Mary &amp; John Thomas Randles, Kilgarvan; Oonagh &amp;</p>
+<p>Pat O’Reillly, Dublin.; Sr. Therese Halliden, Presentation Convent, Farranaree &amp;</p>
+<p>Rathcoole; Denis Murphy, Banteer; Denny O’Sullian, Newmarket.</p>
+<p>CHRISTMAS MASS TIMES – ALL MASSES WILL BE OFFERED FOR</p>
+<p>PEOPLE OF THE PARISH</p>
+<p>Vigil: Cullen at 7.00 p.m. Millstreet at 9.30 p.m.</p>
+<p>Christmas Morning: Millstreet 8.30 &amp; 11.30 a.m.</p>
+<p>Ballydaly: 9.30 a.m.</p>
+<p>MASS INTENTIONS FOR NEXT WEEKEND:</p>
+<p>Saturday 26th December:</p>
+<p>Millstreet 6.15 p.m:</p>
+<p>Jerry &amp; the deceased members of the Sheehan Family,</p>
+<p>Liscahane</p>
+<p>Sunday 27th December:</p>
+<p>Cullen 9. 30 a.m:</p>
+<p>Peg &amp; John J. Murphy, Lisnaboy, their daughter Geraldine,</p>
+<p>son Sean &amp; grandson James; Timmy Joe O’Sullivan, Knocknageeha; Willam &amp; Mary</p>
+<p>Casey, Glountanemore &amp; their sons Michael, Denis &amp; Tade.</p>
+<p>Millstreet 11.30 a.m: Peggy O’Sullivan, Claraghatlea and Finbarr &amp; Joe;</p>
+<p>Con O’Sullivan, Claramore &amp; Jack Staunton, Galway.</p>
+<p>Rotas for Next Weekend 24th &amp; 25th December</p>
+<p>CHURCH</p>
+<p>TIME</p>
+<p>READER</p>
+<p>EUCHARISTIC</p>
+<p>MINISTERS</p>
+<p>Cullen</p>
+<p>7.00 p.m.</p>
+<p>Marie Murphy</p>
+<p>Ann O’Mahony &amp;</p>
+<p>Denis O’Mahony</p>
+<p>Millstreet</p>
+<p>9.30 p.m.</p>
+<p>Padraig Creedon</p>
+<p>Group E</p>
+<p>Millstreet</p>
+<p>8.30 a.m.</p>
+<p>Maria Kelleher</p>
+<p>T. Buckley; J.</p>
+<p>Buckley; T. Cronin</p>
+<p>&amp; M. Coleman</p>
+<p>Ballydaly</p>
+<p>9.00 a.m.</p>
+<p>Maeve O’Sullivan</p>
+<p>Eileen Guerin</p>
+<p>Millstreet</p>
+<p>11.30 a.m.</p>
+<p>Ml Cashman</p>
+<p>Group A</p>
+<p>Rotas for Next Weekend 26th &amp; 27th December</p>
 <p>CHURCH</p>
 <p>TIME</p>
 <p>READER</p>
@@ -1105,59 +1149,50 @@
 <p>MINISTERS</p>
 <p>Millstreet</p>
 <p>6.15 p.m.</p>
-<p>Liam Flynn</p>
-<p>Group D</p>
+<p>Tim Linehan</p>
+<p>Group A</p>
 <p>11.30 a.m.</p>
-<p>Group E</p>
-<p>Ballydaly</p>
+<p>Bernie Lane</p>
+<p>Group B</p>
+<p>Cullen</p>
 <p>9.30 a.m.</p>
-<p>Ann Marie</p>
-<p>Murphy</p>
-<p>Mary Murphy</p>
+<p>Elaine Herlihy</p>
+<p>Moira O’Keeffe</p>
 <p>MILLSTREET CHURCH: Mass times this week unless there is a funeral.</p>
-<p>Mass on Monday (14th) for the deceased members of Millstreet Vintage Club at 7.30 p.m.</p>
-<p>Mass on Tuesday (15th) for Martin Lawlor, Manchester &amp; Millstreet &amp; his father Jeremiah (recently</p>
-<p>deceased) at 10.00 a.m.</p>
-<p>Mass on Wednesday (16th) for Private Intention at 10.00 a.m.</p>
-<p>No Mass on Friday 18th</p>
-<p>EXPOSITION OF THE BLESSED SACRAMENT takes place every Tuesday in Millstreet Church</p>
-<p>from 10.30 a.m. to 7.30 p.m.</p>
-<p>LEGION OF MARY meets every Tuesday night in Parish Centre at 7.30 p.m.</p>
-<p>CULLEN CHURCH: No Mass on Thursday 17th</p>
-<p>BALLYDALY CHURCH COLLECTOR for 20th Dec: Dan Guerin</p>
-<p>PRIEST ON DUTY Sunday 13th: Fr. Joe Tarrant (064)7751104/(086)3978642</p>
-<p>PENITENTIAL SERVICES</p>
-<p>As we continue to prepare for the birth of our Saviour, we invite you to attend a Penitential in our</p>
-<p>Pastoral Area. Times have been arranged to give parishioners an opportunity to attend one of our</p>
-<p>Services. Full details are included in Mass time cards available at the back of each Church:</p>
-<p>Friday 18th: Dromagh Church at 7.30 p.m.</p>
-<p>Monday 21st: Millstreet Church at 7.30 p.m.</p>
-<p>Advent is the season for preparing ourselves to experience anew at Christmas the mystery of Jesus, the Son</p>
-<p>of God (Pope Leo XIV).</p>
-<h3 class="b-head">Community Notices</h3>
-<hr>
-<p class="page-label">Page 3</p>
-<p>SVP Annual Collection will take place this weekend 12th/13th December at all Masses. If you need</p>
-<p>help or know someone who needs help, please contact us (087) 9597900.</p>
-<p>CULLEN AND DISTRICT SPECIAL NEEDS ASSOCIATION: The committee wish to thank all</p>
-<p>who contributed in any way to the success of last Saturday’s Christmas Mass &amp; Party. Annual</p>
-<p>Sponsored Weigh-Inwill commence on Monday 18th</p>
-<p>CULLEN CHOIR will practice on this Wednesday night at 7.30 p.m. in Cullen Church. All</p>
-<p>welcome.</p>
-<p>ANNUAL GENERAL MEETING of Millstreet Town Park will take place on Monday</p>
-<p>11th January 2027 at 8.30 p.m in The Day Care Centre. Everyone is welcome to attend.</p>
-<p>AUBANE SOCIAL CLUB: Monday 21st Dec at 9.00 p.m Set Dancing Christmas Party; Christmas</p>
-<p>Day Climb at 10.30 a.m – proceeds in aid of De Paul Homeless Cork &amp; The Station Road Dressing</p>
-<p>Room Development.</p>
-<p>MASS TIME CARDS with times for Christmas Masses are available at the back of each Church.</p>
-<p>PARISH CALENDARS are at the back of each Church – please take one home.</p></div>
+<p>Monday 21st: Funeral Mass for Danny O’Leary, Curragh at 11.00 a.m.</p>
+<p>Mass on Tuesday (22nd) for Private Intention at 10.00 a.m.</p>
+<p>Mass on Wednesday (23rd) for Pat, Patricia &amp; Liam Kelly, Coomlogane;</p>
+<p>Private Intention at 10.00 a.m.</p>
+<p>EXPOSITION OF THE BLESSED SACRAMENT on Tuesday in Millstreet</p>
+<p>Church from 10.30 a.m. to 7.30 p.m. (Please note this is last day until January)</p>
+<p>LEGION OF MARY Tuesday night in Parish Centre at 7.30 p.m.</p>
+<p>CULLEN CHURCH COLLECTOR: Christmas Eve: Conor Morley &amp; Der</p>
+<p>O’Connor. Sunday 27th: Dan O’Sullivan</p>
+<p>BALLYDALY CHURCH COLLECTOR 25th Dec: Dan Guerin</p>
+<p>PRIEST ON DUTY Sunday 20th: Fr. Broderick (029)76151/(087)9061255</p>
+<p>PARISH OFFICE will close on Wednesday 23rd December</p>
+<p>PARISH ENVELOPES will be delivered during the coming weeks.</p>
+<p>CONFESSION – MILLSTREET CHURCH</p>
+<p>Monday 21st: 7.30 p.m.</p>
+<p>Christmas Eve: 12.30 p.m.</p>
+<p>CHRISTMAS MESSAGE</p>
+<p>As we come to the end of another year, I want to take a moment to extend my sincere</p>
+<p>thanks to the many volunteers who have helped our Parish during the past 12</p>
+<p>months. There are so many ministries within our Churches that I trust you will</p>
+<p>accept this message as my recognition of your time, effort and involvement.</p>
+<p>Every task undertaken, while it may seem small to you, helps our Parish and I</p>
+<p>look forward to the year ahead when we will continue to work on our projects.</p>
+<p>My continued prayers to those who are grieving and those who are sick this</p>
+<p>Christmas and may Christ who was born for us at Christmas be with all our</p>
+<p>Parishioners, this Christmas and throughout the coming year.</p>
+<p>Millstreet</p></div>
       <div class="note-box">Note: The text version is made automatically from the PDF and may contain errors, so please check the original PDF.</div>
     </div>
 
     <section class="parish-section">
       <h2 class="section-heading">Other KERRY Parishes</h2>
       <input id="parish-filter" class="parish-filter" type="search" placeholder="Filter parishes..." aria-label="Filter parishes" />
-      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="abbeydorney"><a class="parish-link" href="abbeydorney.html" target="_blank" rel="noopener noreferrer">Abbeydorney</a></li><li class="parish-item" data-name="annascaul"><a class="parish-link" href="annascaul.html" target="_blank" rel="noopener noreferrer">Annascaul</a></li><li class="parish-item" data-name="ardfert"><a class="parish-link" href="ardfert.html" target="_blank" rel="noopener noreferrer">Ardfert</a></li><li class="parish-item" data-name="baile an fheirtearaigh"><a class="parish-link" href="baileanfheirtearaigh.html" target="_blank" rel="noopener noreferrer">Baile an Fheirtearaigh</a></li><li class="parish-item" data-name="ballydesmond"><a class="parish-link" href="ballydesmond.html" target="_blank" rel="noopener noreferrer">Ballydesmond</a></li><li class="parish-item" data-name="ballydonoghue"><a class="parish-link" href="ballydonoghue.html" target="_blank" rel="noopener noreferrer">Ballydonoghue</a></li><li class="parish-item" data-name="ballyheigue"><a class="parish-link" href="ballyheigue.html" target="_blank" rel="noopener noreferrer">Ballyheigue</a></li><li class="parish-item" data-name="beaufort"><a class="parish-link" href="beaufort.html" target="_blank" rel="noopener noreferrer">Beaufort</a></li><li class="parish-item" data-name="caherdaniel"><a class="parish-link" href="caherdaniel.html" target="_blank" rel="noopener noreferrer">Caherdaniel</a></li><li class="parish-item" data-name="cahersiveen"><a class="parish-link" href="cahersiveen.html" target="_blank" rel="noopener noreferrer">Cahersiveen</a></li><li class="parish-item" data-name="castleisland"><a class="parish-link" href="castleisland.html" target="_blank" rel="noopener noreferrer">Castleisland</a></li><li class="parish-item" data-name="castlemaine"><a class="parish-link" href="castlemaine.html" target="_blank" rel="noopener noreferrer">Castlemaine</a></li><li class="parish-item" data-name="castletownbere"><a class="parish-link" href="castletownbere.html" target="_blank" rel="noopener noreferrer">Castletownbere</a></li><li class="parish-item" data-name="causeway / ballyduff"><a class="parish-link" href="causeway.html" target="_blank" rel="noopener noreferrer">Causeway / Ballyduff</a></li><li class="parish-item" data-name="dingle"><a class="parish-link" href="dingle.html" target="_blank" rel="noopener noreferrer">Dingle</a></li><li class="parish-item" data-name="dromod/waterville"><a class="parish-link" href="dromod.html" target="_blank" rel="noopener noreferrer">Dromod/Waterville</a></li><li class="parish-item" data-name="dromtariffe"><a class="parish-link" href="dromtariffe.html" target="_blank" rel="noopener noreferrer">Dromtariffe</a></li><li class="parish-item" data-name="duagh"><a class="parish-link" href="duagh.html" target="_blank" rel="noopener noreferrer">Duagh</a></li><li class="parish-item" data-name="firies"><a class="parish-link" href="firies.html" target="_blank" rel="noopener noreferrer">Firies</a></li><li class="parish-item" data-name="glenbeigh"><a class="parish-link" href="glenbeigh.html" target="_blank" rel="noopener noreferrer">Glenbeigh</a></li><li class="parish-item" data-name="glenflesk"><a class="parish-link" href="glenflesk.html" target="_blank" rel="noopener noreferrer">Glenflesk</a></li><li class="parish-item" data-name="kenmare"><a class="parish-link" href="kenmare.html" target="_blank" rel="noopener noreferrer">Kenmare</a></li><li class="parish-item" data-name="kilcummin"><a class="parish-link" href="kilcummin.html" target="_blank" rel="noopener noreferrer">Kilcummin</a></li><li class="parish-item" data-name="kilgarvan"><a class="parish-link" href="kilgarvan.html" target="_blank" rel="noopener noreferrer">Kilgarvan</a></li><li class="parish-item" data-name="killeentierna"><a class="parish-link" href="killeentierna.html" target="_blank" rel="noopener noreferrer">Killeentierna</a></li><li class="parish-item" data-name="listowel"><a class="parish-link" href="listowel.html" target="_blank" rel="noopener noreferrer">Listowel</a></li><li class="parish-item" data-name="lixnaw"><a class="parish-link" href="lixnaw.html" target="_blank" rel="noopener noreferrer">Lixnaw</a></li><li class="parish-item" data-name="milltown"><a class="parish-link" href="milltownkerry.html" target="_blank" rel="noopener noreferrer">Milltown</a></li><li class="parish-item" data-name="moyvane"><a class="parish-link" href="moyvane.html" target="_blank" rel="noopener noreferrer">Moyvane</a></li><li class="parish-item" data-name="our lady and st brendan&#x27;s"><a class="parish-link" href="traleestbrendans.html" target="_blank" rel="noopener noreferrer">Our Lady and St Brendan&#x27;s</a></li><li class="parish-item" data-name="rathmore"><a class="parish-link" href="rathmore.html" target="_blank" rel="noopener noreferrer">Rathmore</a></li><li class="parish-item" data-name="spa"><a class="parish-link" href="spakerry.html" target="_blank" rel="noopener noreferrer">Spa</a></li><li class="parish-item" data-name="st john&#x27;s"><a class="parish-link" href="stjohnskerry.html" target="_blank" rel="noopener noreferrer">St John&#x27;s</a></li><li class="parish-item" data-name="tarbert"><a class="parish-link" href="tarbert.html" target="_blank" rel="noopener noreferrer">Tarbert</a></li><li class="parish-item" data-name="tuosist"><a class="parish-link" href="tuosist.html" target="_blank" rel="noopener noreferrer">Tuosist</a></li><li class="parish-item" data-name="valentia"><a class="parish-link" href="valentia.html" target="_blank" rel="noopener noreferrer">Valentia</a></li></ul>
+      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="abbeydorney"><a class="parish-link" href="abbeydorney.html" target="_blank" rel="noopener noreferrer">Abbeydorney</a></li><li class="parish-item" data-name="annascaul"><a class="parish-link" href="annascaul.html" target="_blank" rel="noopener noreferrer">Annascaul</a></li><li class="parish-item" data-name="ardfert"><a class="parish-link" href="ardfert.html" target="_blank" rel="noopener noreferrer">Ardfert</a></li><li class="parish-item" data-name="baile an fheirtearaigh"><a class="parish-link" href="baileanfheirtearaigh.html" target="_blank" rel="noopener noreferrer">Baile an Fheirtearaigh</a></li><li class="parish-item" data-name="ballydesmond"><a class="parish-link" href="ballydesmond.html" target="_blank" rel="noopener noreferrer">Ballydesmond</a></li><li class="parish-item" data-name="ballyheigue"><a class="parish-link" href="ballyheigue.html" target="_blank" rel="noopener noreferrer">Ballyheigue</a></li><li class="parish-item" data-name="beaufort"><a class="parish-link" href="beaufort.html" target="_blank" rel="noopener noreferrer">Beaufort</a></li><li class="parish-item" data-name="boherbue"><a class="parish-link" href="boherbue.html" target="_blank" rel="noopener noreferrer">Boherbue</a></li><li class="parish-item" data-name="caherdaniel"><a class="parish-link" href="caherdaniel.html" target="_blank" rel="noopener noreferrer">Caherdaniel</a></li><li class="parish-item" data-name="cahersiveen"><a class="parish-link" href="cahersiveen.html" target="_blank" rel="noopener noreferrer">Cahersiveen</a></li><li class="parish-item" data-name="castlegregory"><a class="parish-link" href="castlegregory.html" target="_blank" rel="noopener noreferrer">Castlegregory</a></li><li class="parish-item" data-name="castleisland"><a class="parish-link" href="castleisland.html" target="_blank" rel="noopener noreferrer">Castleisland</a></li><li class="parish-item" data-name="castlemaine"><a class="parish-link" href="castlemaine.html" target="_blank" rel="noopener noreferrer">Castlemaine</a></li><li class="parish-item" data-name="castletownbere"><a class="parish-link" href="castletownbere.html" target="_blank" rel="noopener noreferrer">Castletownbere</a></li><li class="parish-item" data-name="causeway / ballyduff"><a class="parish-link" href="causeway.html" target="_blank" rel="noopener noreferrer">Causeway / Ballyduff</a></li><li class="parish-item" data-name="dingle"><a class="parish-link" href="dingle.html" target="_blank" rel="noopener noreferrer">Dingle</a></li><li class="parish-item" data-name="dromod/waterville"><a class="parish-link" href="dromod.html" target="_blank" rel="noopener noreferrer">Dromod/Waterville</a></li><li class="parish-item" data-name="dromtariffe"><a class="parish-link" href="dromtariffe.html" target="_blank" rel="noopener noreferrer">Dromtariffe</a></li><li class="parish-item" data-name="duagh"><a class="parish-link" href="duagh.html" target="_blank" rel="noopener noreferrer">Duagh</a></li><li class="parish-item" data-name="firies"><a class="parish-link" href="firies.html" target="_blank" rel="noopener noreferrer">Firies</a></li><li class="parish-item" data-name="fossa"><a class="parish-link" href="fossa.html" target="_blank" rel="noopener noreferrer">Fossa</a></li><li class="parish-item" data-name="glenflesk"><a class="parish-link" href="glenflesk.html" target="_blank" rel="noopener noreferrer">Glenflesk</a></li><li class="parish-item" data-name="kenmare"><a class="parish-link" href="kenmare.html" target="_blank" rel="noopener noreferrer">Kenmare</a></li><li class="parish-item" data-name="kilgarvan"><a class="parish-link" href="kilgarvan.html" target="_blank" rel="noopener noreferrer">Kilgarvan</a></li><li class="parish-item" data-name="killarney"><a class="parish-link" href="killarney.html" target="_blank" rel="noopener noreferrer">Killarney</a></li><li class="parish-item" data-name="killeentierna"><a class="parish-link" href="killeentierna.html" target="_blank" rel="noopener noreferrer">Killeentierna</a></li><li class="parish-item" data-name="killorglin"><a class="parish-link" href="killorglin.html" target="_blank" rel="noopener noreferrer">Killorglin</a></li><li class="parish-item" data-name="listowel"><a class="parish-link" href="listowel.html" target="_blank" rel="noopener noreferrer">Listowel</a></li><li class="parish-item" data-name="lixnaw"><a class="parish-link" href="lixnaw.html" target="_blank" rel="noopener noreferrer">Lixnaw</a></li><li class="parish-item" data-name="moyvane"><a class="parish-link" href="moyvane.html" target="_blank" rel="noopener noreferrer">Moyvane</a></li><li class="parish-item" data-name="our lady and st brendan&#x27;s"><a class="parish-link" href="traleestbrendans.html" target="_blank" rel="noopener noreferrer">Our Lady and St Brendan&#x27;s</a></li><li class="parish-item" data-name="rathmore"><a class="parish-link" href="rathmore.html" target="_blank" rel="noopener noreferrer">Rathmore</a></li><li class="parish-item" data-name="spa"><a class="parish-link" href="spakerry.html" target="_blank" rel="noopener noreferrer">Spa</a></li><li class="parish-item" data-name="st john&#x27;s"><a class="parish-link" href="stjohnskerry.html" target="_blank" rel="noopener noreferrer">St John&#x27;s</a></li><li class="parish-item" data-name="tarbert"><a class="parish-link" href="tarbert.html" target="_blank" rel="noopener noreferrer">Tarbert</a></li><li class="parish-item" data-name="tuosist"><a class="parish-link" href="tuosist.html" target="_blank" rel="noopener noreferrer">Tuosist</a></li><li class="parish-item" data-name="valentia"><a class="parish-link" href="valentia.html" target="_blank" rel="noopener noreferrer">Valentia</a></li></ul>
     </section>
   </div>
   <footer class="pp-footer"><div class="footer-inner"><span>© 2026 Parish Press</span><a class="pp-credits-link" href="/credits/">Photo credits</a></div></footer>

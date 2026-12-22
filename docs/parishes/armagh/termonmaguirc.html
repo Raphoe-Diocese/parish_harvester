@@ -227,9 +227,15 @@
       color: #fff;
       flex: 0 0 auto;
     }
-    .pdf-inpage-backup { display: flex; gap: 8px; flex-wrap: wrap; }
-    .pdf-inpage-backup a { color: #fff; font-weight: 700; font-size: 0.85rem; }
-    .pdf-inpage-status { padding: 10px 12px; background: #1f3d3c; color: #d8f0ee; font-size: 0.9rem; }
+    /* Open PDF (left) / Download (right) buttons; same rules as the
+       pp-pdf-toolbar-style block that pdf-inpage-viewer.js injects. */
+    .pdf-inpage-toolbar .pdf-inpage-backup{display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:8px;width:100%}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-width:44px;min-height:44px;padding:8px 18px;background:#166678;color:#fff;border:2px solid #fff;border-radius:8px;font-weight:700;font-size:1rem;line-height:1.2;text-decoration:none;white-space:nowrap;cursor:pointer}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab:hover,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download:hover{background:#fff;color:#166678}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab:focus-visible,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download:focus-visible{outline:3px solid #ffd89a;outline-offset:2px}
+    .pdf-inpage-status { padding: 10px 12px; background: #166678; color: #fff; font-size: 0.9rem; }
+    html body .pdf-inpage-viewer .pdf-inpage-status{background:#166678;color:#fff;border-top:1px solid rgba(255,255,255,.2)}
+    html body .pdf-inpage-viewer .pdf-inpage-status.is-error{background:#ffd89a;color:#3b1f00;border-top-color:#8a5a00}
     .pdf-inpage-pages {
       box-sizing: border-box;
       flex: 0 0 auto;
@@ -988,13 +994,12 @@
   <div class="page">
     
     <header class="header has-hero" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/d/d3/Armagh_Roman_Catholic_Cathedral_of_St._Patrick_2013_09_24.jpg/1280px-Armagh_Roman_Catholic_Cathedral_of_St._Patrick_2013_09_24.jpg');background-position:center 25%;">
-      <a class="back-link" href="../../dioceses/armagh/index.html" target="_blank" rel="noopener noreferrer">← Back to Armagh newsletters</a>
+      <a class="back-link" href="../../dioceses/armagh/index.html">← Back to Armagh newsletters</a>
       <p class="diocese-label">ARMAGH</p>
       <h1>Termonmaguirc (Carrickmore, Loughmacrory &amp; Creggan) Parish Bulletin</h1>
-      <p class="stale-note">Latest bulletin we have is not from this week</p>
       <p class="hero-text">Mass times, notices and parish news from Termonmaguirc (Carrickmore, Loughmacrory &amp; Creggan).</p>
       
-      <p class="meta">Latest bulletin we have is not from this week.</p>
+      <p class="meta">Bulletin for Termonmaguirc (Carrickmore, Loughmacrory &amp; Creggan). Also in the Armagh Diocese newsletters.</p>
       <a class="download-link-top pdf-force-download" href="termonmaguirc.pdf" download="termonmaguirc.pdf">Download (PDF)</a>
     </header>
     
@@ -1052,124 +1057,166 @@
         <a class="ocr-open-text" href="termonmaguirc-ocr.html" target="_blank" rel="noopener noreferrer">Open text in new tab</a>
       </div>
       <div id="ocr-panel"><header class="ocr-parish-masthead" id="ocr-parish-termonmaguirc-carrickmore-loughmacrory-creggan" data-parish-name="Termonmaguirc (Carrickmore, Loughmacrory &amp; Creggan)"><h2 class="ocr-parish-name">Termonmaguirc (Carrickmore, Loughmacrory &amp; Creggan)</h2></header>
-<p class="page-label">Page 47</p>
+<p class="page-label">Page 50</p>
 <p>Termonmaguirc (Carrickmore, Loughmacrory &amp; Creggan)</p>
-<p><a href="mailto:termonmaguircparish@gmail.com" target="_blank" rel="noopener noreferrer">termonmaguircparish@gmail.com</a></p>
-<p>Mass Times (12 Dec – 20 Dec 2026)</p>
+<h3 class="b-head">Mass Times</h3>
+<p>(19 Dec – 27 Dec 2026)</p>
 <p>Carrickmore</p>
-<p>Sat 12th 6.30pm - Briege Daly, Jim Gallagher</p>
-<p>Sun 13th 11.30am - Francis, Frank, Susan &amp; Mary McKernan &amp; family</p>
-<p>Mon 14th 7.30pm - John Rooney, Susan Hughes</p>
-<p>Tue 15th 9.30am</p>
-<p>Fri 18th 9.30am</p>
-<p>Sat 19th 6.30pm - Peter &amp; Brigid Fox, Francie Hurson, Sean Rafferty, Pat, Veronica &amp; Patrick Grimes, Mary &amp; Joe Quinn, Pat, Dorothy &amp; Mick McGarrity</p>
-<p>Sun 20th 11.30am - Kathleen Haughey, Vera McElroy, Kathleen McNulty</p>
+<p>Sat 19th 6.30pm: Peter &amp; Brigid Fox, Francie Hurson, Sean Rafferty, Pat, Veronica &amp; Patrick Grimes, Mary &amp; Joe Quinn, Pat, Dorothy &amp; Mick McGarrity, Patsy McGurk</p>
+<p>Sun 20th 11.30am: Kathleen Haughey, Vera McElroy, Kathleen McNulty</p>
+<p>Mon 21st 7.30pm: [illegible]</p>
+<p>Tue 22nd 9.30am: Mary Fox</p>
+<p>Thu 24th 6.00pm: George Allison</p>
+<p>Fri 25th 11.30am: [illegible]</p>
+<p>Sat 26th 6.30pm: [illegible]</p>
+<p>Sun 27th 11.30am: Michael Rafferty, Hugh McMahon, Michael &amp; Mary Ann Loughran &amp; Family</p>
 <p>Loughmacrory</p>
-<p>Sun 13th 10.00am - Joe &amp; Ann Kelly, Pat &amp; Eileen O’Brien</p>
-<p>Wed 16th 10.00am</p>
-<p>Thu 17th 10.00am - Patrick, Margaret &amp; Peter &amp; family</p>
-<p>Sun 20th 10.00am - Kevin McAleer, Pat Kelly</p>
+<p>Sun 20th 10.00am: Kevin McAleer, Pat Kelly, Mona Kelly</p>
+<p>Wed 23rd 7.30pm: John &amp; Bernie Coyle</p>
+<p>Thu 24th 7.30pm: [illegible]</p>
+<p>Fri 25th 10.00am: [illegible]</p>
+<p>Sun 27th 10.00am: Vincent Conway</p>
 <p>Creggan</p>
-<p>Sun 13th 9.00am - James McKernan (1st Av)</p>
-<p>Sun 20th 9.00am - Tina Haughey</p>
-<h3 class="b-head">Parish Notices</h3>
-<p>Exposition Monday in St Colmcille’s &amp; Wednesday in St Mary’s (6pm – 7.15pm)</p>
-<p>Safeguarding Reps. Margaret McCann 07787 561561 &amp; Mary Daly <a href="tel:+442880761778" style="color:#1d4ed8;font-weight:600;">02880761778</a></p>
-<p>Confessions in preparation for Christmas St Colmcille’s Church, Carrickmore on</p>
-<p>Mon 21st &amp; St Mary’s Church, Loughmacrory on</p>
+<p>Sun 20th 9.00am: Tina Haughey</p>
+<p>Thu 24th 9.00pm: [illegible]</p>
+<p>Sun 27th 9.00am: [illegible]</p>
+<p>Exposition: Monday in St Colmcille&#x27;s &amp; Wednesday in St Mary&#x27;s (6pm – 7.15pm)</p>
+<p>Safeguarding Reps: Margaret McCann 07787 561561 &amp; Mary Daly <a href="tel:+442880761778" style="color:#1d4ed8;font-weight:600;">02880761778</a></p>
+<p>Confessions in preparation for Christmas: St Colmcille&#x27;s Church, Carrickmore on</p>
+<p>Mon 21st &amp; St Mary&#x27;s Church, Loughmacrory on</p>
 <p>Wednesday 23rd from 6pm – 7.15pm.</p>
-<p>Lately Deceased Tommy McCrory &amp; Hugh - May they rest in peace.</p>
-<p>Readers for Masses on 19th &amp; 20th Dec: 6.30pm Vigil Angela Coney, 9am Cailin Joe McDonald, 10am Anne Mullan, 11.30am Peter Hughes.</p>
+<p>Lately Deceased: May they rest in peace.</p>
+<p>Readers for Masses on 26th &amp; 27th Dec: 6.30pm Vigil Peter Conway, 9am Mary Cumiskey, 10am Aaron McElhone, 11.30am Joanne Gluck.</p>
 <p>If you are unavailable, please ask someone from your rota to replace you.</p>
 <p>All Baptisms booked through Parish Office.</p>
-<p>Baptisms in St Colmcille’s on 1st &amp; 3rd Saturdays of each month &amp; in St Mary’s on 2nd &amp; 4th Saturdays of each month 5pm. Baptisms in St Oliver Plunkett’s on any Saturday 4pm.</p>
-<p>Annual Novena to The Miraculous Medal continues in St Colmcille’s every Monday night until</p>
-<p>Mon 21st Dec.</p>
+<p>Baptisms in St Colmcille&#x27;s on 1st &amp; 3rd Saturdays of each month &amp; in St Mary&#x27;s on 2nd &amp; 4th Saturdays of each month 5pm. Baptisms in St Oliver Plunkett&#x27;s on any Saturday 4pm. Welcome into our parish community Thora O&#x27;Brien, Colton J Potter McCauley &amp; Lily Margaret Dillon who were baptised recently.</p>
+<p>Congratulations to Ellie Murphy &amp; Conor Quinn who celebrated their marriage recently in St Mary&#x27;s Church &amp; we wish them every blessing for the future.</p>
+<p>Annual Novena to The Miraculous Medal concludes in St Colmcille&#x27;s on Monday evening.</p>
+<p>Well done to all who have completed the Novena over the nine evenings &amp; may all be rewarded for their efforts.</p>
 <p>Parish Mass Cards/Bouquets available from Parish Office &amp; Church Sacristies (Price £4 – proceeds to The Missions).</p>
-<p>Special Christmas Mass Bouquets are also available.</p>
 <p>Support your parish: Anyone who wishes to set up a Direct Mandate/Standing Order can contact Parish Office.</p>
 <p>The monthly Special Collection to help support the Parish Development Fund will be taken up after Communion at all Masses this weekend.</p>
 <p>GIFT AID means that for every £1 given through the Parish Envelope, our parish can claim an additional 25 pence from the Inland Revenue, as long as you pay Income Tax &amp; sign a declaration form.</p>
 <p>Gift Aid Forms from Parish Office.</p>
-<p>Parish Pastoral Council Meeting on Mon 14th in Par House from 8.30pm – 9.30pm.</p>
 <p>Priesthood in the Archdiocese of Armagh – Could God be calling me to live my life as a Priest?</p>
 <p>For further details contact the Diocesan Vocations Director, Fr Barry at <a href="tel:+442837522802" style="color:#1d4ed8;font-weight:600;">028 37522802</a> .</p>
-<p>Trocaire Gifts of Change will be on sale after all Masses on the weekend of</p>
-<p>Sat 19/Sun 20 Dec. Gifts are also available online at <a href="https://www.trocaire.org/gifts" target="_blank" rel="noopener noreferrer">www.trocaire.org/gifts</a></p>
+<p>Trocaire Gifts of Change will be on sale after all Masses this weekend. Gifts are also available online at <a href="https://www.trocaire.org/gifts" target="_blank" rel="noopener noreferrer">www.trocaire.org/gifts</a></p>
 <p>Next St Padre Pio Masses on</p>
 <p>Mon 4 Jan,</p>
 <p>Mon 8 Feb &amp;</p>
-<p>Mon 1 March in St Colmcille’s Church, Carrickmore 7.30pm. Blessing with Special Relic. “I only want to be a poor Friar who prays.” (St Pio)</p>
+<p>Mon 1 March in St Colmcille&#x27;s Church, Carrickmore 7.30pm. Blessing with Special Relic. “I only want to be a poor Friar who prays.” (St Pio)</p>
 <p>Catholic Lay Formation Experience for young adults aged between 20 &amp; 30, to spend a year in The Pontifical Irish College, Rome, to grow in faith, live in community &amp; study in The Eternal City.</p>
 <p>Contact The Irish College - <a href="https://www.irishcollege.org" target="_blank" rel="noopener noreferrer">www.irishcollege.org</a></p>
-<p>Advent Programme Called “Come Lord Jesus” continues this Wednesday evening in the Prayer Room in St Mary’s Church, Loughmacrory 8.15pm. Come along &amp; bring a friend as we journey together through this special season of preparation for Christ’s coming among us.</p>
-<p>Week Three – “Witness to the Light” – A Joy Worth Sharing!</p>
-<p>Loughmacrory Christmas Craft Fayre in Community Centre on Sun 13th from 1pm – 5pm.</p>
-<p>Anam Cara monthly meeting for bereaved parents in Armagh City Hotel on Wed 16th 7.30pm</p>
-<p>Please join for “Carols by Candlelight” in St Oliver Plunkett’s Church, Creggan:</p>
+<p>Advent Programme “Come Lord Jesus” concludes on Wednesday evening in the Prayer Room in St Mary&#x27;s Church, Loughmacrory 8pm. Thanks to all who have joined over the last three weeks.</p>
+<p>All are welcome to join for our last gathering, as we continue to prepare for Christ&#x27;s coming among us.</p>
+<p>Week Four – “Let it be done” – Making a Home for Christ!</p>
+<p>Please join for “Carols by Candlelight” in St Oliver Plunkett&#x27;s Church, Creggan:</p>
 <p>Sun 20th Dec 5pm.</p>
+<p>Reach Food Bank, Omagh: Thanks to all who have donated food items &amp; all who have helped support again the Food Bank this Christmas.</p>
 <hr>
-<p class="page-label">Page 48</p>
-<p>Fr Peter McAnenly <a href="tel:+442880761207" style="color:#1d4ed8;font-weight:600;">02880761207</a></p>
-<p>Fr Moore <a href="tel:+442887757867" style="color:#1d4ed8;font-weight:600;">02887757867</a></p>
-<p>Fr Slater <a href="tel:+442887761327" style="color:#1d4ed8;font-weight:600;">02887761327</a></p>
-<p>&quot;Life has two options - Stay stuck in what hurts or move towards what heals. You can&#x27;t change what happened, but you can choose what happens next.&quot;</p>
-<p>&quot;Your diet is not only what you eat. It&#x27;s what you watch, what you listen to, what you read, the people you hang around. be mindful of the things you put into your body emotionally, spiritually &amp; physically.&quot;</p>
-<p>Patrician:</p>
-<p>Mon 14 6.30pm Strength &amp; Conditioning, 7.30pm Stretch &amp; Release</p>
-<p>Tue 15 12:30pm Chair Exercises, 7:00pm Crochet, 7.00pm Cooking Class</p>
-<p>Wed 16 6.10am Early Bird Bootcamp, 9.30am Patrician Tots, 5.45pm Irish Dancing, 7.00pm Cooking Class</p>
-<p>Thurs 17 7.00pm Cooking Class</p>
-<p>Fri 18 6.10am Early Bird Fitness, Dance on</p>
-<p>Sat 19 Dec (Magic Moments)</p>
-<p>Creggan Community Association: Christmas Bingo on</p>
-<p>Sun 13th 8pm (Jackpot £1000), Irish dancing classes every Tuesday, beginners 6pm &amp; advanced 7:30pm. Jujitsu every Saturday 4pm. Age 5+, new beginners welcome to all classes.</p>
-<p>Loughmacrory 50+ Community Group: Thurs 17th 1pm Christmas Lunch An Creagan. All welcome.</p>
-<p>Classes with your local Comhaltas:</p>
-<p>Contact <a href="tel:+3537825557221" style="color:#1d4ed8;font-weight:600;">07825557221</a> or <a href="tel:+3537786828357" style="color:#1d4ed8;font-weight:600;">07786828357</a> or see Facebook page. Carrickmore Sew/Knit/Crochet Class on Tuesdays 10.30am in Carrickmore Youth Centre.</p>
-<p>Advent Dates for the Diary:</p>
-<p>Tues 15 Dec - St Colmcille&#x27;s PS Carol Service,</p>
-<p>Wed 16 Dec - Dean Maguirc College Carol Service,</p>
-<p>Thurs 17 Dec - St Mary&#x27;s PS Christmas Tableau (All at 7pm) PRAYER: God our Father, we ask you to bless us as we gather today.</p>
-<p>Renew us by the coming feast of the birth of your Son.</p>
-<p>Give to us true faith &amp; love to celebrate the great mystery of God made man.</p>
-<p>We ask this through Christ our Lord, Amen.</p>
-<p>A special word of thanks to all who have been involved in bringing such festive cheer to Carrickmore this Christmas, with the lovely street lights &amp; decorations.</p>
-<p>A special word of thanks to all who were involved in planning the very special afternoon in the village last Sunday.</p>
-<p>Apostolic Workers Collection which was taken up a few weeks ago amounted to £2191. Thanks to all who helped support our ongoing work for the Missions!</p>
-<p>Pope Leo&#x27;s Intention for December: For single parent families - Let us pray for families experiencing the absence of a mother or father, that they may find support &amp; accompaniment in the Church &amp; help &amp; strength in their faith during difficult times.</p>
-<p>Mon 14th: Feast of St John of the Cross (1542 - 1591) He was a Carmelite who, despite opposition &amp; imprisonment, worked for spreading the reform of the Carmelites.</p>
-<p>He was a man of prayer, an outstanding poet &amp; a spiritual writer who was declared Doctor of the Church.</p>
-<p>Catholic Marriage Encounter Weekend in Knock (9 - 11 April 2027). See <a href="https://www.marriageencounter.ie" target="_blank" rel="noopener noreferrer">www.marriageencounter.ie</a></p>
-<p>Children&#x27;s Liturgy is taking place on the Sundays of Advent.</p>
-<p>All P3-P7 Pupils in St Colmcille&#x27;s PS join the 11.30am Mass in St Colmcille&#x27;s Church &amp; all P3-P7 Pupils in St Teresa&#x27;s PS join the 10am Mass in St Mary&#x27;s Church on the Sundays.</p>
-<p>Reach Food Bank, Omagh: Our parish is offering support again to the Food Bank this Christmas.</p>
-<p>Anyone who wishes to donate a couple of food items (tinned or dried food) can do so by leaving them in any of the boxes in the Churches in our parish.</p>
-<p>The boxes will be in the Churches until</p>
-<p>Monday 14th Dec &amp; all items will help support those in need this Christmas.</p>
-<p>Bambinelli Sunday: All are invited to bring their Baby Jesus figures from their homes to Mass this weekend (Sat 12/Sun 13 Dec) to be blessed.</p>
-<p>The Infant Jesus figurine is only placed in the family crib on his birthday, Christmas Day.</p>
-<p>A lovely way to remind us that Jesus is &amp; should always be at the centre of our lives.</p>
-<p>Blessing of Crib: Heavenly Father, as we wonder &amp; hesitate to believe, like the shepherds of Bethlehem, fill our hearts with joy, as we recognise in this helpless babe the revelation of your love, a new radiant vision of your glory.</p>
-<p>Fill us with wonder at the nearness of God in Mary&#x27;s newborn child, may we now offer him our praise, worship &amp; thanks &amp; give him the love &amp; loyalty of our hearts, AMEN.</p>
-<p>Blessing of Christmas Tree: Bless this tree, this sign of life &amp; freshness &amp; perseverance in creation.</p>
-<p>It&#x27;s a reminder that you are born anew in us each day.</p>
-<p>Bless our family &amp; friends as we celebrate this joyful season.</p>
-<p>Keep us safe in our travels, kind in our conversations &amp; gracious in our giving &amp; receiving.</p>
-<p>Through Christ our Lord, AMEN.</p>
-<p>An Advent Prayer: Lord, when I am prideful, grant me humility.</p>
-<p>When I am blind, grant me sight. When I am troubled, grant me peace, when I am afraid, help me to be brave.</p>
-<p>All this so that my expectant heart can give birth to joy when you arrive, AMEN.</p>
-<p>Christmas Masses:</p>
-<p>Thurs 24th Dec - St Colmcille&#x27;s 6pm, St Mary&#x27;s 7.30pm, St Oliver Plunkett&#x27;s 9pm.</p>
-<p>Fri 25th Dec - St Mary&#x27;s 10am, St Colmcille&#x27;s 11.30am</p></div>
+<p class="page-label">Page 51</p>
+<p>“Don&#x27;t make life a waiting room for better days. Find</p>
+<p>something beautiful in the day you&#x27;re living now.”</p>
+<p>“May every sunrise bring you hope, may every sunset</p>
+<p>bring you peace.”</p>
+<p>Patrician: Mon 21 6.30pm Strength &amp; Conditioning, Wed 23</p>
+<p>6.10am Early Bird Bootcamp, Thurs 24 6.10am Fitness</p>
+<p>Bootcamp, Social Dance on Sat 16 Jan — Country Sensations</p>
+<p>Creggan Community Association: Christmas Bingo on Sun</p>
+<p>20% 8pm (Jackpot £1000), Irish dancing classes every</p>
+<p>Tuesday, beginners 6pm &amp; advanced 7:30pm. Jujitsu every</p>
+<p>Saturday 4pm. Age 5+, new beginners welcome to all classes.</p>
+<p>Pilgrimage to San Giovanni &amp; Sorrento (2-9 Sept 2027)</p>
+<p>Four nights in San Giovanni &amp; three nights in Sorrento, taking</p>
+<p>in The Shrines of St Padre Pio, St Michael the Archangel &amp; St</p>
+<p>Alphonsus Ligouri &amp; also the beautiful Amalfi Course. More</p>
+<p>info &amp; booking at Marian Pilgrimages</p>
+<h4 class="b-sub">Email</h4>
+<p><a href="mailto:info@marian.ie" target="_blank" rel="noopener noreferrer">info@marian.ie</a></p>
+<p>Classes with your local Comhaltas: Contact <a href="tel:+3537825557221" style="color:#1d4ed8;font-weight:600;">07825557221</a></p>
+<p>or <a href="tel:+3537786828357" style="color:#1d4ed8;font-weight:600;">07786828357</a> or see Facebook page. Carrickmore</p>
+<p>Sew/Knit/Crochet Class on Tuesdays 10.30am in</p>
+<p>Carrickmore Youth Centre.</p>
+<p>New Years Day — Friday 1 January is the Feast of Mary, the</p>
+<p>mother of God &amp; World Day of Peace. There will be one Parish</p>
+<p>Mass on the day in St Colmcille’s Church 10am. What</p>
+<p>better way to begin the New Year, than by gathering as a</p>
+<p>Parish Family, to ask God’s blessing on all of us &amp; our</p>
+<p>families &amp; our parish in 2027.</p>
+<p>PRAYER: God our Father, we ask you to bless us as we gather</p>
+<p>today. Renew us by the coming feast of the birth of your Son.</p>
+<p>Give to us true faith &amp; love to celebrate the great mystery of</p>
+<p>God made man. We ask this through Christ our Lord, Amen.</p>
+<p>Catholic Marriage Encounter Weekend in Knock (9 - 11</p>
+<p>April 2027). See <a href="https://www.marriageencounter.ie" target="_blank" rel="noopener noreferrer">www.marriageencounter.ie</a></p>
+<p>Children’s Liturgy concludes this Sunday. All P3-P7 Pupils in</p>
+<p>St Colmcille’s PS join the 11.30am Mass in St Colmcille’s &amp;</p>
+<p>all P3-P7 Pupils in St Teresa’s PS join the 10am Mass in St</p>
+<p>Mary’s Church. Thanks to all who have helped lead the</p>
+<p>Children’s Liturgy on the four Sundays of Advent.</p>
+<p>Blessing of Crib: Heavenly Father, as we wonder &amp; hesitate</p>
+<p>to believe, like the shepherds of Bethlehem, fill our hearts</p>
+<p>with joy, as we recognise in this helpless babe the revelation</p>
+<p>of your love, a new radiant vision of your glory. Fill us with</p>
+<p>wonder at the nearness of God in Mary’s newborn child, may</p>
+<p>we now offer him our praise, worship &amp; thanks &amp; give him</p>
+<p>the love &amp; loyalty of our hearts, AMEN.</p>
+<p>Feast of the Holy Family — Sunday 27th December.</p>
+<p>Perhaps we could come to Mass as a family next weekend, to</p>
+<p>thank God for the gift/blessing of family &amp; to pray God&#x27;s</p>
+<p>blessing on our homes &amp; families in the year to come. We</p>
+<p>might visit the crib as a family during the Christmas season</p>
+<p>&amp; take a piece of straw from it &amp; place it in our homes. We</p>
+<p>might like to place the straw in our wallet or purse &amp; carry it</p>
+<p>with us during the coming year. Perhaps we might even give</p>
+<p>a piece to someone who is sick or housebound, reminding all</p>
+<p>that we&#x27;re all part of the family of faith. Prayer: God our</p>
+<p>Father, we want to live as Jesus, Mary &amp; Joseph, in peace with</p>
+<p>you &amp; with one another. Give us the courage &amp; strength to</p>
+<p>live each day &amp; to face the troubles &amp; challenges of life,</p>
+<p>Amen.</p>
+<p>The Christmas Poinsetta is associated with Christmas. The</p>
+<p>shape of the flower &amp; its leaves symbolise the star of</p>
+<p>Bethlehem which led the wise men to Jesus. The red coloured</p>
+<p>leaves symbolise the blood of Christ &amp; the white leaves</p>
+<p>represent his purity.</p>
+<p>Bless us O Lord this Christmas — O Jesus our Saviour,</p>
+<p>thank you for living among us &amp; for showing us the way to</p>
+<p>God. Thank you for being born at Christmas. Your presence</p>
+<p>among us is our greatest gift. Thank you also for all the</p>
+<p>virtues you give us, as we try to follow you. Help us to grow</p>
+<p>in faith, hope, charity, peace, thanksgiving, joy, patience,</p>
+<p>contentment, kindness, generosity, moderation, listening,</p>
+<p>honesty, gentleness, silence, self-control, forgiveness,</p>
+<p>obedience, respect, humility, faithfulness, compassion,</p>
+<p>cheerfulness, enthusiasm &amp; for all the gifts &amp; talents you have</p>
+<p>so generously given our family. Thank you especially for one</p>
+<p>another &amp; bless &amp; watch over our family this Christmas &amp;</p>
+<p>always, AMEN</p>
+<p>Prayer for loved ones away from home this Christmas —</p>
+<p>Loving God, we pray for those whom we love, but who are</p>
+<p>absent from us this Christmas time. Keep them safe from all</p>
+<p>harm, evil &amp; danger. Bless them with peace, laughter,</p>
+<p>wisdom, love &amp; joy. Grant that we may be reunited in the</p>
+<p>fullness of love. We pray through Christ our Lord, AMEN</p>
+<p>Prayer for the family as they gather on Christmas Day —</p>
+<p>Loving God, as we gather on this Christmas Day, we give</p>
+<p>thanks that Jesus came into our world, bringing us gifts of</p>
+<p>peace &amp; joy. Bless us as we sit together at table for our</p>
+<p>Christmas meal. Bless the food we share &amp; help us to</p>
+<p>remember those who are hungry. Be with our neighbours &amp;</p>
+<p>friends, those who are lonely, those who are sick or away</p>
+<p>from home at this time of year. We pray that all our departed</p>
+<p>loved ones, may sit now at your table in heaven. May the joy</p>
+<p>of this feast give us strength &amp; light, now &amp; in the days to</p>
+<p>come. We pray through Christ our Lord, AMEN.</p></div>
       <div class="note-box">Note: The text version is made automatically from the PDF and may contain errors, so please check the original PDF.</div>
     </div>
 
     <section class="parish-section">
       <h2 class="section-heading">Other ARMAGH Parishes</h2>
       <input id="parish-filter" class="parish-filter" type="search" placeholder="Filter parishes..." aria-label="Filter parishes" />
-      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="ardee &amp; collon"><a class="parish-link" href="ardeeandcollon.html" target="_blank" rel="noopener noreferrer">Ardee &amp; Collon</a></li><li class="parish-item" data-name="beragh"><a class="parish-link" href="beragh.html" target="_blank" rel="noopener noreferrer">Beragh</a></li><li class="parish-item" data-name="carlingford &amp; omeath"><a class="parish-link" href="carlingfordandomeath.html" target="_blank" rel="noopener noreferrer">Carlingford &amp; Omeath</a></li><li class="parish-item" data-name="clogherhead"><a class="parish-link" href="clogherhead.html" target="_blank" rel="noopener noreferrer">Clogherhead</a></li><li class="parish-item" data-name="coalisland (ballyclog &amp; donaghenry)"><a class="parish-link" href="coalisland.html" target="_blank" rel="noopener noreferrer">Coalisland (Ballyclog &amp; Donaghenry)</a></li><li class="parish-item" data-name="cookstown (desertcreight &amp; derryloran)"><a class="parish-link" href="cookstown.html" target="_blank" rel="noopener noreferrer">Cookstown (Desertcreight &amp; Derryloran)</a></li><li class="parish-item" data-name="cooley"><a class="parish-link" href="cooley.html" target="_blank" rel="noopener noreferrer">Cooley</a></li><li class="parish-item" data-name="crossmaglen (creggan upper)"><a class="parish-link" href="crossmaglen.html" target="_blank" rel="noopener noreferrer">Crossmaglen (Creggan Upper)</a></li><li class="parish-item" data-name="darver &amp; dromiskin"><a class="parish-link" href="darveranddromiskin.html" target="_blank" rel="noopener noreferrer">Darver &amp; Dromiskin</a></li><li class="parish-item" data-name="drogheda, st peter&#x27;s"><a class="parish-link" href="saintpetersdrogheda.html" target="_blank" rel="noopener noreferrer">Drogheda, St Peter&#x27;s</a></li><li class="parish-item" data-name="dundalk, st. joseph&#x27;s"><a class="parish-link" href="dundalkstjosephs.html" target="_blank" rel="noopener noreferrer">Dundalk, St. Joseph&#x27;s</a></li><li class="parish-item" data-name="dungannon (drumglass, killyman &amp; tullyniskin)"><a class="parish-link" href="dungannon.html" target="_blank" rel="noopener noreferrer">Dungannon (Drumglass, Killyman &amp; Tullyniskin)</a></li><li class="parish-item" data-name="dunleer"><a class="parish-link" href="dunleer.html" target="_blank" rel="noopener noreferrer">Dunleer</a></li><li class="parish-item" data-name="faughart"><a class="parish-link" href="faughart.html" target="_blank" rel="noopener noreferrer">Faughart</a></li><li class="parish-item" data-name="haggardstown &amp; blackrock"><a class="parish-link" href="haggardstownandblackrock.html" target="_blank" rel="noopener noreferrer">Haggardstown &amp; Blackrock</a></li><li class="parish-item" data-name="kildress"><a class="parish-link" href="kildress.html" target="_blank" rel="noopener noreferrer">Kildress</a></li><li class="parish-item" data-name="killeeshil"><a class="parish-link" href="killeeshil.html" target="_blank" rel="noopener noreferrer">Killeeshil</a></li><li class="parish-item" data-name="magherafelt"><a class="parish-link" href="magherafelt.html" target="_blank" rel="noopener noreferrer">Magherafelt</a></li><li class="parish-item" data-name="middle killeavy (newry)"><a class="parish-link" href="middlekilleavy.html" target="_blank" rel="noopener noreferrer">Middle Killeavy (Newry)</a></li><li class="parish-item" data-name="monasterboice (tenure)"><a class="parish-link" href="monasterboice.html" target="_blank" rel="noopener noreferrer">Monasterboice (Tenure)</a></li><li class="parish-item" data-name="termonfechin"><a class="parish-link" href="termonfechin.html" target="_blank" rel="noopener noreferrer">Termonfechin</a></li></ul>
+      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="beragh"><a class="parish-link" href="beragh.html" target="_blank" rel="noopener noreferrer">Beragh</a></li><li class="parish-item" data-name="carlingford &amp; omeath"><a class="parish-link" href="carlingfordandomeath.html" target="_blank" rel="noopener noreferrer">Carlingford &amp; Omeath</a></li><li class="parish-item" data-name="clogherhead"><a class="parish-link" href="clogherhead.html" target="_blank" rel="noopener noreferrer">Clogherhead</a></li><li class="parish-item" data-name="coalisland (ballyclog &amp; donaghenry)"><a class="parish-link" href="coalisland.html" target="_blank" rel="noopener noreferrer">Coalisland (Ballyclog &amp; Donaghenry)</a></li><li class="parish-item" data-name="cookstown (desertcreight &amp; derryloran)"><a class="parish-link" href="cookstown.html" target="_blank" rel="noopener noreferrer">Cookstown (Desertcreight &amp; Derryloran)</a></li><li class="parish-item" data-name="cooley"><a class="parish-link" href="cooley.html" target="_blank" rel="noopener noreferrer">Cooley</a></li><li class="parish-item" data-name="crossmaglen (creggan upper)"><a class="parish-link" href="crossmaglen.html" target="_blank" rel="noopener noreferrer">Crossmaglen (Creggan Upper)</a></li><li class="parish-item" data-name="cullyhanna (creggan lower)"><a class="parish-link" href="cullyhanna.html" target="_blank" rel="noopener noreferrer">Cullyhanna (Creggan Lower)</a></li><li class="parish-item" data-name="darver &amp; dromiskin"><a class="parish-link" href="darveranddromiskin.html" target="_blank" rel="noopener noreferrer">Darver &amp; Dromiskin</a></li><li class="parish-item" data-name="drogheda, st peter&#x27;s"><a class="parish-link" href="saintpetersdrogheda.html" target="_blank" rel="noopener noreferrer">Drogheda, St Peter&#x27;s</a></li><li class="parish-item" data-name="dundalk, st. joseph&#x27;s"><a class="parish-link" href="dundalkstjosephs.html" target="_blank" rel="noopener noreferrer">Dundalk, St. Joseph&#x27;s</a></li><li class="parish-item" data-name="dungannon (drumglass, killyman &amp; tullyniskin)"><a class="parish-link" href="dungannon.html" target="_blank" rel="noopener noreferrer">Dungannon (Drumglass, Killyman &amp; Tullyniskin)</a></li><li class="parish-item" data-name="dunleer"><a class="parish-link" href="dunleer.html" target="_blank" rel="noopener noreferrer">Dunleer</a></li><li class="parish-item" data-name="faughart"><a class="parish-link" href="faughart.html" target="_blank" rel="noopener noreferrer">Faughart</a></li><li class="parish-item" data-name="haggardstown &amp; blackrock"><a class="parish-link" href="haggardstownandblackrock.html" target="_blank" rel="noopener noreferrer">Haggardstown &amp; Blackrock</a></li><li class="parish-item" data-name="kildress"><a class="parish-link" href="kildress.html" target="_blank" rel="noopener noreferrer">Kildress</a></li><li class="parish-item" data-name="magherafelt"><a class="parish-link" href="magherafelt.html" target="_blank" rel="noopener noreferrer">Magherafelt</a></li><li class="parish-item" data-name="middle killeavy (newry)"><a class="parish-link" href="middlekilleavy.html" target="_blank" rel="noopener noreferrer">Middle Killeavy (Newry)</a></li><li class="parish-item" data-name="monasterboice (tenure)"><a class="parish-link" href="monasterboice.html" target="_blank" rel="noopener noreferrer">Monasterboice (Tenure)</a></li><li class="parish-item" data-name="newbridge (ardtrea north)"><a class="parish-link" href="newbridge.html" target="_blank" rel="noopener noreferrer">Newbridge (Ardtrea North)</a></li><li class="parish-item" data-name="termonfechin"><a class="parish-link" href="termonfechin.html" target="_blank" rel="noopener noreferrer">Termonfechin</a></li></ul>
     </section>
   </div>
   <footer class="pp-footer"><div class="footer-inner"><span>© 2026 Parish Press</span><a class="pp-credits-link" href="/credits/">Photo credits</a></div></footer>

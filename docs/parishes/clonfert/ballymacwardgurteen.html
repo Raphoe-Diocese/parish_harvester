@@ -29,7 +29,7 @@
     }
     .diocese-label {
       margin: 0 0 8px;
-      color: #14524f;
+      color: #166678;
       font-size: 0.8rem;
       letter-spacing: 0.14em;
       text-transform: uppercase;
@@ -37,7 +37,7 @@
     }
     h1 {
       margin: 0 0 8px;
-      color: #14524f;
+      color: #166678;
       font-family: Georgia, "Times New Roman", serif;
       font-size: clamp(1.55rem, 3.2vw, 2.15rem);
       font-weight: 700;
@@ -59,7 +59,7 @@
       position: relative;
       overflow: hidden;
       border: 0;
-      background-color: #14524f;
+      background-color: #166678;
       background-size: cover;
       background-repeat: no-repeat;
       padding: clamp(70px, 14vw, 150px) 20px 22px;
@@ -78,7 +78,7 @@
     .header.has-hero .stale-note { color: #ffd89a; }
     .header.has-hero .download-link-top {
       background: #fff;
-      color: #14524f;
+      color: #166678;
       padding: 8px 18px;
       border-radius: 4px;
     }
@@ -151,7 +151,7 @@
       flex: 0 0 auto;
       margin-left: 8px;
       padding: 8px 14px;
-      background: #14524f;
+      background: #166678;
       color: #fff;
       font-weight: 700;
       font-size: 0.95rem;
@@ -160,7 +160,7 @@
       border-radius: 6px;
       white-space: nowrap;
     }
-    .ocr-open-text:hover { background: #0e3b39; color: #fff; }
+    .ocr-open-text:hover { background: #11525f; color: #fff; }
     .pdf-wait-note {
       display: none;
       margin: 0 0 10px;
@@ -223,13 +223,19 @@
       justify-content: flex-start;
       gap: 8px;
       padding: 8px 10px;
-      background: #14524f;
+      background: #166678;
       color: #fff;
       flex: 0 0 auto;
     }
-    .pdf-inpage-backup { display: flex; gap: 8px; flex-wrap: wrap; }
-    .pdf-inpage-backup a { color: #fff; font-weight: 700; font-size: 0.85rem; }
-    .pdf-inpage-status { padding: 10px 12px; background: #1f3d3c; color: #d8f0ee; font-size: 0.9rem; }
+    /* Open PDF (left) / Download (right) buttons; same rules as the
+       pp-pdf-toolbar-style block that pdf-inpage-viewer.js injects. */
+    .pdf-inpage-toolbar .pdf-inpage-backup{display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:8px;width:100%}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-width:44px;min-height:44px;padding:8px 18px;background:#166678;color:#fff;border:2px solid #fff;border-radius:8px;font-weight:700;font-size:1rem;line-height:1.2;text-decoration:none;white-space:nowrap;cursor:pointer}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab:hover,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download:hover{background:#fff;color:#166678}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab:focus-visible,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download:focus-visible{outline:3px solid #ffd89a;outline-offset:2px}
+    .pdf-inpage-status { padding: 10px 12px; background: #166678; color: #fff; font-size: 0.9rem; }
+    html body .pdf-inpage-viewer .pdf-inpage-status{background:#166678;color:#fff;border-top:1px solid rgba(255,255,255,.2)}
+    html body .pdf-inpage-viewer .pdf-inpage-status.is-error{background:#ffd89a;color:#3b1f00;border-top-color:#8a5a00}
     .pdf-inpage-pages {
       box-sizing: border-box;
       flex: 0 0 auto;
@@ -374,6 +380,12 @@
       .az-expand { display: none; }
     }
 
+    html body .pdf-frame-wrap,html body .pdf-standalone-shell,html body .pdf-frame-wrap.is-native-pdf,html body .pdf-standalone-shell.is-native-pdf,html body.is-native-pdf .pdf-standalone-shell,html body .pdf-inpage-viewer,html body .pdf-mobile-fallback,html body #panel-pdf.az-expanded .pdf-inpage-viewer{height:auto!important;min-height:0!important;max-height:none!important}
+    html body .pdf-inpage-pages,html body #panel-pdf.az-expanded .pdf-inpage-pages{height:auto!important;min-height:450px!important;max-height:none!important;aspect-ratio:210/305}
+    html body #ocr-panel,html body #panel-ocr.az-expanded #ocr-panel{height:auto!important;min-height:450px!important;max-height:none!important;aspect-ratio:210/297}
+    html body .az-expand{display:none!important}
+    
+
 
     /* Search comes first in the OCR block and reads like the JUMP TO bar, so
        a reader cannot scroll past it looking for "where is the search". */
@@ -393,7 +405,7 @@
       font-weight: 700;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: #14524f;
+      color: #166678;
     }
     .search-input {
       flex: 1 1 auto;
@@ -488,7 +500,7 @@
       transform: none;
     }
     .scroll-top-btn:focus-visible {
-      outline: 3px solid #14524f;
+      outline: 3px solid #166678;
       outline-offset: 2px;
     }
     @media (prefers-reduced-motion: reduce) {
@@ -512,7 +524,7 @@
       font-weight: 700;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: #14524f;
+      color: #166678;
     }
     .az-letter {
       min-width: 30px;
@@ -559,11 +571,11 @@
       color: #5a6a68;
       font-style: italic;
     }
-    .diocese-intro .intro-count { font-weight: 600; color: #14524f; }
+    .diocese-intro .intro-count { font-weight: 600; color: #166678; }
     .diocese-intro h3 {
       margin: 14px 0 8px;
       font-size: 0.92rem;
-      color: #14524f;
+      color: #166678;
     }
     .diocese-intro .intro-stale-note { color: #5a6a68; font-size: 0.9rem; }
     .diocese-intro .intro-names {
@@ -605,7 +617,7 @@
       font-weight: 700;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: #14524f;
+      color: #166678;
     }
     .ocr-zoom-bar button {
       min-width: 34px; height: 30px; border: 1px solid #cfdedd; border-radius: 4px;
@@ -613,7 +625,7 @@
     }
     .ocr-zoom-bar button:hover { background: #1a6b6b; border-color: #1a6b6b; color: #fff; }
     .ocr-zoom-pct {
-      min-width: 3.2rem; text-align: center; font-weight: 700; font-size: 0.9rem; color: #14524f;
+      min-width: 3.2rem; text-align: center; font-weight: 700; font-size: 0.9rem; color: #166678;
     }
     .ocr-zoom-hint { display: none; font-size: 0.75rem; color: #5a6a68; }
     @media (pointer: coarse) { .ocr-zoom-hint { display: inline; margin-left: 6px; } }
@@ -636,7 +648,7 @@
       touch-action: pan-x pan-y pinch-zoom;
     }
     #ocr-panel h1, #ocr-panel h2 {
-      color: #14524f;
+      color: #166678;
       margin: 1.35em 0 0.45em;
       font-weight: 700;
       font-size: 1.22em;
@@ -760,7 +772,7 @@
     #ocr-panel .ocr-parish-masthead {
       margin: 2.1em 0 1.15em;
       padding: 0.85em 0 0.7em;
-      border-top: 3px solid #14524f;
+      border-top: 3px solid #166678;
       border-bottom: 1px solid #c5d0c9;
     }
     #ocr-panel .ocr-parish-masthead:first-child {
@@ -772,7 +784,7 @@
       font-size: 1.45em;
       font-weight: 700;
       letter-spacing: 0.02em;
-      color: #14524f;
+      color: #166678;
       margin: 0 0 0.2em;
       line-height: 1.25;
       border: 0;
@@ -842,7 +854,7 @@
       border: 0;
     }
     .parish-section h2.section-heading {
-      color: #14524f;
+      color: #166678;
       font-size: 1.15rem;
       margin-bottom: 16px;
     }
@@ -892,7 +904,7 @@
     .empty-state { margin: 0 0 12px; color: #6b7280; font-size: 0.95rem; text-align: center; }
 
     
-    footer.pp-footer { margin-top: 40px; background: #114b4b; color: white; padding: 16px 20px; }
+    footer.pp-footer { margin-top: 40px; background: #166678; color: white; padding: 16px 20px; }
     footer.pp-footer .footer-inner { max-width: 960px; margin: 0 auto; display: flex; justify-content: flex-start; align-items: baseline; gap: 18px; flex-wrap: wrap; font-size: 0.88rem; }
     footer.pp-footer .footer-inner a { color: #d8f0ee; font-weight: 600; }
     footer.pp-footer .footer-inner a.pp-credits-link { font-size: 0.7rem; font-weight: 400; color: #9cc3bf; text-decoration: none; }
@@ -982,13 +994,12 @@
   <div class="page">
     
     <header class="header has-hero" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Loughrea_Cathedral.jpg/1280px-Loughrea_Cathedral.jpg');background-position:center;">
-      <a class="back-link" href="../../dioceses/clonfert/index.html" target="_blank" rel="noopener noreferrer">← Back to Clonfert newsletters</a>
+      <a class="back-link" href="../../dioceses/clonfert/index.html">← Back to Clonfert newsletters</a>
       <p class="diocese-label">CLONFERT</p>
       <h1>Ballymacward &amp; Gurteen Parish Bulletin</h1>
-      <p class="stale-note">This is the newsletter from 06/12/2026 — this week&#x27;s isn&#x27;t online yet</p>
       <p class="hero-text">Mass times, notices and parish news from Ballymacward &amp; Gurteen.</p>
       
-      <p class="meta">This is the newsletter from 13/12/2026 — this week&#x27;s isn&#x27;t online yet.</p>
+      <p class="meta">Bulletin for Ballymacward &amp; Gurteen. Also in the Clonfert Diocese newsletters.</p>
       <a class="download-link-top pdf-force-download" href="ballymacwardgurteen.pdf" download="ballymacwardgurteen.pdf">Download (PDF)</a>
     </header>
     
@@ -1049,117 +1060,108 @@
 <p class="page-label">Page 1</p>
 <p>St. Peter and Paul’s Church, Ballymacward. EIRCODE H53 YH60</p>
 <p>To contact Fr. Raymond Sweeney Ph: (Landline) <a href="tel:+353909687614" style="color:#1d4ed8;font-weight:600;">090 9687614</a>. or (M) <a href="tel:+353863868169" style="color:#1d4ed8;font-weight:600;">086 3868169</a></p>
-<p>SATURDAY 5th. VIGIL MASS 7pm. SECOND SUNDAY OF ADVENT.</p>
-<p>Bernadette O’Brien, Killahawn (First Anniv) and the deceased members of the O’Brien</p>
-<p>and Quinn Families.</p>
-<p>Kathleen Hillary, Liscune (3rd. Anniv)</p>
-<p>Eugene Costello, Ballymacward/Mounthazel (3rd. Anniv)</p>
-<p>Tom Healy, Liscune (9th. Anniv)</p>
-<p>Evelyn Gavin, Attyregan (12th. Anniv)</p>
-<p>Thomas Mitchell, Liscune (13th. Anniv)</p>
-<p>Michael, Kathleen and James McGuire, Garrymore (16th., 13th., and 16th. Anniv)</p>
-<p>John, Martin, Delia and Nonie Carr, Lisheen (Anniv)</p>
-<p>SUNDAY 6th. SENIOR CITIZENS CHRISTMAS PARTY, WITH MASS</p>
-<p>3pm. IN BALLYMAC HALL, FOLLOWED BY DINNER &amp;</p>
-<p>DANCING. (Everyone is welcome to the Dancing from 6pm.)</p>
-<p>MONDAY 7th. VIGIL MASS 7pm. IMMACULATE CONCEPTION OF</p>
-<p>THE BLESSED VIRGIN MARY.</p>
-<p>THURSDAY10th. MASS 9am. Richard and Sean Dilleen, Shanballyeeshal (Anniv)</p>
-<p>and the deceased members of the Dilleen Family.</p>
-<p>FRIDAY 11th. MASS 7pm. Kathleen Raftery, Keave (Months Mind)</p>
-<p>SATURDAY 12th. VIGIL MASS 7pm. THIRD SUNDAY OF ADVENT.</p>
-<p>(GAUDETE SUNDAY)</p>
-<p>Joe and Nancy Kelly, Ballymacward (15th. and 14th. Anniv)</p>
-<p>SERVERS FOR DECEMBER: LEAH HILLARY, &amp; EMMA O’DEA.</p>
-<p>READER FOR NOVEMBER: MARY CARR.</p>
-<p>EUCHARISTIC MINISTERS FOR NOV.; MARY &amp; NOEL HYNES</p>
-<p>(5th., 7th., [Eve of Holy &amp; 12th.)</p>
+<p>SATURDAY 19th. VIGIL MASS 7pm. FOURTH SUNDAY OF ADVENT.</p>
+<p>Mary and Bertie Madden, Alloon (10th. and 51st. Anniv) &amp; there Daughter Dympna Power</p>
+<p>THURSDAY 24th. VIGIL MASS 7pm. CHRISTMAS EVE.</p>
+<p>Frederick, Kathleen and John Noonan (Anniv)</p>
+<p>FRIDAY 25th. MORNING MASS 9am. CHRISTMAS DAY.</p>
+<p>Michael, Maudie and Thomas McDonagh, Greenhills. (Anniv)</p>
+<p>SATURDAY 26th. VIGIL MASS 7pm. FEAST OF THE HOLY FAMILY.</p>
+<p>Kathleen Cooke, Leixlip, and the deceased members of the Cooke and Keating families.</p>
+<p>J.P. and Margaret Kelly, Clongowna (Anniv).</p>
+<p>Please Pray for Mrs. Marie Killoran, Tempelogue, Mother of Greg Killoran, and</p>
+<p>Mother in law of Catherine Killoran, Woodlawn, also Joe Sheridan, England, Brother of</p>
+<p>Celsus, Wo9odlawn, who died during the week.</p>
+<p>NOTE: NEW YEAR (2027) WEEKEND MASS TIMES &amp; LOCATIONS:</p>
+<p>STARTING ON SATURDAY 2nd. JANUARY EVENING MASS WILL BE IN</p>
+<p>GURTEEN 7pm., and SUNDAY MORNING MASS WILL BE IN</p>
+<p>BALLYMACWARD 11am., STARTING ON SUNDAY 3rd. JANUARY.</p>
+<p>(THIS ARRANGEMENT IS FOR THE YEAR 2027 and will alternate annually)</p>
+<p>PLEASE NOTE THE CHANGE IN TIME OF THE SUNDAY MASS, THIS IS IN</p>
+<p>ORDER THAT WE COMPLY WITH THE NOTICE BELOW FROM BISHOP</p>
+<p>MICHAEL, AND SO AS NOT TO HAVE FUNERAL MASSES TOO EARLY.</p>
+<p>NOTICE FROM BISHOP MICHAEL RE: PLANNING SUNDAY FUNERALS</p>
+<p>Given a reduction in the number of available priests and their advancing age please note</p>
+<p>that the Diocesan Council of Priests has asked that Sunday Funerals throughout the</p>
+<p>Diocese of Clonfert are to take place at the Normal Scheduled Sunday Masses only and not</p>
+<p>at any other time.</p>
+<p>2027 CHURCH ENVELOPES: ARE AVAILABLE FOR COLLECTION/DELIVERY</p>
+<p>AT THE BACK OF THE CHURCH ALTER:</p>
+<p>NEWSLETTER: WILL BE PRINTED ON WEDNESDAY THIS COMING WEEK.</p>
+<p>NOTICES PLEASE BY 12pm. (Noon) Thank you - Gerry</p>
+<p>EUCHARISTIC MINISTERS FOR DEC;</p>
 <p>JOE MURRAY, &amp; MARY JENKINS LALLY (19th., 24th. &amp; 26th.)</p>
-<p>(Would any Eucharistic Ministers at Mass Christmas Eve and Christmas morning please help if needed.</p>
-<p>Thank you.)</p>
+<p>(Eucharistic Ministers at Mass Christmas Eve/Christmas Morning please help if needed)</p>
 <p>PADRAIG PEARSES GAA CLUB LOTTO: RESULTS OF THE LOTTO DRAW</p>
-<p>WHICH TOOK PLACE ON MONDAY 30th. NOVEMBER. WINNING NUMBERS</p>
-<p>4,13,23,25, THERE WAS NO MATCH 3’s, . NEXT WEEK’S DRAW ON MONDAY</p>
-<p>7th. DECEEMBER. IN “THE LOCAL BAR”, BALLYMACWARD, FOR A JACKPOT</p>
-<p>OF €4,800. You can play by downloading the Club App, Search for PADRAIG</p>
-<p>PEARSES GAA. CLUB.</p>
-<p>250 CLUB DRAW WINNERS SEPTEMBER &amp; OCTOBER:</p>
-<p>€100 P. HYNES, €75 M. LOUGHNANE, €50 T. FLANNERY.</p>
-<p>€100 BARRY €75 M. LAHEEN, €50 P. RAFTERY.</p>
-<p>ACTIVE RETIREMENT: The Mountbellew Active Retirement Association will hold their</p>
-<p>monthly meeting in the pastoral centre on Monday night DECEMBER 7th. at 8pm. New</p>
-<p>members are always welcome&quot;</p>
+<p>WHICH TOOK PLACE ON MONDAY 14th. DECEMBER. WINNING NUMBERS</p>
+<p>4,20,22,25, THERE WAS NO WINNER &amp; 1 MATCH 3, MARY MURPHY, C/O</p>
+<p>GERRY MAC’S. NEXT WEEK’S DRAW ON MONDAY 21st. DECEEMBER. IN</p>
+<p>“McGANN’S BAR”, ATTYMON, FOR A JACKPOT OF €5,000. You can play by</p>
+<p>downloading the Club App, Search for PADRAIG PEARSES GAA. CLUB.</p>
+<p>USED STAMPS: If you have any used stamps, why not drop them in the boxes at the</p>
+<p>Church Doors, they are sent to the Medical Missionary of Mary Sisters, Drogheda, and</p>
+<p>they help to fund there Missionary work. A Novena of Masses will be offered for the</p>
+<p>intentions of all. Thank you.</p>
 <p>Ballymacward &amp; Gurteen</p>
 <hr>
 <p class="page-label">Page 2</p>
 <p>St. Michael’s. / Fr. Michael Griffin Memorial Church, Gurteen.</p>
 <p>PARISH EMAIL ADDRESS. <a href="mailto:ballymacwardparish@eircom.net" target="_blank" rel="noopener noreferrer">ballymacwardparish@eircom.net</a></p>
 <p>Contact details for Parish Secretary (087)9322127 or email., <a href="mailto:kenpatger@yahoo.co.uk" target="_blank" rel="noopener noreferrer">kenpatger@yahoo.co.uk</a></p>
-<p>SUNDAY 6th. MASS 10am. SECOND SUNDAY OF ADVENT.</p>
-<p>Sean and Bridget Lally, Colemanstown (Anniv) and deceased members of the Lally Family</p>
-<p>James Molloy, Faha (31st. Anniv)</p>
-<p>SUNDAY 6th. SENIOR CITIZENS CHRISTMAS PARTY, WITH MASS</p>
-<p>3pm. IN BALLYMAC HALL, FOLLOWED BY DINNER &amp;</p>
-<p>DANCING. (Everyone is welcome to the Dancing from 6pm.)</p>
-<p>SATURDAY 12th. MASS 12pm (NOON) FRANK BURKE, COLEMANSTOWN.</p>
-<p>(MONTHS MIND)</p>
-<p>SUNDAY 13th. MASS 10am. THIRD SUNDAY OF ADVENT.</p>
-<p>(GAUDETE SUNDAY)</p>
-<p>Jimmy and Evelyn Qualter, Tample (Anniv)</p>
-<p>Your prayers are requested for Sr. Vera (Mary) Ruane, San Antonio, Texas, Sister</p>
-<p>of the late Padraic Ruane, Colemanstown, who died recently in the U.S.(Memorial Mass</p>
-<p>later in Gurteen)</p>
-<p>NOTICE FROM BISHOP MICHAEL RE: PLANNING SUNDAY FUNERALS</p>
-<p>Given a reduction in the number of available priests and their advancing age please note</p>
-<p>that the Diocesan Council of Priests has asked that Sunday Funerals throughout the</p>
-<p>Diocese of Clonfert are to take place at the Normal Scheduled Sunday Masses only and not</p>
-<p>at any other time.</p>
-<p>CHURCH COLLECTIONS: BALLYMAC/GURTEEN WEEK ENDING 28/29-11-2026</p>
-<p>W/ENVELOPES €458.17 W/ENVELOPES €355.00</p>
-<p>LOOSE PLATE €164.30 LOOSE PLATE € 96.50</p>
-<p>CANDLES € 77.80 CANDLES € 52.94</p>
-<p>CHRISTMAS DAY € 50.00 CHRISTMAS DAY € 5.00</p>
-<p>ALL SAINTS € 5.00 ALL SOULS € 20.00</p>
-<p>PRIESTS XMAS € 20.00 PRIESTS XMAS € 5.00</p>
-<p>8th. DECEMBER € 5.00</p>
-<p>FUNDRAISING CONCERT: IN AID OF NEW COMMUNITY CENTRE IN AHASCRAGH.</p>
-<p>CONCERT TAKES PLACE IN ST. CUAN’S CHURCH, AHASCRAGH THIS SATURDAY 5th.</p>
-<p>DECEMBER 8-30pm. “ The songs and stories of Percy French” featuring ELEANOR</p>
-<p>SHANLEY, ULTAN CONLAN, JIMMY HIGGINS and others. ADM. €30</p>
-<p>Loughrea Lions Club Annual Christmas Concert is on Tuesday 8th December 2026 in</p>
-<p>Lough Rea Hotel &amp; Spa at 8pm. Featuring The Army Band 2 Brigade, Athenry Peace</p>
-<p>Choir and Scrum Notes Rugby Choir. Tickets cost €20 and are available at Hotel reception,</p>
-<p>St. Vincent de Paul Local Appeal The local branch of St Vincent de Paul is based</p>
-<p>in the Pastoral Centre, Mountbellew and serves the parishes of Ballymacward-Gurteen</p>
-<p>During the weekend of 5th. and 6th. December we will have Postage-free Envelopes available</p>
-<p>at the church porch. Perhaps take an envelope with you and maybe make a donation. You</p>
-<p>can free-post it to our office in Mountbellew or leave it in the Offertory Collection baskets</p>
-<p>on the following weekend. All donations given are used to help people in our local parishes.</p>
-<p>Our local helpline number is <a href="tel:+353851846866" style="color:#1d4ed8;font-weight:600;">0851846866</a>. All applications for help are dealt with in the</p>
-<p>strictest confidence.</p>
+<p>SUNDAY 20th. MASS 10am. FOURTH SUNDAY OF ADVENT.</p>
+<p>Ronan Finnerty, Clough (24th. Anniv)</p>
+<p>Eamon Mitchell, Gurteen (4th. Anniv) and his wife Breege (Anniv)</p>
+<p>Paddy Walsh, Leneragh (24th. Anniv) and the deceased members of the Walsh Family.</p>
+<p>P.J. Ruane, and the deceased members of the Ruane Family.</p>
+<p>FRIDAY 25th. MASS 11am. CHRISTMAS DAY.</p>
+<p>Eugene Hardiman, Clough (Anniv) Eanna Eoghan and the deceased members of the</p>
+<p>Hardiman Family.</p>
+<p>SATURDAY 26th. MASS 10am. FEAST OF ST. STEPHEN.</p>
+<p>Maura and Paddy Connor, Tample (Anniv)</p>
+<p>SUNDAY 27th. MASS 10am. FEAST OF THE HOLY FAMILY.</p>
+<p>Mass for the People of the Parish.</p>
+<p>CHRISTMAS GREETINGS: I Wish all our parishioners, and family members</p>
+<p>visiting from abroad a very Happy, Peaceful and Enjoyable Christmas. Fr. Sweeney</p>
+<p>NOTE: NEW YEAR (2027) WEEKEND MASS TIMES &amp; LOCATIONS:</p>
+<p>STARTING ON SATURDAY 2nd. JANUARY EVENING MASS WILL BE IN</p>
+<p>GURTEEN 7pm., and SUNDAY MORNING MASS WILL BE IN</p>
+<p>BALLYMACWARD 11am., STARTING ON SUNDAY 3rd. JANUARY.</p>
+<p>CHURCH COLLECTIONS: BALLYMAC/GURTEEN WEEK ENDING 12/13-12-2026</p>
+<p>W/ENVELOPES € 683.80 W/ENVELOPES € 240.60</p>
+<p>LOOSE PLATE € 45.00 LOOSE PLATE € 75.00</p>
+<p>CHRISTMAS DAY € 24.50 MISSIONS € 5.00</p>
+<p>ALL SAINTS € 10.00</p>
+<p>PRIESTS XMAS €1,350.00 PRIESTS XMAS €840.00</p>
+<p>8th. DECEMBER € 122.00 8th. DECEMBER € 54.00</p>
+<p>Church Envelopes are available for collection/delivery Front of Church.</p>
+<p>Help Mary’s Meals Feed A Child This Christmas Mary’s Meals provides life-</p>
+<p>changing school meals to more than 3 million children living in some of the world’s poorest</p>
+<p>communities. It costs just €22 to feed a child with Mary&#x27;s Meals every day for a school year.</p>
+<p>We are delighted to share that each donation will have double the impact with our Double</p>
+<p>the Love campaign. Thanks to the generosity of the Tom Cunningham Trust, donations will</p>
+<p>be doubled until 11th January 2027 or until the matched funding pot has reached its limit.</p>
+<p>To donate, go to <a href="https://www.marysmeals.ie" target="_blank" rel="noopener noreferrer">www.marysmeals.ie</a> or phone 01 853 5163. Every donation is greatly</p>
+<p>appreciated. Thank you.</p>
+<p>CHRISTMAS FAMILY BINGO: IT’S JUST A WEEK AWAY, SUNDAY 27th.</p>
+<p>7pm. IN BALLYMAC HALL. (Doors open 6pm.) €500 EURO JACKPOT WILL BE</p>
+<p>WON ON THE NIGHT, PLUS 11 X €100 EURO FULL HOUSES, A SUPER</p>
+<p>DUPER RAFFLE, SPECIAL FREE KIDS RAFFLE. THE COMMITTEE LOOK</p>
+<p>FORWARD TO WELCOMING YOU ALL FOR WHAT PROMISES TO BE A</p>
+<p>GREAT NIGHT. YE’VE BEEN WARNED-BE</p>
 <hr>
 <p class="page-label">Page 3</p>
-<p>ALZHEIMER: The Alzheimer Society of Ireland run a Social Club in Clarinbridge at the</p>
-<p>SCCUL Sanctuary every Monday from 2 – 4pm. The club is a social gathering where</p>
-<p>people can access information and support, meet other people as well as exchange ideas and</p>
-<p>experiences and enjoy activities in a relaxed atmosphere. Please contact Teresa Coen 087</p>
-<p>188 8177 for details or visit <a href="https://www.alzheimer.ie" target="_blank" rel="noopener noreferrer">www.alzheimer.ie</a> for other services and support.</p>
-<p>Western Alzheimers urgently need Volunteer Befrienders in your area. Do you have</p>
-<p>one to two hours per week to spare? Contact Lucy at <a href="tel:+353949364900" style="color:#1d4ed8;font-weight:600;">094-9364900</a> or <a href="tel:+353873694477" style="color:#1d4ed8;font-weight:600;">087-3694477</a>.</p>
-<p>Calling our Clonfert and Galway Lourdes Pilgrimage Family Staff past and present</p>
-<p>along with pilgrims past and present are invited to Mass for the Feast of the Immaculate</p>
-<p>Conception, Tuesday December 8th 2026 at 6.00pm in the Cathedral of St Nicholas,</p>
-<p>Galway. In gathering together, we keep the spirit of Lourdes alive in our hearts.</p>
+<p>“A Welcoming Church” - Children’s Art Competition Launched for the Dioceses of Clonfert,</p>
+<p>Galway, Kilmacduagh and Kilfenora. The Art Competition is being organised by the Diocesan</p>
+<p>Safeguarding Committee. The Competition invites children and young people to reflect on what it</p>
+<p>means to be part of a welcoming Church. Through their artwork, we hope they will share their</p>
+<p>own experiences of belonging and express how our churches can be places where everyone feels</p>
+<p>included and valued. The closing date for entries is 15 January 2027. Full competition details,</p>
+<p>rules and application forms are available below. For further information, please contact</p>
+<p><a href="mailto:artcompetition@clonfertgalway.ie" target="_blank" rel="noopener noreferrer">artcompetition@clonfertgalway.ie</a> or telephone <a href="tel:+35391563566" style="color:#1d4ed8;font-weight:600;">091 563566</a>.</p>
 <p>Relationship Counselling. ACCORD Ballinasloe offers a professional,</p>
 <p>confidential, specialist couple counselling service to couples who would like to improve</p>
 <p>their relationship. For more information or to make an appointment call <a href="tel:+353909643573" style="color:#1d4ed8;font-weight:600;">0909643573</a>/</p>
 <p><a href="tel:+353864149033" style="color:#1d4ed8;font-weight:600;">0864149033</a> or email <a href="mailto:Ballinasloe@accord.ie" target="_blank" rel="noopener noreferrer">Ballinasloe@accord.ie</a></p>
-<p>New Opportunity - Mountbellew CE Scheme Vacancies.</p>
-<p>Maintenance Workers/ General Operatives: Duties to include/Working in Mountbellew</p>
-<p>with responsibility for cutting grass, litter control, keeping public areas tidy and general</p>
-<p>maintenance around the town. Working as part of team on the environmental sites. Flexible</p>
-<p>working hours. For further details please contact Sean O’ Neill on <a href="tel:+353909679085" style="color:#1d4ed8;font-weight:600;">090 9679085</a></p>
-<p>or <a href="tel:+353871209739" style="color:#1d4ed8;font-weight:600;">087 1209739</a> or email <a href="mailto:mountbellewdd@gmail.com" target="_blank" rel="noopener noreferrer">mountbellewdd@gmail.com</a></p>
 <p>A Weekend Like No Other Catholic Marriage Encounter Weekend St. Mary&#x27;s, Knock,</p>
 <p>Co. Mayo Friday 9th to Sunday 11th April 2027 This residential weekend starts at 7.30pm</p>
 <p>on Friday and finishes at 4.30pm on Sunday, and is open to all married couples. Online</p>
@@ -1167,18 +1169,14 @@
 <p>World Youth Day 2027 Seoul Ages 19-30 Expression of Interest</p>
 <p>Are you interested in joining our pilgrimage to Korea for World Youth Day 2027? If so,</p>
 <p>send an email with your and parish to <a href="mailto:dlohan@clonfertgalway.ie" target="_blank" rel="noopener noreferrer">dlohan@clonfertgalway.ie</a> Travel Dates</p>
-<p>will be 27th July - 12th August 2027 approx.</p>
-<p>BALLYMACWARD BOOK: A second print of the book, is available at Ruane&#x27;s Pub</p>
-<p>(Glentane), Miland&#x27;s Garden Centre (Mountbellew), Herbie Parker (Ballymacward) and</p>
-<p>Salmon&#x27;s Shop (Ballinasloe). Salmons also provide an online service. Thanks to all the</p>
-<p>parishioners for their support.</p></div>
+<p>will be 27th July - 12th August 2027 approx.</p></div>
       <div class="note-box">Note: The text version is made automatically from the PDF and may contain errors, so please check the original PDF.</div>
     </div>
 
     <section class="parish-section">
       <h2 class="section-heading">Other CLONFERT Parishes</h2>
       <input id="parish-filter" class="parish-filter" type="search" placeholder="Filter parishes..." aria-label="Filter parishes" />
-      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="aughrim &amp; kilconnell"><a class="parish-link" href="aughrimkilconnell.html" target="_blank" rel="noopener noreferrer">Aughrim &amp; Kilconnell</a></li><li class="parish-item" data-name="ballinakill &amp; derrybrien"><a class="parish-link" href="ballinakillclonfert.html" target="_blank" rel="noopener noreferrer">Ballinakill &amp; Derrybrien</a></li><li class="parish-item" data-name="ballinasloe (creagh &amp; kilclooney)"><a class="parish-link" href="ballinasloe.html" target="_blank" rel="noopener noreferrer">Ballinasloe (Creagh &amp; Kilclooney)</a></li><li class="parish-item" data-name="cappatagle &amp; kilrickle"><a class="parish-link" href="cappatagle.html" target="_blank" rel="noopener noreferrer">Cappatagle &amp; Kilrickle</a></li><li class="parish-item" data-name="clontuskert"><a class="parish-link" href="clontuskert.html" target="_blank" rel="noopener noreferrer">Clontuskert</a></li><li class="parish-item" data-name="clostoken (kilconieron)"><a class="parish-link" href="clostoken.html" target="_blank" rel="noopener noreferrer">Clostoken (Kilconieron)</a></li><li class="parish-item" data-name="eyrecourt, clonfert &amp; meelick"><a class="parish-link" href="eyrecourt.html" target="_blank" rel="noopener noreferrer">Eyrecourt, Clonfert &amp; Meelick</a></li><li class="parish-item" data-name="kilnadeema &amp; aille"><a class="parish-link" href="kilnadeema.html" target="_blank" rel="noopener noreferrer">Kilnadeema &amp; Aille</a></li><li class="parish-item" data-name="leitrim &amp; kilmeen"><a class="parish-link" href="leitrimclonfert.html" target="_blank" rel="noopener noreferrer">Leitrim &amp; Kilmeen</a></li><li class="parish-item" data-name="loughrea (st brendan&#x27;s cathedral)"><a class="parish-link" href="loughrea.html" target="_blank" rel="noopener noreferrer">Loughrea (St Brendan&#x27;s Cathedral)</a></li><li class="parish-item" data-name="new inn &amp; bullaun"><a class="parish-link" href="newinnbullaun.html" target="_blank" rel="noopener noreferrer">New Inn &amp; Bullaun</a></li><li class="parish-item" data-name="taughmaconnell (moore)"><a class="parish-link" href="taughmaconnell.html" target="_blank" rel="noopener noreferrer">Taughmaconnell (Moore)</a></li><li class="parish-item" data-name="tynagh"><a class="parish-link" href="tynagh.html" target="_blank" rel="noopener noreferrer">Tynagh</a></li><li class="parish-item" data-name="woodford &amp; looscaun"><a class="parish-link" href="woodford.html" target="_blank" rel="noopener noreferrer">Woodford &amp; Looscaun</a></li></ul>
+      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="ballinakill &amp; derrybrien"><a class="parish-link" href="ballinakillclonfert.html" target="_blank" rel="noopener noreferrer">Ballinakill &amp; Derrybrien</a></li><li class="parish-item" data-name="ballinasloe (creagh &amp; kilclooney)"><a class="parish-link" href="ballinasloe.html" target="_blank" rel="noopener noreferrer">Ballinasloe (Creagh &amp; Kilclooney)</a></li><li class="parish-item" data-name="cappatagle &amp; kilrickle"><a class="parish-link" href="cappatagle.html" target="_blank" rel="noopener noreferrer">Cappatagle &amp; Kilrickle</a></li><li class="parish-item" data-name="clontuskert"><a class="parish-link" href="clontuskert.html" target="_blank" rel="noopener noreferrer">Clontuskert</a></li><li class="parish-item" data-name="eyrecourt, clonfert &amp; meelick"><a class="parish-link" href="eyrecourt.html" target="_blank" rel="noopener noreferrer">Eyrecourt, Clonfert &amp; Meelick</a></li><li class="parish-item" data-name="leitrim &amp; kilmeen"><a class="parish-link" href="leitrimclonfert.html" target="_blank" rel="noopener noreferrer">Leitrim &amp; Kilmeen</a></li><li class="parish-item" data-name="loughrea (st brendan&#x27;s cathedral)"><a class="parish-link" href="loughrea.html" target="_blank" rel="noopener noreferrer">Loughrea (St Brendan&#x27;s Cathedral)</a></li><li class="parish-item" data-name="new inn &amp; bullaun"><a class="parish-link" href="newinnbullaun.html" target="_blank" rel="noopener noreferrer">New Inn &amp; Bullaun</a></li><li class="parish-item" data-name="taughmaconnell (moore)"><a class="parish-link" href="taughmaconnell.html" target="_blank" rel="noopener noreferrer">Taughmaconnell (Moore)</a></li><li class="parish-item" data-name="tynagh"><a class="parish-link" href="tynagh.html" target="_blank" rel="noopener noreferrer">Tynagh</a></li><li class="parish-item" data-name="woodford &amp; looscaun"><a class="parish-link" href="woodford.html" target="_blank" rel="noopener noreferrer">Woodford &amp; Looscaun</a></li></ul>
     </section>
   </div>
   <footer class="pp-footer"><div class="footer-inner"><span>© 2026 Parish Press</span><a class="pp-credits-link" href="/credits/">Photo credits</a></div></footer>

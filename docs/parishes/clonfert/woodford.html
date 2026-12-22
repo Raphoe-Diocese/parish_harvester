@@ -227,9 +227,15 @@
       color: #fff;
       flex: 0 0 auto;
     }
-    .pdf-inpage-backup { display: flex; gap: 8px; flex-wrap: wrap; }
-    .pdf-inpage-backup a { color: #fff; font-weight: 700; font-size: 0.85rem; }
-    .pdf-inpage-status { padding: 10px 12px; background: #1f3d3c; color: #d8f0ee; font-size: 0.9rem; }
+    /* Open PDF (left) / Download (right) buttons; same rules as the
+       pp-pdf-toolbar-style block that pdf-inpage-viewer.js injects. */
+    .pdf-inpage-toolbar .pdf-inpage-backup{display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:8px;width:100%}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-width:44px;min-height:44px;padding:8px 18px;background:#166678;color:#fff;border:2px solid #fff;border-radius:8px;font-weight:700;font-size:1rem;line-height:1.2;text-decoration:none;white-space:nowrap;cursor:pointer}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab:hover,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download:hover{background:#fff;color:#166678}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab:focus-visible,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download:focus-visible{outline:3px solid #ffd89a;outline-offset:2px}
+    .pdf-inpage-status { padding: 10px 12px; background: #166678; color: #fff; font-size: 0.9rem; }
+    html body .pdf-inpage-viewer .pdf-inpage-status{background:#166678;color:#fff;border-top:1px solid rgba(255,255,255,.2)}
+    html body .pdf-inpage-viewer .pdf-inpage-status.is-error{background:#ffd89a;color:#3b1f00;border-top-color:#8a5a00}
     .pdf-inpage-pages {
       box-sizing: border-box;
       flex: 0 0 auto;
@@ -988,13 +994,12 @@
   <div class="page">
     
     <header class="header has-hero" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Loughrea_Cathedral.jpg/1280px-Loughrea_Cathedral.jpg');background-position:center;">
-      <a class="back-link" href="../../dioceses/clonfert/index.html" target="_blank" rel="noopener noreferrer">← Back to Clonfert newsletters</a>
+      <a class="back-link" href="../../dioceses/clonfert/index.html">← Back to Clonfert newsletters</a>
       <p class="diocese-label">CLONFERT</p>
       <h1>Woodford &amp; Looscaun Parish Bulletin</h1>
-      <p class="stale-note">This is the newsletter from 13/12/2026 — this week&#x27;s isn&#x27;t online yet</p>
       <p class="hero-text">Mass times, notices and parish news from Woodford &amp; Looscaun.</p>
       
-      <p class="meta">This is the newsletter from 13/12/2026 — this week&#x27;s isn&#x27;t online yet.</p>
+      <p class="meta">Bulletin for Woodford &amp; Looscaun. Also in the Clonfert Diocese newsletters.</p>
       <a class="download-link-top pdf-force-download" href="woodford.pdf" download="woodford.pdf">Download (PDF)</a>
     </header>
     
@@ -1058,121 +1063,100 @@
 <h4 class="b-sub">Tel</h4>
 <p><a href="tel:+353909745021" style="color:#1d4ed8;font-weight:600;">090 9745021</a></p>
 <p>Mob: 087 – 2492898 Email; <a href="mailto:ballinakillderrybrien@clonfertdiocese.ie" target="_blank" rel="noopener noreferrer">ballinakillderrybrien@clonfertdiocese.ie</a></p>
-<p>Saturday / Sunday 12 / 13 December 2026 ‘3rd Sunday of Advent’</p>
+<p>Saturday / Sunday 19 / 20 December 2026 ‘4th Sunday of Advent’</p>
 <p>St. Joseph’s Church Ballinakill Masses:</p>
-<p>Saturday 12 December 8pm 1st Anniversary; Nuala Bruton.</p>
-<p>Monday 14 December No Mass</p>
-<p>Tuesday 15 December 9.30am.</p>
-<p>Wednesday 16 December 9.30am.</p>
-<p>Thursday 17 December 9.30am.</p>
-<p>Friday 18 December 8pm (A) Willie Gardiner &amp; D.F.M.</p>
-<p>8pm (A) Michael Dervan &amp; D.F.M.</p>
-<p>Saturday 19 December 12 Noon Month’s Mind; Teresa Moloney.</p>
-<p>8pm (A) Jim, Kathleen, Martin &amp; Padraig Spain.</p>
+<p>Saturday 19 Dec. 8pm (A) Jim, Kathleen, Martin &amp; Padraig Spain.</p>
 <p>8pm (A) Mick Kennedy.</p>
+<p>Mon. 21 December 11am Requiem Mass; Laurence Leonard RIP.</p>
+<p>Tuesday 22 December No Mass.</p>
+<p>Wednesday 23 December 9.30am.</p>
+<p>Thurs. 24 December Vigil of Christmas; 8pm People of the Parish.</p>
+<p>Sat. 26 December St. Stephen’s Day 11am (A) Angela Connaire.</p>
+<p>8pm (A) Colm Dervan.</p>
 <p>St. Patrick’s Church Derrybrien Masses:</p>
-<p>Sunday 13 December 9.30am (A) Nonie &amp; Jack Kelly.</p>
-<p>Friday 18 December No Mass.</p>
 <p>Sunday 20 December 9.30am.</p>
+<p>Friday 25 December Christmas Day 9.30am (A) Jim Regan.</p>
+<p>Sunday 27 December 9.30am (A) Vincent Walsh.</p>
 <p>Eucharistic Ministers - Ballinakill:</p>
-<p>Sat. 12 Dec. Edel Conway. Sat. 19 Dec. Eugene Casey.</p>
+<p>Sat. 19 Dec. Eugene Casey. Thursday 25 Dec. Christmas Eve;</p>
+<p>Margaret Tuohy. Sat. 26 Dec. St. Stephen’s Day; Phil Flynn.</p>
 <p>Altar Servers:</p>
-<p>12 December Group 1. Saturday 19 December Group 2.</p>
+<p>19 December Group 2. Thurs. 25 Dec. Christmas Eve; Group 3.</p>
+<p>Saturday 26 December St. Stephen’s Day Group 4.</p>
 <p>Altar Society – December:</p>
 <p>Ballinakill: Mary O’Regan, Anna Daly, Christine O’Connor.</p>
 <p>Derrybrien: Detten Glynn &amp; Family.</p>
-<p>Lotto No’s 9, 10, 11, 24. No Jackpot Winner; €2,400. Win/Share</p>
-<p>€150: Jason Tuohy. Next Draw: 14/12 in the Clubhouse. Tickets on-</p>
-<p>line; <a href="https://hubklubfunder.com/TommyLarkinsGAClub/lottousual" target="_blank" rel="noopener noreferrer">https://hubklubfunder.com/TommyLarkinsGAClub/lottousual</a></p>
-<p>outlets. Draw/results; Facebook Mon. 7pm.</p>
-<p>Davitt’s 50/50 Draw Congratulations Maura Conroy, Abbey:</p>
-<p>Winner of €541 in last week’s draw. Next Draw: Mon. 14 Dec. Tickets</p>
-<p>available; local shops/pubs/online <a href="https://www.klubfunder.com/Clubs/Davitt" target="_blank" rel="noopener noreferrer">www.klubfunder.com/Clubs/Davitt</a></p>
-<p>s Camogie_Club/Ticket Sales Thanks for your on-going support. 50/50</p>
-<p>Annual Draw Gift Certificates; 1 year ticket(s)/€50/€110 Woodford</p>
-<p>/Abbey/committee member/Facebook. Tel; Tracey <a href="tel:+353861626085" style="color:#1d4ed8;font-weight:600;">086 1626085</a></p>
-<p>Ailish <a href="tel:+353838439830" style="color:#1d4ed8;font-weight:600;">0838439830</a>. A gift that gives all year round/not just Christmas.</p>
+<p>Lotto No’s 5, 8, 10, 15. No Jackpot Winner; €2,500. Win/Share</p>
+<p>€150: Mike Torpey, Gerard Duggan. Next Draw: 21/12 in the Club-</p>
+<p>house. Tickets on-line; <a href="https://hubklubfunder.com/TommyLarkinsG" target="_blank" rel="noopener noreferrer">https://hubklubfunder.com/TommyLarkinsG</a></p>
+<p>Club/lotto usual outlets. Draw/results; Facebook Mon. 7pm.</p>
+<p>Davitt’s 50/50 Draw Congratulations Anne Keon, Moyglass:</p>
+<p>Winner of €724 in last week’s draw. Next Draw Christmas Bumper</p>
+<p>draw Monday 28 Dec. Tickets available; local shops/pubs/online</p>
+<p>Thanks for your on-going support. 50/50 Annual Draw Gift Certs; 1</p>
+<p>year ticket(s)/€50/€110 Woodford/Abbey/committee member/Face-</p>
+<p>book. Tel; Tracey <a href="tel:+353861626085" style="color:#1d4ed8;font-weight:600;">086 1626085</a></p>
+<p>Ailish <a href="tel:+353838439830" style="color:#1d4ed8;font-weight:600;">0838439830</a> . A gift that gives</p>
+<p>all year round/not just Christmas.</p>
+<p>Christmas Visits To Sick And Housebound; Ballinakill Parish:</p>
+<p>Wednesday next 23 December.</p>
+<p>Parish Masses 2027; In Response To Some Suggestions The:</p>
+<p>Parish of Ballinakill/Derrybrien are making changes in Mass times in</p>
+<p>2027. From 1 January, weekend mass will be as follows. Saturday</p>
+<p>Derrybrien 8pm. Sunday Ballinakill 9.30am. These changes are</p>
+<p>experimental in nature/will be reviewed by the Pastoral Council after</p>
+<p>3 months. Parishioners’ views/suggestions are most welcome as we</p>
+<p>try to work out best policy in both parishes into the future.</p>
 <p>CHRISTMAS MASSES:</p>
 <p>Christmas Eve; Looscaun 6pm.</p>
 <p>Ballinakill 8pm.</p>
 <p>Christmas Day; Derrybrien 9.30am. Woodford 11am.</p>
-<p>Parish Masses 2027; In Response To Some Suggestions The:</p>
-<p>Parish of Ballinakill / Derrybrien are making changes in Mass times</p>
-<p>in 2027. From 1st January, weekend mass will be as follows.</p>
-<p>Ballinakill / Derrybrien Parish:</p>
-<p>Saturday Evening; Derrybrien 8pm.</p>
-<p>Sunday Morning; Ballinakill 9.30am. These changes are</p>
-<p>experimental in nature and will be reviewed by the Pastoral Council</p>
-<p>after 3 months. Parishioners’ views/suggestions are most welcome</p>
-<p>as we try to work out best policy in both parishes into the future.</p>
-<p>Priests’ Christmas Collection Taken Up This Weekend In Both:</p>
-<p>Parishes. This supports the payment of your Priest.</p>
-<p>Ballinakill/Derrybrien Community Centre Chair Yoga With</p>
-<p>Olwyn 10am every Wednesday for 1 hour. Cost €10 per class.</p>
-<p>Pilates; Ballinakill Community Hall Every Tuesday Evening 8pm:</p>
-<p>With Grace, Please book; Mary <a href="tel:+353863203765" style="color:#1d4ed8;font-weight:600;">086 3203765</a>, Grace <a href="tel:+353873516351" style="color:#1d4ed8;font-weight:600;">087 3516351</a>.</p>
+<p>Christmas Sacrament of Reconciliation Services:</p>
+<p>Monday 21 Dec.; 7pm Woodford Church. 8pm Eyrecourt Church.</p>
+<p>Tuesday 22 Dec.; 7pm Ballinakill Church. Any other time on request,</p>
+<p>Priests’ Christmas Collection:</p>
+<p>This supports the payment of your Priest.</p>
 <p>Planning Sunday Funerals; Given A Reduction In The Number:</p>
 <p>Of available priests/advancing age please note that the Diocesan</p>
 <p>Council of Priests has asked that Sunday Funerals throughout the</p>
 <p>Diocese of Clonfert are to take place at the Normal Scheduled</p>
 <h3 class="b-head">Sunday Masses</h3>
 <p>only and not at any other time.</p>
-<p>Pioneer Christmas Mass 7pm Fri. 18 Dec. Our Lady Of Lourdes:</p>
-<p>Church, Creagh, Ballinasloe. Light refreshments. All are welcome.</p>
+<p>Galway Cathedral&#x27;s Annual Christmas Carol Service Tues. 22:</p>
+<p>Dec. 7:30pm, Bishop Michael Duignan presiding. All Are Welcome.</p>
 <p>St. John The Baptist Church Woodford Masses:</p>
-<p>Sunday 13 December 11am (A) Michael &amp; Nellie Collins.</p>
-<p>11am (A) Paddy Fahy, Woodford, Michael Fahy USA. 10th Anniversary.</p>
-<p>Michilin Fahy, Allendarra, 25th Anniversary.</p>
-<p>Friday 18 December 9.30am.</p>
 <p>Sun. 20 Dec. 11am (A) John &amp; Mary Kate Slattery. Joe &amp; Tom Slattery.</p>
+<p>Jim &amp; Jack Hickey. 11am (A) Mick Fogarty.</p>
+<p>Tues. 22 December 12 noon Requiem Mass; Paddy O’Reilly RIP.</p>
+<p>Friday 25 December Christmas Day; 11am People of the Parish.</p>
+<p>Sun. 27 Dec. 11am (A) Sheila Conroy.</p>
 <p>Altar Society December: Maura Cooney &amp; Jackie Hickey.</p>
 <p>St. Brendan’s Church Looscaun Masses:</p>
-<p>Sat. 12 Dec. 6.30pm (A) Martin &amp; Anna Flanagan. John &amp; Mary Davey.</p>
-<p>Monday 14 December 9.30am.</p>
 <p>Sat. 19 Dec. 6.30pm (A) Mary Starr, Bolag, Teresa Banham, Peggy</p>
 <p>Forde, Derryoober.</p>
-<p>Altar Society Team 1: Teresa Ryan.</p>
-<p>Breath Pilates Woodford Community Hall Mondays 7pm:</p>
-<h4 class="b-sub">Tel</h4>
-<p>Naomi for details or to book your place <a href="tel:+353860237330" style="color:#1d4ed8;font-weight:600;">086 023 7330</a> .</p>
+<p>Monday 21 December No Mass.</p>
+<p>Thursday 24 December Vigil of Christmas; 6pm</p>
+<p>Sat. 26 Dec. St. Stephen’s Day 6.30pm Month’s Mind; Merlin Page.</p>
+<p>6.30pm (A) James, Babe, Eddie, Vincent &amp; Fr. Charlie Mulvihill.</p>
+<p>Altar Society Team 1: Betty Whelan &amp; Maura Tully.</p>
 <p>Woodford / Looscaun Parish Masses Changes In 2027:</p>
 <p>Saturday Woodford 6.30pm. Sunday; Looscaun 11am.</p>
-<p>Visits To The Sick And Housebound – Woodford:</p>
-<p>Will be made next Friday 18 December at the usual times.</p>
-<p>Words/Music For Advent/ Christmas – Mercy College Woodford:</p>
-<p>Students and staff welcome our local community to join us for our</p>
-<p>annual Service of Carols / Prayers / Reflections. Wednesday 16</p>
-<p>December. 12.15pm Woodford Church. All are welcome.</p>
-<p>Woodford-Looscaun Christmas Lights ‘Big Switch’ Sun. 13 Dec.:</p>
-<p>Open Street Market 3pm. All welcome. Just bring your goods / table!</p>
-<p>DJ/Mulled Wine Reception/Awards for Best Business Window &amp; Best</p>
-<p>Festive House. Facepainting/hot chocolate for kids. Santa 4pm/big</p>
-<p>finish with the Big Switch 4:30pm. An evening of festive fun not to be</p>
-<p>missed! As always, to keep everybody safe, please ensure that all</p>
-<p>children are closely supervised at all times. Follow; Instagram @woo</p>
-<p>dfordchristmaslights / Facebook page for updates. Fundraising</p>
-<p>Raffle on the evening. Hampers/vouchers/other fantastic prizes up for</p>
-<p>grabs! Tickets; Daybreak/Keary’s/evening of the Switch-On. Tickets</p>
-<p>€2 3/€5.</p>
-<p>Christmas Reconciliation Services:</p>
-<p>Thursday 17 December; 7.30pm. Portumna. 8.30pm Killimor</p>
-<p>Monday 21 December; 7pm Woodford. 8pm Eyrecourt.</p>
-<p>Woodford Youth Club/Community Group - Thank You Sincerely:</p>
-<p>To everyone who supported our Sale of Work/made it a huge success.</p>
-<p>Monies raised go to the upkeep of the hall which is available to the</p>
-<p>whole community. Our very first copper coin drop got a great response.</p>
-<p>We have decided to donate the proceeds €200 to Galway Hospice on</p>
-<p>behalf of you all!</p>
-<p>Magic of Christmas Charity Concert Mon. 21 Dec. Ballinasloe:</p>
-<p>Town Band 7:30pm. Concert 8pm. Shearwater Hotel, Ballinasloe. Ger</p>
-<p>Fahy/Seán Keane/Johnny Brady/Rachel Goode, in aid of East Galway</p>
-<p>/Midlands Cancer Support Centre/Ballinasloe Social Services Tickets:</p>
-<p>Around €30; Eventbrite/</p>
+<p>Magic of Christmas Charity Concert Mon. 21 Dec. Shearwater</p>
+<p>Hotel, Town Band 7.30pm Concert 8pm. Ger Fahy/Seán Keane/</p>
+<p>Johnny Brady/Rachel Goode, in aid of East Galway/Midlands Cancer</p>
+<p>Support Centre/Ballinasloe Social Services Tickets: Around €30;</p>
+<p>Eventbrite/</p>
 <h4 class="b-sub">Tel</h4>
 <p><a href="tel:+353909644700" style="color:#1d4ed8;font-weight:600;">090 9644700</a> <a href="tel:+353909630400" style="color:#1d4ed8;font-weight:600;">090 9630400</a> .</p>
+<p>A Christmas Remembrance Tree Has Been Placed At Woodford:</p>
+<p>Gortaganna and Douras cemeteries. You are invited to bring along a</p>
+<p>red ribbon and tie it to the tree in remembrance of your loved one(s).</p>
 <p>Ministries Required; More Ministers Of The Eucharist/Readers:</p>
 <p>Altar Society members are needed/would be welcome. Names can be</p>
 <p>given to Fr. Pat/any member of the Pastoral Council in either parish.</p>
+<p>The Pastoral Council/Finance Committee Wish To Thank All Those:</p>
+<p>Who contributed to the farewell party for Fr. Kieran O’Rourke. He was</p>
+<p>presented with a Mass Kit, Vestments, a mobile phone and a cash gift.</p>
 <p>A Welcoming Church Children’s Art Competition Organised By:</p>
 <p>Diocesan Safeguarding Committee, invites children/young people to</p>
 <p>reflect on what it means to be part of a welcoming Church. Through</p>
@@ -1180,6 +1164,25 @@
 <p>belonging/express how our churches can be places where everyone</p>
 <p>feels included/valued. Closing date; 15 Jan. 2027. Rules/details</p>
 <p>/application; <a href="mailto:artcompetition@clonfertgalway.ie" target="_blank" rel="noopener noreferrer">artcompetition@clonfertgalway.ie</a> Tel; <a href="tel:+35391563566" style="color:#1d4ed8;font-weight:600;">091 563566</a>.</p>
+<p>Many Thanks For Your Generous Contributions To Mary’s Meals:</p>
+<p>Coffee Morning in Tynagh raising €2,511 Which will feed/educate 114</p>
+<p>children for a year. Your support is greatly appreciated</p>
+<p>Thank You For Supporting Our Recent ‘Thank You For The Music’:</p>
+<p>Which sold out 3 nights in Nov. at Gort Town Hall in Aid of QUEST</p>
+<p>Brain Injury, Galway in Association with The Wild Swan Theatre</p>
+<p>Company. Local musicians/artists/hilarious comedy/CD launch by</p>
+<p>Alanna Kenny Flaherty. Delighted to announce that they raised €6,500.</p>
+<p>Wishing you all a very Happy Christmas &amp; Healthy New Year.</p>
+<p>Mary’s Meals Feed A Child This Christmas Provides Life-changing:</p>
+<p>School meals. <a href="https://www.marysmeals.ie" target="_blank" rel="noopener noreferrer">www.marysmeals.ie</a></p>
+<h4 class="b-sub">Tel</h4>
+<p>01 853 5163. Every donation</p>
+<p>is greatly appreciated. Thank you.</p>
+<p>“Happy Christmas”</p>
+<p>Every Blessing On All Our Parishioners</p>
+<p>A Warm Welcome To All</p>
+<p>Who Are Visiting Our Parishes</p>
+<p>Over The Christmas Season.</p>
 <p>Woodford &amp; Looscaun</p></div>
       <div class="note-box">Note: The text version is made automatically from the PDF and may contain errors, so please check the original PDF.</div>
     </div>
@@ -1187,7 +1190,7 @@
     <section class="parish-section">
       <h2 class="section-heading">Other CLONFERT Parishes</h2>
       <input id="parish-filter" class="parish-filter" type="search" placeholder="Filter parishes..." aria-label="Filter parishes" />
-      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="aughrim &amp; kilconnell"><a class="parish-link" href="aughrimkilconnell.html" target="_blank" rel="noopener noreferrer">Aughrim &amp; Kilconnell</a></li><li class="parish-item" data-name="ballinakill &amp; derrybrien"><a class="parish-link" href="ballinakillclonfert.html" target="_blank" rel="noopener noreferrer">Ballinakill &amp; Derrybrien</a></li><li class="parish-item" data-name="ballinasloe (creagh &amp; kilclooney)"><a class="parish-link" href="ballinasloe.html" target="_blank" rel="noopener noreferrer">Ballinasloe (Creagh &amp; Kilclooney)</a></li><li class="parish-item" data-name="loughrea (st brendan&#x27;s cathedral)"><a class="parish-link" href="loughrea.html" target="_blank" rel="noopener noreferrer">Loughrea (St Brendan&#x27;s Cathedral)</a></li><li class="parish-item" data-name="new inn &amp; bullaun"><a class="parish-link" href="newinnbullaun.html" target="_blank" rel="noopener noreferrer">New Inn &amp; Bullaun</a></li><li class="parish-item" data-name="taughmaconnell (moore)"><a class="parish-link" href="taughmaconnell.html" target="_blank" rel="noopener noreferrer">Taughmaconnell (Moore)</a></li><li class="parish-item" data-name="tynagh"><a class="parish-link" href="tynagh.html" target="_blank" rel="noopener noreferrer">Tynagh</a></li></ul>
+      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="ballinakill &amp; derrybrien"><a class="parish-link" href="ballinakillclonfert.html" target="_blank" rel="noopener noreferrer">Ballinakill &amp; Derrybrien</a></li><li class="parish-item" data-name="ballinasloe (creagh &amp; kilclooney)"><a class="parish-link" href="ballinasloe.html" target="_blank" rel="noopener noreferrer">Ballinasloe (Creagh &amp; Kilclooney)</a></li><li class="parish-item" data-name="ballymacward &amp; gurteen"><a class="parish-link" href="ballymacwardgurteen.html" target="_blank" rel="noopener noreferrer">Ballymacward &amp; Gurteen</a></li><li class="parish-item" data-name="cappatagle &amp; kilrickle"><a class="parish-link" href="cappatagle.html" target="_blank" rel="noopener noreferrer">Cappatagle &amp; Kilrickle</a></li><li class="parish-item" data-name="clontuskert"><a class="parish-link" href="clontuskert.html" target="_blank" rel="noopener noreferrer">Clontuskert</a></li><li class="parish-item" data-name="eyrecourt, clonfert &amp; meelick"><a class="parish-link" href="eyrecourt.html" target="_blank" rel="noopener noreferrer">Eyrecourt, Clonfert &amp; Meelick</a></li><li class="parish-item" data-name="leitrim &amp; kilmeen"><a class="parish-link" href="leitrimclonfert.html" target="_blank" rel="noopener noreferrer">Leitrim &amp; Kilmeen</a></li><li class="parish-item" data-name="loughrea (st brendan&#x27;s cathedral)"><a class="parish-link" href="loughrea.html" target="_blank" rel="noopener noreferrer">Loughrea (St Brendan&#x27;s Cathedral)</a></li><li class="parish-item" data-name="new inn &amp; bullaun"><a class="parish-link" href="newinnbullaun.html" target="_blank" rel="noopener noreferrer">New Inn &amp; Bullaun</a></li><li class="parish-item" data-name="taughmaconnell (moore)"><a class="parish-link" href="taughmaconnell.html" target="_blank" rel="noopener noreferrer">Taughmaconnell (Moore)</a></li><li class="parish-item" data-name="tynagh"><a class="parish-link" href="tynagh.html" target="_blank" rel="noopener noreferrer">Tynagh</a></li></ul>
     </section>
   </div>
   <footer class="pp-footer"><div class="footer-inner"><span>© 2026 Parish Press</span><a class="pp-credits-link" href="/credits/">Photo credits</a></div></footer>

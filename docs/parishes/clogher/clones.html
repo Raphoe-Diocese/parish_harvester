@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5" />
-  <title>Clones Bulletin</title>
+  <title>Clones Bulletin — 20/12/2026</title>
   <link rel="icon" type="image/png" href="/favicon.png" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   
@@ -29,7 +29,7 @@
     }
     .diocese-label {
       margin: 0 0 8px;
-      color: #14524f;
+      color: #166678;
       font-size: 0.8rem;
       letter-spacing: 0.14em;
       text-transform: uppercase;
@@ -37,7 +37,7 @@
     }
     h1 {
       margin: 0 0 8px;
-      color: #14524f;
+      color: #166678;
       font-family: Georgia, "Times New Roman", serif;
       font-size: clamp(1.55rem, 3.2vw, 2.15rem);
       font-weight: 700;
@@ -59,7 +59,7 @@
       position: relative;
       overflow: hidden;
       border: 0;
-      background-color: #14524f;
+      background-color: #166678;
       background-size: cover;
       background-repeat: no-repeat;
       padding: clamp(70px, 14vw, 150px) 20px 22px;
@@ -78,7 +78,7 @@
     .header.has-hero .stale-note { color: #ffd89a; }
     .header.has-hero .download-link-top {
       background: #fff;
-      color: #14524f;
+      color: #166678;
       padding: 8px 18px;
       border-radius: 4px;
     }
@@ -151,7 +151,7 @@
       flex: 0 0 auto;
       margin-left: 8px;
       padding: 8px 14px;
-      background: #14524f;
+      background: #166678;
       color: #fff;
       font-weight: 700;
       font-size: 0.95rem;
@@ -160,7 +160,7 @@
       border-radius: 6px;
       white-space: nowrap;
     }
-    .ocr-open-text:hover { background: #0e3b39; color: #fff; }
+    .ocr-open-text:hover { background: #11525f; color: #fff; }
     .pdf-wait-note {
       display: none;
       margin: 0 0 10px;
@@ -223,13 +223,19 @@
       justify-content: flex-start;
       gap: 8px;
       padding: 8px 10px;
-      background: #14524f;
+      background: #166678;
       color: #fff;
       flex: 0 0 auto;
     }
-    .pdf-inpage-backup { display: flex; gap: 8px; flex-wrap: wrap; }
-    .pdf-inpage-backup a { color: #fff; font-weight: 700; font-size: 0.85rem; }
-    .pdf-inpage-status { padding: 10px 12px; background: #1f3d3c; color: #d8f0ee; font-size: 0.9rem; }
+    /* Open PDF (left) / Download (right) buttons; same rules as the
+       pp-pdf-toolbar-style block that pdf-inpage-viewer.js injects. */
+    .pdf-inpage-toolbar .pdf-inpage-backup{display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:8px;width:100%}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-width:44px;min-height:44px;padding:8px 18px;background:#166678;color:#fff;border:2px solid #fff;border-radius:8px;font-weight:700;font-size:1rem;line-height:1.2;text-decoration:none;white-space:nowrap;cursor:pointer}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab:hover,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download:hover{background:#fff;color:#166678}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab:focus-visible,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download:focus-visible{outline:3px solid #ffd89a;outline-offset:2px}
+    .pdf-inpage-status { padding: 10px 12px; background: #166678; color: #fff; font-size: 0.9rem; }
+    html body .pdf-inpage-viewer .pdf-inpage-status{background:#166678;color:#fff;border-top:1px solid rgba(255,255,255,.2)}
+    html body .pdf-inpage-viewer .pdf-inpage-status.is-error{background:#ffd89a;color:#3b1f00;border-top-color:#8a5a00}
     .pdf-inpage-pages {
       box-sizing: border-box;
       flex: 0 0 auto;
@@ -374,6 +380,12 @@
       .az-expand { display: none; }
     }
 
+    html body .pdf-frame-wrap,html body .pdf-standalone-shell,html body .pdf-frame-wrap.is-native-pdf,html body .pdf-standalone-shell.is-native-pdf,html body.is-native-pdf .pdf-standalone-shell,html body .pdf-inpage-viewer,html body .pdf-mobile-fallback,html body #panel-pdf.az-expanded .pdf-inpage-viewer{height:auto!important;min-height:0!important;max-height:none!important}
+    html body .pdf-inpage-pages,html body #panel-pdf.az-expanded .pdf-inpage-pages{height:auto!important;min-height:450px!important;max-height:none!important;aspect-ratio:210/305}
+    html body #ocr-panel,html body #panel-ocr.az-expanded #ocr-panel{height:auto!important;min-height:450px!important;max-height:none!important;aspect-ratio:210/297}
+    html body .az-expand{display:none!important}
+    
+
 
     /* Search comes first in the OCR block and reads like the JUMP TO bar, so
        a reader cannot scroll past it looking for "where is the search". */
@@ -393,7 +405,7 @@
       font-weight: 700;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: #14524f;
+      color: #166678;
     }
     .search-input {
       flex: 1 1 auto;
@@ -488,7 +500,7 @@
       transform: none;
     }
     .scroll-top-btn:focus-visible {
-      outline: 3px solid #14524f;
+      outline: 3px solid #166678;
       outline-offset: 2px;
     }
     @media (prefers-reduced-motion: reduce) {
@@ -512,7 +524,7 @@
       font-weight: 700;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: #14524f;
+      color: #166678;
     }
     .az-letter {
       min-width: 30px;
@@ -559,11 +571,11 @@
       color: #5a6a68;
       font-style: italic;
     }
-    .diocese-intro .intro-count { font-weight: 600; color: #14524f; }
+    .diocese-intro .intro-count { font-weight: 600; color: #166678; }
     .diocese-intro h3 {
       margin: 14px 0 8px;
       font-size: 0.92rem;
-      color: #14524f;
+      color: #166678;
     }
     .diocese-intro .intro-stale-note { color: #5a6a68; font-size: 0.9rem; }
     .diocese-intro .intro-names {
@@ -605,7 +617,7 @@
       font-weight: 700;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: #14524f;
+      color: #166678;
     }
     .ocr-zoom-bar button {
       min-width: 34px; height: 30px; border: 1px solid #cfdedd; border-radius: 4px;
@@ -613,7 +625,7 @@
     }
     .ocr-zoom-bar button:hover { background: #1a6b6b; border-color: #1a6b6b; color: #fff; }
     .ocr-zoom-pct {
-      min-width: 3.2rem; text-align: center; font-weight: 700; font-size: 0.9rem; color: #14524f;
+      min-width: 3.2rem; text-align: center; font-weight: 700; font-size: 0.9rem; color: #166678;
     }
     .ocr-zoom-hint { display: none; font-size: 0.75rem; color: #5a6a68; }
     @media (pointer: coarse) { .ocr-zoom-hint { display: inline; margin-left: 6px; } }
@@ -636,7 +648,7 @@
       touch-action: pan-x pan-y pinch-zoom;
     }
     #ocr-panel h1, #ocr-panel h2 {
-      color: #14524f;
+      color: #166678;
       margin: 1.35em 0 0.45em;
       font-weight: 700;
       font-size: 1.22em;
@@ -760,7 +772,7 @@
     #ocr-panel .ocr-parish-masthead {
       margin: 2.1em 0 1.15em;
       padding: 0.85em 0 0.7em;
-      border-top: 3px solid #14524f;
+      border-top: 3px solid #166678;
       border-bottom: 1px solid #c5d0c9;
     }
     #ocr-panel .ocr-parish-masthead:first-child {
@@ -772,7 +784,7 @@
       font-size: 1.45em;
       font-weight: 700;
       letter-spacing: 0.02em;
-      color: #14524f;
+      color: #166678;
       margin: 0 0 0.2em;
       line-height: 1.25;
       border: 0;
@@ -842,7 +854,7 @@
       border: 0;
     }
     .parish-section h2.section-heading {
-      color: #14524f;
+      color: #166678;
       font-size: 1.15rem;
       margin-bottom: 16px;
     }
@@ -892,7 +904,7 @@
     .empty-state { margin: 0 0 12px; color: #6b7280; font-size: 0.95rem; text-align: center; }
 
     
-    footer.pp-footer { margin-top: 40px; background: #114b4b; color: white; padding: 16px 20px; }
+    footer.pp-footer { margin-top: 40px; background: #166678; color: white; padding: 16px 20px; }
     footer.pp-footer .footer-inner { max-width: 960px; margin: 0 auto; display: flex; justify-content: flex-start; align-items: baseline; gap: 18px; flex-wrap: wrap; font-size: 0.88rem; }
     footer.pp-footer .footer-inner a { color: #d8f0ee; font-weight: 600; }
     footer.pp-footer .footer-inner a.pp-credits-link { font-size: 0.7rem; font-weight: 400; color: #9cc3bf; text-decoration: none; }
@@ -982,14 +994,13 @@
   <div class="page">
     
     <header class="header has-hero" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/2/2b/St_Macartans_Cathedral_Monaghan_Ireland.jpg/1280px-St_Macartans_Cathedral_Monaghan_Ireland.jpg');background-position:center 30%;">
-      <a class="back-link" href="../../dioceses/clogher/index.html" target="_blank" rel="noopener noreferrer">← Back to Clogher newsletters</a>
+      <a class="back-link" href="../../dioceses/clogher/index.html">← Back to Clogher newsletters</a>
       <p class="diocese-label">CLOGHER</p>
       <h1>Clones Parish Bulletin</h1>
-      <p class="stale-note">This is the newsletter from 13/12/2026 — this week&#x27;s isn&#x27;t online yet</p>
       <p class="hero-text">Mass times, notices and parish news from Clones.</p>
       
-      <p class="meta">This is the newsletter from 20/12/2026 — this week&#x27;s isn&#x27;t online yet.</p>
-      
+      <p class="meta">This week&#x27;s bulletin for Clones — 20/12/2026. Also in the Clogher Diocese newsletters.</p>
+      <a class="download-link-top pdf-force-download" href="clones.pdf" download="clones.pdf">Download (PDF)</a>
     </header>
     
 
@@ -1003,16 +1014,16 @@
       <p class="pdf-wait-note">This PDF is a large file. On a phone it can take a few moments to open. The box above shows how much has downloaded and says “PDF fully loaded” when it is ready.</p>
       <div class="pdf-frame-wrap" id="pdf-frame-wrap">
         <button type="button" class="fullscreen-btn" id="pdf-fullscreen-btn" aria-label="View PDF fullscreen" title="View fullscreen">⛶</button>
-        <iframe data-pdf-url="" title="Clones bulletin PDF"></iframe>
+        <iframe data-pdf-url="clones.pdf" title="Clones bulletin PDF"></iframe>
         
-        <div class="pdf-inpage-viewer pdf-mobile-fallback" id="pdf-inpage-viewer" data-pdf-src="">
+        <div class="pdf-inpage-viewer pdf-mobile-fallback" id="pdf-inpage-viewer" data-pdf-src="clones.pdf">
           <div class="pdf-inpage-toolbar">
             <div class="pdf-inpage-backup">
-              
-              
+              <a class="pdf-open-newtab" href="clones.pdf" target="_blank" rel="noopener noreferrer">Open PDF</a>
+              <a class="pdf-force-download" href="clones.pdf" download="clones.pdf">Download</a>
             </div>
           </div>
-          <div class="pdf-inpage-status">There is no bulletin for this Sunday.</div>
+          <div class="pdf-inpage-status">Loading PDF… This file can take a few moments to open.</div>
           <div class="pdf-inpage-pages" role="document" aria-label="Bulletin PDF pages"></div>
         </div>
       </div>
@@ -1045,8 +1056,110 @@
         </div>
         <a class="ocr-open-text" href="clones-ocr.html" target="_blank" rel="noopener noreferrer">Open text in new tab</a>
       </div>
-      <div id="ocr-panel"><header data-issue-iso="2026-11-29" data-no-bulletin="1" class="ocr-parish-masthead" id="ocr-parish-clones" data-parish-name="Clones"><h2 class="ocr-parish-name">Clones</h2></header>
-<p class="stale-note" data-no-bulletin="1">There is no bulletin for this Sunday.</p></div>
+      <div id="ocr-panel"><header class="ocr-parish-masthead" id="ocr-parish-clones" data-parish-name="Clones"><h2 class="ocr-parish-name">Clones</h2><p class="ocr-parish-date">20/12/2026</p></header>
+<p class="page-label">Page 1</p>
+<p>Sacred Heart Church, Clones, Thursday 24th &amp; Friday 25th December:</p>
+<p>Readers</p>
+<p>Vigil</p>
+<p>Ann O’Harte</p>
+<p>11.30am Jacinta Cadden</p>
+<p>Eucharistic Ministers</p>
+<p>Vigil</p>
+<p>Anthony Keogh, Bridget Bray</p>
+<p>11.30am</p>
+<p>Lily Kenny, Pauline Quigley</p>
+<p>Sacred Heart Church, Clones, Saturday 26th &amp; Sunday 27th December:</p>
+<p>Readers</p>
+<p>Vigil</p>
+<p>Mary Kirke</p>
+<p>11.30am Eileen Maguire</p>
+<p>Eucharistic Ministers</p>
+<p>Vigil</p>
+<p>Dympna Colgan, Gerard Leonard</p>
+<p>11.30am</p>
+<p>Teresa McMahon, Amy O’Harte</p>
+<p>St Macartan’s Church, Aghadrumsee, Christmas Vigil &amp; Christmas Day:</p>
+<p>Readers 7.00pm Caolan Faux 10.00am John Mohan</p>
+<p>Eucharistic Ministers 7.00pm Caoimhe Faux &amp; Daniel Crudden</p>
+<p>10.00am</p>
+<p>Eimear Grew &amp; Conor Grew</p>
+<p>St Macartan’s Church, Aghadrumsee, Sunday 27th December:</p>
+<p>Reader</p>
+<p>Yvonne Crudden</p>
+<p>Eucharistic Minister</p>
+<p>Sadhbh Nic Dhomhnaill</p>
+<p>St Alphonsus Church, Connons, Christmas Day:</p>
+<p>Reader</p>
+<p>Kathleen Maguire</p>
+<p>Eucharistic Minister</p>
+<p>Ann Hackett</p>
+<p>Deaths:</p>
+<p>We pray for</p>
+<p>Deirdre McIntyre, Monaghan Road</p>
+<p>Doreen Tracey, Abbylara &amp; formerly O’Neill Park</p>
+<p>Parish Bingo There will be no bingo on Friday 25th December or Friday 1st January 2027.</p>
+<p>Confession, the Sacrament of God’s Mercy, will be celebrated on Sunday 20th Dec in</p>
+<p>St. Tierney&#x27;s Church, Roslea, at 6.00pm and Sacred Heart Church, Clones, at 7.00pm.</p>
+<p>Congratulations to Aghadrumsee Folk Choir, Friends and volunteers for their fantastic</p>
+<p>evening of song last Friday. It was evident to all those present that a huge amount of work</p>
+<p>went into the event! It was thoroughly enjoyed by all. Our heartfelt appreciation to Musical</p>
+<p>Director, Sinead Connolly McGorman who brought it all together. Well done all!</p>
+<p>Clones Parish Senior Choir will be singing Christmas Carols from 7.40pm in Sacred Heart</p>
+<p>Church, Clones, before the Christmas Vigil Mass.</p>
+<p>We wish all who live in the Parish of Clones and our friends who live elsewhere, a very</p>
+<p>Happy Christmas. We thank you for your continued support and express our gratitude</p>
+<p>to all those who help with the running of the Parish.</p>
+<p>Fr Gabriel &amp; Fr John</p>
+<p>20th December 2026</p>
+<p>Fourth Sunday of Advent</p>
+<p>Masses and Intentions for the Week</p>
+<p>Fourth Sunday of Advent</p>
+<p>Sat 19th 7.30pm</p>
+<p>Dermot McCabe, Roslea Road &amp;</p>
+<p>Martin &amp; Mary McCabe, Limerick &amp; Largy House;</p>
+<p>Simon, Eileen &amp; Edward Rafferty, Clonmackin &amp;</p>
+<p>Rafferty Family, Clonmackin &amp; Maguire Family, Scotshouse;</p>
+<p>Phyliss, Barney &amp; Mary MacNeill, Mullinamoy</p>
+<p>Sun 20th 9.00am</p>
+<p>People of the Parish</p>
+<p>10.00am Eugene Mulligan, Donagh &amp; Mulligan Family, Killyliffer</p>
+<p>11.30am</p>
+<p>Jimmy &amp; Eileen Kearnaghan, McCurtain Street</p>
+<hr>
+<p>Tues 22nd 10.00am</p>
+<p>May &amp; Gerry Mulligan, O’Neill Park;</p>
+<p>Josie &amp; Jim Morris, Beechgrove;</p>
+<p>Liam &amp; Loretta Slowey, Carraveetra</p>
+<p>Thurs 24th</p>
+<p>Season of Christmas</p>
+<p>The Nativity of Our Lord Jesus Christ</p>
+<p>7.00pm</p>
+<p>(St Macartan’s, A’d’see) Mass of Midnight</p>
+<p>8.00pm (Sacred Heart, Clones) Mass of Midnight</p>
+<p>Fri 25th 9.00am</p>
+<p>(St Alphonsus, Connons) Mass of Dawn</p>
+<p>10.00am (St Macartan’s, A’d’see) Mass of Dawn</p>
+<p>11.30am (Sacred Heart, Clones) Mass during the Day</p>
+<hr>
+<p>The Holy Family of Jesus, Mary and Joseph</p>
+<p>Sat 26th 7.30pm</p>
+<p>Benny &amp; Brigid O’Reilly, Tiernahinch;</p>
+<p>Michael, Mary &amp; Patrick Rooney, O’Neill Park;</p>
+<p>Barney Boyle, Arranmore Island</p>
+<p>Sun 27th 10.00am Jim McCaul, Drumma (Month’s Memory)</p>
+<p>11.30am</p>
+<p>Mary O’Neill (1st Anniversary) &amp; Shane O’Neill, Abbey Street &amp;</p>
+<p>Annie &amp; Joe O’Callaghan, Abbey Street;</p>
+<p>Michael, Liam &amp; Yvonne McKernan, Clones &amp; Connons</p>
+<p>We remember with them their deceased relatives,</p>
+<p>ancestors and friends.</p>
+<p>The countdown is on… only 9 weeks until our Parish Mission of Hope!</p>
+<p>The family of Fr Jim RIP received hundreds of letters and Mass Cards in the</p>
+<p>days and weeks following his death. As it would be impossible to reply to</p>
+<p>these individually, the family have asked us to thank you all. They have taken</p>
+<p>great comfort from these and it is testament to the esteem Fr Jim was held in</p>
+<p>during his time with us in Clones. The Moore Family, Tirkeenan</p>
+<p>Clones</p></div>
       <div class="note-box">Note: The text version is made automatically from the PDF and may contain errors, so please check the original PDF.</div>
     </div>
 

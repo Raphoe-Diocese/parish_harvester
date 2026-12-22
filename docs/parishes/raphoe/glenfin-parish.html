@@ -29,7 +29,7 @@
     }
     .diocese-label {
       margin: 0 0 8px;
-      color: #14524f;
+      color: #166678;
       font-size: 0.8rem;
       letter-spacing: 0.14em;
       text-transform: uppercase;
@@ -37,7 +37,7 @@
     }
     h1 {
       margin: 0 0 8px;
-      color: #14524f;
+      color: #166678;
       font-family: Georgia, "Times New Roman", serif;
       font-size: clamp(1.55rem, 3.2vw, 2.15rem);
       font-weight: 700;
@@ -59,7 +59,7 @@
       position: relative;
       overflow: hidden;
       border: 0;
-      background-color: #14524f;
+      background-color: #166678;
       background-size: cover;
       background-repeat: no-repeat;
       padding: clamp(70px, 14vw, 150px) 20px 22px;
@@ -78,7 +78,7 @@
     .header.has-hero .stale-note { color: #ffd89a; }
     .header.has-hero .download-link-top {
       background: #fff;
-      color: #14524f;
+      color: #166678;
       padding: 8px 18px;
       border-radius: 4px;
     }
@@ -151,7 +151,7 @@
       flex: 0 0 auto;
       margin-left: 8px;
       padding: 8px 14px;
-      background: #14524f;
+      background: #166678;
       color: #fff;
       font-weight: 700;
       font-size: 0.95rem;
@@ -160,7 +160,7 @@
       border-radius: 6px;
       white-space: nowrap;
     }
-    .ocr-open-text:hover { background: #0e3b39; color: #fff; }
+    .ocr-open-text:hover { background: #11525f; color: #fff; }
     .pdf-wait-note {
       display: none;
       margin: 0 0 10px;
@@ -223,13 +223,19 @@
       justify-content: flex-start;
       gap: 8px;
       padding: 8px 10px;
-      background: #14524f;
+      background: #166678;
       color: #fff;
       flex: 0 0 auto;
     }
-    .pdf-inpage-backup { display: flex; gap: 8px; flex-wrap: wrap; }
-    .pdf-inpage-backup a { color: #fff; font-weight: 700; font-size: 0.85rem; }
-    .pdf-inpage-status { padding: 10px 12px; background: #1f3d3c; color: #d8f0ee; font-size: 0.9rem; }
+    /* Open PDF (left) / Download (right) buttons; same rules as the
+       pp-pdf-toolbar-style block that pdf-inpage-viewer.js injects. */
+    .pdf-inpage-toolbar .pdf-inpage-backup{display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:8px;width:100%}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-width:44px;min-height:44px;padding:8px 18px;background:#166678;color:#fff;border:2px solid #fff;border-radius:8px;font-weight:700;font-size:1rem;line-height:1.2;text-decoration:none;white-space:nowrap;cursor:pointer}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab:hover,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download:hover{background:#fff;color:#166678}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab:focus-visible,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download:focus-visible{outline:3px solid #ffd89a;outline-offset:2px}
+    .pdf-inpage-status { padding: 10px 12px; background: #166678; color: #fff; font-size: 0.9rem; }
+    html body .pdf-inpage-viewer .pdf-inpage-status{background:#166678;color:#fff;border-top:1px solid rgba(255,255,255,.2)}
+    html body .pdf-inpage-viewer .pdf-inpage-status.is-error{background:#ffd89a;color:#3b1f00;border-top-color:#8a5a00}
     .pdf-inpage-pages {
       box-sizing: border-box;
       flex: 0 0 auto;
@@ -374,6 +380,12 @@
       .az-expand { display: none; }
     }
 
+    html body .pdf-frame-wrap,html body .pdf-standalone-shell,html body .pdf-frame-wrap.is-native-pdf,html body .pdf-standalone-shell.is-native-pdf,html body.is-native-pdf .pdf-standalone-shell,html body .pdf-inpage-viewer,html body .pdf-mobile-fallback,html body #panel-pdf.az-expanded .pdf-inpage-viewer{height:auto!important;min-height:0!important;max-height:none!important}
+    html body .pdf-inpage-pages,html body #panel-pdf.az-expanded .pdf-inpage-pages{height:auto!important;min-height:450px!important;max-height:none!important;aspect-ratio:210/305}
+    html body #ocr-panel,html body #panel-ocr.az-expanded #ocr-panel{height:auto!important;min-height:450px!important;max-height:none!important;aspect-ratio:210/297}
+    html body .az-expand{display:none!important}
+    
+
 
     /* Search comes first in the OCR block and reads like the JUMP TO bar, so
        a reader cannot scroll past it looking for "where is the search". */
@@ -393,7 +405,7 @@
       font-weight: 700;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: #14524f;
+      color: #166678;
     }
     .search-input {
       flex: 1 1 auto;
@@ -488,7 +500,7 @@
       transform: none;
     }
     .scroll-top-btn:focus-visible {
-      outline: 3px solid #14524f;
+      outline: 3px solid #166678;
       outline-offset: 2px;
     }
     @media (prefers-reduced-motion: reduce) {
@@ -512,7 +524,7 @@
       font-weight: 700;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: #14524f;
+      color: #166678;
     }
     .az-letter {
       min-width: 30px;
@@ -559,11 +571,11 @@
       color: #5a6a68;
       font-style: italic;
     }
-    .diocese-intro .intro-count { font-weight: 600; color: #14524f; }
+    .diocese-intro .intro-count { font-weight: 600; color: #166678; }
     .diocese-intro h3 {
       margin: 14px 0 8px;
       font-size: 0.92rem;
-      color: #14524f;
+      color: #166678;
     }
     .diocese-intro .intro-stale-note { color: #5a6a68; font-size: 0.9rem; }
     .diocese-intro .intro-names {
@@ -605,7 +617,7 @@
       font-weight: 700;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: #14524f;
+      color: #166678;
     }
     .ocr-zoom-bar button {
       min-width: 34px; height: 30px; border: 1px solid #cfdedd; border-radius: 4px;
@@ -613,7 +625,7 @@
     }
     .ocr-zoom-bar button:hover { background: #1a6b6b; border-color: #1a6b6b; color: #fff; }
     .ocr-zoom-pct {
-      min-width: 3.2rem; text-align: center; font-weight: 700; font-size: 0.9rem; color: #14524f;
+      min-width: 3.2rem; text-align: center; font-weight: 700; font-size: 0.9rem; color: #166678;
     }
     .ocr-zoom-hint { display: none; font-size: 0.75rem; color: #5a6a68; }
     @media (pointer: coarse) { .ocr-zoom-hint { display: inline; margin-left: 6px; } }
@@ -636,7 +648,7 @@
       touch-action: pan-x pan-y pinch-zoom;
     }
     #ocr-panel h1, #ocr-panel h2 {
-      color: #14524f;
+      color: #166678;
       margin: 1.35em 0 0.45em;
       font-weight: 700;
       font-size: 1.22em;
@@ -760,7 +772,7 @@
     #ocr-panel .ocr-parish-masthead {
       margin: 2.1em 0 1.15em;
       padding: 0.85em 0 0.7em;
-      border-top: 3px solid #14524f;
+      border-top: 3px solid #166678;
       border-bottom: 1px solid #c5d0c9;
     }
     #ocr-panel .ocr-parish-masthead:first-child {
@@ -772,7 +784,7 @@
       font-size: 1.45em;
       font-weight: 700;
       letter-spacing: 0.02em;
-      color: #14524f;
+      color: #166678;
       margin: 0 0 0.2em;
       line-height: 1.25;
       border: 0;
@@ -842,7 +854,7 @@
       border: 0;
     }
     .parish-section h2.section-heading {
-      color: #14524f;
+      color: #166678;
       font-size: 1.15rem;
       margin-bottom: 16px;
     }
@@ -892,7 +904,7 @@
     .empty-state { margin: 0 0 12px; color: #6b7280; font-size: 0.95rem; text-align: center; }
 
     
-    footer.pp-footer { margin-top: 40px; background: #114b4b; color: white; padding: 16px 20px; }
+    footer.pp-footer { margin-top: 40px; background: #166678; color: white; padding: 16px 20px; }
     footer.pp-footer .footer-inner { max-width: 960px; margin: 0 auto; display: flex; justify-content: flex-start; align-items: baseline; gap: 18px; flex-wrap: wrap; font-size: 0.88rem; }
     footer.pp-footer .footer-inner a { color: #d8f0ee; font-weight: 600; }
     footer.pp-footer .footer-inner a.pp-credits-link { font-size: 0.7rem; font-weight: 400; color: #9cc3bf; text-decoration: none; }
@@ -982,13 +994,12 @@
   <div class="page">
     
     <header class="header has-hero" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/e/e8/Letterkenny_-_Cathedral_of_St._Eunan_and_St._Columba_-_20190421142600.jpg/1280px-Letterkenny_-_Cathedral_of_St._Eunan_and_St._Columba_-_20190421142600.jpg');background-position:center;">
-      <a class="back-link" href="../../dioceses/raphoe/index.html" target="_blank" rel="noopener noreferrer">← Back to Raphoe newsletters</a>
+      <a class="back-link" href="../../dioceses/raphoe/index.html">← Back to Raphoe newsletters</a>
       <p class="diocese-label">RAPHOE</p>
       <h1>Glenfin Parish Bulletin</h1>
-      <p class="stale-note">This is the newsletter from 06/12/2026 — this week&#x27;s isn&#x27;t online yet</p>
       <p class="hero-text">Mass times, notices and parish news from Glenfin.</p>
       
-      <p class="meta">This is the newsletter from 13/12/2026 — this week&#x27;s isn&#x27;t online yet.</p>
+      <p class="meta">Bulletin for Glenfin. Also in the Raphoe Diocese newsletters.</p>
       <a class="download-link-top pdf-force-download" href="glenfin-parish.pdf" download="glenfin-parish.pdf">Download (PDF)</a>
     </header>
     
@@ -1072,149 +1083,150 @@
 <p>Seachtaine</p>
 <p>Masses this week</p>
 <p>Monday 7 p.m.</p>
-<p>Tuesday 10 a.m. &amp; 7</p>
-<p>p.m. Wednesday &amp;</p>
+<p>Tuesday Wednesday &amp;</p>
 <p>Thursday 10 a.m.</p>
-<p>Friday Mass at 7 p.m.</p>
-<p>Adoration</p>
-<p>Please don’t forget that it</p>
-<p>takes place in the Oratory</p>
-<p>from 7 p.m.</p>
-<p>And finishing at</p>
+<p>Christmas Eve 6 p.m.</p>
+<p>in Leitir Bric (Choir &amp;</p>
+<p>Carols will be sung).</p>
 <p>9 p.m.</p>
-<p>Please come along to the ora-</p>
-<p>tory at any time during those</p>
-<p>2 hours and stay for as long</p>
-<p>or a short period as you wish.</p>
-<p>You can join in from home</p>
-<p>Saturday 5th Decem-</p>
+<p>(Glenfinn).)</p>
+<p>Blessing of Crib</p>
+<p>&amp; Tree</p>
+<p>Choir will be present for</p>
+<p>the Carols—please join</p>
+<p>in with them.</p>
+<p>Adoration</p>
+<p>Please don’t forget that it takes place in</p>
+<p>the Oratory from 7 p.m.</p>
+<p>And finishing at 9 p.m.</p>
+<p>Please come along to the oratory at any</p>
+<p>time during those 2 hours and stay for as</p>
+<p>long or a short period as you wish.</p>
+<p>Saturday 19th Dem-</p>
 <p>ber 6 p.m.</p>
-<p>Noreen Lyons</p>
-<h3 class="b-head">Months mind</h3>
-<p>Mass</p>
-<p>Sunday December 6th</p>
-<p>11 a.m.</p>
-<p>Seán (9th) &amp;</p>
-<p>Paddy Logue (34th)</p>
-<p>Monday 7th 7 p.m.</p>
-<p>Mary Browne (13th)</p>
-<p>anniversary &amp; alson Con Snr &amp; Jnr.</p>
-<p>Tuesday 8th 7 p.m.</p>
-<p>Steven</p>
-<p>2nd anniversary.</p>
-<p>Thursday 10th 10 a.m.</p>
-<p>Rose &amp; Pat McDonnell</p>
+<p>Charlie Glackin</p>
+<p>14th anniversary.</p>
+<p>Sunday 20th Decem-</p>
+<p>ber 11. a.m.</p>
+<p>Hughie &amp; Annie</p>
+<p>McGinty + Paddy &amp;</p>
+<p>Hughie &amp; Laur-</p>
+<p>ence McGinty</p>
+<p>Monday 21st December 7 p.m.</p>
+<p>Charlie McNulty</p>
+<p>4th anniversary.</p>
+<p>Friday 25th December 9.45 a.m.</p>
+<p>Carolyn McMonagle</p>
+<p>11th anniversary</p>
+<p>11 a.m. John Doherty</p>
+<p>6th anniversary</p>
+<p>Saturday 26th December 6 p.m.</p>
+<p>Margaret &amp; Conal McGinty</p>
 <h3 class="b-head">anniversaries</h3>
-<p>Friday 11th 7 p.m.</p>
-<p>Teresa Foody Ballina &amp; Stragally (8th anniversary) +</p>
-<p>parents Mary &amp; Michael Doherty.</p>
-<p>Saturday 12th 6 p.m.</p>
-<p>Seán Harte—6th anniversary.</p>
-<p>Sunday 13th December</p>
-<p>Mary Marley (25th) &amp; Francie (13th) &amp; Joe (16th)</p>
-<h3 class="b-head">anniversaries</h3>
-<p>1. Memory Bulbs - the Heritage Centre staff</p>
-<p>are taking names for this years Memory</p>
-<p>Bulbs for the Community Christmas Tree at</p>
-<p><a href="tel:+353749133108" style="color:#1d4ed8;font-weight:600;">074-9133108</a>. Bulbs are €5 each and the</p>
-<p>tree will be lit on Sunday 13th December at</p>
-<p>6pm.</p>
-<p>2. Seniors Christmas Party – the Seniors</p>
-<p>Christmas Party will take place next Sunday</p>
-<p>13th December in Ionad Pobail Gleann</p>
-<p>Fhinne. Please let the Day Centre know if you</p>
-<p>are coming.</p>
+<p>Sunday 27th December 11 a.m.</p>
+<p>Rose, Tony, &amp; Peter Carlin</p>
+<h3 class="b-head">Anniversaries</h3>
+<p>Memory Bulbs - 90+ were lit on Sunday 13th</p>
+<p>December at 6 p.m. Beside the Heritage Centre.</p>
 <p>Paróiste Chill Taobhóige</p>
 <p>Tithe Pobail Ghleann Fhinne agus</p>
 <p>Leitir Bric</p>
-<p>Second Sunday of Advent—Year B— December 6th 2026</p>
-<p>Thoughts on the Gospel for the Second Sunday of Ad-</p>
-<p>vent-</p>
-<p>December 6th 2026</p>
-<p>Last Sunday’s readings focused on the final goal and meaning of our</p>
-<p>lives. It is the reason for the coming of Christ among us. Today we</p>
-<p>begin to look more directly at the coming of God’s Son in our midst</p>
-<p>as a preparation for that final coming. The central figure in today’s</p>
-<p>Gospel is John the Baptist. But first, we need to look at the powerful</p>
-<p>passage from Isaiah in the First Reading that is in two parts. The first</p>
-<p>is a picture of the perfect King. He is a descendant of Jesse, who was</p>
-<p>the father of King David, and clearly points to Jesus. He is full of the</p>
-<p>Spirit of God and enjoys the special gifts of:…the spirit of wisdom</p>
-<p>and understanding,</p>
-<p>the spirit of counsel and might,</p>
-<p>the spirit of knowledge and the fear [reverence] of the Lord. When Jesus is baptised we will see that</p>
-<p>Spirit coming down on him in all its fullness. The second part is a picture of the age this King will inau</p>
-<p>gurate. It is a regime of justice and peace, free from danger or fear.</p>
+<p>Fourth Sunday of Advent—Year B— December 20th 2026</p>
+<p>Thoughts on the Gospel of the Fourth Sunday of Advent-</p>
+<p>December 20th 2026</p>
+<p>We come to the last Sunday before Christmas and today’s Mass</p>
+<p>readings speak about the preparations that God made for Jesus to be</p>
+<p>born among us and as one of us. As the story is told by Luke, Mary</p>
+<p>must have been truly alarmed at the words of her unexpected visitor.</p>
+<p>In the whole passage (as in the rest of Luke’s infancy narrative), we</p>
+<p>are getting an indication of what can be expected in the Gospel which follows. First, the</p>
+<p>incident is taking place in Nazareth, not exactly the centre of the earth, or even of Pales</p>
+<p>tine. A future disciple of Jesus will be heard to say with not a little cynicism: Can anything</p>
+<p>good come out of Nazareth? (John 1:46) Truly in the eyes of the more sophisticated it was</p>
+<p>something of a backwater. Yet this is the place God chooses to enter our world—not</p>
+<p>Rome, not Athens, nor any of the other great centres of power, culture and learning in the</p>
+<p>world of the time.</p>
 <p>CLG Ghleann Fhinne</p>
-<p>Lotto numbers for Tuesday 24th November were 3-7-6-8-5-2-4-1.</p>
-<p>Congratulations to Ann Moy and Peter McGinty who wins €30 each.</p>
-<p>The jackpot next week is €10,000.</p>
-<p>The CLG Ghleann Fhinne underage presentation night will take place</p>
-<p>this Sunday 6th December at 6pm in the GAA Clubhouse Hall</p>
-<p>Bord na nÓg Christmas Tractor Run The Bord na nÓg Christmas</p>
-<p>Tractor Run will take place next Sunday 13th December, more details</p>
-<p>to follow in the coming days.</p>
-<p>weekend. Tommy Herron Memorial Handball league fixtures have</p>
-<p>been released. Full list of fixtures can be found on the Club App. Best</p>
-<p>of luck to all competitors. U12s End Of Season Night</p>
-<p>Our U12 boys marked the end of their season with a trip to Arena 7.</p>
-<p>Well done to all the players and management on a successful year.</p>
-<p>CLG Ghleann Fhinne A.G.M.</p>
-<p>The Annual General Meeting of the Gleann Fhinne GAA Club will</p>
-<p>take place on Tuesday the 8th of December at 7pm. Nomination and</p>
-<p>motion forms are available from and should be returned to the club</p>
-<p>secretary Jackie via email to <a href="mailto:secretary.glenfin.donegal@gaa.ie" target="_blank" rel="noopener noreferrer">secretary.glenfin.donegal@gaa.ie</a> by</p>
-<p>Tuesday 1st of December.</p>
+<p>Lotto numbers for Tuesday 8th December were 6-4-7-5-1-2-3-8. Congratula-</p>
+<p>tions to Martin &amp; Shane O&#x27;Donnell who wins €60. The jackpot next week is</p>
+<p>€10,000.</p>
+<p>The club held its AGM on Tuesday evening in the GAA centre. The following</p>
+<p>were elected into roles. Best of luck to all in the 2027 campaign Chairperson:</p>
+<p>Paddy Doherty Secretary: Jackie O’Meara Treasurer: Liam Ward Vice Chair-</p>
+<p>person: Seamus Herron Assistant Secretary: Stephen Ward Assistant Treas-</p>
+<p>urer: Sean Bonner PRO: David Carr Registrar: Joanne McKenna Mens:</p>
+<p>County Board Delegates: Paddy Doherty &amp; Jim Quinn / Liam Ward Ladies</p>
+<p>County Board Delegates: Fiona Ward &amp; Joanne McKenna Northern Board</p>
+<p>Delegates: Paul &amp; Brendan Carr Senior Referee: Martin McCor-</p>
+<p>mick Gates Persons: Peadar Scanlon, Danny O’Donnell, Sean Bonner, Bernie</p>
+<p>Kathleen Liam Ward, Barry McDermott, Seamus Herron</p>
+<p>Umpires/ Linesmen: Pat O’Connor, Gerry Marley, Michael Bonner, Liam</p>
+<p>Ward, Sean Bonner, Hugh Boyle, PJ Scanlon, Johnny McGinty, Liam Breen,</p>
+<p>Packie Moy, Ryan Dorrian, Frank Ward. Cultural Officer: Patricia O’Connor</p>
+<p>Children’s Officer: Frank Ward Coaching Officer: Frank</p>
 <p>Club Track</p>
-<p>The track will be lit up again every Monday and Wednesday from</p>
-<p>7:00pm to 9:00pm.</p>
-<p>Cúram Leanaí an</p>
-<p>Chlochán are host-</p>
-<p>ing a Big Christmas</p>
-<p>Cuppa on Sunday</p>
-<p>6th December from</p>
-<p>10am to 1pm in the</p>
-<p>Cloghan Day Cen-</p>
-<p>tre- Everyone is</p>
-<p>welcome to come</p>
-<p>along for a Cuppa</p>
-<p>and some festive</p>
-<p>treats. All the fam-</p>
-<p>ily welcome.</p>
-<p>A Quiz will take place in the</p>
-<p>Day Centre next Friday</p>
-<p>night the 11th at 8.30 p.m.</p>
-<p>There will be a Raffle and Refresh-</p>
-<p>ments will be served. This Quiz will</p>
-<p>be in aid of the Senior Citizens</p>
-<p>Christmas Party.</p>
-<p>In aid of Lough Derg: Christmas gifts such as Candles</p>
-<p>may be purchased online at the following address.</p>
-<p>for the upkeep of Lough Derg is very limited.</p>
-<p>Parish Ministries for December:- Eucharist: Joseph Quinn Bric) Sat. Kathleen Sun</p>
-<p>Eileen McGrath/Alice Campbell</p>
-<p>Word: L.B. Freda Bhreathnach &amp; Daltaí Scoil Taobhóige. Sat. Mary McMenamin &amp; Gráinne McGinty</p>
-<p>Sun: Helen Foy &amp; Laura Martin</p>
-<p>Church Cleaners: Mary McDonnell, Mary McGill; Ann Harkin &amp; Kitty</p>
-<p>Epilepsy Ireland– Their annual church-gate collec-</p>
-<p>tion will take place next weekend 12th &amp; 13th Decem-</p>
-<p>ber. Thank you for your support in the past,</p>
-<p>Please join us at the Parish Centre, Stranorlar at 3.00pm on Sun-</p>
-<p>day the 13th of December for a 30 min Adoration. Facilitated by</p>
-<p>Fr Kieran McAteer followed by a talk and music. The Cursillo</p>
-<p>Community will host a cuppa! All welcome.</p>
-<p>Immaculate Conception—8th Decem-</p>
-<p>ber</p>
-<p>Next Tuesday, will be the Solemnity of the</p>
-<p>Immaculate Conception—Masses for this</p>
-<p>Holy Day will be as follows: Monday 7th at 7</p>
-<p>p.m. &amp; on Tuesday 10 a.m. &amp; 7 p.m.</p>
-<p>Léitheoiri– Readers for Leitir</p>
-<p>Bric.</p>
-<p>We are short of Readers for Leitir Bric</p>
-<p>at the moment and I am appealing for</p>
-<p>your help. Please let me know if you</p>
-<p>are willing to help. Thank you.</p>
+<p>The track will be lit up again every Monday and Wednesday from 7:00pm to</p>
+<p>9:00pm.</p>
+<p>Léitheoiri– Readers for Leitir Bric. Help Needed, please</p>
+<p>We are short of Readers for Leitir Bric at the moment and I am appealing for your help. Please let me</p>
+<p>know if you are willing to help. Thank you. Fr. Lorcan</p>
+<p>Christmas 2026</p>
+<p>Confessions:- Stranorlar Sunday</p>
+<p>20th from 7 p.m. Several priests available.</p>
+<p>Glenfinn Monday 21st after</p>
+<p>evening Mass—about 7.20 p.m. Extra priests.</p>
+<p>Christmas Eve Masses: Leitir Bric—6 p.m.</p>
+<p>Glenfinn—9 p.m.</p>
+<p>Christmas Day: Leitir Bric—9.45 a.m.</p>
+<p>(Taobhóg children singing) Glenfinn—11.00</p>
+<p>a.m. (Choir Singing)</p>
+<p>Epilepsy Ireland–</p>
+<p>A Thank– You</p>
+<p>to everyone who</p>
+<p>contributed to their</p>
+<p>annual church-gate</p>
+<p>collection.</p>
+<p>A total of €400</p>
+<p>raised last week-</p>
+<p>end.</p>
+<p>A thought: My dictionary defines wonderful as</p>
+<p>anything that is so unusual or magnificent that it</p>
+<p>causes wonder and amazement. Jesus was wonder-</p>
+<p>ful in his life. He mingled with sinners, yet His</p>
+<p>enemies could find not one single fault in his</p>
+<p>character. His miracles and His teaching both testi-</p>
+<p>fied to his divine authority. Christ was also won-</p>
+<p>derful in his death. He died for others just as he</p>
+<p>had lived for others.</p>
+<p>A word of Thanks to all who supported and donated</p>
+<p>to the recent QUIZ €900 was collected towards the</p>
+<p>Senior Citizens Christmas party.</p>
+<p>The next QUIZ will be held on Friday 8th of January. It will be</p>
+<p>in aid of the Day Centre. Please support it well because the</p>
+<p>Day Centre is a wonderful place to have in our parish.</p>
+<p>Cúnamh Christmas Appeal 2026:</p>
+<p>Once again it is Christmas and some</p>
+<p>people might find it hard and difficult</p>
+<p>to cope financially. CỦNAMH is still</p>
+<p>working away behind the scenes and this year</p>
+<p>alone we have helped families up to €40,000. If</p>
+<p>anyone needs a helping hand for oil, electricity or</p>
+<p>coal bills please contact CUNAMH on</p>
+<p><a href="tel:+353873974527" style="color:#1d4ed8;font-weight:600;">0873974527</a>. We are here to help very privately.</p>
+<p>Glenfin Area Council - Monthly Draw Winners</p>
+<p>Dec 2026</p>
+<p>€500 Joseph Fintown€100 Hugh &amp; Maggie Bonner, Letter-</p>
+<p>shambo; €100 Alphonsus Sharkey, Doire €100 Colin Tourish, Cor-</p>
+<p>lecky €100 Maureen McFadden, Glenswilly</p>
+<p>€100 Michael McMenamin, Trusk, Ballybofey</p>
+<p>The Christmas Draw will be printed next week</p>
+<p>By the age of sixteen Matt Talbot was alcoholic. For another twelve years he craved for alcohol and tried desperately to satisfy the craving. At</p>
+<p>twenty-eight, he took a pledge from alcohol. One</p>
+<p>Wednesday 30,</p>
+<p>Thursday 31 December and</p>
+<p>Friday 1 January we will have a Holy Hour in</p>
+<p>Raphoe chapel asking for help for all who want to give up alcohol. Each Holy Hour will be at 7.30pm. All are welcome. There are over seventy</p>
+<p>Cribs on display in St Eunan’s Church, Raphoe. The display will end on 6 January. All are very welcome at any time.</p>
 <p>Glenfin</p></div>
       <div class="note-box">Note: The text version is made automatically from the PDF and may contain errors, so please check the original PDF.</div>
     </div>
@@ -1222,7 +1234,7 @@
     <section class="parish-section">
       <h2 class="section-heading">Other RAPHOE Parishes</h2>
       <input id="parish-filter" class="parish-filter" type="search" placeholder="Filter parishes..." aria-label="Filter parishes" />
-      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="annagry"><a class="parish-link" href="annagryparish.html" target="_blank" rel="noopener noreferrer">Annagry</a></li><li class="parish-item" data-name="ardara"><a class="parish-link" href="ardara.html" target="_blank" rel="noopener noreferrer">Ardara</a></li><li class="parish-item" data-name="bruckless"><a class="parish-link" href="drive-1rjeey-ayy.html" target="_blank" rel="noopener noreferrer">Bruckless</a></li><li class="parish-item" data-name="cathedral"><a class="parish-link" href="steunanscathedral.html" target="_blank" rel="noopener noreferrer">Cathedral</a></li><li class="parish-item" data-name="drumholm (ballintra)"><a class="parish-link" href="drumholm-parish.html" target="_blank" rel="noopener noreferrer">Drumholm (Ballintra)</a></li><li class="parish-item" data-name="falcarragh"><a class="parish-link" href="naomhfionan.html" target="_blank" rel="noopener noreferrer">Falcarragh</a></li><li class="parish-item" data-name="gartan/termon (kilmacrenan)"><a class="parish-link" href="drive-1kna8f6t54.html" target="_blank" rel="noopener noreferrer">Gartan/Termon (Kilmacrenan)</a></li><li class="parish-item" data-name="glencolmcille (carrick &amp; meenaneary)"><a class="parish-link" href="glencolmcille.html" target="_blank" rel="noopener noreferrer">Glencolmcille (Carrick &amp; Meenaneary)</a></li><li class="parish-item" data-name="glenties"><a class="parish-link" href="drive-14alaxt4mv.html" target="_blank" rel="noopener noreferrer">Glenties</a></li><li class="parish-item" data-name="gortahork"><a class="parish-link" href="gort-a-choirce.html" target="_blank" rel="noopener noreferrer">Gortahork</a></li><li class="parish-item" data-name="inver"><a class="parish-link" href="inverparish.html" target="_blank" rel="noopener noreferrer">Inver</a></li><li class="parish-item" data-name="irish martyrs"><a class="parish-link" href="drive-1m6sogz3de.html" target="_blank" rel="noopener noreferrer">Irish Martyrs</a></li><li class="parish-item" data-name="kilbarron"><a class="parish-link" href="kilbarron.html" target="_blank" rel="noopener noreferrer">Kilbarron</a></li><li class="parish-item" data-name="kilcar"><a class="parish-link" href="st-carthas-church-kilcar-f94-h2y5.html" target="_blank" rel="noopener noreferrer">Kilcar</a></li><li class="parish-item" data-name="killybegs"><a class="parish-link" href="st-mary-of-the-visitation-church-killybegs.html" target="_blank" rel="noopener noreferrer">Killybegs</a></li><li class="parish-item" data-name="kincasslagh"><a class="parish-link" href="kincasslagh.html" target="_blank" rel="noopener noreferrer">Kincasslagh</a></li><li class="parish-item" data-name="milford, rathmullan &amp; kerrykeel"><a class="parish-link" href="milfordrathmullanparishes.html" target="_blank" rel="noopener noreferrer">Milford, Rathmullan &amp; Kerrykeel</a></li><li class="parish-item" data-name="raphoe"><a class="parish-link" href="drive-1jmslbrliw.html" target="_blank" rel="noopener noreferrer">Raphoe</a></li><li class="parish-item" data-name="stranolar"><a class="parish-link" href="stranorlarparish.html" target="_blank" rel="noopener noreferrer">Stranolar</a></li><li class="parish-item" data-name="tawnawilly"><a class="parish-link" href="tawnawillyparish.html" target="_blank" rel="noopener noreferrer">Tawnawilly</a></li><li class="parish-item" data-name="templecrone"><a class="parish-link" href="drive-1hh7w-ew0v.html" target="_blank" rel="noopener noreferrer">Templecrone</a></li></ul>
+      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="annagry"><a class="parish-link" href="annagryparish.html" target="_blank" rel="noopener noreferrer">Annagry</a></li><li class="parish-item" data-name="ardara"><a class="parish-link" href="ardara.html" target="_blank" rel="noopener noreferrer">Ardara</a></li><li class="parish-item" data-name="bruckless"><a class="parish-link" href="drive-1rjeey-ayy.html" target="_blank" rel="noopener noreferrer">Bruckless</a></li><li class="parish-item" data-name="cathedral"><a class="parish-link" href="steunanscathedral.html" target="_blank" rel="noopener noreferrer">Cathedral</a></li><li class="parish-item" data-name="falcarragh"><a class="parish-link" href="naomhfionan.html" target="_blank" rel="noopener noreferrer">Falcarragh</a></li><li class="parish-item" data-name="glencolmcille (carrick &amp; meenaneary)"><a class="parish-link" href="glencolmcille.html" target="_blank" rel="noopener noreferrer">Glencolmcille (Carrick &amp; Meenaneary)</a></li><li class="parish-item" data-name="glenties"><a class="parish-link" href="drive-14alaxt4mv.html" target="_blank" rel="noopener noreferrer">Glenties</a></li><li class="parish-item" data-name="inver"><a class="parish-link" href="inverparish.html" target="_blank" rel="noopener noreferrer">Inver</a></li><li class="parish-item" data-name="irish martyrs"><a class="parish-link" href="drive-1m6sogz3de.html" target="_blank" rel="noopener noreferrer">Irish Martyrs</a></li><li class="parish-item" data-name="kilbarron"><a class="parish-link" href="kilbarron.html" target="_blank" rel="noopener noreferrer">Kilbarron</a></li><li class="parish-item" data-name="kilcar"><a class="parish-link" href="st-carthas-church-kilcar-f94-h2y5.html" target="_blank" rel="noopener noreferrer">Kilcar</a></li><li class="parish-item" data-name="killybegs"><a class="parish-link" href="st-mary-of-the-visitation-church-killybegs.html" target="_blank" rel="noopener noreferrer">Killybegs</a></li><li class="parish-item" data-name="kincasslagh"><a class="parish-link" href="kincasslagh.html" target="_blank" rel="noopener noreferrer">Kincasslagh</a></li><li class="parish-item" data-name="milford, rathmullan &amp; kerrykeel"><a class="parish-link" href="milfordrathmullanparishes.html" target="_blank" rel="noopener noreferrer">Milford, Rathmullan &amp; Kerrykeel</a></li><li class="parish-item" data-name="newtown killea"><a class="parish-link" href="newtownkilleaparish.html" target="_blank" rel="noopener noreferrer">Newtown Killea</a></li><li class="parish-item" data-name="raphoe"><a class="parish-link" href="drive-1jmslbrliw.html" target="_blank" rel="noopener noreferrer">Raphoe</a></li><li class="parish-item" data-name="stranolar"><a class="parish-link" href="stranorlarparish.html" target="_blank" rel="noopener noreferrer">Stranolar</a></li><li class="parish-item" data-name="tawnawilly"><a class="parish-link" href="tawnawillyparish.html" target="_blank" rel="noopener noreferrer">Tawnawilly</a></li><li class="parish-item" data-name="templecrone"><a class="parish-link" href="drive-1hh7w-ew0v.html" target="_blank" rel="noopener noreferrer">Templecrone</a></li></ul>
     </section>
   </div>
   <footer class="pp-footer"><div class="footer-inner"><span>© 2026 Parish Press</span><a class="pp-credits-link" href="/credits/">Photo credits</a></div></footer>

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5" />
-  <title>Enniskeane &amp; Desertserges Bulletin — 13/12/2026</title>
+  <title>Enniskeane &amp; Desertserges Bulletin — 20/12/2026</title>
   <link rel="icon" type="image/png" href="/favicon.png" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   
@@ -227,9 +227,15 @@
       color: #fff;
       flex: 0 0 auto;
     }
-    .pdf-inpage-backup { display: flex; gap: 8px; flex-wrap: wrap; }
-    .pdf-inpage-backup a { color: #fff; font-weight: 700; font-size: 0.85rem; }
-    .pdf-inpage-status { padding: 10px 12px; background: #1f3d3c; color: #d8f0ee; font-size: 0.9rem; }
+    /* Open PDF (left) / Download (right) buttons; same rules as the
+       pp-pdf-toolbar-style block that pdf-inpage-viewer.js injects. */
+    .pdf-inpage-toolbar .pdf-inpage-backup{display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:8px;width:100%}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-width:44px;min-height:44px;padding:8px 18px;background:#166678;color:#fff;border:2px solid #fff;border-radius:8px;font-weight:700;font-size:1rem;line-height:1.2;text-decoration:none;white-space:nowrap;cursor:pointer}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab:hover,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download:hover{background:#fff;color:#166678}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab:focus-visible,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download:focus-visible{outline:3px solid #ffd89a;outline-offset:2px}
+    .pdf-inpage-status { padding: 10px 12px; background: #166678; color: #fff; font-size: 0.9rem; }
+    html body .pdf-inpage-viewer .pdf-inpage-status{background:#166678;color:#fff;border-top:1px solid rgba(255,255,255,.2)}
+    html body .pdf-inpage-viewer .pdf-inpage-status.is-error{background:#ffd89a;color:#3b1f00;border-top-color:#8a5a00}
     .pdf-inpage-pages {
       box-sizing: border-box;
       flex: 0 0 auto;
@@ -988,13 +994,12 @@
   <div class="page">
     
     <header class="header has-hero" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Cathedral_of_St._Mary_and_St._Anne%2C_Cork.jpg/1280px-Cathedral_of_St._Mary_and_St._Anne%2C_Cork.jpg');background-position:center 35%;">
-      <a class="back-link" href="../../dioceses/cork_and_ross/index.html" target="_blank" rel="noopener noreferrer">← Back to Cork and Ross newsletters</a>
+      <a class="back-link" href="../../dioceses/cork_and_ross/index.html">← Back to Cork and Ross newsletters</a>
       <p class="diocese-label">CORK AND ROSS</p>
       <h1>Enniskeane &amp; Desertserges Parish Bulletin</h1>
-      <p class="stale-note">This is the newsletter from 13/12/2026 — this week&#x27;s isn&#x27;t online yet</p>
       <p class="hero-text">Mass times, notices and parish news from Enniskeane &amp; Desertserges.</p>
       
-      <p class="meta">This is the newsletter from 13/12/2026 — this week&#x27;s isn&#x27;t online yet.</p>
+      <p class="meta">This week&#x27;s bulletin for Enniskeane &amp; Desertserges — 20/12/2026. Also in the Cork and Ross Diocese newsletters.</p>
       <a class="download-link-top pdf-force-download" href="enniskeanedesertserges.pdf" download="enniskeanedesertserges.pdf">Download (PDF)</a>
     </header>
     
@@ -1051,19 +1056,23 @@
         </div>
         <a class="ocr-open-text" href="enniskeanedesertserges-ocr.html" target="_blank" rel="noopener noreferrer">Open text in new tab</a>
       </div>
-      <div id="ocr-panel"><header class="ocr-parish-masthead" id="ocr-parish-enniskeane-desertserges" data-parish-name="Enniskeane &amp; Desertserges"><h2 class="ocr-parish-name">Enniskeane &amp; Desertserges</h2><p class="ocr-parish-date">13/12/2026</p></header>
+      <div id="ocr-panel"><header class="ocr-parish-masthead" id="ocr-parish-enniskeane-desertserges" data-parish-name="Enniskeane &amp; Desertserges"><h2 class="ocr-parish-name">Enniskeane &amp; Desertserges</h2><p class="ocr-parish-date">20/12/2026</p></header>
 <p class="page-label">Page 1</p>
-<p>Parish Oce Christmas</p>
+<h3 class="b-head">Parish Office</h3>
+<p>Christmas</p>
 <p>Opening Hours</p>
-<p>Tuesday 15th 9.00am - 2.00pm</p>
-<p>Thursday 17th 9.00am - 2.00pm</p>
-<p>Friday 18th 9.00am – 2.00pm</p>
 <p>Monday 21st 9.00am – 2.00pm</p>
 <p>Tuesday 22nd Closed</p>
 <p>Friday 25th Closed</p>
 <p>Tuesday 29th Closed</p>
 <p>Friday 1st January Closed</p>
 <p>Tuesday 5th January Closed</p>
+<p>Anniversary List</p>
+<p>Please note that anniversary list requests</p>
+<p>received after 2pm on Monday 21st</p>
+<p>December for inclusion on Sunday 27th</p>
+<p>December will instead be included in the</p>
+<p>anniversary lists for 2nd/3rd January 2027.</p>
 <p>Christmas Remembrance</p>
 <p>We remember our deceased especially</p>
 <p>during November through the Novena of</p>
@@ -1080,12 +1089,15 @@
 <p>Masses as we remember all those who</p>
 <p>are no longer with us.</p>
 <p>May they rest in peace.</p>
+<p>Parish Newsletter</p>
+<p>There will be no newsletter on weekend</p>
+<p>26th/27th December &amp; 2nd/3rd January.</p>
 <p>Clergy Income</p>
 <p>The Christmas Day Offertory Collection</p>
 <p>is part of the priest’s income for the year.</p>
 <p>You will find a pink envelope in your box</p>
-<p>of envelopes or at the church door. Thank</p>
-<p>you for your generosity.</p>
+<p>of envelopes or at the church doors.</p>
+<p>Thank you for your generosity.</p>
 <p>Weekly Envelopes</p>
 <p>Many thanks to all the parishioner who</p>
 <p>use the weekly numbered envelopes for</p>
@@ -1093,33 +1105,29 @@
 <p>the next year are ready to be collected at</p>
 <p>the Parish Office and come into use in</p>
 <p>January.</p>
-<p>Silent Holy Hour</p>
-<p>on Sunday 20th December at 5pm.</p>
-<p>&quot; Come let us adore &quot;</p>
 <p>Parish Assembly</p>
-<p>The next meeting will take place on</p>
-<p>Monday 14th December 7.30pm in the</p>
-<p>Parish Meeting Room.</p>
-<p>Oertory Collec!on</p>
-<p>December 6th: €1,440</p>
-<p>Building Fund: €2,075</p>
+<p>At this month’s meeting we discussed:</p>
+<p>We discussed the upcoming</p>
+<p>Community Carol Service.</p>
+<p>Members who attended the</p>
+<p>Trocaire Conference on Care of</p>
+<p>Creation gave positive feedback</p>
+<p>on it.</p>
+<p>We finished the meeting with</p>
+<p>tea/coffee and Christmas treats to</p>
+<p>mark our last meeting of 2026.</p>
+<p>Next meeting – Monday, 11th January</p>
+<p>2027</p>
+<p>Offertory Collection</p>
+<p>December 13th: €2,065</p>
 <p>Thank You</p>
-<p>Cór na nÓg Carol Service</p>
-<p>Cór na nÓg will be holding a short Carol</p>
-<p>service of Hymns, readings and prayers</p>
-<p>in Enniskeane Church on Monday 14th</p>
-<p>December at 7pm. We welcome you all</p>
-<p>to join the children and their families as</p>
-<p>we give thanks for the birth of Baby</p>
-<p>Jesus.</p>
-<p>Community Carol Service</p>
-<p>in the BEDA Hall Ballineen on</p>
-<p>Wednesday 16th December 7pm.</p>
-<p>Festive refreshments will be served.</p>
-<p>Children&#x27;s Christmas gifts will be</p>
-<p>donated to SVP. All proceeds from the</p>
-<p>collection will go to Castletown</p>
-<p>Ennniskene &amp; District First Responders.</p>
+<p>Come to the Manger</p>
+<p>An Advent Celebration</p>
+<p>Produced for Bandon Parish by the late</p>
+<p>Sr. Alphonsus O’Brien. Directed by</p>
+<p>Theresa McCarthy St. Patrick’s Church,</p>
+<p>Bandon Sunday, December 20th 2026</p>
+<p>7.30pm. All are welcome.</p>
 <p>Fun Ball Run</p>
 <p>St Marys Underage GAA are holding a</p>
 <p>Fun Ball Run on Sunday 27th December.</p>
@@ -1131,15 +1139,13 @@
 <p>per line</p>
 <p>Contact John O’Sullivan <a href="tel:+353876276557" style="color:#1d4ed8;font-weight:600;">087-6276557</a></p>
 <p>Save the Date</p>
-<h3 class="b-head">Fundraising</h3>
-<p>table Quiz in aid of Arc</p>
-<p>House Cancer Support Centre Bantry on</p>
-<p>Friday 12th February 2027 in the Village</p>
-<p>Inn Enniskeane. More details to follow</p>
-<p>later.</p>
+<p>Coppeen Community Council hosts a</p>
+<p>Music Bingo night in An Caipín on Wed.</p>
+<p>30th December at 8pm; €10 per book,</p>
+<p>great night assured.</p>
 <p>ENNISKEANE AND DESERTSERGES</p>
 <p>Churches at Ahiohill, Castletown Kinneigh and Enniskeane</p>
-<p>13th December 2026</p>
+<p>20th December 2026</p>
 <p>FR. MICHAEL KELLEHER Co-PP, Parochial House, Enniskeane. <a href="tel:+353238847769" style="color:#1d4ed8;font-weight:600;">023-8847769</a> / 087-</p>
 <p>9311472 (Calls only) (Off-duty Wed)</p>
 <h3 class="b-head">Parish Office</h3>
@@ -1158,6 +1164,7 @@
 <p>Christmas Penitenial Service</p>
 <p>Monday 21st</p>
 <p>7:30pm St Patricks Church, Bandon</p>
+<hr>
 <hr>
 <p>Christmas Week Mass Times</p>
 <p>Monday 21st</p>
@@ -1184,7 +1191,7 @@
     <section class="parish-section">
       <h2 class="section-heading">Other CORK AND ROSS Parishes</h2>
       <input id="parish-filter" class="parish-filter" type="search" placeholder="Filter parishes..." aria-label="Filter parishes" />
-      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="aughadown"><a class="parish-link" href="aughadown.html" target="_blank" rel="noopener noreferrer">Aughadown</a></li><li class="parish-item" data-name="ballincollig"><a class="parish-link" href="ballincollig.html" target="_blank" rel="noopener noreferrer">Ballincollig</a></li><li class="parish-item" data-name="ballineaspaig"><a class="parish-link" href="ballineaspaig.html" target="_blank" rel="noopener noreferrer">Ballineaspaig</a></li><li class="parish-item" data-name="ballinhassig"><a class="parish-link" href="ballinhassig.html" target="_blank" rel="noopener noreferrer">Ballinhassig</a></li><li class="parish-item" data-name="ballinlough"><a class="parish-link" href="ballinlough.html" target="_blank" rel="noopener noreferrer">Ballinlough</a></li><li class="parish-item" data-name="ballinora"><a class="parish-link" href="ballinora.html" target="_blank" rel="noopener noreferrer">Ballinora</a></li><li class="parish-item" data-name="bantry"><a class="parish-link" href="bantry.html" target="_blank" rel="noopener noreferrer">Bantry</a></li><li class="parish-item" data-name="blackrock"><a class="parish-link" href="blackrock.html" target="_blank" rel="noopener noreferrer">Blackrock</a></li><li class="parish-item" data-name="blackrock road"><a class="parish-link" href="blackrockroad.html" target="_blank" rel="noopener noreferrer">Blackrock Road</a></li><li class="parish-item" data-name="carraig na bhfear"><a class="parish-link" href="carraignabhfear.html" target="_blank" rel="noopener noreferrer">Carraig na bhFear</a></li><li class="parish-item" data-name="carrigaline"><a class="parish-link" href="carrigaline.html" target="_blank" rel="noopener noreferrer">Carrigaline</a></li><li class="parish-item" data-name="curraheen road"><a class="parish-link" href="curraheenroad.html" target="_blank" rel="noopener noreferrer">Curraheen Road</a></li><li class="parish-item" data-name="douglas &amp; rochestown"><a class="parish-link" href="douglasrochestown.html" target="_blank" rel="noopener noreferrer">Douglas &amp; Rochestown</a></li><li class="parish-item" data-name="glanmire"><a class="parish-link" href="glanmire.html" target="_blank" rel="noopener noreferrer">Glanmire</a></li><li class="parish-item" data-name="glounthaune"><a class="parish-link" href="glounthaune.html" target="_blank" rel="noopener noreferrer">Glounthaune</a></li><li class="parish-item" data-name="gurranabraher"><a class="parish-link" href="gurranabraher.html" target="_blank" rel="noopener noreferrer">Gurranabraher</a></li><li class="parish-item" data-name="kilbrittain"><a class="parish-link" href="kilbrittain.html" target="_blank" rel="noopener noreferrer">Kilbrittain</a></li><li class="parish-item" data-name="kilmacabea"><a class="parish-link" href="kilmacabea.html" target="_blank" rel="noopener noreferrer">Kilmacabea</a></li><li class="parish-item" data-name="kilmichael"><a class="parish-link" href="kilmichael.html" target="_blank" rel="noopener noreferrer">Kilmichael</a></li><li class="parish-item" data-name="kilmurry"><a class="parish-link" href="kilmurry.html" target="_blank" rel="noopener noreferrer">Kilmurry</a></li><li class="parish-item" data-name="passage west"><a class="parish-link" href="passagewest.html" target="_blank" rel="noopener noreferrer">Passage West</a></li><li class="parish-item" data-name="tracton abbey"><a class="parish-link" href="tractonabbey.html" target="_blank" rel="noopener noreferrer">Tracton Abbey</a></li><li class="parish-item" data-name="turner&#x27;s cross"><a class="parish-link" href="turnerscross.html" target="_blank" rel="noopener noreferrer">Turner&#x27;s Cross</a></li><li class="parish-item" data-name="upper mayfield"><a class="parish-link" href="uppermayfield.html" target="_blank" rel="noopener noreferrer">Upper Mayfield</a></li><li class="parish-item" data-name="watergrasshill &amp; glenville"><a class="parish-link" href="watergrasshillglenville.html" target="_blank" rel="noopener noreferrer">Watergrasshill &amp; Glenville</a></li><li class="parish-item" data-name="wilton"><a class="parish-link" href="wilton.html" target="_blank" rel="noopener noreferrer">Wilton</a></li></ul>
+      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="aughadown"><a class="parish-link" href="aughadown.html" target="_blank" rel="noopener noreferrer">Aughadown</a></li><li class="parish-item" data-name="ballincollig"><a class="parish-link" href="ballincollig.html" target="_blank" rel="noopener noreferrer">Ballincollig</a></li><li class="parish-item" data-name="ballineaspaig"><a class="parish-link" href="ballineaspaig.html" target="_blank" rel="noopener noreferrer">Ballineaspaig</a></li><li class="parish-item" data-name="ballinhassig"><a class="parish-link" href="ballinhassig.html" target="_blank" rel="noopener noreferrer">Ballinhassig</a></li><li class="parish-item" data-name="ballinlough"><a class="parish-link" href="ballinlough.html" target="_blank" rel="noopener noreferrer">Ballinlough</a></li><li class="parish-item" data-name="ballinora"><a class="parish-link" href="ballinora.html" target="_blank" rel="noopener noreferrer">Ballinora</a></li><li class="parish-item" data-name="bantry"><a class="parish-link" href="bantry.html" target="_blank" rel="noopener noreferrer">Bantry</a></li><li class="parish-item" data-name="blackrock"><a class="parish-link" href="blackrock.html" target="_blank" rel="noopener noreferrer">Blackrock</a></li><li class="parish-item" data-name="blackrock road"><a class="parish-link" href="blackrockroad.html" target="_blank" rel="noopener noreferrer">Blackrock Road</a></li><li class="parish-item" data-name="carraig na bhfear"><a class="parish-link" href="carraignabhfear.html" target="_blank" rel="noopener noreferrer">Carraig na bhFear</a></li><li class="parish-item" data-name="carrigaline"><a class="parish-link" href="carrigaline.html" target="_blank" rel="noopener noreferrer">Carrigaline</a></li><li class="parish-item" data-name="castlehaven &amp; myross"><a class="parish-link" href="castlehavenmyross.html" target="_blank" rel="noopener noreferrer">Castlehaven &amp; Myross</a></li><li class="parish-item" data-name="crosshaven"><a class="parish-link" href="crosshaven.html" target="_blank" rel="noopener noreferrer">Crosshaven</a></li><li class="parish-item" data-name="curraheen road"><a class="parish-link" href="curraheenroad.html" target="_blank" rel="noopener noreferrer">Curraheen Road</a></li><li class="parish-item" data-name="glanmire"><a class="parish-link" href="glanmire.html" target="_blank" rel="noopener noreferrer">Glanmire</a></li><li class="parish-item" data-name="gurranabraher"><a class="parish-link" href="gurranabraher.html" target="_blank" rel="noopener noreferrer">Gurranabraher</a></li><li class="parish-item" data-name="kilbrittain"><a class="parish-link" href="kilbrittain.html" target="_blank" rel="noopener noreferrer">Kilbrittain</a></li><li class="parish-item" data-name="kilmacabea"><a class="parish-link" href="kilmacabea.html" target="_blank" rel="noopener noreferrer">Kilmacabea</a></li><li class="parish-item" data-name="kilmurry"><a class="parish-link" href="kilmurry.html" target="_blank" rel="noopener noreferrer">Kilmurry</a></li><li class="parish-item" data-name="kinsale"><a class="parish-link" href="kinsale.html" target="_blank" rel="noopener noreferrer">Kinsale</a></li><li class="parish-item" data-name="murragh &amp; templemartin"><a class="parish-link" href="murraghtemplemartin.html" target="_blank" rel="noopener noreferrer">Murragh &amp; Templemartin</a></li><li class="parish-item" data-name="ovens &amp; farran"><a class="parish-link" href="ovensfarran.html" target="_blank" rel="noopener noreferrer">Ovens &amp; Farran</a></li><li class="parish-item" data-name="passage west"><a class="parish-link" href="passagewest.html" target="_blank" rel="noopener noreferrer">Passage West</a></li><li class="parish-item" data-name="tracton abbey"><a class="parish-link" href="tractonabbey.html" target="_blank" rel="noopener noreferrer">Tracton Abbey</a></li><li class="parish-item" data-name="turner&#x27;s cross"><a class="parish-link" href="turnerscross.html" target="_blank" rel="noopener noreferrer">Turner&#x27;s Cross</a></li><li class="parish-item" data-name="upper mayfield"><a class="parish-link" href="uppermayfield.html" target="_blank" rel="noopener noreferrer">Upper Mayfield</a></li><li class="parish-item" data-name="watergrasshill &amp; glenville"><a class="parish-link" href="watergrasshillglenville.html" target="_blank" rel="noopener noreferrer">Watergrasshill &amp; Glenville</a></li><li class="parish-item" data-name="wilton"><a class="parish-link" href="wilton.html" target="_blank" rel="noopener noreferrer">Wilton</a></li></ul>
     </section>
   </div>
   <footer class="pp-footer"><div class="footer-inner"><span>© 2026 Parish Press</span><a class="pp-credits-link" href="/credits/">Photo credits</a></div></footer>

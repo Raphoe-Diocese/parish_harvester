@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5" />
-  <title>Murragh &amp; Templemartin Bulletin — 06/12/2026</title>
+  <title>Murragh &amp; Templemartin Bulletin — 20/12/2026</title>
   <link rel="icon" type="image/png" href="/favicon.png" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   
@@ -29,7 +29,7 @@
     }
     .diocese-label {
       margin: 0 0 8px;
-      color: #14524f;
+      color: #166678;
       font-size: 0.8rem;
       letter-spacing: 0.14em;
       text-transform: uppercase;
@@ -37,7 +37,7 @@
     }
     h1 {
       margin: 0 0 8px;
-      color: #14524f;
+      color: #166678;
       font-family: Georgia, "Times New Roman", serif;
       font-size: clamp(1.55rem, 3.2vw, 2.15rem);
       font-weight: 700;
@@ -59,7 +59,7 @@
       position: relative;
       overflow: hidden;
       border: 0;
-      background-color: #14524f;
+      background-color: #166678;
       background-size: cover;
       background-repeat: no-repeat;
       padding: clamp(70px, 14vw, 150px) 20px 22px;
@@ -78,7 +78,7 @@
     .header.has-hero .stale-note { color: #ffd89a; }
     .header.has-hero .download-link-top {
       background: #fff;
-      color: #14524f;
+      color: #166678;
       padding: 8px 18px;
       border-radius: 4px;
     }
@@ -151,7 +151,7 @@
       flex: 0 0 auto;
       margin-left: 8px;
       padding: 8px 14px;
-      background: #14524f;
+      background: #166678;
       color: #fff;
       font-weight: 700;
       font-size: 0.95rem;
@@ -160,7 +160,7 @@
       border-radius: 6px;
       white-space: nowrap;
     }
-    .ocr-open-text:hover { background: #0e3b39; color: #fff; }
+    .ocr-open-text:hover { background: #11525f; color: #fff; }
     .pdf-wait-note {
       display: none;
       margin: 0 0 10px;
@@ -223,13 +223,19 @@
       justify-content: flex-start;
       gap: 8px;
       padding: 8px 10px;
-      background: #14524f;
+      background: #166678;
       color: #fff;
       flex: 0 0 auto;
     }
-    .pdf-inpage-backup { display: flex; gap: 8px; flex-wrap: wrap; }
-    .pdf-inpage-backup a { color: #fff; font-weight: 700; font-size: 0.85rem; }
-    .pdf-inpage-status { padding: 10px 12px; background: #1f3d3c; color: #d8f0ee; font-size: 0.9rem; }
+    /* Open PDF (left) / Download (right) buttons; same rules as the
+       pp-pdf-toolbar-style block that pdf-inpage-viewer.js injects. */
+    .pdf-inpage-toolbar .pdf-inpage-backup{display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:8px;width:100%}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-width:44px;min-height:44px;padding:8px 18px;background:#166678;color:#fff;border:2px solid #fff;border-radius:8px;font-weight:700;font-size:1rem;line-height:1.2;text-decoration:none;white-space:nowrap;cursor:pointer}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab:hover,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download:hover{background:#fff;color:#166678}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab:focus-visible,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download:focus-visible{outline:3px solid #ffd89a;outline-offset:2px}
+    .pdf-inpage-status { padding: 10px 12px; background: #166678; color: #fff; font-size: 0.9rem; }
+    html body .pdf-inpage-viewer .pdf-inpage-status{background:#166678;color:#fff;border-top:1px solid rgba(255,255,255,.2)}
+    html body .pdf-inpage-viewer .pdf-inpage-status.is-error{background:#ffd89a;color:#3b1f00;border-top-color:#8a5a00}
     .pdf-inpage-pages {
       box-sizing: border-box;
       flex: 0 0 auto;
@@ -374,6 +380,12 @@
       .az-expand { display: none; }
     }
 
+    html body .pdf-frame-wrap,html body .pdf-standalone-shell,html body .pdf-frame-wrap.is-native-pdf,html body .pdf-standalone-shell.is-native-pdf,html body.is-native-pdf .pdf-standalone-shell,html body .pdf-inpage-viewer,html body .pdf-mobile-fallback,html body #panel-pdf.az-expanded .pdf-inpage-viewer{height:auto!important;min-height:0!important;max-height:none!important}
+    html body .pdf-inpage-pages,html body #panel-pdf.az-expanded .pdf-inpage-pages{height:auto!important;min-height:450px!important;max-height:none!important;aspect-ratio:210/305}
+    html body #ocr-panel,html body #panel-ocr.az-expanded #ocr-panel{height:auto!important;min-height:450px!important;max-height:none!important;aspect-ratio:210/297}
+    html body .az-expand{display:none!important}
+    
+
 
     /* Search comes first in the OCR block and reads like the JUMP TO bar, so
        a reader cannot scroll past it looking for "where is the search". */
@@ -393,7 +405,7 @@
       font-weight: 700;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: #14524f;
+      color: #166678;
     }
     .search-input {
       flex: 1 1 auto;
@@ -488,7 +500,7 @@
       transform: none;
     }
     .scroll-top-btn:focus-visible {
-      outline: 3px solid #14524f;
+      outline: 3px solid #166678;
       outline-offset: 2px;
     }
     @media (prefers-reduced-motion: reduce) {
@@ -512,7 +524,7 @@
       font-weight: 700;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: #14524f;
+      color: #166678;
     }
     .az-letter {
       min-width: 30px;
@@ -559,11 +571,11 @@
       color: #5a6a68;
       font-style: italic;
     }
-    .diocese-intro .intro-count { font-weight: 600; color: #14524f; }
+    .diocese-intro .intro-count { font-weight: 600; color: #166678; }
     .diocese-intro h3 {
       margin: 14px 0 8px;
       font-size: 0.92rem;
-      color: #14524f;
+      color: #166678;
     }
     .diocese-intro .intro-stale-note { color: #5a6a68; font-size: 0.9rem; }
     .diocese-intro .intro-names {
@@ -605,7 +617,7 @@
       font-weight: 700;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: #14524f;
+      color: #166678;
     }
     .ocr-zoom-bar button {
       min-width: 34px; height: 30px; border: 1px solid #cfdedd; border-radius: 4px;
@@ -613,7 +625,7 @@
     }
     .ocr-zoom-bar button:hover { background: #1a6b6b; border-color: #1a6b6b; color: #fff; }
     .ocr-zoom-pct {
-      min-width: 3.2rem; text-align: center; font-weight: 700; font-size: 0.9rem; color: #14524f;
+      min-width: 3.2rem; text-align: center; font-weight: 700; font-size: 0.9rem; color: #166678;
     }
     .ocr-zoom-hint { display: none; font-size: 0.75rem; color: #5a6a68; }
     @media (pointer: coarse) { .ocr-zoom-hint { display: inline; margin-left: 6px; } }
@@ -636,7 +648,7 @@
       touch-action: pan-x pan-y pinch-zoom;
     }
     #ocr-panel h1, #ocr-panel h2 {
-      color: #14524f;
+      color: #166678;
       margin: 1.35em 0 0.45em;
       font-weight: 700;
       font-size: 1.22em;
@@ -760,7 +772,7 @@
     #ocr-panel .ocr-parish-masthead {
       margin: 2.1em 0 1.15em;
       padding: 0.85em 0 0.7em;
-      border-top: 3px solid #14524f;
+      border-top: 3px solid #166678;
       border-bottom: 1px solid #c5d0c9;
     }
     #ocr-panel .ocr-parish-masthead:first-child {
@@ -772,7 +784,7 @@
       font-size: 1.45em;
       font-weight: 700;
       letter-spacing: 0.02em;
-      color: #14524f;
+      color: #166678;
       margin: 0 0 0.2em;
       line-height: 1.25;
       border: 0;
@@ -842,7 +854,7 @@
       border: 0;
     }
     .parish-section h2.section-heading {
-      color: #14524f;
+      color: #166678;
       font-size: 1.15rem;
       margin-bottom: 16px;
     }
@@ -892,7 +904,7 @@
     .empty-state { margin: 0 0 12px; color: #6b7280; font-size: 0.95rem; text-align: center; }
 
     
-    footer.pp-footer { margin-top: 40px; background: #114b4b; color: white; padding: 16px 20px; }
+    footer.pp-footer { margin-top: 40px; background: #166678; color: white; padding: 16px 20px; }
     footer.pp-footer .footer-inner { max-width: 960px; margin: 0 auto; display: flex; justify-content: flex-start; align-items: baseline; gap: 18px; flex-wrap: wrap; font-size: 0.88rem; }
     footer.pp-footer .footer-inner a { color: #d8f0ee; font-weight: 600; }
     footer.pp-footer .footer-inner a.pp-credits-link { font-size: 0.7rem; font-weight: 400; color: #9cc3bf; text-decoration: none; }
@@ -982,13 +994,12 @@
   <div class="page">
     
     <header class="header has-hero" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Cathedral_of_St._Mary_and_St._Anne%2C_Cork.jpg/1280px-Cathedral_of_St._Mary_and_St._Anne%2C_Cork.jpg');background-position:center 35%;">
-      <a class="back-link" href="../../dioceses/cork_and_ross/index.html" target="_blank" rel="noopener noreferrer">← Back to Cork and Ross newsletters</a>
+      <a class="back-link" href="../../dioceses/cork_and_ross/index.html">← Back to Cork and Ross newsletters</a>
       <p class="diocese-label">CORK AND ROSS</p>
       <h1>Murragh &amp; Templemartin Parish Bulletin</h1>
-      <p class="stale-note">This is the newsletter from 06/12/2026 — this week&#x27;s isn&#x27;t online yet</p>
       <p class="hero-text">Mass times, notices and parish news from Murragh &amp; Templemartin.</p>
       
-      <p class="meta">This is the newsletter from 14/07/2020 — this week&#x27;s isn&#x27;t online yet.</p>
+      <p class="meta">This week&#x27;s bulletin for Murragh &amp; Templemartin — 20/12/2026. Also in the Cork and Ross Diocese newsletters.</p>
       <a class="download-link-top pdf-force-download" href="murraghtemplemartin.pdf" download="murraghtemplemartin.pdf">Download (PDF)</a>
     </header>
     
@@ -1045,153 +1056,179 @@
         </div>
         <a class="ocr-open-text" href="murraghtemplemartin-ocr.html" target="_blank" rel="noopener noreferrer">Open text in new tab</a>
       </div>
-      <div id="ocr-panel"><header class="ocr-parish-masthead" id="ocr-parish-murragh-templemartin" data-parish-name="Murragh &amp; Templemartin"><h2 class="ocr-parish-name">Murragh &amp; Templemartin</h2><p class="ocr-parish-date">06/12/2026</p></header>
+      <div id="ocr-panel"><header class="ocr-parish-masthead" id="ocr-parish-murragh-templemartin" data-parish-name="Murragh &amp; Templemartin"><h2 class="ocr-parish-name">Murragh &amp; Templemartin</h2><p class="ocr-parish-date">20/12/2026</p></header>
 <p class="page-label">Page 1</p>
-<p>Sunday 6 December 2026 – Second Sunday in Advent - Vol. 14 No. 6</p>
-<p>The Advent Wreath</p>
-<p>The circular wreath represents the fact that God has no beginning and no</p>
-<p>end. The evergreen branches stand for everlasting life. Four candles,</p>
-<p>representing Christ as the light of the world, adorn the wreath. Three of the</p>
-<p>candles are purple, a sign of penance. These candles are lit on the first,</p>
-<p>second and fourth weeks of advent. On the third week a rose candle is lit.</p>
-<p>This week is known as ‘Gaudette Sunday’, Latin for ‘rejoice’. The rose</p>
-<p>candle symbolises joy. In addition to these four candles there is a white</p>
-<p>candle in the centre of the wreath. This candle is called the Christ candle</p>
-<p>and is lit from Christmas Day onwards, to represent the birth of Christ.</p>
-<p>Baptisms</p>
-<p>The following children were recently welcomed into the Murragh &amp;</p>
-<p>Templemartin community:</p>
-<p>10 October 2026 in St Martins Church, Farnivane:</p>
-<p>Darragh O&#x27;Donovan, son of Christopher &amp; Ruth, Mount Pleasant.</p>
-<p>Ellen &amp; Sophie Begley, daughters of John &amp; Elaine, Killowen</p>
-<p>8 November 2026 in St John the Baptist Church, Newcestown:</p>
-<p>Ellie Murphy, daughter of Kieran &amp; Amy, Moskeigh.</p>
-<p>Congratulations to the children and their families.</p>
-<h3 class="b-head">Recently Deceased</h3>
-<p>Margaret (Peggy) Desmond, Quarries Cross passed away peacefully on</p>
-<p>November 11, at her home, surrounded by her loving family. Beloved wife</p>
-<p>of the late Gene and dear mother of Joan, Ann, Vera, Martin, Donal, Eileen,</p>
-<p>Pauline, Eugene, Michael, Rose, Nuala, Majella and the late Mary. Sadly</p>
-<p>missed by her loving family, sons-in-law, daughters-in-law, grandchildren,</p>
-<p>great-grandchildren, brother, sisters-in-law, nephews, nieces, neighbours,</p>
-<p>relatives and many friends. Following her requiem Mass in St. John the</p>
-<p>Baptist Church, Newcestown on November 13, her burial took place in the</p>
-<p>adjoining cemetery. May Peggy Rest In Peace.</p>
-<p>Sacristans Needed</p>
-<p>Additional sacristans are needed for St. John the Baptist church in</p>
-<p>Newcestown. If interested please contact Jacinta on <a href="tel:+353874114472" style="color:#1d4ed8;font-weight:600;">087 4114472</a>.</p>
-<p>Christmas Gifts for Nursing Home Residents</p>
-<p>Carepack.ie is a voluntary group that organises Christmas gifts to be sent to</p>
-<p>residents in nursing homes throughout Ireland. These gifts may be sent</p>
-<p>FREEPOST via Án Post or hand delivered. All support is greatly</p>
-<p>appreciated. More information and FAQ available on carepack.ie</p>
-<p>The next newsletter will issue on Sunday 20 December 2026</p>
+<p>Sunday 20 December 2026 – Fourth Sunday in Advent - Vol. 14 No. 7</p>
+<p>Christmas Services</p>
+<p>The Christmas Penitential Service for our Family of Parishes will take place</p>
+<p>on Monday December 21st at 7.30 pm in St. Patrick’s Church, Bandon.</p>
+<p>Masses: Christmas Eve – 7.00 pm Newcestown</p>
+<p>Christmas Day – 9.30 am Farnivane/11.30 am Newcestown</p>
+<p>St Stephen’s Day – 10.00 am Farnivane</p>
+<h3 class="b-head">Parish Finances</h3>
+<p>The proceeds from both churches for the month of November amounted to</p>
+<p>€5,324.24. Thank you for your generosity.</p>
+<p>Parish Envelope Boxes</p>
+<p>Parish envelope boxes will be available towards the end of the month. If you</p>
+<p>do not get a box and would like to contribute to the church finances, please</p>
+<p>email <a href="mailto:maighratha@gmail.com" target="_blank" rel="noopener noreferrer">maighratha@gmail.com</a> giving your name and address. Alternatively,</p>
+<p>if your box wasn’t delivered, please also contact us. Parishioners can also</p>
+<p>contribute online at <a href="https://www.murraghtemplemartin.com" target="_blank" rel="noopener noreferrer">www.murraghtemplemartin.com</a></p>
+<p>Ministers of the Eucharist Needed</p>
+<p>Additional Ministers of the Eucharists are needed for St. Martin’s church in</p>
+<p>Farnivane. Both men and women are welcome. Full training will be given. If</p>
+<p>interested please contact Nora on <a href="tel:+353863532961" style="color:#1d4ed8;font-weight:600;">086 3532961</a>.</p>
+<p>Come to the Manger</p>
+<p>An Advent Celebration - Produced for Bandon Parish by the late Sr.</p>
+<p>Alphonsus O’Brien Directed by Theresa McCarthy, St. Patrick’s Church,</p>
+<p>Bandon, Sunday, 20 December 2026. 7.30 pm. All are Welcome</p>
+<p>GAA Christmas Draw Prizes 7 and 14 December 2026</p>
+<p>Voucher – Sarah Collins c/o Barry O’Sullivan</p>
+<p>Voucher –Tara Condon c/o Neilus Condon</p>
+<p>Voucher – McSwiney Family c/o Diamond Bar</p>
+<p>Voucher – Mary Callanan c/o Online</p>
+<p>Voucher –Eabha Twomey c/o Timmy Twomey</p>
+<p>Voucher – Willie O’Mahony c/o Pat Curran</p>
+<p>Christmas Trees</p>
+<p>A big thank you to Jackie O’Callaghan who provided the Christmas trees for both</p>
+<p>churches this Christmas.</p>
+<p>The Newsletter Team would like to thank Jimmy Fehily for collecting the newsletter</p>
+<p>from the printers fortnightly and distributing it to the churches and beyond.</p>
+<p>The Newsletter Team would also like to wish everyone a peaceful and restful</p>
+<p>Christmas and a happy new year. The next newsletter will issue on Sunday 10</p>
+<p>January 2027.</p>
 <p>Murragh &amp; Templemartin</p>
 <hr>
 <p class="page-label">Page 2</p>
 <p>Calendar of Masses - Weekday masses are only celebrated</p>
 <p>when a priest is available</p>
-<p>Sunday 6 December: Second Sunday of Advent</p>
+<p>Sunday 20 December: Fourth Sunday of Advent</p>
 <p>9.30 am Farnivane</p>
-<p>11.30 am Newcestown – Donal Crowley, Cooleanugh</p>
-<p>Richie Collins, Newcestown</p>
-<p>Tuesday 8 December - Feast of the Immaculate</p>
-<p>Conception: 11.30 am Newcestown</p>
-<p>Wednesday 9 December: 10.00 am Newcestown</p>
-<p>Thursday 10 December: 10.00 am Farnivane</p>
-<p>Sunday 13 December: Third Sunday of Advent</p>
-<p>9.30 am Farnivane: Donal and Eileen O’Halloran, Gurranes</p>
+<p>11.30 am Newcestown: Margaret (Peggy) Desmond, Quarries</p>
+<p>Cross (month’s mind)</p>
+<p>Monday 21 December: 7.30 pm Penitential Service Bandon</p>
+<p>Tuesday 22 December: 10.00 am Newcestown</p>
+<p>Wednesday 23 December: 10.00 am Newcestown</p>
+<p>Thursday 24 December – Christmas Eve:</p>
+<p>7.00 pm Newcestown (no morning mass in Farnivane)</p>
+<p>Friday 25 December – Christmas Day:</p>
+<p>9.30 am Farnivane and 11.30 am Newcestown</p>
+<p>Saturday 26 December – St Stephen’s Day:</p>
+<p>10.00 am Farnivane</p>
+<p>Sunday 27 December - Holy Family of Jesus, Mary and</p>
+<p>Joseph</p>
+<p>9.30 am Farnivane: Betty Smith, Templemartin,</p>
+<p>Catherine Horgan, Templemartin</p>
 <p>11.30 am Newcestown</p>
-<p>Tuesday 15 December: 10.00 am Newcestown:</p>
-<p>Wednesday 16 December: 10.00 am Newcestown</p>
-<p>Thursday 17 December: 10.00 am Farnivane</p>
-<p>Sunday 20 December</p>
+<p>Tuesday 29 December: 10.00 am Newcestown:</p>
+<p>Wednesday 30 December: 10.00 am Newcestown</p>
+<p>Thursday 31 December: 10.00 am Farnivane</p>
+<p>Sunday 3 January – Second Sunday of Christmas</p>
 <p>9.30 am Farnivane</p>
-<p>11.30 am Newcestown: Margaret (Peggy) Desmond,</p>
-<p>Quarries Cross (month’s mind)</p>
-<p>Team Hope Shoebox Appeal</p>
-<p>A big thank you to everyone who contributed to the Team</p>
-<p>Hope Shoebox Appeal. 83 shoeboxes were collected from</p>
-<p>Newcestown National school which is a great result. These</p>
-<p>boxes will be delivered straight into the hands of children</p>
-<p>impacted by poverty and war. Often the shoebox is the only</p>
-<p>gift that a child receives at Christmas - Santa can’t find</p>
-<p>them because their homes have been destroyed. Thank you.</p>
-<p>Coffee Day</p>
-<p>A coffee day in aid of Dunmanway Community Hospital</p>
-<p>will take place on Saturday, 5 December, in An Caipin Bar,</p>
-<p>Coppeen, 11 am to 4 pm. All support is appreciated.</p>
-<p>A Little Christmas Cheer at Newcestown GAA!</p>
-<p>Sideline Café will be spreading a little festive magic in the</p>
-<p>Meeting Room at Newcestown GAA on Wednesday 9 and</p>
-<p>Wednesday 16 December from 6.30 pm – 9 pm!Why not</p>
-<p>wrap up warm and enjoy a lovely stroll around our walkway,</p>
-<p>taking in the fabulous new lighting. Then pop in and buy a</p>
-<p>warming cup of tea, coffee or a hot chocolate. A perfect</p>
-<p>time to warm up, catch up with friends and enjoy a little</p>
-<p>Christmas chat and cheer! Everyone is welcome – we’d love</p>
-<p>to see you there! Spread the word to friends and neighbours.</p>
-<p>Anniversaries 13 September to 4 October</p>
-<p>6 Joan O’Driscoll, Dromavane</p>
-<p>1996</p>
-<p>Denis O’Keeffe, Mawbeg West</p>
-<p>2022</p>
-<p>7 Bridget (Biddy) White, Scrahane 2001</p>
-<p>13 Peg O’Mahony, Old Park</p>
-<p>2000</p>
-<p>14 Donal O’Halloran, Gurranes</p>
-<p>1998</p>
-<p>15 Winnie Shorten, Coolanagh</p>
-<p>2016</p>
-<p>16 Frank O’Reilly, Kilcrea (Greenhill) 1997</p>
-<p>Finbarr Crowley, Killinear</p>
-<p>2017</p>
-<p>17 Donal (Dan) Crowley, Coolenaugh 2022</p>
-<p>18 Chrissie Ryan, Murragh</p>
-<p>2004</p>
-<p>Dan Crowley, Coolenaugh</p>
-<p>2022</p>
-<p>20 Michael Kelly, Templemartin 2019</p>
+<p>11.30 am Newcestown</p>
+<p>Tuesday 5 January: 10.00 am Newcestown:</p>
+<p>Wednesday 6 January: 10.00 am Newcestown</p>
+<p>Thursday 7 January: 10.00 am Farnivane</p>
+<p>Sunday 10 January – Baptism of the Lord</p>
+<p>9.30 am Farnivane: Florrie and Mary Kenneally,</p>
+<p>Templemartin</p>
+<p>11.30 am Newcestown</p>
 <p>GAA Lotto results</p>
-<p>16 November - No jackpot winner</p>
-<p>Lucky Numbers 1, 6, 23,</p>
-<p>This Weeks €20 Winners</p>
-<p>1 – Pat Kelly c/o Eileen Kelly</p>
-<p>2 – Tommy Kiely c/o Timmy Twomey</p>
-<p>3 – Teddy Fehily c/o Catherine Kelly</p>
-<p>4 – Pat Geaney c/o Pat Curran</p>
-<p>5 – Christopher O’Donovan c/o Online</p>
-<p>3 November - No jackpot winner</p>
-<p>Lucky Numbers 7, 20, 24,</p>
-<p>This Weeks €20 Winners</p>
-<p>1 – Aidan Kelleher c/o Trevor Deane</p>
-<p>2 – Twomey G. Kids c/o Timmy Twomey</p>
-<p>3 – Nora McSweeney c/o Don McSweeney</p>
-<p>4 – John O’Sullivan c/o Pat Curran</p>
-<p>5 – Delia Goggin c/o Online</p>
-<p>30 November - No jackpot winner</p>
-<p>Lucky Numbers 7, 25, 28,</p>
-<p>This Weeks €20 Winners</p>
-<p>1 – &amp; Daly c/o John McNamara</p>
-<p>2 – Riona Ni Mathuna c/o O’Mahony’s Bar</p>
-<p>3 – Eric Smith c/o Aidan O’Rourke</p>
-<p>4 – Mikey Bradfield c/o Online</p>
-<p>5 – Stephen Lynch c/o Online</p>
-<p>Jackpot €8,500</p>
-<p>Next draw 7 December in The Diamond Bar</p>
-<p>Medjugorje 2027</p>
-<p>2027 Medjugorje Pilgrimage dates are finally</p>
-<p>here including flights from Cork. Early Booking</p>
-<p>Discount is available on bookings made by 31</p>
-<p>January 2027. Contact Marian Pilgrimages in</p>
-<p>Dublin: (01) 878 8159 or email <a href="mailto:info@marian.ie" target="_blank" rel="noopener noreferrer">info@marian.ie</a></p></div>
+<p>7 December - No jackpot winner</p>
+<p>Lucky Numbers 21, 33, 45</p>
+<p>This week’s €20 winners:</p>
+<p>1 – Richard Hurley c/o Norah O’Neill</p>
+<p>2 – Chum c/o O’Mahony’s Bar</p>
+<p>3 – Michael Ryan c/o Martin Desmond</p>
+<p>4 – Mark Ryan c/o Pat Curran</p>
+<p>5 – DO’Dc/o Timmy Twomey</p>
+<p>14 December 2026 - No Jackpot Winner</p>
+<p>Lucky Numbers 17, 19, 22</p>
+<p>This week’s €20 winners:</p>
+<p>1 – Bernadette O’Mahony c/o John McNamara</p>
+<p>2 – Elise Lucey c/o O’Mahony’s Bar</p>
+<p>3 – Dr. Paddy Crowley c/o Brendan O’Callaghan</p>
+<p>4 – Tony O’Connor c/o Pat Curran</p>
+<p>5 – Helen and Maria</p>
+<p>Jackpot €9,000 Next draw 21 December - The Diamond Bar</p>
+<p>Anniversaries 6 to 20 December</p>
+<p>20 Michael Kelly, Templemartin 2019</p>
+<p>22 John Joe Lyons, Tullyglass</p>
+<p>2024</p>
+<p>23 Kitty Horgan, Farnalough</p>
+<p>2004</p>
+<p>Patrick J McCarthy, Moskeigh 2002</p>
+<p>Paddy O’Driscoll, Coolanagh</p>
+<p>2007</p>
+<p>Patrick (Paddy) Desmond, Bandon 2023</p>
+<p>24 Paddy O’Mahony, Béal na Bláth 2016</p>
+<p>25 Ann (Bebe) O’Mahony, Coolanagh 1999</p>
+<p>26 Teddy Sheehy, Lissarourke</p>
+<p>2018</p>
+<p>Sr Michael McSweeney, Franciscan</p>
+<p>Missionaries of Our Lady (late of</p>
+<p>Farnalough)</p>
+<p>2009</p>
+<p>27</p>
+<p>Catherine Horgan, Scarriff 2025</p>
+<p>28</p>
+<p>Maureen Corcoran, Cummer 2013</p>
+<p>29</p>
+<p>Betty Smith, Gurranes</p>
+<p>2023</p>
+<p>30</p>
+<p>Tim Murphy, Rathfilane,</p>
+<p>2022</p>
+<p>January</p>
+<p>1</p>
+<p>James Kelly, Tullyglass</p>
+<p>1999</p>
+<p>Dan Buckley, Bengour West 2026</p>
+<p>2</p>
+<p>Kevin Quinlan, Ballybunion</p>
+<p>and Blarney</p>
+<p>2018</p>
+<p>3</p>
+<p>Tom Collins, Gurranes</p>
+<p>2011</p>
+<p>Richard Fleming, Commons 2006</p>
+<p>4</p>
+<p>Mary Kiely, Kilbarry</p>
+<p>2000</p>
+<p>Dime Desmond, Kilbrogan 2003</p>
+<p>6</p>
+<p>Susan Murray, Keelnacranaugh 2018</p>
+<p>Canon John O’Donovan,</p>
+<p>Clonakilty (late of Farnalough) 2009</p>
+<p>Reg Good, Rushfield</p>
+<p>2006</p>
+<p>7</p>
+<p>Nora Collins, Belrose</p>
+<p>2013</p>
+<p>Tadg Canty, Farnalough</p>
+<p>2000</p>
+<p>8</p>
+<p>John Hurley, Farranthomas 2007</p>
+<p>Florrie Kenneally, Templemartin 2022</p>
+<p>9</p>
+<p>Mary O’Callaghan (née</p>
+<p>Desmond, Mossgrove) 2012</p>
+<p>John Lynch, Farnivane</p>
+<p>2002</p>
+<p>Dan Harte, Crookstown</p>
+<p>2001</p>
+<p>Jo McSweeney, Gurranes</p>
+<p>2021</p>
+<p>10</p>
+<p>Mary Geaney, Farranthomas 2006</p>
+<p>Paddy O’Donovan, Coolanagh 2004</p></div>
       <div class="note-box">Note: The text version is made automatically from the PDF and may contain errors, so please check the original PDF.</div>
     </div>
 
     <section class="parish-section">
       <h2 class="section-heading">Other CORK AND ROSS Parishes</h2>
       <input id="parish-filter" class="parish-filter" type="search" placeholder="Filter parishes..." aria-label="Filter parishes" />
-      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="aughadown"><a class="parish-link" href="aughadown.html" target="_blank" rel="noopener noreferrer">Aughadown</a></li><li class="parish-item" data-name="ballincollig"><a class="parish-link" href="ballincollig.html" target="_blank" rel="noopener noreferrer">Ballincollig</a></li><li class="parish-item" data-name="ballinhassig"><a class="parish-link" href="ballinhassig.html" target="_blank" rel="noopener noreferrer">Ballinhassig</a></li><li class="parish-item" data-name="ballinlough"><a class="parish-link" href="ballinlough.html" target="_blank" rel="noopener noreferrer">Ballinlough</a></li><li class="parish-item" data-name="ballinora"><a class="parish-link" href="ballinora.html" target="_blank" rel="noopener noreferrer">Ballinora</a></li><li class="parish-item" data-name="bantry"><a class="parish-link" href="bantry.html" target="_blank" rel="noopener noreferrer">Bantry</a></li><li class="parish-item" data-name="blackrock"><a class="parish-link" href="blackrock.html" target="_blank" rel="noopener noreferrer">Blackrock</a></li><li class="parish-item" data-name="blackrock road"><a class="parish-link" href="blackrockroad.html" target="_blank" rel="noopener noreferrer">Blackrock Road</a></li><li class="parish-item" data-name="carraig na bhfear"><a class="parish-link" href="carraignabhfear.html" target="_blank" rel="noopener noreferrer">Carraig na bhFear</a></li><li class="parish-item" data-name="carrigaline"><a class="parish-link" href="carrigaline.html" target="_blank" rel="noopener noreferrer">Carrigaline</a></li><li class="parish-item" data-name="castlehaven &amp; myross"><a class="parish-link" href="castlehavenmyross.html" target="_blank" rel="noopener noreferrer">Castlehaven &amp; Myross</a></li><li class="parish-item" data-name="enniskeane &amp; desertserges"><a class="parish-link" href="enniskeanedesertserges.html" target="_blank" rel="noopener noreferrer">Enniskeane &amp; Desertserges</a></li><li class="parish-item" data-name="glanmire"><a class="parish-link" href="glanmire.html" target="_blank" rel="noopener noreferrer">Glanmire</a></li><li class="parish-item" data-name="glounthaune"><a class="parish-link" href="glounthaune.html" target="_blank" rel="noopener noreferrer">Glounthaune</a></li><li class="parish-item" data-name="gurranabraher"><a class="parish-link" href="gurranabraher.html" target="_blank" rel="noopener noreferrer">Gurranabraher</a></li><li class="parish-item" data-name="kilbrittain"><a class="parish-link" href="kilbrittain.html" target="_blank" rel="noopener noreferrer">Kilbrittain</a></li><li class="parish-item" data-name="kilmichael"><a class="parish-link" href="kilmichael.html" target="_blank" rel="noopener noreferrer">Kilmichael</a></li><li class="parish-item" data-name="kilmurry"><a class="parish-link" href="kilmurry.html" target="_blank" rel="noopener noreferrer">Kilmurry</a></li><li class="parish-item" data-name="ovens &amp; farran"><a class="parish-link" href="ovensfarran.html" target="_blank" rel="noopener noreferrer">Ovens &amp; Farran</a></li><li class="parish-item" data-name="the cathedral"><a class="parish-link" href="thecathedral.html" target="_blank" rel="noopener noreferrer">The Cathedral</a></li><li class="parish-item" data-name="turner&#x27;s cross"><a class="parish-link" href="turnerscross.html" target="_blank" rel="noopener noreferrer">Turner&#x27;s Cross</a></li><li class="parish-item" data-name="upper mayfield"><a class="parish-link" href="uppermayfield.html" target="_blank" rel="noopener noreferrer">Upper Mayfield</a></li><li class="parish-item" data-name="watergrasshill &amp; glenville"><a class="parish-link" href="watergrasshillglenville.html" target="_blank" rel="noopener noreferrer">Watergrasshill &amp; Glenville</a></li></ul>
+      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="aughadown"><a class="parish-link" href="aughadown.html" target="_blank" rel="noopener noreferrer">Aughadown</a></li><li class="parish-item" data-name="ballincollig"><a class="parish-link" href="ballincollig.html" target="_blank" rel="noopener noreferrer">Ballincollig</a></li><li class="parish-item" data-name="ballineaspaig"><a class="parish-link" href="ballineaspaig.html" target="_blank" rel="noopener noreferrer">Ballineaspaig</a></li><li class="parish-item" data-name="ballinhassig"><a class="parish-link" href="ballinhassig.html" target="_blank" rel="noopener noreferrer">Ballinhassig</a></li><li class="parish-item" data-name="ballinlough"><a class="parish-link" href="ballinlough.html" target="_blank" rel="noopener noreferrer">Ballinlough</a></li><li class="parish-item" data-name="ballinora"><a class="parish-link" href="ballinora.html" target="_blank" rel="noopener noreferrer">Ballinora</a></li><li class="parish-item" data-name="bantry"><a class="parish-link" href="bantry.html" target="_blank" rel="noopener noreferrer">Bantry</a></li><li class="parish-item" data-name="blackrock"><a class="parish-link" href="blackrock.html" target="_blank" rel="noopener noreferrer">Blackrock</a></li><li class="parish-item" data-name="blackrock road"><a class="parish-link" href="blackrockroad.html" target="_blank" rel="noopener noreferrer">Blackrock Road</a></li><li class="parish-item" data-name="carraig na bhfear"><a class="parish-link" href="carraignabhfear.html" target="_blank" rel="noopener noreferrer">Carraig na bhFear</a></li><li class="parish-item" data-name="carrigaline"><a class="parish-link" href="carrigaline.html" target="_blank" rel="noopener noreferrer">Carrigaline</a></li><li class="parish-item" data-name="castlehaven &amp; myross"><a class="parish-link" href="castlehavenmyross.html" target="_blank" rel="noopener noreferrer">Castlehaven &amp; Myross</a></li><li class="parish-item" data-name="crosshaven"><a class="parish-link" href="crosshaven.html" target="_blank" rel="noopener noreferrer">Crosshaven</a></li><li class="parish-item" data-name="curraheen road"><a class="parish-link" href="curraheenroad.html" target="_blank" rel="noopener noreferrer">Curraheen Road</a></li><li class="parish-item" data-name="enniskeane &amp; desertserges"><a class="parish-link" href="enniskeanedesertserges.html" target="_blank" rel="noopener noreferrer">Enniskeane &amp; Desertserges</a></li><li class="parish-item" data-name="glanmire"><a class="parish-link" href="glanmire.html" target="_blank" rel="noopener noreferrer">Glanmire</a></li><li class="parish-item" data-name="gurranabraher"><a class="parish-link" href="gurranabraher.html" target="_blank" rel="noopener noreferrer">Gurranabraher</a></li><li class="parish-item" data-name="kilbrittain"><a class="parish-link" href="kilbrittain.html" target="_blank" rel="noopener noreferrer">Kilbrittain</a></li><li class="parish-item" data-name="kilmacabea"><a class="parish-link" href="kilmacabea.html" target="_blank" rel="noopener noreferrer">Kilmacabea</a></li><li class="parish-item" data-name="kilmurry"><a class="parish-link" href="kilmurry.html" target="_blank" rel="noopener noreferrer">Kilmurry</a></li><li class="parish-item" data-name="kinsale"><a class="parish-link" href="kinsale.html" target="_blank" rel="noopener noreferrer">Kinsale</a></li><li class="parish-item" data-name="ovens &amp; farran"><a class="parish-link" href="ovensfarran.html" target="_blank" rel="noopener noreferrer">Ovens &amp; Farran</a></li><li class="parish-item" data-name="passage west"><a class="parish-link" href="passagewest.html" target="_blank" rel="noopener noreferrer">Passage West</a></li><li class="parish-item" data-name="tracton abbey"><a class="parish-link" href="tractonabbey.html" target="_blank" rel="noopener noreferrer">Tracton Abbey</a></li><li class="parish-item" data-name="turner&#x27;s cross"><a class="parish-link" href="turnerscross.html" target="_blank" rel="noopener noreferrer">Turner&#x27;s Cross</a></li><li class="parish-item" data-name="upper mayfield"><a class="parish-link" href="uppermayfield.html" target="_blank" rel="noopener noreferrer">Upper Mayfield</a></li><li class="parish-item" data-name="watergrasshill &amp; glenville"><a class="parish-link" href="watergrasshillglenville.html" target="_blank" rel="noopener noreferrer">Watergrasshill &amp; Glenville</a></li><li class="parish-item" data-name="wilton"><a class="parish-link" href="wilton.html" target="_blank" rel="noopener noreferrer">Wilton</a></li></ul>
     </section>
   </div>
   <footer class="pp-footer"><div class="footer-inner"><span>© 2026 Parish Press</span><a class="pp-credits-link" href="/credits/">Photo credits</a></div></footer>

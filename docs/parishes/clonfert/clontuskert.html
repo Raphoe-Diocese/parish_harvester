@@ -29,7 +29,7 @@
     }
     .diocese-label {
       margin: 0 0 8px;
-      color: #14524f;
+      color: #166678;
       font-size: 0.8rem;
       letter-spacing: 0.14em;
       text-transform: uppercase;
@@ -37,7 +37,7 @@
     }
     h1 {
       margin: 0 0 8px;
-      color: #14524f;
+      color: #166678;
       font-family: Georgia, "Times New Roman", serif;
       font-size: clamp(1.55rem, 3.2vw, 2.15rem);
       font-weight: 700;
@@ -59,7 +59,7 @@
       position: relative;
       overflow: hidden;
       border: 0;
-      background-color: #14524f;
+      background-color: #166678;
       background-size: cover;
       background-repeat: no-repeat;
       padding: clamp(70px, 14vw, 150px) 20px 22px;
@@ -78,7 +78,7 @@
     .header.has-hero .stale-note { color: #ffd89a; }
     .header.has-hero .download-link-top {
       background: #fff;
-      color: #14524f;
+      color: #166678;
       padding: 8px 18px;
       border-radius: 4px;
     }
@@ -151,7 +151,7 @@
       flex: 0 0 auto;
       margin-left: 8px;
       padding: 8px 14px;
-      background: #14524f;
+      background: #166678;
       color: #fff;
       font-weight: 700;
       font-size: 0.95rem;
@@ -160,7 +160,7 @@
       border-radius: 6px;
       white-space: nowrap;
     }
-    .ocr-open-text:hover { background: #0e3b39; color: #fff; }
+    .ocr-open-text:hover { background: #11525f; color: #fff; }
     .pdf-wait-note {
       display: none;
       margin: 0 0 10px;
@@ -223,13 +223,19 @@
       justify-content: flex-start;
       gap: 8px;
       padding: 8px 10px;
-      background: #14524f;
+      background: #166678;
       color: #fff;
       flex: 0 0 auto;
     }
-    .pdf-inpage-backup { display: flex; gap: 8px; flex-wrap: wrap; }
-    .pdf-inpage-backup a { color: #fff; font-weight: 700; font-size: 0.85rem; }
-    .pdf-inpage-status { padding: 10px 12px; background: #1f3d3c; color: #d8f0ee; font-size: 0.9rem; }
+    /* Open PDF (left) / Download (right) buttons; same rules as the
+       pp-pdf-toolbar-style block that pdf-inpage-viewer.js injects. */
+    .pdf-inpage-toolbar .pdf-inpage-backup{display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:8px;width:100%}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-width:44px;min-height:44px;padding:8px 18px;background:#166678;color:#fff;border:2px solid #fff;border-radius:8px;font-weight:700;font-size:1rem;line-height:1.2;text-decoration:none;white-space:nowrap;cursor:pointer}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab:hover,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download:hover{background:#fff;color:#166678}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab:focus-visible,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download:focus-visible{outline:3px solid #ffd89a;outline-offset:2px}
+    .pdf-inpage-status { padding: 10px 12px; background: #166678; color: #fff; font-size: 0.9rem; }
+    html body .pdf-inpage-viewer .pdf-inpage-status{background:#166678;color:#fff;border-top:1px solid rgba(255,255,255,.2)}
+    html body .pdf-inpage-viewer .pdf-inpage-status.is-error{background:#ffd89a;color:#3b1f00;border-top-color:#8a5a00}
     .pdf-inpage-pages {
       box-sizing: border-box;
       flex: 0 0 auto;
@@ -374,6 +380,12 @@
       .az-expand { display: none; }
     }
 
+    html body .pdf-frame-wrap,html body .pdf-standalone-shell,html body .pdf-frame-wrap.is-native-pdf,html body .pdf-standalone-shell.is-native-pdf,html body.is-native-pdf .pdf-standalone-shell,html body .pdf-inpage-viewer,html body .pdf-mobile-fallback,html body #panel-pdf.az-expanded .pdf-inpage-viewer{height:auto!important;min-height:0!important;max-height:none!important}
+    html body .pdf-inpage-pages,html body #panel-pdf.az-expanded .pdf-inpage-pages{height:auto!important;min-height:450px!important;max-height:none!important;aspect-ratio:210/305}
+    html body #ocr-panel,html body #panel-ocr.az-expanded #ocr-panel{height:auto!important;min-height:450px!important;max-height:none!important;aspect-ratio:210/297}
+    html body .az-expand{display:none!important}
+    
+
 
     /* Search comes first in the OCR block and reads like the JUMP TO bar, so
        a reader cannot scroll past it looking for "where is the search". */
@@ -393,7 +405,7 @@
       font-weight: 700;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: #14524f;
+      color: #166678;
     }
     .search-input {
       flex: 1 1 auto;
@@ -488,7 +500,7 @@
       transform: none;
     }
     .scroll-top-btn:focus-visible {
-      outline: 3px solid #14524f;
+      outline: 3px solid #166678;
       outline-offset: 2px;
     }
     @media (prefers-reduced-motion: reduce) {
@@ -512,7 +524,7 @@
       font-weight: 700;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: #14524f;
+      color: #166678;
     }
     .az-letter {
       min-width: 30px;
@@ -559,11 +571,11 @@
       color: #5a6a68;
       font-style: italic;
     }
-    .diocese-intro .intro-count { font-weight: 600; color: #14524f; }
+    .diocese-intro .intro-count { font-weight: 600; color: #166678; }
     .diocese-intro h3 {
       margin: 14px 0 8px;
       font-size: 0.92rem;
-      color: #14524f;
+      color: #166678;
     }
     .diocese-intro .intro-stale-note { color: #5a6a68; font-size: 0.9rem; }
     .diocese-intro .intro-names {
@@ -605,7 +617,7 @@
       font-weight: 700;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: #14524f;
+      color: #166678;
     }
     .ocr-zoom-bar button {
       min-width: 34px; height: 30px; border: 1px solid #cfdedd; border-radius: 4px;
@@ -613,7 +625,7 @@
     }
     .ocr-zoom-bar button:hover { background: #1a6b6b; border-color: #1a6b6b; color: #fff; }
     .ocr-zoom-pct {
-      min-width: 3.2rem; text-align: center; font-weight: 700; font-size: 0.9rem; color: #14524f;
+      min-width: 3.2rem; text-align: center; font-weight: 700; font-size: 0.9rem; color: #166678;
     }
     .ocr-zoom-hint { display: none; font-size: 0.75rem; color: #5a6a68; }
     @media (pointer: coarse) { .ocr-zoom-hint { display: inline; margin-left: 6px; } }
@@ -636,7 +648,7 @@
       touch-action: pan-x pan-y pinch-zoom;
     }
     #ocr-panel h1, #ocr-panel h2 {
-      color: #14524f;
+      color: #166678;
       margin: 1.35em 0 0.45em;
       font-weight: 700;
       font-size: 1.22em;
@@ -760,7 +772,7 @@
     #ocr-panel .ocr-parish-masthead {
       margin: 2.1em 0 1.15em;
       padding: 0.85em 0 0.7em;
-      border-top: 3px solid #14524f;
+      border-top: 3px solid #166678;
       border-bottom: 1px solid #c5d0c9;
     }
     #ocr-panel .ocr-parish-masthead:first-child {
@@ -772,7 +784,7 @@
       font-size: 1.45em;
       font-weight: 700;
       letter-spacing: 0.02em;
-      color: #14524f;
+      color: #166678;
       margin: 0 0 0.2em;
       line-height: 1.25;
       border: 0;
@@ -842,7 +854,7 @@
       border: 0;
     }
     .parish-section h2.section-heading {
-      color: #14524f;
+      color: #166678;
       font-size: 1.15rem;
       margin-bottom: 16px;
     }
@@ -892,7 +904,7 @@
     .empty-state { margin: 0 0 12px; color: #6b7280; font-size: 0.95rem; text-align: center; }
 
     
-    footer.pp-footer { margin-top: 40px; background: #114b4b; color: white; padding: 16px 20px; }
+    footer.pp-footer { margin-top: 40px; background: #166678; color: white; padding: 16px 20px; }
     footer.pp-footer .footer-inner { max-width: 960px; margin: 0 auto; display: flex; justify-content: flex-start; align-items: baseline; gap: 18px; flex-wrap: wrap; font-size: 0.88rem; }
     footer.pp-footer .footer-inner a { color: #d8f0ee; font-weight: 600; }
     footer.pp-footer .footer-inner a.pp-credits-link { font-size: 0.7rem; font-weight: 400; color: #9cc3bf; text-decoration: none; }
@@ -982,13 +994,13 @@
   <div class="page">
     
     <header class="header has-hero" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Loughrea_Cathedral.jpg/1280px-Loughrea_Cathedral.jpg');background-position:center;">
-      <a class="back-link" href="../../dioceses/clonfert/index.html" target="_blank" rel="noopener noreferrer">← Back to Clonfert newsletters</a>
+      <a class="back-link" href="../../dioceses/clonfert/index.html">← Back to Clonfert newsletters</a>
       <p class="diocese-label">CLONFERT</p>
       <h1>Clontuskert Parish Bulletin</h1>
       <p class="hero-text">Mass times, notices and parish news from Clontuskert.</p>
-      <p class="stale-note">We couldn&#x27;t show this week&#x27;s newsletter for Clontuskert here. The parish may have updated it since we last checked. <a href="https://clonfertgalway.ie/parish/clontuskert/" target="_blank" rel="noopener noreferrer">View the newsletter on the parish website &rarr;</a></p>
-      <p class="meta">This is the newsletter from 13/12/2026 — this week&#x27;s isn&#x27;t online yet.</p>
-      <a class="download-link-top pdf-force-download" href="" download="bulletin.pdf">Download (PDF)</a>
+      
+      <p class="meta">Bulletin for Clontuskert. Also in the Clonfert Diocese newsletters.</p>
+      <a class="download-link-top pdf-force-download" href="clontuskert.pdf" download="clontuskert.pdf">Download (PDF)</a>
     </header>
     
 
@@ -1002,13 +1014,13 @@
       <p class="pdf-wait-note">This PDF is a large file. On a phone it can take a few moments to open. The box above shows how much has downloaded and says “PDF fully loaded” when it is ready.</p>
       <div class="pdf-frame-wrap" id="pdf-frame-wrap">
         <button type="button" class="fullscreen-btn" id="pdf-fullscreen-btn" aria-label="View PDF fullscreen" title="View fullscreen">⛶</button>
-        <iframe data-pdf-url="" title="Clontuskert bulletin PDF"></iframe>
+        <iframe data-pdf-url="clontuskert.pdf" title="Clontuskert bulletin PDF"></iframe>
         
-        <div class="pdf-inpage-viewer pdf-mobile-fallback" id="pdf-inpage-viewer" data-pdf-src="">
+        <div class="pdf-inpage-viewer pdf-mobile-fallback" id="pdf-inpage-viewer" data-pdf-src="clontuskert.pdf">
           <div class="pdf-inpage-toolbar">
             <div class="pdf-inpage-backup">
-              <a class="pdf-open-newtab" href="" target="_blank" rel="noopener noreferrer">Open PDF</a>
-              <a class="pdf-force-download" href="" download="bulletin.pdf">Download</a>
+              <a class="pdf-open-newtab" href="clontuskert.pdf" target="_blank" rel="noopener noreferrer">Open PDF</a>
+              <a class="pdf-force-download" href="clontuskert.pdf" download="clontuskert.pdf">Download</a>
             </div>
           </div>
           <div class="pdf-inpage-status">Loading PDF… This file can take a few moments to open.</div>
@@ -1045,14 +1057,96 @@
         <a class="ocr-open-text" href="clontuskert-ocr.html" target="_blank" rel="noopener noreferrer">Open text in new tab</a>
       </div>
       <div id="ocr-panel"><header class="ocr-parish-masthead" id="ocr-parish-clontuskert" data-parish-name="Clontuskert"><h2 class="ocr-parish-name">Clontuskert</h2></header>
-<div class="ocr-failed-banner" role="status">ℹ️ We couldn&#x27;t show this week&#x27;s newsletter for Clontuskert here. The parish may have updated it since we last checked. <a href="https://clonfertgalway.ie/parish/clontuskert/" target="_blank" rel="noopener noreferrer">View the newsletter on the parish website &rarr;</a></div></div>
+<p class="page-label">Page 1</p>
+<p>Masses:</p>
+<p>10am Sunday 20th December Mass for the intentions of all parishioners.</p>
+<p>7pm Thursday 24th “ -------------</p>
+<p>10am Friday 25th “ Paul Kelly, Terry Slevin.</p>
+<p>10am Sunday 27th “ ------</p>
+<p>Please continue to pray for all the sick of the parish and for peace.</p>
+<p>Readers: Sunday 6th December: John Salmon; Sunday 13th: Monica Cormican;</p>
+<p>Sunday 20th: Christy Curley; Thursday 24th: Sean Kelly; Friday 25th: The Kelly Family;</p>
+<p>Sunday 27th: Liam Howley.</p>
+<p>Ministers of the Eucharist for December: Sunday 6th: Mary Callaghan;</p>
+<p>Sunday 13th: Padraic Colohan; Sunday 20th: Jim Stephenson.</p>
+<p>Thursday 24th: Sean Kelly; Friday 25th: Maria Brennan; Sunday 27th: Frances Turley.</p>
+<p>Altar Society for December: Mary Callaghan &amp; Martina Salmon.</p>
+<p>Christmas Wishes</p>
+<p>I wish you all a peaceful and joyful Christmas. As administrator, I thank all of</p>
+<p>you involved in looking after the two parishes and the chapel in Portiuncula</p>
+<p>Hospital. You are keeping the light of faith and hope alive, and it is only with</p>
+<p>your help and cooperation that this life of the faith community will survive.</p>
+<p>I will do my best to provide the liturgical events in both parishes and I look</p>
+<p>forward to working with you.</p>
+<p>Thanks to you all – with good wishes and God’s blessings for the New Year. Fr. Bernie.</p>
+<p>Keeping Connected Why not visit Clonfert Diocese Facebook Page or follow on Clonfert Diocese</p>
+<p>Twitter.</p>
+<p>Greater Ballinasloe Syrian Refugee &amp; Gaza Christmas Appeal 2026 underway. More details</p>
+<p>St. Augustine’s Church Clontuskert - Mass Times for Christmas 2026</p>
+<p>Thursday 24th December (Christmas Eve): 7pm.</p>
+<p>Friday 25th December (Christmas Day): 10am.</p>
+<p>Ballinasloe COPD Support Group, a community-based exercise programme for people living with COPD.</p>
+<p>This exercise programme is free of charge. The classes will also offer a social gathering where individuals</p>
+<p>living with COPD can meet others who have a lived experience of this long-term lung condition. Classes</p>
+<p>are every Friday at 12pm in the Padraig Pearse GAA Club, H53 E398. New Members welcome. Please</p>
+<p>contact Katie in COPD Support Ireland on <a href="tel:+353830864118" style="color:#1d4ed8;font-weight:600;">083 086 4118</a> or email <a href="mailto:support@copd.ie" target="_blank" rel="noopener noreferrer">support@copd.ie</a> for more details and</p>
+<p>to book your place.</p>
+<p>“A Welcoming Church” - Children’s Art Competition Launched for the Dioceses of Clonfert, Galway,</p>
+<p>Kilmacduagh and Kilfenora. The Art Competition is being organised by the Diocesan Safeguarding</p>
+<p>Committee. The Competition invites children and young people to reflect on what it means to be part of</p>
+<p>a welcoming Church. Through their artwork, we hope they will share their own experiences of belonging</p>
+<p>and express how our churches can be places where everyone feels included and valued. The closing date</p>
+<p>for entries is 15 January 2027. Full competition details, rules and application forms are available below.</p>
+<p>For further information, please contact <a href="mailto:artcompetition@clonfertgalway.ie" target="_blank" rel="noopener noreferrer">artcompetition@clonfertgalway.ie</a> or telephone <a href="tel:+35391563566" style="color:#1d4ed8;font-weight:600;">091 563566</a>.</p>
+<p>Help Mary’s Meals Feed A Child This Christmas Mary’s Meals provides life-changing school meals</p>
+<p>to more than 3 million children living in some of the world’s poorest communities. It costs just €22 to</p>
+<p>feed a child with Mary’s Meals every day for a school year. We are delighted to share that each donation</p>
+<p>will have double the impact with our Double the Love campaign. Thanks to the generosity of the Tom</p>
+<p>Cunningham Trust, donations will be doubled until 11th January 2027 or until the matched funding pot</p>
+<p>has reached its limit. To donate, go to <a href="https://www.marysmeals.ie" target="_blank" rel="noopener noreferrer">www.marysmeals.ie</a> or phone 01 853 5163. Every donation is</p>
+<p>greatly appreciated. Thank you.</p>
+<p>The Lough Derg Christmas Mass Bouquet Card is an ideal gift for family and friends. Mgr Joe will offer</p>
+<p>the 10:30am Mass on Christmas Morning for the intentions of all who gave and received a Lough Derg</p>
+<p>Christmas Mass Bouquet. The Special Mass will be live streamed on</p>
+<p>World Youth Day 2027 Seoul Ages 19-30 Expression of Interest Are you interested in joining our</p>
+<p>pilgrimage to Korea for World Youth Day 2027? If so, send an email with your and parish</p>
+<p>to <a href="mailto:dlohan@clonfertgalway.ie" target="_blank" rel="noopener noreferrer">dlohan@clonfertgalway.ie</a> Travel Dates will be 27th July - 12th August 2027 approx.</p>
+<p>Relationship Counselling. ACCORD Ballinasloe offers a professional, confidential, specialist couple</p>
+<p>counselling service to couples who would like to improve their relationship. For more information or to</p>
+<p>make an appointment call <a href="tel:+353909643573" style="color:#1d4ed8;font-weight:600;">0909643573</a>/ <a href="tel:+353864149033" style="color:#1d4ed8;font-weight:600;">0864149033</a> or email <a href="mailto:Ballinasloe@accord.ie" target="_blank" rel="noopener noreferrer">Ballinasloe@accord.ie</a></p>
+<p>A Weekend Like No Other Catholic Marriage Encounter Weekend St. Mary&#x27;s, Knock, Co. Mayo</p>
+<p>Friday 9th</p>
+<p>to</p>
+<p>Sunday 11th April 2027 This residential weekend starts at 7.30pm on Friday and finishes at 4.30pm on</p>
+<p>Sunday, and is open to all married couples. Online booking only at <a href="https://www.marriageencounter.ie" target="_blank" rel="noopener noreferrer">www.marriageencounter.ie</a></p>
+<p>Progressive 25 in Ballinasloe Golf Club on Tuesday next 22nd December at 8.30pm. All welcome.</p>
+<p>Kiltormer G.A.A. Club Weekly Lottery Results 13th December - Jackpot: €6,500. Numbers drawn:</p>
+<p>2,9,17,24. No Jackpot Winner. Lucky Dips: Ann Tierney, Lily &amp; Caroline Murphy. Noel &amp; Jill Kenny,</p>
+<p>Darragh Glynn, Paul Reilly. Sellers Prize: Paschal Claffey. Jackpot next week: €6,600. Venue: Sports</p>
+<p>Complex. Thank you for your continued support.</p>
+<p>St. Brendan&#x27;s Education Centre, Abbey St., Loughrea, Co. Galway: Places available in the following</p>
+<p>course&#x27;s registration/introduction week commencing 4th January 2027: Safety and Health, Care Support,</p>
+<p>Challenging Behaviour, Activities of a Living Patient, Marketing Practice, Business Administration Skills all</p>
+<p>Level 5, Word Processing Level 3 Thursday evenings 5-8pm. Please email <a href="mailto:freda.murphy@gretb.ie" target="_blank" rel="noopener noreferrer">freda.murphy@gretb.ie</a> for</p>
+<p>registration.</p>
+<p>St. Augustine’s Church, Clontuskert</p>
+<p>Fr. Bernie Costello, Administrator</p>
+<p>Ballinasloe Faith Community Area <a href="tel:+353909643916" style="color:#1d4ed8;font-weight:600;">090 9643916</a></p>
+<p>Fourth Sunday of Advent 105.5FM Radio 20th December 2026</p>
+<p>Masses and liturgical services live streamed. <a href="https://www.churchcamlive.ie/clontuskert" target="_blank" rel="noopener noreferrer">www.churchcamlive.ie/clontuskert</a></p>
+<p>Mass Bookings &amp; notices for newsletter contact - <a href="tel:+353876305804" style="color:#1d4ed8;font-weight:600;">087 6305804</a></p>
+<p>Planning Sunday Funerals</p>
+<p>Given a reduction in the number of available priests and their advancing age please note that the</p>
+<p>Diocesan Council of Priests has asked that Sunday Funerals throughout the Diocese of Clonfert are to</p>
+<p>take place at the Normal Scheduled Sunday Masses only and not at any other time.</p>
+<p>Clontuskert</p></div>
       <div class="note-box">Note: The text version is made automatically from the PDF and may contain errors, so please check the original PDF.</div>
     </div>
 
     <section class="parish-section">
       <h2 class="section-heading">Other CLONFERT Parishes</h2>
       <input id="parish-filter" class="parish-filter" type="search" placeholder="Filter parishes..." aria-label="Filter parishes" />
-      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="aughrim &amp; kilconnell"><a class="parish-link" href="aughrimkilconnell.html" target="_blank" rel="noopener noreferrer">Aughrim &amp; Kilconnell</a></li><li class="parish-item" data-name="ballinakill &amp; derrybrien"><a class="parish-link" href="ballinakillclonfert.html" target="_blank" rel="noopener noreferrer">Ballinakill &amp; Derrybrien</a></li><li class="parish-item" data-name="ballinasloe (creagh &amp; kilclooney)"><a class="parish-link" href="ballinasloe.html" target="_blank" rel="noopener noreferrer">Ballinasloe (Creagh &amp; Kilclooney)</a></li><li class="parish-item" data-name="ballymacward &amp; gurteen"><a class="parish-link" href="ballymacwardgurteen.html" target="_blank" rel="noopener noreferrer">Ballymacward &amp; Gurteen</a></li><li class="parish-item" data-name="cappatagle &amp; kilrickle"><a class="parish-link" href="cappatagle.html" target="_blank" rel="noopener noreferrer">Cappatagle &amp; Kilrickle</a></li><li class="parish-item" data-name="clostoken (kilconieron)"><a class="parish-link" href="clostoken.html" target="_blank" rel="noopener noreferrer">Clostoken (Kilconieron)</a></li><li class="parish-item" data-name="eyrecourt, clonfert &amp; meelick"><a class="parish-link" href="eyrecourt.html" target="_blank" rel="noopener noreferrer">Eyrecourt, Clonfert &amp; Meelick</a></li><li class="parish-item" data-name="kilnadeema &amp; aille"><a class="parish-link" href="kilnadeema.html" target="_blank" rel="noopener noreferrer">Kilnadeema &amp; Aille</a></li><li class="parish-item" data-name="leitrim &amp; kilmeen"><a class="parish-link" href="leitrimclonfert.html" target="_blank" rel="noopener noreferrer">Leitrim &amp; Kilmeen</a></li><li class="parish-item" data-name="loughrea (st brendan&#x27;s cathedral)"><a class="parish-link" href="loughrea.html" target="_blank" rel="noopener noreferrer">Loughrea (St Brendan&#x27;s Cathedral)</a></li><li class="parish-item" data-name="new inn &amp; bullaun"><a class="parish-link" href="newinnbullaun.html" target="_blank" rel="noopener noreferrer">New Inn &amp; Bullaun</a></li><li class="parish-item" data-name="taughmaconnell (moore)"><a class="parish-link" href="taughmaconnell.html" target="_blank" rel="noopener noreferrer">Taughmaconnell (Moore)</a></li><li class="parish-item" data-name="tynagh"><a class="parish-link" href="tynagh.html" target="_blank" rel="noopener noreferrer">Tynagh</a></li><li class="parish-item" data-name="woodford &amp; looscaun"><a class="parish-link" href="woodford.html" target="_blank" rel="noopener noreferrer">Woodford &amp; Looscaun</a></li></ul>
+      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="ballinakill &amp; derrybrien"><a class="parish-link" href="ballinakillclonfert.html" target="_blank" rel="noopener noreferrer">Ballinakill &amp; Derrybrien</a></li><li class="parish-item" data-name="ballinasloe (creagh &amp; kilclooney)"><a class="parish-link" href="ballinasloe.html" target="_blank" rel="noopener noreferrer">Ballinasloe (Creagh &amp; Kilclooney)</a></li><li class="parish-item" data-name="ballymacward &amp; gurteen"><a class="parish-link" href="ballymacwardgurteen.html" target="_blank" rel="noopener noreferrer">Ballymacward &amp; Gurteen</a></li><li class="parish-item" data-name="cappatagle &amp; kilrickle"><a class="parish-link" href="cappatagle.html" target="_blank" rel="noopener noreferrer">Cappatagle &amp; Kilrickle</a></li><li class="parish-item" data-name="eyrecourt, clonfert &amp; meelick"><a class="parish-link" href="eyrecourt.html" target="_blank" rel="noopener noreferrer">Eyrecourt, Clonfert &amp; Meelick</a></li><li class="parish-item" data-name="leitrim &amp; kilmeen"><a class="parish-link" href="leitrimclonfert.html" target="_blank" rel="noopener noreferrer">Leitrim &amp; Kilmeen</a></li><li class="parish-item" data-name="loughrea (st brendan&#x27;s cathedral)"><a class="parish-link" href="loughrea.html" target="_blank" rel="noopener noreferrer">Loughrea (St Brendan&#x27;s Cathedral)</a></li><li class="parish-item" data-name="new inn &amp; bullaun"><a class="parish-link" href="newinnbullaun.html" target="_blank" rel="noopener noreferrer">New Inn &amp; Bullaun</a></li><li class="parish-item" data-name="taughmaconnell (moore)"><a class="parish-link" href="taughmaconnell.html" target="_blank" rel="noopener noreferrer">Taughmaconnell (Moore)</a></li><li class="parish-item" data-name="tynagh"><a class="parish-link" href="tynagh.html" target="_blank" rel="noopener noreferrer">Tynagh</a></li><li class="parish-item" data-name="woodford &amp; looscaun"><a class="parish-link" href="woodford.html" target="_blank" rel="noopener noreferrer">Woodford &amp; Looscaun</a></li></ul>
     </section>
   </div>
   <footer class="pp-footer"><div class="footer-inner"><span>© 2026 Parish Press</span><a class="pp-credits-link" href="/credits/">Photo credits</a></div></footer>

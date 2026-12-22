@@ -29,7 +29,7 @@
     }
     .diocese-label {
       margin: 0 0 8px;
-      color: #14524f;
+      color: #166678;
       font-size: 0.8rem;
       letter-spacing: 0.14em;
       text-transform: uppercase;
@@ -37,7 +37,7 @@
     }
     h1 {
       margin: 0 0 8px;
-      color: #14524f;
+      color: #166678;
       font-family: Georgia, "Times New Roman", serif;
       font-size: clamp(1.55rem, 3.2vw, 2.15rem);
       font-weight: 700;
@@ -59,7 +59,7 @@
       position: relative;
       overflow: hidden;
       border: 0;
-      background-color: #14524f;
+      background-color: #166678;
       background-size: cover;
       background-repeat: no-repeat;
       padding: clamp(70px, 14vw, 150px) 20px 22px;
@@ -78,7 +78,7 @@
     .header.has-hero .stale-note { color: #ffd89a; }
     .header.has-hero .download-link-top {
       background: #fff;
-      color: #14524f;
+      color: #166678;
       padding: 8px 18px;
       border-radius: 4px;
     }
@@ -151,7 +151,7 @@
       flex: 0 0 auto;
       margin-left: 8px;
       padding: 8px 14px;
-      background: #14524f;
+      background: #166678;
       color: #fff;
       font-weight: 700;
       font-size: 0.95rem;
@@ -160,7 +160,7 @@
       border-radius: 6px;
       white-space: nowrap;
     }
-    .ocr-open-text:hover { background: #0e3b39; color: #fff; }
+    .ocr-open-text:hover { background: #11525f; color: #fff; }
     .pdf-wait-note {
       display: none;
       margin: 0 0 10px;
@@ -223,13 +223,19 @@
       justify-content: flex-start;
       gap: 8px;
       padding: 8px 10px;
-      background: #14524f;
+      background: #166678;
       color: #fff;
       flex: 0 0 auto;
     }
-    .pdf-inpage-backup { display: flex; gap: 8px; flex-wrap: wrap; }
-    .pdf-inpage-backup a { color: #fff; font-weight: 700; font-size: 0.85rem; }
-    .pdf-inpage-status { padding: 10px 12px; background: #1f3d3c; color: #d8f0ee; font-size: 0.9rem; }
+    /* Open PDF (left) / Download (right) buttons; same rules as the
+       pp-pdf-toolbar-style block that pdf-inpage-viewer.js injects. */
+    .pdf-inpage-toolbar .pdf-inpage-backup{display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:8px;width:100%}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-width:44px;min-height:44px;padding:8px 18px;background:#166678;color:#fff;border:2px solid #fff;border-radius:8px;font-weight:700;font-size:1rem;line-height:1.2;text-decoration:none;white-space:nowrap;cursor:pointer}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab:hover,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download:hover{background:#fff;color:#166678}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab:focus-visible,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download:focus-visible{outline:3px solid #ffd89a;outline-offset:2px}
+    .pdf-inpage-status { padding: 10px 12px; background: #166678; color: #fff; font-size: 0.9rem; }
+    html body .pdf-inpage-viewer .pdf-inpage-status{background:#166678;color:#fff;border-top:1px solid rgba(255,255,255,.2)}
+    html body .pdf-inpage-viewer .pdf-inpage-status.is-error{background:#ffd89a;color:#3b1f00;border-top-color:#8a5a00}
     .pdf-inpage-pages {
       box-sizing: border-box;
       flex: 0 0 auto;
@@ -374,6 +380,12 @@
       .az-expand { display: none; }
     }
 
+    html body .pdf-frame-wrap,html body .pdf-standalone-shell,html body .pdf-frame-wrap.is-native-pdf,html body .pdf-standalone-shell.is-native-pdf,html body.is-native-pdf .pdf-standalone-shell,html body .pdf-inpage-viewer,html body .pdf-mobile-fallback,html body #panel-pdf.az-expanded .pdf-inpage-viewer{height:auto!important;min-height:0!important;max-height:none!important}
+    html body .pdf-inpage-pages,html body #panel-pdf.az-expanded .pdf-inpage-pages{height:auto!important;min-height:450px!important;max-height:none!important;aspect-ratio:210/305}
+    html body #ocr-panel,html body #panel-ocr.az-expanded #ocr-panel{height:auto!important;min-height:450px!important;max-height:none!important;aspect-ratio:210/297}
+    html body .az-expand{display:none!important}
+    
+
 
     /* Search comes first in the OCR block and reads like the JUMP TO bar, so
        a reader cannot scroll past it looking for "where is the search". */
@@ -393,7 +405,7 @@
       font-weight: 700;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: #14524f;
+      color: #166678;
     }
     .search-input {
       flex: 1 1 auto;
@@ -488,7 +500,7 @@
       transform: none;
     }
     .scroll-top-btn:focus-visible {
-      outline: 3px solid #14524f;
+      outline: 3px solid #166678;
       outline-offset: 2px;
     }
     @media (prefers-reduced-motion: reduce) {
@@ -512,7 +524,7 @@
       font-weight: 700;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: #14524f;
+      color: #166678;
     }
     .az-letter {
       min-width: 30px;
@@ -559,11 +571,11 @@
       color: #5a6a68;
       font-style: italic;
     }
-    .diocese-intro .intro-count { font-weight: 600; color: #14524f; }
+    .diocese-intro .intro-count { font-weight: 600; color: #166678; }
     .diocese-intro h3 {
       margin: 14px 0 8px;
       font-size: 0.92rem;
-      color: #14524f;
+      color: #166678;
     }
     .diocese-intro .intro-stale-note { color: #5a6a68; font-size: 0.9rem; }
     .diocese-intro .intro-names {
@@ -605,7 +617,7 @@
       font-weight: 700;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: #14524f;
+      color: #166678;
     }
     .ocr-zoom-bar button {
       min-width: 34px; height: 30px; border: 1px solid #cfdedd; border-radius: 4px;
@@ -613,7 +625,7 @@
     }
     .ocr-zoom-bar button:hover { background: #1a6b6b; border-color: #1a6b6b; color: #fff; }
     .ocr-zoom-pct {
-      min-width: 3.2rem; text-align: center; font-weight: 700; font-size: 0.9rem; color: #14524f;
+      min-width: 3.2rem; text-align: center; font-weight: 700; font-size: 0.9rem; color: #166678;
     }
     .ocr-zoom-hint { display: none; font-size: 0.75rem; color: #5a6a68; }
     @media (pointer: coarse) { .ocr-zoom-hint { display: inline; margin-left: 6px; } }
@@ -636,7 +648,7 @@
       touch-action: pan-x pan-y pinch-zoom;
     }
     #ocr-panel h1, #ocr-panel h2 {
-      color: #14524f;
+      color: #166678;
       margin: 1.35em 0 0.45em;
       font-weight: 700;
       font-size: 1.22em;
@@ -760,7 +772,7 @@
     #ocr-panel .ocr-parish-masthead {
       margin: 2.1em 0 1.15em;
       padding: 0.85em 0 0.7em;
-      border-top: 3px solid #14524f;
+      border-top: 3px solid #166678;
       border-bottom: 1px solid #c5d0c9;
     }
     #ocr-panel .ocr-parish-masthead:first-child {
@@ -772,7 +784,7 @@
       font-size: 1.45em;
       font-weight: 700;
       letter-spacing: 0.02em;
-      color: #14524f;
+      color: #166678;
       margin: 0 0 0.2em;
       line-height: 1.25;
       border: 0;
@@ -842,7 +854,7 @@
       border: 0;
     }
     .parish-section h2.section-heading {
-      color: #14524f;
+      color: #166678;
       font-size: 1.15rem;
       margin-bottom: 16px;
     }
@@ -892,7 +904,7 @@
     .empty-state { margin: 0 0 12px; color: #6b7280; font-size: 0.95rem; text-align: center; }
 
     
-    footer.pp-footer { margin-top: 40px; background: #114b4b; color: white; padding: 16px 20px; }
+    footer.pp-footer { margin-top: 40px; background: #166678; color: white; padding: 16px 20px; }
     footer.pp-footer .footer-inner { max-width: 960px; margin: 0 auto; display: flex; justify-content: flex-start; align-items: baseline; gap: 18px; flex-wrap: wrap; font-size: 0.88rem; }
     footer.pp-footer .footer-inner a { color: #d8f0ee; font-weight: 600; }
     footer.pp-footer .footer-inner a.pp-credits-link { font-size: 0.7rem; font-weight: 400; color: #9cc3bf; text-decoration: none; }
@@ -982,13 +994,12 @@
   <div class="page">
     
     <header class="header has-hero" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/a/a9/Thurles_-_Cathedral_of_the_Assumption%2C_Thurles_-_20200803112839.jpg/1280px-Thurles_-_Cathedral_of_the_Assumption%2C_Thurles_-_20200803112839.jpg');background-position:center 40%;">
-      <a class="back-link" href="../../dioceses/cashel_and_emly/index.html" target="_blank" rel="noopener noreferrer">← Back to Cashel and Emly newsletters</a>
+      <a class="back-link" href="../../dioceses/cashel_and_emly/index.html">← Back to Cashel and Emly newsletters</a>
       <p class="diocese-label">CASHEL AND EMLY</p>
       <h1>Emly Parish Bulletin</h1>
-      <p class="stale-note">Latest bulletin we have is not from this week — this parish usually posts by Wednesday; we check again then</p>
       <p class="hero-text">Mass times, notices and parish news from Emly.</p>
       
-      <p class="meta">Latest bulletin we have is not from this week. This parish usually posts its newsletter by Wednesday.</p>
+      <p class="meta">Bulletin for Emly. Also in the Cashel and Emly Diocese newsletters.</p>
       <a class="download-link-top pdf-force-download" href="emly.pdf" download="emly.pdf">Download (PDF)</a>
     </header>
     
@@ -1048,69 +1059,93 @@
       <div id="ocr-panel"><header class="ocr-parish-masthead" id="ocr-parish-emly" data-parish-name="Emly"><h2 class="ocr-parish-name">Emly</h2></header>
 <p class="page-label">Page 1</p>
 <p>Emly Parish Bulletin</p>
-<p>6th December 2026, 2nd Sunday of Advent.</p>
-<p>Contact Details: Fr. Michael Kennedy, Administrator of Emly ( &amp; P.P. Lattin/Cullen ), <a href="tel:+353874147229" style="color:#1d4ed8;font-weight:600;">087-414 7229</a>; Fr. Bernie Moloney A.P, <a href="tel:+3536257111" style="color:#1d4ed8;font-weight:600;">062- 57111</a>, <a href="tel:+353876366656" style="color:#1d4ed8;font-weight:600;">087-636 6656</a>; Fr. Seamus Rochford, <a href="tel:+3536257103" style="color:#1d4ed8;font-weight:600;">062-57103</a>; Tomás O’Connell, (Pallasgreen/Templebraden), ; <a href="tel:+353613841124" style="color:#1d4ed8;font-weight:600;">061-384 1124</a>, <a href="tel:+353876482544" style="color:#1d4ed8;font-weight:600;">087-648 2544</a> .</p>
-<h3 class="b-head">Mass Times</h3>
-<p>Sunday &amp; Tuesday-11.15am; Weekdays - Wednesday &amp; Friday, 10.00am.</p>
-<p>Sat 12th-Nicker 6.15pm., Kilteely 7.30pm;</p>
-<p>Sun 13th-Templebraden 9.30, Lattin 10.15am Tuesday, 8th Dec: Feast of Immaculate Conception of the Blessed Virgin Mary, Holy Day Masses: Monday - Nicker 6.15pm, Kilteely 7.30pm; Tuesday - Lattin 10.15am; Emly,</p>
-<p>Tuesday 11.15am, School &amp; Parish Mass.</p>
+<p>20th &amp; 27th December 2026, 4th Sunday of Advent.</p>
+<p>Contact Details: Fr. Michael Kennedy, Administrator of Emly ( &amp; P.P. Lattin/Cullen ), 087</p>
+<p>414 7229; Fr. Bernie Moloney A.P, <a href="tel:+3536257111" style="color:#1d4ed8;font-weight:600;">062- 57111</a>, <a href="tel:+353876366656" style="color:#1d4ed8;font-weight:600;">087-636 6656</a>; Fr. Seamus Rochford,</p>
+<p><a href="tel:+3536257103" style="color:#1d4ed8;font-weight:600;">062-57103</a>; Tomás O’Connell, (Pallasgreen/Templebraden), ; <a href="tel:+353613841124" style="color:#1d4ed8;font-weight:600;">061-384 1124</a>, <a href="tel:+353876482544" style="color:#1d4ed8;font-weight:600;">087-648 2544</a>.</p>
+<p>Masses:– Sunday 11.15am, Wednesday 10.00am, Friday 25th – 11.15am.</p>
+<p>Christmas: Eve Masses – 5.00pm, Cullen; 6.15pm, Nicker; 7.30pm, Kilteely. Morning:</p>
+<p>9.00am, Dromkeen; 9.30am, Templebraden; 10.15am, Lattin; 11.15am, Emly.</p>
+<p>Weekend: Sat 26th: 6.15pm, Nicker; 7.30pm, Kilteely; . Sun 27th: Templebraden, 9.30am;</p>
+<p>10.15am, Lattin; 11.15am, Emly. Weekdays: Mon 28th – Sat 2nd Jan, 9.30am Lattin;</p>
+<p>Wednesday 30th, 10.00am Emly;</p>
+<p>New Year, Mass Fri 1st – 10.00am, Emly. Adoration/Holy Hour for Peace: 10.30am –</p>
+<p>11.30am. World Peace Day. We pray that the Ceasefire in Ukraine will grow to become</p>
+<p>permanent. 1st January – solemn feastday of the Blessed Virgin Mary, Mother of God.</p>
+<p>Deaths: James Burke, Ballyvistea.</p>
+<p>Helen O’Meara, Chantersland.</p>
+<p>Month’s Mind: Patrick (Padden) McGrath, Galtee View – Sunday, 3rd January.</p>
 <h3 class="b-head">Anniversaries</h3>
-<p>Ailbe, Patricia &amp; Mary Bourke, Bartoose –</p>
-<p>Sunday 6th Dec. Paddy &amp; John Nugent. Coolnadown –</p>
-<p>Sunday 6th Dec. Brennan Family, Farran –</p>
-<p>Sunday 6th December. Jimmy &amp; Rita Hickey, Ballinagrana –</p>
-<p>Sunday 6th Dec. John &amp; Catherine Lonergan – 8th December.</p>
-<p>John Joe &amp; Jimmy Lonergan, Lisobyhabne – 8th December.</p>
-<p>John &amp; Catherine Lonergan, John Joe &amp; Jimmy Lonergan, Lisobyhane –</p>
-<p>Tuesday 8th, 11.15am. Tommy Heelan, Ballyhone, &amp; Heelan Family, Clashdrumsmith –</p>
-<p>Sunday 13th. Week 13th December. Reader: Mary O’Dwyer.</p>
+<p>Breda Dalton, Lackelly – Sunday 20th December.</p>
+<p>Gerard Birrane, Main Street – Sunday 20th December.</p>
+<p>Mgr. John F. Burns – Sunday 27th December.</p>
+<p>Patrick Clancy &amp; Clancy Family, Bartoose- Sunday 27th Dec.</p>
+<p>Jerry Hanley, Lackelly – Sunday 27th December.</p>
+<p>Tom Slattery, Lisobyhane – Sunday, 27th December.</p>
+<p>Jerry Keogh, Breansha – Sunday 3rd Janu</p>
+<p>Week 25th and 27th December.</p>
+<p>Reader: Liz Creamer.</p>
 <p>Eucharistic Ministers: Bridget Keogh, Norita Kemp.</p>
-<p>Collector: Rita Quish, Johnny Martin. Counters: Kathleen Dawson, Betty Callanan, Jack Hennessy.</p>
+<p>Collector: Rita Quish, Johnny Martin.</p>
+<p>Counters: Kathleen Dawson, Betty Callanan, Jack Hennessy.</p>
 <p>Sacristans: Trish Cahill, Thomas Croker.</p>
-<p>Altar Servers: 3rd Class. The Parish at Prayer Rosary: Our Lady’s Chapel, Parish Church: Sun, Mon, Tue/Wed, Thu, Fri, 7.30pm. Lectio Divina: Friday, Church Sacristy, 8.00pm. ‘…We live in a common home which God has entrusted to us…’ Pope Francis: Laudato Si’ #232 Adoration: Our Lady’s Chapel, in Church, Fri, 10am to 12 noon &amp; Sat at 7.00 – 9.00pm. Parish at Prayer In the prophet Isaiah’s day, 600 years before the coming of Christ, the citizens of Jerusalem were captives in Babylon.</p>
-<p>Isaiah speaks God’s promise: they will be freed and return home.</p>
-<p>Their journey will like that of a great king on tour, for whom the roadway is made level and smooth.</p>
-<p>Centuries later, John the Baptist quotes Isaiah as he urges people to open their hearts to the coming Messiah.</p>
-<p>His message calls out to us to give the Saviour ready access to our hearts and souls, lowering obstacles and filling up the gaps.</p>
-<p>Come and Worship Jesus through song and prayer.</p>
-<p>Singing led by a guitarist. The rosary will be recited for all our intentions.</p>
-<p>Monday, 7.15 to 8.15pm. for 9 weeks, until 7 Dec. 2 Mondays left, it&#x27;s never too late!</p>
-<p>Parish Fundraiser Lotto: Lucky Dip winner.</p>
-<p>Majella McCarthy Every line in our fundraiser on 17th December 2026 can win our Jackpot GREAT NEWS! and has a free chance to win a spot prize: €50 voucher for Byrnes shop. €50 voucher for Callanan&#x27;s shop. €50 voucher for Andrew English, butcher. €50 voucher for McGrath oil. €50 voucher for Seasons café. PLUS, every line has a FREE chance of winning a prize in the Christmas Giveaway Competition.</p>
-<p>Emly Tidy Town AGM on</p>
-<p>Monday 7th December at 7.30 in Emly Parish Hall. Emly Hospice support group will hold a festive coffee morning and raffle on</p>
-<p>Sunday 20th December after Mass at Byrne’s tavern.</p>
-<p>Your support would be appreciated MERCY &amp; COMPASSION: Advent Penitential Service &amp; Confession for St. Ailbe’s Parishes – Emly, Lattin/Cullen, Kilteely/Dromkeen, Pallasgreen/Templebraden – on Thursday, 10th December in St. Ailbe’s Parish Church, Emly, at 7.30pm. Conducted by Fr. Laurence Gallagher &amp; Redemptorist priests from Limerick. . A good pathway to Christmas.</p>
-<p>Emly Community Council Vision Statement is A progressive, diverse, rural community where inclusivity, sustainability and well being are at the heart of everything we do.</p>
-<p>Emly Winterfest is</p>
-<p>Friday 11th December starting 6pm with Carol singing.</p>
-<p>Christmas market from 6pm to 8pm with Santa and friends arriving.</p>
-<p>Table Quis and raffle starting at 9pm in Byrnes Tavern.</p>
-<p>Pilates will be back starting 11th January, chair and mat classes available with 4/6 week options.</p>
-<p>Chair pilates starts at €35, mat pilates starts at €55 – whatsapp <a href="tel:+353876540398" style="color:#1d4ed8;font-weight:600;">087-6540398</a> to book.</p>
-<p>Zumba will begin 13th January for six weeks costing €70 – Contact <a href="tel:+353879593159" style="color:#1d4ed8;font-weight:600;">087-9593159</a> to book.</p>
-<p>Let’s go Lego back from 23rd of January, more details on our Facebook and Instagram pages – just search Emly community council.</p>
-<p>St. Ailbe’s N.S. Christmas Nativity, The pupils and staff of St. Ailbe’s N.S. warmly invite everyone to join us for our Christmas Nativity on Wednesday, 16th December at 7pm in Emly Church.</p>
-<p>As the children tell the story of the birth of Jesus, we take time to reflect on the hope, peace and joy of Christmas.</p>
-<p>Everyone is welcome. We look forward to seeing you there.</p>
-<p>Blood Donor Clinics at Ballykisteen Hotel,</p>
-<p>Tues 8th,</p>
-<p>Wed 9th,</p>
-<p>Thurs 10th Dec, 4.50 - 8.10pm. Loyal donors are requested to return if due to donate.</p>
-<p>New donors can check in by phoning 1800 222 111, or at <a href="https://www.giveblood.ie" target="_blank" rel="noopener noreferrer">www.giveblood.ie</a> Following Our Lady’s ‘Yes’ Let us journey through this Advent with Mary – the one whom we call ‘Our Lady’ – embracing simplicity, humility and joy as shedid.</p>
-<p>Let us smile in a way that can lift the heart of someone who is suffering or feeling alone.</p>
-<p>Let us commit ourselves to doing even the smallest things with love and dedication; these qualities give everything its true value.</p>
-<p>Let us begin this Advent, the season in which we celebrate Mary’s extraordinary ‘Yes’ to God, with renewed enthusiasm and gratitude.</p>
-<p>Who knows how many miracles and graces Our Blessed Mother may obtain for humanity, for our families and for each of us during these weeks?</p>
-<p>May we approach this season with faith, hope and trust, believing in the power of her intercession and in the unfailing love of God. . Davide Barbieri, ‘Aid to the Church in Need’ Emly <a href="https://emly.ie/" target="_blank" rel="noopener noreferrer">https://emly.ie/</a></p></div>
+<p>Altar Servers: 4rd Class.</p>
+<p>The Parish at Prayer</p>
+<p>Rosary: Our Lady’s Chapel, Parish Church: Sun, Mon, Tue/Wed, Thu, Fri, 7.30pm.</p>
+<p>Lectio Divina: … The Lord in the culmination of the mystery of the Incarnation, chose to</p>
+<p>reach our intimate depths through a fragment of matter. He comes not from above, but from</p>
+<p>within, he comes that we might find him in this world of our, Pope Francis Laudato Si’ 236</p>
+<p>Adoration: Our Lady’s Chapel, in Church, Fri, 10am to 12 noon &amp; Sat at 7.00 – 9.00pm.</p>
+<p>Parish Fundraiser Lotto: Lucky Dip winner. John McGrath.</p>
+<p>The winners of the 5 vouchers are Prize 1 - Seamus Walsh - €50 voucher for Byrnes shop</p>
+<p>Prize 2 - Hannah Murphy - €50 voucher for Callanan&#x27;s shop, Prize 3 - Aileen Burke - €50</p>
+<p>voucher for Andrew English, butcher, Prize 4 - Rachel Breen - €50 voucher for McGrath oil,</p>
+<p>Prize 5 - Marguerite &amp; Diarmuid Condron - €50 voucher for Seasons café</p>
+<p>Parish at Prayer: Mary was made of stern stuff. In youth, she seeks clarity from the angel,</p>
+<p>accedes to God’s request, and then, newly pregnant, she journeys to support her elderly cousin,</p>
+<p>Elizabeth. During this Visitation, she proclaims the core of the prayer we know as the</p>
+<p>Magnificat. Next, while heavily pregnant, she travels to Bethlehem, where she gives birth in</p>
+<p>rough conditions, and then flees to Egypt for her infant’s safety. Subsequently, back in her</p>
+<p>home village of Nazareth, Mary makes an annual pilgrimage to the Temple in Jerusalem, with</p>
+<p>Joseph and the boy Jesus.</p>
+<p>In later life she takes to the roads again with the women disciples who accompany Jesus to</p>
+<p>Jerusalem and ultimately to Calvary. She cradles his body taken down from the Cross. Made</p>
+<p>of stern stuff, may Mary give motherly care to all for whom life’s pathway is tough, painful</p>
+<p>and daunting.</p>
+<p>Emly Hospice support group will hold a festive coffee morning and raffle Today after Mass</p>
+<p>in Byrne’s Tavern. Your support would be appreciated</p>
+<p>Emly Community Council Vision Statement is A progressive, diverse, rural community</p>
+<p>where inclusivity, sustainability and well being are at the heart of everything we do. A huge</p>
+<p>thank you to everyone who came along and supported Emly Winterfest. Your support,</p>
+<p>generosity and community spirit made it so special. We couldn’t have done it without you!</p>
+<p>We will launch our new digital platform in January 2027, which will promote community</p>
+<p>groups and activities happening in and around the village, Pilates, Zumba, Yoga, Let’s go</p>
+<p>Lego, Ladies DIY will all be commencing on January/February. More details of this and other</p>
+<p>village news and events on our Facebook and Instagram pages – just search Emly Community</p>
+<p>Council.</p>
+<p>World Day of Peace: (extract from Pope Leo’s Message) The use of artificial intelligence is</p>
+<p>profoundly changing the nature of conflicts and the way decisions concerning military force</p>
+<p>are made. Every new advantage gained by one State is perceived by others as a potential</p>
+<p>threat, in a constant race to acquire superior capabilities. In the light of this mentality, the</p>
+<p>prophet Isaiah points to a different horizon for human endeavour: “They shall beat their</p>
+<p>swords into ploughshares; nation shall not lift up sword against nation, neither shall they learn</p>
+<p>war anymore.”</p>
+<p>Only through effective and honest international cooperation is it possible to break the spiral in</p>
+<p>which every new weapon is justified by the fear aroused by the weapons of others. Politics and</p>
+<p>diplomacy are responsible for promoting dialogue and an effective legal framework. We are</p>
+<p>all called to build justice and fraternity so that future generations may inherit not fear, but</p>
+<p>hope.</p>
+<p>A Blessed</p>
+<p>Christmas and a</p>
+<p>favourable 2027.</p>
+<p>Emly</p></div>
       <div class="note-box">Note: The text version is made automatically from the PDF and may contain errors, so please check the original PDF.</div>
     </div>
 
     <section class="parish-section">
       <h2 class="section-heading">Other CASHEL AND EMLY Parishes</h2>
       <input id="parish-filter" class="parish-filter" type="search" placeholder="Filter parishes..." aria-label="Filter parishes" />
-      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="doon"><a class="parish-link" href="doon.html" target="_blank" rel="noopener noreferrer">Doon</a></li><li class="parish-item" data-name="holycross &amp; ballycahill"><a class="parish-link" href="holycrossballycahill.html" target="_blank" rel="noopener noreferrer">Holycross &amp; Ballycahill</a></li><li class="parish-item" data-name="killenaule &amp; moyglass"><a class="parish-link" href="killenaulemoyglass.html" target="_blank" rel="noopener noreferrer">Killenaule &amp; Moyglass</a></li><li class="parish-item" data-name="thurles"><a class="parish-link" href="thurles.html" target="_blank" rel="noopener noreferrer">Thurles</a></li></ul>
+      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="caherconlish &amp; inch st. lawrence"><a class="parish-link" href="caherconlishinchstlawrence.html" target="_blank" rel="noopener noreferrer">Caherconlish &amp; Inch St. Lawrence</a></li><li class="parish-item" data-name="doon"><a class="parish-link" href="doon.html" target="_blank" rel="noopener noreferrer">Doon</a></li><li class="parish-item" data-name="holycross &amp; ballycahill"><a class="parish-link" href="holycrossballycahill.html" target="_blank" rel="noopener noreferrer">Holycross &amp; Ballycahill</a></li><li class="parish-item" data-name="killenaule &amp; moyglass"><a class="parish-link" href="killenaulemoyglass.html" target="_blank" rel="noopener noreferrer">Killenaule &amp; Moyglass</a></li><li class="parish-item" data-name="thurles"><a class="parish-link" href="thurles.html" target="_blank" rel="noopener noreferrer">Thurles</a></li></ul>
     </section>
   </div>
   <footer class="pp-footer"><div class="footer-inner"><span>© 2026 Parish Press</span><a class="pp-credits-link" href="/credits/">Photo credits</a></div></footer>

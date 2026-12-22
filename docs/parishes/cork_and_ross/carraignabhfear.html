@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5" />
-  <title>Carraig na bhFear Bulletin — 13/12/2026</title>
+  <title>Carraig na bhFear Bulletin — 20/12/2026</title>
   <link rel="icon" type="image/png" href="/favicon.png" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   
@@ -227,9 +227,15 @@
       color: #fff;
       flex: 0 0 auto;
     }
-    .pdf-inpage-backup { display: flex; gap: 8px; flex-wrap: wrap; }
-    .pdf-inpage-backup a { color: #fff; font-weight: 700; font-size: 0.85rem; }
-    .pdf-inpage-status { padding: 10px 12px; background: #1f3d3c; color: #d8f0ee; font-size: 0.9rem; }
+    /* Open PDF (left) / Download (right) buttons; same rules as the
+       pp-pdf-toolbar-style block that pdf-inpage-viewer.js injects. */
+    .pdf-inpage-toolbar .pdf-inpage-backup{display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:8px;width:100%}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-width:44px;min-height:44px;padding:8px 18px;background:#166678;color:#fff;border:2px solid #fff;border-radius:8px;font-weight:700;font-size:1rem;line-height:1.2;text-decoration:none;white-space:nowrap;cursor:pointer}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab:hover,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download:hover{background:#fff;color:#166678}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab:focus-visible,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download:focus-visible{outline:3px solid #ffd89a;outline-offset:2px}
+    .pdf-inpage-status { padding: 10px 12px; background: #166678; color: #fff; font-size: 0.9rem; }
+    html body .pdf-inpage-viewer .pdf-inpage-status{background:#166678;color:#fff;border-top:1px solid rgba(255,255,255,.2)}
+    html body .pdf-inpage-viewer .pdf-inpage-status.is-error{background:#ffd89a;color:#3b1f00;border-top-color:#8a5a00}
     .pdf-inpage-pages {
       box-sizing: border-box;
       flex: 0 0 auto;
@@ -988,13 +994,12 @@
   <div class="page">
     
     <header class="header has-hero" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Cathedral_of_St._Mary_and_St._Anne%2C_Cork.jpg/1280px-Cathedral_of_St._Mary_and_St._Anne%2C_Cork.jpg');background-position:center 35%;">
-      <a class="back-link" href="../../dioceses/cork_and_ross/index.html" target="_blank" rel="noopener noreferrer">← Back to Cork and Ross newsletters</a>
+      <a class="back-link" href="../../dioceses/cork_and_ross/index.html">← Back to Cork and Ross newsletters</a>
       <p class="diocese-label">CORK AND ROSS</p>
       <h1>Carraig na bhFear Parish Bulletin</h1>
-      <p class="stale-note">This is the newsletter from 20/12/2026 — this week&#x27;s isn&#x27;t online yet — this parish usually posts by Monday; we check again then</p>
       <p class="hero-text">Mass times, notices and parish news from Carraig na bhFear.</p>
       
-      <p class="meta">This is the newsletter from 20/12/2026 — this week&#x27;s isn&#x27;t online yet. This parish usually posts its newsletter by Monday.</p>
+      <p class="meta">This week&#x27;s bulletin for Carraig na bhFear — 20/12/2026. Also in the Cork and Ross Diocese newsletters.</p>
       <a class="download-link-top pdf-force-download" href="carraignabhfear.pdf" download="carraignabhfear.pdf">Download (PDF)</a>
     </header>
     
@@ -1051,37 +1056,36 @@
         </div>
         <a class="ocr-open-text" href="carraignabhfear-ocr.html" target="_blank" rel="noopener noreferrer">Open text in new tab</a>
       </div>
-      <div id="ocr-panel"><header class="ocr-parish-masthead" id="ocr-parish-carraig-na-bhfear" data-parish-name="Carraig na bhFear"><h2 class="ocr-parish-name">Carraig na bhFear</h2><p class="ocr-parish-date">13/12/2026</p></header>
+      <div id="ocr-panel"><header class="ocr-parish-masthead" id="ocr-parish-carraig-na-bhfear" data-parish-name="Carraig na bhFear"><h2 class="ocr-parish-name">Carraig na bhFear</h2><p class="ocr-parish-date">20/12/2026</p></header>
 <p class="page-label">Page 1</p>
 <p>Live Streaming in Progress. Anyone approaching the Sanctuary should be aware they may be seen on the Live Stream.</p>
 <p>CARRAIG NA BHFEAR PARISH</p>
 <p>Church of the Immaculate Conception</p>
-<p>Sunday 13th December 2026</p>
-<p>THIRD SUNDAY OF ADVENT</p>
+<p>Sunday 20th December 2026</p>
+<p>FOURTH SUNDAY OF ADVENT</p>
 <h3 class="b-head">Mass Times and Intentions</h3>
-<p>Sunday, 13th December, 11.30 am</p>
-<p>Tim Hegarty</p>
-<p>Niall Cronin</p>
-<p>Tommy Mulcahy</p>
-<p>Special Intention</p>
-<p>Praying also for Michael Buckley and Finbarr</p>
-<p>O’Donovan whose funerals took place during</p>
-<p>the week.</p>
-<p>Wednesday, 16th December, 9.00 am</p>
-<p>Shaun O’Brien</p>
-<p>Niall Cronin</p>
-<p>Tommy Mulcahy</p>
-<p>Friday, 18th December, 9.00 am</p>
-<p>Tony Cahill</p>
-<p>Paula Kingston</p>
-<p>Emma Ludgate</p>
 <p>Sunday, 20th December, 11.30 am</p>
 <p>Tommy Mulcahy, Month’s Mind</p>
 <p>Kathleen Hegarty</p>
 <p>Paddy Murphy</p>
+<p>Praying also for Mary Healy, whose funeral</p>
+<p>took place on Saturday</p>
+<p>Wednesday, 23rd December, 9.00 am</p>
+<p>Kay Walsh</p>
+<p>Joan Spillane</p>
+<p>Special Intention</p>
+<p>Thursday, 24th December</p>
+<p>6.00 pm Mass of Christmas Eve</p>
+<p>9.00 pm Mass of Christmas Eve</p>
+<p>Friday, 25th December</p>
+<p>11.30 am Mass of Christmas Day</p>
+<p>Sunday, 27th December, 11.30 am</p>
+<p>Dermot O’Driscoll</p>
+<p>James, Kit and Packie Linehan</p>
+<p>Con and Angela Burns</p>
 <p>Collections</p>
-<p>Sun 6th/Tues 8th Dec</p>
-<p>€1121.80</p>
+<p>Sun 13th Dec</p>
+<p>€782.00</p>
 <p>Family of Parishes Mass Times</p>
 <p>Mondays 10.00 am Watergrasshill</p>
 <p>Tuesdays 10.00 am Glanmire &amp; Glounthaune</p>
@@ -1105,27 +1109,29 @@
 <p>Priest on Call:</p>
 <p><a href="tel:+353876015489" style="color:#1d4ed8;font-weight:600;">0876015489</a></p>
 <hr>
-<p>St Vincent de Paul Special Christmas</p>
-<p>Collectiono</p>
-<p>Today a Special Collection in aid of St. Vincent</p>
-<p>de Paul is being taken up outside the church.</p>
-<p>St. Vincent de Paul continues to help people</p>
-<p>facing difficult choices but they can only help</p>
-<p>if those who can are generous to them.</p>
-<p>Every donation makes a difference and St</p>
-<p>Vincent de Paul are extremely grateful for all</p>
-<p>the support given through the years.</p>
-<p>Carmel Spillane</p>
-<h3 class="b-head">Confessions</h3>
-<p>Confessions for Christmas will be available in</p>
-<p>this church next Saturday 19th December from</p>
-<p>12.00 midday until 1.00 pm</p>
 <p>Penitential Services for Christmas</p>
-<p>The priests in our Family of Parishes will</p>
-<p>celebrate 2 Penitential Services for Christmas.</p>
-<p>Tuesday 15th Dec at 7.30 pm in Watergrasshill</p>
-<p>Monday 21st Dec at 7.30 pm in Springhill,</p>
-<p>Glanmire.</p>
+<p>The second Penitential Service for Advent in</p>
+<p>our Family of Parishes will be held on Monday</p>
+<p>21st Dec at 7.30 pm in Springhill, Glanmire.</p>
+<p>St. Vincent de Paul Christmas</p>
+<p>Collection 2026</p>
+<p>Many thanks to all who contributed to our</p>
+<p>Christmas Collection this year. The response</p>
+<p>was excellent in these difficult times. To date</p>
+<p>€1,565.00 has been received and passed on.</p>
+<p>Thank you for your generosity and may God</p>
+<p>reward you. Míle buiochas.</p>
+<p>Carmel Spillane.</p>
+<p>First Friday Vigil of Reparation of the</p>
+<p>Alliance of the Two Hearts.</p>
+<p>The First Friday Vigil will skip the first Friday</p>
+<p>of January 2027 and will take place instead on</p>
+<p>the following Friday 8th January commencing</p>
+<p>after the 9.00am Mass and ending with the</p>
+<p>Divine Mercy Chaplet at 3.00pm.</p>
+<p>It would be good if you could spend some time</p>
+<p>in the presence of the Blessed Sacrament</p>
+<p>exposed on the altar.</p>
 <p>Christmas Mass Bouquets</p>
 <p>Christmas Mass Bouquets are available in the</p>
 <h3 class="b-head">Parish Office</h3>
@@ -1134,6 +1140,32 @@
 <p>Masses through Christmas will be offered for</p>
 <p>these Intentions. The list of the Intentions will</p>
 <p>remain on the Altar during these Masses.</p>
+<h3 class="b-head">Parish Office</h3>
+<p>The Parish Office will be open on Wed 23rd</p>
+<p>Dec from 9.30 am until 11.30 am. The office</p>
+<p>will then be closed until Thursday 7th January.</p>
+<p>Should anyone need to speak directly with a</p>
+<p>Priest or in case of an emergency you can</p>
+<p>contact the Priest on Call on <a href="tel:+353876015489" style="color:#1d4ed8;font-weight:600;">0876015489</a> (calls</p>
+<p>only, no text serice)</p>
+<p>Notices for the Parish bulletin can be emailed</p>
+<p>to <a href="mailto:carraigparish@gmail.com" target="_blank" rel="noopener noreferrer">carraigparish@gmail.com</a> or they can be</p>
+<p>dropped into the new parish letterbox.</p>
+<p>Christmas Collection</p>
+<p>Those using the parish envelope boxset will</p>
+<p>find a yellow striped envelope in the set for the</p>
+<p>Christmas Collection.</p>
+<p>Those not using the parish envelopes can, if</p>
+<p>you wish, avail of a Christmas Offering</p>
+<p>envelope which is available on the tables in the</p>
+<p>church porch and by the confession box</p>
+<p>The offertory collection on Christmas eve and</p>
+<p>Christmas Day goes to the Priests appointed to</p>
+<p>our Family of Parishes. The Christmas and</p>
+<p>Easter collections with the Spring and Autumn</p>
+<p>dues go to make up the annual income of our</p>
+<p>priests. All other offertory collections are for</p>
+<p>the running of the parish.</p>
 <p>Christmas Mass Schedule</p>
 <p>Christmas Cards with the Christmas and New</p>
 <p>Year Mass schedule for Carraig na bhFear are</p>
@@ -1146,77 +1178,47 @@
 <p>special dates in the parish for 2027 is available</p>
 <p>in the church porch and on table a side of the</p>
 <p>confession box. Please take one for your home.</p>
-<p>Christmas Collection</p>
-<p>The offertory collection on Christmas eve and</p>
-<p>Christmas Day goes to the Priests appointed to</p>
-<p>our Family of Parishes. The Christmas and</p>
-<p>Easter collections with the Spring and Autumn</p>
-<p>dues go to make up the annual income of our</p>
-<p>priests. All other offertory collections are for</p>
-<p>the running of the parish.</p>
-<p>Those using the parish envelope boxset will</p>
-<p>find a yellow striped envelope in the set for the</p>
-<p>Christmas Collection.</p>
-<p>Those not using the parish envelopes can, if</p>
-<p>you wish, avail of a Christmas Offering</p>
-<p>envelope which is available on the tables in the</p>
-<p>church porch and by the confession box</p>
-<p>Divine Mercy Prayers</p>
-<p>Glenville Church every Friday at 3.00 pm.</p>
-<p>Rosary in advance at 2.45 pm.</p>
-<p>All are welcome.</p>
-<p>Notices for Parish Newsletter</p>
-<p>Notice of events from Voluntary or Community</p>
-<p>organisations can be published in the Parish</p>
-<p>Newsletter. These notices should be submitted</p>
-<p>in writing to the Parish Office before 11.30 am</p>
-<p>on Thursdays. These can be dropped into the</p>
-<h3 class="b-head">Parish office</h3>
-<p>or they can be sent by email to</p>
-<p><a href="mailto:carraigparish@gmail.com" target="_blank" rel="noopener noreferrer">carraigparish@gmail.com</a></p>
-<p>Notices may be edited in order to be</p>
-<p>accommodated in the available space.</p>
-<p>Cork Families in Need</p>
-<p>We the community of Scoil an Athar Tadhg,</p>
-<p>Carraig na bhFear will be holding a collection</p>
-<p>of non-perishable food, toiletries, deodorant,</p>
-<p>soap, shampoo etc. for the people in Cork in</p>
-<p>need of a little support. We are delighted to be</p>
-<p>in a position where we can offer support to</p>
-<p>wonderful people facing many challenges in</p>
-<p>life. You, the families of Carraig na bhFear</p>
-<p>have always given us tremendous support in the</p>
-<p>past and we again call on your generosity.</p>
-<p>Donations will be accepted at our school before</p>
-<p>or during school on Monday 15th, Tuesday 16th</p>
-<p>and Wednesday 17th December. Please make</p>
-<p>sure all items are well within their best before</p>
-<p>dates. Donations of new gloves, scarves and</p>
-<p>socks also welcome.</p>
-<p>Míle buíochas for your support &amp; Nollaig faoi</p>
-<p>shéan agus faoi mhaise daoibh go léir.</p>
-<p>Joe Hanafin</p>
-<p>Blood Donation Clinic</p>
-<p>The Irish Blood Transfusion Service will hold a</p>
-<p>Blood Donation Clinic at the Vienna Woods</p>
-<p>Hotel, Glanmire on Sunday 20th December</p>
-<p>from 12.00 midday until 3.00 pm.</p>
-<p>Did you know?</p>
-<p>Around 3,000 blood donors are needed</p>
-<p>every week in Ireland.</p>
-<p>One in four people will need a blood</p>
-<p>transfusion at some point in their lives.</p>
-<p>Every blood donation is precious and has</p>
-<p>the potential to save a life.</p>
-<p>To check eligibility or book appointment see</p>
-<p>donors always welcome</p>
-<p>Medjugorje Pilgrimage</p>
-<p>From 3rd until 10th June 2027 ex Cork.</p>
-<p>Darko guesthouse €925.00 or Hotel Leone</p>
-<p>€995.00. Spiritual Director Fr. Emmanuel</p>
-<p>Ihomon.</p>
-<p>For further information contact Group Leader</p>
-<p>Sean Shaughnessy <a href="tel:+353862959380" style="color:#1d4ed8;font-weight:600;">0862959380</a>.</p>
+<p>World Day of Peace</p>
+<p>The 60th World Day of Peace will be celebrated</p>
+<p>throughout the Church on the 1st January 2027,</p>
+<p>the Feast of Mary, Mother of God. The theme</p>
+<p>this year, set by Pope Leo XIV, is</p>
+<p>“Disarming Technology, Serving Peace:</p>
+<p>Politics as Preventive Responsibility”.</p>
+<p>This resonates very much with his pontificate</p>
+<p>and also flows from his first encyclical letter</p>
+<p>Magnifica Humanitas, on safeguarding the</p>
+<p>human person in the time of artificial</p>
+<p>intelligence.</p>
+<p>The World Day for Peace offers each of us an</p>
+<p>opportunity to pray for peace throughout the</p>
+<p>world, to reflect on our shared responsibility to</p>
+<p>be peacemakers, and to renew our commitment</p>
+<p>to building communities rooted in peace,</p>
+<p>justice, solidarity and reconciliation.</p>
+<p>Thank you</p>
+<p>As we prepare to celebrate Christmas a word of</p>
+<p>thanks to the many people who help in our</p>
+<p>parish in so many ways. Some we see such as</p>
+<p>those involved in various Ministries but many</p>
+<p>others, perhaps unseen, who continue to help in</p>
+<p>the background. It takes many hands to keep</p>
+<p>our parish functioning in good order.</p>
+<p>To the parishioners of Carraig na bhFear thank</p>
+<p>you for your support of the parish. Without that</p>
+<p>support our parish cannot continue to exist.</p>
+<p>We welcome into the Christian family those</p>
+<p>who were baptised during the past year. May</p>
+<p>the Lord continue to guide them.</p>
+<p>Let us keep in our prayers those who are sick</p>
+<p>and those who were bereaved during the year</p>
+<p>that the Lord may comfort and console them</p>
+<p>and may those who have died have eternal rest</p>
+<p>with the Lord.</p>
+<p>Welcome to all who will join our Christmas</p>
+<p>celebrations, parishioners, visitors to our parish</p>
+<p>and those joining on our webcam. May all have</p>
+<p>a Happy and Peaceful Christmas.</p>
 <p>Carraig na bhFear</p></div>
       <div class="note-box">Note: The text version is made automatically from the PDF and may contain errors, so please check the original PDF.</div>
     </div>
@@ -1224,7 +1226,7 @@
     <section class="parish-section">
       <h2 class="section-heading">Other CORK AND ROSS Parishes</h2>
       <input id="parish-filter" class="parish-filter" type="search" placeholder="Filter parishes..." aria-label="Filter parishes" />
-      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="aughadown"><a class="parish-link" href="aughadown.html" target="_blank" rel="noopener noreferrer">Aughadown</a></li><li class="parish-item" data-name="ballincollig"><a class="parish-link" href="ballincollig.html" target="_blank" rel="noopener noreferrer">Ballincollig</a></li><li class="parish-item" data-name="ballineaspaig"><a class="parish-link" href="ballineaspaig.html" target="_blank" rel="noopener noreferrer">Ballineaspaig</a></li><li class="parish-item" data-name="ballinhassig"><a class="parish-link" href="ballinhassig.html" target="_blank" rel="noopener noreferrer">Ballinhassig</a></li><li class="parish-item" data-name="ballinlough"><a class="parish-link" href="ballinlough.html" target="_blank" rel="noopener noreferrer">Ballinlough</a></li><li class="parish-item" data-name="ballinora"><a class="parish-link" href="ballinora.html" target="_blank" rel="noopener noreferrer">Ballinora</a></li><li class="parish-item" data-name="bantry"><a class="parish-link" href="bantry.html" target="_blank" rel="noopener noreferrer">Bantry</a></li><li class="parish-item" data-name="blackrock"><a class="parish-link" href="blackrock.html" target="_blank" rel="noopener noreferrer">Blackrock</a></li><li class="parish-item" data-name="blackrock road"><a class="parish-link" href="blackrockroad.html" target="_blank" rel="noopener noreferrer">Blackrock Road</a></li><li class="parish-item" data-name="carrigaline"><a class="parish-link" href="carrigaline.html" target="_blank" rel="noopener noreferrer">Carrigaline</a></li><li class="parish-item" data-name="curraheen road"><a class="parish-link" href="curraheenroad.html" target="_blank" rel="noopener noreferrer">Curraheen Road</a></li><li class="parish-item" data-name="douglas &amp; rochestown"><a class="parish-link" href="douglasrochestown.html" target="_blank" rel="noopener noreferrer">Douglas &amp; Rochestown</a></li><li class="parish-item" data-name="enniskeane &amp; desertserges"><a class="parish-link" href="enniskeanedesertserges.html" target="_blank" rel="noopener noreferrer">Enniskeane &amp; Desertserges</a></li><li class="parish-item" data-name="glanmire"><a class="parish-link" href="glanmire.html" target="_blank" rel="noopener noreferrer">Glanmire</a></li><li class="parish-item" data-name="glounthaune"><a class="parish-link" href="glounthaune.html" target="_blank" rel="noopener noreferrer">Glounthaune</a></li><li class="parish-item" data-name="gurranabraher"><a class="parish-link" href="gurranabraher.html" target="_blank" rel="noopener noreferrer">Gurranabraher</a></li><li class="parish-item" data-name="kilbrittain"><a class="parish-link" href="kilbrittain.html" target="_blank" rel="noopener noreferrer">Kilbrittain</a></li><li class="parish-item" data-name="kilmacabea"><a class="parish-link" href="kilmacabea.html" target="_blank" rel="noopener noreferrer">Kilmacabea</a></li><li class="parish-item" data-name="kilmichael"><a class="parish-link" href="kilmichael.html" target="_blank" rel="noopener noreferrer">Kilmichael</a></li><li class="parish-item" data-name="kilmurry"><a class="parish-link" href="kilmurry.html" target="_blank" rel="noopener noreferrer">Kilmurry</a></li><li class="parish-item" data-name="passage west"><a class="parish-link" href="passagewest.html" target="_blank" rel="noopener noreferrer">Passage West</a></li><li class="parish-item" data-name="tracton abbey"><a class="parish-link" href="tractonabbey.html" target="_blank" rel="noopener noreferrer">Tracton Abbey</a></li><li class="parish-item" data-name="turner&#x27;s cross"><a class="parish-link" href="turnerscross.html" target="_blank" rel="noopener noreferrer">Turner&#x27;s Cross</a></li><li class="parish-item" data-name="upper mayfield"><a class="parish-link" href="uppermayfield.html" target="_blank" rel="noopener noreferrer">Upper Mayfield</a></li><li class="parish-item" data-name="watergrasshill &amp; glenville"><a class="parish-link" href="watergrasshillglenville.html" target="_blank" rel="noopener noreferrer">Watergrasshill &amp; Glenville</a></li><li class="parish-item" data-name="wilton"><a class="parish-link" href="wilton.html" target="_blank" rel="noopener noreferrer">Wilton</a></li></ul>
+      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="aughadown"><a class="parish-link" href="aughadown.html" target="_blank" rel="noopener noreferrer">Aughadown</a></li><li class="parish-item" data-name="ballincollig"><a class="parish-link" href="ballincollig.html" target="_blank" rel="noopener noreferrer">Ballincollig</a></li><li class="parish-item" data-name="ballineaspaig"><a class="parish-link" href="ballineaspaig.html" target="_blank" rel="noopener noreferrer">Ballineaspaig</a></li><li class="parish-item" data-name="ballinhassig"><a class="parish-link" href="ballinhassig.html" target="_blank" rel="noopener noreferrer">Ballinhassig</a></li><li class="parish-item" data-name="ballinlough"><a class="parish-link" href="ballinlough.html" target="_blank" rel="noopener noreferrer">Ballinlough</a></li><li class="parish-item" data-name="ballinora"><a class="parish-link" href="ballinora.html" target="_blank" rel="noopener noreferrer">Ballinora</a></li><li class="parish-item" data-name="bantry"><a class="parish-link" href="bantry.html" target="_blank" rel="noopener noreferrer">Bantry</a></li><li class="parish-item" data-name="blackrock"><a class="parish-link" href="blackrock.html" target="_blank" rel="noopener noreferrer">Blackrock</a></li><li class="parish-item" data-name="blackrock road"><a class="parish-link" href="blackrockroad.html" target="_blank" rel="noopener noreferrer">Blackrock Road</a></li><li class="parish-item" data-name="carrigaline"><a class="parish-link" href="carrigaline.html" target="_blank" rel="noopener noreferrer">Carrigaline</a></li><li class="parish-item" data-name="castlehaven &amp; myross"><a class="parish-link" href="castlehavenmyross.html" target="_blank" rel="noopener noreferrer">Castlehaven &amp; Myross</a></li><li class="parish-item" data-name="crosshaven"><a class="parish-link" href="crosshaven.html" target="_blank" rel="noopener noreferrer">Crosshaven</a></li><li class="parish-item" data-name="curraheen road"><a class="parish-link" href="curraheenroad.html" target="_blank" rel="noopener noreferrer">Curraheen Road</a></li><li class="parish-item" data-name="enniskeane &amp; desertserges"><a class="parish-link" href="enniskeanedesertserges.html" target="_blank" rel="noopener noreferrer">Enniskeane &amp; Desertserges</a></li><li class="parish-item" data-name="glanmire"><a class="parish-link" href="glanmire.html" target="_blank" rel="noopener noreferrer">Glanmire</a></li><li class="parish-item" data-name="gurranabraher"><a class="parish-link" href="gurranabraher.html" target="_blank" rel="noopener noreferrer">Gurranabraher</a></li><li class="parish-item" data-name="kilbrittain"><a class="parish-link" href="kilbrittain.html" target="_blank" rel="noopener noreferrer">Kilbrittain</a></li><li class="parish-item" data-name="kilmacabea"><a class="parish-link" href="kilmacabea.html" target="_blank" rel="noopener noreferrer">Kilmacabea</a></li><li class="parish-item" data-name="kilmurry"><a class="parish-link" href="kilmurry.html" target="_blank" rel="noopener noreferrer">Kilmurry</a></li><li class="parish-item" data-name="kinsale"><a class="parish-link" href="kinsale.html" target="_blank" rel="noopener noreferrer">Kinsale</a></li><li class="parish-item" data-name="murragh &amp; templemartin"><a class="parish-link" href="murraghtemplemartin.html" target="_blank" rel="noopener noreferrer">Murragh &amp; Templemartin</a></li><li class="parish-item" data-name="ovens &amp; farran"><a class="parish-link" href="ovensfarran.html" target="_blank" rel="noopener noreferrer">Ovens &amp; Farran</a></li><li class="parish-item" data-name="passage west"><a class="parish-link" href="passagewest.html" target="_blank" rel="noopener noreferrer">Passage West</a></li><li class="parish-item" data-name="tracton abbey"><a class="parish-link" href="tractonabbey.html" target="_blank" rel="noopener noreferrer">Tracton Abbey</a></li><li class="parish-item" data-name="turner&#x27;s cross"><a class="parish-link" href="turnerscross.html" target="_blank" rel="noopener noreferrer">Turner&#x27;s Cross</a></li><li class="parish-item" data-name="upper mayfield"><a class="parish-link" href="uppermayfield.html" target="_blank" rel="noopener noreferrer">Upper Mayfield</a></li><li class="parish-item" data-name="watergrasshill &amp; glenville"><a class="parish-link" href="watergrasshillglenville.html" target="_blank" rel="noopener noreferrer">Watergrasshill &amp; Glenville</a></li><li class="parish-item" data-name="wilton"><a class="parish-link" href="wilton.html" target="_blank" rel="noopener noreferrer">Wilton</a></li></ul>
     </section>
   </div>
   <footer class="pp-footer"><div class="footer-inner"><span>© 2026 Parish Press</span><a class="pp-credits-link" href="/credits/">Photo credits</a></div></footer>

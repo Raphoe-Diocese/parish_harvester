@@ -1,0 +1,1584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5" />
+  <title>Killala Diocese text version — 20/12/2026</title>
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      background: #f3f5f4;
+      color: #141918;
+      line-height: 1.7;
+      font-size: 1.125rem;
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+      overflow-x: hidden;
+    }
+    a { color: #1a6b6b; text-decoration: underline; font-weight: 600; }
+    .page {
+      max-width: min(68ch, 100%);
+      margin: 0 auto;
+      padding: 14px 18px 40px;
+    }
+    .top {
+      display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
+      gap: 8px 14px;
+      margin-bottom: 12px;
+    }
+    .top-left { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 14px; }
+    .back-link {
+      font-size: 0.9rem; font-weight: 700;
+      color: #166678; text-decoration: none;
+    }
+    .title-line {
+      font-size: 1rem; font-weight: 700; color: #141918;
+    }
+    .font-size-controls { display: none; }
+    
+    .ocr-sticky-chrome {
+      position: relative;
+      top: auto;
+      z-index: 8;
+      background: #f3f5f4;
+      padding: 8px 0 10px;
+      margin: 0 0 8px;
+    }
+    .ocr-sticky-chrome.is-searching {
+      position: sticky;
+      top: 0;
+    }
+    .ocr-sticky-chrome .ocr-zoom-bar {
+      position: relative;
+      top: auto;
+    }
+    html.is-ocr-searching { scroll-padding-top: 10rem; }
+    mark.search-active { scroll-margin-top: 10rem; }
+    
+    
+    .scroll-top-btn {
+      position: fixed;
+      right: 16px;
+      bottom: 20px;
+      z-index: 9999;
+      width: 46px;
+      height: 46px;
+      border: 0;
+      border-radius: 999px;
+      background: #1a6b6b;
+      color: #fff;
+      font-size: 1.35rem;
+      line-height: 1;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(17, 75, 75, 0.28);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(8px);
+      transition: opacity 160ms ease, transform 160ms ease;
+    }
+    .scroll-top-btn.is-visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: none;
+    }
+    .scroll-top-btn:focus-visible {
+      outline: 3px solid #166678;
+      outline-offset: 2px;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .scroll-top-btn { transition: none; }
+    }
+    
+    .ocr-zoom-bar {
+      display: flex; justify-content: center; align-items: center; gap: 8px;
+      margin: 0 0 10px; padding: 6px 10px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid #d4ddd9; border-radius: 8px;
+    }
+    .ocr-zoom-bar button {
+      min-width: 40px; min-height: 40px; border: 1px solid #1a6b6b; border-radius: 6px;
+      background: #fff; color: #1a6b6b; font-weight: 700; font-size: 1.1rem; cursor: pointer;
+      line-height: 1;
+    }
+    .ocr-zoom-pct {
+      min-width: 3.25rem; text-align: center; font-weight: 700; font-size: 0.9rem; color: #166678;
+    }
+    .ocr-zoom-hint { display: none; font-size: 0.75rem; color: #5a6a68; }
+    @media (pointer: coarse) { .ocr-zoom-hint { display: inline; margin-left: 4px; } }
+    
+    .ocr-body {
+      background: #f3f5f4;
+      color: #141918;
+      font-family: Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, "Times New Roman", Times, serif;
+      font-size: calc(1.125rem * var(--ocr-scale, 1));
+      line-height: 1.7;
+      max-width: min(68ch, 100%);
+      margin-left: auto;
+      margin-right: auto;
+      overflow-x: hidden;
+      overflow-wrap: anywhere;
+      word-wrap: break-word;
+      hyphens: auto;
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+      touch-action: pan-x pan-y pinch-zoom;
+    }
+    .ocr-body h1, .ocr-body h2 {
+      color: #166678;
+      margin: 1.35em 0 0.45em;
+      font-weight: 700;
+      font-size: 1.22em;
+      line-height: 1.3;
+      max-width: 100%;
+    }
+    .ocr-body h2.b-title, .ocr-body .b-title {
+      font-size: 1.28em;
+      color: #0f2b5b;
+      border-bottom: 2px solid #c5d0c9;
+      padding-bottom: 0.18em;
+      margin-top: 1.5em;
+    }
+    .ocr-body h3.b-head, .ocr-body .b-head {
+      font-size: 1.2em;
+      color: #0a3333;
+      margin: 1.5em 0 0.5em;
+      padding: 0.35em 0.55em 0.35em 0.65em;
+      border-left: 4px solid #1a6b6b;
+      border-bottom: 1px solid #cfd8d4;
+      background: #e7ecea;
+      font-weight: 700;
+      line-height: 1.35;
+      max-width: 100%;
+      letter-spacing: 0.01em;
+    }
+    .ocr-body h4.b-sub, .ocr-body .b-sub {
+      font-size: 1.08em;
+      color: #145a3d;
+      margin: 1.1em 0 0.35em;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+    .ocr-body h3, .ocr-body h4 {
+      color: #1a6b6b;
+      margin: 1.2em 0 0.4em;
+      font-weight: 700;
+      line-height: 1.35;
+      max-width: 100%;
+    }
+    .ocr-body p {
+      margin: 0 0 0.95em;
+    }
+    .ocr-body h3.ocr-page-heading,
+    .ocr-body .page-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin: 1.6em 0 0.55em;
+      color: #5a6a68;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    .ocr-body p {
+      margin: 0 0 0.9em;
+      max-width: 100%;
+    }
+    .ocr-body hr {
+      border: 0;
+      border-top: 1px solid #d4ddd9;
+      margin: 1.35em 0;
+    }
+    .ocr-body strong { color: #0f2b5b; }
+    .ocr-body a {
+      color: #1554b0;
+      font-weight: 700;
+      text-decoration: underline;
+      text-decoration-thickness: 0.1em;
+      text-underline-offset: 0.16em;
+      overflow-wrap: anywhere;
+    }
+    .ocr-body a:visited { color: #6535a5; }
+    .ocr-body a:hover, .ocr-body a:focus-visible {
+      color: #103b80;
+      text-decoration-thickness: 0.15em;
+    }
+    .ocr-body a:focus-visible {
+      outline: 2px solid #103b80;
+      outline-offset: 2px;
+    }
+    .ocr-body mark {
+      background: #fef08a;
+      padding: 1px 3px;
+      border-radius: 2px;
+    }
+    .ocr-body mark.search-active {
+      background: #fde047;
+      outline: 2px solid #0f5e5e;
+    }
+    .ocr-body table.b-table {
+      border-collapse: collapse;
+      width: 100%;
+      max-width: 100%;
+      margin: 0.55em 0 1em;
+      font-size: 0.95em;
+      display: block;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .ocr-body table.b-table td, .ocr-body table.b-table th {
+      border: 1px solid #c9d4cf;
+      padding: 6px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    .ocr-body table.b-table th {
+      background: #e4ebe8;
+      color: #0f2b5b;
+    }
+    .ocr-body table.b-table tr:nth-child(even) td {
+      background: #f7f9f8;
+    }
+    .ocr-body img, .ocr-body iframe, .ocr-body video {
+      max-width: 100%;
+      height: auto;
+    }
+    .ocr-body > :first-child {
+      margin-top: 0;
+    }
+    
+    .ocr-body .ocr-parish-masthead {
+      margin: 2.1em 0 1.15em;
+      padding: 0.85em 0 0.7em;
+      border-top: 3px solid #166678;
+      border-bottom: 1px solid #c5d0c9;
+    }
+    .ocr-body .ocr-parish-masthead:first-child {
+      margin-top: 0;
+    }
+    .ocr-body h2.ocr-parish-name,
+    .ocr-body .ocr-parish-name {
+      font-family: Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, "Times New Roman", Times, serif;
+      font-size: 1.45em;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: #166678;
+      margin: 0 0 0.2em;
+      line-height: 1.25;
+      border: 0;
+      padding: 0;
+      text-transform: none;
+    }
+    .ocr-body .ocr-parish-date {
+      margin: 0;
+      font-size: 0.88rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: #5a6a68;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    .ocr-body .ocr-parish-link {
+      margin: 0.25em 0 0;
+      font-size: 0.88rem;
+    }
+    .ocr-body h3.b-head {
+      margin-top: 1.45em;
+      margin-bottom: 0.5em;
+      padding-bottom: 0.2em;
+      border-bottom: 1px solid #d4ddd9;
+      color: #0f3d3d;
+    }
+
+
+    .ocr-body {
+      padding: 4px 2px 8px;
+    }
+    .search-panel {
+      margin: 0 0 12px;
+      border: 1px solid #d4ddd9;
+      border-radius: 8px;
+      padding: 10px 12px;
+      background: rgba(255, 255, 255, 0.85);
+    }
+    .search-panel .ocr-search-bar { margin-bottom: 6px; }
+    .ocr-search-bar { position: relative; margin-bottom: 6px; }
+    .search-input {
+      width: 100%; min-height: 44px; border: 1px solid #c9d4cf; border-radius: 8px;
+      padding: 8px 36px 8px 12px; font-size: 1rem;
+      color: #141918; background: #fff;
+    }
+    .search-clear { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); width: 32px; height: 32px; border: 0; background: transparent; color: #5a6a68; font-size: 1.1rem; cursor: pointer; }
+    .search-clear[hidden] { display: none; }
+    .ocr-search-tools {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      flex-wrap: wrap;
+    }
+    .ocr-search-tools button {
+      border: 1px solid #1a6b6b; border-radius: 6px; background: #fff; color: #1a6b6b;
+      font-weight: 600; min-height: 40px; padding: 6px 12px; cursor: pointer; font-size: 0.9rem;
+    }
+    .ocr-search-tools button:disabled { color: #999; border-color: #d4ddd9; cursor: not-allowed; }
+    .match-count { color: #5a6a68; font-size: 0.85rem; font-weight: 600; }
+    .note-box {
+      margin-top: 18px;
+      color: #5a6a68;
+      font-weight: 400;
+      font-size: 0.85rem;
+      line-height: 1.5;
+      padding: 0;
+    }
+    .ocr-failed-banner {
+      margin: 12px 0;
+      padding: 12px 14px;
+      background: #fff4df;
+      border: 1px solid #f5d08d;
+      border-radius: 8px;
+      color: #713f12;
+      font-weight: 600;
+      font-size: 0.9rem;
+      line-height: 1.45;
+    }
+    body.embed-mode .top { display: none !important; }
+    body.embed-mode .page { padding-top: 8px; }
+    @media (max-width: 600px) {
+      .page { padding: 12px 14px 32px; }
+      .ocr-search-tools button { min-height: 48px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="top" id="ocr-top">
+      <div class="top-left">
+        <a class="back-link" href="killala-2026-12-20.html">← Viewer</a>
+        <span class="title-line">KILLALA text version · 20/12/2026</span>
+      </div>
+    </div>
+    <div class="ocr-sticky-chrome">
+    <div class="ocr-zoom-bar" role="group" aria-label="Text zoom">
+      <button type="button" data-ocr-zoom="-1" aria-label="Zoom out">−</button>
+      <span class="ocr-zoom-pct" id="ocr-zoom-pct">100%</span>
+      <button type="button" data-ocr-zoom="1" aria-label="Zoom in">+</button>
+      <span class="ocr-zoom-hint">or pinch to zoom</span>
+    </div>
+    <div class="search-panel" role="search">
+      <div class="ocr-search-bar">
+        <input id="ocr-search" class="search-input" type="search" placeholder="Search text (mass, bingo, parish…)" aria-label="Search bulletin text" />
+        <button id="clear-search" class="search-clear" type="button" aria-label="Clear search" hidden>×</button>
+      </div>
+      <div class="ocr-search-tools">
+        <span id="ocr-match-count" class="match-count">0 matches</span>
+        <div>
+          <button id="ocr-prev" type="button" disabled>← Prev</button>
+          <button id="ocr-next" type="button" disabled>Next →</button>
+        </div>
+      </div>
+    </div>
+    </div>
+    <div class="ocr-body" id="ocr-text"><header class="ocr-parish-masthead" id="ocr-parish-crossmolina" data-parish-name="Crossmolina"><h2 class="ocr-parish-name">Crossmolina</h2><p class="ocr-parish-date">20/12/2026</p></header>
+<p class="page-label">Page 1</p>
+<p>20TH DECEMBER 2026</p>
+<p>Welcome / Fáilte / Bienvenue / Benvenuto / Bienvenida / Wilkommen</p>
+<p>Carmel (Anniv) &amp; Kevin Snr; Kevin Loftus Jnr &amp;</p>
+<p>Kevin Dunford</p>
+<p>Tess Donnelly (Carrowkilleen/London)</p>
+<p>Christina Mullen</p>
+<p>Veronica McDonnell</p>
+<p>Vincent Garrett</p>
+<p>Albert Conroy</p>
+<p>Annie &amp; John Griffin &amp; Dec’d Griffin Family;</p>
+<p>Jack &amp; Lucy Judge &amp; Dec’d Judge Family;</p>
+<p>Roddy Leonard &amp; Dec’d Leonard Family; Dec’d</p>
+<p>Kelly Family, Ardagh.</p>
+<p>The death has taken place of Marie</p>
+<p>Clancy, sister of Phyllis Connor &amp;</p>
+<p>Michael Gaughan</p>
+<p>If you wish to make a</p>
+<p>donation, please scan</p>
+<p>the QR code.</p>
+<p>Thank You!</p>
+<p>Crossmolina Chronicle</p>
+<p>Now on sale in local shops; €15</p>
+<p>A lovely gift for a friend</p>
+<p>overseas.</p>
+<p>Austin &amp; Rita Moran (Anniv)</p>
+<p>Paddy Moran (Anniv); Dec’d Moran Family</p>
+<p>Veronica McDonnell (1st Anniv); Tom</p>
+<p>McDonnell</p>
+<p>Rev. Gabriel Rosbotham CC</p>
+<p><a href="tel:+3539631344" style="color:#1d4ed8;font-weight:600;">096 31344</a></p>
+<p>Parish Newsletter</p>
+<p>ST TIERNAN’S CHURCH,</p>
+<p>HOLY SOULS, KEENAGH</p>
+<p>OUR LADY’S, KILMURRY</p>
+<p>OUR LADY OF MERCY,</p>
+<p>ESKERAGH</p>
+<p>Disclaimer: Crossmolina Parish Bulletin is happy to print notices which include names and telephone numbers/email address etc; however please ensure permission is given by person(s)</p>
+<p>prior to inclusion in bulletin. Thank you</p>
+<h3 class="b-head">PARISH CONTACTS</h3>
+<p>Rev. Francis Judge PP</p>
+<p><a href="tel:+3539631677" style="color:#1d4ed8;font-weight:600;">096 31677</a></p>
+<h3 class="b-head">Parish Office</h3>
+<p>Mon-Thu 2pm-4pm</p>
+<p><a href="tel:+3539631677" style="color:#1d4ed8;font-weight:600;">096 31677</a></p>
+<p><a href="mailto:crossmolinabulletin@yahoo.ie" target="_blank" rel="noopener noreferrer">crossmolinabulletin@yahoo.ie</a></p>
+<p>crossmolinaparish</p>
+<p>NOTICE DEADLINE:</p>
+<p>12 Noon Thursdays</p>
+<p>Contact Parish Office on 096</p>
+<p>31677 or email</p>
+<p><a href="mailto:crossmolinabulletin@yahoo.ie" target="_blank" rel="noopener noreferrer">crossmolinabulletin@yahoo.ie</a> to</p>
+<p>include a notice, book a mass</p>
+<p>intention or general enquiries.</p>
+<p>View online at</p>
+<p>View online at</p>
+<p>Saturday 19th December | 8pm</p>
+<p>Gary Lynott (23rd Anniv); Angela Lynott, Frank</p>
+<p>Lynott &amp; Rose Maloney</p>
+<p>Avril Reilly (MM)</p>
+<p>Tom, Lena &amp; Joe Gardiner (Killala)</p>
+<p>Johnny &amp; Mary Jane Walsh (Fotish)</p>
+<p>John Walsh (28th Anniv)</p>
+<p>Dec’d Croghan &amp; McCluskey Families</p>
+<p>Carmel Boland (4th Anniv) &amp; Dec’d Boland Family</p>
+<p>Sunday 20th December | 11.30am</p>
+<p>Sunday 20th December | 10.15am</p>
+<p>Paddy (4th Anniv) &amp; Mary Mangan</p>
+<p>Pat Walsh; Joseph Granahan</p>
+<p>Bridget Holmes (Anniv)</p>
+<p>Patrick, John, Tommy &amp; Tom Holmes</p>
+<p>Anthony O’Hora</p>
+<p>Michael &amp; Julia Gillespie</p>
+<p>Saturday 19th December | 7:00pm</p>
+<p>Sunday 20th December | 09:00am</p>
+<p>Mary, Gerard &amp; Dec’d Loftus &amp; Hegarty</p>
+<p>Families</p>
+<p>Paddy Heffernan</p>
+<p>Anthony (Anniv) &amp; Winnie Deane</p>
+<p>Evelyn Conway (Anniv)</p>
+<p>Breege Timoney (Rem), requested by the</p>
+<p>Timoney Family, New Jersey</p>
+<p>Priest on Duty this week</p>
+<p>for Funerals &amp; Calls</p>
+<p>Fr. Gabriel: 31677/ <a href="tel:+353872401899" style="color:#1d4ed8;font-weight:600;">087 2401899</a></p>
+<p>Friday 25th December | 10.15am</p>
+<p>The Nativity of the Lord</p>
+<p>Sunday 27th December | 10.15am</p>
+<p>Mary Lynn (MM)</p>
+<p>Dec’d Granahan Family, Dereen</p>
+<p>Thursday 24th December | 5:00pm</p>
+<p>Vigil of Christmas</p>
+<p>Saturday 26th December | 7:00pm</p>
+<p>Ann Moyles (9th Anniv)</p>
+<p>Dec’d O’Hora Family, Ballina</p>
+<p>Stephanie Kiloran</p>
+<p>Joseph, Gerard, Teresa, Thomas, Mary,</p>
+<p>Patrick, Tommy &amp; Anthony Clarke; Adrian</p>
+<p>Van Steen</p>
+<p>Thursday 24th December | 06:00pm</p>
+<p>Vigil of Christmas</p>
+<p>Sunday 27th December | 09:00am</p>
+<p>Intention</p>
+<p>Tuesday 22nd</p>
+<p>December | 10am</p>
+<p>Intention</p>
+<p>Wednesday 23rd December | 10am</p>
+<p>Patrick, Bridie, Damian &amp; Willie Garrett</p>
+<p>Annie &amp; Pat McDonnell</p>
+<p>Delia, Paddy &amp; Sylvie McGuinness</p>
+<p>Thursday 24th December | 8pm</p>
+<p>Vigil of Christmas</p>
+<p>Friday 25th December | 11.30am</p>
+<p>The Nativity of the Lord</p>
+<p>Saturday 26th December | 8pm</p>
+<p>St Stephen’s Day</p>
+<p>Sunday 27th December | 11.30am</p>
+<p>Joe (21st Anniv) &amp; Maggie Rowland</p>
+<p>Renee &amp; Gerry Coffey</p>
+<p>Seamus, Elizabeth, Bernie, Seán &amp; Malachy Kelly</p>
+<p>Vivian McCawley; Mary McCawley</p>
+<p>Welcome home to all our</p>
+<p>family &amp; friends for</p>
+<p>Christmas. Wishing you a</p>
+<p>blessed Christmas</p>
+<p>Fr Francis</p>
+<p>&amp;</p>
+<p>Fr Gabriel</p>
+<h3 class="b-head">Recently Deceased</h3>
+<h3 class="b-head">Rest in Peace</h3>
+<p>Confessions - Christmas</p>
+<p>Eve at 12 noon - St</p>
+<p>Tiernan’s</p>
+<hr>
+<p class="page-label">Page 2</p>
+<p>Date</p>
+<p>Eucharastic Ministers</p>
+<p>Readers</p>
+<p>Thurs 24th Dec 8pm</p>
+<p>Kieran Mulhern</p>
+<p>Maureen Munnelly</p>
+<p>Caroline Jordan</p>
+<p>Mary Jordan</p>
+<p>Fri 25th Dec 11.30am</p>
+<p>Michael O’Malley</p>
+<p>Kieran Gill</p>
+<p>Olivia Hegarty</p>
+<p>Eamon Howley</p>
+<p>Sat 26th Dec 8pm</p>
+<p>Caroline Jordan</p>
+<p>Bridie Hegarty</p>
+<p>Brendan Larkin</p>
+<p>Laura Mulhern</p>
+<p>Sun 27th Dec 11.30am</p>
+<p>Anthony Walsh</p>
+<p>Amy Padden</p>
+<p>Caoimhe Walsh</p>
+<p>Thomas Goldrick</p>
+<p>Sat 2nd Jan 8pm</p>
+<p>Caroline Jordan</p>
+<p>Brendan Larkin</p>
+<p>Lucy Hopkins</p>
+<p>Siobhan Gough</p>
+<p>Sun 3rd Jan 11.30am</p>
+<p>John Hegarty</p>
+<p>Anthony Walsh</p>
+<p>Reggie Duffy</p>
+<p>Billy Connor</p>
+<p>IN SERVICE OF COMMUNITY</p>
+<p>CROSSMOLINA PARISH NEWS</p>
+<p>CROSSMOLINA PARISH NEWS</p>
+<p>CROSSMOLINA PARISH NEWS</p>
+<p>CROSSMOLINA PARISH NEWS</p>
+<p>20th December 2026</p>
+<h3 class="b-head">UPCOMING EVENTS</h3>
+<p>&amp; NOTICES</p>
+<h3 class="b-head">UPCOMING EVENTS</h3>
+<p>&amp; NOTICES</p>
+<p>KEEPING CHILDREN SAFE - The Diocese of Killala is fully committed to keeping children safe. If you have any concerns</p>
+<p>around their safety in any circumstance please contact Fr Francis Mitchell, Designated Liaison Person on <a href="tel:+353876473755" style="color:#1d4ed8;font-weight:600;">087 6473755</a>.</p>
+<p>Further information can be found at <a href="https://www.killaladiocese.org/safeguarding" target="_blank" rel="noopener noreferrer">www.killaladiocese.org/safeguarding</a></p>
+<p>ST TIERNAN’S CHURCH MINISTERS ROTA</p>
+<p>CROSSMOLINA COMMUNITY COUNCIL CLG</p>
+<p>CROSSMOLINA COMMUNITY COUNCIL CLG</p>
+<p>(096) 30935</p>
+<p><a href="tel:+353874752055" style="color:#1d4ed8;font-weight:600;">087 4752055</a></p>
+<p>CROSSMOLINA TOWN HALL</p>
+<p>CROSSMOLINA TOWN HALL</p>
+<p>To book, or to be part of our committee: Please contact</p>
+<p>Aileen on <a href="tel:+353834820473" style="color:#1d4ed8;font-weight:600;">083 4820473</a></p>
+<p>Our Town Hall is available for bookings -</p>
+<p>meetings, children’s parties, classes etc.</p>
+<p>25 Card Game - Ardagh</p>
+<p>This Sunday, 20th in main hall @8pm, Community Centre. Extra prizes on</p>
+<p>the night. No cards Sun 27th Dec; returns Sun 3rd Jan @9pm</p>
+<p>Pints, Plots &amp; Proposals - going on tour!</p>
+<p>Crossmolina&#x27;s local musical drama &quot;Phil Clancy&#x27;s Pints Plots &amp;</p>
+<p>Proposals&quot; hits the road next year. The show will visit Aras Inis</p>
+<p>Gluaire, Belmullet on Jan. 22nd and the Ballina Arts Centre on Jan.</p>
+<p>23rd, before crossing the Irish sea for performances in the</p>
+<p>Birmingham Irish Centre on Feb. 5th and the Irish World Heritage</p>
+<p>Centre in Manchester on Feb. 6th.</p>
+<p>Tickets are now available for all four shows:</p>
+<p>Fri. Jan. 22nd Belmullet at <a href="https://www.arasinisgluaire.ie" target="_blank" rel="noopener noreferrer">www.arasinisgluaire.ie</a> or call <a href="tel:+3539781079" style="color:#1d4ed8;font-weight:600;">097 81079</a></p>
+<p>Sat. Jan. 23rd Ballina at <a href="https://www.ballinaartscentre.com" target="_blank" rel="noopener noreferrer">www.ballinaartscentre.com</a> or call 096</p>
+<p>73593</p>
+<p>Birmingham &amp; Manchester tickets available at</p>
+<p>Addergoole Titanic Christmas Quiz Fundraiser</p>
+<p>Takes place on 28th Dec @8pm in Murphy’s Bar, Lahardane, All welcome.</p>
+<p>Please ensure all notices for</p>
+<p>bulletin dates 27th Dec &amp; 3rd</p>
+<p>Jan are submitted no later</p>
+<p>than 2pm Monday 21st Dec.</p>
+<p>Thank you.</p>
+<p>The Staff and Directors of Crossmolina</p>
+<p>Community Council wish to thank all it’s</p>
+<p>patrons for their involvement, enthusiasm</p>
+<p>and support during 2026. We look forward</p>
+<p>to another active, eventful an busy year in</p>
+<p>2027. We wish you a very Happy</p>
+<p>Christmas and a healthy and peaceful New</p>
+<p>Year.</p>
+<p>Christmas Gathering - Eskeragh Old</p>
+<p>School House</p>
+<p>Join us at Eskeragh Old School House, Sunday 20th Dec</p>
+<p>after 9am Mass. Refreshments will be served. All welcome.</p>
+<p>National Pioneer Draw</p>
+<p>The draw runs for 6 months, taking place on 3rd Wed of the month starting</p>
+<p>17th Feb until 27th July. Our region had a winner last year of €1000,. Tickets<br>
+can be got from Una Birrane, Moygownagh or Maeve Tierney,</p>
+<p>Thank you - recent Church Gate Collection</p>
+<p>A total of €435 was collected at the recent Keenagh &amp; Kilmurry Church Gate</p>
+<p>collection in aid of the Epilespy Assoc. Thank you to all who donated.</p>
+<p>Christmas Greetings from the Town Hall</p>
+<p>Committee.</p>
+<p>Thank you to everyone for your support during</p>
+<p>the year. We look forward to seeing you all in</p>
+<p>2027</p>
+<p>Guide Dog Collection</p>
+<p>Kieran and his new guide dog, Parker collected €405 from the boxes located in</p>
+<p>the shops &amp; Post Office in Crossmolina. Thank you for your support.</p>
+<p>Gortnor Abbey Christmas</p>
+<p>Carol Service</p>
+<p>“At Christmas we Connect” takes place</p>
+<p>Mon, 21st Dec @7pm in Gortnor Abbey</p>
+<p>Church. All welcome.</p>
+<hr>
+<header class="ocr-parish-masthead" id="ocr-parish-kilmoremoy" data-parish-name="Kilmoremoy"><h2 class="ocr-parish-name">Kilmoremoy</h2></header>
+<p class="page-label">Page 3</p>
+<p>20th December, 2026 Fourth Sunday of Advent Year B</p>
+<p>Parish Priests: Fr Anthony Gillespie Fr Kieran Holmes Fr Aidan O’Boyle Priest on Duty: <a href="tel:+353872586015" style="color:#1d4ed8;font-weight:600;">087-2586015</a> <a href="tel:+3539670555" style="color:#1d4ed8;font-weight:600;">096-70555</a></p>
+<p><a href="mailto:ballinaparish@killaladiocese.org" target="_blank" rel="noopener noreferrer">ballinaparish@killaladiocese.org</a></p>
+<p>70555 Emergency: <a href="tel:+353872586015" style="color:#1d4ed8;font-weight:600;">087 - 2586015</a></p>
+<p>BEBS</p>
+<p>MEMORIAM/CARDS/KEEPSAKES</p>
+<p>Ballina Prin&#x27;ng Co. Ltd., Mercy Rd(Opp. Hospital/Westdoc)</p>
+<p>Bookmarks &amp; Wallet Cards Standard &amp; Personalised Range</p>
+<p>website: <a href="https://www.printy.ie" target="_blank" rel="noopener noreferrer">www.printy.ie</a> 21522</p>
+<p>ACCOUNTANTS</p>
+<p>CAHILL &amp; TRAUTT ACCOUNTANTS LTD., Garden St.</p>
+<p>22104</p>
+<p>DILLON McCARRON, Abbey Street</p>
+<p>72050 21123</p>
+<p>GLACKEN ACCOUNTANTS, 13, Ridgepool Village</p>
+<p><a href="mailto:info@glackenaccountants.com" target="_blank" rel="noopener noreferrer">info@glackenaccountants.com</a></p>
+<p>73880</p>
+<p>PAUL FINNERTY &amp; CO., Moy Valley Enterprise Centre</p>
+<p><a href="mailto:finnertyandco@gmail.com" target="_blank" rel="noopener noreferrer">finnertyandco@gmail.com</a></p>
+<p><a href="tel:+353876158012" style="color:#1d4ed8;font-weight:600;">087-6158012</a></p>
+<p>AUCTIONEERS</p>
+<p>DNG MICHAEL BOLAND, Garden St.</p>
+<p>76557</p>
+<p>GARRETT LOFTUS, Property Partners, Pearse St.</p>
+<p>22466</p>
+<p>SHERRY FITZGERALD FEENEY WEST</p>
+<p>72828</p>
+<p>BUILDERS/ TRADESMEN</p>
+<p>ATLANTIC HERITAGE RESTORATION/BUILDING</p>
+<p><a href="tel:+353851712946" style="color:#1d4ed8;font-weight:600;">085-1712946</a></p>
+<p>BALLINA SEAMLESS GUTTERS, Cloontia</p>
+<p>45423 <a href="tel:+353872858333" style="color:#1d4ed8;font-weight:600;">087-2858333</a></p>
+<p>BOURKE BUILDERS (Ballina) Ltd., Church Road</p>
+<p>22108</p>
+<p>CARRABINE JOINERY, Sligo Road</p>
+<p>22147</p>
+<p>HOLMES INSULATION LTD &amp; Building Work, Ballina</p>
+<p><a href="tel:+353878343755" style="color:#1d4ed8;font-weight:600;">087-8343755</a></p>
+<p>JOE BLEWITT, Heating &amp; Plumbing Contractor</p>
+<p><a href="tel:+353872334991" style="color:#1d4ed8;font-weight:600;">087-2334991</a>, <a href="tel:+353949258325" style="color:#1d4ed8;font-weight:600;">094-9258325</a></p>
+<p>JOHN HEALY CONSTRUCTION LTD., Bohernasup</p>
+<p><a href="tel:+353877920252" style="color:#1d4ed8;font-weight:600;">087-7920252</a></p>
+<p>B. HENRY CONSTRUCTION LTD.</p>
+<p><a href="tel:+353872077241" style="color:#1d4ed8;font-weight:600;">087-2077241</a></p>
+<p>NEIL MARTIN CONSTRUCTION, Scenic Road, Knockmore</p>
+<p><a href="tel:+353872131148" style="color:#1d4ed8;font-weight:600;">087-2131148</a></p>
+<p>MacHALE WINDOWS &amp; DOORS, Ballina, Contact John</p>
+<p><a href="tel:+353862205208" style="color:#1d4ed8;font-weight:600;">086-2205208</a></p>
+<p>MAYO HANDYMAN SERVICES, Contact Declan</p>
+<p><a href="tel:+353892136330" style="color:#1d4ed8;font-weight:600;">089-2136330</a></p>
+<p>REDDINGTON GROUP, Building Cont., Ballina</p>
+<p>Ray <a href="tel:+353868108644" style="color:#1d4ed8;font-weight:600;">086-8108644</a> 75880</p>
+<p>VINCENT RUANE CONSTRUCTION Ltd. Unit 3C, Behy Road,</p>
+<p><a href="mailto:info@ruanebuilders.com" target="_blank" rel="noopener noreferrer">info@ruanebuilders.com</a></p>
+<p>22382</p>
+<p>SOLAR ENERGY SOLUTIONS, Solar PV, Ballina</p>
+<p>Ray <a href="tel:+353868108644" style="color:#1d4ed8;font-weight:600;">086-8108644</a> 75880</p>
+<p>BUTCHERS</p>
+<p>MARK FORBES &amp; SONS, Family Butchers, Bridge St.</p>
+<p>76863</p>
+<p>ELECTRONICS &amp; PHONES</p>
+<p>COLEMAN ELECTRONICS Ltd., Ardnaree</p>
+<p>72858. Emergency No. 36428</p>
+<p>PHONE HOSPITAL, Repairs/Unlocking, Casement St.</p>
+<p>72969 <a href="tel:+353862190085" style="color:#1d4ed8;font-weight:600;">086-2190085</a></p>
+<p>FINANCE /LENDING</p>
+<p>BALLINA CREDIT UNION, OʼRahilly St., <a href="mailto:info@ballinacu.ie" target="_blank" rel="noopener noreferrer">info@ballinacu.ie</a></p>
+<p>71066</p>
+<p>LIFESTYLE FINANCIAL PLANNERS &amp; PENSION ADVISORS</p>
+<p>Tone St., Paul</p>
+<p><a href="tel:+353868053755" style="color:#1d4ed8;font-weight:600;">086-8053755</a> 75951</p>
+<p>PERMANENT TSB, Pearse Street</p>
+<p>21911 <a href="tel:+353877209812" style="color:#1d4ed8;font-weight:600;">087-7209812</a></p>
+<p>GARAGES/TYRES/PETROL/HEATING OIL</p>
+<p>BALLINA MOTOR CARE, Francis St.</p>
+<p>72433 71888</p>
+<p>BOLAND MOTOR FACTORS, Mercy Road</p>
+<p>78484</p>
+<p>CONNOLLY MOTOR GROUP, Main VW, Audi &amp;</p>
+<p>Mercedes Dealer, Rehins</p>
+<p>79000</p>
+<p>COYNE TYRE/BATTERY, Water Lane</p>
+<p>21935</p>
+<p>FRANK CONVEY FUELS, Cloonislaun</p>
+<p>70937 <a href="tel:+353871824312" style="color:#1d4ed8;font-weight:600;">087-1824312</a></p>
+<p>CERTA OIL, Killala Road, <a href="https://www.certaoilireland.com" target="_blank" rel="noopener noreferrer">www.certaoilireland.com</a></p>
+<p>71722 <a href="tel:+353872421189" style="color:#1d4ed8;font-weight:600;">087-2421189</a></p>
+<p>MARTY DERVIN AUTOS, NCT Servicing, Crash Repairs</p>
+<p><a href="tel:+353872581117" style="color:#1d4ed8;font-weight:600;">087-2581117</a></p>
+<p>MAX TYRES, Crossmolina &amp; Ballina</p>
+<p>21888 24-Hr <a href="tel:+353860865074" style="color:#1d4ed8;font-weight:600;">086-0865074</a></p>
+<p>MK TYRES, Ardnaree/Ballindine</p>
+<p>70523 <a href="tel:+353949364388" style="color:#1d4ed8;font-weight:600;">094-9364388</a></p>
+<p>MOY FUEL OILLTD, Mercy Road</p>
+<p>56500</p>
+<p>HAIR &amp; BEAUTY SALONS</p>
+<p>COMPLETE BEAUTY BY SANDRA, Dillon Tce.</p>
+<p>70487</p>
+<p>LUANAʼS BEAUTY SALON, All Beauty Treatments, Bridge St.</p>
+<p><a href="tel:+353862713306" style="color:#1d4ed8;font-weight:600;">086-2713306</a></p>
+<p>HOTELS/RESTAURANTS/CATERING</p>
+<p>BALLINA MANOR HOTEL, Barrett St.</p>
+<p>80900</p>
+<p>HEFFERNANʼS Bakery/Butchers &amp; Restaurant, Market Sq.</p>
+<p>21218 73528</p>
+<p>LOVE LEEʼS Asian Restaurant, Market Lane,</p>
+<p>Diamonds Car Park</p>
+<p>76200 76208</p>
+<p>MOCHA BEANS, Pearse St.</p>
+<p>75783</p>
+<p>THE JUNCTION RESTAURANT &amp; TAKE AWAY, Ballina</p>
+<p>22149 22379</p>
+<p>TWIN TREES HOTEL &amp; Leisure Club. Food served daily from 12.00 noon - 9 pm.</p>
+<p>Sunday lunch 12.30 pm to 3.30 pm <a href="https://www.twintreeshotel.ie" target="_blank" rel="noopener noreferrer">www.twintreeshotel.ie</a></p>
+<p>21033</p>
+<p>HOUSEHOLD/FURNISHINGS</p>
+<p>ARCHERS, Builders Merchants, Home &amp; Garden Retailers</p>
+<p>Bunree Road</p>
+<p>72777</p>
+<p>CAFFREYʼS GALLERY &amp; PICTURE FRAMING, Garden St.</p>
+<p>22352</p>
+<p>LOFTUS SKIP HIRE &amp; CONDIDENTIAL SHREDDING, Ballina</p>
+<p>32500</p>
+<p>MERRICKʼS Paint, Wallpaper, Signs, Picture Framing, Killala Road</p>
+<p>21313</p>
+<p>TREVOR MORROW LTD., Bunree</p>
+<p>71247</p>
+<p>PRESTIGLASS.IE, Splashbacks, Glass &amp; Mirror</p>
+<p>Sliding Wardrobe Doors</p>
+<p><a href="tel:+353894593309" style="color:#1d4ed8;font-weight:600;">089-4593309</a></p>
+<p>Design/Manufacturing/Services, Behy Road (beside Davyʼs)</p>
+<p><a href="tel:+3539676767" style="color:#1d4ed8;font-weight:600;">096-76767</a></p>
+<p>HEALTHCARE SERVICES</p>
+<p>BALLINA DENTAL LABORATORY, Garden Street</p>
+<h4 class="b-sub">email</h4>
+<p><a href="mailto:ballinadentallab@gmail.com" target="_blank" rel="noopener noreferrer">ballinadentallab@gmail.com</a></p>
+<p><a href="tel:+353892453607" style="color:#1d4ed8;font-weight:600;">089-2453607</a></p>
+<p>Loftus Hearing Service, FREE Hearing Tests and Advice, Wax Removal</p>
+<p>Gavin Opticians, Garden Street</p>
+<p><a href="tel:+353868118505" style="color:#1d4ed8;font-weight:600;">086-8118505</a></p>
+<p>AM PODIATRY, Foot care for all ages, Enniscrone.</p>
+<p>Call or text Anthony Walsh</p>
+<p><a href="tel:+353852047835" style="color:#1d4ed8;font-weight:600;">085-2047835</a></p>
+<p>LIFESTYLE</p>
+<p>DOLMEN RAINBOW CLEANERS, Free collection &amp; delivery</p>
+<p>Unit 8A Moy Valley Retail Park</p>
+<p>76752</p>
+<p>EAMONN KEANE CLEANING SERVICES, St. Muredachʼs Tce.</p>
+<p><a href="tel:+353868235004" style="color:#1d4ed8;font-weight:600;">086 8235004</a></p>
+<p>Gill S DRIVING SCHOOL-For all your Expert Driving Tuition, cars, buses,</p>
+<p>lorries and artics. Church Road.</p>
+<h4 class="b-sub">Email</h4>
+<p><a href="mailto:info@gillgroup.ie" target="_blank" rel="noopener noreferrer">info@gillgroup.ie</a></p>
+<p>73030</p>
+<p>HOPKINS CYCLES, Pearse St.,</p>
+<p>21609</p>
+<p>MISCELLANEOUS</p>
+<p>BALLINA FAMILY RESOURCE CENTRE, Abbey St.</p>
+<h4 class="b-sub">email</h4>
+<p><a href="mailto:admin@ballinafrc.com" target="_blank" rel="noopener noreferrer">admin@ballinafrc.com</a></p>
+<p>75573/<a href="tel:+353870618525" style="color:#1d4ed8;font-weight:600;">087 0618525</a></p>
+<p>DESMOND WISLEY, Ecclesiastical Supplies</p>
+<p><a href="tel:+353719645921" style="color:#1d4ed8;font-weight:600;">071-9645921</a></p>
+<p>NEWMAN INSTITUTE, Ballina</p>
+<p>72066</p>
+<p>FR PATRICK PEYTON Memorial Centre, <a href="mailto:info@fatherpeytoncentre.ie" target="_blank" rel="noopener noreferrer">info@fatherpeytoncentre.ie</a></p>
+<p><a href="tel:+3539645374" style="color:#1d4ed8;font-weight:600;">096-45374</a></p>
+<p>GROW MENTAL HEALTH – Free Mental Health support from a</p>
+<p>community of people drawn together by their first-hand experiences of</p>
+<p>overcoming mental health challenges. Tuesdays at 7.30 pm,</p>
+<p>Community Centre, Teeling Street, Ballina</p>
+<p>PRE SCHOOLS (Free Preschool Year Participants)</p>
+<p>BELMONT MONTESSORI SCHOOL (Eileen) Bohernasop</p>
+<p>73150 <a href="tel:+353877981434" style="color:#1d4ed8;font-weight:600;">087-7981434</a></p>
+<p>FOOTPRINTS MONTESSORI &amp; PRE-SCHOOL (Una Hunt-Gorman)</p>
+<p>Childers Heights</p>
+<p><a href="tel:+353877929707" style="color:#1d4ed8;font-weight:600;">087-7929707</a></p>
+<p>STATIONERY/OFFICE FURNITURE/PRINTING</p>
+<p>BALLINA PRINTING CO. LTD, Mercy Road</p>
+<p>21522 <a href="tel:+353872504535" style="color:#1d4ed8;font-weight:600;">087-2504535</a></p>
+<p>CONNACHT PRINT &amp; SIGNS, David Devers</p>
+<p>77468 <a href="tel:+353867792771" style="color:#1d4ed8;font-weight:600;">086-7792771</a></p>
+<p>JT OFFICE SUPPLIES, Tone Street, <a href="https://www.jtofficesupplies.ie" target="_blank" rel="noopener noreferrer">www.jtofficesupplies.ie</a></p>
+<p>72477</p>
+<p>OFFICE PRO, Tone Street</p>
+<p>74900</p>
+<p>SIGNS</p>
+<p>BALLINA PRINTING CO. LTD, Mercy Road</p>
+<p>21522 <a href="tel:+353872504535" style="color:#1d4ed8;font-weight:600;">087 2504535</a></p>
+<p>OFFICE PRO, Tone Street</p>
+<p>74900</p>
+<p>OPTICIANS</p>
+<p>JOSEPH F GAVIN, FAOI, Optometrist Opton, Garden St.</p>
+<p>71266</p>
+<p>OʼREILLY &amp; HUGHES OPTICIANS, Hill ST.</p>
+<p>72100</p>
+<p>STAUNTON OPHTHALMIC OPTICIANS, Unit 1, D-Mex Centre</p>
+<p>22855</p>
+<p>PHARMACIES</p>
+<p>CAREPLUS PHARMACY (Kilroyʼs) Emmett Street</p>
+<p>56000</p>
+<p>DOROTHY McKANE PHARMACY, OʼRahilly St.</p>
+<p>21698</p>
+<p>FOODYʼS PHARMACY, Market Sq. (open 7 days)</p>
+<p>77998</p>
+<p>HARRISON PHARMACY, CQ Centre, Kevin Barry Street</p>
+<p>60488</p>
+<p>P.J. HENNIGAN PHARMACY, Teeling St.</p>
+<p>22678</p>
+<p>McEVILLYS PHARMACY, Pearse St.</p>
+<p>21365</p>
+<p>SHOPS/WHOLESALERS</p>
+<p>CARMELʼS FASHIONS, Garden Street</p>
+<p>22263</p>
+<p>CARRʼS CONVENIENCE STORE, Lr. Edward Street,</p>
+<p>73712</p>
+<p>CLARKEʼS NEWSAGENTS, OʼRahilly St.</p>
+<p>22484</p>
+<p>CLARKEʼS SALMON SMOKERY, OʼRahilly St.</p>
+<p>21022</p>
+<p>DOHERTYʼS DAYBREAK CORNER SHOP, Bridge St.</p>
+<p>70859</p>
+<p>HALLAHANʼS NEWSAGENTS &amp; STATIONERY, Pearse St.</p>
+<p>70825</p>
+<p>IVY &amp; BOW, Children &amp; Ladies Wear, Stockists of all School Uniforms</p>
+<p>Pearse St.</p>
+<p>77212</p>
+<p>MORANʼS SHOES, Pearse St.</p>
+<p>21711</p>
+<p>OLIVERʼS MENSWEAR/SARANGRA BOUTIQUE, Tolan Street</p>
+<p>21497</p>
+<p>ROUSEʼS JEWELLERS, Pearse St.</p>
+<p>73866</p>
+<p>WINTERʼS JEWELLERS, The Hazel, Tone St.</p>
+<p>Diamond Rings &amp; Watch Specialists</p>
+<p>21898</p>
+<p>RIDGEPOOL FUELS, Solid Fuels &amp; Gas, Car Wash &amp;</p>
+<p>Valeting Service</p>
+<p><a href="tel:+353870522101" style="color:#1d4ed8;font-weight:600;">087-0522101</a></p>
+<p>MOLONEYʼS SUPERVALUE, Bunree Road, Ballina 24644</p>
+<p>Mon.-Sat. 8.30 a.m. to 9 p.m. Sun/Bank Holiday, 9.00 a.m. to 9 p.m.</p>
+<p>SPORTS / CLUBS/FITNESS</p>
+<p>ARDNAREE SARSFIELD GAA CLUB</p>
+<p><a href="tel:+353873236803" style="color:#1d4ed8;font-weight:600;">087 3236803</a></p>
+<p>BALLINA COMMUNITY SPORTS CENTRE,</p>
+<p>your community.your centre</p>
+<p>78984</p>
+<p>BALLINA STEPHENITES GAA CLUB</p>
+<p>22449</p>
+<p>GERRY KENNY SPORTS, Sports Goods &amp; Equipment, OʼRahilly St.</p>
+<p>22827</p>
+<p>PAT OʼBRIEN, Personal Trainer, Fitness &amp; Swimming Instructor</p>
+<p><a href="tel:+353872540334" style="color:#1d4ed8;font-weight:600;">087-2540334</a></p>
+<p>SOLICITORS</p>
+<p>ADRIAN P. BOURKE &amp; Co, Unit 3, Killala Rd. Business Park</p>
+<p>22055/22568</p>
+<p>BOHAN, MICHAEL Teeling Street</p>
+<p>78000</p>
+<p>BOURKE CARRIGG &amp; LOFTUS, Teeling Street</p>
+<p>21455</p>
+<p>BRENNAN, PAUL, Moy Valley Enterprise Centre, Bunree Rd.</p>
+<p><a href="tel:+353868323985" style="color:#1d4ed8;font-weight:600;">086-8323985</a></p>
+<p>CALLAN TANSEY Solicitors, Tone Street</p>
+<p>71618</p>
+<p>CLARKE FLYNN McCOLE, Bury St. <a href="mailto:info@cfmlaw.ie" target="_blank" rel="noopener noreferrer">info@cfmlaw.ie</a>, <a href="https://www.cfmlaw.ie" target="_blank" rel="noopener noreferrer">www.cfmlaw.ie</a></p>
+<p>70535</p>
+<p>CORDUFF GUNNING &amp; CO, Creggs Road, Ballina</p>
+<p>72470</p>
+<p>DEACY GORDON SOLICITORS, Casement Street</p>
+<p><a href="mailto:law@deacygordon.ie" target="_blank" rel="noopener noreferrer">law@deacygordon.ie</a></p>
+<p>21644</p>
+<p>DENIS M. MOLLOY, Bridge Street</p>
+<p>21061</p>
+<p>IAN DODD, Abbey St.</p>
+<p>21611</p>
+<p>LIAM J. SHERIDAN &amp; CO, D-Mex Centre</p>
+<p>77410</p>
+<p>MacHALES SOLICITORS, Pearse St.</p>
+<p>21122</p>
+<p>TAXIS/COACHES</p>
+<p>COLEMAN BUSES, Eugene Coleman</p>
+<p><a href="tel:+353877518097" style="color:#1d4ed8;font-weight:600;">087-7518097</a></p>
+<p>GRANTʼS TAXIS, Vincent Grant</p>
+<p><a href="tel:+353868066322" style="color:#1d4ed8;font-weight:600;">086-8066322</a></p>
+<p>REDDINGTON BUSES, Mike Reddington</p>
+<p><a href="tel:+353876571893" style="color:#1d4ed8;font-weight:600;">087-6571893</a></p>
+<p>TOOL HIRE/ENGINEERING</p>
+<p>BALLINA TOOL HIRE, Crossmolina Road</p>
+<p>22419 72906</p>
+<p>DAVYʼS LAWNMOWER &amp; TOOLHIRE, Behy Road</p>
+<p>77989 77000 76537</p>
+<p>VETERINARY SURGEON</p>
+<p>Ballina Veterinary Clinic, Fintan O Donnell</p>
+<p><a href="tel:+3539622063" style="color:#1d4ed8;font-weight:600;">096-22063</a></p>
+<p>Crossmolina Veterinary Clinic, 24 Hrtelephone number</p>
+<p><a href="tel:+3539631116" style="color:#1d4ed8;font-weight:600;">096-31116</a></p>
+<p>INSURANCE</p>
+<p>ALLIANZ INSURANCE</p>
+<p>1850 484848</p>
+<p><a href="tel:+3539674900" style="color:#1d4ed8;font-weight:600;">096 74900</a></p>
+<p>sales@QHƂEGpro.ie</p>
+<p>Spirit of</p>
+<p>Renewal</p>
+<p>Welcome to our special</p>
+<p>initiative,</p>
+<p>SPIRIT OF RENEWAL</p>
+<p>aimed at preserving and</p>
+<p>enhancing the beauty and</p>
+<p>functionality of</p>
+<p>St. Muredach&#x27;s</p>
+<p>Cathedral.</p>
+<p>As your clergy</p>
+<p>team, we are</p>
+<p>committed to</p>
+<p>ensuring that our beloved</p>
+<p>Cathedral continues to serve</p>
+<p>our community for</p>
+<p>generations</p>
+<p>to come.</p>
+<p>For almost two centuries,</p>
+<p>people have gathered</p>
+<p>to worship in</p>
+<p>St. Muredach&#x27;s Cathedral.</p>
+<p>It is the most recognisable</p>
+<p>landmark in the town and</p>
+<p>serves as a focal point for the</p>
+<p>spiritual community of the</p>
+<p>Diocese of Killala.</p>
+<p>Our vision for our</p>
+<p>Bicentenary in 2027 is to</p>
+<p>restore and upgrade key</p>
+<p>parts of the Cathedral,</p>
+<p>making it a more inviting and</p>
+<p>inspiring place for devotion,</p>
+<p>community gatherings, and</p>
+<p>personal reflection.</p>
+<p>This campaign, Spirit of</p>
+<p>Renewal, represents our</p>
+<p>shared commitment to our</p>
+<p>heritage and faith.</p>
+<p>Thank you again for your</p>
+<p>willingness to consider such</p>
+<p>an impactful donation in the</p>
+<p>future of our Parish.</p>
+<p>We look forward with</p>
+<p>optimism and hope and ask</p>
+<p>for your prayers and</p>
+<p>enthusiastic support in this</p>
+<p>great endeavour.</p>
+<p>May God bless our efforts.</p>
+<p>Scan the code</p>
+<p>to Donate</p>
+<p>and read more about the</p>
+<p>restoration.</p>
+<p>“Christmas schedule 2026”</p>
+<p>Penitential Services</p>
+<p>St. Patrick’s:</p>
+<p>Monday, 21st December at 8 p.m.</p>
+<p>(after 7.30 p.m. Novena Mass)</p>
+<h3 class="b-head">CONFESSIONS</h3>
+<p>Cathedral</p>
+<p>Tuesday, 22nd December 6 p.m. – 7.30 p.m.</p>
+<p>Wednesday, 23rd Dec.,</p>
+<p>6 p.m. to 7.30 p.m.</p>
+<p>Thursday 24th December, 11 a.m. – 1 p.m.</p>
+<h3 class="b-head">CONFESSIONS</h3>
+<p>St. Patrick’s</p>
+<p>Thursday, 24th December, 12 noon - 1 p.m.</p>
+<p>Christmas Eve Masses</p>
+<p>Cathedral: 5 7 &amp; 9 p.m.</p>
+<p>St. Patrick’s: 4 6 p.m. &amp; 8 p.m.</p>
+<p>Christmas Day Masses</p>
+<p>Cathedral: 8.30 11 &amp;12.30 p.m.</p>
+<p>St. Patrick’s: 10 a.m. &amp; 12 noon.</p>
+<p>Carol Service</p>
+<p>Cathedral: Sunday 20th Dec. 5 p.m.</p>
+<p>St. Muredach’s Cathedral Choir</p>
+<p>Rejoice Gospel Choir</p>
+<p>Kilmoremoy Parish Children’s Choir</p>
+<p>St. Muredach’s Boys’ Choir</p>
+<p>Procession of Gifts to the Crib</p>
+<p>(Inaid of St. Vincent de Paul)</p>
+<p>ʻTHANK YOUʼ TO OUR</p>
+<p>ADVERTISERS</p>
+<p>A sincere ‘thank you’ to all our local</p>
+<p>businesses who support our parish by</p>
+<p>advertising on our Bulletin each year. The</p>
+<p>advertisements have been renewed for</p>
+<p>another year, starting in this week’s bulletin.</p>
+<p>Please support our local businesses and</p>
+<p>shop local this Christmas</p>
+<p>Christmas</p>
+<p>Message 2026</p>
+<p>Christmas is a special time of the year.</p>
+<p>We celebrate because of the birth of the baby Jesus in</p>
+<p>Bethlehem, when God, out of love for humanity,</p>
+<p>became one of us.</p>
+<p>We know the story, yet each year it is always fresh</p>
+<p>and moving. It draws us closer to the mystery of God’s</p>
+<p>love.</p>
+<p>The angel brought news of “great joy” to the</p>
+<p>shepherds; God’s Son, Jesus, came among us in</p>
+<p>Bethlehem and changed human life forever.</p>
+<p>Amid all the preparations, we delight in the joy and</p>
+<p>happiness of being with family and friends. We are also</p>
+<p>mindful that many experience sadness in remembering</p>
+<p>those who are no longer with us, people who are alone</p>
+<p>and those who carry great burdens.</p>
+<p>So many people share the compassion, joy and</p>
+<p>peace that radiates out from the baby born in the</p>
+<p>stable. They do so, not just at Christmas, but</p>
+<p>throughout the year, following Jesus’ example of</p>
+<p>bringing encouragement, hope and appreciation to</p>
+<p>people. May the light of Christ shine in our homes, our</p>
+<p>communities and in a world, where so many long for</p>
+<p>peace.</p>
+<p>I wish you a happy Christmas and a peaceful New</p>
+<p>Year. + Francis Duffy</p>
+<p>Bishop of Killala, Archbishop of Tuam</p>
+<p>Candle</p>
+<p>Request Online</p>
+<p>To donate scan the code or visit</p>
+<p>AND SELECT DONATE</p>
+<p>Light a Candle in memory of a</p>
+<p>loved one this Christmas Season</p>
+<p>or in Thanksgiving</p>
+<p>CANDLES WILL BE LIT IN</p>
+<p>St Muredachʼs Cathedral</p>
+<hr>
+<p class="page-label">Page 4</p>
+<p>Monday, 21st December</p>
+<p>8 a.m. Bridie Gallagher, Church View.</p>
+<p>10 am *Ellen and Jimmy Flynn, Patrick Barrett</p>
+<p>Baby Patrick Barrett, Michael &amp; John Barrett, Ballycastle</p>
+<p>*Tony &amp; Mai Cawley, Killala Rd. Mary &amp; Oliver Dempsey,</p>
+<p>Boston, David, Angela, Michael &amp; Shauna McNulty,</p>
+<p>Sligo and J.P. Munnelly, Cloonishlaun.</p>
+<p>Tuesday, 22nd December</p>
+<p>8 a.m. Deceased member of Donnelly &amp; Walsh families.</p>
+<p>10 a.m. *Catherine Curran,</p>
+<p>Deceased Curran family, Teeling St./Wesley Ct.</p>
+<p>*Kate and Owen Maughan, Knockleagha.</p>
+<p>Wednesday, 23rd December</p>
+<p>8 am Celebrant’s Intention.</p>
+<p>10am *Gerard Oliver Lawrence, Carrentrila</p>
+<p>*Tony, Bridie &amp; Margaret Devine</p>
+<p>and Deceased neighbours, Creggs Road.</p>
+<p>Thursday, 24th December</p>
+<p>8 a.m. Celebrant’s Intention.</p>
+<p>10am *Mollie &amp; Hubert Kelly, Hubie, Tracey &amp; Patrick Kelly,</p>
+<p>St. Muredach’s Tce.</p>
+<p>*Paddy O’Brien, Belleek.</p>
+<p>Vigil Masses: 5 p.m. 7 p.m. &amp; 9 p.m.</p>
+<p>Friday, 25th December (Christmas Day)</p>
+<p>Masses 8.30 11 a.m. &amp; 12.30 p.m.</p>
+<p>Saturday, 26th December</p>
+<p>10 a.m. Deceased Duffy, Kearney &amp; Melvin families.</p>
+<p>6.30 p.m. Kathleen &amp; Hughie Gallagher, Carrowcushlaun</p>
+<p>Deceased Gallagher &amp; Doherty families.</p>
+<p>Sunday, 27th December</p>
+<p>8.30am Thomas &amp; Anne Tighe, Mary &amp; Joseph Tighe</p>
+<p>Thomas, Annie-Joe &amp; Gerard Finnerty, Mayo/Wicklow.</p>
+<p>11 a.m. Bridget &amp; Michael Gilvarry, Johnny &amp; Tom Gilvarry,</p>
+<p>Michael Gilvarry, Vincent &amp; Maud Gilvarry,</p>
+<p>Mary &amp; William Kennedy, Ballymachola</p>
+<p>12.30pm Padraig O’Malley, Circular Road (Month’s Mind)</p>
+<p>Monday, 21st December</p>
+<p>7.30pm *Jack, Aggie, John &amp; Diarmuid Farrell, Ferran Tce</p>
+<p>Deceased Farrell &amp; Mears families.</p>
+<p>*John &amp; Bridget Tighe, Carratigue &amp; Eileen Tighe</p>
+<p>Penitential Service 8 p.m.</p>
+<p>Tuesday, 22nd December</p>
+<p>9.30 a.m. *Elizabeth &amp; Jarlath McElligott, Lord Edward St.</p>
+<p>and Mary Gilvarry.</p>
+<p>*Gerard O’Hora, Convent Hill Avenue</p>
+<p>Bridget &amp; Frank Lavin, Lord Edward Street.</p>
+<p>Wednesday, 23rd December</p>
+<p>9.30 a.m. *Shania Rose Conroy, St. Patrick’s Estate.</p>
+<p>*Sean, Una &amp; Philomena Howley, Lord Edward Street</p>
+<p>Thursday, 24th December</p>
+<p>9.30 a.m. Michael Lawrence, Abbey Court &amp; Ann Lawrence.</p>
+<p>Vigil Masses: 4 p.m. &amp; 6 p.m. (Children’s Masses) &amp; 8 pm.</p>
+<p>Friday, 25th December (Christmas Day)</p>
+<p>Masses: 10 a.m. &amp; 12 Noon.</p>
+<p>Saturday, 26th December</p>
+<p>9.30am Celebrant’s Intention.</p>
+<p>7.30 p.m. Sean Moran, Millview Crescent.</p>
+<p>Sunday, 27th December</p>
+<p>10am Brendan Casey, Ferran Tce Bridget &amp; Patrick McAndrew</p>
+<p>Deceased Casey and McAndrew families.</p>
+<p>12Noon Maureen &amp; Peter O’Hora, Farnascullogue</p>
+<p>Peter O’Hora Junior, Deceased Smyth, O’Hora,</p>
+<p>Moffatt and Rush families.</p>
+<hr>
+<p>Gospel continued …. month, for nothing is impossible</p>
+<p>to God’ I am the handmaid of the Lord: said Mary, ‘ let what</p>
+<p>you have said be done to me.’ And the angel left her.</p>
+<p>The Gospel of the Lord.</p>
+<p>20th December 2026 – Fourth Sunday of Advent</p>
+<p>Keeping Children Safe</p>
+<p>The diocese of Killala is fully committed to keeping</p>
+<p>children safe. Information is available on the diocesan</p>
+<p>child safeguarding website / safeguarding. Anyone who</p>
+<p>has issues or concerns around the safety of children,</p>
+<p>please contact the diocesan confidential helpline</p>
+<p><a href="tel:+353876473755" style="color:#1d4ed8;font-weight:600;">087-6473755</a>. Concerns &amp; complaints may also be</p>
+<p>passed on directly to TUSLA (Child &amp; Family Agency)</p>
+<p>and/or An Garda Síochána. Fr. Francis Mitchell is the</p>
+<p>Designated Liaison Person for the Diocese of Killala.</p>
+<hr>
+<p>‘Follow the Star’ Family Christmas Experience at</p>
+<p>Knock Shrine free family event on this Sunday 20th</p>
+<p>Dec., 5.30pm-7.30pm. Sensory-friendly hour 4.30pm -</p>
+<p>5.30pm. This outdoor Family Christmas experience</p>
+<p>takes place at the Creation Walk, where the first</p>
+<p>Christmas comes to life. Carols by Candlelight at Knock</p>
+<p>Basilica. An evening of festive, sacred music from 8pm</p>
+<p>to 9pm on Sunday, 20th Dec. This is a free event and all</p>
+<p>are welcome. See <a href="https://www.knockshrine.ie" target="_blank" rel="noopener noreferrer">www.knockshrine.ie</a> for more details.</p>
+<hr>
+<p>The Monthly Bereavement Support Group Meetings.</p>
+<p>at 8pm meet every 2nd Wed. monthly from October</p>
+<p>2026 - May 2027 incl. at the Newman Institute.</p>
+<hr>
+<p>A Bereavement Support Group meets at Knock</p>
+<p>Shrine Family Centre each Wed. 11am. Further info.</p>
+<p>from Monica Morley on <a href="tel:+353949375320" style="color:#1d4ed8;font-weight:600;">094-9375320</a>.</p>
+<hr>
+<p>Christmas Mass of Remembrance–Tues. 22nd Dec.</p>
+<p>at 12.15pm in the Fr Peyton Centre, Attymass. All</p>
+<p>welcome to join to remember &amp; pray for deceased</p>
+<p>members of Fr Peyton Centre Community Tues. Group</p>
+<hr>
+<p>BOXES OF ENVELOPES for the Parish Collections &amp;</p>
+<p>for the Cathedral Restoration Fund are being</p>
+<p>distributed for 2027. If you are one of the Parish</p>
+<p>distributors of the boxes of envelopes to</p>
+<p>parishioners, the boxes of envelopes are available</p>
+<p>for collection. Thank you! If you do not receive a box</p>
+<p>of envelopes &amp; if you would rather make a contribution</p>
+<p>using a standing order, please contact the Parish Office</p>
+<p>(tel. 70555). Please complete a TAX REBATE FORM if</p>
+<p>you donated €250 or more in the past year. Thank you</p>
+<p>for your support!</p>
+<hr>
+<p>The Offertory Collection at Masses on Christmas</p>
+<p>Eve &amp; Christmas Day help to support the Priests’</p>
+<p>Revenue Account, from which the three priests of the</p>
+<p>parish receive their monthly salary. Please be as</p>
+<p>generous as you can to the Christmas collection for our</p>
+<p>priests. THANK YOU for all your support throughout</p>
+<p>the year. Thank you to parishioners who have been</p>
+<p>catching up on their weekly contributions in the last few</p>
+<p>weeks. (There is still time to do so!) We are grateful</p>
+<p>that you are remembering the parish at this time of year</p>
+<hr>
+<p>The Parish Office &amp; Gift Shop will close Tues 22nDec</p>
+<p>at 2 p.m. &amp; re-opens Mon 4th Jan 2027 at 9 am. (Parish</p>
+<p>Office tel. 70555) cards, candles, rosary beads &amp; gifts.</p>
+<hr>
+<p>The priest at Mass has low gluten hosts available for</p>
+<p>people who are celiac or have gluten intolerances</p>
+<hr>
+<p>Confessions in St. Muredach’s Cathedral Saturday:</p>
+<p>10.30 a.m. – 11.30 a.m. &amp; 5 – 5.45 p.m.</p>
+<hr>
+<p>Priest on Duty: tel. <a href="tel:+353872586015" style="color:#1d4ed8;font-weight:600;">087 2586015</a></p>
+<hr>
+<h3 class="b-head">COMMUNITY NOTICE</h3>
+<p>The annual Ballina GOAL Mile takes place on</p>
+<p>Christmas morning in Belleek Woods 11am–12.30 pm.</p>
+<p>Please support this worthy cause to help the poorest of</p>
+<p>the poor in war torn countries.</p>
+<p>We welcome into God’s family:</p>
+<p>Charlie Paddy Maughan, Australia</p>
+<p>May God grant them Eternal Rest:</p>
+<p>Noel O’Hara, (son of the late Padraic &amp; Chris O’Hara),</p>
+<p>Amana Est. / England.</p>
+<p>Bernard Flynn, Moyridge Nursing Home/View Mount,</p>
+<p>Clarkes Road, Gurteens.</p>
+<p>Anne Berigan (nee Gallagher), Lucan / Shanaghy.</p>
+<p>Welcome home!</p>
+<p>Welcome home for Christmas to all our visitors joining</p>
+<p>us for Mass this week-end. We are glad you are here &amp;</p>
+<p>we look forward to you joining with our parish</p>
+<p>community to celebrate Christmas, the birth of Jesus</p>
+<p>the light of the world, in the coming days.</p>
+<hr>
+<p>PRIESTS’ MESSAGE FOR CHRISTMAS</p>
+<p>Dear Parishioners &amp; Friends, Happy Christmas!</p>
+<p>We sincerely hope that the remembrance of Christ’s</p>
+<p>birth brings you much peace &amp; hope. As we celebrate</p>
+<p>Christmas, we would like to thank you for your</p>
+<p>presence &amp; prayers this Christmas. We extend a</p>
+<p>special welcome if you are joining us for the first time, if</p>
+<p>you are visiting from other places, or if you do not</p>
+<p>worship with us on a regular basis. Just as the</p>
+<p>shepherds were led to a humble stable in Bethlehem to</p>
+<p>worship the infant Jesus, so have we been led to be</p>
+<p>together at this time &amp; in this place to sing with the</p>
+<p>angels: Glory to God in the highest &amp; peace to His</p>
+<p>people on earth! We hope that God’s presence will be</p>
+<p>made known to you not only today but every day. Know</p>
+<p>that we pray for you, your loved ones &amp; your intentions.</p>
+<p>Thank you for lifting us in prayer as well. May you have</p>
+<p>the grace to find happiness &amp; joy this Christmas &amp;</p>
+<p>throughout the New Year. In joyful hope.</p>
+<p>Frs. Anthony, Fr. Aidan &amp; Fr. Kieran.</p>
+<hr>
+<hr>
+<p>Please visit the parish Christmas pop-up Shop</p>
+<p>located on O’Rahilly St.(near to Clarke’s</p>
+<p>Newsagents) to purchase your cribs, Mass bouquets &amp;</p>
+<p>Christmas cards, candles &amp; some lovely prints of the</p>
+<p>Cathedral on glass. Open daily 11am–5 pm</p>
+<hr>
+<p>All the details of Christmas Confessions this week</p>
+<p>along with times of Christmas Masses are on the</p>
+<p>bulletin front cover.</p>
+<hr>
+<p>The Birthday</p>
+<p>Did Mary make a birthday cake</p>
+<p>For Christ when he was small</p>
+<p>And think the while she frosted it,</p>
+<p>How quickly boys grow tall?</p>
+<p>Did Joseph carve some foolish thing</p>
+<p>From extra bits of wood,</p>
+<p>An ox, a camel, or a bird,</p>
+<p>Because the Christ was good?</p>
+<p>Oh, sometimes years are very long,</p>
+<p>And sometimes years run fast,</p>
+<p>And when the Christ had put away</p>
+<p>Small, earthy things at last</p>
+<p>And died upon a wooden cross</p>
+<p>One afternoon in spring,</p>
+<p>Did Mary find the little toy,</p>
+<p>And sit….remembering? Helen Welshimer</p>
+<p>St. Patrick’s Church – Daily Masses</p>
+<p>St. Muredach’s Cathedral – Daily Masses</p>
+<p>The Blessed Sacrament Chapel is open Mon – Wed.</p>
+<p>2 – 8 p.m. Christmas Eve 2 – 5 p.m. Christmas Day</p>
+<p>closed, Sat – Sun 2 – 7 p.m. All welcome.</p>
+<p>FIRST READING 2 Sam &amp;:1-5.8-12.14.16</p>
+<p>A Reading from the Second Book of Samuel</p>
+<p>Once David had settled into his house and the Lord has</p>
+<p>given him rest from all the enemies surrounding him, the</p>
+<p>king said to the prophet Nathan, ‘Look, I am living in a</p>
+<p>house of cedar while the ark of God dwells in a tent.’</p>
+<p>Nathan said to the king. ‘Go and do all that is in your</p>
+<p>mind, for the Lord is with you.’ But that very night the</p>
+<p>word of the Lord came to Nathan: ‘Go and tell my</p>
+<p>servant David, “Thus the Lord speaks: are you the man</p>
+<p>to build me a house to dwell in? I took you from the</p>
+<p>pasture, from following the sheep, to be leader of my</p>
+<p>people Israel; I have been with you on all your</p>
+<p>expeditions; I have cutoff all your enemies before you. I</p>
+<p>will give you fame as great as the fame of the greatest on</p>
+<p>earth. I will provide a place for my people Israel, I will</p>
+<p>plant them there and they shall dwell in that place and</p>
+<p>never be disturbed again; nor shall the wicked continue</p>
+<p>to oppress them as they did, in the days when I</p>
+<p>appointed judges over my people Israel; I will give them</p>
+<p>rest from all their enemies. The Lord will make you great;</p>
+<p>the Lord will make you a House. And when your days are</p>
+<p>ended and you are laid to rest with your ancestors, I will</p>
+<p>preserve the offspring of your body after you and make</p>
+<p>him sovereignty secure. I will be a father to him and he a</p>
+<p>son to me. Your House and your sovereignty will always</p>
+<p>stand secure before me and your throne be established</p>
+<p>for ever.” The Word of the Lord.</p>
+<p>R. I will sing for ever of your love, O Lord.</p>
+<p>SECOND READING Romans 16:25-27</p>
+<p>A Reading from the letter of St. Paul to the Romans</p>
+<p>Glory to him who is able to give you the strength to live</p>
+<p>according to the Good News I preach, and in which I</p>
+<p>proclaim Jesus Christ, the revelation of a mystery kept</p>
+<p>secret for endless ages, but now so clear that it must be</p>
+<p>broadcast to pagans everywhere to bring them to the</p>
+<p>obedience of faith. This is only what scriptures has</p>
+<p>predicted, and it is all part of the way the eternal God</p>
+<p>wants things to be. He alone is wisdom; give glory</p>
+<p>therefore to him through Jesus Christ for ever and ever.</p>
+<p>Amen. The Word of the Lord.</p>
+<p>Alleluia, alleluia!</p>
+<p>I am the handmaid of the Lord: let what you have</p>
+<p>said be done to me. Alleluia!</p>
+<p>GOSPEL Luke 1:26:38</p>
+<p>A Reading from the holy Gospel according to Luke</p>
+<p>The angel Gabriel was sent by God to a town in Galilee</p>
+<p>called Nazareth, to a virgin betrothed to a man named</p>
+<p>Joseph, of the House of David; and the virgin’s name</p>
+<p>was Mary. He went in and said to her, ‘Rejoice, so highly</p>
+<p>favoured! The Lord is with you.’She was deeply</p>
+<p>disturbed by these words and asked herself what this</p>
+<p>greeting could mean, but the angel said to her.’ Mary, do</p>
+<p>not be afraid; you have won God’s favour. Listen! You</p>
+<p>are to conceive and bear a son, and you must name him</p>
+<p>Jesus. He will be great and will be called Son of the Most</p>
+<p>High. The Lord God will give him the throne of his</p>
+<p>ancestor David; he will rule over the House of Jacob</p>
+<p>forever and his reign will have no end.’ Mary said to the</p>
+<p>angel, ‘Buthow can this come about, since I am a</p>
+<p>virgin?’ The Holy Spirit will come upon you’ the angel</p>
+<p>answered’ and the power of the Host High will cover you</p>
+<p>with its shadow. And so the child will be holy and will be</p>
+<p>called Son of god. Know this too: your kinswoman</p>
+<p>Elizabeth has, in her old age, herself conceived a son,</p>
+<p>and she whom people called barren is now in her sixth</p></div>
+    <p class="note-box">Made automatically from the newsletter PDF. Irish (Gaeilge) and English preserved as printed. Check mass times and names against the original PDF.</p>
+  </div>
+  <script>
+    (function () {
+      try {
+        if (new URLSearchParams(window.location.search).get('embed') === '1') {
+          document.body.classList.add('embed-mode');
+        }
+      } catch (e) {}
+    })();
+    (function () {
+      var KEY = 'ph_ocr_scale';
+      var percents = [75, 85, 100, 115, 130, 150, 175, 200];
+      var root = document.getElementById('ocr-text');
+      var label = document.getElementById('ocr-zoom-pct');
+      if (!root) return;
+      function apply(pct) {
+        root.style.setProperty('--ocr-scale', String(pct / 100));
+        if (label) label.textContent = pct + '%';
+        try { localStorage.setItem(KEY, String(pct)); } catch (e) {}
+      }
+      var saved = 100;
+      try {
+        var raw = localStorage.getItem(KEY);
+        if (raw) {
+          var n = parseFloat(raw);
+          if (n > 0 && n < 3) saved = Math.round(n * 100);
+          else if (n >= 50 && n <= 250) saved = Math.round(n);
+        }
+      } catch (e) {}
+      if (percents.indexOf(saved) < 0) {
+        saved = percents.reduce(function (best, p) {
+          return Math.abs(p - saved) < Math.abs(best - saved) ? p : best;
+        }, 100);
+      }
+      apply(saved);
+      document.querySelectorAll('[data-ocr-zoom]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var dir = parseInt(btn.getAttribute('data-ocr-zoom'), 10) || 0;
+          var idx = percents.indexOf(saved);
+          if (idx < 0) idx = percents.indexOf(100);
+          idx = Math.max(0, Math.min(percents.length - 1, idx + dir));
+          saved = percents[idx];
+          apply(saved);
+        });
+      });
+    })();
+    (function () {
+      const ocrRoot = document.getElementById('ocr-text');
+      const ocrSearch = document.getElementById('ocr-search');
+      const clearSearch = document.getElementById('clear-search');
+      const matchCount = document.getElementById('ocr-match-count');
+      const prevMatchBtn = document.getElementById('ocr-prev');
+      const nextMatchBtn = document.getElementById('ocr-next');
+      if (!ocrRoot || !ocrSearch) return;
+      const originalHtml = ocrRoot.innerHTML;
+      let ocrMatches = [];
+      let currentMatchIndex = -1;
+      function escapeRegExp(text) {
+        return text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      }
+      function scrollToMatch(idx) {
+        if (!ocrMatches.length || idx < 0 || idx >= ocrMatches.length) return;
+        ocrMatches.forEach((mark) => mark.classList.remove('search-active'));
+        ocrMatches[idx].classList.add('search-active');
+        ocrMatches[idx].scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+      function updateMatchUi() {
+        const total = ocrMatches.length;
+        if (!total) {
+          matchCount.textContent = '0 matches';
+          prevMatchBtn.disabled = true;
+          nextMatchBtn.disabled = true;
+          return;
+        }
+        matchCount.textContent = `${currentMatchIndex + 1} of ${total} matches`;
+        prevMatchBtn.disabled = false;
+        nextMatchBtn.disabled = false;
+      }
+      function applySearch(query) {
+        ocrRoot.innerHTML = originalHtml;
+        ocrMatches = [];
+        currentMatchIndex = -1;
+        if (!query) {
+          clearSearch.hidden = true;
+          updateMatchUi();
+          return;
+        }
+        clearSearch.hidden = false;
+        const regex = new RegExp(escapeRegExp(query), 'gi');
+        const walker = document.createTreeWalker(ocrRoot, NodeFilter.SHOW_TEXT, null);
+        const nodes = [];
+        while (walker.nextNode()) {
+          const node = walker.currentNode;
+          if (node.parentElement && node.parentElement.tagName !== 'MARK' && node.nodeValue.trim()) nodes.push(node);
+        }
+        nodes.forEach((node) => {
+          const text = node.nodeValue;
+          regex.lastIndex = 0;
+          if (!regex.test(text)) return;
+          regex.lastIndex = 0;
+          const fragment = document.createDocumentFragment();
+          let lastIndex = 0;
+          let match;
+          while ((match = regex.exec(text)) !== null) {
+            if (match.index > lastIndex) fragment.appendChild(document.createTextNode(text.slice(lastIndex, match.index)));
+            const mark = document.createElement('mark');
+            mark.textContent = match[0];
+            fragment.appendChild(mark);
+            ocrMatches.push(mark);
+            lastIndex = match.index + match[0].length;
+          }
+          if (lastIndex < text.length) fragment.appendChild(document.createTextNode(text.slice(lastIndex)));
+          node.parentNode.replaceChild(fragment, node);
+        });
+        ocrRoot.querySelectorAll('details.parish-block').forEach((details) => {
+          details.open = Boolean(details.querySelector('mark'));
+        });
+        if (ocrMatches.length) {
+          currentMatchIndex = 0;
+          scrollToMatch(currentMatchIndex);
+        }
+        updateMatchUi();
+      }
+      ocrSearch.addEventListener('input', (e) => applySearch(e.target.value.trim()));
+      clearSearch.addEventListener('click', () => { ocrSearch.value = ''; applySearch(''); ocrSearch.focus(); });
+      prevMatchBtn.addEventListener('click', () => {
+        if (!ocrMatches.length) return;
+        currentMatchIndex = (currentMatchIndex - 1 + ocrMatches.length) % ocrMatches.length;
+        updateMatchUi();
+        scrollToMatch(currentMatchIndex);
+      });
+      nextMatchBtn.addEventListener('click', () => {
+        if (!ocrMatches.length) return;
+        currentMatchIndex = (currentMatchIndex + 1) % ocrMatches.length;
+        updateMatchUi();
+        scrollToMatch(currentMatchIndex);
+      });
+      ocrSearch.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' && ocrMatches.length) {
+          e.preventDefault();
+          currentMatchIndex = (currentMatchIndex + 1) % ocrMatches.length;
+          updateMatchUi();
+          scrollToMatch(currentMatchIndex);
+        }
+      });
+    })();
+    
+    (function () {
+      function syncOcrSearchSticky() {
+        var chrome = document.querySelector('.ocr-sticky-chrome');
+        var input = document.getElementById('ocr-search');
+        if (!chrome || !input) return;
+        var active = Boolean((input.value || '').trim());
+        chrome.classList.toggle('is-searching', active);
+        document.documentElement.classList.toggle('is-ocr-searching', active);
+      }
+      document.addEventListener('input', function (event) {
+        if (event.target && event.target.id === 'ocr-search') syncOcrSearchSticky();
+      }, true);
+      document.addEventListener('click', function (event) {
+        if (event.target && event.target.id === 'clear-search') {
+          window.setTimeout(syncOcrSearchSticky, 0);
+        }
+      }, true);
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', syncOcrSearchSticky);
+      } else {
+        syncOcrSearchSticky();
+      }
+    })();
+    
+    
+    (function () {
+      function boot() {
+        var btn = document.getElementById('scroll-top-btn');
+        if (!btn) {
+          if (!document.body) return;
+          btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'scroll-top-btn';
+          btn.id = 'scroll-top-btn';
+          btn.setAttribute('aria-label', 'Back to top');
+          btn.textContent = '↑';
+          document.body.appendChild(btn);
+        }
+        function innerBoxes() {
+          return Array.prototype.slice.call(
+            document.querySelectorAll('.pdf-inpage-pages, #ocr-panel')
+          );
+        }
+        function maxInnerScroll() {
+          return innerBoxes().reduce(function (max, el) {
+            return Math.max(max, el.scrollTop || 0);
+          }, 0);
+        }
+        function shown() {
+          var y = window.scrollY || document.documentElement.scrollTop || 0;
+          btn.classList.toggle('is-visible', y > 80 || maxInnerScroll() > 16);
+        }
+        function shownSoon() {
+          shown();
+          if (window.requestAnimationFrame) window.requestAnimationFrame(shown);
+          else window.setTimeout(shown, 16);
+        }
+        function bindBox(el) {
+          if (!el || el.getAttribute('data-pp-scroll-top') === '1') return;
+          el.setAttribute('data-pp-scroll-top', '1');
+          el.addEventListener('scroll', shownSoon, { passive: true });
+        }
+        function bindBoxes() {
+          innerBoxes().forEach(bindBox);
+          shown();
+        }
+        window.parishPressBindScrollTopBoxes = bindBoxes;
+        if (btn.getAttribute('data-pp-bound') !== 'inner-2') {
+          btn.setAttribute('data-pp-bound', 'inner-2');
+          var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          window.addEventListener('scroll', shownSoon, { passive: true });
+          document.addEventListener('scroll', shownSoon, { capture: true, passive: true });
+          document.addEventListener('wheel', shownSoon, { capture: true, passive: true });
+          document.addEventListener('touchmove', shownSoon, { capture: true, passive: true });
+          if (window.MutationObserver && document.body) {
+            new MutationObserver(bindBoxes).observe(document.body, { childList: true, subtree: true });
+          }
+          btn.addEventListener('click', function () {
+            var behavior = reduce ? 'auto' : 'smooth';
+            window.scrollTo({ top: 0, behavior: behavior });
+            innerBoxes().forEach(function (el) {
+              el.scrollTop = 0;
+              if (el.scrollTo) el.scrollTo({ top: 0, behavior: behavior });
+            });
+            window.setTimeout(shown, reduce ? 0 : 400);
+          });
+        }
+        bindBoxes();
+      }
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', boot);
+      } else {
+        boot();
+      }
+    })();
+    
+  </script>
+  <button type="button" class="scroll-top-btn" id="scroll-top-btn" aria-label="Back to top">↑</button>
+</body>
+</html>
