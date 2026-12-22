@@ -693,6 +693,9 @@ def check_bulletin_freshness(url: str, target: date) -> FreshnessVerdict:
     * fresh   — date in the bulletin week, or up to MAX_STALE_DAYS ahead of target
     * stale   — date before the bulletin week, or more than MAX_STALE_DAYS ahead
     """
+    if range_covering_target(unquote(urlparse(url or "").path).rsplit("/", 1)[-1], target):
+        # Clondalkin "Sunday-20th-and-27th-December-2026.pdf" is current on both Sundays.
+        return FreshnessVerdict("fresh", target, "file_name_range_covers_target", 0)
     extracted = extract_bulletin_date(url)
     if extracted is None:
         # Yearless "Sunday-9th-August.pdf" / "5th-July.pdf" (no calendar
@@ -1676,7 +1679,8 @@ def pdf_body_heading_verdict(
     text = read_pdf_text_head(path)
     if not text.strip():
         return None
-    if weighed_as_this_week([text], target, url)[0]:
+    # Page by page: Murragh's later pages (20/12/2026) name other Sundays; the first two decide.
+    if weighed_as_this_week(read_pdf_page_texts(path, 2), target, url)[0]:
         return FreshnessVerdict(status="fresh", extracted_date=target, reason="whole_paper_weighed", days_from_target=0)
     finglas_issue = greater_finglas_issue_date(text)
     if finglas_issue is not None:
@@ -2888,6 +2892,13 @@ _MONEY_LINE_RE = re.compile(
     # rotas run over several weeks; "were lit on Sunday 13th" is news of what happened
     r"|readers?|ministers?|servers?|counters?|rota|cleaning|were|was)\b"
 )
+_PAID_RE = re.compile(r"(?i)[€£]|\b(?:collections?|offertory|envelopes?|svp|vincent\s+de\s+paul)\b")
+_AMOUNT_AFTER_DATE_RE = re.compile(
+    r"(?i)\b\d{1,2}/\d{1,2}/(?:20)?\d\d\s*:?\s*(?:offertory|collections?|envelopes?)?\s*[€£]\s?\d"
+    rf"|(?:\b\d{{1,2}}(?:st|nd|rd|th)?\s+(?:{_MONTH_WORDS})|(?:{_MONTH_WORDS})\s+\d{{1,2}}(?:st|nd|rd|th)?)(?:\s+20\d\d)?\s*:?\s*(?:[€£]\s?\d|for\s+the\s+svp\b)"
+)
+_ROTA_LINE_RE = re.compile(r"(?i)^(?:readers?|ministers?(?:\s+of\s+\w+)?|eucharistic\s+ministers?|servers?|counters?|collectors?)\s*[:–-]")
+_SPOKEN_OF_RE = re.compile(r"(?i)\b(?:on|for|from|until|before|after|since)\s+the\s+(?:[\w-]+\s+){1,2}sunday\b")
 _ANNOUNCED_RE = re.compile(
     r"(?i)\b(?:next\s+(?:week|sunday|weekend)|readings?\s+for|(?:on|for|from|until|before)\s+the\s+(?:[\w-]+\s+){1,2}sunday)\b"
 )
@@ -2962,7 +2973,9 @@ def _range_ends_on(line: str, day: int) -> bool:
     return bool(re.search(rf"(?i)(?:\bto|\buntil|\btill|\d(?:st|nd|rd|th)?\s*[–-])\s*(?:sun\w*\s+)?{day}(?:st|nd|rd|th)?\b", line))
 
 
-def weighed_as_this_week(pages: list[str], target: date, url: str | None = None) -> tuple[bool, str]:
+def weighed_as_this_week(
+    pages: list[str], target: date, url: str | None = None, *, schedule_is_enough: bool = False,
+) -> tuple[bool, str]:
     """True when the whole paper, taken together, can only be the harvest Sunday's.
 
     Either this Sunday's full date (with the year) and one more sign, or the church
@@ -3000,17 +3013,26 @@ def weighed_as_this_week(pages: list[str], target: date, url: str | None = None)
     ahead = {(d.day, d.month) for d in (target + timedelta(days=n) for n in range(1, 8))}
     last_week = [target - timedelta(days=n) for n in range(1, 9)]
     days_gone: set[date] = set()
-    full_date = church = False
+    full_date = church = heading = False
     coming: set[tuple[int, int]] = set()
     against = ""
     for number, line in enumerate(lines):
-        # "Collections" is often a heading over the line with last Sunday's date.
-        money = bool(_MONEY_LINE_RE.search(" ".join(lines[max(0, number - 1):number + 1])))
+        # News, money and rotas can carry last Sunday's date. The top of the paper is
+        # its masthead, where nothing excuses it; and a full date with the year needs
+        # the money word on its own line ("13/12/2026 Offertory €763").
+        # Only an amount straight after the date, or a rota line, is plainly not a masthead.
+        top = number < 12 and not _AMOUNT_AFTER_DATE_RE.search(line) and not _ROTA_LINE_RE.match(line)
+        excused = not top and bool(_MONEY_LINE_RE.search(" ".join(lines[max(0, number - 1):number + 1])))
+        paid = not top and bool(_PAID_RE.search(line))  # a rota line with a year is not excused
+        money = bool(_MONEY_LINE_RE.search(line))
         told = bool(_ANNOUNCED_RE.search(line))
         # A feast (Holy Family) is announced a week early and is also a church's name.
         here = [n for n in church_sundays_named(line) if n[0] != "feast"]
         this_church = any(is_church_sunday(n, target) for n in here) and not told
         church = church or this_church
+        # A heading is short, or is at the top. In a sentence the same words may be an event.
+        placed = len(line) < 45 or number < 12
+        heading = heading or (this_church and placed)
         dates = _dates_on_line(line)
         for day, month, year in dates:
             if (day, month) in weekend and year is not None:
@@ -3020,9 +3042,17 @@ def weighed_as_this_week(pages: list[str], target: date, url: str | None = None)
                 ends = _range_ends_on(line, day)
                 if day == target.day and not money and not told and not ends:
                     full_date = True
+                    heading = heading or placed
+                # Dunboyne: "Saturday 19th December 2026 - Sunday 27th December 2026".
+                if day == saturday.day and len(dates) == 2 and dates[1][2] is not None and not money:
+                    last = dates[1]
+                    ends_on = [d for d in (target + timedelta(days=n) for n in range(5, 22))
+                               if (d.day, d.month, d.year) == last]
+                    if dates[0][0] == saturday.day and ends_on:
+                        full_date = heading = True
             if (day, month) in ahead and year in (None, target.year, target.year + 1):
                 coming.add((day, month))
-            if not money and not against and (day, month) in {(d.day, d.month) for d in week_ago} and year in (None, target.year):
+            if not (paid if year else excused) and not against and (day, month) in {(d.day, d.month) for d in week_ago} and year in (None, target.year):
                 against = f"dated last weekend: {line[:60]}"
         # "Sunday 13th", "Mon 14th": the week that is over.
         for weekday, day, month in _WEEKDAY_DATE_RE.findall(line):
@@ -3030,10 +3060,17 @@ def weighed_as_this_week(pages: list[str], target: date, url: str | None = None)
                 if (gone.day == int(day) and _WEEKDAYS[gone.weekday()] == weekday[:3].lower()
                         and (not month or month[:3].lower() == gone.strftime("%b").lower())):
                     days_gone.add(gone)
-                    if gone in week_ago and not money and not against:
+                    if gone in week_ago and not excused and not against:
                         against = f"dated last weekend: {line[:60]}"
-        for named in here:
-            if not told and not is_near(named, range(4)) and not against:
+        # "Third Sunday" / "of Advent" can be split over two lines; Gaudete is Advent 3, Laetare is Lent 4.
+        after = lines[number + 1] if number + 1 < len(lines) else ""
+        split = [n for n in church_sundays_named(f"{line} {after}")
+                 if n[0] != "feast" and n not in here and n not in church_sundays_named(after)]
+        rose = [("advent", 3)] if re.search(r"(?i)\bgaud[ea]te\b", line) else []
+        rose += [("lent", 4)] if re.search(r"(?i)\blaetare\b", line) else []
+        spoken_of = not top and bool(_SPOKEN_OF_RE.search(line))
+        for named in here + split + rose:
+            if not spoken_of and not is_near(named, range(4)) and not against:
                 against = f"names another church Sunday: {line[:60]}"
     # This Saturday belongs to this weekend; two other days of last week are last week's Masses.
     if not against and len({d for d in days_gone if d < saturday}) >= 2:
@@ -3049,12 +3086,24 @@ def weighed_as_this_week(pages: list[str], target: date, url: str | None = None)
     right, wrong = _weekdays_fit(lines, target)
     if wrong > right:
         return False, "its days of the week belong to another year"
+    this_sunday = any(
+        weekday[:3].lower() == "sun" and int(day) == target.day and (not month or month[:3].lower() == target.strftime("%b").lower())
+        for line in lines for weekday, day, month in _WEEKDAY_DATE_RE.findall(line)
+    )
+    # A masthead that is a picture leaves only the body to go by (Faughart, Donaghmede,
+    # tried 22/12/2026): then the paper must also run through the coming week.
+    if not heading and not named_full and len(coming) < 3:
+        return False, "no heading names this Sunday"
     signs = [label for label, on in (
         ("full date", full_date), ("church Sunday", church), ("file name", named_day or named_full),
         ("days of the week fit", right >= 1), ("the week ahead", len(coming) >= 2)) if on]
     proved = (
         (full_date and len(signs) >= 2)
         or (church and right >= 1 and not wrong)
+        # Youghal: no title date at all, but its Masses start this Sunday and run on day by day.
+        # Only where the publisher itself labels the link "This week's": elsewhere last
+        # week's paper with a Christmas timetable could pass (Sandymount, tried 22/12/2026).
+        or (schedule_is_enough and this_sunday and right >= 4 and len(coming) >= 4 and not wrong)
         # Clara, Mohill, Bonnybrook: the date and year are only in the paper's own file name.
         or (named_full and right >= 2 and not wrong)
     )

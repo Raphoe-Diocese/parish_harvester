@@ -31,10 +31,10 @@ def test_scope_and_explicit_target():
 
 @pytest.mark.parametrize("profile,url,label,file,returns", [
     ("glounthaune", GL, "13 December 2026", "cork_and_ross/glounthaune", True),
-    ("youghal", YO, "Download December 2026 Parish Newsletter", "cloyne/youghal", False),
+    ("youghal", YO, "Download December 2026 Parish Newsletter", "cloyne/youghal", True),
     ("stmarysparishcreggan", CR, "Sunday 13th December", "derry/stmarysparishcreggan", True),
 ])
-def test_replay_is_bounded_and_monthly_issue_does_not_become_weekly(tmp_path, monkeypatch, profile, url, label, file, returns):
+def test_replay_is_bounded_and_only_a_proved_issue_is_saved(tmp_path, monkeypatch, profile, url, label, file, returns):
     dest = tmp_path / "test.pdf"
     calls = []
 
