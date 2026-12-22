@@ -29,6 +29,7 @@ def _run(tmp_path, old, new, *, status_week="2026-12-20"):
     """old/new are (url, first-page text); old None means no accepted file."""
     status = tmp_path / "parish_status.json"
     row = {"outcome": "ok", "last_pdf_week": "2026-12-20", "url": old[0]} if old else {"outcome": "failed"}
+    row["full_run_week"] = status_week
     status.write_text(json.dumps({"target_date": status_week, "parishes": {"p": row}}))
     pub = tmp_path / "docs"
     if old:
