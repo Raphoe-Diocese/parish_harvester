@@ -3,29 +3,27 @@
   "parish_key": "drive-1jmslbrliw",
   "display_name": "Raphoe",
   "diocese": "raphoe",
-  "start_url": "https://drive.google.com/file/d/1jmslbrliw1BTtdrxHbqpUbhQEf6wXHy5/view",
-  "site_type": "google_drive_static",
+  "start_url": "https://parishofraphoe.ie/wp-content/uploads/parish-bulletins/unassigned/raphoe/test-parish/bulletin.pdf",
+  "site_type": "permanent_redirect_document",
   "playbook_type": "direct_download",
-  "recorded_date": "2026-11-23",
+  "recorded_date": "2026-12-22",
   "timeout_ms": 45000,
   "total_timeout_s": 120,
-  "fallback_document_urls": [
-    "https://parishofraphoe.ie/wp-content/uploads/parish-bulletins/unassigned/raphoe/test-parish/bulletin.pdf"
-  ],
   "steps": [
     {
       "action": "download",
-      "url": "https://drive.usercontent.google.com/download?id=1jmslbrliw1BTtdrxHbqpUbhQEf6wXHy5&export=download",
-      "use_captured_url": true
+      "url": "https://parishofraphoe.ie/wp-content/uploads/parish-bulletins/unassigned/raphoe/test-parish/bulletin.pdf",
+      "use_target_url": true
     }
   ],
   "operator_notes": [
-    "23/11/2026: official https://parishofraphoe.ie/ homepage links its Bulletin item to this public Google Drive file.",
-    "The previous /bulletin/raphoe/test-parish route was documented as 404 and is no longer used.",
-    "Freshness must be proven from the downloaded PDF's own text/schedule; an unchanged Drive file is rejected as stale."
+    "Permanent weekly link given by Frank 22/12/2026. Same address every week; on 22/12/2026 it held the newsletter for Sunday 20 December 2026.",
+    "The old Google Drive file 1jmslbrliw is retired. The parish key keeps that name only so past papers stay together.",
+    "The file must still prove its own Sunday; the unchanged address proves nothing."
   ],
   "do_not": [
-    "Do not use the dead https://parishofraphoe.ie/bulletin/raphoe/test-parish path.",
-    "Do not accept the file solely because the Drive URL is unchanged or the site links to it; require the target Sunday schedule proof."
+    "Do not go back to the Google Drive file 1jmslbrliw.",
+    "Do not capture https://parishofraphoe.ie/bulletin/raphoe/test-parish: it can show 'Sorry, no posts found'.",
+    "Do not add a ?t= stamp to bulletin.pdf."
   ]
 }
