@@ -10,12 +10,68 @@ concurrency:
 jobs:
   slice:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 90
     strategy:
       fail-fast: false
-      max-parallel: 8
+      max-parallel: 18
       matrix:
-        diocese: [achonry_diocese,ardagh_diocese,armagh_diocese,cashel_and_emly_diocese,clogher_diocese,clonfert_diocese,cloyne_diocese,cork_and_ross,derry_diocese,down_and_connor,dromore_diocese,dublin_diocese,elphin_diocese,ferns_diocese,galway_diocese,kerry_diocese,kildare_and_leighlin_diocese,killala_diocese,killaloe_diocese,kilmore_diocese,limerick_diocese,meath_diocese,ossory_diocese,raphoe_diocese,tuam_diocese,waterford_and_lismore_diocese]
+        include:
+          - {diocese: achonry_diocese, part: 1, parts: 1}
+          - {diocese: ardagh_diocese, part: 1, parts: 2}
+          - {diocese: ardagh_diocese, part: 2, parts: 2}
+          - {diocese: armagh_diocese, part: 1, parts: 3}
+          - {diocese: armagh_diocese, part: 2, parts: 3}
+          - {diocese: armagh_diocese, part: 3, parts: 3}
+          - {diocese: cashel_and_emly_diocese, part: 1, parts: 2}
+          - {diocese: cashel_and_emly_diocese, part: 2, parts: 2}
+          - {diocese: clogher_diocese, part: 1, parts: 2}
+          - {diocese: clogher_diocese, part: 2, parts: 2}
+          - {diocese: clonfert_diocese, part: 1, parts: 1}
+          - {diocese: cloyne_diocese, part: 1, parts: 2}
+          - {diocese: cloyne_diocese, part: 2, parts: 2}
+          - {diocese: cork_and_ross, part: 1, parts: 3}
+          - {diocese: cork_and_ross, part: 2, parts: 3}
+          - {diocese: cork_and_ross, part: 3, parts: 3}
+          - {diocese: derry_diocese, part: 1, parts: 2}
+          - {diocese: derry_diocese, part: 2, parts: 2}
+          - {diocese: down_and_connor, part: 1, parts: 3}
+          - {diocese: down_and_connor, part: 2, parts: 3}
+          - {diocese: down_and_connor, part: 3, parts: 3}
+          - {diocese: dromore_diocese, part: 1, parts: 1}
+          - {diocese: dublin_diocese, part: 1, parts: 7}
+          - {diocese: dublin_diocese, part: 2, parts: 7}
+          - {diocese: dublin_diocese, part: 3, parts: 7}
+          - {diocese: dublin_diocese, part: 4, parts: 7}
+          - {diocese: dublin_diocese, part: 5, parts: 7}
+          - {diocese: dublin_diocese, part: 6, parts: 7}
+          - {diocese: dublin_diocese, part: 7, parts: 7}
+          - {diocese: elphin_diocese, part: 1, parts: 2}
+          - {diocese: elphin_diocese, part: 2, parts: 2}
+          - {diocese: ferns_diocese, part: 1, parts: 2}
+          - {diocese: ferns_diocese, part: 2, parts: 2}
+          - {diocese: galway_diocese, part: 1, parts: 2}
+          - {diocese: galway_diocese, part: 2, parts: 2}
+          - {diocese: kerry_diocese, part: 1, parts: 2}
+          - {diocese: kerry_diocese, part: 2, parts: 2}
+          - {diocese: kildare_and_leighlin_diocese, part: 1, parts: 2}
+          - {diocese: kildare_and_leighlin_diocese, part: 2, parts: 2}
+          - {diocese: killala_diocese, part: 1, parts: 1}
+          - {diocese: killaloe_diocese, part: 1, parts: 2}
+          - {diocese: killaloe_diocese, part: 2, parts: 2}
+          - {diocese: kilmore_diocese, part: 1, parts: 2}
+          - {diocese: kilmore_diocese, part: 2, parts: 2}
+          - {diocese: limerick_diocese, part: 1, parts: 2}
+          - {diocese: limerick_diocese, part: 2, parts: 2}
+          - {diocese: meath_diocese, part: 1, parts: 3}
+          - {diocese: meath_diocese, part: 2, parts: 3}
+          - {diocese: meath_diocese, part: 3, parts: 3}
+          - {diocese: ossory_diocese, part: 1, parts: 2}
+          - {diocese: ossory_diocese, part: 2, parts: 2}
+          - {diocese: raphoe_diocese, part: 1, parts: 1}
+          - {diocese: tuam_diocese, part: 1, parts: 2}
+          - {diocese: tuam_diocese, part: 2, parts: 2}
+          - {diocese: waterford_and_lismore_diocese, part: 1, parts: 2}
+          - {diocese: waterford_and_lismore_diocese, part: 2, parts: 2}
     steps:
       - uses: actions/checkout@v5
         with:
@@ -23,17 +79,7 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
-      - name: Is there anything to test here?
-        id: need
-        run: |
-          python - <<'PY' >> "$GITHUB_OUTPUT"
-          import re
-          want = set(open("trial/keys.txt").read().split())
-          have = set(re.findall(r"^# key: *(\S+)", open("parishes/${{ matrix.diocese }}_bulletin_urls.txt").read(), re.M))
-          print("run=" + str(bool(want & have) or "${{ matrix.diocese }}" == "down_and_connor").lower())
-          PY
       - name: Set up as on Sunday
-        if: steps.need.outputs.run == 'true'
         run: |
           set -euo pipefail
           pip install -q -r requirements.txt
@@ -41,17 +87,16 @@ jobs:
           sudo apt-get update -y -q
           sudo apt-get install -y -q --no-install-recommends libreoffice-writer ghostscript tesseract-ocr tesseract-ocr-eng poppler-utils xvfb
       - name: Real harvest, test parishes only (no paid keys)
-        if: steps.need.outputs.run == 'true'
         env:
           HARVEST_MEGA_PDF: "0"
           HARVEST_KEEP_CURRENT_PDFS: "1"
           HARVEST_MATRIX_SLICE: "1"
           PP_MIDWEEK_PICKUP: "1"
-        run: xvfb-run -a python trial/run_slice.py ${{ matrix.diocese }} 2026-12-20
+        run: xvfb-run -a python trial/run_slice.py ${{ matrix.diocese }} 2026-12-20 ${{ matrix.part }} ${{ matrix.parts }}
       - uses: actions/upload-artifact@v4
-        if: always() && steps.need.outputs.run == 'true'
+        if: always()
         with:
-          name: trial-${{ matrix.diocese }}
+          name: trial-${{ matrix.diocese }}-${{ matrix.part }}
           path: trial-out
           if-no-files-found: ignore
           retention-days: 7
@@ -72,9 +117,7 @@ jobs:
         run: |
           set -euo pipefail
           git config user.name trial; git config user.email trial@users.noreply.github.com
-          git checkout --orphan claude/trial-results
-          git rm -rfq --cached . 
-          mkdir -p /tmp/r && cp got/*.json /tmp/r/
-          git add -f got
-          git commit -qm "Trial results ${{ github.run_id }}"
-          git push -f origin claude/trial-results
+          mkdir /tmp/r && cp -r got /tmp/r/ && cd /tmp/r && git init -q
+          git config user.name trial; git config user.email trial@users.noreply.github.com
+          git add got && git commit -qm "Trial results ${{ github.run_id }}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" HEAD:refs/heads/claude/trial-results
