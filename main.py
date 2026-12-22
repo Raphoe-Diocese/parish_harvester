@@ -474,6 +474,7 @@ def main() -> int:
             REPORT_TXT,
             target,
             current_dir=CURRENT_DIR,
+            full_run=True,
         )
         stitch_results = all_results
         print(
