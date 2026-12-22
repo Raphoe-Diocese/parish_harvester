@@ -29,6 +29,7 @@ from harvester.stitcher import _build_parish_header_pdf
 from ocr import generate_bulletin_pages as pages_builder
 from ocr.parish_pages import ocr_html_from_embedded_pdf, write_parish_pages_for_diocese
 
+REPORT_PATH = Path("Bulletins/report.json")
 MAST = re.compile(r'<header class="ocr-parish-masthead"[^>]*data-parish-name="([^"]*)"[^>]*>.*?</header>', re.S)
 LABEL = re.compile(r'(<p class="page-label">Page )(\d+)(</p>)')
 INDEX = re.compile(r'(<script type="application/json" id="parish-page-index">)(.*?)(</script>)', re.S)
@@ -80,14 +81,33 @@ def swap_text(text: str, name: str, body: str, last: int, shift: int) -> str:
     return renumber(text[:start]) + "\n" + body.strip() + "\n<hr>\n" + renumber(text[end:])
 
 
+def write_report_row(report_path: Path, key: str, row: dict) -> None:
+    """The parish's one row in the run report, as downloaded, with the paper that is now up."""
+    raw = report_path.read_text(encoding="utf-8")
+    report = json.loads(raw)
+    downloaded = report["downloaded"]
+    item = next((i for i in downloaded if i.get("parish") == key), None)
+    if item is None:
+        raise ValueError(f"{key}: not among the downloaded papers in {report_path}")
+    fields = ("url", "bulletin_date", "bulletin_date_uk", "file_bytes", "last_pdf_sha256", "last_pdf_text_sha256",
+              "last_pdf_week", "last_pdf_first_seen")
+    item.update({f: row[f] for f in fields if row.get(f)}, file=f"{key}.pdf", file_type="pdf")
+    report_path.write_text(json.dumps(report, ensure_ascii=raw.isascii(), indent=2) + ("\n" if raw.endswith("\n") else ""),
+                           encoding="utf-8")
+
+
 def put_in(diocese: str, key: str, paper: Path, url: str, website: str, docs: Path = Path("docs"),
-           status_path: Path = PARISH_STATUS_PATH) -> None:
+           status_path: Path = PARISH_STATUS_PATH, report_path: Path = REPORT_PATH) -> None:
     status = json.loads(status_path.read_text(encoding="utf-8"))
     row = status["parishes"][key]
     target = date.fromisoformat(status["target_date"])
     printed, way = saved_bulletin_issue_date(paper, target=target)  # no address given: the paper itself must say so
     if printed != target or way not in {"front_page", "masthead"} or _pdf_error_page_reason(paper):
         raise ValueError(f"{key}: not put in, the front page is dated {printed or 'nowhere'}, not {target}")
+    # Checked before anything is written, so nothing is ever left half changed.
+    if report_path.is_file() and not any(
+            i.get("parish") == key for i in json.loads(report_path.read_text(encoding="utf-8"))["downloaded"]):
+        raise ValueError(f"{key}: not among the downloaded papers in {report_path}")
     book = docs / "mega_pdf" / f"{diocese}_mega_bulletin.pdf"
     index = book.with_suffix(".pages.json")
     layout = json.loads(index.read_text(encoding="utf-8"))
@@ -138,8 +158,12 @@ def put_in(diocese: str, key: str, paper: Path, url: str, website: str, docs: Pa
                last_pdf_week=target.isoformat(), last_pdf_first_seen=target.isoformat())
     raw = status_path.read_text(encoding="utf-8")
     status_path.write_text(
-        json.dumps(status, ensure_ascii=False, **({"separators": (",", ":")} if "\n " not in raw[:200] else {"indent": 2}))
+        json.dumps(status, ensure_ascii=raw.isascii(), **({"separators": (",", ":")} if "\n " not in raw[:200] else {"indent": 2}))
         + ("\n" if raw.endswith("\n") else ""), encoding="utf-8")
+    # The run report is the second record: "Reconcile saved parish status quality" rebuilds the status from it,
+    # and put Raphoe's old broken address back within six hours of the first use (22/12/2026).
+    if report_path.is_file():
+        write_report_row(report_path, key, row)
     print(f"{diocese}/{key}: dated {printed}; pages {first} to {last + shift}")
 
 
