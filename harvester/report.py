@@ -624,7 +624,7 @@ def generate_report(
                 "parish": r.key,
                 "display_name": r.display_name,
                 "url": r.url,
-                "error": r.error,
+                "error": _failure_text(r),
                 **({"diagnosis": r.diagnosis} if getattr(r, "diagnosis", None) else {}),
             })
 
@@ -702,6 +702,16 @@ def generate_report(
     return report
 
 
+def _failure_text(r: "FetchResult") -> str:
+    """A failed row must never have an empty reason (Kildare, 20/12/2026)."""
+    if r.error:
+        return r.error
+    if r.status == "ok":
+        return (f"Download reported success but the file was not there when the report "
+                f"was written ({r.file_path or 'no file path'})")
+    return f"Harvest ended with status '{r.status}' and gave no reason"
+
+
 def _result_to_report_entry(
     r: "FetchResult", current_dir: Path, target: date | None = None
 ) -> tuple[str, dict | None]:
@@ -769,7 +779,7 @@ def _result_to_report_entry(
         "parish": r.key,
         "display_name": r.display_name,
         "url": r.url,
-        "error": r.error,
+        "error": _failure_text(r),
     }
 
 

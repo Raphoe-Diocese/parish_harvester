@@ -119,7 +119,9 @@ _MONTH_ALT = "|".join(sorted(_MONTH_MAP.keys(), key=len, reverse=True))
 # Optional "." after month abbrev: Gurteen "27-Sept.-2026.pdf" on ChurchTV
 # (folder /2021/02/ is upload month, not the bulletin — found 27/09/2026).
 _SLUG_DATE_RE = re.compile(
-    rf"(?<!\d)(\d{{1,2}})(?:st|nd|rd|th)?[_\-\s+]+({_MONTH_ALT})\.?[_\-\s+]+(20\d{{2}}|\d{{2}})",
+    rf"(?<!\d)(\d{{1,2}})(?:st|nd|rd|th)?[_\-\s+]+({_MONTH_ALT})\.?[_\-\s+]+(20\d{{2}}|\d{{2}})"
+    # "27th July - 10th August 2027": the "10th" is a day, not the year 2010.
+    r"(?!(?:st|nd|rd|th)(?![a-z]))",
     re.IGNORECASE,
 )
 _YEARLESS_SLUG_RE = re.compile(
