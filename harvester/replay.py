@@ -4886,6 +4886,8 @@ async def _try_http_scrape_newest_images(
     (stacked August scans on /bulletin), and Squarespace Church Newsletter
     image posts (Newtowncashel ``?format=json``). Never opens a browser.
     """
+    from .bulletin_freshness import wrong_year_slip
+
     listing_result = await asyncio.to_thread(
         _fetch_bytes_with_retries,
         listing_url,
@@ -4940,6 +4942,8 @@ async def _try_http_scrape_newest_images(
     if not image_bytes:
         return None
     await _images_bytes_to_pdf(dest, image_bytes)
+    if wrong_year_slip(urlparse(source_url).path.rsplit("/", 1)[-1], target_date):
+        source_url = url_with_stated_issue_date(source_url, target_date)
     return source_url, "image_to_pdf"
 
 
@@ -6758,7 +6762,8 @@ async def replay_recipe(
                 body = await asyncio.to_thread(fetch_document, profile, url, listing=False)
                 if body and await asyncio.to_thread(proved_bulletin, profile, body, target_date):
                     dest.write_bytes(body)
-                    return dest, "pdf", url
+                    # Proven from its own text just now; its last printed date is 3 January.
+                    return dest, "pdf", url_with_stated_issue_date(url, target_date) if profile == "youghal" else url
         raise UnverifiedParishMediaError("No current bulletin from the verified parish publisher")
 
     if site_type == "publisher_parish_document":

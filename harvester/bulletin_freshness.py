@@ -2172,8 +2172,8 @@ def _publisher_scan_masthead_date(path: Path, url: str) -> date | None:
     if (
         source.scheme != "https"
         or source.hostname not in {"www.parishpress.net", "parishpress.net"}
-        or not source.path.startswith("/wp-content/uploads/parish-bulletins/")
-        or not source.path.endswith("/bulletin.pdf")
+        # Frank's permanent links: /bulletin/raphoe/gort-a-choirce hands over the paper itself.
+        or not re.fullmatch(r"/wp-content/uploads/parish-bulletins/.+/bulletin\.pdf|/bulletin/[\w-]+/[\w-]+/?", source.path)
     ):
         return None
     # Embedded text follows the established path. OCR is only needed for scans.
@@ -3044,6 +3044,8 @@ def weighed_as_this_week(
     from .liturgical import church_sundays_named, is_church_sunday
     from .utils import extract_date_from_string
 
+    # Youghal's own site: publisher_scoped_bulletin only ever takes its "This week's" link.
+    schedule_is_enough = schedule_is_enough or urlparse(str(url or "")).hostname == "www.youghalcatholicparish.com"
     lines = [" ".join(line.split()) for page in pages[:2] for line in _nonempty_text_lines(page)]
     text = " ".join(lines)
     if len(re.sub(r"\W", "", text)) < 400:
@@ -3118,9 +3120,10 @@ def weighed_as_this_week(
                     return False, f"prints {day}/{month}/{year}"
                 # "14th to 20th December 2026" ends here; it does not start here.
                 ends = _range_ends_on(line, day)
-                if day == target.day and not money and not told and not ends and not event:
-                    full_date = True
-                    heading = heading or placed
+                # Lower down, "Christmas Fair: Sunday 20th December 2026" is an event, not the title.
+                title = number < 12 or this_church or _only_dates(line)
+                if day == target.day and not money and not told and not ends and not event and title:
+                    full_date = heading = True
                 # Dunboyne: "Saturday 19th December 2026 - Sunday 27th December 2026".
                 if day == saturday.day and len(dates) == 2 and dates[1][2] is not None and _only_dates(line):
                     last = dates[1]
@@ -3147,7 +3150,7 @@ def weighed_as_this_week(
                         near = lines[max(0, number - 1):number] + lines[number + 1:number + 2]
                         # Clontuskert: "Sunday 13th: Padraic Colohan; Sunday 20th: Jim Stephenson" is a rota.
                         rota = (len({d for w, d, _m in _WEEKDAY_DATE_RE.findall(line) if w[:3].lower() == "sun"}) >= 2
-                                and not re.search(r"20\d\d", line))
+                                and not re.search(r"20\d\d", line) and not _only_dates(line))
                         if rota or (not top and any(_MONEY_LINE_RE.search(x) or "winning" in x.lower() for x in near)):
                             lotto = f"dated last weekend: {line[:60]}"
                         else:
