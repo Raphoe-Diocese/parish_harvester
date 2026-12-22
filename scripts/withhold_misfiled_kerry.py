@@ -302,6 +302,22 @@ REVIEWED = (
              "c336dd49d221518c32d01211d109ad284419a307c5a77ab227d3c353fd50c36c",
              lambda _: False, {"killina": "https://rahanparish.ie/current-newsletter/"},
              kind="reviewed", issue="2026-12-13"),
+    # 22/12/2026 (Frank yes): wrong papers in the 20/12/2026 run.
+    # Killimor & Tiranascragh: its December 2023 issue (Sunday 17th December, Third Sunday of Advent).
+    Incident("clonfert", {"killimor": "Killimor & Tiranascragh"},
+             "11a15c95b74d06101d2c2a6e658bb4e0dc68057e74106119e12bd803a1d03a3c",
+             lambda _: False, {"killimor": "https://clonfertgalway.ie/find-your-parish/"},
+             kind="reviewed", issue="2026-12-20"),
+    # Limavady: a prayer, not a newsletter.
+    Incident("derry", {"limavadyparish": "Limavady"},
+             "652e8942ce0b04480722621cb4ed42844eaa19a5c7428dce1af1f17407f2c045",
+             lambda _: False, {"limavadyparish": "https://www.limavadyparish.org/"},
+             kind="reviewed", issue="2026-12-20"),
+    # Maghera: last week's paper (Sunday 13 December), put up as this week's.
+    Incident("down_and_connor", {"parishofmaghera": "Maghera"},
+             "18f6ea234bb7cbf79d09430cb7c2cc036bba56364d5521c186e9b04ad15c7862",
+             lambda _: False, {"parishofmaghera": "https://www.parishofmaghera.com"},
+             kind="reviewed", issue="2026-12-20"),
     Incident("down_and_connor", {"stmacnissirandalstown": "St MacNissi Randalstown"},
              "2900665f8e73bd3fd55d7f30e7daf37f964de3370278853d7cde7c19371c72f9",
              lambda _: False, {"stmacnissirandalstown": "https://www.stmacnissirandalstown.com/"},
