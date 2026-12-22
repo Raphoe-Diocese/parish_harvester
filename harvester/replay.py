@@ -4780,7 +4780,7 @@ def _extract_scored_upload_images(
     target_date: date,
 ) -> list[tuple[date, str]]:
     """Newest-first bulletin page images from raw HTML/JSON text (no Playwright)."""
-    from .bulletin_freshness import extract_bulletin_date
+    from .bulletin_freshness import extract_bulletin_date, wrong_year_slip
 
     scored: list[tuple[date, str]] = []
     seen: set[str] = set()
@@ -4820,8 +4820,7 @@ def _extract_scored_upload_images(
         found = extract_date_from_string(name) or extract_bulletin_date(url)
         if found is None:
             continue
-        # Rathdrum named its 20/12/2026 pages "20-December-2027". The paper still has to prove itself.
-        if (found.day, found.month, found.year) == (target_date.day, target_date.month, target_date.year + 1):
+        if wrong_year_slip(name, target_date):
             found = target_date
         if found <= target_date + timedelta(days=3):
             scored.append((found, url))
