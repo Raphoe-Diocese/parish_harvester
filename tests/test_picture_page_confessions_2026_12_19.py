@@ -7,6 +7,7 @@ import re
 import shutil
 
 from scripts import christmas_publisher_schedules as cps, enrich_site as es
+from tests.mass_page import on_other_day
 
 ROOT = Path(__file__).parents[1]
 NOW = date(2026, 12, 19)
@@ -77,13 +78,13 @@ def test_confessions_render_once_in_reader_draft_and_copy(tmp_path):
     for diocese in {r["folder"] for r in REVIEWS.values()}:
         slug = es.FOLDER_TO_DIOCESE_SLUG.get(diocese, diocese.replace("_", "-"))
         base = tmp_path / "christmas" / slug
-        reader = html.unescape(re.sub(r"<[^>]+>", "", (base / "index.html").read_text()))
+        reader = (base / "index.html").read_text()
         draft = (base / "broadcast/index.html").read_text()
         shared = html.unescape(re.search(r'<textarea[^>]*id="pp-plain"[^>]*>(.*?)</textarea>', draft, re.S)[1])
         visible = html.unescape(re.sub(r"<[^>]+>", "", draft.split("<textarea", 1)[0]))
         for review in (r for r in REVIEWS.values() if r["folder"] == diocese):
             for n in review["confessions"]:
-                assert n["text"] in reader, n["text"]
+                assert on_other_day(reader, n["text"]), n["text"]
                 assert visible.count(n["text"]) == 1, n["text"]
                 assert shared.count(n["text"]) == 1, n["text"]
 

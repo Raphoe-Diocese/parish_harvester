@@ -6,13 +6,12 @@ and Killimer's list of Kilrush Masses (Kilrush has its own entry).
 """
 from datetime import date
 import hashlib
-import html
 import json
 from pathlib import Path
-import re
 import shutil
 
 from scripts import christmas_publisher_schedules as cps, enrich_site as es
+from tests.mass_page import on_other_day, seen, written
 
 ROOT = Path(__file__).parents[1]
 NOW = date(2026, 12, 21)
@@ -71,9 +70,10 @@ def test_every_line_shows_on_the_christmas_page(tmp_path):
     es.build_christmas(tmp_path, {"parishes": status}, NOW)
     for key, review in REVIEWS.items():
         slug = es.FOLDER_TO_DIOCESE_SLUG.get(review["folder"], review["folder"].replace("_", "-"))
-        text = html.unescape(re.sub(r"<[^>]+>", "", (tmp_path / "christmas" / slug / "index.html").read_text()))
+        page = (tmp_path / "christmas" / slug / "index.html").read_text()
+        times = seen(page)
         for s in review["services"]:
             venue = f"{s['venue']}: " if s.get("venue") else ""
-            assert f"{venue}{s.get('kind', 'Mass')}, {s['time']}" in text, (key, s["excerpt"])
+            assert written(f"{venue}{s.get('kind', 'Mass')}, {s['time']}") in times, (key, s["excerpt"])
         for c in review.get("confessions", []):
-            assert c["text"] in text, (key, c["text"])
+            assert on_other_day(page, c["text"]), (key, c["text"])

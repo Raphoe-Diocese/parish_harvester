@@ -16,6 +16,7 @@ import shutil
 import pytest
 
 from scripts import christmas_publisher_schedules as cps, enrich_site as es
+from tests.mass_page import seen, written
 
 ROOT = Path(__file__).parents[1]
 NOW = date(2026, 12, 19)
@@ -498,16 +499,16 @@ def test_added_times_render_once_in_reader_draft_and_copy(tmp_path):
         by_slug.setdefault(slug, []).append(review)
     for slug, reviews in by_slug.items():
         base = tmp_path / "christmas" / slug
-        reader = html.unescape(re.sub(r"<[^>]+>", "", (base / "index.html").read_text()))
+        reader = seen((base / "index.html").read_text())
         draft = (base / "broadcast/index.html").read_text()
         shared = html.unescape(re.search(r'<textarea[^>]*id="pp-plain"[^>]*>(.*?)</textarea>', draft, re.S)[1])
         visible = html.unescape(re.sub(r"<[^>]+>", "", draft.split("<textarea", 1)[0]))
         for review in reviews:
             for row in review["services"]:
-                line = _line(row)
+                line = written(_line(row))
                 assert line in reader, (review["key"], line)
                 # the same church and time may legitimately print for two parishes of one diocese
-                twins = sum(_line(s) == line for r in reviews for s in r["services"])
+                twins = sum(written(_line(s)) == line for r in reviews for s in r["services"])
                 assert visible.count(line) == twins and shared.count(line) == twins, (review["key"], line)
 
 

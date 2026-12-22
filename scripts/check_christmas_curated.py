@@ -12,6 +12,7 @@ Exit status 1 on any error.
 from __future__ import annotations
 
 import argparse
+import functools
 import hashlib
 import html
 import importlib.util
@@ -35,6 +36,7 @@ DAY_VALUES = set(DAYS) | {"other"}
 KINDS = {"Mass", "Vigil Mass", "Midnight Mass", "Family Mass", "Children's Mass", "Carol service", "Service"}
 CONF_KINDS = {"Confession", "Penitential service"}
 WINDOW = 400
+HEADING_REACH = 1500  # folded letters: a column of one church's Masses, not another part of the newsletter
 _ISO = re.compile(r"\d{4}-\d{2}-\d{2}")
 
 
@@ -44,6 +46,76 @@ def fold(text: str) -> str:
     text = unicodedata.normalize("NFKD", text)
     text = "".join(c for c in text if not unicodedata.combining(c))
     return re.sub(r"[^a-z0-9]+", "", text.lower())
+
+
+_NOT_A_NAME = {"church", "chapel", "parish", "the", "and", "saint", "saints", "sts", "our", "oratory", "cathedral"}
+
+
+def _words(text: str) -> list[str]:
+    """The words of a text: lower case, no accents, "St Mary's" -> st, marys."""
+    text = unicodedata.normalize("NFKD", html.unescape(text or "").replace("’", "'").replace("'", ""))
+    return re.findall(r"[a-z0-9]+", "".join(c for c in text if not unicodedata.combining(c)).lower())
+
+
+def church_words(church: str) -> list[str]:
+    """The words of a church's name that tell it from another: "St Mary's Church, Stewartstown" -> marys, stewartstown."""
+    return [w for w in _words(church) if len(w) > 2 and w not in _NOT_A_NAME]
+
+
+def church_named(church: str, text: str) -> bool:
+    """True when the church is printed in this text: its whole name, or every telling word of it, as whole words close together
+    ("St Mary's, Stewartstown" for a printed "St Mary's Church, Stewartstown").  "St Ann" is not in "1st Anniversary"."""
+    printed, name = _words(text), "".join(_words(church))
+    if not name:
+        return False
+    joined = "".join(printed)
+    ends, n = set(), 0
+    starts = {0}
+    for w in printed:
+        n += len(w)
+        ends.add(n)
+        starts.add(n)
+    at = joined.find(name)
+    while at >= 0:
+        if at in starts and at + len(name) in ends:
+            return True
+        at = joined.find(name, at + 1)
+    words = church_words(church)
+    if not words:
+        return False
+
+    def same(a: str, b: str) -> bool:  # "Broomfield's Christmas Mass" names Broomfield
+        return a == b or a + "s" == b or b + "s" == a
+
+    span = len(_words(church)) + 5
+    first = [i for i, w in enumerate(printed) if same(w, words[0])]
+    return any(all(any(same(w, x) for x in printed[max(0, i - span):i + span + 1]) for w in words) for i in first)
+
+
+@functools.lru_cache(maxsize=16)
+def _folded(text: str) -> tuple[str, tuple[int, ...]]:
+    """fold(text), and where in the text each letter of it stands."""
+    letters, at = [], []
+    for i, char in enumerate(text):
+        for c in unicodedata.normalize("NFKD", char).lower():
+            if "a" <= c <= "z" or "0" <= c <= "9":
+                letters.append(c)
+                at.append(i)
+    return "".join(letters), tuple(at)
+
+
+def _under_heading(church: str, heading: str, text: str, folded_at: int, others=(), quote: str = "") -> bool:
+    """True when the church's own printed heading is the last church named above this quote (folded_at), not far above it.
+    The heading may give the place and the line itself the church: ANTRIM, then "St Joseph's 6pm"."""
+    folded, at = _folded(text)
+    head = fold(heading)
+    if not head or not church_named(church, heading) and not church_named(church, f"{heading} {quote}"):
+        return False
+    start = folded.rfind(head, max(0, folded_at - HEADING_REACH), folded_at)
+    if start < 0:
+        return False
+    between = text[at[start + len(head) - 1] + 1: at[folded_at]]
+    return not any(church_named(o, between) for o in others if o.strip() and not church_named(o, heading) and not church_named(church, o))
 
 
 def _time_in(time: str, window: str) -> bool:
@@ -144,7 +216,7 @@ def _check_pdf_item(svc: dict, where: str, pdf, errs: list[str], warns: list[str
         return
     if not _time_in(svc["time"], q.lower()) and re.sub(r"\D", "", svc["time"]) not in re.sub(r"\D", "", q):
         errs.append(f"{where}: time {svc['time']!r} not in pdf_quote")
-    if svc["church"].strip() and fold(svc["church"]) not in fold(q):
+    if svc["church"].strip() and not church_named(svc["church"], q):
         errs.append(f"{where}: church {svc['church']!r} not in pdf_quote")
     try:
         ptxt = fold(doc[pg - 1].get_text())
@@ -152,12 +224,12 @@ def _check_pdf_item(svc: dict, where: str, pdf, errs: list[str], warns: list[str
         ptxt = ""
     if len(ptxt) < 40:
         warns.append(f"{where}: PDF page {pg} has no text layer (image-only); pdf_quote not machine-checked")
-    elif fold(q) not in ptxt:
+    elif not all(fold(part) in ptxt for part in q.split("…")):
         warns.append(f"{where}: pdf_quote not found in PDF page {pg} text (soft check)")
 
 
 def _check_service(svc, where: str, conf: bool, text: str, errs: list[str], seen: set,
-                   pdf=(None, None), warns: list[str] | None = None) -> None:
+                   pdf=(None, None), warns: list[str] | None = None, others=()) -> None:
     warns = [] if warns is None else warns
     if not isinstance(svc, dict):
         errs.append(f"{where}: not an object")
@@ -177,7 +249,7 @@ def _check_service(svc, where: str, conf: bool, text: str, errs: list[str], seen
         errs.append(f"{where}: day {svc['day']!r} does not match date {svc['date']}")
     if not re.fullmatch(r"(?:[01]\d|2[0-3]):[0-5]\d", svc["time_24"]):
         errs.append(f"{where}: bad time_24 {svc['time_24']!r}")
-    if not re.search(r"\d|noon|midnight", svc["time"], re.I):
+    if not re.search(r"\d|noon|midday|midnight", svc["time"], re.I):
         errs.append(f"{where}: time {svc['time']!r} has no digits")
     if svc["kind"] not in (CONF_KINDS if conf else KINDS):
         errs.append(f"{where}: bad kind {svc['kind']!r}")
@@ -210,7 +282,7 @@ def _check_service(svc, where: str, conf: bool, text: str, errs: list[str], seen
         errs.append(f"{where}: source longer than 300 chars")
     if text is None:
         return
-    fsrc, ftext = fold(src), fold(text)
+    fsrc, (ftext, letters) = fold(src), _folded(text)
     at = ftext.find(fsrc) if fsrc else -1
     if at < 0 and pdfv:
         warns.append(f"{where}: source quote not found in OCR text (pdf_quote used instead)")
@@ -227,8 +299,12 @@ def _check_service(svc, where: str, conf: bool, text: str, errs: list[str], seen
         digits = re.sub(r"\D", "", svc["time"])
         if not (fold(svc["time"]) in near or (digits and digits in re.sub(r"[^0-9]", "", near))):
             errs.append(f"{where}: time {svc['time']!r} not in or near the source quote")
-    if svc["church"].strip() and fold(svc["church"]) not in ftext[max(0, at - WINDOW): at + len(fsrc) + WINDOW]:
-        errs.append(f"{where}: church {svc['church']!r} not in or near the source quote")
+    if svc["church"].strip():
+        start, end = max(0, at - WINDOW), min(len(ftext), at + len(fsrc) + WINDOW)
+        near = text[letters[start]: letters[end - 1] + 1]
+        # A heading further up the column may name the church; then that printed line is quoted as well.
+        if not church_named(svc["church"], near) and not _under_heading(svc["church"], svc.get("church_source") or "", text, at, others, src):
+            errs.append(f"{where}: church {svc['church']!r} not in or near the source quote")
 
 
 def retained_evidence_errors(p: dict, site: Path, folder: str, key: str, where: str) -> list[str]:
@@ -394,6 +470,7 @@ def check_file(path: Path, site: Path, today: date, status_keys: set[str] | None
             if main_page.is_file():
                 embedded = es._source_records(main_page, main_page.read_text(encoding="utf-8"),
                                               embedded=True, write=False)
+        churches = {x["church"] for x in services + confs if isinstance(x, dict) and isinstance(x.get("church"), str)}
         for lst, name, conf in ((services, "services", False), (confs, "confessions", True)):
             for i, svc in enumerate(lst):
                 w2 = f"{w} {name}[{i}]"
@@ -404,7 +481,7 @@ def check_file(path: Path, site: Path, today: date, status_keys: set[str] | None
                         errs.append(f"{w2}: from_issue item without an issue OCR text needs pdf_verified/pdf_page/pdf_quote")
                 if carried and not retained and t_i is None and pdf_i[0] is None:
                     continue  # nothing saved for that older issue (warned above); validated when it was current
-                _check_service(svc, w2, conf, t_i, errs, seen, pdf_i, warns)
+                _check_service(svc, w2, conf, t_i, errs, seen, pdf_i, warns, churches)
                 if public_status is not None and isinstance(svc, dict):
                     focus, quote = svc.get("source_focus"), svc.get("source")
                     if isinstance(focus, str) and isinstance(quote, str) and focus:

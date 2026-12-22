@@ -15,6 +15,7 @@ import shutil
 import pytest
 
 from scripts import christmas_publisher_schedules as cps, enrich_site as es
+from tests.mass_page import seen, written
 
 ROOT = Path(__file__).parents[1]
 NOW = date(2026, 12, 20)
@@ -104,10 +105,16 @@ def test_every_excerpt_contains_its_clock_and_page_is_the_printed_one():
             assert c["url"].endswith(f"{key}-{ISSUE}.pdf#page=1"), (key, c["url"])
 
 
+# The newsletter of 20/12/2026 as the register had it that week: the review is for exactly these bytes.
+PINNED = {"tullamore": "25c1dc6fb462676ceb2f20afbfa20fe63f78ffe8763eec4cd238cc34a019895d"}
+
+
 def test_pinned_to_the_register_hash_and_an_archived_copy():
+    assert set(REVIEWS) == set(PINNED)
     for key, review in REVIEWS.items():
-        assert review["register_pdf_sha256"] == REGISTER[key]["last_pdf_sha256"], key
-        assert review["bulletin_date"] == REGISTER[key]["last_pdf_week"] == ISSUE, key
+        assert (review["bulletin_date"], review["register_pdf_sha256"]) == (ISSUE, PINNED[key]), key
+        if REGISTER[key]["last_pdf_week"] == ISSUE:  # the register moves on with the next Sunday's newsletter
+            assert review["register_pdf_sha256"] == REGISTER[key]["last_pdf_sha256"], key
         assert review["register_mirror"] is True and "bulletin_url" not in review
 
 
@@ -130,14 +137,14 @@ def test_added_times_render_once_in_reader_draft_and_copy(tmp_path):
     for key, review in REVIEWS.items():
         slug = es.FOLDER_TO_DIOCESE_SLUG.get(review["folder"], review["folder"].replace("_", "-"))
         base = tmp_path / "christmas" / slug
-        reader = html.unescape(re.sub(r"<[^>]+>", "", (base / "index.html").read_text()))
+        reader = seen((base / "index.html").read_text())
         draft = (base / "broadcast/index.html").read_text()
         shared = html.unescape(re.search(r'<textarea[^>]*id="pp-plain"[^>]*>(.*?)</textarea>', draft, re.S)[1])
         visible = html.unescape(re.sub(r"<[^>]+>", "", draft.split("<textarea", 1)[0]))
         for row in review["services"]:
-            line = _line(row)
+            line = written(_line(row))
             assert line in reader, (key, line)
-            twins = sum(_line(s) == line for s in review["services"])
+            twins = sum(written(_line(s)) == line for s in review["services"])
             # a venue-less "Mass, 11.30am" is also the tail of "Durrow: Mass, 11.30am" or "Morning Mass, 10am": do not count those
             whole = re.compile(r"(?<!Durrow: )(?<!Hospital: )(?<!Morning )" + re.escape(line)) if not row.get("venue") else re.compile(re.escape(line))
             assert len(whole.findall(visible)) == twins and len(whole.findall(shared)) == twins, (key, line)

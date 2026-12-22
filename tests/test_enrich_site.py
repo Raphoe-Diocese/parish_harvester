@@ -1,8 +1,11 @@
+import html
 import importlib.util
 import json
 import re
 from datetime import date
 from pathlib import Path
+
+from tests.mass_page import seen
 
 spec = importlib.util.spec_from_file_location(
     "enrich_site", Path(__file__).resolve().parents[1] / "scripts" / "enrich_site.py"
@@ -141,10 +144,9 @@ def test_mass_times_table_on_diocese_page(tmp_path):
     (site / "parishes" / "achonry" / "ballyroan-ocr.html").write_text("<p>Christmas Masses</p>" + TIMETABLE)
     mod.build_christmas(site, status, date(2026, 12, 6))
     page = (site / "christmas" / "achonry" / "index.html").read_text()
-    assert '<table class="times">' in page
-    assert "<strong>6pm</strong> Enniskeane" in page
-    assert 'data-label="Christmas Day"' in page
-    assert "Christmas Eve and Christmas Day Masses" in page
+    assert any("Enniskeane" in line and "6pm" in line for line in seen(page))
+    assert '<h4 class="day">Christmas Eve <span>Thursday</span></h4>' in page
+    assert '<h4 class="day">Christmas Day <span>Friday</span></h4>' in page
 
 
 # Schedule structure from the 6 December Milford/Rathmullan and Tawnawilly
@@ -204,16 +206,17 @@ def test_both_published_tables_use_the_correct_church_and_day(tmp_path, monkeypa
     mod.build_christmas(site, status, date(2026, 12, 7))
     for path in ("christmas/index.html", "christmas/raphoe/index.html"):
         page = (site / path).read_text(encoding="utf-8")
-        table = page.split('<table class="times">', 1)[1].split('</table>', 1)[0]
-        milford = table.split('>Milford &amp; Rathmullan</a>', 1)[1].split('</tr>', 1)[0]
-        tawnawilly = table.split('>Tawnawilly</a>', 1)[1].split('</tr>', 1)[0]
-        _, milford_eve, milford_day = milford.split('<td data-label=')
-        _, tawnawilly_eve, tawnawilly_day = tawnawilly.split('<td data-label=')
-        assert "Kerrykeel: <strong>9:30am</strong>" in milford_day
-        assert "Kerrykeel: <strong>6:00pm</strong>" in milford_eve
-        assert "Donegal Town: <strong>9:00pm</strong>" in tawnawilly_eve
-        assert "Donegal Town: <strong>11:30am</strong>" in tawnawilly_day
-        assert "SVP" not in tawnawilly
+        card = {name: page.split(f">{name}</a></h3>", 1)[1].split("</article>", 1)[0] for name in ("Milford &amp; Rathmullan", "Tawnawilly")}
+        assert _day(card["Milford &amp; Rathmullan"], "Christmas Eve") == {
+            ("4pm", "St Joseph’s Church, Rathmullan"), ("8pm", "St Joseph’s Church, Rathmullan"), ("4pm", "St Peter’s Church, Milford"),
+            ("8pm", "St Peter’s Church, Milford"), ("6pm", "Our Lady of Lourdes Church, Kerrykeel"), ("6pm", "Star of The Sea Church, Glenvar")}
+        assert _day(card["Milford &amp; Rathmullan"], "Christmas Day") == {
+            ("9am", "St Joseph’s Church, Rathmullan"), ("11am", "St Peter’s Church, Milford"), ("11am", "St Catherine's Church, Oughterlin"),
+            ("9:30am", "Our Lady of Lourdes Church, Kerrykeel")}
+        assert _day(card["Tawnawilly"], "Christmas Eve") == {("6:30pm", "Clar"), ("9pm", "Donegal Town")}
+        assert _day(card["Tawnawilly"], "Christmas Day") == {("10am", "Clar"), ("11:30am", "Donegal Town")}
+        assert "SVP" not in card["Tawnawilly"]
+
 
 def test_noon_range_in_confessions_is_not_a_christmas_eve_mass():
     schedule = """<p>Confessions for Christmas. Kiskeam Church on 21 December at 8.00pm.</p>
@@ -224,6 +227,13 @@ def test_noon_range_in_confessions_is_not_a_christmas_eve_mass():
         "eve": ["Kiskeam at 7.00pm. Boherbue at 8.30pm"],
         "day": ["Kiskeam at 10.00am. Boherbue at 11.30am"],
     }
+
+
+def _day(card, day):
+    """{(time, church)} a reader sees under one day of a parish's card."""
+    rows = card.split(f'<h4 class="day">{day}', 1)[1].split("</ul>", 1)[0]
+    return {(html.unescape(re.sub("<[^>]+>", "", t)), html.unescape(w))
+            for t, w in re.findall(r'<span class="t[^"]*">(.*?)</span> <span class="w">([^<]*)', rows)}
 
 
 def test_each_displayed_time_links_straight_to_its_ocr_paragraph(tmp_path):
@@ -240,9 +250,9 @@ def test_each_displayed_time_links_straight_to_its_ocr_paragraph(tmp_path):
     assert '<p id="pp-source-4">Advent reconciliation service at 5pm.' in source
     for target in ("christmas/index.html", "christmas/achonry/index.html"):
         table = (site / target).read_text()
-        assert re.search(r'ballyroan-ocr\.html\?find=[^"]+#pp-source-2">Source text', table)
-        assert re.search(r'ballyroan-ocr\.html\?find=[^"]+#pp-source-3">Source text', table)
-        assert re.search(r'ballyroan-ocr\.html\?find=[^"]+#pp-source-4">Check source text', table)
+        assert re.search(r'ballyroan-ocr\.html\?find=[^"]+#pp-source-2">9pm</a>', table)
+        assert re.search(r'ballyroan-ocr\.html\?find=[^"]+#pp-source-3">10:30am</a>', table)
+        assert "Advent reconciliation service" not in table  # it says no date, so it helps nobody
     mod.build_christmas(site, status, date(2026, 12, 7))
     assert ocr.read_text() == source
 
@@ -257,9 +267,8 @@ def test_inline_trailing_day_does_not_reverse_times_or_guess_am(tmp_path):
     }
     mod.build_christmas(site, status, date(2026, 12, 7))
     page = (site / "christmas" / "achonry" / "index.html").read_text()
-    assert '<td data-label="Christmas Eve"><strong>6pm</strong> &amp; <strong>9pm</strong>' in page
-    assert 'Time unclear' not in page and '<strong>10.30</strong>' not in page
-    assert '<strong>10.30</strong>' not in page
+    assert seen(page) == ["Mass, 6pm", "Mass, 9pm"]
+    assert "10.30" not in page and "10:30" not in page
 
 
 def test_december_26_label_cannot_trail_christmas_day_mass():
@@ -334,9 +343,7 @@ def test_parish_page_cites_only_its_matching_embedded_ocr(tmp_path):
     assert 'parish-pdf-source.js' not in ocr.read_text()
     for target in ("christmas/index.html", "christmas/achonry/index.html"):
         table = (site / target).read_text()
-        assert re.search(r'ballyroan\.html\?find=[^"]+#pp-source-2">Source text', table)
-        assert re.search(r'ballyroan\.html\?find=[^"]+#pp-source-4">Check source text', table)
-        assert re.search(r'ballyroan-ocr\.html\?find=[^"]+#pp-source-2">Source text', table)
+        assert re.search(r'ballyroan\.html\?find=[^"]+#pp-source-2">9pm</a>', table)
     mod.build_christmas(site, status, day)
     mod.add_find_script(site)
     assert main.read_text() == before

@@ -13,6 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from harvester.reader_notice import MARK, NONE_SHOWN, NOTICE, add_notice  # noqa: E402
+from scripts.mass_times_page import CARE_MORE, CARE_TEXT  # noqa: E402
 
 
 def _load(name):
@@ -102,7 +103,15 @@ def test_notice_text_matches_shared_constant(tmp_path):
     import html
     site = _built(tmp_path)
     for label, path in _paths(site).items():
-        assert html.escape(NOTICE) in path.read_text(), label
+        page = path.read_text()
+        if label in ("christmas index", "christmas diocese"):  # the same warning in one calm line, above the times
+            said = " ".join(html.unescape(re.sub(r"<[^>]+>", "", care)) for care in re.findall(r'<p class="care[^>]*>(.*?)</p>', page, re.S)
+                            if "no times" not in care.lower() and "That does not mean" not in care)
+            assert said == f"{CARE_TEXT} {CARE_MORE}"
+            assert page.index(CARE_TEXT) < page.index('<article class="px"')
+            assert "before you travel" in said and "we can miss some" in said and "Times change" in said
+        else:
+            assert html.escape(NOTICE) in page, label
     plain = _paths(site)["christmas broadcast"].read_text()
     assert plain.count(html.escape(NOTICE)) >= 2  # the visible box and the copy-as-plain-text block
 
@@ -132,8 +141,8 @@ def test_parish_with_no_times_says_not_confirmed(tmp_path):
     (site / "parishes" / "achonry" / "ballyroan-ocr.html").write_text("<p>Christmas Fair in the hall, Sunday 13th December 2pm.</p>")
     es.build_christmas(site, status, TODAY)
     page = (site / "christmas" / "achonry" / "index.html").read_text()
-    assert "no Christmas times shown here" in page
-    assert "does not mean there are none" in page and "check the parish&#x27;s own bulletin" in page
+    assert "No times found yet for these parishes" in page
+    assert "That does not mean there are none." in page and "Open the parish to see its newsletter or how to reach it." in page
     assert "not printed yet" not in page
     assert "none shown here" in NONE_SHOWN and "not confirmed" in NONE_SHOWN
     assert not BAD_PHRASES.search(page)

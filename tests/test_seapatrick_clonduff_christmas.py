@@ -5,6 +5,7 @@ import re
 from pathlib import Path
 
 from scripts import enrich_site as es
+from tests.mass_page import seen, written  # noqa: E402
 
 TODAY = date(2026, 12, 18)
 KEYS = {"seapatrick", "clonduff"}
@@ -31,9 +32,10 @@ def test_dromore_schedule_reader_draft_copy_and_source(tmp_path):
     display, copy = draft.split('<textarea', 1)
     for service in [s for row in reviewed.values() for s in row["services"]]:
         label = f"{service['venue']}: Mass, {service['time']}"
+        assert seen(reader).count(written(label)) == 1
+        for page in (display, copy):
+            assert html.unescape(re.sub(r"<[^>]+>", "", page)).count(written(label)) == 1
         for page in (reader, display, copy):
-            content = html.unescape(re.sub(r"<[^>]+>", "", page))
-            assert content.count(label) == 1
             assert service["url"] in html.unescape(page)
     assert len(reviewed["seapatrick"]["services"]) == 5
     assert len(reviewed["clonduff"]["services"]) == 4

@@ -32,6 +32,11 @@ except ModuleNotFoundError:  # direct script invocation
     from christmas_publisher_schedules import archive_path, publisher_schedules, review_text, reviewed_listing_identity, reviewed_venue
 
 try:
+    from scripts import mass_times_page
+except ModuleNotFoundError:  # direct script invocation
+    import mass_times_page
+
+try:
     from harvester.reader_notice import NOTICE, add_notice, notice_html
 except ModuleNotFoundError:  # direct script invocation: put the repo root on the path
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -1580,25 +1585,9 @@ def _from_line(entry: dict) -> str:
     )
 
 
-def _parish_block(entry: dict) -> str:
-    urls = entry.get("item_urls") or []
-    items = "".join(
-        f'<li><span class="tag {"service" if kind.startswith("c") else kind}">'
-        f'{"Confessions" if kind == "cconf" else "Mass / service" if kind in ("service", "cservice") else "Event"}</span>'
-        f"{_highlight_times(text if kind.startswith('c') else _event_source_text(kind, text))}"
-        + (f' <a class="jump" href="{html.escape(urls[i])}">{_christmas_source_label(urls[i], check=True)}</a>' if i < len(urls) else "")
-        + "</li>"
-        for i, (kind, text) in enumerate(entry["items"])
-    )
-    return (
-        f'<div class="parish"><h3><a href="{html.escape(entry["href"])}">{html.escape(entry["name"])}</a></h3>'
-        f'<p class="from-line">{_from_line(entry)}</p><ul>{items}</ul></div>'
-    )
-
-
 def _times_cell(lines: list[str], urls: list[str]) -> str:
     items = [
-        f'{_highlight_clock(line)} <a class="jump" href="{html.escape(url)}">{_christmas_source_label(url)}</a>'
+        f'{_highlight_clock(mass_times_page.clean_line(line))} <a class="jump" href="{html.escape(url)}">{_christmas_source_label(url)}</a>'
         for line, url in zip(lines, urls, strict=True)
     ]
     return "<br>".join(items) or '<span class="none">not shown</span>'
@@ -1607,30 +1596,6 @@ def _times_cell(lines: list[str], urls: list[str]) -> str:
 def _highlight_clock(text: str) -> str:
     safe = html.escape(text)
     return _CLOCK.sub(lambda m: f"<strong>{m.group(0)}</strong>", safe)
-
-
-def _times_table(entries: list[dict], waiting: int) -> str:
-    rows = [e for e in entries if any(e["times"].values())]
-    if not rows:
-        return ""
-    body = "".join(
-        f'<tr><td><a href="{html.escape(e["ocr_href"])}">{html.escape(e["name"])}</a>'
-        f'<div class="from-line">{_from_line(e)}</div></td>'
-        f'<td data-label="Christmas Eve">{_times_cell(e["times"]["eve"], e["time_urls"]["eve"])}</td>'
-        f'<td data-label="Christmas Day">{_times_cell(e["times"]["day"], e["time_urls"]["day"])}</td></tr>'
-        for e in rows
-    )
-    later = (
-        f" {waiting} more {'parish has' if waiting == 1 else 'parishes have'} no Christmas times shown here. "
-        "That does not mean there are none: they are not confirmed, so check the parish's own bulletin."
-        if waiting else ""
-    )
-    return (
-        '<table class="times"><thead><tr><th>Parish</th><th>Christmas Eve</th><th>Christmas Day</th></tr></thead>'
-        f"<tbody>{body}</tbody></table>"
-        '<p class="times-note">Only lines that clearly give the day, the time and that it is a Mass or service are shown, '
-        f"with a link to their source. Times can change.{later}</p>"
-    )
 
 
 def _accuracy_box() -> str:
@@ -1713,7 +1678,7 @@ def _christmas_plain(heading: str, entries: list[dict]) -> str:
             if not e["times"][day] and not e.get("curated"):
                 out.append(f"{label}: not shown here; not confirmed, check the parish bulletin")
             for line, url in zip(e["times"][day], e["time_urls"][day], strict=True):
-                out.extend((f"{label}: {line}", f"Source: {_broadcast_source_url(url)}"))
+                out.extend((f"{label}: {mass_times_page.clean_line(line)}", f"Source: {_broadcast_source_url(url)}"))
         for heading, line, url in e.get("extra", []):
             out.extend((line if heading == "Confessions" else f"{heading}: {line}", f"Source: {_broadcast_source_url(url)}"))
         if source := e.get("publisher_schedule"):
@@ -1787,8 +1752,24 @@ def _issue_uk(iso: str) -> str:
     return f"{iso[8:10]}/{iso[5:7]}/{iso[:4]}" if re.fullmatch(r"\d{4}-\d{2}-\d{2}", iso or "") else ""
 
 
+_FULL_CLOCK = re.compile(r"\d{1,2}(?:[.:]\d\d)?\s?[ap]\.?\s?m\.?", re.I)
+_LONE_CLOCK = re.compile(r"\d{1,2}(?:\s?[.:]?\s?\d\d)?\s?(?:[ap]\.?\s?m\.?)?", re.I)
+
+
+def _cur_time(svc: dict) -> str:
+    """The time as the newsletter prints it; a bare "7.30", "11 00" or "8 00pm" is written out from the checked 24-hour time."""
+    printed = (svc.get("time") or "").strip()
+    clock = re.fullmatch(r"([01]\d|2[0-3]):([0-5]\d)", svc.get("time_24") or "")
+    if not clock or _FULL_CLOCK.fullmatch(printed) or not _LONE_CLOCK.fullmatch(printed):
+        return printed
+    hour, minute = int(clock[1]), clock[2]
+    if minute == "00" and hour in (0, 12):
+        return "12 noon" if hour else "midnight"
+    return f"{(hour - 1) % 12 + 1}{':' + minute if minute != '00' else ''}{'am' if hour < 12 else 'pm'}"
+
+
 def _cur_line(svc: dict, issue: str = "") -> str:
-    church, kind, time = (svc.get("church") or "").strip(), svc.get("kind") or "Service", svc.get("time") or ""
+    church, kind, time = (svc.get("church") or "").strip(), svc.get("kind") or "Service", _cur_time(svc)
     line = f"{church}: {kind}, {time}" if church else f"{kind}, {time}"
     if svc.get("note"):
         line += f" ({svc['note'].strip()})"
@@ -1967,6 +1948,8 @@ def _curated_issue_problem(cur: dict, row: dict, today: date, year: int) -> str:
                           reviewed_hash != row.get("last_pdf_sha256")):
         return "reviewed PDF no longer matches the harvested original"
     same_pdf = bool(reviewed_hash and reviewed.isoformat() == row.get("last_pdf_week"))
+    if published is None and same_pdf and recent_cutoff(today) <= reviewed <= today:
+        return ""  # a newsletter without a date of its own: the review of exactly these bytes gives it
     if reviewed != published and not same_pdf:
         return (
             f"review was for {_issue_uk(reviewed.isoformat())}; "
@@ -2609,11 +2592,143 @@ def write_christmas_review(review: list[dict], path: Path) -> None:
     path.write_text("\n".join(out), encoding="utf-8")
 
 
+def _mass_page(title: str, description: str, canonical: str, body: str) -> str:
+    """A page in the shared look (docs/assets/pp.css). The site header, season strip and Share button are added later."""
+    esc = html.escape
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{esc(title)}</title>
+  <meta name="description" content="{esc(description)}" />
+  <meta property="og:title" content="{esc(title)}" />
+  <meta property="og:description" content="{esc(description)}" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="{canonical}" />
+  <link rel="canonical" href="{canonical}" />
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  {mass_times_page.CSS_LINK}
+  {mass_times_page.SCRIPT}
+</head>
+<body class="pp">
+  <div class="topbar"><a href="/">Parish Press</a> · Irish Catholic Bulletins</div>
+  <main class="wrap">
+{body}
+  </main>
+</body>
+</html>
+"""
+
+
+def _parishes_without_times(site: Path, parishes: dict, slug: str, have: set[str]) -> list[tuple[str, str]]:
+    """(name, page) of every parish of a diocese that has its own page here but no Christmas times yet."""
+    out = {}
+    for key, row in parishes.items():
+        folder = _status_diocese_folder(row)
+        if key in have or FOLDER_TO_DIOCESE_SLUG.get(folder, folder.replace("_", "-")) != slug:
+            continue
+        if (site / "parishes" / folder / f"{key}.html").is_file():
+            name = html.unescape(row.get("display_name") or key)
+            name = _CHRISTMAS_PARISH_NAMES.get((folder, key, name), name)
+            out.setdefault(name, f"/parishes/{folder}/{key}.html")
+    return sorted(out.items(), key=lambda x: mass_times_page.key_words(x[0]))
+
+
+NEIGHBOURS = Path(__file__).resolve().parents[1] / "parishes"
+
+
+def _neighbour_table(table: Path) -> tuple[dict, dict]:
+    """(parish -> where its Masses are printed, parish -> its own churches) from the checked table; a bad row is left out, never fatal."""
+    try:
+        data = json.loads(table.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}, {}
+    data = data if isinstance(data, dict) else {}
+
+    def names(value) -> list[str]:
+        return [x for x in value if isinstance(x, str) and x.strip()] if isinstance(value, list) else []
+
+    def place(value) -> bool:
+        return isinstance(value, str) and value.count("/") == 1
+
+    pairs, own = {}, {}
+    for key, pair in (data.get("parishes") or {}).items() if isinstance(data.get("parishes"), dict) else ():
+        if place(key) and isinstance(pair, dict) and place(pair.get("from")) and names(pair.get("churches")):
+            pairs[key] = {**pair, "churches": names(pair["churches"])}
+        else:
+            print(f"  (Christmas neighbours: the row for {key!r} cannot be read, left out)", file=sys.stderr)
+    for key, churches in (data.get("own") or {}).items() if isinstance(data.get("own"), dict) else ():
+        if place(key) and names(churches):
+            own[key] = names(churches)
+    return pairs, own
+
+
+def add_neighbours(site: Path, parishes: dict, data: dict, year: int, table: Path | None = None) -> int:
+    """Masses of a parish that has no newsletter here, taken from the neighbour's newsletter that prints them.
+
+    ``parishes/christmas_neighbours_YEAR.json`` names, for each such parish, the neighbour and the churches that are this parish's own
+    (checked by hand).  Only lines the neighbour's entry already shows are copied, and never over times of the parish's own.
+    The same table says which churches on a shared newsletter are the parish's own, so its card shows those first.
+    """
+    pairs, own_churches = _neighbour_table(table or NEIGHBOURS / f"christmas_neighbours_{year}.json")
+    by_diocese = data["by_diocese"]
+    entries = {(e["folder"], e["key"]): e for es in by_diocese.values() for e in es if any(e["times"].values()) and e.get("curated")}
+    for (folder, key), entry in entries.items():
+        if f"{folder}/{key}" in own_churches:
+            entry["own"] = own_churches[f"{folder}/{key}"]
+    added = 0
+    for place, pair in pairs.items():
+        folder, key = place.split("/")
+        source = entries.get(tuple(pair["from"].split("/")))
+        if source is None or key not in parishes:
+            continue
+        if not pair.get("whole"):
+            source["guests"] = [*source.get("guests", []), *pair["churches"]]
+        diocese = _diocese_short(parishes[key].get("diocese") or folder.replace("_", " ").title())
+        ours = tuple(f"{church}: " for church in pair["churches"])
+        here = [e for e in by_diocese.get(diocese, []) if e["key"] == key and any(e["times"].values())]
+        # "beside": the parish's own newsletter prints only its neighbours' Masses. Its own are added until it prints them itself.
+        # "newer": the last newsletter we have of the parish itself is older than the neighbour's, which then speaks for it.
+        beside = pair.get("beside") and not any(line.startswith(ours) for e in here for lines in e["times"].values() for line in lines)
+        newer = pair.get("newer") and all((_entry_issue_date(e) or date.min) < (_entry_issue_date(source) or date.min) for e in here)
+        if here and not beside and not newer:
+            continue
+        times, urls, sources = {}, {}, {}
+        for day, lines in source["times"].items():
+            mine = [i for i, line in enumerate(lines) if line.startswith(ours)]
+            times[day] = [lines[i] for i in mine]
+            urls[day] = [u[i] for i in mine if i < len(u)] if (u := source["time_urls"].get(day)) else []
+            sources[day] = [x[i] for i in mine if i < len(x)] if (x := (source.get("time_sources") or {}).get(day)) else []
+        if not any(times.values()):
+            continue
+        if newer:
+            by_diocese[diocese] = [e for e in by_diocese[diocese] if e not in here]
+        notices = [(item, url) for item, url in zip(source.get("items") or [], source.get("item_urls") or [])
+                   if item[1].split(": ", 1)[-1].startswith(ours)]
+        name = re.sub(r"\s*\(bulletin with [^)]*\)", "", html.unescape(parishes[key].get("display_name") or key))
+        # A parish that shares its newsletter all year round has no page of its own here: its name opens the shared one.
+        own = f"/parishes/{folder}/{key}.html"
+        href = own if (site / own.lstrip("/")).is_file() else source["href"]
+        data["slug_for"].setdefault(diocese, FOLDER_TO_DIOCESE_SLUG.get(folder, folder.replace("_", "-")))
+        by_diocese.setdefault(diocese, []).append({
+            "key": key, "folder": folder, "name": here[0]["name"] if here else _CHRISTMAS_PARISH_NAMES.get((folder, key, name), name),
+            "href": href, "ocr_href": href, "date_uk": source["date_uk"], "curated": True,
+            **({} if pair.get("whole") else {"printed_in": (source["name"], source["href"])}), "times": times, "time_urls": urls, "time_sources": sources,
+            "items": [item for item, _ in notices], "item_urls": [url for _, url in notices]})
+        if pair.get("whole"):  # the file kept under the neighbour's name is this parish's newsletter
+            for entries_there in by_diocese.values():
+                if source in entries_there:
+                    entries_there.remove(source)
+        added += not here
+    return added
+
+
 def build_christmas(site: Path, status: dict, today: date) -> int:
     if not season_is_on(today):
         return 0
     data = christmas_entries(site, status, today)
-    by_diocese, slug_for, current_by_diocese = data["by_diocese"], data["slug_for"], data["current"]
+    by_diocese, slug_for = data["by_diocese"], data["slug_for"]
     try:
         write_christmas_review(data["review"], site.parent / "christmas_review.md")
     except OSError:
@@ -2621,64 +2736,41 @@ def build_christmas(site: Path, status: dict, today: date) -> int:
     if not by_diocese:
         return 0
     year = christmas_year(today)
-    total = sum(len(v) for v in by_diocese.values())
+    beside = add_neighbours(site, status.get("parishes") or {}, data, year)
     order = sorted(by_diocese)
-    chips = "".join(f'<li><a href="/christmas/{slug_for[d]}/">{html.escape(d)}</a></li>' for d in order)
-    note = (
-        '<p class="note">Most parishes print their Christmas timetable in mid-December. '
-        "This page updates every week as new newsletters come in.</p>"
-    )
-    sections = []
     timed = 0
+    for entry in (e for entries in by_diocese.values() for e in entries if e.get("publisher_schedule")):
+        links = [entry["publisher_schedule"], *(u for day in entry["time_urls"].values() for u in day)]
+        labels = {_christmas_source_label(u) for u in links} & {"Official parish timetable", "Diocesan Christmas timetable PDF"}
+        if labels:
+            entry["source_label"] = labels.pop()
     for d in order:
         entries = sorted(by_diocese[d], key=lambda e: e["name"].lower())
-        blocks = "".join(_parish_block(e) for e in entries if e["items"])
-        with_times = sum(1 for e in entries if any(e["times"].values()) or e.get("extra"))
-        timed += with_times
-        table = _times_table(entries, max(current_by_diocese.get(d, 0) - with_times, 0))
-        sections.append(
-            f'<h2 id="{slug_for[d]}"><a href="/christmas/{slug_for[d]}/">{html.escape(d)}</a></h2>{table}{blocks}'
-        )
+        groups = mass_times_page.parishes(entries)
+        have = {e["key"] for g in groups if mass_times_page.has_masses(g) for e in (g[0], *g[0].get("with", []))}
+        timed += len(have)
+        with_times = any(any(e["times"].values()) or e.get("extra") for e in entries)
         title = f"Christmas Mass times {year} – {d} parishes | Parish Press"
-        desc = (
-            f"Christmas Masses, carol services and parish events {year} in {d}, "
-            f"from this week's newsletters of {len(entries)} parishes."
-        )
-        body = (
-            f'<p class="pp-back" style="margin:0 0 12px"><a href="/dioceses/{slug_for[d]}/" style="color:#1a6b6b;font-weight:600;text-decoration:none">← Back to {html.escape(d)}</a></p>'
-            f"<h1>Christmas {year} in {html.escape(d)} parishes</h1>"
-            f"{_accuracy_box()}"
-            f'<p class="lede">Christmas Masses, services and parish events from recent newsletters. '
-            f'<a href="/christmas/">All dioceses</a></p>{note}'
-            + (_broadcast_link(f"/christmas/{slug_for[d]}/broadcast/") if with_times else "")
-            + (f"<h2>Christmas Eve and Christmas Day Masses</h2>{table}" if table else "")
-            + (f"<h2>Christmas notices from each parish</h2>{blocks}" if blocks else "")
-        )
+        desc = (f"Christmas Eve and Christmas Day Mass times {year} for {len(have)} parishes in the diocese of {d}, "
+                "from the parish newsletters.")
+        missing = _parishes_without_times(site, status.get("parishes") or {}, slug_for[d], have)
+        body = mass_times_page.diocese_page(d, slug_for[d], entries, missing, today=today, year=year, radio=with_times)
         out = site / "christmas" / slug_for[d] / "index.html"
         out.parent.mkdir(parents=True, exist_ok=True)
-        out.write_text(_page_shell(title, desc, f"{BASE}/christmas/{slug_for[d]}/", body), encoding="utf-8")
+        out.write_text(_mass_page(title, desc, f"{BASE}/christmas/{slug_for[d]}/", body), encoding="utf-8")
         if with_times:
-            _write_christmas_broadcast(site, d, slug_for[d], year, entries)
+            _write_christmas_broadcast(site, d, slug_for[d], year, [e for e in entries if not e.get("printed_in")])
     title = f"Christmas Mass times {year} – Irish parishes | Parish Press"
-    desc = (
-        f"Christmas Masses, carol services and parish events {year} from this week's "
-        f"newsletters of {total} parishes across Ireland, by diocese."
-    )
-    body = (
-        '<p class="pp-back" style="margin:0 0 12px"><a href="/" style="color:#1a6b6b;font-weight:600;text-decoration:none">← Back to home</a></p>'
-        f"<h1>Christmas {year} in Irish parishes</h1>"
-        f"{_accuracy_box()}"
-        '<p class="lede">Christmas Masses, carol services, penitential services and parish events, '
-        "from recent parish newsletters.</p>"
-        f'{note}<ul class="dioceses">{chips}</ul>{"".join(sections)}'
-    )
+    desc = f"Find Christmas Eve and Christmas Day Mass times {year} for {timed} parishes across Ireland, from the parish newsletters."
+    body = mass_times_page.ireland_page(
+        [(d, slug_for[d], sorted(by_diocese[d], key=lambda e: e["name"].lower())) for d in order], today=today, year=year)
     (site / "christmas").mkdir(parents=True, exist_ok=True)
-    (site / "christmas" / "index.html").write_text(
-        _page_shell(title, desc, f"{BASE}/christmas/", body), encoding="utf-8"
-    )
+    (site / "christmas" / "index.html").write_text(_mass_page(title, desc, f"{BASE}/christmas/", body), encoding="utf-8")
+    counts = {d: len({(e.get("folder"), e["key"]) for e in by_diocese[d]}) for d in order}
+    total = sum(counts.values())
     _add_home_banner(site, year, total)
-    _add_diocese_banners(site, year, {slug_for[d]: (d, len(by_diocese[d])) for d in order})
-    print(f"Christmas pages: {total} parishes in {len(order)} dioceses; Mass times table: {timed} parishes.")
+    _add_diocese_banners(site, year, {slug_for[d]: (d, counts[d]) for d in order})
+    print(f"Christmas pages: {total} parishes in {len(order)} dioceses; Mass times: {timed} parishes, {beside} of them from a neighbour's newsletter.")
     return total
 
 

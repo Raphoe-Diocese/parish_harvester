@@ -9,7 +9,8 @@ Ballinhassig, Carrickmacross, Duagh, Termonfechin.
 import json
 from pathlib import Path
 
-CUR = Path(__file__).resolve().parents[1] / "parishes" / "christmas_2026"
+# As checked that week. The live files in parishes/christmas_2026 move on when a newer newsletter prints its times.
+CUR = Path(__file__).resolve().parent / "fixtures" / "issue_2026_12_13" / "checked"
 
 
 def _entry(folder, key):
