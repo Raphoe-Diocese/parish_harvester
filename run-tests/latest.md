@@ -1,10 +1,10 @@
-# Run tests — run 50929108102
+# Run tests — run 50944674156
 
-- Title: Keep every parish's Drive archive address; add missing Christmas conf…
-- Event: pull_request · branch claude/christmas-confessions-2212 · commit 2b18428d
-- Started: 2026-12-21T23:50:35Z · updated: 2026-12-21T23:56:07Z
+- Title: Merge pull request #845 from Raphoe-Diocese/claude/christmas-confessi…
+- Event: push · branch main · commit 8b967ffd
+- Started: 2026-12-22T01:26:51Z · updated: 2026-12-22T01:32:04Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50929108102
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50944674156
 
 ## Jobs
 
@@ -13,4 +13,4 @@
 ## Warnings and errors (0)
 
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50929108102) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50944674156) for details.
