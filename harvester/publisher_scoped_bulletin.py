@@ -137,11 +137,7 @@ def proved_bulletin(profile: str, body: bytes, target: date) -> bool:
         # Publisher link proves the month only; a Sunday date must never be
         # created from an opaque hash. Check this is a real parish bulletin.
         # "This week's Parish Newsletter" (20/12/2026) can be left up: the paper itself must show this Sunday.
-        if weighed_as_this_week(pages, target)[0]:
-            return bool(re.search(r"\bYoughal\b", first, re.I))
-        if re.search(r"\b(?:Sunday|Sun)\b[^\n]*\b\d{1,2}(?:st|nd|rd|th)\b", first[:1500], re.I):
-            return False
-        return bool(re.match(r"Parish of Youghal\b", first, re.I) and re.search(r"(?m)^(?:Weekday Masses|Saturday evening|Sunday morning)\b", first, re.I))
+        return bool(re.search(r"\bYoughal\b", first, re.I) and weighed_as_this_week(pages, target)[0])
     if profile == "stmarysparishcreggan":
         return bool(
             re.search(r"Parish of St Mary['’]s\s+Creggan\b", first[:2000], re.I)

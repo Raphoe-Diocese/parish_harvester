@@ -7,7 +7,8 @@ from harvester.bulletin_freshness import weighed_as_this_week
 from harvester.utils import extract_date_from_string
 
 SUNDAY = date(2026, 12, 20)
-PAD = "\nParish office opening hours and notices for all the parishioners of the parish. " * 8
+PAD = ("\nParish Newsletter\nParish office Tel: 074 9131135\nRecently deceased and anniversaries\nConfessions\n"
+       + "Parish notices for all the parishioners of the parish. " * 8)
 
 
 def ok(text, target=SUNDAY, url=None):
@@ -35,6 +36,14 @@ def test_this_weeks_real_papers(text):
     "Join us on the Third Sunday of Advent and the Fourth Sunday of Advent 2026",
     "20th December 2025\nFourth Sunday of Advent 2026\nSunday 20th December",
     "Parish news 2026 with no date at all",
+    # Four real papers of 13/12/2026, found by the reviewer: Magheracloone, Kilsherdany, Castletowngeoghegan, Kilcloon.
+    "Sunday 13th Michael and Brigid Murray\nSunday 20th Sean McConnon\nPenance Service on Sunday 20th December 2026 at 5.00pm",
+    "Third Sunday of Advent 13 Dec 2026\nConfessions Sunday 20 Dec\nFourth Sunday of Advent: 20 December 2026 (theme: Love)",
+    "Sunday 13 December 2026\n13 December 2026 Third Sunday of Advent\n20 December 2026 Fourth Sunday of Advent\nSaturday 19 December",
+    "13th December2026 \u2013 3rd Sunday of Advent Year B\n20th December 2026 \u2013 4th Sunday of Advent Year B\nSat, 19th Dec 4.30pm",
+    "Nuachtlitir 13 M\u00ed na Nollag 2026\nSunday 20th December 2026",
+    "12/13/2026\nCarols Sunday 20th December 2026",
+    "Mon 14th 10am\nWed 16th 7pm\nSunday 20th December 2026 carols",
 ])
 def test_other_weeks_and_years(text):
     assert not ok(text)
@@ -59,3 +68,18 @@ def test_year_first_file_name_settled_by_folder():
     assert extract_date_from_string(base + "261220.pdf") == SUNDAY
     assert extract_date_from_string(base + "131226.pdf") == date(2026, 12, 13)
     assert extract_date_from_string("https://x.ie/wp-content/uploads/2020/12/news-261220.pdf") == date(2020, 12, 26)
+
+
+def test_a_leaflet_or_poster_is_not_a_newsletter():
+    leaflet = "Fourth Sunday of Advent\nSunday 20 December 2026\n" + "A reading from the prophet. The word of the Lord. " * 12
+    assert not weighed_as_this_week([leaflet], SUNDAY)[0]
+
+
+@pytest.mark.parametrize("target, good, old", [
+    (date(2027, 2, 14), "14th February 2027 First Sunday of Lent\nSunday 14th 11am\nWednesday 17th February",
+     "7th February 2027 6th Sunday in Ordinary Time\n1st Sunday of Lent 14th February 2027: Mary"),
+    (date(2027, 7, 11), "15th Sunday in Ordinary Time 11th July 2027\nTuesday 13th July 10am",
+     "4th July 2027 14th Sunday in Ordinary Time\nNext: Sunday 11th July 2027"),
+])
+def test_ordinary_weeks(target, good, old):
+    assert ok(good, target) and not ok(old, target)
