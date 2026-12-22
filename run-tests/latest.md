@@ -1,10 +1,10 @@
-# Run tests — run 50944674156
+# Run tests — run 50957274817
 
-- Title: Merge pull request #845 from Raphoe-Diocese/claude/christmas-confessi…
-- Event: push · branch main · commit 8b967ffd
-- Started: 2026-12-22T01:26:51Z · updated: 2026-12-22T01:32:04Z
+- Title: DRAFT: a rerun can only make things better; Passage West, Tracton Abbey and Dunboyne fixes
+- Event: pull_request · branch claude/fix-lost-parishes-2212 · commit 5413aec1
+- Started: 2026-12-22T02:48:07Z · updated: 2026-12-22T02:54:00Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50944674156
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50957274817
 
 ## Jobs
 
@@ -13,4 +13,4 @@
 ## Warnings and errors (0)
 
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50944674156) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/50957274817) for details.
