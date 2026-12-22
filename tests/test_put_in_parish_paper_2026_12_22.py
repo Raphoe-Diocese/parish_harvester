@@ -66,3 +66,20 @@ def test_raphoe_christmas_times():
         ("2026-12-26", "Convoy", "18:00"), ("2026-12-26", "Drumkeen", "19:30"),
     }
     assert date.fromisoformat(entry["newsletter_date"]) == date(2026, 12, 20)
+
+
+def test_the_run_report_gets_the_same_paper(tmp_path):
+    """22/12/2026: only the status was changed, and the next tidy-up put Raphoe's broken address back."""
+    import json
+
+    from scripts.put_in_parish_paper import write_report_row
+
+    report = tmp_path / "report.json"
+    old = {"downloaded": [{"parish": "a", "display_name": "An Spid\u00e9al", "url": "https://a.ie/x.pdf"},
+                          {"parish": "raphoe", "display_name": "Raphoe", "url": "https://r.ie/broken", "file_type": "html_render"}]}
+    report.write_text(json.dumps(old, indent=2), encoding="utf-8")
+    write_report_row(report, "raphoe", {"url": "https://r.ie/bulletin.pdf", "bulletin_date": "2026-12-20", "last_pdf_sha256": "f" * 64})
+    raw = report.read_text(encoding="utf-8")
+    first, second = json.loads(raw)["downloaded"]
+    assert first == old["downloaded"][0] and raw.isascii()
+    assert (second["url"], second["bulletin_date"], second["file_type"]) == ("https://r.ie/bulletin.pdf", "2026-12-20", "pdf")
