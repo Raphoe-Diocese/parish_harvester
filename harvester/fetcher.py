@@ -280,7 +280,9 @@ def parse_evidence_file(diocese: str, parishes_dir: Path | None = None) -> list[
             if ll.startswith("# key:"):
                 cur_key_override = line.split(":", 1)[1].strip()
             elif ll.startswith("# page:"):
-                cur_bulletin_page = line.split(":", 1)[1].strip()
+                # The address only. Raphoe's line read "https://parishofraphoe.ie/ (official
+                # Bulletin link)", and the note became part of the address (20/12/2026).
+                cur_bulletin_page = (line.split(":", 1)[1].split() or [""])[0]
             # Check multi-word patterns BEFORE single-letter patterns to avoid
             # substring collisions (e.g. "pattern clonleigh" contains "pattern c")
             elif "pattern greenlough" in ll:
