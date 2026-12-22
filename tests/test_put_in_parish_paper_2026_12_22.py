@@ -83,3 +83,17 @@ def test_the_run_report_gets_the_same_paper(tmp_path):
     first, second = json.loads(raw)["downloaded"]
     assert first == old["downloaded"][0] and raw.isascii()
     assert (second["url"], second["bulletin_date"], second["file_type"]) == ("https://r.ie/bulletin.pdf", "2026-12-20", "pdf")
+
+
+def test_a_parish_missing_from_the_report_stops_it_before_anything_is_written(tmp_path, monkeypatch):
+    import json
+
+    status, report = tmp_path / "status.json", tmp_path / "report.json"
+    status.write_text(json.dumps({"target_date": "2026-12-20", "parishes": {"b": {}}}), encoding="utf-8")
+    report.write_text('{"downloaded": []}', encoding="utf-8")
+    monkeypatch.setattr(tool, "saved_bulletin_issue_date", lambda *a, **k: (date(2026, 12, 20), "front_page"))
+    monkeypatch.setattr(tool, "_pdf_error_page_reason", lambda *a: None)
+    before = status.read_bytes()
+    with pytest.raises(ValueError, match="not among the downloaded"):
+        tool.put_in("raphoe", "b", _pdf(tmp_path / "p.pdf", "x"), "u", "w", tmp_path, status, report)
+    assert status.read_bytes() == before

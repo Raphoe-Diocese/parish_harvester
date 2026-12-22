@@ -104,6 +104,10 @@ def put_in(diocese: str, key: str, paper: Path, url: str, website: str, docs: Pa
     printed, way = saved_bulletin_issue_date(paper, target=target)  # no address given: the paper itself must say so
     if printed != target or way not in {"front_page", "masthead"} or _pdf_error_page_reason(paper):
         raise ValueError(f"{key}: not put in, the front page is dated {printed or 'nowhere'}, not {target}")
+    # Checked before anything is written, so nothing is ever left half changed.
+    if report_path.is_file() and not any(
+            i.get("parish") == key for i in json.loads(report_path.read_text(encoding="utf-8"))["downloaded"]):
+        raise ValueError(f"{key}: not among the downloaded papers in {report_path}")
     book = docs / "mega_pdf" / f"{diocese}_mega_bulletin.pdf"
     index = book.with_suffix(".pages.json")
     layout = json.loads(index.read_text(encoding="utf-8"))
@@ -154,7 +158,7 @@ def put_in(diocese: str, key: str, paper: Path, url: str, website: str, docs: Pa
                last_pdf_week=target.isoformat(), last_pdf_first_seen=target.isoformat())
     raw = status_path.read_text(encoding="utf-8")
     status_path.write_text(
-        json.dumps(status, ensure_ascii=False, **({"separators": (",", ":")} if "\n " not in raw[:200] else {"indent": 2}))
+        json.dumps(status, ensure_ascii=raw.isascii(), **({"separators": (",", ":")} if "\n " not in raw[:200] else {"indent": 2}))
         + ("\n" if raw.endswith("\n") else ""), encoding="utf-8")
     # The run report is the second record: "Reconcile saved parish status quality" rebuilds the status from it,
     # and put Raphoe's old broken address back within six hours of the first use (22/12/2026).
