@@ -10,7 +10,11 @@ concurrency:
 jobs:
   look:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [1, 2, 3, 4, 5, 6]
     steps:
       - uses: actions/checkout@v5
         with:
@@ -21,13 +25,13 @@ jobs:
         with:
           python-version: '3.12'
       - run: |
-          pip install -q playwright
+          pip install -q playwright pillow
           for a in 1 2 3; do python -m playwright install --with-deps chromium && break; sleep 20; done
-      - run: timeout 1500 python trial/look.py
+      - run: timeout 2100 python trial/xmas_look.py ${{ matrix.part }} 6
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: trial-look
+          name: trial-look-${{ matrix.part }}
           path: trial-out
           if-no-files-found: ignore
           retention-days: 7
