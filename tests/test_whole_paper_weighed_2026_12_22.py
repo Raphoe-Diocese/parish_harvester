@@ -141,3 +141,54 @@ def test_rathdrums_wrong_year_is_still_this_weeks_picture():
     html = f'<img src="{base}Newsletter-Sunday-20-December-2027-page-1.jpg"><img src="{base}Newsletter-Sunday-13-December-2026-Page-1.jpg">'
     found = _extract_scored_upload_images(html, base, href_patterns=["newsletter"], target_date=SUNDAY)
     assert max(found)[0] == SUNDAY and "2027" in max(found)[1]
+
+
+# The independent review of 22/12/2026 got last week's papers past the check these ways.
+LAST_WEEK = "\n".join(f"Parish notice number {n} about the hall" for n in range(14))
+CHRISTMAS = "\nThursday 24th December Mass 7pm\nFriday 25th December Mass 11am\nSaturday 26th December Mass 10am"
+
+
+@pytest.mark.parametrize("notice", [
+    "Fourth Sunday of Advent 20th December 2026",
+    "Carol Service: Sunday 20th December 2026",
+    "Readers next weekend:\nFourth Sunday of Advent\n20th December 2026",
+])
+def test_a_masthead_for_last_week_is_never_excused(notice):
+    assert not ok("St Mary's Parish Newsletter\n13th December 2026 Third Sunday of Advent\n" + LAST_WEEK + CHRISTMAS + "\n" + notice)
+    assert not ok("St Mary's Parish Newsletter\n13th December 2026\n" + LAST_WEEK + CHRISTMAS + "\n" + notice)
+
+
+@pytest.mark.parametrize("notice", [
+    "No newsletter on 20th & 27th December 2026",
+    "Parish Office closed: Saturday 19th December 2026 - Sunday 3rd January 2027",
+    "Carol Service: Sunday 20th December 2026",
+])
+def test_a_notice_is_not_a_title_when_the_masthead_is_a_picture(notice):
+    assert not ok(LAST_WEEK + CHRISTMAS + "\n" + notice)
+
+
+@pytest.mark.parametrize("path,fresh", [
+    ("2026/12/Sunday-20th-and-27th-December-2026.pdf", True),
+    ("2025/12/Sunday-20th-and-27th-December.pdf", False),
+    ("2020/12/13th-20th-December.pdf", False),
+])
+def test_a_range_in_the_file_name_needs_this_year(path, fresh):
+    from harvester.bulletin_freshness import check_bulletin_freshness
+
+    assert (check_bulletin_freshness("https://x.ie/wp-content/uploads/" + path, SUNDAY).status == "fresh") is fresh
+
+
+def test_sunday_20_december_2027_can_only_be_a_slip():
+    from harvester.bulletin_freshness import check_bulletin_freshness, file_name_dated_elsewhere
+
+    slip = "https://x.ie/wp-content/uploads/Newsletter-Sunday-20-December-2027-page-1.jpg"
+    assert check_bulletin_freshness(slip, SUNDAY).status == "fresh" and not file_name_dated_elsewhere(slip, SUNDAY)
+    assert check_bulletin_freshness(slip.replace("Sunday-", ""), SUNDAY).status != "fresh"
+
+
+def test_youghal_takes_this_weeks_paper_when_the_monthly_is_up_too():
+    from harvester.publisher_scoped_bulletin import candidate_url
+
+    base = "https://www.youghalcatholicparish.com/_files/ugd/2e9a08_"
+    links = [(base + "4" * 32 + ".pdf", "December 2026 Parish Newsletter"), (base + "5" * 32 + ".pdf", "This week's Parish Newsletter")]
+    assert candidate_url("youghal", links, SUNDAY) == links[1][0]

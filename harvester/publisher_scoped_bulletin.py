@@ -112,6 +112,10 @@ def candidate_url(profile: str, links: list[tuple[str, str]], target: date) -> s
                     and re.fullmatch(r"/file/[0-9a-f]{24}/[a-zA-Z0-9_.-]+\.pdf", parsed.path)
                     and re.fullmatch(rf"Sunday {target.day}(?:st|nd|rd|th)? {month}(?: {target.year})?", label, re.I)):
                 hits.add(url)
+    if profile == "youghal" and len(hits) > 1:
+        # "December 2026 Parish Newsletter" (monthly) and "This week's Parish Newsletter" are both up.
+        weekly = {url for url, text in links if url in hits and "this week" in text.lower()}
+        hits = weekly or hits
     return next(iter(hits)) if len(hits) == 1 else None
 
 
