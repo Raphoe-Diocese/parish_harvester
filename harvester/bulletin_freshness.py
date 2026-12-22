@@ -2325,7 +2325,8 @@ def freshness_verdict_for_ok_result(
     early_next_issue = _first_seen_late_in_prior_week(previous, previous_week, target)
     if saved_pdf is not None:
         scan_date = _publisher_scan_masthead_date(saved_pdf, url)
-        if scan_date is not None and scan_date >= target:
+        # A masthead from last week is just as clear: Gortahork's link kept 13/12 up on 20/12/2026.
+        if scan_date is not None and (scan_date >= target or scan_date <= target - timedelta(days=7)):
             return verdict_for_extracted_date(scan_date, target)
         # A rolling URL or a changed file size must never promote next
         # Sunday's printed edition into the previous harvest.
