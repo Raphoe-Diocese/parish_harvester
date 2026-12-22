@@ -72,10 +72,12 @@ def test_the_20_december_full_run_is_marked():
     assert len(marked) == 1335
 
 
-def test_the_same_file_again_is_never_dropped_for_a_stray_old_date(tmp_path):
+@pytest.mark.parametrize("old_text", [
+    "St Mary Parish Newsletter\nSunday 13th December 2026",
+    "Rathdowney Parish\n5th/6th December 2026\n12th/13th December 2026\n19th/20th December 2026"])
+def test_the_same_file_again_is_never_dropped_for_a_stray_old_date(tmp_path, old_text):
     """Nine good papers (Tullamore, Enniskillen, Athlone ...) carry an old date in their text."""
     import hashlib
-    old_text = "St Mary Parish Newsletter\nSunday 13th December 2026"
     published = tmp_path / "docs/parishes/meath/tullamore.pdf"
     fresh = tmp_path / "raw/tullamore.pdf"
     for path in (published, fresh):

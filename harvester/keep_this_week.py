@@ -316,7 +316,9 @@ def keep_this_weeks_good(
         if str(row.get("last_pdf_week") or "") == week:
             source = _published_pdf(result.key, published_root)
             if source is not None and is_archive_landing_page(source):
-                source = None
+                # Never copied back, but the very same download may still pass below
+                # (Rathdowney's real paper lists three weekends).
+                source, outdated = None, True
             if source is not None and _dated_outside_week(source, target):
                 source, outdated = None, True
 
