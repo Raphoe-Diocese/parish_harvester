@@ -62,9 +62,18 @@ def church_words(church: str) -> list[str]:
     return [w for w in _words(church) if len(w) > 2 and w not in _NOT_A_NAME]
 
 
+_A_CLOCK = re.compile(r"(?<![\d.:])(?:[01]?\d|2[0-4])(?:\s*[.:]\s*[0-5]\d)?\s*(?:[ap]\.?\s?m\b|noon\b)\.?"
+                      r"|(?<![\d.:])(?:[01]?\d|2[0-3])\s*[.:]\s*[0-5]\d(?!\d)|\bmid-?night\b|\bnoon\b", re.I)
+_A_CHURCH = re.compile(  # a church as a newsletter heads its column with it: "St Colman's Church", "Church of the Assumption"
+    r"\b(?:Sts?|SS?|Ss|Saints?)\.?\s+[A-Z][\w’']+[^\n.;,]{0,40}?\b(?:Church|Chapel|Oratory|Cathedral)\b"
+    r"|\bChurch of (?:the |Our |St\.? )?[A-Z][\w’']+(?:\s+[A-Z][\w’']+){0,3}"
+    r"|\b(?:Our Lady|Sacred Heart|Holy \w+|Immaculate \w+|Christ the King|Star of the Sea)[^\n.;,]{0,25}\b(?:Church|Chapel|Oratory)\b")
+
+
 def church_named(church: str, text: str) -> bool:
     """True when the church is printed in this text: its whole name, or every telling word of it, as whole words close together
-    ("St Mary's, Stewartstown" for a printed "St Mary's Church, Stewartstown").  "St Ann" is not in "1st Anniversary"."""
+    ("St Mary's, Stewartstown" for a printed "St Mary's Church, Stewartstown").  "St Ann" is not in "1st Anniversary", and
+    "St Joseph's, Ballinakill" is not in "St Joseph's Looscaun 6pm, St Mary's Ballinakill 8pm"."""
     printed, name = _words(text), "".join(_words(church))
     if not name:
         return False
@@ -88,8 +97,12 @@ def church_named(church: str, text: str) -> bool:
         return a == b or a + "s" == b or b + "s" == a
 
     span = len(_words(church)) + 5
-    first = [i for i, w in enumerate(printed) if same(w, words[0])]
-    return any(all(any(same(w, x) for x in printed[max(0, i - span):i + span + 1]) for w in words) for i in first)
+    for part in _A_CLOCK.split(html.unescape(text or "")):  # words on two sides of a clock time are about two Masses
+        printed = _words(part)
+        first = [i for i, w in enumerate(printed) if same(w, words[0])]
+        if any(all(any(same(w, x) for x in printed[max(0, i - span):i + span + 1]) for w in words) for i in first):
+            return True
+    return False
 
 
 @functools.lru_cache(maxsize=16)
@@ -115,7 +128,11 @@ def _under_heading(church: str, heading: str, text: str, folded_at: int, others=
     if start < 0:
         return False
     between = text[at[start + len(head) - 1] + 1: at[folded_at]]
-    return not any(church_named(o, between) for o in others if o.strip() and not church_named(o, heading) and not church_named(church, o))
+    if any(church_named(o, between) for o in others if o.strip() and not church_named(o, heading) and not church_named(church, o)):
+        return False
+    # another church's heading ends the column too, though none of its Masses was taken
+    mine = set(church_words(f"{church} {heading}"))
+    return not any((theirs := set(church_words(m.group(0)))) and not theirs & mine for m in _A_CHURCH.finditer(between))
 
 
 def _time_in(time: str, window: str) -> bool:

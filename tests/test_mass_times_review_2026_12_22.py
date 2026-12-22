@@ -31,7 +31,7 @@ def test_bare_evening_times_come_after_the_morning_ones_on_christmas_eve():
 @pytest.mark.parametrize("printed, clock, shown", [
     ("7.30", "19:30", "7:30pm"), ("6", "18:00", "6pm"), ("11 00", "11:00", "11am"), ("8 00pm", "20:00", "8pm"), ("17:00", "17:00", "5pm"),
     ("12", "12:00", "12 noon"), ("7.30pm", "19:30", "7.30pm"), ("after 10am Mass", "10:00", "after 10am Mass"), ("6pm-6.45pm", "18:00", "6pm-6.45pm"),
-    ("9", "", "9")])
+    ("9", "", "9"), ("7.30", "18:00", "7.30"), ("11", "10:00", "11"), ("18.30", "18:30", "6:30pm")])  # the printed clock always wins
 def test_a_time_printed_without_am_or_pm_is_written_out(printed, clock, shown):
     assert enrich_site._cur_time({"time": printed, "time_24": clock}) == shown
 
@@ -56,6 +56,14 @@ def test_a_newer_carol_service_does_not_hide_the_mass_an_earlier_newsletter_gave
     assert seen(diocese(new, old)) == ["Carol service, 4pm", "St Mary's: Mass, 6pm", "St Mary's: Mass, 11am"]
 
 
+def test_a_newer_line_we_could_not_split_hides_an_earlier_mass_only_when_it_is_a_mass():
+    old = entry("navan", "Navan", ["St Mary's: Mass, 6pm"], date_uk="13/12/2026")
+    carols = entry("navan", "Navan", ["Carols by candlelight at 4pm"], date_uk="20/12/2026")
+    assert "St Mary's: Mass, 6pm" in seen(diocese(carols, old))
+    vigil = entry("navan", "Navan", ["Vigil Mass at 5pm in St Mary's with the choir"], date_uk="20/12/2026")
+    assert "St Mary's: Mass, 6pm" not in seen(diocese(vigil, old))
+
+
 def test_the_same_mass_under_two_names_is_one_line():
     out = diocese(entry("shankill", "Shankill", ["Mass, 6pm", "Children's Mass, 6pm (procession at 5.15pm)", "Mass, 9pm", "Mass, 9pm"]))
     assert seen(out) == ["Children's Mass, 6pm (procession at 5.15pm)", "Mass, 9pm"]
@@ -71,6 +79,12 @@ def test_the_parish_comes_first_and_its_neighbours_after_it():
     assert out.count('<p class="near">Nearby, from the same newsletter</p>') == 2
     assert '<p class="miss">We found none for this parish.</p><p class="near">' in out  # Christmas Day: only a neighbour's
     assert 'data-z="ballygarvan belgooly"' in out and "ballygarvan" not in out.split('data-k="')[1].split('"')[0]
+
+
+def test_a_neighbours_church_is_never_said_to_be_the_parishs_own():
+    out = diocese(entry("emly", "Emly", ["Cullen: Mass, 6pm", "Cullen: Mass, 8pm"], ["Cullen: Mass, 10am"], guests=["Cullen"]))
+    assert seen(out) == ["Cullen: Mass, 6pm", "Cullen: Mass, 8pm", "Cullen: Mass, 10am"]
+    assert "Cullen" not in out.split("<h3>")[1].split('<h4 class="day">')[0] and "data-c=" not in out
 
 
 def test_the_find_box_falls_back_on_a_neighbours_card():
@@ -143,6 +157,8 @@ def test_every_parish_on_a_shared_newsletter_has_a_church_of_its_own_in_the_tabl
 def test_a_church_is_named_only_by_its_own_whole_words_close_together():
     assert not check.church_named("St Ann", "1st Anniversary of John Doyle")
     assert not check.church_named("St Joseph's, Ballinakill", "St Joseph's Looscaun 6pm, St Patrick's Derrybrien 7pm, St Mary's Ballinakill 8pm")
+    assert not check.church_named("St Joseph's, Ballinakill", "St Joseph's Looscaun 6pm  St Mary's Ballinakill 8pm")
+    assert not check.church_named("St Joseph's, Ballinakill", "St Joseph's 18.30 Ballinakill 20.00")
     assert check.church_named("St Joseph's, Ballinakill", "St Joseph's Church, Ballinakill 7pm")
     assert check.church_named("St Patrick's Fermoy", "ST.PATRICK’S FERMOY")
     assert check.church_named("Broomfield", "before Broomfield's Christmas Day Mass")
@@ -164,6 +180,9 @@ def _errors(between, **more):
 def test_a_heading_speaks_for_a_time_only_when_no_other_church_stands_between():
     assert _errors("") == []
     assert _errors("St Colman's Church. ") and "not in or near" in _errors("St Colman's Church. ")[0]
+    # a church none of whose Masses was taken ends the column just the same
+    assert _errors("St Brigid's Church. ") and _errors("Church of the Assumption. ") and _errors("Our Lady of Lourdes Church. ")
+    assert _errors("Thanks to all who cleaned St Patrick's Church for St Stephen's Day. ") == []
     assert _errors("", church_source="St Patrick's Church. " * 0)  # no heading quoted: refused
     assert _errors("x " * 2000)  # far above it: another part of the newsletter
 
@@ -178,3 +197,9 @@ def test_a_doubtful_time_and_words_for_another_day_are_never_published():
     assert wrong[0] == [] and "another day" in wrong[2][0]
     vigil = season.services_of([["S", "18:30", "", "Vigil Mass", "eye:1", "", "Sunday 27th December: 6.30pm (vigil)"]], [text], text)
     assert len(vigil[0]) == 1  # a Saturday vigil is printed under its Sunday
+
+
+def test_two_churches_with_mass_at_the_one_hour_are_both_kept():
+    birr = json.loads((ROOT / "parishes/christmas_2026/killaloe.json").read_text(encoding="utf-8"))["parishes"]["birr"]["services"]
+    noon = [s["church"] for s in birr if (s["date"], s["time_24"]) == ("2026-12-25", "12:00")]
+    assert len(noon) == 2 and any("Cadamstown" in c for c in noon)

@@ -229,9 +229,9 @@ def near_test(entry: dict):
 
 
 def one_church(rows: list[dict]) -> str:
-    """The church, when every line names the same one: it is then said once, under the parish's name."""
+    """The parish's church, when every line names the same one: it is then said once, under the parish's name."""
     names = {key_words(r.get("place") or "") for r in rows}
-    return rows[0]["place"] if len(rows) > 1 and len(names) == 1 and rows[0].get("place") else ""
+    return rows[0]["place"] if len(rows) > 1 and len(names) == 1 and rows[0].get("place") and not any(r.get("near") for r in rows) else ""
 
 
 def _rows(rows: list[dict], church: str = "", what: str = "Mass") -> str:
@@ -405,6 +405,9 @@ def _source(e: dict) -> str:
     return line
 
 
+_A_MASS = re.compile(r"\b(?:mass|masses|vigil|aifreann|aifrinn)\b", re.I)
+
+
 def _slot(group: list[dict], slot: str) -> tuple[list[dict], list[dict]]:
     """(the Masses of Christmas Eve or Day, the newsletters they came from).
 
@@ -419,7 +422,7 @@ def _slot(group: list[dict], slot: str) -> tuple[list[dict], list[dict]]:
         if new:
             rows += new
             used.append(e)
-        if any(not r["near"] and ("raw" in r or not r["kind"] or r["kind"].lower().endswith("mass")) for r in new):
+        if any(not r["near"] and (_A_MASS.search(r["raw"]) if "raw" in r else not r["kind"] or r["kind"].lower().endswith("mass")) for r in new):
             break
     return sorted(rows, key=lambda r: r["sort"]), used
 
