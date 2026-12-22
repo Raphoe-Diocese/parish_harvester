@@ -2,11 +2,14 @@
 import html
 import importlib.util
 import json
+import re
 import sys
 from datetime import date
 from pathlib import Path
 
 import pytest
+from scripts.mass_times_page import CARE_MORE, CARE_TEXT  # noqa: E402
+from tests.mass_page import seen  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -48,9 +51,9 @@ def test_clear_line_is_shown_with_date_and_link(tmp_path):
     site, status = _site(tmp_path, GOOD)
     es.build_christmas(site, status, TODAY)
     page = (site / "christmas" / "achonry" / "index.html").read_text()
-    assert html.escape(es.ACCURACY_NOTE) in page
-    assert "From the Ballyroan newsletter dated 06/12/2026" in page
-    assert "<strong>6pm</strong> &amp; <strong>9pm</strong>" in page
+    assert CARE_TEXT in page and CARE_MORE in page
+    assert "From the newsletter of 06/12/2026" in page
+    assert [line.rsplit(", ", 1)[1] for line in seen(page)[:2]] == ["6pm", "9pm"]
     broadcast = (site / "christmas" / "achonry" / "broadcast" / "index.html").read_text()
     assert "noindex" in broadcast and "Copy all as plain text" in broadcast
     assert "Christmas Mass times — Achonry — for broadcast and print" in broadcast
@@ -143,8 +146,8 @@ def test_kenmare_christmas_eve_cites_direendarragh_in_every_output(tmp_path):
     link = "/parishes/achonry/kenmare.html?find=" + es.quote(full, safe="") + "#pp-source-3"
     for path in ("index.html", "achonry/index.html", "achonry/broadcast/index.html"):
         page = (site / "christmas" / path).read_text()
-        assert 'December at <strong>6pm</strong>' in page
-        assert html.escape(link) + '">Source text</a>' in page
+        assert "Direendarragh: Next Mass will take place on Thursday 24th December at 6pm" in re.sub(r"<[^>]+>", "", page)
+        assert html.escape(link) in page
     page = (site / "christmas/achonry/broadcast/index.html").read_text()
     assert "Source: " + es.BASE + link in html.unescape(page)
     assert 'id="pp-source-3">Thursday 24th December at 6pm Mass Intentions:' in parish.read_text()

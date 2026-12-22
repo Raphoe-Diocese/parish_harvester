@@ -83,6 +83,14 @@ Overseer rule: when Frank asks for something, add a row the same day. A row leav
 | 19/12 | Feature freeze until three weeks of more or less bang-on bulletins | Agreed. Definition of a "clean Sunday" still to be written for Frank's approval. |
 | 07/12 | Outreach emails to parishes from 04/01/2027 | Fable advises 11/01 at the earliest; "clean Sunday" to be defined (suspected wrong 5 or fewer, no open reader reports). |
 | 07/12 | Church-year pages, community events page per diocese, ads (stats first) | In GAMEPLAN sections below. |
+| 21/12 | Every parish page links to the parish's own newsletter or website; say plainly before anyone taps when we haven't got it ("wasting a reader's time") | To do, next after Christmas. Found 22/12: 242 parish pages have no outside link, about 508 current pages lack the address the newsletter came from though `parish_status.json` holds it. |
+| 21/12 | A button on Irish-language newsletters that opens an English translation in a new tab; the Irish itself stays untouched | To do. |
+| 22/12 | Christmas Masses: "get that nailed"; put website fixes live when they pass every check, then tell Frank | In review on claude/christmas-masses, 22/12: all 507 current newsletters read in full, single readings read a second time, every picture inside a newsletter read, differences settled on the paper itself. 608 parishes with times (338 before), 101 of them printed in a neighbour's newsletter. |
+| 22/12 | Late harvest Monday to Wednesday afternoon again, and "usually posts on a Monday/Tuesday" on the parish page | To do. The days are in `arrival_log.json`. Switching the harvest on needs Frank's yes. |
+| 22/12 | Page text as near 100% as can be: take typed text from the PDF, use a paid or free reader only for the pictures | To do. Typed PDFs often carry their timetable as a picture (Beaumont, Navan, Swords, Tullamore and others). |
+| 22/12 | Make the whole site beautiful, phone first | To do: Frank sees pictures before anything changes. |
+| 22/12 | Reader feedback: what came in, and who sees it | Answered 22/12. Seven real reports since 14/12, none about the site itself. To do: (1) find the newsletters readers say exist: Urlingford, Hacketstown, Ardrahan, Blackpool/The Glen/Ballyvolane, and Cross (Kilballyowen); (2) a nudge when a report arrives, because nobody is told now; (3) Blackpool's page gives two different dates for its latest newsletter. |
+| 22/12 | Wrong or empty papers found while reading them all | To do, straight after Christmas times: Dromore (Clogher) shows a poster for June; Edgeworthstown shows the Rathowen & Streete newsletter and Rathowen a "thought for the week"; Adamstown, Rathmolyon, Greystones, Kilquade, City Quay, St Gerard's, Wexford, Roscrea, Christ the King, Newcastle & Fourmilewater and Touraneena show a page that is not a newsletter. |
 
 ## Handover 07/12/2026 — a colleague runs this from today
 

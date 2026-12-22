@@ -7,6 +7,7 @@ import re
 import shutil
 
 from scripts import christmas_publisher_schedules as cps, enrich_site as es, listing_completeness as audit
+from tests.mass_page import seen, written
 
 ROOT = Path(__file__).parents[1]
 NOW = date(2026, 12, 19)
@@ -45,13 +46,13 @@ def test_added_times_render_once_in_reader_draft_and_copy(tmp_path):
     status = _site(tmp_path)
     es.build_christmas(tmp_path, {"parishes": status}, NOW)
     base = tmp_path / "christmas" / "armagh"
-    reader = html.unescape(re.sub(r"<[^>]+>", "", (base / "index.html").read_text()))
+    reader = seen((base / "index.html").read_text())
     draft = (base / "broadcast/index.html").read_text()
     shared = html.unescape(re.search(r'<textarea[^>]*id="pp-plain"[^>]*>(.*?)</textarea>', draft, re.S)[1])
     visible = html.unescape(re.sub(r"<[^>]+>", "", draft.split("<textarea", 1)[0]))
     for review in REVIEWS.values():
         for row in review["services"]:
-            line = _line(row)
+            line = written(_line(row))
             assert line in reader, line
             assert visible.count(line) == 1, line
             assert shared.count(line) == 1, line

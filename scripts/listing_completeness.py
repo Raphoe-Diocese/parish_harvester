@@ -109,23 +109,42 @@ def parish_keys(raw: str, folder: str) -> frozenset[str]:
     return frozenset(result)
 
 
+def card_rows(raw: str):
+    """(day heading, line, card, parish names, proof) for each service on the readers' cards (scripts/mass_times_page.card).
+
+    The line is put back together as "Church: Mass, 6pm (note)" from what the reader sees: the time on the left, the church
+    beside it, or once under the parish's name when every Mass is in the same church."""
+    for tag, card in re.findall(r'<article class="px"([^>]*)>(.*?)</article>', raw, re.S):
+        title = re.search(r"<h3>(.*?)</h3>", card, re.S)
+        only = re.search(r'data-c="([^"]*)"', tag)
+        for heading, rows in re.findall(r'<h4 class="day">(.*?)</h4><ul class="rows">(.*?)</ul>', card, re.S):
+            for li in re.findall(r"<li\b[^>]*>(.*?)</li>", rows, re.S):
+                time = re.search(r'<span class="t[^"]*">(.*?)</span>', li, re.S)
+                where = re.search(r'<span class="w( k)?">(.*?)(?:<small>(.*?)</small>)?</span></li>', li + "</li>", re.S)
+                if not time or not where:
+                    yield plain(heading), li, card, title[1] if title else "", li
+                    continue
+                kind, _, note = (where[3] or "").partition('<span class="n">')
+                church = "" if where[1] else where[2]
+                if where[1]:
+                    kind, church = where[2], only[1] if only else ""
+                line = (f"{church}: " if church else "") + f"{kind or 'Mass'}, {time[1]}"
+                yield plain(heading), line + (f" ({plain(note).strip(' ,')})" if note else ""), card, title[1] if title else "", li
+
+
 def formatted_rows(raw: str, folder: str, kind: str, mode: str) -> list[Row]:
     """Read listing units, never match times in boilerplate, links or another row."""
     out = []
-    def add(day, text, source, name="", proof=None):
+    def add(day, text, source, *names, proof=None):
         if day:
             out.append(Row(kind, day, plain(text), parish_keys(source, folder),
-                           frozenset({" ".join(sorted(words(name)))}) if name else frozenset(),
+                           frozenset(" ".join(sorted(words(name))) for name in names if name),
                            source_urls(source if proof is None else proof)))
     if kind == "mass" and mode == "reader":
-        for row in re.findall(r"<tr\b[^>]*>(.*?)</tr>", raw, re.S | re.I):
-            cells = re.findall(r"<td\b([^>]*)>(.*?)</td>", row, re.S | re.I)
-            if len(cells) != 3:
-                continue
-            name = plain(cells[0][1].partition("</a>")[0])
-            for day, (_, body) in zip(("eve", "day"), cells[1:]):
-                for line in re.split(r"<br\s*/?>", body):
-                    add(day, line, cells[0][1] + line, name, proof=line)
+        for heading, line, card, title, proof in card_rows(raw):
+            day = "eve" if heading.startswith("Christmas Eve") else "day" if heading.startswith("Christmas Day") else None
+            names = [plain(name) for name in re.findall(r"<a\b[^>]*>(.*?)</a>", title, re.S)] or [plain(title)]
+            add(day, line, card, *names, proof=proof)  # neighbours that print one timetable share a card
     elif kind == "mass":
         for block in re.findall(r'<div class="bp">(.*?)</div>', raw, re.S):
             heading = re.search(r"<h2>(.*?)</h2>", block, re.S)

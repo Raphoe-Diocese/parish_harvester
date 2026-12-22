@@ -46,6 +46,23 @@ def fold(text: str) -> str:
     return re.sub(r"[^a-z0-9]+", "", text.lower())
 
 
+_NOT_A_NAME = {"church", "chapel", "parish", "the", "and", "saint", "saints", "sts", "our", "oratory", "cathedral"}
+
+
+def church_words(church: str) -> list[str]:
+    """The words of a church's name that tell it from another: "St Mary's Church, Stewartstown" -> marys, stewartstown."""
+    text = unicodedata.normalize("NFKD", html.unescape(church or "").replace("’", "'").replace("'", ""))
+    words = re.findall(r"[a-z0-9]+", "".join(c for c in text if not unicodedata.combining(c)).lower())
+    return [w for w in words if len(w) > 2 and w not in _NOT_A_NAME]
+
+
+def church_named(church: str, folded: str) -> bool:
+    """True when the church is printed in this folded text: its whole name, or every telling word of it
+    ("St Mary's, Stewartstown" for a printed "St Mary's Church, Stewartstown")."""
+    words = church_words(church)
+    return fold(church) in folded or bool(words) and all(w in folded for w in words)
+
+
 def _time_in(time: str, window: str) -> bool:
     """`window` is raw text (lowercased, whitespace collapsed)."""
     t = time.lower().strip()
@@ -144,7 +161,7 @@ def _check_pdf_item(svc: dict, where: str, pdf, errs: list[str], warns: list[str
         return
     if not _time_in(svc["time"], q.lower()) and re.sub(r"\D", "", svc["time"]) not in re.sub(r"\D", "", q):
         errs.append(f"{where}: time {svc['time']!r} not in pdf_quote")
-    if svc["church"].strip() and fold(svc["church"]) not in fold(q):
+    if svc["church"].strip() and not church_named(svc["church"], fold(q)):
         errs.append(f"{where}: church {svc['church']!r} not in pdf_quote")
     try:
         ptxt = fold(doc[pg - 1].get_text())
@@ -152,7 +169,7 @@ def _check_pdf_item(svc: dict, where: str, pdf, errs: list[str], warns: list[str
         ptxt = ""
     if len(ptxt) < 40:
         warns.append(f"{where}: PDF page {pg} has no text layer (image-only); pdf_quote not machine-checked")
-    elif fold(q) not in ptxt:
+    elif not all(fold(part) in ptxt for part in q.split("…")):
         warns.append(f"{where}: pdf_quote not found in PDF page {pg} text (soft check)")
 
 
@@ -177,7 +194,7 @@ def _check_service(svc, where: str, conf: bool, text: str, errs: list[str], seen
         errs.append(f"{where}: day {svc['day']!r} does not match date {svc['date']}")
     if not re.fullmatch(r"(?:[01]\d|2[0-3]):[0-5]\d", svc["time_24"]):
         errs.append(f"{where}: bad time_24 {svc['time_24']!r}")
-    if not re.search(r"\d|noon|midnight", svc["time"], re.I):
+    if not re.search(r"\d|noon|midday|midnight", svc["time"], re.I):
         errs.append(f"{where}: time {svc['time']!r} has no digits")
     if svc["kind"] not in (CONF_KINDS if conf else KINDS):
         errs.append(f"{where}: bad kind {svc['kind']!r}")
@@ -227,7 +244,10 @@ def _check_service(svc, where: str, conf: bool, text: str, errs: list[str], seen
         digits = re.sub(r"\D", "", svc["time"])
         if not (fold(svc["time"]) in near or (digits and digits in re.sub(r"[^0-9]", "", near))):
             errs.append(f"{where}: time {svc['time']!r} not in or near the source quote")
-    if svc["church"].strip() and fold(svc["church"]) not in ftext[max(0, at - WINDOW): at + len(fsrc) + WINDOW]:
+    # A heading further up the column may name the church; then that printed line is quoted as well.
+    heading = svc.get("church_source") or ""
+    by_heading = isinstance(heading, str) and bool(fold(heading)) and fold(heading) in ftext and church_named(svc["church"], fold(heading))
+    if svc["church"].strip() and not by_heading and not church_named(svc["church"], ftext[max(0, at - WINDOW): at + len(fsrc) + WINDOW]):
         errs.append(f"{where}: church {svc['church']!r} not in or near the source quote")
 
 

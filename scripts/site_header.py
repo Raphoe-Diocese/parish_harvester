@@ -307,6 +307,15 @@ PARISH_SEARCH_ALIASES = {
 }
 
 
+def _town(page: str) -> str:
+    """The town of a parish whose name does not say it ("St Eunans Cathedral" -> "Letterkenny"), so the find box knows it."""
+    m = re.fullmatch(r"/parishes/([^/]+)/([^/]+)\.html", page.split("#", 1)[0])
+    if not m:
+        return ""
+    towns = json.loads((REPO / "parishes" / "parish_towns.json").read_text(encoding="utf-8"))["dioceses"]
+    return (towns.get(m[1]) or {}).get(m[2], "")
+
+
 def write_find_list(site: Path) -> int:
     from build_upload_parish_list import build  # type: ignore
 
@@ -325,7 +334,7 @@ def write_find_list(site: Path) -> int:
     align_group_results(rows, statuses)
     statuses["/dioceses/raphoe/#pp-gweedore"] = "missing"
     for row in rows:
-        row.append(PARISH_SEARCH_ALIASES.get(row[2], ""))
+        row.append(" ".join(x for x in (PARISH_SEARCH_ALIASES.get(row[2], ""), _town(row[2])) if x))
         row.append(statuses.get(row[2], "unknown"))
     out = site / "assets" / "parish-find.json"
     out.parent.mkdir(parents=True, exist_ok=True)

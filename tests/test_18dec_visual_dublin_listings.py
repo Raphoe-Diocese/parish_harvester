@@ -9,6 +9,7 @@ import re
 from scripts import enrich_site as es, listing_completeness as audit
 from scripts import christmas_publisher_schedules as schedules
 from scripts.christmas_publisher_schedules import archive_path, publisher_schedules
+from tests.mass_page import on_other_day  # noqa: E402
 
 TODAY = date(2026, 12, 18)
 ISSUE = "2026-12-13"
@@ -62,7 +63,7 @@ def test_visual_schedules_and_confessions_preserve_exact_issue_page(tmp_path, mo
                 assert len(matched) == len(expected[key][day])
                 assert {clock for row in matched for _, clock in audit.clocks(row.text)} == expected[key][day]
     confession = "Sat 19 Dec: Holy Cross Parish: Confessions at noon and 5pm."
-    assert _text(reader).count(confession) == 1
+    assert on_other_day(reader, confession) and _text(reader).count("Confessions at noon and 5pm") == 1
     assert _text(draft).count(confession) == 2  # Visible draft and clipboard.
     assert "Holy Cross Parish: Confessions" not in _text(draft).replace(confession, "")
 

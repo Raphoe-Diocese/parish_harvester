@@ -42,8 +42,11 @@ def test_baldoyle_reads_both_churches_and_excludes_st_stephens_day():
         ("day", "10:00", ("paul", "peter")),
         ("day", "11:30", ("laurence", "toole")),
     }
-    reader = ('<tr><td><a href="/parishes/dublin/baldoyle.html">Baldoyle</a></td>'
-              '<td>St Laurence O’Toole: 7pm</td><td>SS Peter &amp; Paul: 10am</td></tr>')
+    reader = ('<article class="px"><h3><a href="/parishes/dublin/baldoyle.html">Baldoyle</a></h3>'
+              '<h4 class="day">Christmas Eve <span>Thursday</span></h4><ul class="rows"><li><span class="t"><a href="#1">7pm</a></span> '
+              '<span class="w">St Laurence O’Toole</span></li></ul>'
+              '<h4 class="day">Christmas Day <span>Friday</span></h4><ul class="rows"><li><span class="t"><a href="#2">10am</a></span> '
+              '<span class="w">SS Peter &amp; Paul</span></li></ul></article>')
     draft = ('<div class="bp"><h2>Baldoyle</h2><p><strong>Christmas Eve:</strong> St Laurence O’Toole: 7pm</p>'
              '<p><strong>Christmas Day:</strong> SS Peter &amp; Paul: 10am</p></div>')
     text = "Baldoyle\nChristmas Eve: St Laurence O’Toole 7pm\nChristmas Day: SS Peter & Paul 10am"

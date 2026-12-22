@@ -1,0 +1,456 @@
+"""The Christmas Mass times pages as a reader sees them: one line per Mass, the time first, then the church.
+
+enrich_site.christmas_entries gathers and checks the times. This file only lays them out. Until 22/12/2026
+the pages printed every checker's note after every Mass ("no Christmas times found in the 06/12 newsletter",
+"time_24 is the Mass time"), listed some parishes twice, and ran to 180,000 pixels on a phone.
+"""
+from __future__ import annotations
+
+import html
+import json
+import re
+import unicodedata
+from datetime import date
+from functools import lru_cache
+from pathlib import Path
+
+_PARISHES = Path(__file__).resolve().parent.parent / "parishes"
+
+CSS_LINK = '<link rel="stylesheet" href="/assets/pp.css?v=1" />'
+SCRIPT = '<script defer src="/assets/mass-times.js?v=1"></script>'
+
+# ── Notes: only what a churchgoer can use ───────────────────────────────
+_CHECKERS_WORDS = re.compile(
+    r"\b(?:print(?:ed|s)?|ocr|pdfs?|time_24|layout|columns?|sections?|shared|schedules?|newsletters?|bulletins?|notices?"
+    r"|headings?|conflicts?|labels?|labelled|spelling|partnership|pastoral area|family of parishes|cluster|read from"
+    r"|verified|filed|already past|not specified|exact start|as usual in|venues?|church(?:es)? (?:not|names?|per)|this line"
+    r"|joint|vicariate|neighbouring|sessions?|per|see|parish of|same|listed|given|gives|source|text|omits?|drops?"
+    r"|intentions?|confirm(?:ed)?|unsure|as printed|found|further times|may have)\b|[|\"“”]",
+    re.I,
+)
+_SAYS_NOTHING = re.compile(
+    r"^(?:the|a|an|of|for|and|&|in|at|to|with|advent|christmas|parish|communal|sacrament|brief|holy|eve|day|morning|evening|night"
+    r"|mass(?:es)?|vigil|penitential|penance|reconciliation|confessions?|celebrations?|services?|times?|liturg(?:y|ies)|noon"
+    r"|preparation|l[áa]|o[íi]che|nollag|[\s,'’.\-–/()])+$",
+    re.I,
+)
+
+
+def reader_note(note: str) -> str:
+    """The parts of a checker's note that help a reader; '' when none do."""
+    keep = []
+    for part in re.split(r"\s*;\s*", (note or "").strip()):
+        part = part.strip(" .,")
+        if not part or len(part) > 60 or _CHECKERS_WORDS.search(part) or _SAYS_NOTHING.match(part):
+            continue
+        keep.append(part)
+    return ", ".join(keep)
+
+
+# ── Times ───────────────────────────────────────────────────────────────
+_CLOCK = re.compile(
+    r"(?<![\d.:])(?:(?P<mid>(?:12(?:[.:]00)?\s*)?mid-?night|(?:12(?:[.:]00)?\s*)a\.?\s?m\b\.?)"
+    r"|(?P<noon>(?:12(?:[.:]00)?\s*)?(?:noon|mid-?day)|12(?:[.:]00)?\s*p\.?\s?m\b\.?)"
+    r"|(?P<h>1[0-2]|0?[1-9])(?:\s?[.:]\s?(?P<m>[0-5]\d))?\s*(?P<ap>[ap])\.?\s?m\b\.?"
+    r"|(?P<h2>1[0-2]|0?[1-9])[.:](?P<m2>[0-5]\d)(?![\d.:]))",
+    re.I,
+)
+
+
+def nice_time(text: str) -> str:
+    """'6.00 p.m.' -> '6pm', '12.00 noon' -> '12 noon', '9:30-10am' -> '9:30–10am'. Words around a clock stay."""
+
+    def one(m: re.Match) -> str:
+        if m["mid"]:
+            return "Midnight"
+        if m["noon"]:
+            return "12 noon"
+        hour, minute, ap = m["h"] or m["h2"], m["m"] or m["m2"], (m["ap"] or "").lower()
+        return f"{int(hour)}{':' + minute if minute and minute != '00' else ''}{ap + 'm' if ap else '' if minute != '00' else ':00'}"
+
+    out = _CLOCK.sub(one, " ".join((text or "").split()))
+    out = re.sub(r"(?<=\d|m)\s*[-–—]\s*(?=\d)", "–", out)
+    out = re.sub(r"\b(\d{1,2}):00–(?=\d)", r"\1–", out)  # "2.00 - 3.00 p.m." reads "2–3pm"
+    return out[:1].upper() + out[1:] if out else out
+
+
+def _minutes(text: str) -> int:
+    """For putting the Masses of a day in order. A midnight Mass on Christmas Eve is the last of the day."""
+    m = _CLOCK.search(text or "")
+    if not m:
+        return 24 * 60 + 30
+    if m["mid"]:
+        return 24 * 60
+    if m["noon"]:
+        return 12 * 60
+    hour, ap = int(m["h"] or m["h2"]), (m["ap"] or "").lower()
+    if ap:
+        hour = hour % 12 + (12 if ap == "p" else 0)
+    return hour * 60 + int(m["m"] or m["m2"] or 0)
+
+
+# ── One printed line -> its time, church and kind ───────────────────────
+_ISSUE = re.compile(r"\s*\(from the \d{2}/\d{2}/\d{4} newsletter\)\s*$")
+_KIND = (r"(?:Mass|Vigil Mass|Midnight Mass|Family Mass|Children['’]s Mass|Carol service|Service|Confessions?"
+         r"|Penitential service|Christmas Mass|Morning Mass|Evening Mass|Night Mass|Dawn Mass|Latin Mass|Polish Mass"
+         r"|Irish Mass|[A-Z][\w'’ -]{0,40}? Mass|Vigil|First Mass of Christmas)")
+_CHECKED = re.compile(rf"^(?:(?P<place>.*?):\s+)?(?P<kind>{_KIND}),\s+(?P<rest>.+)$", re.S)
+_ONLY_CLOCKS = re.compile(rf"^(?:\s*(?:{_CLOCK.pattern.replace('?P<', '?P<_')})\s*(?:,|&|and|\+|/|;)?\s*)+$", re.I)
+# "Christmas Vigil Mass", "Morning Mass": the day and the time beside it already say so.
+_PLAIN_KINDS = re.compile(r"(?:christmas |the |first )*(?:vigil|morning|evening|night|day|dawn)? ?(?:mass)?|confessions?", re.I)
+
+
+# "Vigil Mass. 7.00 p.m.", "10:00am Mass", "St Mary's Church 6pm & 9pm": plain enough to read without a comma.
+_ONE_CLOCK = _CLOCK.pattern.replace("?P<", "?P<c_")
+_KIND_CLOCK = re.compile(rf"^(?P<kind>{_KIND})[\s.,:;–-]*(?:at\s+)?(?P<when>{_ONE_CLOCK})[\s.]*$")
+_CLOCK_KIND = re.compile(rf"^(?P<when>{_ONE_CLOCK})[\s.,:;–-]*(?P<kind>{_KIND})[\s.]*$")
+_PLACE_CLOCKS = (
+    re.compile(r"^(?P<place>[A-Z][^:]{2,60}):\s*(?:at\s+)?(?P<rest>.+)$"),
+    re.compile(r"^(?P<place>(?:[A-Z][\w'’.&/ -]{1,50}\s)?(?:Church|Cathedral|Chapel|Oratory|Abbey|Friary|Priory))[\s.,;–-]+(?:at\s+)?(?P<rest>.+)$"),
+)
+
+
+_PLACE_IN_TIME = re.compile(r"^(?P<place>[^\d]{3,60}?)(?:,| at)\s+(?P<when>\d.*)$")
+
+
+def split_line(line: str) -> list[dict]:
+    """[{t, sort, place, kind, note}] for a checked line; [{raw}] when the words can only be shown as printed."""
+    text = _ISSUE.sub("", " ".join((line or "").split()))
+    if m := _CHECKED.match(text):
+        when, _, note = m["rest"].partition(" (")
+        if note:
+            note = note[:-1] if note.endswith(")") else note
+        when, place = when.strip(" .,;"), (m["place"] or "").strip(" .,;")
+        if not place and (inside := _PLACE_IN_TIME.match(when)):  # "Confessions, Sacred Heart Church, Roscommon, 2.00 - 3.00 p.m."
+            place, when = inside["place"].strip(" .,;"), inside["when"]
+        kind = "" if _PLAIN_KINDS.fullmatch(m["kind"]) or (m["kind"].lower() == "midnight mass" and _minutes(when) == 24 * 60) else m["kind"]
+        note = reader_note(note)
+        if note.lower() == kind.lower():
+            note = ""
+        return [{"t": nice_time(when), "sort": _minutes(when), "place": place, "kind": kind, "note": note}]
+    raw = re.sub(r"^[\s*•·\-–—:;,.]+", "", text).strip(" ,;")
+    while raw.count(")") > raw.count("(") and raw.endswith(")"):
+        raw = raw[:-1].rstrip()
+    if raw.startswith("(") and raw.count("(") > raw.count(")"):
+        raw = raw[1:].lstrip()
+    if m := _KIND_CLOCK.match(raw) or _CLOCK_KIND.match(raw):
+        return split_line(f'{m["kind"]}, {m["when"]}')
+    for place, times in [("", raw), *((m["place"], m["rest"]) for p in _PLACE_CLOCKS if (m := p.match(raw)))]:
+        if _ONLY_CLOCKS.match(times):
+            return [{"t": nice_time(c.group(0)), "sort": _minutes(c.group(0)), "place": place, "kind": "", "note": ""} for c in _CLOCK.finditer(times)]
+    return [{"raw": raw, "sort": _minutes(raw)}] if raw else []
+
+
+def clean_line(line: str) -> str:
+    """The same line without the checkers' notes, for the printable page and the copied text."""
+    out = []
+    for row in split_line(line):
+        if "raw" in row:
+            out.append(row["raw"])
+            continue
+        what = row["kind"] or "Mass"
+        out.append((f'{row["place"]}: ' if row["place"] else "") + f'{what}, {row["t"]}' + (f' ({row["note"]})' if row["note"] else ""))
+    return "; ".join(out)
+
+
+def _row(row: dict, what: str = "Mass") -> str:
+    """One Mass: the time (it opens the newsletter at that printed line), then the church, or what it is when no church is named."""
+    url = row.get("url") or ""
+
+    def linked(text: str) -> str:
+        return f'<a href="{html.escape(url)}">{text}</a>' if url else text
+
+    if "raw" in row:
+        safe = _CLOCK.sub(lambda m: f"<b>{linked(m.group(0))}</b>", html.escape(row["raw"], quote=False))
+        return f'<li class="plain">{safe}</li>'
+    where = row["place"] or row["kind"] or what
+    kind = html.escape(row["kind"]) if row["place"] else ""
+    small = kind + (f'<span class="n">{", " if kind else ""}{html.escape(row["note"])}</span>' if row["note"] else "")
+    cls = "t long" if len(row["t"]) > 9 else "t"
+    return (f'<li><span class="{cls}">{linked(html.escape(row["t"]))}</span> <span class="{"w" if row["place"] else "w k"}">{html.escape(where)}'
+            + (f"<small>{small}</small>" if small else "") + "</span></li>")
+
+
+def _day_rows(lines: list[str], urls: list[str] | None = None) -> list[dict]:
+    """The Masses of a day in order of time. One printed twice is shown once."""
+    rows: list[dict] = []
+    for n, line in enumerate(lines):
+        for row in split_line(line):
+            if row not in [{k: v for k, v in r.items() if k != "url"} for r in rows]:
+                rows.append({**row, "url": urls[n] if urls and n < len(urls) else ""})
+    return sorted(rows, key=lambda r: r["sort"])
+
+
+def one_church(lines: list[str]) -> str:
+    """The church, when every line names the same one: it is then said once, under the parish's name."""
+    rows = _day_rows(lines)
+    names = {key_words(r.get("place") or "") for r in rows}
+    return rows[0]["place"] if len(rows) > 1 and len(names) == 1 and rows[0].get("place") else ""
+
+
+def _rows(lines: list[str], urls: list[str] | None = None, church: str = "", what: str = "Mass") -> str:
+    rows = _day_rows(lines, urls)
+    if church:
+        rows = [{**r, "place": ""} if "raw" not in r else r for r in rows]
+    return f'<ul class="rows">{"".join(_row(r, what) for r in rows)}</ul>' if rows else ""
+
+
+# ── Other days: "St Stephen's Day: ...", "Sun 27 Dec: ...", "Confessions, Wed 23 Dec: ..." ──
+_MONTH = {"dec": 12, "jan": 1}
+_DATED = re.compile(r"^(?P<conf>Confessions?,\s+)?(?:(?P<st>St\.? Stephen['’]s Day)|\w{3,9}\s+(?P<d>\d{1,2})\s+(?P<m>Dec|Jan)\w*):\s+(?P<rest>.+)$", re.S)
+_DAY_NAMES = {(12, 24): "Christmas Eve", (12, 25): "Christmas Day", (12, 26): "St Stephen's Day", (12, 27): "Holy Family Sunday",
+              (12, 31): "New Year's Eve", (1, 1): "New Year's Day", (1, 5): "Epiphany vigil", (1, 6): "Epiphany"}
+
+
+def other_days(entry: dict, year: int) -> tuple[list[tuple[date, bool, str, str]], list[tuple[str, str]]]:
+    """((day, is confession, line, link) for dated checked lines, (notice, link) for those that carry no such date)."""
+    dated, loose = [], []
+    urls = entry.get("item_urls") or []
+    for n, (kind, text) in enumerate(entry.get("items") or []):
+        url = urls[n] if n < len(urls) else ""
+        m = _DATED.match(" ".join(text.split()))
+        if not m:
+            loose.append((text, url))
+            continue
+        month, day = (12, 26) if m["st"] else (_MONTH[m["m"].lower()], int(m["d"]))
+        try:
+            when = date(year + (month == 1), month, day)
+        except ValueError:
+            loose.append((text, url))
+            continue
+        conf = kind == "cconf" or bool(re.search(r"confession|reconciliation|penitential", m["rest"], re.I))
+        dated.append((when, conf, m["rest"], url))
+    return dated, loose
+
+
+def day_heading(d: date) -> str:
+    name = _DAY_NAMES.get((d.month, d.day))
+    full = f"{d:%A} {d.day} {d:%B}"
+    return f"{html.escape(name)} <span>{full}</span>" if name else full
+
+
+def _days(dated: list[tuple[date, bool, str, str]]) -> str:
+    out = []
+    for d in sorted({x[0] for x in dated}):
+        for conf in (False, True):
+            here = [(line, url) for day, c, line, url in dated if day == d and c == conf]
+            if here:
+                rows = _rows([line for line, _ in here], [url for _, url in here], what="Confessions" if conf else "Mass")
+                out.append(f'<h4 class="day">{"Confessions, " if conf else ""}{day_heading(d)}</h4>{rows}')
+    return "".join(out)
+
+
+# ── One parish ──────────────────────────────────────────────────────────
+def key_words(text: str) -> str:
+    flat = "".join(c for c in unicodedata.normalize("NFKD", text) if not unicodedata.combining(c)).lower()
+    return " ".join(re.sub(r"[^a-z0-9]+", " ", flat.replace("'", "").replace("’", "")).split())
+
+
+def _iso(uk: str) -> str:
+    m = re.fullmatch(r"(\d{2})/(\d{2})/(\d{4})", uk or "")
+    return f"{m[3]}-{m[2]}-{m[1]}" if m else "9999"  # an official timetable without a date comes first
+
+
+def parishes(entries: list[dict]) -> list[list[dict]]:
+    """Entries of the same parish together, newest newsletter first, parishes A to Z."""
+    groups: dict[tuple[str, str], list[dict]] = {}
+    for e in entries:
+        groups.setdefault((e.get("folder") or "", e["key"]), []).append(e)
+    out = [sorted(g, key=lambda e: _iso(e.get("date_uk") or ""), reverse=True) for g in groups.values()]
+    return _joined(sorted(out, key=lambda g: key_words(g[0]["name"])))
+
+
+def _joined(groups: list[list[dict]]) -> list[list[dict]]:
+    """Neighbouring parishes that print one timetable between them stand on one card, under all their names."""
+    out: list[list[dict]] = []
+    at: dict[tuple, int] = {}
+    for g in groups:
+        first = g[0]
+        lines = [_ISSUE.sub("", line) for day in ("eve", "day") for line in first["times"][day]]
+        same = (first.get("folder"), first.get("date_uk"), *sorted(lines))
+        if len(lines) < 3 or same not in at:
+            at.setdefault(same, len(out))
+            out.append(g)
+            continue
+        host = out[at[same]]
+        host[0] = {**host[0], "with": [*host[0].get("with", []), first]}
+    return out
+
+
+def names(group: list[dict]) -> list[str]:
+    return [group[0]["name"], *(e["name"] for e in group[0].get("with", []))]
+
+
+def how_many(groups: list[list[dict]]) -> int:
+    return sum(len(names(g)) for g in groups)
+
+
+@lru_cache(maxsize=1)
+def _towns() -> tuple[dict, dict]:
+    """(towns to show, by diocese folder and parish; towns from parish office addresses, for the search only)."""
+    try:
+        shown = json.loads((_PARISHES / "parish_towns.json").read_text(encoding="utf-8")).get("dioceses") or {}
+    except (OSError, ValueError):
+        shown = {}
+    found: dict[tuple[str, str], str] = {}
+    try:
+        offices = json.loads((_PARISHES / "parish_office_contacts.json").read_text(encoding="utf-8")).get("dioceses") or {}
+    except (OSError, ValueError):
+        offices = {}
+    for folder, rows in offices.items():
+        for key, row in rows.items():
+            words: list[str] = []
+            for contact in row.get("contacts") or []:
+                parts = [p.strip(" .") for p in re.split(r"[,|]", contact.get("label") or "")]
+                for i, part in enumerate(parts):
+                    if i and re.match(r"(?:Co\.?|County)\s", part):
+                        words.append(parts[i - 1])
+                    elif m := re.match(r"(.+?)\s+(?:Co\.?|County)\s+[A-Z]", part):
+                        words.append(m[1])
+            if words:
+                found[folder, key] = " ".join(dict.fromkeys(words))
+    return shown, found
+
+
+def town(folder: str, key: str) -> str:
+    return (_towns()[0].get(folder) or {}).get(key) or ""
+
+
+def has_masses(group: list[dict]) -> bool:
+    return any(e["times"]["eve"] or e["times"]["day"] for e in group)
+
+
+def _source(e: dict) -> str:
+    urls = [u for day in ("eve", "day") for u in e.get("time_urls", {}).get(day, []) if u] or [u for u in e.get("item_urls") or [] if u]
+    url = e.get("publisher_schedule") or (urls[0] if urls else e.get("href") or "")
+    link = f'<a href="{html.escape(url)}">'
+    if e.get("source_label"):  # the parish's or the diocese's own timetable rather than a newsletter
+        line = f'From the {link}{html.escape(e["source_label"])}</a>'
+    elif e.get("printed_in"):  # this parish has no newsletter here: its Masses are in the neighbour's
+        neighbour = re.sub(r"\s*\([^)]*\)", "", e["printed_in"][0])
+        line = f'From the {html.escape(neighbour)} newsletter of {html.escape(e["date_uk"])}, which prints these too. {link}See the newsletter</a>'
+    else:
+        said = f"From the newsletter of {html.escape(e['date_uk'])}." if e.get("date_uk") else "From the parish newsletter."
+        line = f"{said} {link}See the newsletter</a>"
+    if e.get("shared_mass_proof"):
+        line += ". Also printed in " + ", ".join(f'<a href="{html.escape(u)}">{html.escape(name)}</a>' for name, u in e["shared_mass_proof"])
+    if e.get("newer_note") and e.get("href"):
+        line += f'. A newer one is out: <a href="{html.escape(e["href"])}">check it for changes</a>'
+    return line
+
+
+def card(group: list[dict], *, today: date, year: int, diocese: str = "") -> str:
+    first = group[0]
+    used: list[dict] = []
+    parts = []
+    places: list[str] = []
+    shown = {slot: next((e for e in group if e["times"][slot]), None) for slot in ("eve", "day")}
+    church = one_church([line for slot, e in shown.items() if e is not None for line in e["times"][slot]])
+    for slot, name in (("eve", "Christmas Eve"), ("day", "Christmas Day")):
+        e = shown[slot]
+        if e is not None:
+            if e not in used:
+                used.append(e)
+            places += [r["place"] for line in e["times"][slot] for r in split_line(line) if r.get("place")]
+            parts.append(f'<h4 class="day">{name} <span>{date(year, 12, 24 if slot == "eve" else 25):%A}</span></h4>{_rows(e["times"][slot], (e.get("time_urls") or {}).get(slot), church)}')
+        elif has_masses(group):
+            where = "for this parish in that newsletter" if first.get("printed_in") else "in this newsletter"
+            parts.append(f'<p class="miss">We found no {name} times {where}.</p>')
+    dated: list[tuple[date, bool, str, str]] = []
+    loose: list[tuple[str, str]] = []
+    seen_days: set[tuple[date, bool]] = set()
+    for e in group:  # newest first: a day already given by a newer newsletter is not repeated from an older one
+        mine, rest = other_days(e, year)
+        new = [x for x in mine if x[0] >= today and (x[0], x[1]) not in seen_days]
+        seen_days |= {(x[0], x[1]) for x in new}
+        dated += new
+        # Notices the automatic reading picked out of the text are too rough to stand beside checked Mass times.
+        rest = rest if e.get("curated") or e.get("publisher_schedule") or not has_masses(group) else []
+        loose += rest
+        if (new or rest) and e not in used:
+            used.append(e)
+    before = [x for x in dated if x[0] <= date(year, 12, 25)]
+    after = [x for x in dated if x[0] > date(year, 12, 25)]
+    if before:
+        parts.append(f"<details><summary>Confessions and services before Christmas</summary>{_days(before)}</details>")
+    if after:
+        parts.append(f"<details><summary>After Christmas</summary>{_days(after)}</details>")
+    if loose:
+        notices = "".join(f'<li class="plain">{html.escape(t)}' + (f' <a href="{html.escape(u)}">See it printed</a>' if u else "") + "</li>"
+                          for t, u in dict(loose).items())
+        parts.append(f'<details><summary>Christmas notices</summary><ul class="rows">{notices}</ul></details>')
+    if not parts:
+        return ""
+    sources = "<br>".join(_source(e) for e in used[:2])
+    folder = first.get("folder") or ""
+    where = town(folder, first["key"])
+    called = names(group)
+    linked = [f'<a href="{html.escape(e["href"])}">{html.escape(e["name"])}</a>' for e in (first, *first.get("with", []))]
+    title = linked[0] if len(linked) == 1 else ", ".join(linked[:-1]) + " and " + linked[-1]
+    find = key_words(" ".join([*called, where, *places, *(_towns()[1].get((folder, e["key"]), "") for e in (first, *first.get("with", []))), diocese]))
+    said = key_words(" ".join(called))
+    # data-c: the one church of every Mass here, whether the parish's name already says it or the line under it does
+    only = f' data-c="{html.escape(church)}"' if church else ""
+    under = ", ".join(x for x in ("" if key_words(church) in said else html.escape(church), "" if where and key_words(where) in said else html.escape(where),
+                                  html.escape(f"{diocese} diocese") if diocese else "") if x)
+    return (f'<article class="px" data-n="{html.escape("|".join(key_words(n) for n in called))}" data-k="{html.escape(find)}"{only}>'
+            f"<h3>{title}</h3>"
+            + (f'<p class="dio">{under}</p>' if under else "")
+            + "".join(parts) + f'<p class="from">{sources}</p></article>')
+
+
+# ── Whole pages ─────────────────────────────────────────────────────────
+CARE_TEXT = "Check with the parish before you travel."
+CARE_MORE = "We copy these times from parish newsletters. Times change, and we can miss some. Tap a time to see it in the newsletter."
+CARE = f'<p class="care" role="note" data-pp-notice="1"><strong>{CARE_TEXT}</strong> {CARE_MORE}</p>'
+CARE_FIRST = f'<p class="care first" role="note" data-pp-notice="1"><strong>{CARE_TEXT}</strong></p>'
+
+
+def _find(label: str) -> str:
+    return (f'<div class="find" role="search"><label for="px-find">{html.escape(label)}</label>'
+            '<input id="px-find" type="search" autocomplete="off" spellcheck="false" placeholder="Start typing a name" /></div>'
+            '<p class="said" id="px-said" role="status" aria-live="polite"></p><div class="board" id="px-found" hidden></div>')
+
+
+def diocese_page(name: str, slug: str, entries: list[dict], missing: list[tuple[str, str]], *, today: date, year: int, radio: bool) -> str:
+    groups = parishes(entries)
+    cards = [c for g in groups if has_masses(g) and (c := card(g, today=today, year=year))]
+    rest = [c for g in groups if not has_masses(g) and (c := card(g, today=today, year=year))]
+    n = how_many([g for g in groups if has_masses(g)])
+    said = f"{n} parish{'' if n == 1 else 'es'} with times so far." if cards else "No times found yet."
+    out = [f'<a class="back" href="/christmas/">← All of Ireland</a><h1>Christmas Mass times {year} in {html.escape(name)}</h1>',
+           f'<p class="lead">{said}</p>{CARE}<div class="top"><span data-pp-share-here></span></div>']
+    if len(cards) > 8:
+        out.append(_find("Your parish, church or town"))
+    out.append('<div id="px-rest">')
+    if cards:
+        out.append(f'<div class="board">{"".join(cards)}</div>')
+    if rest:
+        out.append(f'<h2>Other Christmas notices</h2><div class="board">{"".join(rest)}</div>')
+    if missing:
+        links = "".join(f'<li><a href="{html.escape(href)}">{html.escape(n)}</a></li>' for n, href in missing)
+        out.append(f'<h2>No times found yet for these parishes</h2><p class="care">That does not mean there are none. Open the parish to see its newsletter or how to reach it.</p>'
+                   f'<ul class="none-list">{links}</ul>')
+    out.append("</div>")
+    out.append(f'<p class="from"><a href="/dioceses/{slug}/">All {html.escape(name)} newsletters</a>'
+               + (f'<br><a href="/christmas/{slug}/broadcast/">For radio and newspapers: plain printable page</a>' if radio else "") + "</p>")
+    return "".join(out)
+
+
+def ireland_page(dioceses: list[tuple[str, str, list[dict]]], *, today: date, year: int) -> str:
+    """dioceses: (name, slug, entries), A to Z."""
+    total = 0
+    links, every = [], []
+    for name, slug, entries in dioceses:
+        groups = parishes(entries)
+        cards = [c for g in groups if (c := card(g, today=today, year=year, diocese=name))]
+        n = how_many([g for g in groups if has_masses(g)])
+        total += n
+        count = f"{n} parish{'' if n == 1 else 'es'}" if n else "notices"
+        links.append(f'<li><a href="/christmas/{slug}/">{html.escape(name)} <small>{count}</small></a></li>')
+        if cards:
+            every.append(f'<details id="{slug}"><summary>{html.escape(name)}, {count}</summary><div class="board">{"".join(cards)}</div></details>')
+    return (f'<h1>Christmas Mass times {year}</h1><p class="lead">Christmas Eve and Christmas Day Masses from {total} parishes across Ireland.</p>{CARE_FIRST}'
+            f'{_find("Your parish, church or town")}<div id="px-rest"><h2>Or choose a diocese</h2><ul class="dios">{"".join(links)}</ul>'
+            f'<div class="top" style="margin-top:22px"><span data-pp-share-here></span></div><p class="care">{CARE_MORE}</p>'
+            f'<div class="every"><h2>The whole list on one page</h2>{"".join(every)}</div></div>')

@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 
 from scripts import enrich_site as es, listing_completeness as audit
+from tests.mass_page import on_other_day  # noqa: E402
 
 NOW = date(2026, 12, 18)
 
@@ -50,7 +51,7 @@ def test_reviewed_late_unharvested_sources_render_in_all_listings(tmp_path, monk
     assert "Star of The Sea Church, Glenvar: Mass, 6pm" in raphoe
     assert "Fri 18 Dec: Exposition &amp; Reconciliation, St Peter’s Church, Milford, 7pm to 8pm." in raphoe
     reader = (tmp_path / "christmas/raphoe/index.html").read_text()
-    assert "Fri 18 Dec: Exposition &amp; Reconciliation, St Peter’s Church, Milford," in reader
+    assert on_other_day(reader, "Fri 18 Dec: Exposition & Reconciliation, St Peter’s Church, Milford, 7pm to 8pm.")
     assert "Church of Mary Immaculate: Mass, 10pm" in raphoe
     sandy = dublin.split("<h2>Sandyford</h2>")[1].partition("</div>")[0]
     assert "St Patrick’s" in sandy and "Christmas Day:</strong>" in sandy

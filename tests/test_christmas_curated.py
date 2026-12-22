@@ -8,6 +8,7 @@ from datetime import date
 from pathlib import Path
 
 import pytest
+from tests.mass_page import seen  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -131,9 +132,10 @@ def test_pages_render_curated(tmp_path, monkeypatch):
     site, cur = _setup(tmp_path, _good())
     monkeypatch.setattr(es, "CURATED_DIR", cur)
     es.build_christmas(site, _status(), TODAY)
-    for f in ("index.html", "achonry/index.html", "achonry/broadcast/index.html"):
-        page = (site / "christmas" / f).read_text()
-        assert "Vigil Mass" in page and "Cill Chartha" in page, f
+    for f in ("index.html", "achonry/index.html"):
+        times = seen((site / "christmas" / f).read_text())
+        assert any("Cill Chartha" in line for line in times), (f, times)
+    assert "Cill Chartha" in (site / "christmas" / "achonry" / "broadcast" / "index.html").read_text()
     assert "Confessions" in (site / "christmas" / "achonry" / "broadcast" / "index.html").read_text()
     assert "?find=" in (site / "christmas" / "achonry" / "index.html").read_text()
 

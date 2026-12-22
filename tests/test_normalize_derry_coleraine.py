@@ -89,7 +89,9 @@ class ColeraineStageTest(unittest.TestCase):
         enrich_site.improve_pages(self.site, self.status)
         self.assertNotIn(repair.OLD, parish.read_text())
         self.assertIn(repair.NEW, parish.read_text())
-        result = enrich_site.christmas_entries(self.site, self.status, date(2026, 12, 9))
+        # The times as checked from that week's newsletter; the live file moves on with each new one.
+        checked = Path(__file__).parent / "fixtures" / "issue_2026_12_13" / "checked"
+        result = enrich_site.christmas_entries(self.site, self.status, date(2026, 12, 9), curated_dir=checked)
         entry = result["by_diocese"]["Derry"][0]
         self.assertEqual(entry["name"], repair.NEW)
         links = entry["time_urls"]["eve"] + entry["time_urls"]["day"]

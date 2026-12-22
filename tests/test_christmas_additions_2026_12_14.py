@@ -237,7 +237,8 @@ NOT_ADDED = {
 
 
 def _parishes(folder):
-    return json.loads((ROOT / "parishes/christmas_2026" / f"{folder}.json").read_text(encoding="utf-8"))["parishes"]
+    # As checked that week. The live files in parishes/christmas_2026 move on when a newer newsletter prints its times.
+    return json.loads((ISSUE_13_12 / "checked" / f"{folder}.json").read_text(encoding="utf-8"))["parishes"]
 
 
 def test_added_entries_are_the_13_12_issue_with_every_printed_mass():

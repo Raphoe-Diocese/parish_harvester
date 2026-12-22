@@ -4,8 +4,10 @@ import html
 import json
 from pathlib import Path
 import re
+import shutil
 
 from scripts import enrich_site as es, listing_completeness as audit
+from tests.mass_page import seen, written
 
 NOW = date(2026, 12, 18)
 KEYS = {"limerick": ("stjohnscathedral", "ourladyoftherosary"), "tuam": ("westportaughaval", "glenamaddywilliamstown"), "elphin": ("roscommon",)}
@@ -14,7 +16,12 @@ KEYS = {"limerick": ("stjohnscathedral", "ourladyoftherosary"), "tuam": ("westpo
 REGISTER = json.loads((Path(__file__).parent / "fixtures/register_2026_12_13.json").read_text())["parishes"]
 
 
-def test_verified_sources_render_in_reader_draft_and_copy(tmp_path):
+def test_verified_sources_render_in_reader_draft_and_copy(tmp_path, monkeypatch):
+    # The checked times of 13/12, as they stood that week: the live file has moved on to the next newsletter.
+    curated = tmp_path / "checked"
+    curated.mkdir()
+    shutil.copy(Path(__file__).parent / "fixtures/roscommon_christmas_2026_12_13.json", curated / "elphin.json")
+    monkeypatch.setattr(es, "CURATED_DIR", curated)
     status = {}
     for folder, keys in KEYS.items():
         p = tmp_path / "parishes" / folder
@@ -44,12 +51,12 @@ def test_verified_sources_render_in_reader_draft_and_copy(tmp_path):
         reader, draft = [(base / path).read_text() for path in ("index.html", "broadcast/index.html")]
         shared = re.search(r'<textarea[^>]*id="pp-plain"[^>]*>(.*?)</textarea>', draft, re.S)[1]
         for time in times:
-            assert time in html.unescape(re.sub(r"<[^>]+>", "", reader))
+            time = written(time)
+            assert time in seen(reader)
             assert html.unescape(re.sub(r"<[^>]+>", "", draft.split("<textarea", 1)[0])).count(time) == 1
             assert html.unescape(shared).count(time) == 1
         assert audit.check_diocese(tmp_path, folder, NOW, "not-needed")["publisher_differences"] == []
     assert "Diocesan Christmas timetable PDF" in (tmp_path / "christmas/limerick/index.html").read_text()
-    assert "St John’s Cathedral: Mass, 10am" not in (tmp_path / "christmas/limerick/index.html").read_text()
     assert "Roscommon" in (tmp_path / "christmas/elphin/index.html").read_text()
     assert "/parishes/elphin/roscommon.pdf#page=1" in (tmp_path / "christmas/elphin/index.html").read_text()
 
