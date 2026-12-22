@@ -83,3 +83,14 @@ def test_a_leaflet_or_poster_is_not_a_newsletter():
 ])
 def test_ordinary_weeks(target, good, old):
     assert ok(good, target) and not ok(old, target)
+
+
+@pytest.mark.parametrize("top", [
+    "13th December 2026          Readers: Mary Kelly\nGaudete Sunday",
+    "13th December 2026   The crib was blessed",
+    "Weekly offertory envelopes available\n13th December 2026\nGaudete Sunday\nMasses Tuesday 10am",
+    "Third Sunday of Advent     Next Sunday: Fr Smith\nMasses: Tuesday 10am",
+    "Third Sunday\nof Advent",
+])
+def test_last_weeks_masthead_is_never_excused(top):
+    assert not ok(top + "\nConfessions Sunday 20th December 2026\nVigil Thursday 24th December")

@@ -2888,6 +2888,13 @@ _MONEY_LINE_RE = re.compile(
     # rotas run over several weeks; "were lit on Sunday 13th" is news of what happened
     r"|readers?|ministers?|servers?|counters?|rota|cleaning|were|was)\b"
 )
+_PAID_RE = re.compile(r"(?i)[€£]|\b(?:collections?|offertory|envelopes?|svp|vincent\s+de\s+paul)\b")
+_AMOUNT_AFTER_DATE_RE = re.compile(
+    r"(?i)\b\d{1,2}/\d{1,2}/(?:20)?\d\d\s*:?\s*(?:offertory|collections?|envelopes?)?\s*[€£]\s?\d"
+    rf"|(?:\b\d{{1,2}}(?:st|nd|rd|th)?\s+(?:{_MONTH_WORDS})|(?:{_MONTH_WORDS})\s+\d{{1,2}}(?:st|nd|rd|th)?)(?:\s+20\d\d)?\s*:?\s*(?:[€£]\s?\d|for\s+the\s+svp\b)"
+)
+_ROTA_LINE_RE = re.compile(r"(?i)^(?:readers?|ministers?(?:\s+of\s+\w+)?|eucharistic\s+ministers?|servers?|counters?|collectors?)\s*[:–-]")
+_SPOKEN_OF_RE = re.compile(r"(?i)\b(?:on|for|from|until|before|after|since)\s+the\s+(?:[\w-]+\s+){1,2}sunday\b")
 _ANNOUNCED_RE = re.compile(
     r"(?i)\b(?:next\s+(?:week|sunday|weekend)|readings?\s+for|(?:on|for|from|until|before)\s+the\s+(?:[\w-]+\s+){1,2}sunday)\b"
 )
@@ -3004,8 +3011,14 @@ def weighed_as_this_week(pages: list[str], target: date, url: str | None = None)
     coming: set[tuple[int, int]] = set()
     against = ""
     for number, line in enumerate(lines):
-        # "Collections" is often a heading over the line with last Sunday's date.
-        money = bool(_MONEY_LINE_RE.search(" ".join(lines[max(0, number - 1):number + 1])))
+        # News, money and rotas can carry last Sunday's date. The top of the paper is
+        # its masthead, where nothing excuses it; and a full date with the year needs
+        # the money word on its own line ("13/12/2026 Offertory €763").
+        # Only an amount straight after the date, or a rota line, is plainly not a masthead.
+        top = number < 12 and not _AMOUNT_AFTER_DATE_RE.search(line) and not _ROTA_LINE_RE.match(line)
+        excused = not top and bool(_MONEY_LINE_RE.search(" ".join(lines[max(0, number - 1):number + 1])))
+        paid = not top and bool(_PAID_RE.search(line))  # a rota line with a year is not excused
+        money = bool(_MONEY_LINE_RE.search(line))
         told = bool(_ANNOUNCED_RE.search(line))
         # A feast (Holy Family) is announced a week early and is also a church's name.
         here = [n for n in church_sundays_named(line) if n[0] != "feast"]
@@ -3022,7 +3035,7 @@ def weighed_as_this_week(pages: list[str], target: date, url: str | None = None)
                     full_date = True
             if (day, month) in ahead and year in (None, target.year, target.year + 1):
                 coming.add((day, month))
-            if not money and not against and (day, month) in {(d.day, d.month) for d in week_ago} and year in (None, target.year):
+            if not (paid if year else excused) and not against and (day, month) in {(d.day, d.month) for d in week_ago} and year in (None, target.year):
                 against = f"dated last weekend: {line[:60]}"
         # "Sunday 13th", "Mon 14th": the week that is over.
         for weekday, day, month in _WEEKDAY_DATE_RE.findall(line):
@@ -3030,10 +3043,17 @@ def weighed_as_this_week(pages: list[str], target: date, url: str | None = None)
                 if (gone.day == int(day) and _WEEKDAYS[gone.weekday()] == weekday[:3].lower()
                         and (not month or month[:3].lower() == gone.strftime("%b").lower())):
                     days_gone.add(gone)
-                    if gone in week_ago and not money and not against:
+                    if gone in week_ago and not excused and not against:
                         against = f"dated last weekend: {line[:60]}"
-        for named in here:
-            if not told and not is_near(named, range(4)) and not against:
+        # "Third Sunday" / "of Advent" can be split over two lines; Gaudete is Advent 3, Laetare is Lent 4.
+        after = lines[number + 1] if number + 1 < len(lines) else ""
+        split = [n for n in church_sundays_named(f"{line} {after}")
+                 if n[0] != "feast" and n not in here and n not in church_sundays_named(after)]
+        rose = [("advent", 3)] if re.search(r"(?i)\bgaud[ea]te\b", line) else []
+        rose += [("lent", 4)] if re.search(r"(?i)\blaetare\b", line) else []
+        spoken_of = not top and bool(_SPOKEN_OF_RE.search(line))
+        for named in here + split + rose:
+            if not spoken_of and not is_near(named, range(4)) and not against:
                 against = f"names another church Sunday: {line[:60]}"
     # This Saturday belongs to this weekend; two other days of last week are last week's Masses.
     if not against and len({d for d in days_gone if d < saturday}) >= 2:
