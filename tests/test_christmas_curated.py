@@ -163,16 +163,22 @@ def test_new_or_changed_christmas_reviews_have_source_evidence(tmp_path):
             site = tmp_path / f"{path.stem}-{key}" / "site"
             folder = site / "parishes" / path.stem
             folder.mkdir(parents=True)
-            for src in (frozen / path.stem).glob(f"{key}.*"):
+            # A row read from the 20/12 paper is checked against that week's frozen text.
+            week = target
+            source = frozen
+            if row.get("newsletter_date") == "2026-12-20":
+                week = date(2026, 12, 20)
+                source = ROOT / "tests/fixtures/issue_2026_12_20/parishes"
+            for src in (source / path.stem).glob(f"{key}.*"):
                 shutil.copy(src, folder / src.name)
-            for src in (frozen / path.stem).glob(f"{key}-ocr.html"):
+            for src in (source / path.stem).glob(f"{key}-ocr.html"):
                 shutil.copy(src, folder / src.name)
             for src in (ROOT / "docs/parishes" / path.stem).glob(f"{key}-issue-*"):
                 shutil.copy(src, folder / src.name)
-            assert (folder / f"{key}-ocr.html").is_file(), (path.stem, key, "no frozen 13/12 text")
+            assert (folder / f"{key}-ocr.html").is_file(), (path.stem, key, "no frozen text")
             changed = tmp_path / path.name
             changed.write_text(json.dumps({**data, "parishes": {key: row}}), encoding="utf-8")
-            errors, _ = cc.check_file(changed, site, target)
+            errors, _ = cc.check_file(changed, site, week)
             assert not errors, errors
 
 
