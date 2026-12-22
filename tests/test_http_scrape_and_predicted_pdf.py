@@ -2330,23 +2330,19 @@ class HarvestMissRecipeTests(unittest.TestCase):
         self.assertNotIn("uploads/2025/06", recipe["start_url"])
         self.assertTrue(any("homepage" in line.lower() for line in recipe.get("do_not") or []))
 
-    def test_raphoe_parish_uses_official_drive_bulletin(self) -> None:
-        recipe = json.loads(
-            Path("parishes/recipes/raphoe/drive-1jmslbrliw.json").read_text()
-        )
-        drive_id = "1jmslbrliw1BTtdrxHbqpUbhQEf6wXHy5"
+    def test_raphoe_parish_uses_its_permanent_weekly_file(self) -> None:
+        # Frank, 22/12/2026: the same address holds each week's newsletter.
         weekly = (
             "https://parishofraphoe.ie/wp-content/uploads/"
             "parish-bulletins/unassigned/raphoe/test-parish/bulletin.pdf"
         )
-        self.assertEqual(recipe["start_url"], f"https://drive.google.com/file/d/{drive_id}/view")
-        self.assertEqual(recipe["site_type"], "google_drive_static")
-        self.assertEqual(
-            recipe["steps"][0]["url"],
-            f"https://drive.usercontent.google.com/download?id={drive_id}&export=download",
-        )
-        self.assertTrue(recipe["steps"][0].get("use_captured_url"))
-        self.assertIn(weekly, recipe.get("fallback_document_urls") or [])
+        text = Path("parishes/recipes/raphoe/drive-1jmslbrliw.json").read_text()
+        recipe = json.loads(text)
+        self.assertEqual(recipe["start_url"], weekly)
+        self.assertEqual([step["url"] for step in recipe["steps"]], [weekly])
+        self.assertEqual(recipe["site_type"], "permanent_redirect_document")
+        self.assertFalse(recipe.get("fallback_document_urls"))
+        self.assertNotIn("drive.google", text)
         excludes = json.loads(Path("parishes/mega_excludes.json").read_text())
         self.assertNotIn("drive-1jmslbrliw", excludes)
 

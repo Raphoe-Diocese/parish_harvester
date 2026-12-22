@@ -32,7 +32,10 @@ _ERROR_PAGE_PATTERN = re.compile(
     r"500\s*-?\s*internal server error|"
     r"service unavailable|bad gateway|gateway time-?out|"
     r"internal server error|under maintenance|temporarily unavailable|"
-    r"temporarily unable to service your request)"
+    r"temporarily unable to service your request|"
+    # Raphoe (20/12/2026) and Star of the Sea: an empty list page and Google's
+    # "404. That's an error." were published as newsletters.
+    r"sorry,?\s+no\s+posts\s+(?:were\s+)?found|404\.?\s*that[\u2019']?s\s+an\s+error)"
 )
 _ERROR_PAGE_MAX_CHARS = 1500
 
@@ -43,8 +46,12 @@ def _pdf_error_page_reason(path: Path) -> str | None:
     try:
         from pypdf import PdfReader
         reader = PdfReader(str(path))
-        for page in reader.pages:
-            text = page.extract_text() or ""
+        texts = [page.extract_text() or "" for page in reader.pages]
+        if len(texts) == 1 and not texts[0].strip():
+            # One picture page: read it with the free local reader.
+            from .bulletin_freshness import _ocr_first_page_text
+            texts = [_ocr_first_page_text(Path(path))]
+        for text in texts:
             if len(text) <= _ERROR_PAGE_MAX_CHARS and (
                 text.strip().casefold() == "forbidden" or _ERROR_PAGE_PATTERN.search(text)
             ):
