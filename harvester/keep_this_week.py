@@ -195,6 +195,8 @@ def proven_current(pdf: Path | None, url: str, target: date) -> tuple[bool, str]
     """
     from harvester.bulletin_freshness import (
         _ocr_first_page_text,
+        church_calendar_refusal,
+        file_name_dated_elsewhere,
         read_pdf_page_texts,
         saved_bulletin_issue_date,
     )
@@ -213,6 +215,9 @@ def proven_current(pdf: Path | None, url: str, target: date) -> tuple[bool, str]
         return False, "safeguarding paper"
     if is_archive_landing_page(pdf):
         return False, "printed web page listing many issues"
+    refusal = church_calendar_refusal(pdf, target)
+    if refusal:
+        return False, f"printed date: {refusal}"
     # The issue's own weekend (Friday to Sunday), not the whole harvest week:
     # St John's 13/12 paper prints "14 December" (22/12/2026).
     start, end = target - timedelta(days=2), target
@@ -229,7 +234,9 @@ def proven_current(pdf: Path | None, url: str, target: date) -> tuple[bool, str]
     heading = _first_heading_dates(pages, target)
     if heading and not any(start <= d <= end for d in heading):
         return False, f"heading date {heading[0].isoformat()} is not this weekend"
-    if found is not None and (heading or way == "liturgical"):
+    if way == "church_name" and file_name_dated_elsewhere(url, target):
+        return False, "file name is dated in another week"
+    if found is not None and (heading or way in {"liturgical", "church_name"}):
         return True, f"printed date {found.isoformat()} ({way})"
     named = extract_date_from_string(name)
     if named is not None and start <= named <= end:
@@ -316,7 +323,9 @@ def keep_this_weeks_good(
         if str(row.get("last_pdf_week") or "") == week:
             source = _published_pdf(result.key, published_root)
             if source is not None and is_archive_landing_page(source):
-                source = None
+                # Never copied back, but the very same download may still pass below
+                # (Rathdowney's real paper lists three weekends).
+                source, outdated = None, True
             if source is not None and _dated_outside_week(source, target):
                 source, outdated = None, True
 

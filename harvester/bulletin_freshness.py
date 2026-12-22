@@ -1206,6 +1206,156 @@ def _palmerstown_weekend_issue(pages: list[str]) -> date | None:
     return issue if first == expected else None
 
 
+_CHURCH_HEADING_FILLER_RE = re.compile(
+    r"(?i)\b(?:\d+(?:st|nd|rd|th|h|ú)?|20\d\d|sun(?:day)?s?|sat(?:urday)?|weekend|week|beginning|ending|of|in|the|and|to|for"
+    r"|year|cycle|[abc]|i{1,3}|psalter|time|season|ordinary|advent|christmas|lent|easter|parish(?:es)?|news|newsletter|bulletin"
+    r"|no|vol(?:ume)?|issue|jan\w*|feb\w*|mar(?:ch)?|apr\w*|may|june?|july?|aug\w*|sep\w*|oct\w*|nov\w*|dec\w*)\b"
+)
+_CHURCH_NOTICE_RE = re.compile(
+    r"(?i)\b(?:next|last|will|on\s+the|collection|draw|tradition|carol|concert|anniversar\w*|baptisms?\s+(?:on|take)|we|our\s+first"
+    r"|is|are|was|has|be|celebrat\w*|mass(?:es)?|vigil|readings?|rota|ministers?|readers?)\b"
+    r"|\b\d{1,2}[.:]\d{2}\b|\b\d{1,2}\s*(?:am|pm|noon)\b"
+)
+
+
+def church_sunday_on_page(page: str, target: date) -> tuple[date | None, str]:
+    """Is the church Sunday printed as a heading on this page the harvest Sunday?
+
+    Returns (target, "church_name") only when a heading names this church Sunday, no
+    heading names a different one, and the title itself rules out another year: it
+    prints this year, or the right reading year (A, B or C) with this weekend's
+    date. The name alone comes round every year. "church_name" is never strong
+    enough to overrule a source dated in another week.
+    (None, "other") when the headings name only a different Sunday, (None, "ahead")
+    when they name only one of the next two. (None, "") when the page does not say. A Sunday mentioned inside a sentence is ignored.
+    """
+    from .liturgical import (
+        church_sundays_named, cycle_letters_named, is_church_sunday, liturgical_cycle_letter,
+    )
+
+    lines = [" ".join(line.split()) for line in _nonempty_text_lines(page)]
+    this_week: list[int] = []
+    other = ahead = False
+    for i, line in enumerate(lines):
+        named = church_sundays_named(line)
+        if not named or len(line) > 140 or _CHURCH_NOTICE_RE.search(line):
+            continue
+        # "Holy Family" is a church's name, and next week's feast is announced a
+        # week early (Blackrock, 20/12/2026). A feast counts only with its year.
+        if all(season == "feast" for season, _ in named) and not (
+            _FULL_YEAR_RE.search(line) or cycle_letters_named(line)
+        ):
+            continue
+        if len(re.findall(r"[^\W\d_]{2,}", _CHURCH_HEADING_FILLER_RE.sub(" ", line))) > 6:
+            continue
+        if any(is_church_sunday(item, target) for item in named):
+            this_week.append(i)
+        elif not any(is_church_sunday(item, target + timedelta(days=7 * n)) for item in named for n in (1, 2)):
+            other = True  # not one of the next two Sundays, which a current paper announces
+        elif all(season != "feast" for season, _ in named):
+            ahead = True
+    if not this_week:
+        return None, "other" if other else "ahead" if ahead else ""
+    if other:
+        return None, ""  # the page names two Sundays: it proves neither
+    letter = liturgical_cycle_letter(target)
+    this_weekend = {(day.day, day.strftime("%b").lower()) for day in (target - timedelta(days=1), target)}
+    for i in this_week:
+        # The title block: the line with the name, and the lines beside it that
+        # hold nothing but a date, a year or a reading year. "Carol Service 19th
+        # December" or "envelopes for 2026" beside it says nothing about the issue.
+        title = [lines[i]] + [
+            line for line in lines[max(0, i - 2):i] + lines[i + 1:i + 3]
+            if not re.search(r"[^\W\d_]{2,}", _CHURCH_HEADING_FILLER_RE.sub(" ", line))
+        ]
+        block = " \n ".join(title)
+        years = {int(year) for year in _FULL_YEAR_RE.findall(block)}
+        letters = cycle_letters_named(lines[i]) | cycle_letters_named(
+            " \n ".join(line for line in title[1:] if re.search(r"(?i)\b(?:year|cycle)\b", line)))
+        days = {(int(a or d), (b or c)[:3].lower()) for a, b, c, d in _DAY_AND_MONTH_RE.findall(block)}
+        near = " \n ".join(lines[max(0, i - 2):i + 3])
+        near_years = {int(year) for year in _FULL_YEAR_RE.findall(near)}
+        if (years and target.year not in years) or (letters and letter not in letters):
+            continue
+        # Four Derry parishes printed "Third Sunday of Advent, Year B, 6th December
+        # 2026" (06/12/2026). A day in the title that is not this weekend wins.
+        if days and not days & this_weekend:
+            continue
+        if any(int(year) == target.year for year in _TITLE_YEAR_RE.findall(block)):
+            return target, "church_name"
+        # Year B comes round every three years, so it needs this weekend's date too.
+        if letters and days and not (near_years and target.year not in near_years):
+            return target, "church_name"
+    return None, ""
+
+
+# A year that belongs to a date or to the church Sunday, not "envelopes for 2026".
+_TITLE_YEAR_RE = re.compile(
+    rf"(?i)(?:\b(?:{_MONTH_WORDS})|\b(?:advent|christmas|lent|easter|time|sunday)|\b(?:year|cycle)\s+[abc]|\([abc]\)"
+    r"|\d{1,2}[./-]\d{1,2}[./-]|\d(?:st|nd|rd|th)?)[\s,.:()\u2013-]*(20\d{2})\b"
+)
+
+
+def _dated_this_weekend(page: str, target: date) -> bool:
+    """True when the page prints this Saturday's or Sunday's date anywhere."""
+    text = " ".join(page.split())
+    months = {name[:3].lower(): number for number, name in enumerate(_MONTH_WORDS.split("|")[:12], start=1)}
+    weekend = {(day.day, day.month) for day in (target - timedelta(days=1), target)}
+    dated = {(int(a or d), months[(b or c)[:3].lower()]) for a, b, c, d in _DAY_AND_MONTH_RE.findall(text)}
+    # "19th/20th December": the first day has no month of its own.
+    dated |= {(int(a), months[b[:3].lower()]) for a, b in re.findall(
+        rf"(?i)\b(\d{{1,2}})(?:st|nd|rd|th)?\s*(?:/|&|and|-|\u2013)\s*\d{{1,2}}(?:st|nd|rd|th)?\s+({_MONTH_WORDS})\b", text)}
+    dated |= {(int(a), int(b)) for a, b in re.findall(r"\b(\d{1,2})[./-](\d{1,2})[./-](?:20)?\d{2}\b", text)}
+    # "Sunday 20th 10am" in a monthly issue. Not "Sat 19.00" and not "Sunday 20th September".
+    bare = {int(day) for day in re.findall(
+        rf"(?i)\b(?:sat|sun)(?:urday|day)?\.?,?\s+(\d{{1,2}})(?:st|nd|rd|th)?\b(?![.:]\d)(?!\s*(?:am|pm|{_MONTH_WORDS})\b)",
+        text)}
+    # "Sunday the 20th", "20th - 10am Mass": a day with no month beside it.
+    bare |= {int(day) for day in re.findall(
+        rf"(?i)\b(\d{{1,2}})(?:st|nd|rd|th)\b(?!\s*(?:of\s+)?(?:{_MONTH_WORDS}|sun|week|anniv|birthday)\w*)", text)}
+    return bool(dated & weekend or bare & {day for day, _ in weekend})
+
+
+def church_sunday_refusal(page: str, target: date) -> str:
+    """Why the church calendar shows this front page is not the harvest Sunday's paper, or "".
+
+    Killimor's paper on the site for 20/12/2026 read "Sat 16th/Sun 17th December,
+    Third Sunday of Advent": the 2023 issue. In 2026, 17 December is a Thursday.
+    Refused when the only church Sunday in the headings is a different one and either
+    (a) the "Sunday" printed beside it is not a Sunday this year, or
+    (b) nothing on the page is dated this weekend.
+    A paper dated this weekend with last week's name left in (Rivermount,
+    "December 20th 2026, 3rd Sunday Advent") is kept.
+    """
+    if church_sunday_on_page(page, target)[1] != "other":
+        return ""
+    from .liturgical import church_sundays_named
+
+    lines = [" ".join(line.split()) for line in _nonempty_text_lines(page)]
+    months = {name[:3].lower(): number for number, name in enumerate(_MONTH_WORDS.split("|")[:12], start=1)}
+    for line in lines[:40]:
+        if not church_sundays_named(line) or len(line) > 140:
+            continue
+        for match in _SUNDAY_DAY_MONTH_RE.finditer(line):
+            try:
+                printed = date(target.year, months[match[2][:3].lower()], int(match[1]))
+            except ValueError:
+                continue
+            if printed.weekday() != 6 and not _FULL_YEAR_RE.search(line):
+                return f"church Sunday beside Sunday {printed.day}/{printed.month}, which is not a Sunday in {target.year}"
+    if not _dated_this_weekend(page, target):
+        return "names a different church Sunday and nothing is dated this weekend"
+    return ""
+
+
+_SUNDAY_DAY_MONTH_RE = re.compile(
+    rf"(?i)\bsun(?:day)?\.?,?\s+(\d{{1,2}})\s*(?:st|nd|rd|th)?\s*(?:of\s+)?({_MONTH_WORDS})\b"
+)
+_DAY_AND_MONTH_RE = re.compile(
+    rf"(?i)(?<![.\w])(?:(\d{{1,2}})\s*(?:st|nd|rd|th)?\s*(?:of\s+)?({_MONTH_WORDS})(?!\s+\d{{1,2}}(?:st|nd|rd|th)?,?\s+20\d\d)|({_MONTH_WORDS})\s+(\d{{1,2}})(?:st|nd|rd|th)?)(?![^\W_])"
+)
+
+
 def issue_date_from_pages(
     pages: list[str],
     target: date,
@@ -1268,7 +1418,19 @@ def issue_date_from_pages(
         liturgical = _liturgical_date_in_week(page, target)
         if liturgical is not None:
             return liturgical, "liturgical"
-    return None, ""
+    found, way = church_sunday_on_page(front, target)
+    if found is not None and file_name_dated_elsewhere(url, target):
+        return None, ""
+    return found, way
+
+
+def file_name_dated_elsewhere(url: str | None, target: date) -> bool:
+    """True when the file's own name (not its upload folder) carries a full date from another week."""
+    from .utils import extract_date_from_string
+
+    name = unquote(urlparse(str(url or "")).path).rsplit("/", 1)[-1]
+    named = extract_date_from_string(name) if name else None
+    return named is not None and abs((named - target).days) > 6
 
 
 def _pdf_page_texts(reader: object, max_pages: int | None, source: Path | bytes | None = None) -> list[str]:
@@ -1318,6 +1480,15 @@ def _ocr_first_page_text(path: Path) -> str:
     return "\n".join(lines or [])
 
 
+def church_calendar_refusal(path: Path, target: date) -> str:
+    """church_sunday_refusal for a saved PDF; a picture's first page is read with the free local reader."""
+    pages = read_pdf_page_texts(path, max_pages=1)
+    front = pages[0] if pages else ""
+    if not front.strip():
+        front = _ocr_first_page_text(path)
+    return church_sunday_refusal(front, target) if front.strip() else ""
+
+
 def saved_bulletin_issue_date(
     path: Path,
     *,
@@ -1346,6 +1517,8 @@ def saved_bulletin_issue_date(
     if not ocr_text.strip():
         return None, ""
     ocr_found, ocr_way = issue_date_from_pages([ocr_text], target, url=None)
+    if ocr_way == "church_name":
+        return (None, "") if file_name_dated_elsewhere(url, target) else (ocr_found, ocr_way)
     if ocr_found is not None and ocr_way in {"front_page", "liturgical"}:
         return ocr_found, "ocr"
     return None, ""
@@ -2174,6 +2347,8 @@ def freshness_verdict_for_ok_result(
             ):
                 return verdict_for_extracted_date(url_date, target)
             return verdict_for_extracted_date(too_old, target)
+        if church_calendar_refusal(path, target):
+            return FreshnessVerdict(status="stale", reason="church_calendar_names_another_sunday")
         # A permanent overwritten weekly PDF can live under an old uploads
         # directory (Balally: /uploads/2020/06/Newsletter-14th-15th-November.pdf).
         # The archive folder is not its ISSUE date. When the shared PDF reader

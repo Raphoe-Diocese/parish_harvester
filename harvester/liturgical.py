@@ -54,8 +54,12 @@ def get_liturgical_sundays(year: int) -> dict[date, str]:
     names: dict[date, str] = {}
 
     easter = _easter_sunday(year)
-    epiphany = _sunday_on_or_after(date(year, 1, 2))
-    baptism = epiphany + timedelta(days=7)
+    # Ireland keeps the Epiphany on 6 January itself (a holy day), not on the
+    # nearest Sunday. The Sunday from 2 to 5 January is the Second Sunday of
+    # Christmas, and the Baptism of the Lord is the Sunday after 6 January.
+    epiphany = date(year, 1, 6)
+    christmas_2 = _sunday_on_or_after(date(year, 1, 2))
+    baptism = _sunday_on_or_after(date(year, 1, 7))
     lent_1 = easter - timedelta(days=42)
     palm = easter - timedelta(days=7)
     pentecost = easter + timedelta(days=49)
@@ -66,6 +70,8 @@ def get_liturgical_sundays(year: int) -> dict[date, str]:
     all_saints = date(year, 11, 1)
     christmas = date(year, 12, 25)
 
+    if christmas_2 < epiphany:
+        names[christmas_2] = "2nd_Sunday_of_Christmas"
     names[epiphany] = "Epiphany_of_the_Lord"
     names[baptism] = "Baptism_of_the_Lord"
 
@@ -310,3 +316,68 @@ def liturgical_cycle_letter(target: date) -> str:
     if target >= first_advent_sunday(year):
         year += 1
     return _CYCLE_LETTER_FOR_YEAR_MOD3[year % 3]
+
+
+# --- The church Sunday printed on the paper itself (Frank, 22/12/2026) --------
+# Many parishes print only "Fourth Sunday of Advent, Year B". Real wordings seen
+# on 20/12/2026: "Forth Sunday of Advent", "4h Sunday Advent", "4th Sunday in
+# Advent", "Fourth Week of Advent", "Fourth Sunday of Advent Time (B)".
+_NUMBER_WORDS = {**_WORD_ORDINALS, "forth": 4}
+_NUMBER = (
+    r"(?P<num>\d{1,2}\s*(?:st|nd|rd|th|h)?|"
+    + "|".join(sorted((re.escape(w).replace(r"\ ", r"[\s-]+").replace(r"\-", r"[\s-]+")
+                       for w in _NUMBER_WORDS), key=len, reverse=True))
+    + r")"
+)
+_CHURCH_SUNDAY_RE = re.compile(
+    rf"\b{_NUMBER}\s+(?:(?:sunday|suday|sun\.?)\s*(?:of|in|after|-)?|week\s+(?:of|in))\s*(?:the\s+season\s+of\s+)?"
+    r"(?P<season>adv?ent|christmas|lent|easter|ordinary\s+time|the\s+year)\b"
+    r"|\b(?P<feast>holy\s+family|baptism\s+of\s+(?:the\s+lord|our\s+lord)|palm\s+sunday|easter\s+sunday"
+    r"|pentecost(?:\s+sunday)?|trinity\s+sunday|most\s+holy\s+trinity|corpus\s+christi"
+    r"|body\s+and\s+blood\s+of\s+christ|christ\s+the\s+king)\b",
+    re.IGNORECASE,
+)
+_CYCLE_RE = re.compile(r"(?:\b(?:year|cycle)\s*[:\-]?\s*['\"‘“(]?\s*([abc])\b|\(\s*([abc])\s*\))", re.IGNORECASE)
+_FEAST_IN_CALENDAR = (
+    ("holy family", "The_Holy_Family"), ("baptism", "Baptism_of_the_Lord"), ("palm", "Palm_Sunday"),
+    ("easter", "Easter_Sunday"), ("pentecost", "Pentecost_Sunday"), ("trinity", "Trinity_Sunday"),
+    ("corpus", "The_Most_Holy_Body"), ("body", "The_Most_Holy_Body"), ("christ the king", "Our_Lord_Jesus_Christ_King"),
+)
+
+
+def church_sundays_named(text: str) -> list[tuple[str, int | str]]:
+    """Church Sundays named in *text*, in order: ("advent", 4) or ("feast", "The_Holy_Family")."""
+    found: list[tuple[str, int | str]] = []
+    for match in _CHURCH_SUNDAY_RE.finditer(text or ""):
+        if match["feast"]:
+            feast = re.sub(r"\s+", " ", match["feast"].lower())
+            found.append(("feast", next(name for start, name in _FEAST_IN_CALENDAR if feast.startswith(start)
+                                        or start in feast)))
+            continue
+        word = re.sub(r"[\s-]+", " ", match["num"].lower()).strip()
+        digits = re.match(r"\d+", word)
+        number = int(digits[0]) if digits else next(
+            n for w, n in _NUMBER_WORDS.items() if re.sub(r"[\s-]+", " ", w) == word)
+        season = re.sub(r"\s+", " ", match["season"].lower()).replace("adent", "advent")
+        found.append(("ordinary time" if season == "the year" else season, number))
+    return found
+
+
+def is_church_sunday(named: tuple[str, int | str], sunday: date) -> bool:
+    """True when *sunday* is the church Sunday *named*, in the Irish calendar."""
+    season, which = named
+    name = get_liturgical_name(sunday) or ""
+    # Other names parishes print for the same Sunday.
+    also = {("ordinary time", 34): "Our_Lord_Jesus_Christ_King", ("ordinary time", 1): "Baptism_of_the_Lord",
+            ("christmas", 1): "The_Holy_Family"}.get(named)
+    if also:
+        return name.startswith(also)
+    if season == "feast":
+        return name.startswith(str(which))
+    actual = church_sundays_named(name.replace("_", " "))
+    return bool(actual) and actual[0] == named
+
+
+def cycle_letters_named(text: str) -> set[str]:
+    """Reading years printed as "Year B", "Cycle B" or "(B)"."""
+    return {(a or b).upper() for a, b in _CYCLE_RE.findall(text or "")}

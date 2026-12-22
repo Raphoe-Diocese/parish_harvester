@@ -14,7 +14,8 @@ from harvester.utils import rewrite_greenlough_url
 class LiturgicalCalendarTests(unittest.TestCase):
     def test_2026_calendar_matches_previous_hardcoded_map_exactly(self) -> None:
         expected = {
-            date(2026, 1, 4): "Epiphany_of_the_Lord",
+            date(2026, 1, 4): "2nd_Sunday_of_Christmas",
+            date(2026, 1, 6): "Epiphany_of_the_Lord",
             date(2026, 1, 11): "Baptism_of_the_Lord",
             date(2026, 1, 18): "2nd_Sunday_in_Ordinary_Time",
             date(2026, 1, 25): "3rd_Sunday_in_Ordinary_Time",
