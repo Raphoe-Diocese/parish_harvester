@@ -199,6 +199,7 @@ def proven_current(pdf: Path | None, url: str, target: date) -> tuple[bool, str]
         file_name_dated_elsewhere,
         read_pdf_page_texts,
         saved_bulletin_issue_date,
+        wrong_year_slip,
     )
     from harvester.report import _pdf_error_page_reason
     from harvester.utils import extract_date_from_string
@@ -243,7 +244,7 @@ def proven_current(pdf: Path | None, url: str, target: date) -> tuple[bool, str]
         return False, "file name is dated in another week"
     if found is not None and (heading or way in {"liturgical", "church_name"}):
         return True, f"printed date {found.isoformat()} ({way})"
-    named = extract_date_from_string(name)
+    named = target if wrong_year_slip(name, target) else extract_date_from_string(name)
     if named is not None and start <= named <= end:
         return True, f"file name dated {named.isoformat()}"
     return False, "no printed date or dated file name for this weekend"

@@ -1,5 +1,6 @@
 """Small publisher-specific selectors for bulletin files with similar neighbours."""
 from datetime import date
+from html import unescape
 import io
 import re
 import subprocess
@@ -93,7 +94,7 @@ def candidate_url(profile: str, links: list[tuple[str, str]], target: date) -> s
             continue
         if parsed.scheme != "https" or parsed.query or parsed.fragment:
             continue
-        label = " ".join(text.split())
+        label = " ".join(unescape(text).split())  # Wix writes "This week&#x27;s"
         month = target.strftime("%B")
         if profile == "glounthaune":
             # Use only the publisher's matching issue link. Do not fetch a
