@@ -474,7 +474,6 @@ def main() -> int:
             REPORT_TXT,
             target,
             current_dir=CURRENT_DIR,
-            full_run=True,
         )
         stitch_results = all_results
         print(
@@ -492,6 +491,8 @@ def main() -> int:
             report_json=REPORT_JSON,
             report_txt=REPORT_TXT,
             target=target,
+            # Only the all-dioceses run (one matrix slice per diocese) gets here.
+            full_run=True,
         )
         stitch_results = all_results
 

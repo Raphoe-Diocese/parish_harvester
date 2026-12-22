@@ -2679,9 +2679,7 @@ def old_issue_from_pages(pages: list[str], target: date, report_date: date | Non
             return None
     if printed is None and front.strip() and not _printed_issue_stamp_dates(front):
         # "20 September, 2026" style front-page dates, all of them before this week.
-        # A date weeks ahead is a notice (World Youth Day, 10 August 2027),
-        # not the issue date: it must not keep an old paper in the book.
-        dates = [d for d in _front_page_issue_dates(front) if d <= target + timedelta(days=14)]
+        dates = _front_page_issue_dates(front)
         if dates and max(dates) < start:
             printed = max(dates)
     if printed is None and report_date is not None and report_date < start and not _printed_issue_stamp_dates(front):

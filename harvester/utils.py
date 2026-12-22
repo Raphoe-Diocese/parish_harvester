@@ -119,12 +119,7 @@ _MONTH_ALT = "|".join(sorted(_MONTH_MAP.keys(), key=len, reverse=True))
 # Optional "." after month abbrev: Gurteen "27-Sept.-2026.pdf" on ChurchTV
 # (folder /2021/02/ is upload month, not the bulletin — found 27/09/2026).
 _SLUG_DATE_RE = re.compile(
-    rf"(?<!\d)(\d{{1,2}})(?:st|nd|rd|th)?[_\-\s+]+({_MONTH_ALT})\.?[_\-\s+]+"
-    # Group 4 marks "26th": a number with an ordinal is never a two-digit year.
-    # "27th July - 10th Aug" is left unmatched so "10th Aug. 2027" is still read.
-    rf"(20\d{{2}}|\d{{2}}"
-    rf"(?!(?:st|nd|rd|th)[_\-\s+]*(?:of[_\-\s+]+)?(?:{_MONTH_ALT})(?![a-z])))"
-    rf"((?:st|nd|rd|th)(?![a-z]))?",
+    rf"(?<!\d)(\d{{1,2}})(?:st|nd|rd|th)?[_\-\s+]+({_MONTH_ALT})\.?[_\-\s+]+(20\d{{2}}|\d{{2}})",
     re.IGNORECASE,
 )
 _YEARLESS_SLUG_RE = re.compile(
@@ -287,40 +282,11 @@ def _date_from_month_first_match(match: re.Match[str]) -> date | None:
         return None
 
 
-def _year_for_date_before_sunday_number(match: re.Match[str], month: int) -> int | None:
-    """"Sunday 27th September 26th Sunday in Ordinary Time" prints no year.
-
-    Take the year near today in which that day is a Sunday, else the nearest.
-    Only when a Sunday number follows: "27th July - 10th Aug" gives nothing.
-    """
-    if not re.match(r"[_\-\s+]*sunday(?![a-z])", match.string[match.end():], re.IGNORECASE):
-        return None
-    today = date.today()
-    days: list[date] = []
-    for year in (today.year - 1, today.year, today.year + 1):
-        try:
-            days.append(date(year, month, int(match.group(1))))
-        except ValueError:
-            pass
-    if re.search(r"(?<![a-z])sun(?:day)?[,_\-\s+]*$", match.string[: match.start()], re.IGNORECASE):
-        days = [d for d in days if d.weekday() == 6] or days
-    return min(days, key=lambda d: abs((d - today).days)).year if days else None
-
-
 def _date_from_slug_match(match: re.Match[str]) -> date | None:
     month = _MONTH_MAP.get(match.group(2).lower())
     if not month:
         return None
-    digits = match.group(3)
-    if len(digits) == 2 and match.group(4):
-        year = _year_for_date_before_sunday_number(match, month)
-    elif len(digits) == 2 and re.match(
-        # "20 December 10am" / "10.30" is a time, not the year 2010.
-        r"\s*[ap]\.?m\.?(?![a-z])|[.:]\d\d", match.string[match.end(3):], re.IGNORECASE
-    ):
-        return None
-    else:
-        year = _year_from_slug_digits(digits)
+    year = _year_from_slug_digits(match.group(3))
     if year is None or not _is_plausible_bulletin_year(year):
         return None
     try:

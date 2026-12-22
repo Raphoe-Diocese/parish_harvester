@@ -464,7 +464,7 @@ def build_parish_status(
             )
             file_bytes = _row_file_bytes(item, key) if outcome == "ok" else None
             full_run_week = max(
-                str(item.get("full_run_week") or ""),
+                str((report.get("full_run_weeks") or {}).get(key) or ""),
                 str((prev_row or {}).get("full_run_week") or ""),
             )
             previous_pdf = prev_row if isinstance(prev_row, dict) else {}

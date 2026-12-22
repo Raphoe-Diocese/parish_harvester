@@ -67,7 +67,7 @@ def _pdf(path, text):
 def _rerun(tmp_path, new_url, new_text, *, same_bytes=False):
     published = tmp_path / "docs" / "d" / "p.pdf"
     published.parent.mkdir(parents=True, exist_ok=True)
-    shutil.copyfile(FIXTURES / "stamped_text.pdf", published)
+    shutil.copyfile(FIXTURES / "stamped_picture.pdf", published)  # prints no date
     new = _pdf(tmp_path / "new.pdf", new_text)
     row = {
         "outcome": "ok", "url": URL + "?bulletin_date=2026-12-13", "full_run_week": "2026-12-20",

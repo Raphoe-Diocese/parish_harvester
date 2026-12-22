@@ -15,9 +15,11 @@ on trust:
 
 A. the accepted file is proven current: keep it;
 B. it is not proven: replace it only with a file that is proven current;
-C. no accepted file: gain one only when it is proven current. This applies only
-   to a parish that a full or diocese run already tried for this week
-   (full_run_week), so a one-parish run does not tighten anyone else.
+C. no accepted file: gain one only when it is proven current.
+
+All three apply only to a parish that an all-dioceses run already tried for
+this week (full_run_week), so the main Sunday run is always a first look. A
+published copy printing another week's heading date is never used.
 
 A re-run that brings the accepted paper again (same bytes, or the same address
 with nothing in it dated elsewhere) uses the fresh download. The published copy
@@ -50,15 +52,6 @@ def _status_rows(path: Path) -> dict:
         return {}
     rows = data.get("parishes", data) if isinstance(data, dict) else {}
     return rows if isinstance(rows, dict) else {}
-
-
-def _status_week(path: Path) -> str:
-    """The Sunday parish_status.json already holds results for."""
-    try:
-        data = json.loads(Path(path).read_text(encoding="utf-8"))
-        return str(data.get("target_date") or "")
-    except (OSError, ValueError, AttributeError):
-        return ""
 
 
 def _published_pdf(key: str, root: Path) -> Path | None:
@@ -264,6 +257,26 @@ def _same_paper(row: dict, result, proven: bool, why: str) -> bool:
     return proven or not why.startswith(_OTHER_PAPER)
 
 
+def _dated_outside_week(pdf: Path, target: date) -> bool:
+    """True when the published copy prints a heading date from another week.
+
+    A one-parish run can move last_pdf_week on while docs/parishes still holds
+    last Sunday's paper.
+    """
+    from harvester.bulletin_freshness import (
+        read_pdf_page_texts,
+        saved_bulletin_issue_date,
+        week_window,
+    )
+
+    start, end = week_window(target)
+    heading = _first_heading_dates(read_pdf_page_texts(pdf), target)
+    if heading:
+        return not any(start <= d <= end for d in heading)
+    found, _way = saved_bulletin_issue_date(pdf, target=target, url=None)
+    return found is not None and not start <= found <= end
+
+
 def keep_this_weeks_good(
     results: list,
     target: date,
@@ -280,18 +293,18 @@ def keep_this_weeks_good(
 
     rows = _status_rows(status_path)
     week = target.isoformat()
-    rerun = _status_week(status_path) == week
     kept: list[str] = []
     for i, result in enumerate(results):
         ok = getattr(result, "status", "") == "ok"
         stale = bool(getattr(result, "is_stale", False))
         own = getattr(result, "diagnosis", None)
         own = own if isinstance(own, dict) else {}
+        row = rows.get(result.key)
+        row = row if isinstance(row, dict) else {}
+        rerun = str(row.get("full_run_week") or "") == week
         # A newsletter the parish uploaded itself is its own proof.
         if ok and (not rerun or own.get("source") == "parish_upload"):
             continue
-        row = rows.get(result.key)
-        row = row if isinstance(row, dict) else {}
         if row.get("outcome") == "disabled":
             continue
         # last_pdf_week only moves when a harvest accepts a file, and the
@@ -299,19 +312,23 @@ def keep_this_weeks_good(
         # so together they prove an accepted file for this week. The row's
         # outcome itself may already say failed from an earlier re-run.
         source = None
+        outdated = False
         if str(row.get("last_pdf_week") or "") == week:
             source = _published_pdf(result.key, published_root)
             if source is not None and is_archive_landing_page(source):
                 source = None
+            if source is not None and _dated_outside_week(source, target):
+                source, outdated = None, True
 
         rule, why = "", ""
         new_proven = False
         if ok and not stale:
             new_proven, why = proven_current(result.file_path, result.url, target)
         if source is None:
-            if ok and not stale and str(row.get("full_run_week") or "") == week:
+            if ok and not stale:
                 if new_proven:
-                    result.diagnosis = {**own, "second_look": f"gained: {why}"}
+                    note = "replaced" if outdated else "gained"
+                    result.diagnosis = {**own, "second_look": f"{note}: {why}"}
                 else:
                     results[i] = FetchResult(
                         key=result.key,
@@ -322,8 +339,8 @@ def keep_this_weeks_good(
                         diagnosis={**own, "second_look": f"refused: {why}"},
                     )
             continue
-        if rerun:
-            if ok and not stale and _same_paper(row, result, new_proven, why):
+        if ok:
+            if not stale and _same_paper(row, result, new_proven, why):
                 result.diagnosis = {**own, "second_look": "same paper: fresh download used"}
                 continue
             # A failed row's address may belong to the failed attempt.
