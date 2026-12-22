@@ -1,18 +1,18 @@
-# Run tests — run 51185350425
+# Run tests — run 51194157130
 
 - Title: Christmas Masses: every current newsletter read in full, one clear page to find them
-- Event: pull_request · branch claude/christmas-masses · commit f2b26fa1
-- Started: 2026-12-22T22:22:16Z · updated: 2026-12-22T22:24:10Z
+- Event: pull_request · branch claude/christmas-masses · commit 3711379a
+- Started: 2026-12-22T23:08:35Z · updated: 2026-12-22T23:14:31Z
 - Result: **failure**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/51185350425
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/51194157130
 
 ## Jobs
 
 - test: failure
-    - step 'Run extension JavaScript tests': failure
+    - step 'Run tests': failure
 
 ## Warnings and errors (1)
 
 - failure: 1
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/51185350425) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/51194157130) for details.
