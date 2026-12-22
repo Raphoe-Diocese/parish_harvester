@@ -58,9 +58,9 @@ def test_other_sources_do_not_use_publisher_scan_path(scan, monkeypatch):
 
 
 def test_the_permanent_link_reads_the_masthead_too(scan, monkeypatch):
-    monkeypatch.setattr(freshness, "_ocr_first_page_text", lambda _: "Pobal Chríost Rí\n20ú Nollaig 2026\nAifrinn")
+    monkeypatch.setattr(freshness, "_ocr_first_page_text", lambda *a, **k: "Pobal Chríost Rí\n20ú Nollaig 2026\nAifrinn")
     link = "https://www.parishpress.net/bulletin/raphoe/gort-a-choirce"
     assert freshness._publisher_scan_masthead_date(scan.file_path, link) == date(2026, 12, 20)
-    monkeypatch.setattr(freshness, "_ocr_first_page_text", lambda _: "Pobal Chríost Rí\n13ú Nollaig 2026\nAifrinn")
+    monkeypatch.setattr(freshness, "_ocr_first_page_text", lambda *a, **k: "Pobal Chríost Rí\n13ú Nollaig 2026\nAifrinn")
     old = SimpleNamespace(key="gort-a-choirce", url=link, file_path=scan.file_path)
     assert freshness.freshness_verdict_for_ok_result(old, date(2026, 12, 20)).status == "stale"

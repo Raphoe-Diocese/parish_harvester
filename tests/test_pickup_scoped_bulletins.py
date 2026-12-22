@@ -51,7 +51,9 @@ def test_replay_is_bounded_and_only_a_proved_issue_is_saved(tmp_path, monkeypatc
     monkeypatch.setattr(scoped, "proved_bulletin", lambda *a: a[0] == profile and a[2] == SUNDAY)
     path = Path(__file__).parents[1] / "parishes/recipes" / (file + ".json")
     if returns:
-        assert asyncio.run(replay.replay_recipe(path, dest, None, target_date=SUNDAY)) == (dest, "pdf", url)
+        # Youghal's paper prints no date of its own, so the proven Sunday goes with it.
+        given = f"{url}?bulletin_date={SUNDAY.isoformat()}" if profile == "youghal" else url
+        assert asyncio.run(replay.replay_recipe(path, dest, None, target_date=SUNDAY)) == (dest, "pdf", given)
         assert dest.read_bytes() == b"%PDF-checked"
     else:
         with pytest.raises(replay.UnverifiedParishMediaError, match="no Sunday issue date"):
