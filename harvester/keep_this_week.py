@@ -196,6 +196,7 @@ def proven_current(pdf: Path | None, url: str, target: date) -> tuple[bool, str]
     from harvester.bulletin_freshness import (
         _ocr_first_page_text,
         church_calendar_refusal,
+        file_name_dated_elsewhere,
         read_pdf_page_texts,
         saved_bulletin_issue_date,
     )
@@ -233,6 +234,8 @@ def proven_current(pdf: Path | None, url: str, target: date) -> tuple[bool, str]
     heading = _first_heading_dates(pages, target)
     if heading and not any(start <= d <= end for d in heading):
         return False, f"heading date {heading[0].isoformat()} is not this weekend"
+    if way in {"liturgical", "ocr"} and not heading and file_name_dated_elsewhere(url, target):
+        return False, "file name is dated in another week"
     if found is not None and (heading or way == "liturgical"):
         return True, f"printed date {found.isoformat()} ({way})"
     named = extract_date_from_string(name)

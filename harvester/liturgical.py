@@ -367,6 +367,11 @@ def is_church_sunday(named: tuple[str, int | str], sunday: date) -> bool:
     """True when *sunday* is the church Sunday *named*, in the Irish calendar."""
     season, which = named
     name = get_liturgical_name(sunday) or ""
+    # Other names parishes print for the same Sunday.
+    also = {("ordinary time", 34): "Our_Lord_Jesus_Christ_King", ("ordinary time", 1): "Baptism_of_the_Lord",
+            ("christmas", 1): "The_Holy_Family"}.get(named)
+    if also:
+        return name.startswith(also)
     if season == "feast":
         return name.startswith(str(which))
     actual = church_sundays_named(name.replace("_", " "))

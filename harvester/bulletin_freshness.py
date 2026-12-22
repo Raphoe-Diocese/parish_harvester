@@ -1275,7 +1275,16 @@ def church_sunday_on_page(page: str, target: date) -> tuple[date | None, str]:
             continue
         if days(lines[i]) and not days(lines[i]) & this_weekend:
             continue
-        if years or letters or days(near):
+        if years or letters:
+            return target, "liturgical"
+        # Without a year, the day counts only as part of the heading: on the same
+        # line, or on a line that is nothing but the date. "Carol Service Saturday
+        # 20th December" fits a 2025 paper just as well.
+        heading = [lines[i]] + [
+            line for line in lines[max(0, i - 1):i] + lines[i + 1:i + 2]
+            if not re.search(r"[^\W\d_]{2,}", _CHURCH_HEADING_FILLER_RE.sub(" ", line))
+        ]
+        if days(" ".join(heading)) & this_weekend:
             return target, "liturgical"
     return None, ""
 
@@ -1312,7 +1321,9 @@ def church_sunday_refusal(page: str, target: date) -> str:
     dated = {(int(a or d), months[(b or c)[:3].lower()]) for a, b, c, d in _DAY_AND_MONTH_RE.findall(text)}
     dated |= {(int(a), int(b)) for a, b in re.findall(r"\b(\d{1,2})[./-](\d{1,2})[./-](?:20)?\d{2}\b", text)
               if int(b) <= 12}
-    if not dated & weekend:
+    # "Sunday 20th 10am" in a monthly issue has no month beside the day.
+    bare = {int(day) for day in re.findall(r"(?i)\b(?:sat|sun)(?:urday|day)?\.?,?\s+(\d{1,2})(?:st|nd|rd|th)?\b", text)}
+    if not dated & weekend and not bare & {day for day, _ in weekend}:
         return "names a different church Sunday and nothing is dated this weekend"
     return ""
 
@@ -1387,7 +1398,19 @@ def issue_date_from_pages(
         liturgical = _liturgical_date_in_week(page, target)
         if liturgical is not None:
             return liturgical, "liturgical"
-    return church_sunday_on_page(front, target)
+    found, way = church_sunday_on_page(front, target)
+    if found is not None and file_name_dated_elsewhere(url, target):
+        return None, ""
+    return found, way
+
+
+def file_name_dated_elsewhere(url: str | None, target: date) -> bool:
+    """True when the file's own name (not its upload folder) carries a full date from another week."""
+    from .utils import extract_date_from_string
+
+    name = unquote(urlparse(str(url or "")).path).rsplit("/", 1)[-1]
+    named = extract_date_from_string(name) if name else None
+    return named is not None and abs((named - target).days) > 6
 
 
 def _pdf_page_texts(reader: object, max_pages: int | None, source: Path | bytes | None = None) -> list[str]:

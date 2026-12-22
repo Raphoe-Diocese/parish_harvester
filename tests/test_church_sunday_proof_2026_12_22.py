@@ -45,6 +45,8 @@ def test_proved(page):
     "St Mary's Parish\nFourth Sunday of Advent",  # comes round every year
     "Fourth Sunday of Advent\nYear A",  # last year's reading year
     "Fourth Sunday of Advent 21st December 2025",
+    "St X Parish\nFourth Sunday of Advent\nCarol Service Saturday 20th December",  # fits 2025 too
+    "Fourth Sunday of Advent\nLotto draw 19th December",
     "4 Week Advent Journey With Sycamore, 2026",
     "On the Fourth Sunday of Advent 2026 we will bless the crib",
     "Third Sunday of Advent 2026\nMasses\nFourth Sunday of Advent 2026",
@@ -80,6 +82,23 @@ def test_old_name_and_no_date_refused():
 ])
 def test_not_refused(page):
     assert bf.church_sunday_refusal(page, ADVENT_4) == ""
+
+
+@pytest.mark.parametrize("page, target", [
+    ("34th Sunday in Ordinary Time\nChrist the King\nSaturday 7pm John Doe", date(2027, 11, 21)),
+    ("First Sunday after Christmas\nSaturday 7pm", date(2026, 12, 27)),
+    ("1st Sunday in Ordinary Time\nSunday 10am", date(2027, 1, 10)),
+    ("First Sunday of Christmas Year B\nSunday 27th December\nSunday 3rd", date(2027, 1, 3)),
+    ("St X Parish December 2026\nFirst Sunday of Advent\nSunday 20th 10am", ADVENT_4),
+])
+def test_other_names_and_long_issues_are_not_refused(page, target):
+    assert bf.church_sunday_refusal(page, target) == ""
+
+
+def test_church_name_does_not_beat_a_file_named_last_year():
+    page = "Fourth Sunday of Advent, Year B"
+    assert bf.issue_date_from_pages([page], ADVENT_4, url="https://x.ie/b-21st-Dec-2025.pdf")[0] is None
+    assert bf.issue_date_from_pages([page], ADVENT_4, url="https://x.ie/uploads/2020/06/latest.pdf")[0] == ADVENT_4
 
 
 def test_main_gate_refuses(monkeypatch, tmp_path):
