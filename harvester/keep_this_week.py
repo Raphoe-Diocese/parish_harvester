@@ -195,6 +195,7 @@ def proven_current(pdf: Path | None, url: str, target: date) -> tuple[bool, str]
     """
     from harvester.bulletin_freshness import (
         _ocr_first_page_text,
+        church_calendar_refusal,
         read_pdf_page_texts,
         saved_bulletin_issue_date,
     )
@@ -213,6 +214,9 @@ def proven_current(pdf: Path | None, url: str, target: date) -> tuple[bool, str]
         return False, "safeguarding paper"
     if is_archive_landing_page(pdf):
         return False, "printed web page listing many issues"
+    refusal = church_calendar_refusal(pdf, target)
+    if refusal:
+        return False, f"printed date: {refusal}"
     # The issue's own weekend (Friday to Sunday), not the whole harvest week:
     # St John's 13/12 paper prints "14 December" (22/12/2026).
     start, end = target - timedelta(days=2), target
