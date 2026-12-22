@@ -225,8 +225,8 @@ def proven_current(pdf: Path | None, url: str, target: date) -> tuple[bool, str]
     if way == "weighed":
         return True, f"printed date {target.isoformat()} (weighed)"
     found, way = saved_bulletin_issue_date(pdf, target=target, url=None)
-    if way == "weighed":  # only the file's own name speaks against it
-        return False, "file name is dated in another week"
+    if way == "weighed":  # only the file's own name speaks against it: go by the printed heading alone
+        found, way = target, "front_page"
     if found is not None and not start <= found <= end:
         return False, f"printed date {found.isoformat()} is not this weekend"
     if way == "front_outside":

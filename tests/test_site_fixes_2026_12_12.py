@@ -55,13 +55,18 @@ def test_new_no_newsletter_wording_reaches_published_pages():
 def test_borrowed_documents_are_switched_off():
     cards = {
         "kildare_and_leighlin": ["abbeyleix", "allen", "ballinakill", "ballyadams", "caraghprosperous", "carbury"],
-        "dublin": ["loughlinstown"],
     }
     for folder, keys in cards.items():
         for key in keys:
             data = json.loads((Path("parishes/recipes") / folder / f"{key}.json").read_text(encoding="utf-8-sig"))
             assert data.get("skip") is True, key
             assert _recipe_is_inactive(data), key
+
+
+def test_loughlinstown_can_only_take_a_dated_file():
+    data = json.loads(Path("parishes/recipes/dublin/loughlinstown.json").read_text(encoding="utf-8"))
+    assert "/Dec-" in data["href_patterns"] and "policy" in data["href_skip_patterns"]
+    assert ".pdf" not in data["href_patterns"]
 
 
 def test_loughlinstown_policy_is_withheld_from_the_06_12_edition():
@@ -82,9 +87,18 @@ def test_checked_leftovers_and_maths_code():
     assert text == "<p>the 6th of December</p>" and n == 1
 
 
+def test_fossa_and_laragh_repaired_with_dated_names_only():
+    # Switched back on 22/12/2026: the old picks were "11th-Sunday-13th.14th" (June) and "Lenten-Programme".
+    fossa = json.loads(Path("parishes/recipes/kerry/fossa.json").read_text(encoding="utf-8"))
+    laragh = json.loads(Path("parishes/recipes/kilmore/laraghkilmore.json").read_text(encoding="utf-8"))
+    for data in (fossa, laragh):
+        assert not data.get("skip") and ".pdf" not in data["href_patterns"]
+    assert "lent" in laragh["href_skip_patterns"]
+
+
 def test_wrong_documents_held_before_the_13_12_harvest():
-    for path in ("kerry/fossa", "cloyne/ballyhea", "clogher/enniskillen", "kerry/eyeries", "kerry/killarney",
-                 "kilmore/laraghkilmore", "ardagh/kilenummerykillery", "down_and_connor/st-colmcilles",
+    for path in ("cloyne/ballyhea", "clogher/enniskillen", "kerry/eyeries", "kerry/killarney",
+                 "ardagh/kilenummerykillery", "down_and_connor/st-colmcilles",
                  "down_and_connor/glenariffeparish", "tuam/congcrosstheneale", "achonry/curry"):
         data = json.loads((Path("parishes/recipes") / f"{path}.json").read_text(encoding="utf-8-sig"))
         assert data.get("skip") is True and _recipe_is_inactive(data), path

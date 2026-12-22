@@ -69,12 +69,15 @@ def test_wrong_masthead_or_week_does_not_prove_a_glounthaune_issue(monkeypatch):
         assert scoped.proved_bulletin("glounthaune", b"%PDF-genuine", SUNDAY) == expected
 
 
-def test_youghal_needs_both_parish_masthead_and_bulletin_content(monkeypatch):
+def test_youghal_must_show_this_sunday_itself(monkeypatch):
+    # Weekly since December 2026; "This week's Parish Newsletter" can be left up after its week.
+    body = ("\nParish Newsletter\nTel: 024 92270\nMass 10am\nAnniversaries\nConfessions\nCollection\n" + "Notices for the parish. " * 25)
     monkeypatch.setattr(scoped, "PdfReader", lambda b: object())
     for text, expected in [
-        ("PARISH OF YOUGHAL\nSaturday evening\nHoly Family 7.00pm", True),
-        ("PARISH OF YOUGHAL\nThird Sunday of Advent, Year B", False),
-        ("PARISH OF CARRAIG\nSaturday evening\nMass 7pm", False),
+        (f"PARISH OF YOUGHAL\nThird Sunday of Advent 2026\nSunday {SUNDAY.day}th December 2026" + body, True),
+        ("PARISH OF YOUGHAL\nSecond Sunday of Advent\nSunday 6th December 2026" + body, False),
+        ("PARISH OF YOUGHAL\nSaturday evening\nHoly Family 7.00pm", False),
+        (f"PARISH OF CARRAIG\nSunday {SUNDAY.day}th December 2026" + body, False),
     ]:
         monkeypatch.setattr(scoped, "_pdf_page_texts", lambda *a: [text])
         assert scoped.proved_bulletin("youghal", b"%PDF-checked", SUNDAY) == expected
