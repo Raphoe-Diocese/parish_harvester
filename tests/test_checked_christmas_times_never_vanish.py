@@ -92,3 +92,11 @@ def test_the_nine_archived_bulletins_are_accepted_and_pinned():
     for key, r in reviews.items():
         path = ROOT / "docs" / cps.archive_path(r["folder"], key, r["bulletin_date"], 2026).lstrip("/")
         assert hashlib.sha256(path.read_bytes()).hexdigest() == r["mirror_pdf_sha256"], key
+
+
+@pytest.mark.parametrize("folder,key,when", [
+    ("dublin", "baldoyle", "2026-12-22"), ("dublin", "bohernabreena", "2026-12-24"),
+    ("cork_and_ross", "crosshaven", "2026-12-22")])
+def test_the_confessions_found_missing_on_21_december_are_kept(folder, key, when):
+    kept = es.kept_times_entry(es.load_curated()[folder][key], TODAY, 2026, automatic=True)
+    assert when in {c["date"] for c in kept["confessions"]}

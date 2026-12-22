@@ -127,3 +127,24 @@ class SiteLinkTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+def test_a_parish_with_no_newsletter_this_week_keeps_its_address():
+    """21/12/2026: the weekly rewrite forgot 181 parishes, so their archive links vanished."""
+    previous = {"raphoe": {"name": "Raphoe Diocese", "folder_id": "R", "public": True, "parishes": {
+                    "inverparish": {"name": "Inver", "folder_id": "I"}, "ardara": {"name": "Ardara", "folder_id": "OLD"}}},
+                "killala": {"name": "Killala Diocese", "folder_id": "K", "public": True, "parishes": {}}}
+    out = folders_mod.join({"raphoe": {"name": "Raphoe Diocese", "parishes": {"ardara": "Ardara"}}},
+                           [{"Path": "Raphoe Diocese", "ID": "R", "IsDir": True},
+                            {"Path": "Raphoe Diocese/Ardara", "ID": "NEW", "IsDir": True}], previous)
+    assert out["raphoe"]["parishes"] == {"ardara": {"name": "Ardara", "folder_id": "NEW"},
+                                         "inverparish": {"name": "Inver", "folder_id": "I"}}
+    assert out["killala"]["folder_id"] == "K"
+
+
+def test_the_forgotten_addresses_are_back():
+    import json
+    data = json.loads((Path(__file__).parents[1] / "parishes/drive_archive_folders.json").read_text(encoding="utf-8"))
+    for folder, key in (("raphoe", "inverparish"), ("dublin", "baldoyle"), ("dublin", "bohernabreena"),
+                        ("cork_and_ross", "carrigaline"), ("cork_and_ross", "crosshaven"), ("clonfert", "loughrea")):
+        assert data[folder]["parishes"][key]["folder_id"], key
