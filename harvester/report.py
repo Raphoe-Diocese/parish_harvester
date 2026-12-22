@@ -502,6 +502,7 @@ def generate_report(
     report_json: Path,
     report_txt: Path,
     target: date,
+    full_run: bool = False,
 ) -> dict:
     """
     Move downloaded PDFs from raw_dir to current_dir, write report files.
@@ -649,7 +650,11 @@ def generate_report(
     }
 
     reconcile_report_with_recipes(report)
-    _mark_full_run(report, results, target)
+    if full_run:
+        # keep_this_week asks for proof only after an all-dioceses run has
+        # tried a parish this week. Kept beside the rows, not in them, so the
+        # referees that rebuild a row cannot drop it.
+        report["full_run_weeks"] = {r.key: str(target) for r in results}
     # The human-readable report must agree with the deduplicated JSON; the
     # old local bucket variables predated reconciliation and overcounted OK.
     downloaded = report["downloaded"]
@@ -842,19 +847,6 @@ def _recompute_summary(report: dict) -> None:
     }
 
 
-def _mark_full_run(report: dict, results: list, target: date) -> None:
-    """Note which parishes a full or diocese run has tried for this week.
-
-    keep_this_week asks for proof from a parish with no accepted file only
-    after such a try. A single-parish run does not count.
-    """
-    keys = {r.key for r in results}
-    for section in ("downloaded", "html_links", "skipped", "failed", "stale_rejected"):
-        for item in report.get(section) or []:
-            if isinstance(item, dict) and item.get("parish") in keys:
-                item["full_run_week"] = str(target)
-
-
 def merge_diocese_reports(reports: list[dict]) -> dict:
     """Union parish rows from per-diocese harvest reports into one report.
 
@@ -875,6 +867,8 @@ def merge_diocese_reports(reports: list[dict]) -> dict:
         src_date = str(src.get("target_date") or "").strip()
         if src_date and (not out["target_date"] or src_date > str(out["target_date"])):
             out["target_date"] = src_date
+        if src.get("full_run_weeks"):
+            out.setdefault("full_run_weeks", {}).update(src["full_run_weeks"])
         keys: list[str] = []
         for section in ("downloaded", "html_links", "skipped", "failed", "stale_rejected"):
             for item in src.get(section) or []:
@@ -1079,7 +1073,6 @@ def patch_report_for_parishes(
     target: date,
     *,
     current_dir: Path,
-    full_run: bool = False,
 ) -> dict | None:
     """
     Merge one or more parish results into an existing report.json.
@@ -1131,8 +1124,6 @@ def patch_report_for_parishes(
 
     _recompute_summary(report)
     reconcile_report_with_recipes(report)
-    if full_run:
-        _mark_full_run(report, results, target)
     report_json.parent.mkdir(parents=True, exist_ok=True)
     report_json.write_text(json.dumps(report, indent=2), encoding="utf-8")
 

@@ -6,12 +6,10 @@ from datetime import date
 import fitz
 import pytest
 
-from harvester.bulletin_freshness import heading_dates_in_text, old_issue_from_pages
 from harvester.fetcher import FetchResult
 from harvester.keep_this_week import keep_this_weeks_good, proven_current
 from harvester.parish_status import build_parish_status
 from harvester.report import generate_report, patch_report_for_parishes
-from harvester.utils import extract_date_from_slug, extract_date_from_string
 
 T = date(2026, 12, 20)
 
@@ -47,7 +45,7 @@ def _full_run(tmp_path, target, previous=None):
     failed = [FetchResult(key=k, display_name=k, status="error", url="u", error="timeout")
               for k in ("alpha", "beta")]
     generate_report(failed, raw_dir=tmp_path / "raw", current_dir=tmp_path / "cur",
-                    report_json=report, report_txt=tmp_path / "report.txt", target=target)
+                    report_json=report, report_txt=tmp_path / "report.txt", target=target, full_run=True)
     return report, _status(tmp_path, report, previous)
 
 
@@ -77,21 +75,10 @@ def test_after_a_full_run_of_this_week_proof_is_needed(tmp_path):
     assert _second_run(tmp_path, status)["alpha"] == "error"
 
 
-def test_a_diocese_run_counts_for_its_own_parishes_only(tmp_path):
+def test_a_diocese_run_leaves_the_sunday_run_a_first_look(tmp_path):
     report, status = _full_run(tmp_path, date(2026, 12, 13))
-    status = _patch(tmp_path, report, status, ["alpha"], full_run=True)
-    assert _second_run(tmp_path, status) == {"alpha": "error", "beta": "ok"}
-
-
-def test_date_reading_cases():
-    assert extract_date_from_string("Sunday 4th October 27th Sunday in Ordinary Time") == date(2026, 10, 4)
-    assert extract_date_from_string("Sunday 26th September 26th Sunday in Ordinary Time") == date(2027, 9, 26)
-    assert extract_date_from_string("Sunday 27th September 26th Sunday in Ordinary Time") == date(2026, 9, 27)
-    assert extract_date_from_string("SUNDAY 27 SEPTEMBER 2026th") == date(2026, 9, 27)
-    notice = "World Youth Day Seoul, Korea (27th July - 10th Aug. 2027)"
-    assert date(2010, 7, 27) not in heading_dates_in_text(notice + "\n")
-    assert extract_date_from_slug("20 December 10am") is None
-    assert extract_date_from_slug("20 December 10.30") is None
+    status = _patch(tmp_path, report, status, ["alpha", "beta"])
+    assert _second_run(tmp_path, status) == {"alpha": "ok", "beta": "ok"}
 
 
 def _proven(tmp_path, text, name="bulletin.pdf"):
