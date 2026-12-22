@@ -606,6 +606,7 @@ def generate_report(
                 **_file_evidence(dest or r.file_path, target),
                 **_second_look_note(r),
             }
+            _keep_fingerprint(entry, r)
             downloaded.append(entry)
         elif r.status == "html_link":
             html_links.append({
@@ -712,6 +713,15 @@ def _second_look_note(r: "FetchResult") -> dict:
     return {"second_look": diag["second_look"]} if diag.get("second_look") else {}
 
 
+def _keep_fingerprint(entry: dict, r: "FetchResult") -> None:
+    """A kept published copy reports the fingerprint of the accepted download."""
+    diag = r.diagnosis if isinstance(getattr(r, "diagnosis", None), dict) else {}
+    evidence = diag.get("kept_evidence")
+    if evidence:
+        entry.pop("last_pdf_text_sha256", None)
+        entry.update(evidence)
+
+
 def _failure_text(r: "FetchResult") -> str:
     """A failed row must never have an empty reason (Kildare, 20/12/2026)."""
     if r.error:
@@ -761,6 +771,7 @@ def _result_to_report_entry(
             **_bulletin_date_fields(r.url, pdf_path=r.file_path, target=target),
             **_file_evidence(dest or r.file_path, target),
         }
+        _keep_fingerprint(entry, r)
         diag = r.diagnosis if isinstance(getattr(r, "diagnosis", None), dict) else {}
         if diag.get("recovery") == "site_discovery":
             # Stitch writes this into parishes/site_patterns.json so the Brain
@@ -978,6 +989,7 @@ def keep_this_weeks_downloads(
     Returns the keys kept.
     """
     from .fetcher import FetchResult
+    from .keep_this_week import kept_evidence
 
     try:
         report = json.loads(Path(report_path).read_text(encoding="utf-8"))
@@ -1007,7 +1019,11 @@ def keep_this_weeks_downloads(
             url=str(entry.get("url") or r.url),
             file_path=proof,
             file_type=str(entry.get("file_type") or "pdf"),
-            diagnosis={"kept_from_earlier_run": True, "this_run_error": (r.error or r.stale_reason or "")[:300]},
+            diagnosis={
+                "kept_from_earlier_run": True,
+                "this_run_error": (r.error or r.stale_reason or "")[:300],
+                "kept_evidence": kept_evidence(entry, target.isoformat()),
+            },
         )
         kept.append(r.key)
     return kept
