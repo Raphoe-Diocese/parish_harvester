@@ -1,16 +1,18 @@
-# Run tests — run 51159693984
+# Run tests — run 51185350425
 
-- Title: Merge pull request #849 from Raphoe-Diocese/claude/keep-athlone
-- Event: push · branch main · commit 2610afe0
-- Started: 2026-12-22T20:17:44Z · updated: 2026-12-22T20:25:03Z
-- Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/51159693984
+- Title: Christmas Masses: every current newsletter read in full, one clear page to find them
+- Event: pull_request · branch claude/christmas-masses · commit f2b26fa1
+- Started: 2026-12-22T22:22:16Z · updated: 2026-12-22T22:24:10Z
+- Result: **failure**
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/51185350425
 
 ## Jobs
 
-- test: success
+- test: failure
+    - step 'Run extension JavaScript tests': failure
 
-## Warnings and errors (0)
+## Warnings and errors (1)
 
+- failure: 1
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/51159693984) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/51185350425) for details.
