@@ -55,13 +55,18 @@ def test_new_no_newsletter_wording_reaches_published_pages():
 def test_borrowed_documents_are_switched_off():
     cards = {
         "kildare_and_leighlin": ["abbeyleix", "allen", "ballinakill", "ballyadams", "caraghprosperous", "carbury"],
-        "dublin": ["loughlinstown"],
     }
     for folder, keys in cards.items():
         for key in keys:
             data = json.loads((Path("parishes/recipes") / folder / f"{key}.json").read_text(encoding="utf-8-sig"))
             assert data.get("skip") is True, key
             assert _recipe_is_inactive(data), key
+
+
+def test_loughlinstown_can_only_take_a_dated_file():
+    data = json.loads(Path("parishes/recipes/dublin/loughlinstown.json").read_text(encoding="utf-8"))
+    assert "/Dec-" in data["href_patterns"] and "policy" in data["href_skip_patterns"]
+    assert ".pdf" not in data["href_patterns"]
 
 
 def test_loughlinstown_policy_is_withheld_from_the_06_12_edition():

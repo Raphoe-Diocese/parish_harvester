@@ -32,7 +32,7 @@ def test_millstreet_selects_the_exact_issue_not_first_or_newest_url():
 
 
 def test_millstreet_recipe_uses_plain_listing_and_prints_the_article(monkeypatch, tmp_path):
-    path = ROOT / "parishes/recipes/kerry/millstreet.json"
+    path = ROOT / "tests/fixtures/millstreet_archive_recipe.json"  # the archive reader, as used until 13/12/2026
     recipe = json.loads(path.read_text())
     assert recipe["start_url"] == ARCHIVE
     assert recipe["site_type"] == "http_scrape_newest_html"
@@ -56,7 +56,7 @@ def test_millstreet_recipe_uses_plain_listing_and_prints_the_article(monkeypatch
 
 
 def test_millstreet_does_not_retry_unavailable_https_listing_over_http(monkeypatch, tmp_path):
-    path = ROOT / "parishes/recipes/kerry/millstreet.json"
+    path = ROOT / "tests/fixtures/millstreet_archive_recipe.json"  # the archive reader, as used until 13/12/2026
     fetched = []
 
     def miss(url, **kwargs):
@@ -67,3 +67,10 @@ def test_millstreet_does_not_retry_unavailable_https_listing_over_http(monkeypat
     with pytest.raises(replay.UnverifiedParishMediaError):
         asyncio.run(replay.replay_recipe(path, tmp_path / "millstreet.pdf", object(), target_date=WEEK))
     assert fetched == [ARCHIVE]
+
+
+def test_live_recipe_uses_the_parishs_own_pdf():
+    # millstreet.ie changed its addresses in December 2026; the parish's PDF is on its page on the diocese site.
+    recipe = json.loads((ROOT / "parishes/recipes/kerry/millstreet.json").read_text())
+    assert recipe["start_url"] == "https://www.dioceseofkerry.ie/parish/millstreet/"
+    assert recipe["site_type"] == "http_scrape_newest_pdf" and not recipe.get("skip")

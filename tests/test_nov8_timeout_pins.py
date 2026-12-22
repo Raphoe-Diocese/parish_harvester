@@ -107,14 +107,6 @@ class Nov8TimeoutPinTests(unittest.TestCase):
         self.assertIn("Newsletter-", recipe["href_patterns"])
         self.assertFalse(recipe.get("skip", False))
 
-    def test_crossmolina_predicts_new_week_using_parish_owned_document(self) -> None:
-        recipe = _recipe("parishes/recipes/killala/crossmolina.json")
-        self.assertIn("/2026/11/8th-November-Crossmolina-Parish-Newsletter.pdf", recipe["start_url"])
-        self.assertNotIn("churchtv.ie", recipe["start_url"])
-        self.assertEqual(recipe["site_type"], "predicted_dated_pdf")
-        self.assertEqual(recipe["playbook_type"], "predicted_dated_pdf")
-        self.assertGreaterEqual(int(recipe["weeks_ahead"]), 1)
-
     def test_same_dated_images_do_not_mix_weeks(self) -> None:
         mixed = _same_dated_image_group(
             [

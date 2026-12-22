@@ -2449,17 +2449,14 @@ class HarvestMissRecipeTests(unittest.TestCase):
             "https://kincasslagh.ie/app/uploads/2026/11/Nesletter-21-28-Nov-1.pdf",
         )
 
-    def test_crossmolina_predicts_parish_owned_dated_pdf_not_churchtv(self) -> None:
+    def test_crossmolina_takes_only_its_own_dated_newsletter(self) -> None:
+        # 22/12/2026: the parish's paper moved to its ChurchTV page, which also shows other parishes' files.
         recipe = json.loads(
             Path("parishes/recipes/killala/crossmolina.json").read_text(encoding="utf-8")
         )
-        self.assertEqual(recipe["site_type"], "predicted_dated_pdf")
-        self.assertEqual(recipe["playbook_type"], "predicted_dated_pdf")
-        self.assertIn("crossmolinaparish.com", recipe["start_url"])
-        self.assertNotIn("churchtv.ie", recipe["start_url"])
-        self.assertIn("8th-November-Crossmolina-Parish-Newsletter.pdf", recipe["start_url"])
-        self.assertGreaterEqual(int(recipe["weeks_ahead"]), 1)
-        self.assertNotIn("/2021/02/", recipe["start_url"])
+        self.assertEqual(recipe["start_url"], "https://www.churchtv.ie/crossmolina/")
+        self.assertEqual(recipe["href_patterns"], ["Crossmolina-Parish-Newsletter"])
+        self.assertEqual(recipe["bulletin_layout"]["strategy"], "newest_dated")
 
     def test_four_nov8_pdfs_replace_1_november_examples(self) -> None:
         cases = {
