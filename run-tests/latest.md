@@ -1,10 +1,10 @@
-# Run tests — run 51031823193
+# Run tests — run 51033068499
 
-- Title: Raphoe: permanent weekly link and this week's paper; take down three wrong papers
-- Event: pull_request · branch claude/raphoe-permanent-link · commit b621ee79
-- Started: 2026-12-22T10:16:30Z · updated: 2026-12-22T10:22:29Z
+- Title: Merge pull request #847 from Raphoe-Diocese/claude/raphoe-permanent-link
+- Event: push · branch main · commit 3dcf1f01
+- Started: 2026-12-22T10:22:45Z · updated: 2026-12-22T10:27:46Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/51031823193
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/51033068499
 
 ## Jobs
 
@@ -13,4 +13,4 @@
 ## Warnings and errors (0)
 
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/51031823193) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/51033068499) for details.
