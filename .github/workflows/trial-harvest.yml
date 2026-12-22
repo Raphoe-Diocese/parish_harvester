@@ -92,7 +92,7 @@ jobs:
           HARVEST_KEEP_CURRENT_PDFS: "1"
           HARVEST_MATRIX_SLICE: "1"
           PP_MIDWEEK_PICKUP: "1"
-        run: xvfb-run -a python trial/run_slice.py ${{ matrix.diocese }} 2026-12-20 ${{ matrix.part }} ${{ matrix.parts }}
+        run: timeout 2400 xvfb-run -a python trial/run_slice.py ${{ matrix.diocese }} 2026-12-20 ${{ matrix.part }} ${{ matrix.parts }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:
