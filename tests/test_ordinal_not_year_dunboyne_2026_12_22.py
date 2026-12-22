@@ -21,3 +21,18 @@ def test_two_digit_year_slugs_still_read():
 def test_old_paper_with_a_far_future_notice_still_stays_out():
     front = "Saturday 26th September 2026 - Sunday 4th October 2026\n" + NOTICE + "\n"
     assert old_issue_from_pages([front], TARGET) == date(2026, 10, 4)
+
+
+def test_a_sunday_number_after_the_date_keeps_the_old_paper_out():
+    heading = "Sunday 27th September 26th Sunday in Ordinary Time"
+    assert extract_date_from_string(heading) == date(2026, 9, 27)
+    assert old_issue_from_pages([heading + "\n"], TARGET) == date(2026, 9, 27)
+
+
+def test_four_digit_year_is_never_split():
+    assert extract_date_from_string("SUNDAY 27 SEPTEMBER 2026th") == date(2026, 9, 27)
+
+
+def test_clean_far_future_notice_does_not_keep_an_old_paper_in():
+    front = "20 September, 2026\nWorld Youth Day Seoul: 10th Aug. 2027\n"
+    assert old_issue_from_pages([front], TARGET) == date(2026, 9, 20)
