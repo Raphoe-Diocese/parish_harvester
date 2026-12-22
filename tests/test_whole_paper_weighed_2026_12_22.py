@@ -1,0 +1,61 @@
+"""The whole paper is weighed, so a two-column masthead no longer loses this week's issue (22/12/2026)."""
+from datetime import date
+
+import pytest
+
+from harvester.bulletin_freshness import weighed_as_this_week
+from harvester.utils import extract_date_from_string
+
+SUNDAY = date(2026, 12, 20)
+PAD = "\nParish office opening hours and notices for all the parishioners of the parish. " * 8
+
+
+def ok(text, target=SUNDAY, url=None):
+    return weighed_as_this_week([text + PAD], target, url)[0]
+
+
+@pytest.mark.parametrize("text", [
+    # St John's Cathedral Limerick, Clones, Enniskeane, Ballymacward, Taughmaconnell, Cherry Orchard.
+    "Newsletter Sunday 20th Dec 2026 Priests of the Parish Mass Intentions\nSaturday 19th 6pm Vigil",
+    "Christmas Vigil & Christmas Day: 20th December 2026 Fourth Sunday\nFourth Sunday of Advent\nSaturday 26th December",
+    "20th December 2026 is part of the priest's income\nNo newsletter on weekend December 13th: \u20ac2,065\nSunday 27th December",
+    "SATURDAY 19th. VIGIL MASS @ 7pm. FOURTH SUNDAY OF ADVENT.\nNEW YEAR (2027) STARTING ON SUNDAY 3rd. JANUARY",
+    "Fourth Sunday of Advent Castlesampson NS: Thanks\nSun 20th 11am Joe & Stephen\nappeals during 2026",
+    "20th December 2026, Fourth Sunday of Advent\nSunday 13th Dec 2026 for the SVP",
+])
+def test_this_weeks_real_papers(text):
+    assert ok(text)
+
+
+@pytest.mark.parametrize("text", [
+    "13th December 2026\nThird Sunday of Advent\nCarol Service Sunday 20th December 2026\nMonday 21st December",
+    "Fourth Sunday of Advent\nSunday 21st December\nThursday 25th December\nHappy New Year 2026",  # 2025 paper
+    "Fourth Sunday of Advent\nSunday 24th December\nMonday 25th December 2023",
+    "This Weekends Masses 14th to 20th of Dec 2026\nOn the 19th of December we will be cleaning",  # Kilmore West, 13/12
+    "Join us on the Third Sunday of Advent and the Fourth Sunday of Advent 2026",
+    "20th December 2025\nFourth Sunday of Advent 2026\nSunday 20th December",
+    "Parish news 2026 with no date at all",
+])
+def test_other_weeks_and_years(text):
+    assert not ok(text)
+
+
+def test_todays_paper_is_not_next_weeks():
+    text = "20th December 2026 Fourth Sunday of Advent\nSunday 27th December 2026 Feast of the Holy Family\nSaturday 26th December"
+    assert ok(text) and not ok(text, date(2026, 12, 27))
+
+
+def test_file_name():
+    dated = "https://claraparish.com/wp/2026/12/19/parish-newsletter-20th-december-2026/"
+    text = "Saturday 19th December @7.00pm\nSunday 20th December @10.00am\nTuesday 22nd December"
+    assert ok(text, url=dated) and not ok(text)
+    good = "Newsletter Sunday 20th Dec 2026\nSunday 20th 11am"
+    assert not ok(good, url="https://x.ie/Newsletter-13-December-2026.pdf")
+    assert ok(good, url="https://rathdrumparish.ie/Newsletter-Sunday-20-December-2027-page-1.jpg")
+
+
+def test_year_first_file_name_settled_by_folder():
+    base = "https://stjohns.ie/wp-content/uploads/2026/12/newsletter-"
+    assert extract_date_from_string(base + "261220.pdf") == SUNDAY
+    assert extract_date_from_string(base + "131226.pdf") == date(2026, 12, 13)
+    assert extract_date_from_string("https://x.ie/wp-content/uploads/2020/12/news-261220.pdf") == date(2020, 12, 26)

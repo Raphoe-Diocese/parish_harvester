@@ -221,7 +221,12 @@ def proven_current(pdf: Path | None, url: str, target: date) -> tuple[bool, str]
     # The issue's own weekend (Friday to Sunday), not the whole harvest week:
     # St John's 13/12 paper prints "14 December" (22/12/2026).
     start, end = target - timedelta(days=2), target
+    found, way = saved_bulletin_issue_date(pdf, target=target, url=url)
+    if way == "weighed":
+        return True, f"printed date {target.isoformat()} (weighed)"
     found, way = saved_bulletin_issue_date(pdf, target=target, url=None)
+    if way == "weighed":  # only the file's own name speaks against it
+        return False, "file name is dated in another week"
     if found is not None and not start <= found <= end:
         return False, f"printed date {found.isoformat()} is not this weekend"
     if way == "front_outside":

@@ -1508,6 +1508,8 @@ def saved_bulletin_issue_date(
         found = _date_from_pdf_text(text, None)
         return found, "legacy" if found is not None else ""
     pages = read_pdf_page_texts(path)
+    if any(page.strip() for page in pages) and weighed_as_this_week(pages, target, url)[0]:
+        return target, "weighed"
     found, way = issue_date_from_pages(pages, target, url=url)
     if found is not None or way == "front_outside":
         return found, way
@@ -1516,6 +1518,8 @@ def saved_bulletin_issue_date(
     ocr_text = _ocr_first_page_text(path)
     if not ocr_text.strip():
         return None, ""
+    if weighed_as_this_week([ocr_text], target, url)[0]:
+        return target, "weighed"
     ocr_found, ocr_way = issue_date_from_pages([ocr_text], target, url=None)
     if ocr_way == "church_name":
         return (None, "") if file_name_dated_elsewhere(url, target) else (ocr_found, ocr_way)
@@ -1669,6 +1673,8 @@ def pdf_body_heading_verdict(
     text = read_pdf_text_head(path)
     if not text.strip():
         return None
+    if weighed_as_this_week([text], target, url)[0]:
+        return FreshnessVerdict(status="fresh", extracted_date=target, reason="whole_paper_weighed", days_from_target=0)
     finglas_issue = greater_finglas_issue_date(text)
     if finglas_issue is not None:
         return verdict_for_extracted_date(finglas_issue, target)
@@ -1833,6 +1839,8 @@ def pdf_date_before_harvest_week(path: Path, target: date) -> date | None:
     except OSError:
         return None
     if not pages or not any(page.strip() for page in pages):
+        return None
+    if weighed_as_this_week(pages, target)[0]:
         return None
     front = text_date_before_harvest_week(pages[0], target)
     if front is not None:
@@ -2360,7 +2368,7 @@ def freshness_verdict_for_ok_result(
                 path, target=target, url=url or None
             )
             if printed is not None and proof in {
-                "front_page", "later_page", "liturgical", "ocr"
+                "front_page", "later_page", "liturgical", "ocr", "weighed"
             }:
                 printed_verdict = verdict_for_extracted_date(printed, target)
                 if printed_verdict.status == "fresh" and printed <= target:
@@ -2864,3 +2872,147 @@ def old_issue_from_pages(pages: list[str], target: date, report_date: date | Non
     if header_names_target(front, target):
         return None
     return printed
+
+
+# --- Weighing the whole paper (Frank, 22/12/2026) -----------------------------
+# 20/12/2026: about 20 parishes' real papers were refused because the date sat in a
+# two-column line ("Newsletter Sunday 20th Dec 2026 Priests of the Parish"). A person
+# looks at the whole page: this Sunday's date, the church Sunday, the file's name, the
+# week's Mass dates, and nothing from last weekend but the collection.
+_MONEY_LINE_RE = re.compile(
+    r"(?i)[€£]|\b(?:collections?|offertory|envelopes?|contributions?|donations?|lotto|lottery|draw|jackpot|winners?|raffle"
+    r"|bingo|results?|thank(?:s| you)|last\s+(?:week|sunday|weekend)|recent)\b"
+)
+_ANNOUNCED_RE = re.compile(
+    r"(?i)\b(?:next\s+(?:week|sunday|weekend)|readings?\s+for|(?:on|for|from|until|before)\s+the\s+(?:[\w-]+\s+){1,2}sunday)\b"
+)
+_NUMERIC_DATE_RE = re.compile(r"(?<![\d./-])(\d{1,2})[./-](\d{1,2})[./-](20\d\d|\d\d)(?![\d./-])")
+_LONG_DATE_RE = re.compile(
+    rf"(?i)(?<![.\w])(?:(\d{{1,2}})\s*(?:st|nd|rd|th|ú)?\s*(?:of\s+)?({_MONTH_WORDS}|nollaig|eanáir|eanair)"
+    rf"|({_MONTH_WORDS})\s+(\d{{1,2}})(?:st|nd|rd|th)?)\s*,?\s*(20\d\d)?(?![^\W_])"
+)
+_PAIR_DATE_RE = re.compile(
+    rf"(?i)\b(\d{{1,2}})(?:st|nd|rd|th)?\s*(?:/|&|and|-|–)\s*(\d{{1,2}})(?:st|nd|rd|th)?\s+({_MONTH_WORDS})\b"
+)
+
+
+def _dates_on_line(line: str) -> list[tuple[int, int, int | None]]:
+    """(day, month, year or None) for every date on the line."""
+    months = {name[:3].lower(): number for number, name in enumerate(_MONTH_WORDS.split("|")[:12], start=1)}
+    months |= {"nol": 12, "ean": 1}
+    found = [(int(a or d), months[(b or c)[:3].lower()], int(y) if y else None)
+             for a, b, c, d, y in _LONG_DATE_RE.findall(line)]
+    found += [(int(a), months[m[:3].lower()], None) for a, _b, m in _PAIR_DATE_RE.findall(line)]
+    found += [(int(a), int(b), int(y) if len(y) == 4 else 2000 + int(y))
+              for a, b, y in _NUMERIC_DATE_RE.findall(line) if int(b) <= 12]
+    return found
+
+
+_WEEKDAY_DATE_RE = re.compile(
+    rf"(?i)\b(mon|tue|wed|thu|fri|sat|sun)[a-z]*\.?,?\s+(?:the\s+)?(\d{{1,2}})(?!\s*[.:]\s*\d)(?!\s*(?:am|pm)\b)\s*(?:st|nd|rd|th)?\b"
+    rf"(?:\s*(?:of\s+)?({_MONTH_WORDS})\b)?"
+)
+_WEEKDAYS = ("mon", "tue", "wed", "thu", "fri", "sat", "sun")
+
+
+def _weekdays_fit(lines: list[str], target: date) -> tuple[int, int]:
+    """(right, wrong) for "Sunday 20th", "Thurs 24th Dec" from this Saturday to eight days on.
+
+    A day of the week with a date belongs to one year in five or six, so last year's
+    Fourth Sunday of Advent paper ("Sunday 21st December") cannot pass for this one.
+    """
+    months = {name[:3].lower(): number for number, name in enumerate(_MONTH_WORDS.split("|")[:12], start=1)}
+    window = [target + timedelta(days=n) for n in range(-1, 9)]
+    right = wrong = 0
+    for line in lines:
+        for weekday, number, month in _WEEKDAY_DATE_RE.findall(line):
+            for day in window:
+                if day.day == int(number) and (not month or months[month[:3].lower()] == day.month):
+                    if _WEEKDAYS[day.weekday()] == weekday[:3].lower():
+                        right += 1
+                    elif month:
+                        wrong += 1
+    return right, wrong
+
+
+def _range_ends_on(line: str, day: int) -> bool:
+    return bool(re.search(rf"(?i)(?:\bto|\buntil|\btill|\d(?:st|nd|rd|th)?\s*[–-])\s*(?:sun\w*\s+)?{day}(?:st|nd|rd|th)?\b", line))
+
+
+def weighed_as_this_week(pages: list[str], target: date, url: str | None = None) -> tuple[bool, str]:
+    """True when the whole paper, taken together, can only be the harvest Sunday's.
+
+    Either this Sunday's full date (with the year) and one more sign, or the church
+    Sunday with days of the week that fit this year. Refused by anything that points
+    elsewhere: a file name dated in another week, this weekend's date in another year,
+    last weekend's date outside money and thanks, another church Sunday as a heading,
+    or no mention of this year or next.
+    """
+    from .liturgical import church_sundays_named, is_church_sunday
+    from .utils import extract_date_from_string
+
+    lines = [" ".join(line.split()) for page in pages[:2] for line in _nonempty_text_lines(page)]
+    text = " ".join(lines)
+    if len(re.sub(r"\W", "", text)) < 400:
+        return False, ""
+    saturday, week_ago = target - timedelta(days=1), {target - timedelta(days=n) for n in (7, 8)}
+    weekend = {(d.day, d.month) for d in (saturday, target)}
+    name = unquote(urlparse(str(url or "")).path).rstrip("/").rsplit("/", 1)[-1].replace("_", " ").replace("-", " ")
+    name_dates = [] if _range_ends_on(name, target.day) else _dates_on_line(name)
+    named_day = any((d, m) in weekend and y in (None, target.year) for d, m, y in name_dates)
+    named_full = any((d, m) in weekend and y == target.year for d, m, y in name_dates) or bool(name_dates) and (
+        extract_date_from_string(name.replace(" ", "-")) in (target, saturday))
+    if not named_full and not {int(y) for y in _FULL_YEAR_RE.findall(text)} & {target.year, target.year + 1}:
+        return False, "this year is not printed"
+
+    def is_near(named, weeks) -> bool:
+        return any(is_church_sunday(named, target + timedelta(days=7 * n)) for n in weeks)
+
+    ahead = {(d.day, d.month) for d in (target + timedelta(days=n) for n in range(1, 8))}
+    full_date = church = title = False
+    coming: set[tuple[int, int]] = set()
+    against = ""
+    for line in lines:
+        money, told = bool(_MONEY_LINE_RE.search(line)), bool(_ANNOUNCED_RE.search(line))
+        # A feast (Holy Family) is announced a week early and is also a church's name.
+        here = [n for n in church_sundays_named(line) if n[0] != "feast"]
+        this_church = any(is_church_sunday(n, target) for n in here) and not told
+        church = church or this_church
+        dates = _dates_on_line(line)
+        for day, month, year in dates:
+            if (day, month) in weekend and year is not None:
+                if year != target.year:
+                    return False, f"prints {day}/{month}/{year}"
+                # "14th to 20th December 2026" ends here; it does not start here.
+                ends = _range_ends_on(line, day)
+                if day == target.day and not money and not told and not ends:
+                    full_date = True
+                    title = title or (this_church and len(dates) <= 2 and len(line) < 110)
+            if (day, month) in ahead and year in (None, target.year, target.year + 1):
+                coming.add((day, month))
+            if not money and not against and (day, month) in {(d.day, d.month) for d in week_ago} and year in (None, target.year):
+                against = f"dated last weekend: {line[:60]}"
+        for named in here:
+            if len(line) < 60 and not is_near(named, range(4)) and not against:
+                against = f"names another church Sunday: {line[:60]}"
+    # Rathdrum named its 20/12/2026 paper "20-December-2027": only next year's date on
+    # the same day, and this Sunday's full date on the paper, is taken as a slip.
+    if file_name_dated_elsewhere(url, target):
+        slip = full_date and any((d, m) in weekend and y == target.year + 1 for d, m, y in name_dates)
+        if not slip:
+            return False, "the file name is dated in another week"
+    if against and not (title and not against.startswith("names")):
+        return False, against
+    right, wrong = _weekdays_fit(lines, target)
+    if wrong > right:
+        return False, "its days of the week belong to another year"
+    signs = [label for label, on in (
+        ("full date", full_date), ("church Sunday", church), ("file name", named_day or named_full),
+        ("days of the week fit", right >= 1), ("the week ahead", len(coming) >= 2)) if on]
+    proved = (
+        (full_date and len(signs) >= 2)
+        or (church and right >= 1 and not wrong)
+        # Clara, Mohill, Bonnybrook: the date and year are only in the paper's own file name.
+        or (named_full and right >= 2 and not wrong)
+    )
+    return proved, " + ".join(signs)
