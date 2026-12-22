@@ -280,10 +280,16 @@ def _dated_outside_week(pdf: Path, target: date) -> bool:
         read_pdf_page_texts,
         saved_bulletin_issue_date,
         week_window,
+        weighed_as_this_week,
     )
 
     start, end = week_window(target)
     heading = _first_heading_dates(read_pdf_page_texts(pdf), target)
+    # Athlone's first dated line is its column for "Monday 21st December - Sunday 27th December",
+    # so its real 20/12/2026 paper was dropped when the website was slow. Weigh such a paper;
+    # a heading from before this week is never excused.
+    if not any(d < start for d in heading) and weighed_as_this_week(read_pdf_page_texts(pdf, 2), target)[0]:
+        return False
     if heading:
         return not any(start <= d <= end for d in heading)
     found, _way = saved_bulletin_issue_date(pdf, target=target, url=None)
