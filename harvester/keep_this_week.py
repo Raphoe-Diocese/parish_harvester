@@ -8,6 +8,17 @@ fails, and parish_status shows a file was accepted for this same target week,
 and its published PDF (docs/parishes/<diocese>/<key>.pdf) is still there, the
 harvest reuses that PDF instead of dropping the parish.
 
+Second look (22/12/2026): a re-run of the week of 20/12 "succeeded" with old
+files (Avoca's July 2024 holiday schedule, Nenagh's April issue) because this
+week's address had already been seen. So in a re-run an ok result is not taken
+on trust:
+
+A. the accepted file is proven current: keep it;
+B. it is not proven: replace it only with a file that is proven current;
+C. no accepted file: gain one only when it is proven current.
+
+The first run of a new week is not affected.
+
 It never applies across weeks: on Sunday the target week is new, so last
 week's file is never reused.
 """
@@ -16,8 +27,9 @@ from __future__ import annotations
 import json
 import re
 import shutil
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
+from urllib.parse import unquote, urlparse
 
 from harvester.config import BASE_DIR, PARISH_STATUS_JSON
 
@@ -32,6 +44,15 @@ def _status_rows(path: Path) -> dict:
         return {}
     rows = data.get("parishes", data) if isinstance(data, dict) else {}
     return rows if isinstance(rows, dict) else {}
+
+
+def _status_week(path: Path) -> str:
+    """The Sunday parish_status.json already holds results for."""
+    try:
+        data = json.loads(Path(path).read_text(encoding="utf-8"))
+        return str(data.get("target_date") or "")
+    except (OSError, ValueError, AttributeError):
+        return ""
 
 
 def _published_pdf(key: str, root: Path) -> Path | None:
@@ -68,6 +89,51 @@ def is_archive_landing_page(pdf: Path) -> bool:
     return len(set(m.group(0).lower() for m in _DATE_TITLE_RE.finditer(text))) >= 3
 
 
+NO_PROOF_ERROR = "second look: no proof this is this week's newsletter"
+_SAFEGUARDING_TITLE_RE = re.compile(r"safeguarding\s+(?:children\s+)?(?:newsletter|news\b)", re.I)
+
+
+def proven_current(pdf: Path | None, url: str, target: date) -> tuple[bool, str]:
+    """(proven, why) using only what is printed in the file or in its own name.
+
+    The ?bulletin_date= stamp, the upload folder and the harvest week are
+    never proof. A printed issue date outside the week beats the file name.
+    """
+    from harvester.bulletin_freshness import (
+        read_pdf_page_texts,
+        saved_bulletin_issue_date,
+    )
+    from harvester.report import _pdf_error_page_reason
+    from harvester.utils import extract_date_from_string
+
+    if pdf is None or not Path(pdf).is_file():
+        return False, "no file"
+    pdf = Path(pdf)
+    if _pdf_error_page_reason(pdf):
+        return False, "web error page"
+    # The path's last part only: no query stamp and no upload folder.
+    name = unquote(urlparse(str(url or "")).path).rsplit("/", 1)[-1]
+    front = next(iter(read_pdf_page_texts(pdf, max_pages=1)), "")
+    if "safeguard" in name.lower() or _SAFEGUARDING_TITLE_RE.search(front[:300]):
+        return False, "safeguarding paper"
+    if is_archive_landing_page(pdf):
+        return False, "printed web page listing many issues"
+    # The issue's own weekend (Friday to Sunday), not the whole harvest week:
+    # St John's 13/12 paper prints "14 December" (22/12/2026).
+    start, end = target - timedelta(days=2), target
+    found, way = saved_bulletin_issue_date(pdf, target=target, url=None)
+    if found is not None:
+        if start <= found <= end:
+            return True, f"printed date {found.isoformat()} ({way})"
+        return False, f"printed date {found.isoformat()} is not this weekend"
+    if way == "front_outside":
+        return False, "front page is dated outside the week"
+    named = extract_date_from_string(name)
+    if named is not None and start <= named <= end:
+        return True, f"file name dated {named.isoformat()}"
+    return False, "no printed date or dated file name for this weekend"
+
+
 def keep_this_weeks_good(
     results: list,
     target: date,
@@ -75,31 +141,79 @@ def keep_this_weeks_good(
     status_path: Path = PARISH_STATUS_JSON,
     published_root: Path = PUBLISHED_PARISH_PDFS,
 ) -> list[str]:
-    """Swap failed results for this week's already-published PDF. Returns kept keys."""
+    """Swap failed or unproven results for this week's published PDF.
+
+    Returns the keys whose published PDF was kept. In a re-run, an ok result
+    for a parish with no accepted file and no proof becomes an error.
+    """
     from harvester.fetcher import FetchResult
 
     rows = _status_rows(status_path)
     week = target.isoformat()
+    rerun = _status_week(status_path) == week
     kept: list[str] = []
     for i, result in enumerate(results):
-        if getattr(result, "status", "") == "ok":
+        ok = getattr(result, "status", "") == "ok"
+        stale = bool(getattr(result, "is_stale", False))
+        own = getattr(result, "diagnosis", None)
+        own = own if isinstance(own, dict) else {}
+        # A newsletter the parish uploaded itself is its own proof.
+        if ok and (not rerun or own.get("source") == "parish_upload"):
             continue
         row = rows.get(result.key)
+        row = row if isinstance(row, dict) else {}
+        if row.get("outcome") == "disabled":
+            continue
         # last_pdf_week only moves when a harvest accepts a file, and the
         # published slice is deleted once a parish stops being ok at OCR time,
         # so together they prove an accepted file for this week. The row's
         # outcome itself may already say failed from an earlier re-run.
-        if not isinstance(row, dict) or row.get("outcome") == "disabled":
+        source = None
+        if str(row.get("last_pdf_week") or "") == week:
+            source = _published_pdf(result.key, published_root)
+            if source is not None and is_archive_landing_page(source):
+                source = None
+
+        rule, why = "", ""
+        new_proven = False
+        if ok and not stale:
+            new_proven, why = proven_current(result.file_path, result.url, target)
+        if source is None:
+            if ok and not stale:
+                if new_proven:
+                    result.diagnosis = {**own, "second_look": f"gained: {why}"}
+                else:
+                    results[i] = FetchResult(
+                        key=result.key,
+                        display_name=result.display_name,
+                        status="error",
+                        url=result.url,
+                        error=NO_PROOF_ERROR,
+                        diagnosis={**own, "second_look": f"refused: {why}"},
+                    )
             continue
-        if str(row.get("last_pdf_week") or "") != week:
-            continue
-        source = _published_pdf(result.key, published_root)
-        if source is None or is_archive_landing_page(source):
-            continue
+        if rerun:
+            # A failed row's address may belong to the failed attempt.
+            old_url = str(row.get("url") or "") if row.get("outcome") == "ok" else ""
+            old_proven, old_why = proven_current(source, old_url, target)
+            if old_proven:
+                rule, why = "A", f"kept file is proven current: {old_why}"
+            elif new_proven:
+                result.diagnosis = {**own, "second_look": f"replaced: {why}"}
+                continue
+            else:
+                rule, why = "B", f"no proof the new file is current; kept file: {old_why}"
         raw_dir = Path(raw_dir)
         raw_dir.mkdir(parents=True, exist_ok=True)
         dest = raw_dir / f"{result.key}.pdf"
         shutil.copyfile(source, dest)
+        diagnosis = {
+            "source": "kept_this_week",
+            "kept_from": str(source.relative_to(BASE_DIR)) if source.is_relative_to(BASE_DIR) else str(source),
+            "new_attempt_error": str(getattr(result, "error", "") or "")[:300],
+        }
+        if rule:
+            diagnosis.update(rule=rule, why=why, refused_url=str(result.url or "")[:300])
         results[i] = FetchResult(
             key=result.key,
             display_name=result.display_name,
@@ -107,11 +221,7 @@ def keep_this_weeks_good(
             url=str(row.get("url") or result.url or ""),
             file_path=dest,
             file_type="pdf",
-            diagnosis={
-                "source": "kept_this_week",
-                "kept_from": str(source.relative_to(BASE_DIR)) if source.is_relative_to(BASE_DIR) else str(source),
-                "new_attempt_error": str(getattr(result, "error", "") or "")[:300],
-            },
+            diagnosis=diagnosis,
         )
         kept.append(result.key)
     return kept

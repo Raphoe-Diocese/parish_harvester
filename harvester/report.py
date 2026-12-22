@@ -604,6 +604,7 @@ def generate_report(
                 "file_type": r.file_type,
                 **_bulletin_date_fields(r.url, pdf_path=r.file_path, target=target),
                 **_file_evidence(dest or r.file_path, target),
+                **_second_look_note(r),
             }
             downloaded.append(entry)
         elif r.status == "html_link":
@@ -624,7 +625,7 @@ def generate_report(
                 "parish": r.key,
                 "display_name": r.display_name,
                 "url": r.url,
-                "error": r.error,
+                "error": _failure_text(r),
                 **({"diagnosis": r.diagnosis} if getattr(r, "diagnosis", None) else {}),
             })
 
@@ -702,6 +703,24 @@ def generate_report(
     return report
 
 
+def _second_look_note(r: "FetchResult") -> dict:
+    """What a re-run kept, replaced or gained, and why (keep_this_week)."""
+    diag = r.diagnosis if isinstance(getattr(r, "diagnosis", None), dict) else {}
+    if diag.get("rule"):
+        return {"second_look": f"rule {diag['rule']}: {diag.get('why', '')}; not taken: {diag.get('refused_url', '')}"}
+    return {"second_look": diag["second_look"]} if diag.get("second_look") else {}
+
+
+def _failure_text(r: "FetchResult") -> str:
+    """A failed row must never have an empty reason (Kildare, 20/12/2026)."""
+    if r.error:
+        return r.error
+    if r.status == "ok":
+        return (f"Download reported success but the file was not there when the report "
+                f"was written ({r.file_path or 'no file path'})")
+    return f"Harvest ended with status '{r.status}' and gave no reason"
+
+
 def _result_to_report_entry(
     r: "FetchResult", current_dir: Path, target: date | None = None
 ) -> tuple[str, dict | None]:
@@ -769,7 +788,7 @@ def _result_to_report_entry(
         "parish": r.key,
         "display_name": r.display_name,
         "url": r.url,
-        "error": r.error,
+        "error": _failure_text(r),
     }
 
 

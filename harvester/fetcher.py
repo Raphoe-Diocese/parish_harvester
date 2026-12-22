@@ -3168,7 +3168,7 @@ async def fetch_parish(
                 f"{timeout_diag['step_count']} steps)"
             )
         except Exception as exc:
-            last_error = str(exc)
+            last_error = str(exc) or f"{type(exc).__name__} with no message"
 
         if attempt < total_attempts - 1:
             print(
@@ -3241,7 +3241,7 @@ async def fetch_all(
                 key=entry.key, display_name=entry.display_name,
                 status="error",
                 url=_failure_report_url(entry, recipe_meta, target),
-                error=str(result),
+                error=str(result) or f"{type(result).__name__} with no message",
             ))
         else:
             final.append(result)
