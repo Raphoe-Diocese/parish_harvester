@@ -14,12 +14,12 @@ jobs:
           pattern: trial-*
           path: got
           merge-multiple: true
-          run-id: 50937398426
+          run-id: 50957282355
           github-token: ${{ github.token }}
       - name: Save on a results-only branch
         run: |
           set -euo pipefail
           git init -q r && cp -r got r/ && cd r
           git config user.name trial; git config user.email trial@users.noreply.github.com
-          git add got && git commit -qm "Trial results 50937398426"
+          git add got && git commit -qm "Trial results 50957282355"
           git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" HEAD:refs/heads/claude/trial-results
