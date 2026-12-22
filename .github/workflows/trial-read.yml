@@ -1,0 +1,25 @@
+name: Trial read (test copy, publishes nothing)
+on:
+  push:
+    branches: [claude/trial-read]
+permissions:
+  contents: write
+  actions: read
+jobs:
+  read:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: trial-*
+          path: got
+          merge-multiple: true
+          run-id: 50937398426
+          github-token: ${{ github.token }}
+      - name: Save on a results-only branch
+        run: |
+          set -euo pipefail
+          git init -q r && cp -r got r/ && cd r
+          git config user.name trial; git config user.email trial@users.noreply.github.com
+          git add got && git commit -qm "Trial results 50937398426"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" HEAD:refs/heads/claude/trial-results
