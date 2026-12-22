@@ -27,12 +27,16 @@ report = json.loads(Path("Bulletins/report.json").read_text())
 rows = {}
 for bucket in ("downloaded", "html_links", "skipped", "failed", "stale_rejected"):
     for item in report.get(bucket) or []:
-        if item.get("key") in want and item.get("key") in mine:
+        key = item.get("parish")
+        if key in mine:
             row = {k: v for k, v in item.items() if isinstance(v, (str, int, float, bool, type(None)))}
-            pdf = Path("Bulletins/current") / f"{item['key']}.pdf"
+            pdf = Path("Bulletins/current") / (item.get("file") or f"{key}.pdf")
             if bucket == "downloaded" and pdf.is_file():
                 text = subprocess.run(["pdftotext", "-l", "1", "-layout", str(pdf), "-"], capture_output=True, text=True).stdout
                 row["first_lines"] = re.sub(r"\S+@\S+", "[email]", re.sub(r"\s+", " ", text))[:700]
-            rows[item["key"]] = {"bucket": bucket, **row}
+            rows[key] = {"bucket": bucket, **row}
 (out / f"{diocese}.json").write_text(json.dumps({"exit": code, "seconds": round(time.time() - t), "asked": mine, "rows": rows}, indent=1))
 print("asked", len(mine), "downloaded", sum(r["bucket"] == "downloaded" for r in rows.values()))
+missing = sorted(set(mine) - set(rows))
+if missing:
+    raise SystemExit(f"no result row for {missing}")

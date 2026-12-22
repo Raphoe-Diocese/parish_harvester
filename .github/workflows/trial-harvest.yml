@@ -30,7 +30,7 @@ jobs:
           import re
           want = set(open("trial/keys.txt").read().split())
           have = set(re.findall(r"^# key: *(\S+)", open("parishes/${{ matrix.diocese }}_bulletin_urls.txt").read(), re.M))
-          print("run=" + str(bool(want & have)).lower())
+          print("run=" + str(bool(want & have) or "${{ matrix.diocese }}" == "down_and_connor").lower())
           PY
       - name: Set up as on Sunday
         if: steps.need.outputs.run == 'true'
