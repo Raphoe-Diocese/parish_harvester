@@ -109,3 +109,35 @@ def test_a_christmas_timetable_alone_is_not_enough():
     text = "Sunday 20th 4pm\nMonday 21st December 7.30pm\nTuesday 22nd December\nThursday 24th December\nFriday 25th December\nSunday 3rd January 2027"
     assert not ok(text)
     assert weighed_as_this_week([text + PAD], SUNDAY, schedule_is_enough=True)[0]
+
+
+def test_a_full_title_outweighs_last_weeks_lotto_and_rota():
+    week = "\nMonday 21st December 7pm\nWednesday 23rd December\nThursday 24th December\nFriday 25th December\n"
+    news = "\n".join(f"Parish notice number {n} about the hall" for n in range(12))
+    # Downpatrick, Cherry Orchard and Clontuskert, 20/12/2026.
+    assert ok(news + week + "20 December 2026\nFourth Sunday of Advent\nCollection\n13 December 2026\nthank you")
+    assert not ok(news + week + "13 December 2026\nThird Sunday of Advent\n20 December 2026")
+    # Without a title, or without the coming week, last weekend's date still refuses it.
+    assert not ok(news + week + "Notes\n13 December 2026\nthank you")
+    assert not ok(news + "20 December 2026\nFourth Sunday of Advent\nNotes\n13 December 2026\nthank you")
+    # Told about, not titled.
+    assert not ok(news + week + "Carols next Sunday 20 December 2026 Fourth Sunday of Advent\n13 December 2026\nthank you")
+
+
+def test_a_paper_dated_by_the_thursday_it_came_out():
+    body = "\nANNIVERSARIES: 19th December Saturday 6.30pm\nANNIVERSARIES: 20th December Sunday 10.30am\n"
+    assert ok("Caherconlish Parish\n17th December 2026" + body)
+    assert not ok("Caherconlish Parish\n10th December 2026" + body.replace("19th", "12th").replace("20th", "13th"))
+
+
+def test_two_dates_in_one_title():
+    assert ok("CLONDALKIN PARISH\nParish Newsletter 20th & 27th December 2026\nMonday 21st December 7.30pm")
+
+
+def test_rathdrums_wrong_year_is_still_this_weeks_picture():
+    from harvester.replay import _extract_scored_upload_images
+
+    base = "https://rathdrumparish.ie/wp-content/uploads/"
+    html = f'<img src="{base}Newsletter-Sunday-20-December-2027-page-1.jpg"><img src="{base}Newsletter-Sunday-13-December-2026-Page-1.jpg">'
+    found = _extract_scored_upload_images(html, base, href_patterns=["newsletter"], target_date=SUNDAY)
+    assert max(found)[0] == SUNDAY and "2027" in max(found)[1]

@@ -2908,7 +2908,7 @@ _LONG_DATE_RE = re.compile(
     rf"|({_MONTH_WORDS})\s+(\d{{1,2}})(?:st|nd|rd|th)?)\s*,?\s*(20\d\d)?(?![^\W_])"
 )
 _PAIR_DATE_RE = re.compile(
-    rf"(?i)\b(\d{{1,2}})(?:st|nd|rd|th)?\s*(?:/|&|and|-|–)\s*(\d{{1,2}})(?:st|nd|rd|th)?\s+({_MONTH_WORDS})\b"
+    rf"(?i)\b(\d{{1,2}})(?:st|nd|rd|th)?\s*(?:/|&|and|-|–)\s*(\d{{1,2}})(?:st|nd|rd|th)?\s+({_MONTH_WORDS})\b(?:,?\s+(20\d\d)\b)?"
 )
 
 
@@ -2918,7 +2918,7 @@ def _dates_on_line(line: str) -> list[tuple[int, int, int | None]]:
     months |= {"nol": 12, "ean": 1, "mí ": 12, "mi ": 12}
     found = [(int(a or d), months[(b or c)[:3].lower()], int(y) if y else None)
              for a, b, c, d, y in _LONG_DATE_RE.findall(line)]
-    found += [(int(a), months[m[:3].lower()], None) for a, _b, m in _PAIR_DATE_RE.findall(line)]
+    found += [(int(a), months[m[:3].lower()], int(y) if y else None) for a, _b, m, y in _PAIR_DATE_RE.findall(line)]
     for a, b, y in _NUMERIC_DATE_RE.findall(line):
         day, month = (int(b), int(a)) if int(b) > 12 else (int(a), int(b))  # 12/13/2026 is month first
         if month <= 12:
@@ -2929,6 +2929,9 @@ def _dates_on_line(line: str) -> list[tuple[int, int, int | None]]:
 _WEEKDAY_DATE_RE = re.compile(
     rf"(?i)\b(mon|tue|wed|thu|fri|sat|sun)[a-z]*\.?,?\s+(?:the\s+)?(\d{{1,2}})(?!\s*[.:]\s*\d)(?!\s*(?:am|pm)\b)\s*(?:st|nd|rd|th)?\b"
     rf"(?:\s*(?:of\s+)?({_MONTH_WORDS})\b)?"
+)
+_DATE_WEEKDAY_RE = re.compile(
+    rf"(?i)\b(\d{{1,2}})(?:st|nd|rd|th)?\s+({_MONTH_WORDS})\s+(mon|tues?|wed(?:nes)?|thu(?:rs)?|fri|sat(?:ur)?|sun)day\b"
 )
 _WEEKDAYS = ("mon", "tue", "wed", "thu", "fri", "sat", "sun")
 
@@ -2943,7 +2946,9 @@ def _weekdays_fit(lines: list[str], target: date) -> tuple[int, int]:
     window = [target + timedelta(days=n) for n in range(-1, 9)]
     right = wrong = 0
     for line in lines:
-        for weekday, number, month in _WEEKDAY_DATE_RE.findall(line):
+        # Caherconlish prints "20th December Sunday 10.30am".
+        turned = [(w, n, m) for n, m, w in _DATE_WEEKDAY_RE.findall(line)]
+        for weekday, number, month in _WEEKDAY_DATE_RE.findall(line) + turned:
             for day in window:
                 if day.day == int(number) and (not month or months[month[:3].lower()] == day.month):
                     if _WEEKDAYS[day.weekday()] == weekday[:3].lower():
@@ -3015,7 +3020,7 @@ def weighed_as_this_week(
     days_gone: set[date] = set()
     full_date = church = heading = False
     coming: set[tuple[int, int]] = set()
-    against = ""
+    against = titled = ""
     for number, line in enumerate(lines):
         # News, money and rotas can carry last Sunday's date. The top of the paper is
         # its masthead, where nothing excuses it; and a full date with the year needs
@@ -3034,6 +3039,21 @@ def weighed_as_this_week(
         placed = len(line) < 45 or number < 12
         heading = heading or (this_church and placed)
         dates = _dates_on_line(line)
+        # "20th December 2026, Fourth Sunday of Advent", on one line or two: a title and
+        # nothing else, wherever the file keeps it. Booterstown prints it without the year.
+        beside = f"{line} {lines[number + 1] if number + 1 < len(lines) else ''}"
+        if len(line) < 80 and not told and not _ANNOUNCED_RE.search(beside) and not _MONEY_LINE_RE.search(line):
+            if this_church and any((d, m) in weekend and y in (None, target.year) for d, m, y in dates):
+                heading = True
+            pair = line if this_church else beside if len(beside) < 60 else ""
+            if (any((d, m) == (target.day, target.month) and y == target.year for d, m, y in _dates_on_line(pair))
+                    and any(is_church_sunday(n, target) for n in church_sundays_named(pair) if n[0] != "feast")):
+                titled = line
+        # Caherconlish dates its paper by the Thursday it comes out, just before the weekend.
+        if number < 5 and len(dates) == 1 and len(line) < 25 and not money:
+            issued = target - timedelta(days=1), target - timedelta(days=2), target - timedelta(days=3)
+            if dates[0] in {(d.day, d.month, d.year) for d in issued}:
+                full_date = heading = True
         for day, month, year in dates:
             if (day, month) in weekend and year is not None:
                 if year != target.year:
@@ -3072,6 +3092,13 @@ def weighed_as_this_week(
         for named in here + split + rose:
             if not spoken_of and not is_near(named, range(4)) and not against:
                 against = f"names another church Sunday: {line[:60]}"
+    # Under a full title, a mention of last weekend is its lotto, collections or rota
+    # (Cherry Orchard, Downpatrick, Clontuskert). The paper must still run into the coming week.
+    # Cherry Orchard's file is "Advent-4-Sunday-2026.pdf": that names the week just as well.
+    advent = re.search(rf"(?i)\badvent\s+([1-4])\b.*\b{target.year}\b", name)
+    named_advent = bool(advent) and is_church_sunday(("advent", int(advent[1])), target)
+    if titled and (len(coming) >= 3 or named_advent) and against.startswith("dated last weekend"):
+        against = ""
     # This Saturday belongs to this weekend; two other days of last week are last week's Masses.
     if not against and len({d for d in days_gone if d < saturday}) >= 2:
         against = "its Mass days are last week's"
