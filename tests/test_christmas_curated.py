@@ -423,3 +423,19 @@ def test_stamullen_native_web_source_christmas_reader_and_broadcast(tmp_path):
     assert not expired["by_diocese"]
     assert expired["review"][0]["date_uk"] == "06/12/2026"
     assert "older than the last two Sundays" in expired["review"][0]["whole"]
+
+
+def test_review_file_write_failure_is_warned_not_silent(tmp_path, capsys):
+    enrich = es
+
+    enrich._write_review_file(enrich.write_christmas_review, [], tmp_path / "missing_dir" / "christmas_review.md")
+    assert "::warning::" in capsys.readouterr().out
+    ok = tmp_path / "christmas_review.md"
+    enrich._write_review_file(enrich.write_christmas_review, [], ok)
+    assert ok.is_file()
+
+
+def test_deploy_workflow_uploads_held_lines_review_files():
+    text = (ROOT / ".github/workflows/deploy-pages.yml").read_text()
+    assert "christmas_review.md" in text and "events_review.md" in text
+    assert "held-lines-review" in text
