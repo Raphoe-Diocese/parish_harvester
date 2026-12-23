@@ -486,3 +486,43 @@ def test_a_proven_paper_is_not_lost_for_its_address(tmp_path, web, monkeypatch):
     results = [FetchResult(key="sl", display_name="Sl", status="error", url="", error="x")]
     assert last_look.last_look(results, [entry], T, tmp_path / "raw", get=get, published_root=tmp_path, status_path=tmp_path / "none.json")
     assert results[0].status == "ok" and results[0].url == page + "?bulletin_date=2026-12-27"
+
+
+def test_a_newsletters_own_page_is_printed_as_it_stands(tmp_path, monkeypatch):
+    """Kilskyre's and Kilcummin's pages were left again by a click on "the current bulletin", and Stamullen's was thrown away for its length."""
+    import asyncio
+
+    from harvester import fetcher, html_capture
+
+    asked = {}
+
+    class Page:
+        url = "https://a.ie/n"
+
+        async def goto(self, *a, **k): ...
+        async def wait_for_load_state(self, *a, **k): ...
+        async def new_page(self):
+            return self
+
+        async def close(self): ...
+
+    async def window(browser):
+        return Page()
+
+    async def capture(page, dest, target, *, print_pdf, verify_pdf, wait_ms, skip_listing_nav):
+        asked["nothing clicked"] = skip_listing_nav
+        c = canvas.Canvas(str(dest))
+        for n in range(6):
+            c.drawString(50, 700, "word " * 60 + str(n))
+            c.showPage()
+        c.save()
+        verify_pdf(dest)
+        return True, "content"
+    monkeypatch.setattr(fetcher, "new_harvester_context", window)
+    monkeypatch.setattr(html_capture, "capture_html_page_as_pdf", capture)
+    monkeypatch.setattr(fetcher, "capture_html_page_as_pdf", capture, raising=False)
+    monkeypatch.setattr(fetcher, "HTML_RENDER_MIN_BYTES", 500)
+    entry = ParishEntry(key="a", display_name="A", pattern="F", content_type="pdf", bulletin_page="", example_url="")
+    take = lambda own: asyncio.run(fetcher._try_force_html_to_pdf(entry, "https://a.ie/n", tmp_path / "a.pdf", None, T, {}, its_own_page=own))  # noqa: E731
+    assert take(True) and asked == {"nothing clicked": True}
+    assert take(False) is None and asked == {"nothing clicked": False}          # six pages of a list are still too many

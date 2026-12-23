@@ -947,12 +947,17 @@ async def _try_force_html_to_pdf(
     browser: Browser,
     target: date,
     host_profile: dict,
+    its_own_page: bool = False,
 ) -> FetchResult | None:
     """
     Capture an HTML bulletin URL as PDF — never return a bare link if print works.
     Uses archive-aware navigation + content-region print.
+
+    *its_own_page*: *url* is this Sunday's newsletter itself, not a list. Nothing is clicked (that led away from Kilskyre's and
+    Kilcummin's), and it may be longer than four pages (Stamullen's).
     """
     key = entry.key
+    page_limit = 12 if its_own_page else None
     from .report_quality import is_directory_html_result
 
     # An address/card page on a diocese site is not a parish newsletter.
@@ -984,10 +989,11 @@ async def _try_force_html_to_pdf(
             dest,
             target,
             print_pdf=_do_print,
-            verify_pdf=_verify_bulletin_pdf,
+            verify_pdf=lambda file: _verify_bulletin_pdf(file, max_pages=page_limit),
             wait_ms=wait_after_load_ms,
+            skip_listing_nav=its_own_page,
         )
-        if ok and _rendered_pdf_looks_usable(dest) and _is_real_pdf(dest, key, min_bytes=HTML_RENDER_MIN_BYTES):
+        if ok and _rendered_pdf_looks_usable(dest) and _is_real_pdf(dest, key, min_bytes=HTML_RENDER_MIN_BYTES, max_pages=page_limit):
             print(f"  📰 {key}: HTML captured as PDF ({mode})")
             return FetchResult(
                 key=key,
@@ -1003,7 +1009,7 @@ async def _try_force_html_to_pdf(
     except Exception as exc:
         print(f"  ↩️  {key}: HTML capture failed: {exc}")
     finally:
-        if dest.exists() and not _is_real_pdf(dest, key, min_bytes=HTML_RENDER_MIN_BYTES):
+        if dest.exists() and not _is_real_pdf(dest, key, min_bytes=HTML_RENDER_MIN_BYTES, max_pages=page_limit):
             dest.unlink(missing_ok=True)
         try:
             await context.close()
@@ -3218,7 +3224,7 @@ async def print_newsletter_pages(jobs: list[tuple[ParishEntry, str, Path]], targ
         async def one(entry: ParishEntry, url: str, dest: Path) -> None:
             async with one_by_one:
                 try:
-                    if await asyncio.wait_for(_try_force_html_to_pdf(entry, url, dest, browser, target, {}), timeout=100) is not None:
+                    if await asyncio.wait_for(_try_force_html_to_pdf(entry, url, dest, browser, target, {}, its_own_page=True), timeout=100) is not None:
                         good.add(entry.key)
                 except Exception as exc:  # noqa: BLE001 - one page that cannot be printed
                     print(f"  ⚠️  {entry.key}: could not print {url}: {type(exc).__name__}")
