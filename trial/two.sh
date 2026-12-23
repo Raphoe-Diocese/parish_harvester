@@ -1,1 +1,1 @@
-python trial/news_look.py $1 4
+python trial/xmas_look.py $1 4
