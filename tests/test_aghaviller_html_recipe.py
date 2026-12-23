@@ -51,7 +51,7 @@ def test_recipe_prints_only_the_current_parish_article(monkeypatch, tmp_path):
         return ARTICLE.encode(), {"content-type": "text/html"}
 
     monkeypatch.setattr(replay, "_fetch_bytes_with_retries", listing)
-    monkeypatch.setattr(replay, "_fetch_short_ua_hit", issue)
+    monkeypatch.setattr(replay, "_fetch_plain_hit", issue)
     dest = tmp_path / "aghaviller.pdf"
     result = asyncio.run(replay.replay_recipe(PATH, dest, object(), target_date=WEEK))
     assert result == (dest, "print_to_pdf", POST)

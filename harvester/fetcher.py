@@ -46,14 +46,13 @@ from .config import (
     MAX_TOTAL_TIMEOUT_S,
     MIN_PARISH_TIMEOUT_S,
     MIN_PDF_BYTES,
+    OUR_NAME,
     PAGE_LOAD_TIMEOUT_MS,
     PARISHES_DIR,
     TOTAL_TIMEOUT_S,
 )
 from .browser_launch import (
-    headful_fallback_enabled,
     launch_harvester_browser,
-    looks_like_bot_block,
     new_harvester_context,
 )
 from .bulletin_freshness import (
@@ -90,6 +89,7 @@ from .replay import (
     replay_recipe,
 )
 from .pattern_detector import detect_pattern, save_pattern_change
+from . import human_check
 from . import site_discovery as _site_discovery
 from .utils import (
     extract_date_from_slug,
@@ -723,7 +723,6 @@ def _get_host_profile(start_url: str) -> dict:
         "wait_after_load_ms": int(merged.get("wait_after_load_ms", 1500)),
         "max_retries": int(merged.get("max_retries", _MAX_ATTEMPTS - 1)),
         "retry_backoff_ms": int(merged.get("retry_backoff_ms", int(_RETRY_DELAY_S * 1000))),
-        "prefer_headful": bool(merged.get("prefer_headful", False)),
         "total_timeout_s": int(merged.get("total_timeout_s", TOTAL_TIMEOUT_S)),
         "navigation_wait_until": str(merged.get("navigation_wait_until") or "").strip().lower() or None,
         "ignore_https_errors": bool(merged.get("ignore_https_errors", False)),
@@ -784,9 +783,6 @@ def _apply_recipe_timeouts(host_profile: dict, recipe_meta: dict | None) -> dict
 
     merged["navigation_timeout_ms"] = _apply_timeout_buffer_ms(nav_ms)
     merged["total_timeout_s"] = _apply_timeout_buffer_s(total_s)
-    site = str(recipe_meta.get("site_type") or recipe_meta.get("playbook_type") or "").lower()
-    if "parish_messenger" in site:
-        merged["prefer_headful"] = True
     # Recipe-level TLS bypass (expired / wrong-host certs). host_profiles.json
     # is sparse; Newry and Clonmany set ignore_https_errors on the recipe.
     if "ignore_https_errors" in recipe_meta:
@@ -952,12 +948,17 @@ async def _try_force_html_to_pdf(
     browser: Browser,
     target: date,
     host_profile: dict,
+    its_own_page: bool = False,
 ) -> FetchResult | None:
     """
     Capture an HTML bulletin URL as PDF — never return a bare link if print works.
     Uses archive-aware navigation + content-region print.
+
+    *its_own_page*: *url* is this Sunday's newsletter itself, not a list. Nothing is clicked (that led away from Kilskyre's and
+    Kilcummin's), and it may be longer than four pages (Stamullen's).
     """
     key = entry.key
+    page_limit = 12 if its_own_page else None
     from .report_quality import is_directory_html_result
 
     # An address/card page on a diocese site is not a parish newsletter.
@@ -989,10 +990,11 @@ async def _try_force_html_to_pdf(
             dest,
             target,
             print_pdf=_do_print,
-            verify_pdf=_verify_bulletin_pdf,
+            verify_pdf=lambda file: _verify_bulletin_pdf(file, max_pages=page_limit),
             wait_ms=wait_after_load_ms,
+            skip_listing_nav=its_own_page,
         )
-        if ok and _rendered_pdf_looks_usable(dest) and _is_real_pdf(dest, key, min_bytes=HTML_RENDER_MIN_BYTES):
+        if ok and _rendered_pdf_looks_usable(dest) and _is_real_pdf(dest, key, min_bytes=HTML_RENDER_MIN_BYTES, max_pages=page_limit):
             print(f"  📰 {key}: HTML captured as PDF ({mode})")
             return FetchResult(
                 key=key,
@@ -1008,7 +1010,7 @@ async def _try_force_html_to_pdf(
     except Exception as exc:
         print(f"  ↩️  {key}: HTML capture failed: {exc}")
     finally:
-        if dest.exists() and not _is_real_pdf(dest, key, min_bytes=HTML_RENDER_MIN_BYTES):
+        if dest.exists() and not _is_real_pdf(dest, key, min_bytes=HTML_RENDER_MIN_BYTES, max_pages=page_limit):
             dest.unlink(missing_ok=True)
         try:
             await context.close()
@@ -1079,7 +1081,7 @@ async def _render_page_to_pdf(page: Page, dest_path: str) -> bool:
 
 async def _download_image_bytes(url: str, page: Page | None = None) -> bytes:
     if page is not None:
-        response = await page.request.get(url, timeout=PAGE_LOAD_TIMEOUT_MS)
+        response = await page.request.get(human_check.refuse(url), timeout=PAGE_LOAD_TIMEOUT_MS)
         if not response.ok:
             raise RuntimeError(f"HTTP {response.status} downloading image from {url}")
         return await response.body()
@@ -1105,7 +1107,7 @@ async def _download_image_bytes(url: str, page: Page | None = None) -> bytes:
             if not hit:
                 raise RuntimeError(f"HTTP download failed for image {url}")
             return hit[0]
-        request = Request(url, headers={"User-Agent": "Mozilla/5.0"})
+        request = Request(url, headers={"User-Agent": OUR_NAME})
         with urlopen(request, timeout=PAGE_LOAD_TIMEOUT_MS / 1000) as response:
             return response.read()
 
@@ -1819,7 +1821,7 @@ async def _download_pdf(
         # Pre-download size check via HEAD request
         try:
             size_page = await context.new_page()
-            head_resp = await size_page.request.head(url, timeout=timeout_ms)
+            head_resp = await size_page.request.head(human_check.refuse(url), timeout=timeout_ms)
             content_length = head_resp.headers.get("content-length")
             if content_length:
                 size_bytes = int(content_length)
@@ -1869,7 +1871,7 @@ async def _download_pdf(
 
         # Attempt 3: direct HTTP request fallback
         page = await context.new_page()
-        response = await page.request.get(url, timeout=timeout_ms)
+        response = await page.request.get(human_check.refuse(url), timeout=timeout_ms)
         if response.ok:
             body = await response.body()
             # Accept the body if it is a valid PDF regardless of reported content-type
@@ -1905,7 +1907,7 @@ async def _download_docx_as_pdf(
     context = await new_harvester_context(browser)
     try:
         page = await context.new_page()
-        response = await page.request.get(url, timeout=timeout_ms)
+        response = await page.request.get(human_check.refuse(url), timeout=timeout_ms)
         if not response.ok:
             raise RuntimeError(f"HTTP {response.status} downloading DOCX from {url}")
         docx_bytes = await response.body()
@@ -1988,7 +1990,7 @@ async def _download_image_as_pdf(
     context = await new_harvester_context(browser)
     try:
         page = await context.new_page()
-        response = await page.request.get(url, timeout=timeout_ms)
+        response = await page.request.get(human_check.refuse(url), timeout=timeout_ms)
         if not response.ok:
             raise RuntimeError(f"HTTP {response.status} downloading image from {url}")
         img_bytes = await response.body()
@@ -3054,62 +3056,6 @@ async def _guard_and_recover_ok_result(
     return got
 
 
-async def _retry_entry_headful(
-    entry: ParishEntry,
-    output_dir: Path,
-    target: date,
-    manual_overrides: dict[str, dict[str, str]] | None,
-) -> FetchResult:
-    """One headful-browser attempt for hosts that block headless CI."""
-    recipe_meta = _load_recipe_metadata(recipe_path_for(entry.key, PARISHES_DIR))
-    host_profile = _apply_recipe_timeouts(
-        _get_host_profile(
-            _recipe_start_url(entry, recipe_meta, entry.bulletin_page or entry.example_url)
-        ),
-        recipe_meta,
-    )
-    parish_timeout_s = max(
-        MIN_PARISH_TIMEOUT_S,
-        int(host_profile.get("total_timeout_s", TOTAL_TIMEOUT_S)),
-    )
-    async with async_playwright() as pw:
-        browser = await launch_harvester_browser(pw, headless=False)
-        try:
-            async with asyncio.timeout(parish_timeout_s):
-                result = await _fetch_entry(
-                    entry,
-                    output_dir,
-                    target,
-                    browser,
-                    manual_overrides=manual_overrides,
-                )
-            if result.status == "ok":
-                dest = output_dir / safe_filename(entry.key, ".pdf")
-                result = await _guard_and_recover_ok_result(
-                    result,
-                    entry,
-                    target,
-                    dest,
-                    browser,
-                    recipe_meta,
-                    host_profile,
-                )
-            return result
-        except TimeoutError:
-            return FetchResult(
-                key=entry.key,
-                display_name=entry.display_name,
-                status="error",
-                url=_failure_report_url(entry, recipe_meta, target),
-                error="Headful fallback timed out",
-            )
-        finally:
-            try:
-                await browser.close()
-            except Exception:
-                pass
-
-
 async def fetch_parish(
     entry: ParishEntry,
     output_dir: Path,
@@ -3136,6 +3082,7 @@ async def fetch_parish(
     )
     timeout_diag = _timeout_diagnosis(recipe_meta, host_profile)
     timeouts = 0
+    met_a_door = human_check.listen()
     for attempt in range(total_attempts):
         try:
             async with asyncio.timeout(parish_timeout_s):
@@ -3194,24 +3141,20 @@ async def fetch_parish(
             print(f"  ⏭️  {entry.key}: no answer in two full tries; left for the next run")
             break
 
+        if re.search(r"\bHTTP (?:401|403)\b", last_error):
+            print(f"  🚪 {entry.key}: the website refused us; not asked again")
+            break
+        if met_a_door:
+            last_error = human_check.SAYS
+            print(f"  🚪 {entry.key}: {last_error}; left alone")
+            break
+
         if attempt < total_attempts - 1:
             print(
                 f"  ↩️  Retrying {entry.key} "
                 f"(attempt {attempt + 2}/{total_attempts}): {last_error}"
             )
             await asyncio.to_thread(time.sleep, retry_backoff_ms / 1000)
-
-    if headful_fallback_enabled() and (
-        host_profile.get("prefer_headful") or looks_like_bot_block(last_error)
-    ):
-        print(f"  🖥️  {entry.key}: trying headful browser fallback")
-        headful_result = await _retry_entry_headful(
-            entry, output_dir, target, manual_overrides
-        )
-        if headful_result.status == "ok":
-            return headful_result
-        if headful_result.error:
-            last_error = f"{last_error}; headful fallback: {headful_result.error}"
 
     return FetchResult(
         key=entry.key, display_name=entry.display_name,
@@ -3247,7 +3190,7 @@ async def fetch_all(
             )
 
     async with async_playwright() as pw:
-        browser = await launch_harvester_browser(pw, headless=True)
+        browser = await launch_harvester_browser(pw)
         tasks = [_bounded(e, browser) for e in entries]
         results = list(await asyncio.gather(*tasks, return_exceptions=True))
 
@@ -3268,6 +3211,32 @@ async def fetch_all(
                 error=str(result) or f"{type(result).__name__} with no message",
             ))
         else:
+            if result.status == "ok" and not (result.file_path and Path(result.file_path).is_file()):
+                # Kildare, 23/12/2026: "found", then thrown out as too small, and still called found with no file behind it.
+                result.status, result.file_path = "error", None
+                result.error = result.error or "Found, but there is no usable file"
             final.append(result)
 
     return final
+
+
+async def print_newsletter_pages(jobs: list[tuple[ParishEntry, str, Path]], target: date) -> set[str]:
+    """Print web pages that are newsletters (harvester/last_look.py found them). Returns the parishes whose file is usable."""
+    good: set[str] = set()
+    one_by_one = asyncio.Semaphore(CONCURRENCY)
+    async with async_playwright() as pw:
+        browser = await launch_harvester_browser(pw)
+
+        async def one(entry: ParishEntry, url: str, dest: Path) -> None:
+            async with one_by_one:
+                try:
+                    if await asyncio.wait_for(_try_force_html_to_pdf(entry, url, dest, browser, target, {}, its_own_page=True), timeout=100) is not None:
+                        good.add(entry.key)
+                except Exception as exc:  # noqa: BLE001 - one page that cannot be printed
+                    print(f"  ⚠️  {entry.key}: could not print {url}: {type(exc).__name__}")
+
+        try:
+            await asyncio.gather(*(one(*job) for job in jobs))
+        finally:
+            await browser.close()
+    return good

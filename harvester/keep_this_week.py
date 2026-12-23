@@ -108,6 +108,12 @@ def papers_for_this_sunday_too(week: str, status_path: Path = PARISH_STATUS_JSON
     return {key: str(note["printed"]) for key, note in _notes_for_this_sunday_too(week, status_path).items()}
 
 
+def of_an_earlier_sunday(row: dict, week: str) -> bool:
+    """Is the paper that a parish has for *week* (a row of parish_status.json) one that we had by the Wednesday before: kept for a second Sunday?"""
+    seen = str(row.get("last_pdf_first_seen") or "")[:10]
+    return bool(seen) and seen <= (date.fromisoformat(week) - timedelta(days=4)).isoformat()
+
+
 def is_read_paper(key: str, digest: str, week: str, status_path: Path = PARISH_STATUS_JSON) -> bool:
     """True when the file with this fingerprint is the one a person read for *week*, or one that gives that Sunday's Masses
     too: no later check drops it for its date."""
@@ -284,6 +290,9 @@ def _of_that_time(day: date, then: date) -> bool:
     return min(around, key=lambda d: abs((d - then).days)).weekday() == day.weekday()
 
 
+_PLAIN_WORDS_RE = re.compile(r"(?i)\b(?:the|and|for|of|with|will|mass|parish|sunday|church|agus|aifreann|domhnach|pharóiste)\b")
+
+
 def _read_picture(pdf: Path) -> str:
     """The words that the free local reader finds on the first two pages of a scan, turned until they can be read."""
     if shutil.which("tesseract") is None:
@@ -295,12 +304,14 @@ def _read_picture(pdf: Path) -> str:
     with pymupdf.open(pdf) as paper:
         count = min(paper.page_count, 2) if any(page.get_images() for page in paper) else 0
     images = [image for i in range(count) if (image := reader.render_pdf_page_image(pdf, i, dpi=150)) is not None]
-    best = ""
+    best, most = "", -1
     for turn in (0, 90, 270, 180) if images else ():
         text = "\n".join(reader._tesseract_image(image.rotate(turn, expand=True) if turn else image, psm=3) for image in images)
-        if len(re.findall(r"[^\W\d_]{3,}", text)) >= 60:
+        plain = len(_PLAIN_WORDS_RE.findall(text))  # upside down it finds hundreds of "words" too: "HOYNHS", "azalldOd" (Ratoath)
+        if plain >= 12 and len(re.findall(r"[^\W\d_]{3,}", text)) >= 60:
             return text
-        best = max(best, text, key=len)
+        if (plain, len(text)) > (most, len(best)):
+            best, most = text, plain
     return best
 
 
@@ -373,6 +384,28 @@ def another_document(pdf: Path, url: str, target: date, last: Path | None = None
     return ""
 
 
+def not_this_parishs(pdf: Path, key: str, parish: str) -> str:
+    """Why *pdf* is no newsletter of this parish, going by the marks that its newsletter carries every week (paper_marks.py), or ""."""
+    from harvester import paper_marks
+    from harvester.bulletin_freshness import read_pdf_page_texts
+    from harvester.last_look import headed, names_parish
+
+    if len(paper_marks.known().get(key, ())) < 4:
+        return ""
+    text = "\n".join(read_pdf_page_texts(pdf))
+    if len(re.findall(r"[^\W\d_]{3,}", text)) < 60:
+        text = f"{text}\n{_read_picture(pdf)}"
+    if len(re.findall(r"[^\W\d_]{3,}", text)) < 40:
+        return ""  # a scan that the free reader cannot read
+    owner = paper_marks.whose(text, key)
+    head = re.sub(r"\s+", " ", text).strip()[:300]
+    if owner == paper_marks.ANOTHERS and not headed(head, parish, together=True):
+        return "it is another parish's newsletter"
+    if owner == paper_marks.STRANGE and not names_parish(head, parish, part=True):
+        return "it has nothing of this parish's newsletter in it"
+    return ""  # Downpatrick's Mass sheet for Christmas Day has none of the marks, but "Parish of Downpatrick" at its head
+
+
 def refuse_other_documents(results: list, target: date, published_root: Path = PUBLISHED_PARISH_PDFS, status_path: Path = PARISH_STATUS_JSON) -> dict[str, str]:
     """Turn away what the harvest took for this Sunday's newsletter and is not. Returns {parish: why}."""
     from harvester.bulletin_freshness import FreshnessVerdict, mark_result_stale
@@ -386,7 +419,8 @@ def refuse_other_documents(results: list, target: date, published_root: Path = P
         if result_is_read_paper(result, target.isoformat()):
             continue  # a person read this very file and found it to be this week's
         try:
-            why = another_document(file, str(result.url or ""), target, _published_pdf(result.key, published_root), str((rows.get(result.key) or {}).get("url") or ""))
+            why = another_document(file, str(result.url or ""), target, _published_pdf(result.key, published_root), str((rows.get(result.key) or {}).get("url") or "")) \
+                or not_this_parishs(file, result.key, str(getattr(result, "display_name", "") or ""))
         except Exception as exc:  # noqa: BLE001 - a paper that cannot be looked at is not judged here
             print(f"  ⚠️  {result.key}: could not be judged: {type(exc).__name__}: {exc}")
             continue

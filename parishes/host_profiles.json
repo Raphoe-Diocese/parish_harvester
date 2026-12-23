@@ -9,7 +9,6 @@
   "hosts": {
     "bellaghyparish.com": {
       "navigation_timeout_ms": 45000,
-      "prefer_headful": true,
       "max_retries": 3,
       "total_timeout_s": 90
     },
@@ -26,7 +25,6 @@
       "wait_after_load_ms": 180000,
       "total_timeout_s": 600,
       "max_retries": 2,
-      "prefer_headful": true,
       "navigation_wait_until": "commit",
       "ignore_https_errors": true,
       "notes": "mDocs PDF table — use HTTP if HTTPS cert fails. Click Download on row 1; never print_to_pdf."
@@ -36,7 +34,6 @@
       "wait_after_load_ms": 180000,
       "total_timeout_s": 600,
       "max_retries": 2,
-      "prefer_headful": true,
       "navigation_wait_until": "commit",
       "ignore_https_errors": true,
       "notes": "mDocs PDF table — use HTTP if HTTPS cert fails."
@@ -46,7 +43,6 @@
       "wait_after_load_ms": 180000,
       "total_timeout_s": 600,
       "max_retries": 2,
-      "prefer_headful": true,
       "navigation_wait_until": "commit",
       "ignore_https_errors": true,
       "notes": "Listing HTML is server-rendered. HTTP-scrape newest ?mdocs-file= row; Playwright Download-column click is fallback. HTTPS works; ignore TLS errors if the cert lapses. HTTP 301s to HTTPS."
@@ -65,7 +61,6 @@
       "navigation_timeout_ms": 60000,
       "wait_after_load_ms": 5000,
       "max_retries": 3,
-      "prefer_headful": true,
       "total_timeout_s": 120
     },
     "dmaparish.com": {
@@ -107,7 +102,6 @@
       "navigation_timeout_ms": 55000,
       "wait_after_load_ms": 3000,
       "total_timeout_s": 190,
-      "prefer_headful": true,
       "max_retries": 3,
       "notes": "Joomla Dropfiles — cloud ↓ icon (a.mod_downloadlink) serves Word .docx. Click the cloud on this Sunday's row — harvester converts docx → PDF automatically. Do not record diocese GDPR/Privacy PDFs — only mod_downloadlink on the parish host."
     },
@@ -115,7 +109,6 @@
       "navigation_timeout_ms": 60000,
       "wait_after_load_ms": 3000,
       "total_timeout_s": 120,
-      "prefer_headful": true,
       "max_retries": 3
     },
     "derriaghycatholicparish.com": {
@@ -123,7 +116,6 @@
       "wait_after_load_ms": 45055,
       "total_timeout_s": 600,
       "max_retries": 3,
-      "prefer_headful": true,
       "navigation_wait_until": "commit",
       "notes": "One.com WordPress — TLS ~0.6s but domcontentloaded often exceeds 60s; harvest uses commit navigation. Plan ~2–3 min per run."
     },
@@ -132,7 +124,6 @@
       "wait_after_load_ms": 8000,
       "total_timeout_s": 300,
       "max_retries": 3,
-      "prefer_headful": true,
       "navigation_wait_until": "commit",
       "notes": "One.com WordPress — TLS ~0.6s but domcontentloaded often exceeds 60s; harvest uses commit navigation. Plan ~2–3 min per run."
     },
@@ -153,7 +144,6 @@
       "wait_after_load_ms": 5000,
       "total_timeout_s": 190,
       "max_retries": 3,
-      "prefer_headful": true,
       "notes": "Joomla Dropfiles — click a.mod_downloadlink; harvest converts .docx to PDF."
     },
     "clonmanyparish.ie": {

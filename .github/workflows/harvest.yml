@@ -187,7 +187,7 @@ jobs:
             fi
             args+=(--target-parish "$TARGET_PARISH")
           fi
-          xvfb-run -a python main.py "${args[@]}"
+          python main.py "${args[@]}"
         env:
           DIOCESE: ${{ github.event.inputs.diocese || 'all' }}
           TARGET_PARISH: ${{ github.event.inputs.target_parish || '' }}
@@ -526,6 +526,9 @@ jobs:
           # Teach the Brain: how site discovery found any bulletin this week.
           python scripts/remember_discoveries.py --report Bulletins/report.json || true
           git add -f parishes/discovery_memory.json 2>/dev/null || true
+          # And where every newsletter stood this Sunday: next week's stands there with the new date in it.
+          python -m harvester.last_look || true
+          git add -f parishes/where_found.json parishes/paper_marks.json 2>/dev/null || true
           git add -f parishes/consecutive_failures.json parishes/stale_bulletins.json parishes/retry_queue.json parishes/parish_status.json parishes/training_backlog.json parishes/arrival_log.json 2>/dev/null || true
           if git diff --cached --quiet; then
             echo "ℹ️  No staged changes — skipping commit."
@@ -645,7 +648,7 @@ jobs:
         id: harvest_run
         run: |
           set -euo pipefail
-          xvfb-run -a python main.py --diocese ${{ matrix.diocese }}
+          python main.py --diocese ${{ matrix.diocese }}
         env:
           HARVEST_MEGA_PDF: "1"
           HARVEST_KEEP_CURRENT_PDFS: "1"
@@ -846,6 +849,9 @@ jobs:
           # Teach the Brain: how site discovery found any bulletin this week.
           python scripts/remember_discoveries.py --report Bulletins/report.json || true
           git add -f parishes/discovery_memory.json 2>/dev/null || true
+          # And where every newsletter stood this Sunday: next week's stands there with the new date in it.
+          python -m harvester.last_look || true
+          git add -f parishes/where_found.json parishes/paper_marks.json 2>/dev/null || true
           git add -f parishes/consecutive_failures.json parishes/stale_bulletins.json parishes/retry_queue.json parishes/parish_status.json parishes/training_backlog.json parishes/arrival_log.json 2>/dev/null || true
           if git diff --cached --quiet; then
             echo "ℹ️  No staged changes — skipping commit."

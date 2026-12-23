@@ -59,6 +59,7 @@ def eligible_discovery_url(
         return None
     origin_hosts = {_host(source) for source in origins if source}
     # The parish's own site found from its diocese card (GAMEPLAN F1).
+    from .replay import _is_non_bulletin_url
     from .site_discovery import found_website_for
     origin_hosts.add(_host(found_website_for(parish_key)))
     origin_hosts.discard("")
@@ -80,6 +81,8 @@ def eligible_discovery_url(
         if disproved_parish_origin(parish_key, url, str(row.get("seed") or ""),
                                     str(row.get("fallback_website") or ""), str(row.get("found_on") or "")):
             continue
+        if _is_non_bulletin_url(url):
+            continue  # Ballyfermot, 23/12/2026: the diocese's "look" sheet was refused three times, and the parish's own page never asked
         parsed = urlparse(url)
         host = _host(url)
         if host == "d3gxiup807zlof.cloudfront.net":
