@@ -31,6 +31,9 @@ now_root, old_root = Path("docs/parishes").resolve(), Path("/tmp/old/docs/parish
 ours = {k: p for k, row in now.items() if row.get("outcome") == "ok" and row.get("last_pdf_week") == target and (p := kw._published_pdf(k, now_root))}
 kw.PUBLISHED_PARISH_PDFS = old_root  # and the papers that were up then
 want = set(ours) | {k for k, row in then.items() if row.get("outcome") == "ok"}
+only = Path(__file__).with_name("only.json")
+if only.exists():
+    want &= set(json.loads(only.read_text()))
 out = Path("trial-out"); (out / "files").mkdir(parents=True, exist_ok=True)
 real_parse, real_fetch, real_report = harvest.parse_evidence_file, harvest.fetch_all, harvest.generate_report
 harvest.parse_evidence_file = lambda name, folder: [e for e in real_parse(name, folder) if e.key in want]
@@ -61,7 +64,7 @@ async def fetch(entries, folder, sunday):
 def report(results, *a, **k):
     for r in results:
         rows.setdefault(r.key, {})["last"] = told(r)
-        if r.status == "ok" and not r.is_stale and r.file_path and not rows[r.key]["last"]["same"] and Path(r.file_path).stat().st_size < 6_000_000:
+        if r.status == "ok" and not r.is_stale and r.file_path and Path(r.file_path).is_file() and not rows[r.key]["last"]["same"] and Path(r.file_path).stat().st_size < 6_000_000:
             shutil.copy(r.file_path, out / "files" / f"{r.key}.pdf")
     return real_report(results, *a, **k)
 
