@@ -258,7 +258,7 @@ def day_named(text: str, target: date, url: str = "", parish: str = "") -> date 
     from harvester.utils import _irish_month_date
 
     spaced = re.sub(r"[_+]|%20", " ", unquote(text))
-    if range_covering_target(text, target) or _spans(spaced, target):
+    if range_covering_target(text, target) or _spans(spaced, target) or _spans(spaced.replace("-", " "), target):
         return target
     sundays = without_names(spaced, parish)
     found = date_from_label(spaced, target, url) or liturgical_date_from_text(sundays, target.year) or _irish_month_date(spaced)
@@ -408,6 +408,10 @@ def _names(head: str, parish: str) -> bool:
 _MASS = re.compile(r"\bmass(?:es)?\b|\baif(?:reann|rinn|reannta)\b|\beucharist|\bliturg", re.I)
 
 
+# The Sunday leaflet with the readings (Ballyfermot, 23/12/2026). Not one of the 551 newsletters of 20/12/2026 has these words.
+_MASS_LEAFLET = re.compile(r"concordat cum originali|roman missal,? ?(?:\u00a9|\(c\)|copyright)|international commission on english in the liturgy", re.I)
+
+
 def _is_a_newsletter(text: str, typed: bool, called: bool) -> bool:
     """Newsletter words enough? Of 495 typed newsletters of 20/12/2026 all but eight have five different ones and a Mass; a concert
     poster or a bishop's Christmas message with the right date on it has two or three."""
@@ -449,6 +453,8 @@ def proof(pdf: Path, url: str, target: date, last: Path | None, last_url: str, o
             return ""
     as_before = bool(last_url) and shape(url) == shape(last_url)  # "Missalette-20122026.pdf" is Clonmellon's newsletter
     called = as_before or bool(_NEWS.search(f"{said} {name} {text[:600]}"))
+    if _MASS_LEAFLET.search(text) and not as_before:
+        return ""
     if not _is_a_newsletter(text, typed, called) or _NOT_NEWS.search(name) and not _NEWS.search(name) and not as_before:
         return ""
     start = week_window(target)[0]
@@ -722,6 +728,7 @@ def last_look(results: list, entries: list, target: date, raw_dir: Path, *, prin
     from harvester.config import PARISHES_DIR
     from harvester.replay import recipe_path_for
     from harvester.site_discovery import found_website_for, recipe_allows_discovery
+    from harvester.utils import url_with_stated_issue_date
 
     published_root, rows = published_root or kw.PUBLISHED_PARISH_PDFS, kw._status_rows(status_path or kw.PARISH_STATUS_JSON)
     by_key, known, jobs = {entry.key: entry for entry in entries}, trails(), []
@@ -784,9 +791,15 @@ def last_look(results: list, entries: list, target: date, raw_dir: Path, *, prin
             else:
                 look.turned_down.append(look.page[-110:] if entry.key in printed else f"could not be printed: {look.page[-90:]}")
         if look.file is not None:
-            results[place] = FetchResult(key=entry.key, display_name=entry.display_name, status="ok", url=look.url, file_path=look.file, file_type="pdf",
-                                         diagnosis={"recovery": "last_look", "proof": look.why})
-            took[entry.key] = f"{look.why}: {look.url}"
+            found = FetchResult(key=entry.key, display_name=entry.display_name, status="ok", url=look.url, file_path=look.file, file_type="pdf",
+                                diagnosis={"recovery": "last_look", "proof": look.why})
+            if _is_empty(found, target):  # the last gate goes by the address: Slane's ends in "to-1st-january-2027"
+                found.url = url_with_stated_issue_date(look.url, target)
+            if _is_empty(found, target):
+                look.turned_down.append(f"at the last gate: {look.url[-90:]}")
+            else:
+                results[place] = found
+                took[entry.key] = f"{look.why}: {look.url}"
         elif look.met_ours is not None and getattr(results[place], "refused_path", None) is None:
             results[place].refused_path = look.met_ours  # the paper we have is still the one there: keep_this_week.py weighs that
         if entry.key not in took:

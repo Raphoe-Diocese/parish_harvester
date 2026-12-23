@@ -469,3 +469,20 @@ def test_a_name_that_says_something_else(tmp_path):
     ask = lambda name, before="": bool(last_look.proof(paper, f"https://a.ie/{name}", T, None, before, True, "Newsletter"))  # noqa: E731
     assert not ask("Missalette-27122026.pdf") and ask("Missalette-27122026.pdf", "https://a.ie/Missalette-20122026.pdf")
     assert ask("Bonniconlon-27-12-2026.pdf") and not ask("Christmas-Envelopes-27-12-2026.pdf")
+
+
+def test_the_leaflet_with_the_readings_is_not_the_newsletter(tmp_path):
+    paper = _pdf(tmp_path / "p.pdf", "27th December 2026", "The Holy Family", "Concordat cum originali: Archbishop of Armagh")
+    assert not last_look.proof(paper, "https://a.ie/holy-family-27-december-2026-1-doc.pdf", T, None, "", True, "Newsletter")
+
+
+def test_a_proven_paper_is_not_lost_for_its_address(tmp_path, web, monkeypatch):
+    """Slane: "fourth-sunday-of-advent-christmas-19th-december-2026-to-1st-january-2027" was read as a paper of 1 January."""
+    site, _, get = web
+    monkeypatch.setattr(last_look, "trails", lambda: {"sl": {"2026-12-20": "https://sl.ie/advent.pdf"}})
+    page = "https://sl.ie/holy-family-26th-december-2026-to-8th-january-2027.pdf"
+    site.update({"https://sl.ie/": f'<a href="{page}">Newsletter</a>', page: _pdf(tmp_path / "made/s.pdf", "Parish Newsletter", "Masses this week", "Sunday 27th 11am", "Monday 28th 10am", "Friday 1st 11am").read_bytes()})
+    entry = ParishEntry(key="sl", display_name="Sl", pattern="F", content_type="pdf", bulletin_page="https://sl.ie/", example_url="https://sl.ie/")
+    results = [FetchResult(key="sl", display_name="Sl", status="error", url="", error="x")]
+    assert last_look.last_look(results, [entry], T, tmp_path / "raw", get=get, published_root=tmp_path, status_path=tmp_path / "none.json")
+    assert results[0].status == "ok" and results[0].url == page + "?bulletin_date=2026-12-27"
