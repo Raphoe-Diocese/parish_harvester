@@ -405,7 +405,7 @@ def test_the_list_at_the_address_that_never_changes(tmp_path, web):
     """Creggan's list of bulletins was opened as "last week's address", found to be no paper, and never gone through."""
     site, asked, get = web
     listing = "https://a.ie/bulletins"
-    site.update({listing: '<a href="https://files.b.com/1/merged27thdec.pdf">Sunday 27th December</a>', "https://files.b.com/1/merged27thdec.pdf": this(tmp_path)})
+    site.update({listing: '<a href="https://files.leadconnectorhq.com/1/merged27thdec.pdf">Sunday 27th December</a>', "https://files.leadconnectorhq.com/1/merged27thdec.pdf": this(tmp_path)})
     look = last_look.find(T, {"2026-12-20": listing, "2026-12-13": listing}, [listing, "https://a.ie/"], tmp_path / "a.pdf", get=get)
     assert look.file and look.url.endswith("merged27thdec.pdf") and asked.count(listing) == 1
 
@@ -413,10 +413,14 @@ def test_the_list_at_the_address_that_never_changes(tmp_path, web):
 def test_a_file_that_the_parish_keeps_somewhere_else(tmp_path, web):
     """Its own page links to Google Drive or Squarespace: the paper is its own. A link to another parish's or a diocese's website is not."""
     site, asked, get = web
-    for n, (kept, elsewhere, taken) in enumerate([("https://files.b.com/x.pdf", frozenset(), True), ("https://drive.google.com/uc?export=download&id=1UzdvLEfNnuLoGkUyVqfBmL031L8PI", frozenset(), True),
-                                                  ("https://nextparish.ie/x.pdf", frozenset({"nextparish.ie"}), False), ("https://www.dublindiocese.ie/x.pdf", frozenset(), False)]):
+    for n, (kept, elsewhere, taken) in enumerate([("https://files.leadconnectorhq.com/x.pdf", frozenset(), True), ("https://drive.google.com/uc?export=download&id=1UzdvLEfNnuLoGkUyVqfBmL031L8PI", frozenset(), True),
+                                                  ("https://sacredheart.blogspot.com/x.pdf", frozenset(), True), ("https://sacredheart.blogspot.com/y.pdf", frozenset({"sacredheart.blogspot.com"}), False),
+                                                  # the referee's: neighbours that we may never have heard of
+                                                  ("https://bunbeg-parish.ie/Bunbeg-Newsletter-27-12-2026.pdf", frozenset(), False), ("https://www.mayo.ie/Bonniconlon-27-12-2026.pdf", frozenset(), False),
+                                                  ("https://clonfertgalway.ie/mervue-27-12-2026.pdf", frozenset(), False), ("https://www.dublindiocese.ie/x.pdf", frozenset(), False),
+                                                  ("https://www.killaladiocese.org/Falcarragh-Diocese-Newsletter-27-12-2026.pdf", frozenset(), False)]):
         site.update({"https://a.ie/": f'<a href="{kept}">Newsletter Sunday 27th December</a>', kept: this(tmp_path)})
-        assert bool(last_look.find(T, {}, ["https://a.ie/"], tmp_path / f"{n}.pdf", elsewhere=elsewhere, get=get).file) == taken, kept
+        assert bool(last_look.find(T, {}, ["https://a.ie/"], tmp_path / f"{n}.pdf", elsewhere=elsewhere, parish="Falcarragh", get=get).file) == taken, kept
 
 
 @pytest.mark.parametrize("parish, words", [("Holy Family", "Holy Family Parish Newsletter"), ("Holy Family", "Newsletter - Holy Family"), ("Clonmel", "Church of the Holy Family Newsletter"),

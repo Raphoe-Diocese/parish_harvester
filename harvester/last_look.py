@@ -305,6 +305,10 @@ def _host(url: str) -> str:
 _MANY = frozenset("""churchservices.tv churchservices.ie churchmedia.tv churchtv.ie mcnmedia.tv mcn.live ipcamlive.com webcamsireland.ie drive.google.com
     docs.google.com sites.google.com google.com d3gxiup807zlof.cloudfront.net img1.wsimg.com filesusr.com parishpress.ie parishpress.net
     clonfertgalway.ie downandconnor.org onefaith.ie mayo.ie""".split())
+# Where a parish without room of its own keeps its files, or its blog. What its page links to there is its own.
+_STORE = re.compile(r"(?:^|\.)(?:(?:drive|docs|sites)\.google|storage\.googleapis|drive\.usercontent\.google|googleusercontent|squarespace(?:-cdn)?|wixstatic|filesusr|wsimg|editmysite|"
+                    r"cloudfront|amazonaws|dropbox(?:usercontent)?|1drv|sharepoint|onedrive\.live|leadconnectorhq|filesafe|mcusercontent|campaign-archive|blogspot|wordpress|weebly|wixsite)"
+                    r"\.(?:com|net|ms|space|ie|co\.uk)$", re.I)
 _PARISH_PAGE = re.compile(r"/parish[\w-]*/(?:[^/?]+|\?\w)", re.I)  # /parish/moyvane/, /parishes/?parishID=32, not /map-of-parishes
 
 
@@ -402,6 +406,8 @@ def page_series(url: str, offered) -> list[str]:
 def _names(head: str, parish: str) -> bool:
     """Does the head of the paper give this parish's name? "MOYVANE PARISH NEWSLETTER"."""
     plain = lambda text: re.sub(r"[^a-z]+", " ", unicodedata.normalize("NFKD", text.lower()).encode("ascii", "ignore").decode())  # noqa: E731
+    if re.search(r"dioces|deois", head, re.I) and not re.search(r"parish|parois", head, re.I):
+        return False  # "Killala-Diocese-Newsletter-27-12-2026.pdf" is not the parish of Killala's
     wanted = [word for word in plain(parish).split() if len(word) > 4 and word not in ("parish", "saint", "church", "cathedral", "upper", "lower")]
     return bool(wanted) and all(f" {word} " in f" {plain(head)} " for word in wanted)
 
@@ -515,8 +521,6 @@ def find(target: date, trail: dict[str, str], starts: list[str], dest: Path, *, 
     look = look or Look()
     end = time.monotonic() + seconds
     pause = (1.0 if get is plain_get else 0.0) if pause is None else pause
-    from harvester.site_discovery import is_directory_url
-
     shut: set[str] = set()
     before = sorted(trail.items(), reverse=True)
     last_url = before[0][1] if before else ""
@@ -575,8 +579,8 @@ def find(target: date, trail: dict[str, str], starts: list[str], dest: Path, *, 
         return own and not others and _host(address) in homes
 
     def trusted(address: str, ours: bool) -> bool:
-        """On its own website, or where its own page leads to: Google Drive, a blog; not another parish's website or a diocese's."""
-        return mine(address) or ours and _host(address) not in elsewhere and not is_directory_url(address)
+        """On its own website, or in a file store or a blog that its own page leads to. "Our neighbours: Bunbeg Parish Newsletter" leads elsewhere."""
+        return mine(address) or bool(ours and _STORE.search(_host(address))) and _host(address) not in elsewhere
 
     def take(url: str, said: str = "", ours: bool = False) -> bool:
         series = page_series(url, offers) if _FILE.search(url) else [url]
