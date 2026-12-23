@@ -41,12 +41,53 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
+      actions: read
     steps:
       - uses: actions/download-artifact@v4
         with:
           pattern: trial-*
           path: got
           merge-multiple: true
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          run-id: 51080986203
+          github-token: ${{ github.token }}
+          pattern: trial-*
+          path: old/51080986203
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          run-id: 51069087230
+          github-token: ${{ github.token }}
+          pattern: trial-*
+          path: old/51069087230
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          run-id: 51088279038
+          github-token: ${{ github.token }}
+          pattern: trial-*
+          path: old/51088279038
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          run-id: 51096731655
+          github-token: ${{ github.token }}
+          pattern: trial-*
+          path: old/51096731655
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          run-id: 51092499949
+          github-token: ${{ github.token }}
+          pattern: trial-*
+          path: old/51092499949
+      - name: Papers an earlier test run already fetched
+        run: |
+          mkdir -p got/files
+          find old -type f \( -iname '*blessington*' -o -iname '*booterstown*' -o -iname '*dalkey*' -o -iname '*mohill*' \) -print | while read -r f; do cp -n "$f" "got/files/old-$(basename "$f")"; done
+          find old -type f | sed 's/^old.//' | head -400 > got/old-files.txt
       - name: Save the results on a results-only branch
         run: |
           set -euo pipefail

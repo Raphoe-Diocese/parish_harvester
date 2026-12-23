@@ -12,6 +12,15 @@ async def main():
         b = await p.chromium.launch()
         ctx = await b.new_context(viewport={"width": 1200, "height": 1600}, user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36")
         for name, url in WANT:
+            try:  # a plain, honest request first: some parish sites serve that and refuse a browser from here
+                import subprocess
+                body = subprocess.run(["curl", "-sSL", "--max-time", "60", url], capture_output=True).stdout
+                if body[:4] == b"%PDF":
+                    (OUT / f"{name}.pdf").write_bytes(body); log[name] = [url, "plain", "pdf", len(body)]; continue
+                if body[:200].lstrip().lower().startswith((b"<!doctype", b"<html")):
+                    (OUT / f"{name}.html").write_bytes(body[:3_000_000])
+            except Exception as exc:
+                log[name] = [url, "plain error", str(exc)[:120]]
             try:
                 r = await ctx.request.get(url, timeout=45000); body = await r.body(); kind = r.headers.get("content-type", "")
                 log[name] = [url, r.status, kind, len(body), r.url]
@@ -24,7 +33,7 @@ async def main():
             except Exception as exc:
                 log[name] = [url, "error", str(exc)[:200]]
             try:
-                page = await ctx.new_page(); await page.goto(url, wait_until="domcontentloaded", timeout=45000); await page.wait_for_timeout(3000)
+                page = await ctx.new_page(); await page.goto(url, wait_until="commit" if "mohill" in name else "domcontentloaded", timeout=90000); await page.wait_for_timeout(3000)
                 for _ in range(4):
                     await page.mouse.wheel(0, 3000); await page.wait_for_timeout(250)
                 d = await page.evaluate("""() => ({t: document.title, x: document.body ? document.body.innerText : '', a: [...document.querySelectorAll('a[href]')].map(a => [a.href, (a.innerText||'').trim().slice(0,90)]), i: [...document.querySelectorAll('img')].map(i => [i.currentSrc||i.src, i.naturalWidth, i.naturalHeight])})""")
