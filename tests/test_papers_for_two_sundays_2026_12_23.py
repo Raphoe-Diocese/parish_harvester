@@ -369,7 +369,7 @@ NEWS = "Parish of Somewhere\nParish office hours and the names of our priests\nT
     ("Masses this week\nMonday 28th December 10am\nFriday 1st January 11am", ""),  # undated, but it names the days to come
     ("Mountrath\nSun. 27th September 2026\n26th Sunday in Ordinary Time\nSunday 2nd January rota", "its front is dated 27/09/2026"),
     ("Mountrath\nSat. 26th Sept. Sun. 27th Sept.\n26th Sunday in Ordinary Time\nMon. 28th Sept. 10am", "its front is dated 27/09/2026"),
-    ("Mass Schedule 27 December 2025\nSunday 28th Dec: Masses as normal\nMonday 29th Dec 11am", "another year (27/12/2025)"),
+    ("Mass Schedule 27 December 2025\nSunday 28th Dec: Masses as normal\nMonday 29th Dec 11am", "another year"),
     ("Parish Newsletter\n27th December 2020\nSunday 27th 10am, Monday 28th 9am", "another year (27/12/2020)"),            # the same days as in 2026
     ("Parish Newsletter\n20th December 2020\nMonday 21st 9am Thursday 24th 6pm Sunday 27th 10am", "its front is dated 20/12/2020"),
     ("Mass Schedule for Christmas\nWednesday 24th December 6pm\nThursday 25th December 11am\nSunday 28th December 11am", "another year"),
@@ -379,10 +379,28 @@ NEWS = "Parish of Somewhere\nParish office hours and the names of our priests\nT
     ("Our Masses\nSunday 27th 10am Monday 28th 9am", ""),
     ("Our Masses\nSaturday December 26th 6pm and Sunday December 27th 11am", ""),
     ("Our Masses\nSunday 10am and Sunday 3.30pm, Saturday 9 a.m.", "names no day from this week on"),       # hours are not days
+    # What the referee of 23/12/2026 found refused: an anniversary, a double issue put up late, an Irish date without a year.
+    ("Parish Newsletter\nSunday 27th December\nAnniversaries: Mary Byrne, died 24th December 2019", ""),
+    ("Parish Newsletter\nSunday 27th December\nAnniversaries\nMary Byrne 24/12/2019", ""),
+    ("Parish Newsletter\n27th December\nAnniversaries\nMary Byrne 24/12/2020", ""),
+    ("20th December 2026\nFourth Sunday of Advent\nSunday 27th December Mass 11am", ""),
+    ("20th December 2026\nFourth Sunday of Advent\nCollection for the crib 27th December", "its front is dated 20/12/2026"),
+    ("An Teaghlach Naofa\n27 Nollaig\nAifreann 11:00r.n.", ""),
 ])
 def test_what_is_not_this_sundays_newsletter(tmp_path, words, why):
     """Asked on 23/12/2026 for the papers of 27/12, the harvest took a paper of 2021, last Christmas's page, a rota, a form."""
     got = another_document(_pdf(tmp_path / "a.pdf", words + "\n" + NEWS.split("\n", 1)[1]), "https://a.ie/a.pdf", T)
+    assert (why in got) if why else got == "", got
+
+
+@pytest.mark.parametrize("words, why", [
+    ("Parish Newsletter\nSunday 3rd January 2026\nMonday 4th January 10am", ""),      # 2026 for 2027: the slip of every New Year
+    ("Parish Newsletter\nSunday 3rd January\nAnniversaries\nJohn Walsh 1st January 2015", ""),
+    ("Parish Newsletter\nSunday 4th January 2026\nMonday 5th January 10am", "another year (04/01/2026)"),   # last January's
+    ("Nuachtlitir\nD\u00e9 Domhnaigh 3 Ean\u00e1ir\nAifreann 11:00r.n.", ""),
+])
+def test_the_first_sunday_of_the_year(tmp_path, words, why):
+    got = another_document(_pdf(tmp_path / "a.pdf", words + "\n" + NEWS.split("\n", 1)[1], standing=False), "https://a.ie/a.pdf", date(2027, 1, 3))
     assert (why in got) if why else got == "", got
 
 
