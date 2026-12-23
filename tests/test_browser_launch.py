@@ -14,6 +14,9 @@ class _Chromium:
         self.window = options
         return self
 
+    def on(self, what, tell):
+        self.watched = what
+
 
 def test_every_window_carries_our_own_name_and_hides_nothing():
     chromium = _Chromium()
@@ -23,4 +26,4 @@ def test_every_window_carries_our_own_name_and_hides_nothing():
         await browser_launch.new_harvester_context(browser)
     asyncio.run(go())
     assert f"--user-agent={OUR_NAME}" in chromium.options["args"] and not any("AutomationControlled" in arg for arg in chromium.options["args"])
-    assert "user_agent" not in chromium.window
+    assert "user_agent" not in chromium.window and chromium.watched == "request"  # it closes at a "prove that you are human" page

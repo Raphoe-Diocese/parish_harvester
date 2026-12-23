@@ -68,6 +68,7 @@ from .cloud_urls import (
     normalize_document_url,
     unwrap_docs_viewer_url,
 )
+from . import human_check
 from .config import MAX_BULLETIN_PAGES, OUR_NAME, PAGE_LOAD_TIMEOUT_MS, PARISHES_DIR
 from .liturgical import liturgical_date_from_text, year_hint_from_upload_url
 from .utils import (
@@ -144,28 +145,21 @@ _MOD_DOWNLOADLINK_HREF_RE = re.compile(
     re.IGNORECASE,
 )
 # threepatrons.org / stmarysportglenone.org (both Joomla Dropfiles on the same
-# SiteGround-hosted infra) front their whole origin with an "sg-captcha"
-# challenge that is PROBABILISTIC, not deterministic — plain HTTP requests
-# (curl/urllib) got through with a real 200 + file roughly 1 attempt in 5-10
-# in manual testing (found 2026-08-10), while a full Playwright headless
-# browser navigation to the exact same URL failed 0/20 times in a row. The
-# browser's TLS/JS fingerprint appears to be flagged far more consistently
-# than a bare urllib request, so retrying via page.goto (the old approach)
-# almost never worked even though the underlying file was never actually
-# unreachable. Retrying a plain HTTP GET a couple of dozen times is fast
-# (~0.3-1.5s per attempt) and far more reliable for this specific WAF.
-_DROPFILES_HTTP_ATTEMPTS = 60
+# SiteGround hosting) answer a plain request far better than a browser. When they
+# ask for proof of a human, they are left alone (harvester/human_check.py); a few
+# more tries are for a server that is slow or tired.
+_DROPFILES_HTTP_ATTEMPTS = 6
+_PAUSE_BETWEEN_TRIES_S = 1.0
 _DROPFILES_HTTP_PER_ATTEMPT_TIMEOUT_S = 5.0
 _DROPFILES_HTTP_LISTING_BUDGET_S = 45.0
 _DROPFILES_HTTP_FILE_BUDGET_S = 45.0
 _DROPFILES_HTTP_PREDICTED_BUDGET_S = 20.0
 _DROPFILES_HTTP_OVERALL_BUDGET_S = 100.0
 # waf_retry_wordpress needs a bigger shared budget than the dropfiles path:
-# it can require up to 3 sequential HTTP-retry stages (listing -> post ->
-# file, sometimes several files for a multi-page image bulletin) against the
-# same probabilistic sg-captcha challenge, each of which may need its own
-# handful of retries. Must stay comfortably under a recipe's total_timeout_s
-# (190s for these recipes) including the ~5s safety margin per stage.
+# it can require up to 3 stages (listing -> post -> file, sometimes several
+# files for a multi-page image bulletin). Must stay comfortably under a
+# recipe's total_timeout_s (190s for these recipes) including the ~5s safety
+# margin per stage.
 _WAF_RETRY_OVERALL_BUDGET_S = 160.0
 PDFEMB_SELECTOR = "a.pdfemb-viewer[href]"
 PDFEMB_HREF_EXTRACT_JS = "(els) => els.map(el => el.getAttribute('href')).filter(Boolean)"
@@ -1301,8 +1295,7 @@ class _IPv4HTTPSHandler(HTTPSHandler):
 def _urlopen_ipv4(request, timeout=None, context=None, cookie_jar=None):
     """urlopen-compatible GET that connects via IPv4 A-records first.
 
-    *cookie_jar* is kept across retries. A SiteGround challenge sets a
-    cookie on the first answer. The next try with that cookie is the file.
+    *cookie_jar* is kept across retries, as a visitor's browser keeps its cookies.
     """
     handlers = []
     if cookie_jar is not None:
@@ -1434,7 +1427,7 @@ async def _try_http_first_html_print(
         _verify_bulletin_pdf(dest, recipe.get("max_bulletin_pages"), target=target_date)
         return url, "print_to_pdf"
     html = _inject_html_base_href(body.decode("utf-8", "ignore"), url)
-    context = await browser.new_context(accept_downloads=True)
+    context = human_check.watch(await browser.new_context(accept_downloads=True))
     page = await context.new_page()
     try:
 
@@ -1476,7 +1469,7 @@ async def _browser_pdf_bytes(browser: Browser, url: str) -> bytes | None:
     uploads URL is the file. Cloyne, 24/10/2026.
     """
     captured: dict[str, bytes] = {}
-    context = await browser.new_context()
+    context = human_check.watch(await browser.new_context())
     page = await context.new_page()
 
     async def handle(route):
@@ -1582,25 +1575,29 @@ def _fetch_bytes_with_retries(
     Tries verified TLS first; unverified only when the certificate is expired
     (limavadyparish.org) or its chain is broken (mucknoparish.ie). A missing
     file (404, 410) and a refusal (401, 403) are final: a website that does
-    not want us is not asked again under another name. Do not raise
+    not want us is not asked again under another name, and one that asks for
+    proof of a human is left alone for the rest of the run. Do not raise
     per_attempt_timeout_s or total_budget_s to paper over a failure.
     """
     started = time.monotonic()
     cookie_jar = CookieJar()
     url = quote_http_url(url)
-    if not url:
+    if not url or human_check.left_alone(url):
         return None
     context: ssl.SSLContext | None = None
     attempts = 0
     while attempts < max_attempts and (time.monotonic() - started) < total_budget_s:
+        if attempts:
+            time.sleep(_PAUSE_BETWEEN_TRIES_S)
         attempts += 1
         request = Request(url, headers={"User-Agent": OUR_NAME, "Accept": "*/*"})
         try:
             with _urlopen_ipv4(request, timeout=per_attempt_timeout_s, context=context, cookie_jar=cookie_jar) as response:
-                if getattr(response, "status", None) not in {None, 200}:
-                    continue
-                hit = _ok_http_body(response)
-                if hit and (not want_file or _dropfiles_body_looks_like_file(hit[1], hit[0])):
+                hit = response.read(), {k.lower(): v for k, v in response.headers.items()}
+                if human_check.shown(hit[0]):
+                    human_check.leave_alone(url)
+                    return None
+                if hit[0] and getattr(response, "status", None) in {None, 200} and (not want_file or _dropfiles_body_looks_like_file(hit[1], hit[0])):
                     return hit
         except HTTPError as exc:
             if exc.code in {401, 403, 404, 410}:
@@ -2920,7 +2917,7 @@ async def _print_brain_html(
     *,
     max_pages: int | None = None,
 ) -> tuple[str, str] | None:
-    context = await browser.new_context(accept_downloads=True)
+    context = human_check.watch(await browser.new_context(accept_downloads=True))
     page = await context.new_page()
     try:
         try:
@@ -4879,10 +4876,9 @@ async def _try_waf_retry_wordpress_bulletin(
     scraping raw HTML fetched via plain-HTTP retries — never via Playwright
     navigation. Built for stgerardsparish.org (single embedded page image per
     post) and stpatricksbelfast.org (PDF Embedder plugin iframe per post),
-    both on the same SiteGround-hosted infra as threepatrons.org /
-    stmarysportglenone.org (see _DROPFILES_HTTP_* comment) — a probabilistic
-    'sg-captcha' challenge that plain HTTP retries get through in a handful
-    of attempts far more reliably than a full browser navigation.
+    both on the same SiteGround hosting as threepatrons.org /
+    stmarysportglenone.org (see _DROPFILES_HTTP_* comment), which answers a
+    plain request better than a browser.
 
     1. Fetch the listing page (homepage or category archive).
     2. Find post links matching *post_slug_patterns*, score by date extracted
@@ -6925,7 +6921,7 @@ async def replay_recipe(
     context_opts: dict = {"accept_downloads": True}
     if host_profile.get("ignore_https_errors"):
         context_opts["ignore_https_errors"] = True
-    context = await browser.new_context(**context_opts)
+    context = human_check.watch(await browser.new_context(**context_opts))
     page = await context.new_page()
     downloads: list = []
     page.on("download", lambda d: downloads.append(d))

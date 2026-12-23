@@ -26,6 +26,7 @@ from urllib.error import HTTPError, URLError
 from urllib.parse import quote, unquote, urljoin, urlparse
 from urllib.request import Request, urlopen
 
+from harvester import human_check
 from harvester.config import OUR_NAME
 
 _ONE_READER = threading.Lock()  # websites are asked side by side, papers are read one by one: PyMuPDF is not made for threads
@@ -131,7 +132,6 @@ _FRAME = re.compile(r"<(?:iframe|embed|object|img|source)\b[^>]*?(?:data-src|dat
 _DOWNLOAD = re.compile(r"data-downloadurl\s*=\s*[\"']([^\"']+)[\"']", re.I)  # WordPress Download Manager: its button links to "#"
 _IN_CODE = re.compile(r"https?:(?:\\?/){2}(?:[^\s\"'<>()\\]|\\/){1,400}?\.(?:pdf|docx?|rtf)(?=[\"'\\?&<\s])", re.I)
 _DRIVE = re.compile(r"(?:drive|docs)\.google\.com/(?:file/d/|open\?id=|uc\?(?:[^\"']*&)?id=|document/d/)([\w-]{20,})")
-_CLOSED_DOOR = re.compile(r"captcha|cf-chl|verify you are human|are you a robot|access denied|just a moment", re.I)
 
 
 @dataclass
@@ -323,6 +323,33 @@ _ANY_PAPER = frozenset("""newsletter news bulletin parish sunday weekly week of 
     first second third fourth fifth copy scaled compressed final web page current download image img pdf new""".split())
 
 
+_SAYS_NOBODY = _ANY_PAPER | frozenset("""newsletters bulletins missalette leaflet parishes church churches catholic pastoral area unit cluster grouping team diocese irish english polish
+    january february march april june july august september october november december sept monday tuesday wednesday thursday friday saturday weekend vigil feast solemnity epiphany baptism
+    lord christ king nativity stephens stephen eucharist masses mass intentions times notices notice schedule schedules dates date message this these next last latest current click here read
+    view open download downloads downloaded file files document documents pages print printable version online edition issue number link full text large double from with your ours please more
+    available today monthly archive archives previous past item items updated update revised attachment images scan scanned colour color website preview edit sharing share uploads upload
+    content static assets media fill crop nebula blobby storage securesc docs drive live west east north south central docx html aspx jpeg jfif webp index orig small auto quality avif greyscale
+    grayscale cycle ahead sundays notes parishnews noticeboard newsboard board booklet curr main home site link post posts category printing""".split())
+
+
+def _plain(text: str) -> str:
+    return re.sub(r"[^a-z0-9]+", " ", unicodedata.normalize("NFKD", text.lower()).encode("ascii", "ignore").decode())
+
+
+def says_another(words: str, parish: str) -> bool:
+    """Do a link's words or an address name somebody who is not this parish? "Bunbeg Parish Newsletter", "bunbegparish"."""
+    own = sorted((word for word in _plain(parish).split() if len(word) > 2), key=len, reverse=True)
+    for word in _plain(words).split():
+        if len(word) > 3 and word not in _SAYS_NOBODY and not re.search(r"\d|^[a-f]+$", word):  # "174ccb44f1644170a9", "beef": a number, not a name
+            if any(len(known) > 4 and known in word for known in own):  # "stmarysnavan"
+                continue
+            for known in (*own, "newsletter", "bulletin", "parish", "church", "catholic", "saint"):
+                word = word.replace(known, "")
+            if len(word) > 3 and word not in _SAYS_NOBODY:
+                return True
+    return False
+
+
 def says_whose(name: str) -> bool:
     """Does a paper's name say more than "newsletter" and a date? "rath#", "wgh#", "ardfertnewsletter#"."""
     return any(len(word) > 1 and word not in _ANY_PAPER for word in name.split("#"))
@@ -405,11 +432,11 @@ def page_series(url: str, offered) -> list[str]:
 
 def _names(head: str, parish: str) -> bool:
     """Does the head of the paper give this parish's name? "MOYVANE PARISH NEWSLETTER"."""
-    plain = lambda text: re.sub(r"[^a-z]+", " ", unicodedata.normalize("NFKD", text.lower()).encode("ascii", "ignore").decode())  # noqa: E731
-    if re.search(r"dioces|deois", head, re.I) and not re.search(r"parish|parois", head, re.I):
+    plain = lambda text: re.sub(r"[^a-z]+", " ", _plain(text))  # noqa: E731
+    wanted, said = [word for word in plain(parish).split() if len(word) > 4 and word not in ("parish", "saint", "church", "cathedral", "upper", "lower")], f" {plain(head)} "
+    if not re.search(r"parish|parois", said) and any(re.search(rf" {word} (?:dioces|deois)| (?:diocese|deoise?) (?:of |na |an )?{word} ", said) for word in wanted):
         return False  # "Killala-Diocese-Newsletter-27-12-2026.pdf" is not the parish of Killala's
-    wanted = [word for word in plain(parish).split() if len(word) > 4 and word not in ("parish", "saint", "church", "cathedral", "upper", "lower")]
-    return bool(wanted) and all(f" {word} " in f" {plain(head)} " for word in wanted)
+    return bool(wanted) and all(f" {word} " in said for word in wanted)
 
 
 _MASS = re.compile(r"\bmass(?:es)?\b|\baif(?:reann|rinn|reannta)\b|\beucharist|\bliturg", re.I)
@@ -432,7 +459,8 @@ def _is_a_newsletter(text: str, typed: bool, called: bool) -> bool:
 def proof(pdf: Path, url: str, target: date, last: Path | None, last_url: str, own_site: bool, said: str = "", named: bool = True, parish: str = "") -> str:
     """What shows that *pdf* is this Sunday's newsletter of this parish, or "".
 
-    Stricter than the harvest, for nobody pointed us to it. *said*: what the website calls it. *named*: the name in the address
+    Stricter than the harvest, for nobody pointed us to it. *own_site*: it is where this parish keeps its papers; if not, or if its
+    name is somebody else's, it must read like this parish's. *said*: what the website calls it. *named*: the name in the address
     is the website's own, not one that we made up for a website that takes any name. Typed words must give a day of this
     weekend or of the week after it, whatever the address says.
     """
@@ -454,6 +482,8 @@ def proof(pdf: Path, url: str, target: date, last: Path | None, last_url: str, o
     pages = [*read_pdf_page_texts(pdf), seen]
     text = re.sub(r"\s+", " ", " ".join(pages)).strip()
     name = unquote(urlparse(url).path).rstrip("/").rsplit("/", 1)[-1]
+    if own_site and typed and parish and says_another(f"{said} {name}", parish) and re.search(r"parish|parois|newsletter|bulletin", f"{said} {name}", re.I):
+        own_site = shape(url) == shape(last_url) if last_url else False  # "Bunbeg-Parish-Newsletter.pdf" on Falcarragh's website
     if not own_site and not _names(text[:300], parish) and not _names(name, parish):  # on a website of many parishes it must read like this one's
         ours = kw._words(last) if last is not None else set()
         if len(ours) < 60 or len(ours & words) < 0.2 * len(ours | words):
@@ -532,7 +562,7 @@ def find(target: date, trail: dict[str, str], starts: list[str], dest: Path, *, 
 
     def fetch(url: str, cap: int = 2_000_000):
         host = urlparse(url).netloc
-        if url in tried or host in shut or time.monotonic() > end:
+        if url in tried or host in shut or human_check.left_alone(url) or time.monotonic() > end:
             return None
         tried.add(url)
         for again in (False, True):
@@ -546,7 +576,9 @@ def find(target: date, trail: dict[str, str], starts: list[str], dest: Path, *, 
                 if again or time.monotonic() > end:
                     return None
         look.asked.append(f"{status} {url}"[:200])
-        if status in (401, 403, 429) or (status == 200 and b"<html" in body[:2000].lower() and _CLOSED_DOOR.search(body[:6000].decode("utf-8", "ignore"))):
+        if human_check.shown(body):
+            human_check.leave_alone(url)
+        if status in (401, 403, 429) or human_check.left_alone(url):
             shut.add(host)  # it does not want us: leave it alone
             return None
         return (kind, body, final) if status == 200 and body else None
@@ -567,7 +599,7 @@ def find(target: date, trail: dict[str, str], starts: list[str], dest: Path, *, 
                 look.met_ours = dest.rename(dest.with_suffix(".ours.pdf"))
             return False
         name = shape(url)
-        its_own = trusted(final, ours) or name in shapes and name not in others.get(_host(final), ()) and says_whose(name)
+        its_own = trusted(final, ours, f"{said} {unquote(urlparse(url).path)}") or name in shapes and name not in others.get(_host(final), ()) and says_whose(name)
         look.why = proof(dest, url, target, last, last_url, its_own, said, named, parish)
         if look.why:
             look.url, look.file = url, dest
@@ -579,9 +611,11 @@ def find(target: date, trail: dict[str, str], starts: list[str], dest: Path, *, 
     def mine(address: str) -> bool:
         return own and _host(address) in homes and not others.get(_host(address))
 
-    def trusted(address: str, ours: bool) -> bool:
-        """On its own website, or in a file store or a blog that its own page leads to. "Our neighbours: Bunbeg Parish Newsletter" leads elsewhere."""
-        return mine(address) or bool(ours and _STORE.search(_host(address))) and _host(address) not in elsewhere
+    def trusted(address: str, ours: bool, said: str = "") -> bool:
+        """On its own website, or in a file store or a blog that its own page leads to. "Our neighbours: Bunbeg Parish Newsletter" is somebody
+        else's, wherever it is kept: then the paper itself must read like this parish's."""
+        host = _host(address)
+        return mine(address) or bool(ours and _STORE.search(host)) and host not in elsewhere and not says_another(f"{said} {_STORE.sub('', host)} {unquote(urlparse(address).path)}", parish)
 
     def take(url: str, said: str = "", ours: bool = False) -> bool:
         series = page_series(url, offers) if _FILE.search(url) else [url]
@@ -677,7 +711,7 @@ def find(target: date, trail: dict[str, str], starts: list[str], dest: Path, *, 
             if inner.kind != "page" and inner.url not in tried and take(inner.url, f"{inner.said} {offer.said}", mine(got[2])):
                 return look
         look.page, look.said = offer.url, "" if offer.guessed else f"{offer.said} {unquote(offer.url).rstrip('/').rsplit('/', 1)[-1]}"  # or be it: for the browser to print
-        look.ours = trusted(offer.url, offer.ours)
+        look.ours = trusted(offer.url, offer.ours, offer.said)
         whole = _reads_like_one(got[1].decode("utf-8", "ignore"), target)
     if ours_there and not look.page and not any(offer.score >= 45 for offer in offers.values()):
         take(last_url)  # nothing for this Sunday on its pages, and our paper still is: keep_this_week.py weighs that in the Christmas break
@@ -703,7 +737,8 @@ def remember(status: dict, path: Path = WHERE_FOUND, weeks: int = 10) -> int:
     added = 0
     for key, row in (status.get("parishes") or {}).items():
         url, own = str(row.get("url") or ""), row.get("diagnosis") if isinstance(row.get("diagnosis"), dict) else {}
-        if row.get("outcome") != "ok" or row.get("last_pdf_week") != week or not url.startswith("http") or own.get("source") in ("parish_upload", "also_for_this_sunday"):
+        if row.get("outcome") != "ok" or row.get("last_pdf_week") != week or not url.startswith("http") or own.get("source") in ("parish_upload", "also_for_this_sunday") \
+                or human_check.is_its_address(url):
             continue
         trail = known.setdefault(key, {})
         added += trail.get(week) != url

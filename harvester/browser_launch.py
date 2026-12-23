@@ -9,6 +9,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from harvester import human_check
 from harvester.config import OUR_NAME
 
 if TYPE_CHECKING:
@@ -23,4 +24,4 @@ async def launch_harvester_browser(playwright: Playwright) -> Browser:
 
 
 async def new_harvester_context(browser: Browser) -> BrowserContext:
-    return await browser.new_context(viewport={"width": 1366, "height": 900}, locale="en-GB", timezone_id="Europe/Dublin")
+    return human_check.watch(await browser.new_context(viewport={"width": 1366, "height": 900}, locale="en-GB", timezone_id="Europe/Dublin"))

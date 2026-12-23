@@ -89,6 +89,7 @@ from .replay import (
     replay_recipe,
 )
 from .pattern_detector import detect_pattern, save_pattern_change
+from . import human_check
 from . import site_discovery as _site_discovery
 from .utils import (
     extract_date_from_slug,
@@ -3141,6 +3142,10 @@ async def fetch_parish(
 
         if re.search(r"\bHTTP (?:401|403)\b", last_error):
             print(f"  🚪 {entry.key}: the website refused us; not asked again")
+            break
+        if human_check.left_alone(_failure_report_url(entry, recipe_meta, target)):
+            last_error = human_check.SAYS
+            print(f"  🚪 {entry.key}: {last_error}; left alone")
             break
 
         if attempt < total_attempts - 1:

@@ -414,7 +414,8 @@ def test_a_file_that_the_parish_keeps_somewhere_else(tmp_path, web):
     """Its own page links to Google Drive or Squarespace: the paper is its own. A link to another parish's or a diocese's website is not."""
     site, asked, get = web
     for n, (kept, elsewhere, taken) in enumerate([("https://files.leadconnectorhq.com/x.pdf", frozenset(), True), ("https://drive.google.com/uc?export=download&id=1UzdvLEfNnuLoGkUyVqfBmL031L8PI", frozenset(), True),
-                                                  ("https://sacredheart.blogspot.com/x.pdf", frozenset(), True), ("https://sacredheart.blogspot.com/y.pdf", frozenset({"sacredheart.blogspot.com"}), False),
+                                                  ("https://falcarraghparish.blogspot.com/x.pdf", frozenset(), True), ("https://falcarraghparish.blogspot.com/y.pdf", frozenset({"falcarraghparish.blogspot.com"}), False),
+                                                  ("https://sacredheart.blogspot.com/x.pdf", frozenset(), False), ("https://d3x8.cloudfront.net/live/Uploads/403/NewsLetter/6228cfa2-dead-beef.pdf", frozenset(), True),
                                                   # the referee's: neighbours that we may never have heard of
                                                   ("https://bunbeg-parish.ie/Bunbeg-Newsletter-27-12-2026.pdf", frozenset(), False), ("https://www.mayo.ie/Bonniconlon-27-12-2026.pdf", frozenset(), False),
                                                   ("https://clonfertgalway.ie/mervue-27-12-2026.pdf", frozenset(), False), ("https://www.dublindiocese.ie/x.pdf", frozenset(), False),
@@ -562,3 +563,42 @@ def test_an_older_post_at_the_foot_of_the_page(tmp_path):
     words = "Holy Family - 27th December 2026 newsletter"
     assert last_look.proof(paper, "https://sjparish.ie/newsletter/holy-family/", T, None, "", True, words, named=False)
     assert not last_look.proof(_pdf(tmp_path / "q.pdf", "Fourth Sunday of Advent", *lines[:-1]), "https://sjparish.ie/newsletter/holy-family/", T, None, "", True, words, named=False)
+
+
+@pytest.mark.parametrize("address", ["https://bunbegparish.weebly.com/27-12-2026.pdf", "https://bunbegparish.wordpress.com/wp-content/uploads/27-12-2026.pdf",
+                                     "https://static.wixstatic.com/ugd/a46a59_174ccb44f1644170a97b.pdf", "https://drive.google.com/uc?export=download&id=1UzdvLEfNnuLoGkUyVqfBmL031L8PI",
+                                     "https://a.ie/files/Bunbeg-Parish-Newsletter-27-12-2026.pdf"])
+def test_a_neighbours_newsletter_wherever_it_is_kept(tmp_path, web, address):
+    """The referee's third round: Falcarragh's page has "Our neighbours: Bunbeg Parish Newsletter", kept at Wix, Weebly or on Falcarragh's own website."""
+    site, asked, get = web
+    lines = ["Masses for the week and all our intentions", "Sunday 27th December 2026 11am", "Monday 28th December 10am", "Friday 1st January 2027 11am", "Newsletter notices: baptism, wedding, lotto, collection, "
+             "envelopes, choir, confession, rosary, adoration, novena, eucharistic ministers and readers, parish office and priest on duty, anniversaries, recently deceased, bingo, cemetery, "
+             "offertory, pilgrimage to Lourdes and Knock, school enrolment, family carers, credit union draw, accord marriage care, Trocaire boxes, volunteers for the hall committee meeting"]
+    for n, (head, words, last, taken) in enumerate([("Bunbeg Parish Newsletter", "Our neighbours: Bunbeg Parish Newsletter 27th December", None, False),
+                                                    ("Falcarragh Parish Newsletter", "Bunbeg and Falcarragh Parish Newsletter 27th December", None, True),
+                                                    ("Newsletter", "Bunbeg Parish Newsletter 27th December", "Falcarragh Parish Newsletter", True)]):     # reads like last week's of this parish
+        site.clear()
+        site.update({"https://a.ie/": f'<a href="{address}">{words}</a>', address: _pdf(tmp_path / f"paper{n}.pdf", head, *lines).read_bytes()})
+        before = _pdf(tmp_path / f"last{n}.pdf", last, *[line.replace("27th", "20th").replace("28th", "21st") for line in lines]) if last else None
+        assert bool(last_look.find(T, {}, ["https://a.ie/"], tmp_path / f"{n}.pdf", last=before, parish="Falcarragh", get=get).file) == taken, (address, words)
+
+
+@pytest.mark.parametrize("words, parish, another", [
+    ("Bunbeg Parish Newsletter", "Falcarragh", True), ("bunbegparish", "Falcarragh", True), ("Falcarragh Newsletter 27th December", "Falcarragh", False),
+    ("Download this week's Newsletter (PDF)", "Falcarragh", False), ("/ugd/a46a59_174ccb44f1644170a97b.pdf", "Falcarragh", False), ("stmarysnavan /wp-content/uploads/27-12.docx", "Navan", False),
+    ("Raheen", "Mungret - Crecora - Raheen", False), ("An Cheathrú Rua", "An Cheathrú Rua", False), ("Feast of the Holy Family - 27th December 2026", "Straide", False)])
+def test_whose_name_it_is(words, parish, another):
+    assert last_look.says_another(words, parish) == another
+
+
+def test_the_head_of_a_parish_newsletter_may_name_its_diocese():
+    assert last_look._names("Falcarragh Newsletter, Diocese of Raphoe 27th December 2026", "Falcarragh")
+    assert not last_look._names("Killala-Diocese-Newsletter-27-12-2026.pdf", "Killala") and not last_look._names("Newsletter of the Diocese of Killala", "Killala")
+
+
+def test_an_address_that_asks_for_proof_of_a_human_is_not_remembered(tmp_path):
+    """Blakestown, Coolock, Drumcondra, Huntstown, Oughterard and Rathfarnham stood in the list with such an address."""
+    row = {"outcome": "ok", "last_pdf_week": "2026-12-27"}
+    status = {"target_date": "2026-12-27", "parishes": {"a": {**row, "url": "https://a.ie/.well-known/sgcaptcha/?r=%2F&y=ipr:4"}, "b": {**row, "url": "https://b.ie/27.pdf"}}}
+    assert last_look.remember(status, tmp_path / "w.json") == 1 and list(last_look.trails(tmp_path / "w.json")) == ["b"]
+    assert not any("captcha" in url for trail in last_look.trails().values() for url in trail.values())
