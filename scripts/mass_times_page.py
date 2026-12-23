@@ -36,6 +36,11 @@ _SAYS_NOTHING = re.compile(
 )
 
 
+# "Mass, 9:30pm (Polish Mass)" reads as two Masses: "Mass in Polish".
+_TONGUE = re.compile(r"(Irish|Latin|Polish|Ukrainian|Croatian|Lithuanian|Romanian|Chinese|Portuguese|Spanish|Filipino|Slovak) mass", re.I)
+_SYRO = re.compile(r"syro[ -]?malabar(?: rite| mass)?", re.I)
+
+
 def reader_note(note: str) -> str:
     """The parts of a checker's note that help a reader; '' when none do."""
     keep = []
@@ -43,7 +48,7 @@ def reader_note(note: str) -> str:
         part = part.strip(" .,")
         if not part or len(part) > 60 or _CHECKERS_WORDS.search(part) or _SAYS_NOTHING.match(part):
             continue
-        keep.append(part)
+        keep.append(f"in {m[1].capitalize()}" if (m := _TONGUE.fullmatch(part)) else "Syro-Malabar Mass" if _SYRO.fullmatch(part) else part)
     return ", ".join(keep)
 
 
@@ -391,7 +396,7 @@ def _source(e: dict) -> str:
     url = e.get("publisher_schedule") or (urls[0] if urls else e.get("href") or "")
     link = f'<a href="{html.escape(url)}">'
     if e.get("source_label"):  # the parish's or the diocese's own timetable rather than a newsletter
-        line = f'From the {link}{html.escape(e["source_label"])}</a>'
+        line = f'From the {link}{html.escape(e["source_label"])}</a>' + (f'. {html.escape(e["source_note"])}' if e.get("source_note") else "")
     elif e.get("printed_in"):  # this parish has no newsletter here: its Masses are in the neighbour's
         neighbour = re.sub(r"\s*\([^)]*\)", "", e["printed_in"][0])
         line = f'From the {html.escape(neighbour)} newsletter of {html.escape(e["date_uk"])}, which prints these too. {link}See the newsletter</a>'
@@ -416,6 +421,11 @@ def _is_mass(row: dict) -> bool:
     return not row["kind"] or row["kind"].lower().endswith("mass")
 
 
+def own_mass(entry: dict, slot: str) -> bool:
+    """True when this newsletter gives a Mass of the parish itself for that day (not a carol service, not only its neighbours')."""
+    return any(not r["near"] and _is_mass(r) for r in _day_rows(entry["times"].get(slot) or [], None, slot == "eve", near_test(entry)))
+
+
 def _slot(group: list[dict], slot: str) -> tuple[list[dict], list[dict]]:
     """(the Masses of Christmas Eve or Day, the newsletters they came from).
 
@@ -424,14 +434,16 @@ def _slot(group: list[dict], slot: str) -> tuple[list[dict], list[dict]]:
     """
     rows: list[dict] = []
     used: list[dict] = []
-    for e in group:
+    spoken = False
+    for e in sorted(group, key=lambda e: bool(e.get("from_list"))):  # a list only fills what the newsletters leave out, whatever its date
+        if spoken and slot not in (e.get("adds") or ()):
+            continue
         new = [r for r in _day_rows(e["times"][slot], (e.get("time_urls") or {}).get(slot), slot == "eve", near_test(e))
                if not any(_same_mass(r, x, other_paper=True) for x in rows)]
         if new:
             rows += new
             used.append(e)
-        if any(not r["near"] and _is_mass(r) for r in new):
-            break
+        spoken = spoken or any(not r["near"] and _is_mass(r) for r in new)
     return sorted(rows, key=lambda r: r["sort"]), used
 
 
@@ -445,7 +457,7 @@ def card(group: list[dict], *, today: date, year: int, diocese: str = "") -> str
     for slot, name in (("eve", "Christmas Eve"), ("day", "Christmas Day")):
         rows, papers = slots[slot]
         used += [e for e in papers if e not in used]
-        where = "for this parish in that newsletter" if first.get("printed_in") else "in this newsletter"
+        where = "for this parish in that newsletter" if first.get("printed_in") else "there" if first.get("from_list") else "in this newsletter"
         if rows:
             none = "" if any(not r.get("near") for r in rows) else '<p class="miss">We found none for this parish.</p>'
             parts.append(f'<h4 class="day">{name} <span>{date(year, 12, 24 if slot == "eve" else 25):%A}</span></h4>{none}{_rows(rows, church)}')
@@ -454,7 +466,8 @@ def card(group: list[dict], *, today: date, year: int, diocese: str = "") -> str
     dated: list[tuple] = []
     loose: list[tuple[str, str]] = []
     seen_days: set[tuple[date, bool]] = set()
-    for e in group:  # newest first: a day already given by a newer newsletter is not repeated from an older one
+    # Newest first: a day already given by a newer newsletter is not repeated from an older one, nor from a list.
+    for e in sorted(group, key=lambda e: bool(e.get("from_list"))):
         mine, rest = other_days(e, year)
         new = [(*x, near_test(e)) for x in mine if x[0] >= today and (x[0], x[1]) not in seen_days]
         seen_days |= {(x[0], x[1]) for x in new}
@@ -498,7 +511,8 @@ def card(group: list[dict], *, today: date, year: int, diocese: str = "") -> str
 
 # ── Whole pages ─────────────────────────────────────────────────────────
 CARE_TEXT = "Check with the parish before you travel."
-CARE_MORE = "We copy these times from parish newsletters. Times change, and we can miss some. Tap a time to see it in the newsletter."
+CARE_MORE = ("We copy these times from parish newsletters, from parish and diocese websites, and from church webcam timetables. "
+             "Times change, and we can miss some. Tap a time to see where it is printed.")
 CARE = f'<p class="care" role="note" data-pp-notice="1"><strong>{CARE_TEXT}</strong> {CARE_MORE}</p>'
 CARE_FIRST = f'<p class="care first" role="note" data-pp-notice="1"><strong>{CARE_TEXT}</strong></p>'
 

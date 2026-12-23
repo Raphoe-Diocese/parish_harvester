@@ -1575,12 +1575,15 @@ def _from_line(entry: dict) -> str:
         note += " · Also printed in " + ", ".join(
             f'<a href="{html.escape(url)}">{html.escape(label)}</a>' for label, url in shared
         )
+    if label := entry.get("source_label"):  # the diocese's list, the parish's website or its webcam timetable
+        source = next(url for day in ("eve", "day") for url in entry["time_urls"][day])
+        return f'<span class="from">From the <a href="{html.escape(source)}">{html.escape(label)}</a>{note}</span>'
     if source := entry.get("publisher_schedule"):
         document, label = _publisher_document(source, entry["date_uk"])
         return (f'<span class="from">From the {html.escape(entry["name"])} {html.escape(document)} · '
                 f'<a href="{html.escape(source)}">{html.escape(label)}</a>{note}</span>')
     return (
-        f'<span class="from">From the {html.escape(entry["name"])} newsletter dated {html.escape(entry["date_uk"])} · '
+        f'<span class="from">From the {html.escape((entry.get("printed_in") or [entry["name"]])[0])} newsletter dated {html.escape(entry["date_uk"])} · '
         f'<a href="{html.escape(_text_version_url(entry))}">{_christmas_source_label(_text_version_url(entry))}</a>{note}</span>'
     )
 
@@ -1681,17 +1684,30 @@ def _christmas_plain(heading: str, entries: list[dict]) -> str:
                 out.extend((f"{label}: {mass_times_page.clean_line(line)}", f"Source: {_broadcast_source_url(url)}"))
         for heading, line, url in e.get("extra", []):
             out.extend((line if heading == "Confessions" else f"{heading}: {line}", f"Source: {_broadcast_source_url(url)}"))
-        if source := e.get("publisher_schedule"):
+        if e.get("source_label"):
+            out.append(f"From the {e['source_label']}")
+        elif source := e.get("publisher_schedule"):
             document, _ = _publisher_document(source, e["date_uk"])
             out.append(f"From the {e['name']} {document}: {source}")
         else:
-            out.append(f"From the {e['name']} newsletter dated {e['date_uk']}")
+            out.append(f"From the {(e.get('printed_in') or [e['name']])[0]} newsletter dated {e['date_uk']}")
         for label, url in e.get("shared_mass_proof", []):
             out.append(f"Also printed in {label}: {_broadcast_source_url(url)}")
         if e.get("newer_note"):
             out.append(f"{NEWER_NEWSLETTER_NOTE}: {BASE}{e['href']}")
         out.append("")
     return "\n".join(out).strip() + "\n"
+
+
+def _own_masses_only(entry: dict) -> dict:
+    """For the printable page: a neighbour's Masses that this newsletter prints stand there under the neighbour's own name."""
+    guests = tuple(f"{church}: " for church in entry.get("guests") or ())
+    if not guests:
+        return entry
+    mine = {day: [i for i, line in enumerate(lines) if not line.startswith(guests)] for day, lines in entry["times"].items()}
+    return {**entry, "times": {day: [entry["times"][day][i] for i in at] for day, at in mine.items()},
+            "time_urls": {day: [entry["time_urls"][day][i] for i in at] for day, at in mine.items()},
+            "extra": [x for x in entry.get("extra") or [] if not x[1].startswith(guests) and not x[1].split(": ", 1)[-1].startswith(guests)]}
 
 
 def _write_christmas_broadcast(site: Path, diocese: str, slug: str, year: int, entries: list[dict]) -> None:
@@ -2026,7 +2042,7 @@ def kept_times_entry(cur: dict, today: date, year: int, *, automatic: bool = Fal
         return None
     out = dict(cur)
     for lst in ("services", "confessions"):
-        out[lst] = [{**it, "from_issue": issue.isoformat()} for it in cur.get(lst) or []]
+        out[lst] = [{**it, "from_issue": it.get("from_issue") or issue.isoformat()} for it in cur.get(lst) or []]
     if automatic:
         out["confessions"] = [it for it in out["confessions"]
                               if (it.get("end_date") or it.get("date") or "") >= today.isoformat()]
@@ -2180,7 +2196,7 @@ def _add_publisher_schedules(site, parishes, by_diocese, slug_for, current, coun
             and review["schedule_url"] == _LIMERICK_CATHEDRAL_DIOCESAN_PDF
             and review.get("register_pdf_sha256")
         )
-        if not mirrored and register_host != publisher and not diocesan_source:
+        if not mirrored and (register_host or "").removeprefix("www.") != (publisher or "").removeprefix("www.") and not diocesan_source:
             continue
         diocese = _diocese_short(row["diocese"])
         entries = by_diocese.setdefault(diocese, [])
@@ -2728,6 +2744,97 @@ def add_neighbours(site: Path, parishes: dict, data: dict, year: int, table: Pat
     return added
 
 
+# A webcam's timetable gives only what is shown online, and the camera comes on a little early.
+WEBCAM_NOTE = "It lists the Masses shown online, so there may be others. The camera comes on a few minutes before each Mass."
+
+
+def _list_table(table: Path) -> tuple[dict, dict]:
+    """(source -> name, address and date; parish -> its Masses) from the checked file; a bad row is left out, never fatal."""
+    try:
+        data = json.loads(table.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}, {}
+    data = data if isinstance(data, dict) else {}
+    lists = {}
+    for key, src in (data.get("lists") or {}).items() if isinstance(data.get("lists"), dict) else ():
+        try:
+            if str(src["url"]).startswith("https://") and src["name"].strip() and date.fromisoformat(src["dated"]):
+                lists[key] = src
+        except (KeyError, TypeError, ValueError, AttributeError):
+            print(f"  (Christmas lists: the source {key!r} cannot be read, left out)", file=sys.stderr)
+    rows = {}
+    for place, row in (data.get("parishes") or {}).items() if isinstance(data.get("parishes"), dict) else ():
+        services = [row.get("services"), row.get("confessions", [])] if isinstance(row, dict) else [None]
+        good = (isinstance(place, str) and place.count("/") == 1 and all(isinstance(part, list) for part in services)
+                and isinstance(row.get("from"), str) and row["from"] in lists and isinstance(row.get("name", ""), str)
+                and all(isinstance(s, dict) and all(isinstance(s.get(f), str) for f in ("date", "time", "time_24", "church", "kind", "note"))
+                        and re.fullmatch(r"\d{4}-\d\d-\d\d", s["date"]) for part in services for s in part))
+        if good:
+            rows[place] = row
+        else:
+            print(f"  (Christmas lists: the row for {place!r} cannot be read, left out)", file=sys.stderr)
+    return lists, rows
+
+
+def add_lists(site: Path, parishes: dict, data: dict, year: int, table: Path | None = None) -> int:
+    """Masses from the list a diocese publishes, the parish's own website or its webcam timetable, where no newsletter we have gives them.
+
+    ``parishes/christmas_lists_YEAR.json`` holds them, checked by scripts/check_christmas_curated.py.  A parish's own checked
+    newsletter speaks first, and so does any newsletter newer than the list: the list only fills the days they leave empty, and a
+    Mass marked "add" (one the newsletter leaves out) stands beside the newsletter's.
+    """
+    lists, rows = _list_table(table or NEIGHBOURS / f"christmas_lists_{year}.json")
+    by_diocese = data["by_diocese"]
+    folders = {}
+    for row in parishes.values():
+        folders.setdefault(_status_diocese_folder(row), _diocese_short(row.get("diocese") or ""))
+    days = {"eve": f"{year}-12-24", "day": f"{year}-12-25"}
+    added = 0
+    for place, row in rows.items():
+        folder, key = place.split("/")
+        known, source, diocese = parishes.get(key) or {}, lists[row["from"]], folders.get(folder)
+        if not diocese:  # a diocese this site does not cover
+            continue
+        if known and _status_diocese_folder(known) != folder:
+            known = {}
+        name = row.get("name") or re.sub(r"\s*\((?:bulletin with [^)]*|[^)]*\bamalgamated)\)", "", html.unescape(known.get("display_name") or ""))
+        if not name:
+            continue
+        here = [e for e in by_diocese.get(diocese, []) if e["key"] == key]
+        # Read by a person, or newer than the list: what the machine picks out of an older newsletter gives way.
+        read = [e for e in here if e.get("curated") or e.get("publisher_schedule")
+                or (_entry_issue_date(e) or date.min) > date.fromisoformat(source["dated"])]
+        given = {slot for slot in days for e in read if mass_times_page.own_mass(e, slot)}
+        services = sorted(row["services"], key=lambda s: (s["date"], *_cur_sort(s)))
+        shown = {slot: [s for s in services if s["date"] == day and (slot not in given or s.get("add"))] for slot, day in days.items()}
+        if not any(shown.values()):
+            continue
+        for e in here:
+            if e not in read:
+                for slot in days:
+                    if shown[slot]:
+                        for part in ("times", "time_urls", "time_sources"):
+                            if isinstance(e.get(part), dict) and slot in e[part]:
+                                e[part][slot] = []
+        # Other days and confessions too: the card shows them for the days no newsletter speaks of (mass_times_page.card).
+        later = [(what, s) for what, part in (("", services), ("Confessions, ", row.get("confessions") or []))
+                 for s in sorted(part, key=lambda s: (s["date"], *_cur_sort(s))) if what or s["date"] not in days.values()]
+        page = f"/parishes/{folder}/{row.get('page') or key}.html"
+        href = page if (site / page.lstrip("/")).is_file() else source["url"]
+        data["slug_for"].setdefault(diocese, FOLDER_TO_DIOCESE_SLUG.get(folder, folder.replace("_", "-")))
+        by_diocese.setdefault(diocese, []).append({
+            "key": key, "folder": folder, "name": here[0]["name"] if here else _CHRISTMAS_PARISH_NAMES.get((folder, key, name), name),
+            "href": href, "ocr_href": href, "date_uk": _issue_uk(source["dated"]), "curated": True, "from_list": True, "adds": [slot for slot in given if shown[slot]],
+            "source_label": f"{source['name']}, {_issue_uk(source['dated'])}", "source_note": WEBCAM_NOTE if source.get("webcam") else "",
+            "times": {slot: [_cur_line(s) for s in lines] for slot, lines in shown.items()},
+            "time_urls": {slot: [s.get("url") or source["url"] for s in lines] for slot, lines in shown.items()},
+            "time_sources": {slot: [_cur_line(s) for s in lines] for slot, lines in shown.items()},
+            "items": [("cconf" if what else "cservice", f"{what}{_cur_date(s)}: {_cur_line(s)}") for what, s in later],
+            "item_urls": [s.get("url") or source["url"] for _, s in later]})
+        added += not here
+    return added
+
+
 def build_christmas(site: Path, status: dict, today: date) -> int:
     if not season_is_on(today):
         return 0
@@ -2741,6 +2848,7 @@ def build_christmas(site: Path, status: dict, today: date) -> int:
         return 0
     year = christmas_year(today)
     beside = add_neighbours(site, status.get("parishes") or {}, data, year)
+    listed = add_lists(site, status.get("parishes") or {}, data, year)
     order = sorted(by_diocese)
     timed = 0
     for entry in (e for entries in by_diocese.values() for e in entries if e.get("publisher_schedule")):
@@ -2756,16 +2864,16 @@ def build_christmas(site: Path, status: dict, today: date) -> int:
         with_times = any(any(e["times"].values()) or e.get("extra") for e in entries)
         title = f"Christmas Mass times {year} – {d} parishes | Parish Press"
         desc = (f"Christmas Eve and Christmas Day Mass times {year} for {len(have)} parishes in the diocese of {d}, "
-                "from the parish newsletters.")
+                "from parish newsletters, parish websites and diocese lists.")
         missing = _parishes_without_times(site, status.get("parishes") or {}, slug_for[d], have)
         body = mass_times_page.diocese_page(d, slug_for[d], entries, missing, today=today, year=year, radio=with_times)
         out = site / "christmas" / slug_for[d] / "index.html"
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(_mass_page(title, desc, f"{BASE}/christmas/{slug_for[d]}/", body), encoding="utf-8")
         if with_times:
-            _write_christmas_broadcast(site, d, slug_for[d], year, [e for e in entries if not e.get("printed_in")])
+            _write_christmas_broadcast(site, d, slug_for[d], year, [_own_masses_only(e) for e in entries])
     title = f"Christmas Mass times {year} – Irish parishes | Parish Press"
-    desc = f"Find Christmas Eve and Christmas Day Mass times {year} for {timed} parishes across Ireland, from the parish newsletters."
+    desc = f"Find Christmas Eve and Christmas Day Mass times {year} for {timed} parishes across Ireland, from parish newsletters, parish websites and diocese lists."
     body = mass_times_page.ireland_page(
         [(d, slug_for[d], sorted(by_diocese[d], key=lambda e: e["name"].lower())) for d in order], today=today, year=year)
     (site / "christmas").mkdir(parents=True, exist_ok=True)
@@ -2774,7 +2882,7 @@ def build_christmas(site: Path, status: dict, today: date) -> int:
     total = sum(counts.values())
     _add_home_banner(site, year, total)
     _add_diocese_banners(site, year, {slug_for[d]: (d, counts[d]) for d in order})
-    print(f"Christmas pages: {total} parishes in {len(order)} dioceses; Mass times: {timed} parishes, {beside} of them from a neighbour's newsletter.")
+    print(f"Christmas pages: {total} parishes in {len(order)} dioceses; Mass times: {timed} parishes, {beside} of them from a neighbour's newsletter, {listed} from a diocese's list, the parish's website or its webcam timetable.")
     return total
 
 
