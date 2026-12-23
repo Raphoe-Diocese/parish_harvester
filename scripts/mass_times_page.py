@@ -36,6 +36,11 @@ _SAYS_NOTHING = re.compile(
 )
 
 
+# "Mass, 9:30pm (Polish Mass)" reads as two Masses: "Mass in Polish".
+_TONGUE = re.compile(r"(Irish|Latin|Polish|Ukrainian|Croatian|Lithuanian|Romanian|Chinese|Portuguese|Spanish|Filipino|Slovak) mass", re.I)
+_SYRO = re.compile(r"syro[ -]?malabar(?: rite| mass)?", re.I)
+
+
 def reader_note(note: str) -> str:
     """The parts of a checker's note that help a reader; '' when none do."""
     keep = []
@@ -43,7 +48,7 @@ def reader_note(note: str) -> str:
         part = part.strip(" .,")
         if not part or len(part) > 60 or _CHECKERS_WORDS.search(part) or _SAYS_NOTHING.match(part):
             continue
-        keep.append(part)
+        keep.append(f"in {m[1].capitalize()}" if (m := _TONGUE.fullmatch(part)) else "Syro-Malabar Mass" if _SYRO.fullmatch(part) else part)
     return ", ".join(keep)
 
 
@@ -430,7 +435,7 @@ def _slot(group: list[dict], slot: str) -> tuple[list[dict], list[dict]]:
     rows: list[dict] = []
     used: list[dict] = []
     spoken = False
-    for e in sorted(group, key=lambda e: slot in (e.get("adds") or ())):  # a list that adds a Mass to the newsletter's comes after it
+    for e in sorted(group, key=lambda e: bool(e.get("from_list"))):  # a list only fills what the newsletters leave out, whatever its date
         if spoken and slot not in (e.get("adds") or ()):
             continue
         new = [r for r in _day_rows(e["times"][slot], (e.get("time_urls") or {}).get(slot), slot == "eve", near_test(e))

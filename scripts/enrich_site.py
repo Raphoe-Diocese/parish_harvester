@@ -2748,9 +2748,11 @@ def _list_table(table: Path) -> tuple[dict, dict]:
             print(f"  (Christmas lists: the source {key!r} cannot be read, left out)", file=sys.stderr)
     rows = {}
     for place, row in (data.get("parishes") or {}).items() if isinstance(data.get("parishes"), dict) else ():
-        good = (isinstance(place, str) and place.count("/") == 1 and isinstance(row, dict) and row.get("from") in lists
-                and isinstance(row.get("services"), list) and all(isinstance(s, dict) and s.get("date") and s.get("time") for s in row["services"])
-                and isinstance(row.get("confessions", []), list) and all(isinstance(s, dict) for s in row.get("confessions", [])))
+        services = [row.get("services"), row.get("confessions", [])] if isinstance(row, dict) else [None]
+        good = (isinstance(place, str) and place.count("/") == 1 and all(isinstance(part, list) for part in services)
+                and isinstance(row.get("from"), str) and row["from"] in lists and isinstance(row.get("name", ""), str)
+                and all(isinstance(s, dict) and all(isinstance(s.get(f), str) for f in ("date", "time", "time_24", "church", "kind", "note"))
+                        and re.fullmatch(r"\d{4}-\d\d-\d\d", s["date"]) for part in services for s in part))
         if good:
             rows[place] = row
         else:
@@ -2762,8 +2764,8 @@ def add_lists(site: Path, parishes: dict, data: dict, year: int, table: Path | N
     """Masses from the list a diocese publishes, the parish's own website or its webcam timetable, where no newsletter we have gives them.
 
     ``parishes/christmas_lists_YEAR.json`` holds them, checked by scripts/check_christmas_curated.py.  A parish's own checked
-    newsletter speaks first: the list only fills the days it leaves empty, and a Mass marked "add" (one the newsletter leaves out)
-    stands beside the newsletter's.  Times picked out by the automatic reading give way.
+    newsletter speaks first, and so does any newsletter newer than the list: the list only fills the days they leave empty, and a
+    Mass marked "add" (one the newsletter leaves out) stands beside the newsletter's.
     """
     lists, rows = _list_table(table or NEIGHBOURS / f"christmas_lists_{year}.json")
     by_diocese = data["by_diocese"]
@@ -2774,29 +2776,35 @@ def add_lists(site: Path, parishes: dict, data: dict, year: int, table: Path | N
     added = 0
     for place, row in rows.items():
         folder, key = place.split("/")
-        known, source = parishes.get(key) or {}, lists[row["from"]]
+        known, source, diocese = parishes.get(key) or {}, lists[row["from"]], folders.get(folder)
+        if not diocese:  # a diocese this site does not cover
+            continue
         if known and _status_diocese_folder(known) != folder:
             known = {}
-        diocese = folders.get(folder) or folder.replace("_", " ").title()
         name = row.get("name") or re.sub(r"\s*\((?:bulletin with [^)]*|[^)]*\bamalgamated)\)", "", html.unescape(known.get("display_name") or ""))
         if not name:
             continue
         here = [e for e in by_diocese.get(diocese, []) if e["key"] == key]
-        given = {slot for slot in days for e in here if e.get("curated") and mass_times_page.own_mass(e, slot)}
+        # Read by a person, or newer than the list: what the machine picks out of an older newsletter gives way.
+        read = [e for e in here if e.get("curated") or e.get("publisher_schedule")
+                or (_entry_issue_date(e) or date.min) > date.fromisoformat(source["dated"])]
+        given = {slot for slot in days for e in read if mass_times_page.own_mass(e, slot)}
         services = sorted(row["services"], key=lambda s: (s["date"], *_cur_sort(s)))
         shown = {slot: [s for s in services if s["date"] == day and (slot not in given or s.get("add"))] for slot, day in days.items()}
         if not any(shown.values()):
             continue
         for e in here:
-            if not e.get("curated"):
+            if e not in read:
                 for slot in days:
                     if shown[slot]:
                         for part in ("times", "time_urls", "time_sources"):
                             if isinstance(e.get(part), dict) and slot in e[part]:
                                 e[part][slot] = []
-        later = [] if any(e.get("curated") for e in here) else [
-            *(("", s) for s in services if s["date"] not in days.values()),
-            *(("Confessions, ", s) for s in sorted(row.get("confessions") or [], key=lambda s: (s["date"], *_cur_sort(s))))]
+        # Other days and confessions too, each only when no newsletter says anything of that day.
+        told = {text.split(":")[0] for e in read for part in ("items", "extra") for _, text, *_ in e.get(part) or []}
+        later = [(what, s) for what, part in (("", services), ("Confessions, ", row.get("confessions") or []))
+                 for s in sorted(part, key=lambda s: (s["date"], *_cur_sort(s)))
+                 if (what or s["date"] not in days.values()) and f"{what}{_cur_date(s)}" not in told]
         page = f"/parishes/{folder}/{row.get('page') or key}.html"
         href = page if (site / page.lstrip("/")).is_file() else source["url"]
         data["slug_for"].setdefault(diocese, FOLDER_TO_DIOCESE_SLUG.get(folder, folder.replace("_", "-")))

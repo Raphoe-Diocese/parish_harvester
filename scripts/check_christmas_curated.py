@@ -575,11 +575,12 @@ def _clock_words(minutes: int) -> str:
     return f"{(hour - 1) % 12 + 1}{f'.{minute:02d}' if minute else ''}{'am' if hour < 12 else 'pm'}"
 
 
-def check_lists(table: Path, today: date, parishes: dict) -> list[str]:
+def check_lists(table: Path, today: date, parishes: dict, *, staged: bool = False) -> list[str]:
     """The lists the dioceses publish and the parishes' own websites (parishes/christmas_lists_YEAR.json).
 
     Every Mass must stand in the words it was read from: its time, and its church when one is named.  A Christmas Day Mass
-    at night, a day that is not Christmas and a parish we do not know are refused; a list with a misprint is left at that."""
+    at night, a day that is not Christmas and a parish we do not know are refused.  ``staged``: the site being built may have lost or
+    moved a parish since; its row is then not shown (enrich_site.add_lists leaves it out too) and only a warning is given."""
     errs: list[str] = []
     try:
         data = json.loads(table.read_text(encoding="utf-8"))
@@ -599,7 +600,10 @@ def check_lists(table: Path, today: date, parishes: dict) -> list[str]:
         if row.get("from") not in lists:
             errs.append(f"{place}: from an unknown list")
         known = parishes.get(key)
-        if known is None and not row.get("name") or known is not None and es._status_diocese_folder(known) != folder:
+        if not row.get("name") if known is None else es._status_diocese_folder(known) != folder:
+            if staged:
+                print(f"      WARN  {place}: not a parish on this site, its Masses are left out")
+                continue
             errs.append(f"{place}: not a parish we know, and no name given")
         printed = re.sub(r"\s+", " ", row.get("printed") or "")
         if not row.get("services"):
@@ -658,7 +662,7 @@ def main(argv: list[str] | None = None) -> int:
     wrong = []
     if table.is_file() and not a.dioceses:
         known = public_status or json.loads((ROOT / "parishes" / "parish_status.json").read_text(encoding="utf-8"))["parishes"]
-        wrong = check_lists(table, today, known)
+        wrong = check_lists(table, today, known, staged=public_status is not None)
         print("\n".join(f"      ERROR {e}" for e in wrong) + ("\n" if wrong else "") + f"TOTAL errors in the dioceses' lists: {len(wrong)}")
     return 1 if any(errors.values()) or wrong else 0
 

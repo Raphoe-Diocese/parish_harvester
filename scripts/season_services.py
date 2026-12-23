@@ -9,13 +9,17 @@ line it came from. This script does the rest by machine, so nothing reaches the 
   python -m scripts.season_services look OUT_DIR KEY…         the same for a second look, with the paper's columns kept
   python -m scripts.season_services take READ_DIR [READ_DIR…] readers' lists -> parishes/christmas_2026/*.json
                                                               (a parish in a later folder replaces the earlier reading)
+  python -m scripts.season_services keep COMMIT KEY DATE READ_DIR
+                                                              an earlier newsletter of this December that the site no longer
+                                                              holds: a dated copy out of the site's own history, and its services,
+                                                              which stay until a newer newsletter of the parish gives its own
   python -m scripts.season_services receipt                   strict check against this week's newsletters, then their
                                                               fingerprints for tests/fixtures/christmas_review_receipts.json
 
 A reader's line is  code|HH:MM|church|kind|line|note  under a heading  == parish key
 In a second look a line is quoted as page:line. A church printed on another line adds its own: 1:45@1:30, or 45@30
 A timetable that is a picture inside the PDF is read by eye: eye:page as the line, and the printed words after the note.
-Codes: E 24 Dec, C 25 Dec, S 26 Dec, H 27 Dec, N 31 Dec, Y 1 Jan, V 5 Jan evening, P 6 Jan, K22 K23 K24 confessions.
+Codes: E 24 Dec, C 25 Dec, S 26 Dec, H 27 Dec, N 31 Dec, Y 1 Jan, V 5 Jan evening, P 6 Jan, W 23 Dec, K22 K23 K24 confessions.
 A line marked UNSURE is never published.
 """
 from __future__ import annotations
@@ -41,7 +45,7 @@ YEAR = 2026
 DAYS = {"E": (date(YEAR, 12, 24), "Christmas Eve"), "C": (date(YEAR, 12, 25), "Christmas Day"),
         "S": (date(YEAR, 12, 26), "St Stephen's Day"), "H": (date(YEAR, 12, 27), "other"),
         "N": (date(YEAR, 12, 31), "other"), "Y": (date(YEAR + 1, 1, 1), "other"),
-        "V": (date(YEAR + 1, 1, 5), "other"), "P": (date(YEAR + 1, 1, 6), "other")}
+        "V": (date(YEAR + 1, 1, 5), "other"), "P": (date(YEAR + 1, 1, 6), "other"), "W": (date(YEAR, 12, 23), "other")}
 KINDS = {"mass": "Mass", "vigil mass": "Vigil Mass", "vigil": "Vigil Mass", "family mass": "Family Mass", "children's mass": "Children's Mass",
          "midnight mass": "Midnight Mass", "carol service": "Carol service", "service": "Service"}
 _SEASON = re.compile(
@@ -441,6 +445,65 @@ def take(read_dirs: list[Path], docs: Path = ROOT / "docs", data_dir: Path = ROO
     return left_out
 
 
+def _not_on_the_page(item: dict, pages: dict[int, str], pdf: Path) -> bool:
+    """The words a reader quoted are not in the typed text of that page ('…' where words are left out; the heading may stand at the
+    foot of the page before). A picture cannot be compared."""
+    for number in (item["pdf_page"] - 1, item["pdf_page"]):
+        if number not in pages:
+            run = subprocess.run(["pdftotext", "-f", str(number), "-l", str(number), str(pdf), "-"], capture_output=True, text=True, check=False)
+            pages[number] = check.fold(run.stdout + " " + " ".join(layout_lines(pdf, number))) if number else ""
+    typed, before = pages[item["pdf_page"]], pages[item["pdf_page"] - 1]
+    *headings, words = [check.fold(part) for part in item["pdf_quote"].split("…")]
+    return len(typed) >= 40 and not (words in typed and all(part in typed or part in before for part in headings))
+
+
+def keep(commit: str, key: str, issue: str, read_dir: Path, docs: Path = ROOT / "docs", data_dir: Path = ROOT / "parishes" / f"christmas_{YEAR}",
+         *, repo: Path = ROOT) -> list[str]:
+    """An earlier newsletter that a late, wrong or missing one has pushed off the site; returns what was left out and why.
+
+    Frank, 14/12/2026: times that were printed stay until a newer newsletter updates them. When the parish has a newer
+    checked newsletter that gives only one of the two days, just the other day is taken from this one."""
+    row = json.loads((ROOT / "parishes" / "parish_status.json").read_text(encoding="utf-8"))["parishes"][key]
+    folder, name = es._status_diocese_folder(row), html.unescape(row.get("display_name") or key)
+    raw = subprocess.run(["git", "show", f"{commit}:docs/parishes/{folder}/{key}.pdf"], cwd=repo, capture_output=True, check=True).stdout
+    with tempfile.TemporaryDirectory() as tmp:
+        copy = Path(tmp) / "issue.pdf"
+        copy.write_bytes(raw)
+        printed = subprocess.run(["pdftotext", str(copy), "-"], capture_output=True, text=True, check=True).stdout
+        services, confessions, left = services_of(read_lists(read_dir).get(key) or [], printed.splitlines(), printed, name, pdf=copy)
+        pages: dict[int, str] = {}
+        for part in (services, confessions):
+            for item in [x for x in part if x.get("pdf_quote") and _not_on_the_page(x, pages, copy)]:
+                part.remove(item)
+                left.append(f"{item['date']} {item['time']} {item['church']}: those words are not on page {item['pdf_page']}")
+    if not services:
+        return left or ["no services"]
+    path = data_dir / f"{folder}.json"
+    data = json.loads(path.read_text(encoding="utf-8"))
+    old = data["parishes"].get(key) or {}
+    base = docs / "parishes" / folder / f"{key}-issue-{issue}"
+    pdf, text = base.with_name(base.name + ".pdf"), base.with_name(base.name + "-ocr.txt")
+    pdf.write_bytes(raw)
+    text.write_text(f"{name} newsletter, {issue[8:]}/{issue[5:7]}/{issue[:4]} (typed text of the PDF; e-mail addresses left out)\n\n"
+                    + re.sub(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+", "[e-mail]", printed), encoding="utf-8")
+    if (old.get("newsletter_date") or "") > issue and old.get("services"):
+        for day in ("Christmas Eve", "Christmas Day"):
+            if not any(_is(s, day) and "Mass" in s["kind"] for s in old["services"]):
+                old["services"] += [{**s, "from_issue": issue} for s in services if _is(s, day)]
+    else:
+        data["parishes"][key] = {
+            "newsletter_date": issue, "status": "complete", "checked_by": "read in full from this earlier newsletter", "keep_until_newer": True,
+            "evidence": {"issue": issue, "origin": f"docs/parishes/{folder}/{key}.pdf at git {commit}: the {name} newsletter of {issue}, before a later file replaced it",
+                         **{f"source_{what}{end}": value for what, f in (("pdf", pdf), ("text", text))
+                            for end, value in (("", f"parishes/{folder}/{f.name}"), ("_sha256", hashlib.sha256(f.read_bytes()).hexdigest()))},
+                         "rule": "Frank 14/12/2026: keep published Christmas times unless a newer newsletter updates them"},
+            "services": services, "confessions": confessions}
+    data["parishes"] = dict(sorted(data["parishes"].items()))
+    path.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    print(f"{key}: {len(services)} services from {issue}")
+    return left
+
+
 def receipt(docs: Path = ROOT / "docs", data_dir: Path = ROOT / "parishes" / f"christmas_{YEAR}",
             receipts: Path = ROOT / "tests" / "fixtures" / "christmas_review_receipts.json", *, today: date | None = None) -> int:
     """Note the fingerprints of the entries read from the current newsletters, only when the strict check finds nothing wrong.
@@ -471,10 +534,13 @@ def receipt(docs: Path = ROOT / "docs", data_dir: Path = ROOT / "parishes" / f"c
             fresh.update({f"{path.stem}/{key}": hashlib.sha256(json.dumps(e, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
                           for key, e in rows.items()})
     book = json.loads(receipts.read_text(encoding="utf-8"))
-    book["rows"] = dict(sorted({**book["rows"], **fresh}.items()))
-    book.setdefault("batches", {})[today.isoformat()] = {"what": "text page and PDF fingerprints each entry was checked against", "evidence": evidence}
-    receipts.write_text(json.dumps(book, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    print(f"{len(fresh)} entries checked and noted")
+    changed = {place: mark for place, mark in fresh.items() if book["rows"].get(place) != mark}  # the rest are noted already
+    if changed:
+        book["rows"] = dict(sorted({**book["rows"], **changed}.items()))
+        batch = book.setdefault("batches", {}).setdefault(today.isoformat(), {"what": "text page and PDF fingerprints each entry was checked against", "evidence": {}})
+        batch["evidence"].update({place: evidence[place] for place in changed})
+        receipts.write_text(json.dumps(book, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    print(f"{len(fresh)} entries checked, {len(changed)} new or changed noted")
     return 0
 
 
@@ -486,6 +552,10 @@ def main(argv: list[str]) -> int:
         return 0
     if argv[:1] == ["receipt"]:
         return receipt()
+    if len(argv) == 5 and argv[0] == "keep":
+        left = keep(*argv[1:4], Path(argv[4]))
+        print("\n".join(f"  left out: {x}" for x in left))
+        return 0
     if len(argv) >= 2 and argv[0] == "take":
         left = take([Path(a) for a in argv[1:]], checked_by="read in full from this newsletter")
         for key, why in sorted(left.items()):

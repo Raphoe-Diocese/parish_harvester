@@ -79,9 +79,55 @@ def test_a_mass_the_newsletter_leaves_out_stands_beside_its_own(tmp_path):
 
 
 def test_times_picked_out_by_machine_give_way_to_the_printed_list(tmp_path):
-    guess = {**entry("croom", "Croom", ["Mass, 4pm"], ["Mass, 1pm"], folder="limerick"), "curated": False}
+    guess = {**entry("croom", "Croom", ["Mass, 4pm"], ["Mass, 1pm"], folder="limerick"), "curated": False, "date_uk": "13/12/2026"}
     _, _, out = built(tmp_path, {"croom": {"services": [mass(24, "6pm", "18:00", "Croom")]}}, guess)
     assert seen(out, "eve") == ["Croom: Mass, 6pm"] and seen(out, "day") == ["Mass, 1pm"]  # the list says nothing of the day
+
+
+def test_a_list_newer_than_the_newsletter_never_hides_what_the_newsletter_prints(tmp_path):
+    """A carol service and a neighbour's Mass in the newsletter of 20/12 stay above the Mass a webcam timetable of 23/12 gives."""
+    own = entry("croom", "Croom", ["Carol service, 4pm"], folder="limerick")
+    _, _, out = built(tmp_path, {"croom": {"from": "cam", "services": [mass(24, "6pm", "18:00")]}}, own)
+    assert seen(out, "eve") == ["Carol service, 4pm", "Mass, 6pm"]
+    neighbours = {**entry("croom", "Croom", ["Adare: Mass, 7pm"], folder="limerick"), "guests": ["Adare"]}
+    _, _, out = built(tmp_path, {"croom": {"from": "cam", "services": [mass(24, "6pm", "18:00", "Croom")]}}, neighbours)
+    assert seen(out, "eve") == ["Croom: Mass, 6pm", "Adare: Mass, 7pm"] and "Nearby, from the same newsletter" in out
+
+
+def test_a_newer_newsletter_wins_over_the_list_even_before_a_person_has_read_it(tmp_path):
+    row = {"services": [mass(24, "6pm", "18:00", "Croom"), mass(25, "10am", "10:00", "Croom")]}
+    newer = {**entry("croom", "Croom", ["Mass, 4pm"], folder="limerick"), "curated": False}  # of 20/12, the list is of 17/12
+    _, _, out = built(tmp_path, {"croom": row}, newer)
+    assert seen(out, "eve") == ["Mass, 4pm"] and seen(out, "day") == ["Croom: Mass, 10am"]
+
+
+def test_a_timetable_a_person_read_off_a_picture_is_not_replaced(tmp_path):
+    seen_by_eye = {**entry("croom", "Croom", ["Mass, 7pm"], ["Mass, 11am"], folder="limerick"), "curated": False, "publisher_schedule": "https://croom.example.ie/christmas.jpg"}
+    _, entries, _ = built(tmp_path, {"croom": {"services": [mass(24, "6pm", "18:00", "Croom"), mass(25, "10am", "10:00", "Croom")]}}, seen_by_eye)
+    assert entries == [seen_by_eye] and entries[0]["times"] == {"eve": ["Mass, 7pm"], "day": ["Mass, 11am"]}
+
+
+def test_the_days_after_christmas_come_from_the_list_only_where_no_newsletter_speaks_of_them(tmp_path):
+    own = entry("croom", "Croom", ["Mass, 7pm"], folder="limerick", items=[("cservice", "Sat 26 Dec: Mass, 9am"), ("cconf", "Confessions, Thu 24 Dec: Confessions, 11am")])
+    row = {"services": [mass(25, "10am", "10:00", "Croom"), mass(26, "11am", "11:00", "Croom"), mass(27, "12 noon", "12:00", "Croom")],
+           "confessions": [mass(24, "3pm", "15:00", "Croom", "Confessions"), mass(23, "5pm", "17:00", "Croom", "Confessions")]}
+    _, entries, _ = built(tmp_path, {"croom": row}, own)
+    assert [text for _, text in entries[1]["items"]] == ["Sun 27 Dec: Croom: Mass, 12 noon", "Confessions, Wed 23 Dec: Croom: Confessions, 5pm"]
+
+
+@pytest.mark.parametrize("note, shown", [("Polish Mass", "in Polish"), ("Irish Mass", "in Irish"), ("Syro Malabar rite", "Syro-Malabar Mass"),
+                                         ("Irish and English", "Irish and English"), ("Latin Mass; carols first", "in Latin, carols first")])
+def test_a_mass_in_another_language_is_not_written_as_two_masses(note, shown):
+    assert page.reader_note(note) == shown
+
+
+def test_a_diocese_this_site_does_not_cover_is_left_alone(tmp_path):
+    file = table(tmp_path, {})
+    raw = json.loads(file.read_text(encoding="utf-8"))
+    raw["parishes"]["salford/bury"] = {"from": "limerick", "name": "Bury", "services": [mass(24, "6pm", "18:00")]}
+    file.write_text(json.dumps(raw), encoding="utf-8")
+    d = data()
+    assert enrich_site.add_lists(tmp_path, NAMES, d, 2026, file) == 0 and list(d["by_diocese"]) == ["Limerick"]
 
 
 def test_a_webcam_timetable_is_never_passed_off_as_the_whole_list(tmp_path):
@@ -158,6 +204,23 @@ def test_a_list_from_another_year_or_an_unknown_parish_is_refused(tmp_path):
     assert any("not in this Christmas" in e for e in errors(tmp_path, lists=old))
     assert any("not in this Christmas" in e for e in errors(tmp_path, today=date(2026, 12, 16)))  # a date still to come
     assert any("not a parish we know" in e for e in check.check_lists(table(tmp_path, {"nowhere": GOOD}), date(2026, 12, 23), NAMES))
+
+
+def test_a_parish_that_has_gone_or_moved_never_stops_the_whole_site(tmp_path, capsys):
+    """The live site is built from its own parish list; a row for a parish no longer on it is left out with a warning."""
+    file = table(tmp_path, {"croom": GOOD, "gone": GOOD})
+    assert check.check_lists(file, date(2026, 12, 23), NAMES, staged=True) == [] and "limerick/gone" in capsys.readouterr().out
+    moved = {**NAMES, "croom": {"diocese": "Kerry Diocese", "display_name": "Croom"}}
+    assert check.check_lists(file, date(2026, 12, 23), moved, staged=True) == []
+    d = data()
+    assert enrich_site.add_lists(tmp_path, moved, d, 2026, file) == 0 and d["by_diocese"]["Limerick"] == []
+
+
+@pytest.mark.parametrize("bad", [{"church": 5}, {"date": 20261224}, {"note": None}, {"time_24": None}, {"date": "24/12/2026"}])
+def test_one_spoilt_row_is_left_out_and_the_rest_are_shown(tmp_path, bad):
+    rows = {"croom": {"services": [{**mass(24, "6pm", "18:00", "Croom"), **bad}]}, "raheen": {"services": [mass(24, "5pm", "17:00", "Raheen")]}}
+    _, entries, _ = built(tmp_path, rows)
+    assert [e["key"] for e in entries] == ["raheen"]
 
 
 def test_every_row_we_publish_passes():
