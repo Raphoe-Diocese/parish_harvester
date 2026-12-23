@@ -11,7 +11,7 @@ from harvester import keep_this_week, last_look
 from harvester.fetcher import FetchResult, ParishEntry
 
 W, T = date(2026, 12, 20), date(2026, 12, 27)
-NEWS = ["Parish of Somewhere", "Parish office hours and the names of our priests", "The crib stays up until Candlemas and the choir sings again",
+NEWS = ["Parish office hours and the names of our priests", "The crib stays up until Candlemas and the choir sings again",
         "Lotto numbers drawn were four eleven nineteen twenty nobody won", "Collections last weekend came to a good sum and many thanks to all",
         "Please pray for the sick of the parish and for everybody who minds them at home", "The hall committee meets after Mass and all are welcome to come",
         "Readers and ministers are asked to look at the new list in the sacristy",
@@ -586,14 +586,14 @@ def test_a_neighbours_newsletter_wherever_it_is_kept(tmp_path, web, address):
 @pytest.mark.parametrize("words, parish, another", [
     ("Bunbeg Parish Newsletter", "Falcarragh", True), ("bunbegparish", "Falcarragh", True), ("Falcarragh Newsletter 27th December", "Falcarragh", False),
     ("Download this week's Newsletter (PDF)", "Falcarragh", False), ("/ugd/a46a59_174ccb44f1644170a97b.pdf", "Falcarragh", False), ("stmarysnavan /wp-content/uploads/27-12.docx", "Navan", False),
-    ("Raheen", "Mungret - Crecora - Raheen", False), ("An Cheathrú Rua", "An Cheathrú Rua", False), ("Feast of the Holy Family - 27th December 2026", "Straide", False)])
+    ("Raheen", "Mungret - Crecora - Raheen", False), ("Welcome newsletter, Pentecost", "Falcarragh", False), ("/document/d/1AbC-dEfGh_ijKlMnOpQrStU/export", "Falcarragh", False), ("An Cheathrú Rua", "An Cheathrú Rua", False), ("Feast of the Holy Family - 27th December 2026", "Straide", False)])
 def test_whose_name_it_is(words, parish, another):
     assert last_look.says_another(words, parish) == another
 
 
 def test_the_head_of_a_parish_newsletter_may_name_its_diocese():
-    assert last_look._names("Falcarragh Newsletter, Diocese of Raphoe 27th December 2026", "Falcarragh")
-    assert not last_look._names("Killala-Diocese-Newsletter-27-12-2026.pdf", "Killala") and not last_look._names("Newsletter of the Diocese of Killala", "Killala")
+    assert last_look.names_parish("Falcarragh Newsletter, Diocese of Raphoe 27th December 2026", "Falcarragh")
+    assert not last_look.names_parish("Killala-Diocese-Newsletter-27-12-2026.pdf", "Killala") and not last_look.names_parish("Newsletter of the Diocese of Killala", "Killala")
 
 
 def test_an_address_that_asks_for_proof_of_a_human_is_not_remembered(tmp_path):

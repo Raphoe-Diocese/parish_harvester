@@ -128,7 +128,11 @@ async def detect_pattern(
 
     print(f"  🔍 Trying {len(variants)} pattern variants for {parish_key}...")
 
-    context = await browser.new_context()
+    from harvester import human_check
+
+    if human_check.left_alone(original_url):
+        return None
+    context = human_check.watch(await browser.new_context())
     try:
         page = await context.new_page()
         for variant_url in variants:

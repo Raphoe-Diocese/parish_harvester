@@ -3082,6 +3082,7 @@ async def fetch_parish(
     )
     timeout_diag = _timeout_diagnosis(recipe_meta, host_profile)
     timeouts = 0
+    met_a_door = human_check.listen()
     for attempt in range(total_attempts):
         try:
             async with asyncio.timeout(parish_timeout_s):
@@ -3143,7 +3144,7 @@ async def fetch_parish(
         if re.search(r"\bHTTP (?:401|403)\b", last_error):
             print(f"  🚪 {entry.key}: the website refused us; not asked again")
             break
-        if human_check.left_alone(_failure_report_url(entry, recipe_meta, target)):
+        if met_a_door:
             last_error = human_check.SAYS
             print(f"  🚪 {entry.key}: {last_error}; left alone")
             break

@@ -26,7 +26,7 @@ from urllib.error import HTTPError, URLError
 from urllib.parse import quote, unquote, urljoin, urlparse
 from urllib.request import Request, urlopen
 
-from harvester import human_check
+from harvester import human_check, paper_marks
 from harvester.config import OUR_NAME
 
 _ONE_READER = threading.Lock()  # websites are asked side by side, papers are read one by one: PyMuPDF is not made for threads
@@ -177,7 +177,7 @@ def plain_get(url: str, cap: int = 2_000_000) -> tuple[int, str, bytes, str]:
             with urlopen(request, timeout=25, context=context) as r:
                 return r.status, r.headers.get("Content-Type", ""), r.read(cap), r.geturl()
         except HTTPError as exc:
-            return exc.code, "", b"", url
+            return exc.code, "", exc.read(20_000), url  # "Just a moment..." comes with a 403 or a 503
         except URLError as exc:
             if context is not None or not isinstance(exc.reason, ssl.SSLError):
                 raise
@@ -223,7 +223,7 @@ _NAMED_FOR_IT = re.compile(rf"\b(?:church|parish|chapel|oratory|school)\s+of\s+(
                            r"(?:church|parish|chapel|cathedral|school|n\.?s\b|hall|centre|convent|college|newsletter|bulletin|webcam|office)", re.I)
 
 
-def without_names(text: str, parish: str = "") -> str:
+def withoutnames_parish(text: str, parish: str = "") -> str:
     """The text without the feasts that are only the name of a church: "Holy Family Parish Newsletter" does not name 27/12/2026."""
     text = _NAMED_FOR_IT.sub(" ", re.sub(r"[_+-]|%20", " ", text))
     for feast in re.findall(_FEAST, parish, re.I):
@@ -261,7 +261,7 @@ def day_named(text: str, target: date, url: str = "", parish: str = "") -> date 
     spaced = re.sub(r"[_+]|%20", " ", unquote(text))
     if range_covering_target(text, target) or _spans(spaced, target) or _spans(spaced.replace("-", " "), target):
         return target
-    sundays = without_names(spaced, parish)
+    sundays = withoutnames_parish(spaced, parish)
     found = date_from_label(spaced, target, url) or liturgical_date_from_text(sundays, target.year) or _irish_month_date(spaced)
     if found is None and (exact := _dates_with_a_year(spaced)):  # 27/12/2026
         found = min(exact, key=lambda day: abs((day - target).days))
@@ -328,18 +328,19 @@ _SAYS_NOBODY = _ANY_PAPER | frozenset("""newsletters bulletins missalette leafle
     lord christ king nativity stephens stephen eucharist masses mass intentions times notices notice schedule schedules dates date message this these next last latest current click here read
     view open download downloads downloaded file files document documents pages print printable version online edition issue number link full text large double from with your ours please more
     available today monthly archive archives previous past item items updated update revised attachment images scan scanned colour color website preview edit sharing share uploads upload
-    content static assets media fill crop nebula blobby storage securesc docs drive live west east north south central docx html aspx jpeg jfif webp index orig small auto quality avif greyscale
+    content static assets media fill crop nebula blobby storage securesc docs drive live west east north south central welcome weekly family weeks todays export nuachtlitir nuacht
+    pentecost ascension assumption palm immaculate conception corpus christi trinity annunciation saints souls morning evening night midnight nollaig nollag domhnach aifreann aifrinn docx html aspx jpeg jfif webp index orig small auto quality avif greyscale
     grayscale cycle ahead sundays notes parishnews noticeboard newsboard board booklet curr main home site link post posts category printing""".split())
 
 
 def _plain(text: str) -> str:
-    return re.sub(r"[^a-z0-9]+", " ", unicodedata.normalize("NFKD", text.lower()).encode("ascii", "ignore").decode())
+    return re.sub(r"[^a-z0-9]+", " ", unicodedata.normalize("NFKD", re.sub("['\u2019\u2018`\u00b4]", "", text.lower())).encode("ascii", "ignore").decode())
 
 
 def says_another(words: str, parish: str) -> bool:
     """Do a link's words or an address name somebody who is not this parish? "Bunbeg Parish Newsletter", "bunbegparish"."""
     own = sorted((word for word in _plain(parish).split() if len(word) > 2), key=len, reverse=True)
-    for word in _plain(words).split():
+    for word in _plain(re.sub(r"(?<=/d/)[\w-]{20,}", " ", words)).split():
         if len(word) > 3 and word not in _SAYS_NOBODY and not re.search(r"\d|^[a-f]+$", word):  # "174ccb44f1644170a9", "beef": a number, not a name
             if any(len(known) > 4 and known in word for known in own):  # "stmarysnavan"
                 continue
@@ -430,7 +431,7 @@ def page_series(url: str, offered) -> list[str]:
     return [url]
 
 
-def _names(head: str, parish: str) -> bool:
+def names_parish(head: str, parish: str) -> bool:
     """Does the head of the paper give this parish's name? "MOYVANE PARISH NEWSLETTER"."""
     plain = lambda text: re.sub(r"[^a-z]+", " ", _plain(text))  # noqa: E731
     wanted, said = [word for word in plain(parish).split() if len(word) > 4 and word not in ("parish", "saint", "church", "cathedral", "upper", "lower")], f" {plain(head)} "
@@ -456,11 +457,25 @@ def _is_a_newsletter(text: str, typed: bool, called: bool) -> bool:
     return bool(_MASS.search(text)) and len(different) >= (3 if irish else 5 if typed and not called else 4)
 
 
-def proof(pdf: Path, url: str, target: date, last: Path | None, last_url: str, own_site: bool, said: str = "", named: bool = True, parish: str = "") -> str:
+def headed_for_another(head: str, parish: str) -> bool:
+    """"BUNBEG PARISH NEWSLETTER", "The Parish of Bunbeg" at the head of the paper."""
+    word = r"[^\W\d_][\w'’.]*[\s,&-]+"
+    return any(says_another(m[1] or m[2], parish) for m in
+               re.finditer(rf"(?i)((?:{word}){{1,4}})(?:catholic )?parish(?:es)? (?:newsletter|bulletin|news|notes|link|leaflet)|\bparish(?:es)? of (?:the )?((?:{word}){{1,3}})", f"{head} "))
+
+
+def _same_series(url: str, last_url: str) -> bool:
+    """The same folder, the same name but for the date: "/uploads/2026/12/newsletter-27-12.pdf" after "/uploads/2026/11/newsletter-29-11.pdf"."""
+    folder = lambda u: re.sub(r"\d+", "#", unquote(urlparse(u).path).lower().rpartition("/")[0])  # noqa: E731
+    return bool(last_url) and _host(url) == _host(last_url) and shape(url) == shape(last_url) and folder(url) == folder(last_url)
+
+
+def proof(pdf: Path, url: str, target: date, last: Path | None, last_url: str, own_site: bool, said: str = "", named: bool = True, parish: str = "", key: str = "") -> str:
     """What shows that *pdf* is this Sunday's newsletter of this parish, or "".
 
-    Stricter than the harvest, for nobody pointed us to it. *own_site*: it is where this parish keeps its papers; if not, or if its
-    name is somebody else's, it must read like this parish's. *said*: what the website calls it. *named*: the name in the address
+    Stricter than the harvest, for nobody pointed us to it. Above all it must carry the marks of this parish's newsletter (paper_marks.py)
+    or its name. For a parish that we never had one of, *own_site* counts: it is where this parish keeps its papers. *said*: what the
+    website calls it. *named*: the name in the address
     is the website's own, not one that we made up for a website that takes any name. Typed words must give a day of this
     weekend or of the week after it, whatever the address says.
     """
@@ -482,12 +497,16 @@ def proof(pdf: Path, url: str, target: date, last: Path | None, last_url: str, o
     pages = [*read_pdf_page_texts(pdf), seen]
     text = re.sub(r"\s+", " ", " ".join(pages)).strip()
     name = unquote(urlparse(url).path).rstrip("/").rsplit("/", 1)[-1]
-    if own_site and typed and parish and says_another(f"{said} {name}", parish) and re.search(r"parish|parois|newsletter|bulletin", f"{said} {name}", re.I):
-        own_site = shape(url) == shape(last_url) if last_url else False  # "Bunbeg-Parish-Newsletter.pdf" on Falcarragh's website
-    if not own_site and not _names(text[:300], parish) and not _names(name, parish):  # on a website of many parishes it must read like this one's
-        ours = kw._words(last) if last is not None else set()
-        if len(ours) < 60 or len(ours & words) < 0.2 * len(ours | words):
-            return ""
+    head, owner = text[:300], paper_marks.whose(text, key) if key else paper_marks.UNKNOWN
+    if owner == paper_marks.ANOTHERS or owner == paper_marks.STRANGE and not names_parish(head, parish):
+        return ""  # a neighbour's, or something that has nothing of this parish's newsletter in it
+    if owner == paper_marks.UNKNOWN and not names_parish(head, parish):  # we never had a newsletter of this parish
+        another = bool(parish) and (says_another(said, parish) or headed_for_another(head, parish)
+                                    or says_another(unquote(urlparse(url).path), parish) and not _same_series(url, last_url))
+        if another or not own_site and not names_parish(name, parish):
+            ours = kw._words(last) if last is not None else set()
+            if len(ours) < 60 or len(ours & words) < 0.3 * len(ours | words):
+                return ""
     as_before = bool(last_url) and shape(url) == shape(last_url)  # "Missalette-20122026.pdf" is Clonmellon's newsletter
     called = as_before or bool(_NEWS.search(f"{said} {name} {text[:600]}"))
     if _MASS_LEAFLET.search(text) and not as_before:
@@ -503,11 +522,11 @@ def proof(pdf: Path, url: str, target: date, last: Path | None, last_url: str, o
     front = kw._first_heading_dates(["\n".join(line for line in page.split("\n") if not kw._MASS_INTENTION_RE.search(line)) for page in pages], target)
     if front and (max(front) < start or min(front) > target):  # an old one, or next Sunday's that is up already
         return ""
-    sundays, this = church_sundays_named(without_names(text, parish)), lambda named: is_church_sunday(named, target)
-    first = church_sundays_named(without_names(text[:max(400, len(text) * 17 // 20)], parish))[:1]  # not "Older: Third Sunday of Advent" at the foot of a web page
+    sundays, this = church_sundays_named(withoutnames_parish(text, parish)), lambda named: is_church_sunday(named, target)
+    first = church_sundays_named(withoutnames_parish(text[:max(400, len(text) * 17 // 20)], parish))[:1]  # not "Older: Third Sunday of Advent" at the foot of a web page
     if first and any(is_church_sunday(first[0], target - timedelta(days=7 * n)) for n in range(1, 9)):
         return ""  # it opens with an earlier Sunday: "Third Sunday of Advent"
-    if (head := church_sundays_named(without_names(text[:400], parish))) and not any(map(this, head)):
+    if (head := church_sundays_named(withoutnames_parish(text[:400], parish))) and not any(map(this, head)):
         return ""
     week = [target + timedelta(days=n) for n in range(-1, 9)]
     ahead = {day for day in kw._days_with_their_weekday(text, start)[0] if day in week}
@@ -541,7 +560,7 @@ def _reads_like_one(body: str, target: date) -> bool:
     return _is_a_newsletter(text, True, True) and (len(days) >= 2 or len(text) > 2500)
 
 
-def find(target: date, trail: dict[str, str], starts: list[str], dest: Path, *, own: bool = True, last: Path | None = None, parish: str = "", others=None, elsewhere=frozenset(),
+def find(target: date, trail: dict[str, str], starts: list[str], dest: Path, *, own: bool = True, last: Path | None = None, parish: str = "", key: str = "", others=None, elsewhere=frozenset(),
          is_ours=lambda file: False, get=plain_get, seconds: float = 100, pause: float | None = None, look: Look | None = None) -> Look:
     """This Sunday's newsletter of one parish. *trail*: {Sunday: address} of earlier ones; *starts*: pages of its website.
 
@@ -600,7 +619,7 @@ def find(target: date, trail: dict[str, str], starts: list[str], dest: Path, *, 
             return False
         name = shape(url)
         its_own = trusted(final, ours, f"{said} {unquote(urlparse(url).path)}") or name in shapes and name not in others.get(_host(final), ()) and says_whose(name)
-        look.why = proof(dest, url, target, last, last_url, its_own, said, named, parish)
+        look.why = proof(dest, url, target, last, last_url, its_own, said, named, parish, key)
         if look.why:
             look.url, look.file = url, dest
             return True
@@ -818,7 +837,7 @@ def last_look(results: list, entries: list, target: date, raw_dir: Path, *, prin
         look = Look()
         dest = Path(raw_dir) / "last_look" / f"{entry.key}.pdf"
         try:
-            return find(target, trail, starts, dest, own=own, last=ours, parish=entry.display_name, others=others, elsewhere=elsewhere, is_ours=lambda file: kw._is_that_paper(row, ours, file), get=get, look=look)
+            return find(target, trail, starts, dest, own=own, last=ours, parish=entry.display_name, key=entry.key, others=others, elsewhere=elsewhere, is_ours=lambda file: kw._is_that_paper(row, ours, file), get=get, look=look)
         except Exception as exc:  # noqa: BLE001 - a second look must never cost a diocese its harvest
             look.asked.append(f"{type(exc).__name__}: {exc}"[:200])
             return look
@@ -841,7 +860,7 @@ def last_look(results: list, entries: list, target: date, raw_dir: Path, *, prin
         if page is not None:
             with _ONE_READER:
                 if entry.key in printed and page.is_file() and len(kw._words(page)) >= 60 and not kw._is_that_paper(row, ours, page):
-                    look.why = proof(page, look.page, target, ours, max(trail.items())[1] if trail else "", look.ours, look.said, named=False, parish=entry.display_name)
+                    look.why = proof(page, look.page, target, ours, max(trail.items())[1] if trail else "", look.ours, look.said, named=False, parish=entry.display_name, key=entry.key)
             if look.why:
                 look.file, look.url = page, look.page
             else:
@@ -866,4 +885,6 @@ def last_look(results: list, entries: list, target: date, raw_dir: Path, *, prin
 if __name__ == "__main__":  # python -m harvester.last_look: after a harvest, remember where this Sunday's papers stood
     from harvester.keep_this_week import PARISH_STATUS_JSON
 
-    print(f"where_found.json: {remember(json.loads(Path(PARISH_STATUS_JSON).read_text(encoding='utf-8')))} addresses noted")
+    status = json.loads(Path(PARISH_STATUS_JSON).read_text(encoding="utf-8"))
+    print(f"where_found.json: {remember(status)} addresses noted")
+    print(f"paper_marks.json: the marks of {paper_marks.learn_from_the_site(status)} newsletters noted")

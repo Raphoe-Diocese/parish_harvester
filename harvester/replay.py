@@ -1600,6 +1600,9 @@ def _fetch_bytes_with_retries(
                 if hit[0] and getattr(response, "status", None) in {None, 200} and (not want_file or _dropfiles_body_looks_like_file(hit[1], hit[0])):
                     return hit
         except HTTPError as exc:
+            if human_check.shown(exc.read(20_000)):  # "Just a moment..." comes with a 403 or a 503
+                human_check.leave_alone(url)
+                return None
             if exc.code in {401, 403, 404, 410}:
                 return None
         except Exception as exc:

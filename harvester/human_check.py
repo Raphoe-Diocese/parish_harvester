@@ -7,15 +7,18 @@ from __future__ import annotations
 
 import asyncio
 import re
+from contextvars import ContextVar
 from urllib.parse import urlparse
 
-# SiteGround's and Cloudflare's doors. A page with a contact form carries "recaptcha", and Cloudflare's own script stands on many an open page.
-_ADDRESS = re.compile(r"/\.well-known/(?:sg)?captcha|/cdn-cgi/challenge-platform/\S*(?:chl_page|/chl_)", re.I)
-_PAGE = re.compile(rb"/\.well-known/(?:sg)?captcha|robot challenge screen|<title>\s*just a moment|cf[-_]chl[-_]opt|_incapsula_resource|"
-                   rb"verify(?:ing)? (?:that )?you are (?:a )?human|checking your browser before|please wait while your request is being verified", re.I)
+# SiteGround's and Cloudflare's doors. The script of a contact form ("recaptcha", "chl_api") and Cloudflare's own on every page ("jsd") are none.
+_ADDRESS = re.compile(r"/\.well-known/(?:sg)?captcha|/cdn-cgi/challenge-platform/\S*chl_page", re.I)
+_PAGE = re.compile(rb"/\.well-known/(?:sg)?captcha|robot challenge screen|<title>\s*just a moment|cf[-_]chl[-_]opt|incapsula incident", re.I)
+_WORDS = re.compile(rb"verify(?:ing)? (?:that )?you(?:'re| are) (?:a )?human|are you (?:a robot|human)|not a robot|checking your browser|captcha|access denied|"
+                    rb"your request is being verified|unusual traffic", re.I)  # on a page that says hardly anything else
 SAYS = "the website asks visitors to prove that they are human"
 
 _left: set[str] = set()
+_met: ContextVar[list[str] | None] = ContextVar("met", default=None)
 
 
 def _host(url: str) -> str:
@@ -28,28 +31,54 @@ def is_its_address(url: str) -> bool:
 
 def shown(body: bytes) -> bool:
     """Is this answer such a page, and not the page that was asked for?"""
-    return body[:5] != b"%PDF-" and bool(_PAGE.search(body[:20_000]))
+    start = body[:20_000]
+    if start[:5] == b"%PDF-":
+        return False
+    if _PAGE.search(start):
+        return True
+    said = re.sub(rb"\s+", b" ", re.sub(rb"<[^>]*>", b" ", re.sub(rb"(?is)<(script|style|noscript)\b.*?</\1>", b" ", start)))
+    return len(body) < 20_000 and len(said) < 600 and not re.search(rb"(?i)\.pdf|newsletter|bulletin", start) and bool(_WORDS.search(said))
+
+
+def listen() -> list[str]:
+    """For one parish: the list returned fills with the addresses where it was not let in, or would not go again."""
+    met: list[str] = []
+    _met.set(met)
+    return met
+
+
+def _note(url: str, met: list[str] | None) -> None:
+    if met is not None:
+        met.append(url)
 
 
 def leave_alone(url: str) -> None:
     _left.add(_host(url))
+    _note(url, _met.get())
 
 
 def left_alone(url: str) -> bool:
-    return _host(url) in _left
+    if _host(url) not in _left:
+        return False
+    _note(url, _met.get())
+    return True
 
 
 def watch(context):
-    """The browser's window is closed when a website sends it to such a page."""
+    """The browser's window is closed when a website sends it to such a page, and when it is sent to a website that is left alone."""
     async def close() -> None:
         try:
             await context.close()
         except Exception:  # noqa: BLE001 - it is closed already
             pass
 
+    met = _met.get()  # the browser calls from outside the parish's own task
+
     def asked(request) -> None:
-        if is_its_address(request.url) and not left_alone(request.url):
-            leave_alone(request.url)
+        if is_its_address(request.url):
+            _left.add(_host(request.url))
+        if _host(request.url) in _left:
+            _note(request.url, met)
             asyncio.ensure_future(close())
 
     context.on("request", asked)

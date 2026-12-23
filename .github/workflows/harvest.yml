@@ -528,7 +528,7 @@ jobs:
           git add -f parishes/discovery_memory.json 2>/dev/null || true
           # And where every newsletter stood this Sunday: next week's stands there with the new date in it.
           python -m harvester.last_look || true
-          git add -f parishes/where_found.json 2>/dev/null || true
+          git add -f parishes/where_found.json parishes/paper_marks.json 2>/dev/null || true
           git add -f parishes/consecutive_failures.json parishes/stale_bulletins.json parishes/retry_queue.json parishes/parish_status.json parishes/training_backlog.json parishes/arrival_log.json 2>/dev/null || true
           if git diff --cached --quiet; then
             echo "ℹ️  No staged changes — skipping commit."
@@ -851,7 +851,7 @@ jobs:
           git add -f parishes/discovery_memory.json 2>/dev/null || true
           # And where every newsletter stood this Sunday: next week's stands there with the new date in it.
           python -m harvester.last_look || true
-          git add -f parishes/where_found.json 2>/dev/null || true
+          git add -f parishes/where_found.json parishes/paper_marks.json 2>/dev/null || true
           git add -f parishes/consecutive_failures.json parishes/stale_bulletins.json parishes/retry_queue.json parishes/parish_status.json parishes/training_backlog.json parishes/arrival_log.json 2>/dev/null || true
           if git diff --cached --quiet; then
             echo "ℹ️  No staged changes — skipping commit."

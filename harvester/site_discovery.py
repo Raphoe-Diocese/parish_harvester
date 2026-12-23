@@ -346,6 +346,7 @@ def wordpress_candidates(payload: bytes, target: date) -> list[Candidate]:
 
 def default_fetch(url: str, max_bytes: int = 2_000_000) -> FetchResult:
     """One plain GET in our own name. A website that asks for proof of a human is left alone for the rest of the run."""
+    from urllib.error import HTTPError
     from urllib.request import Request, urlopen
 
     from . import human_check
@@ -353,7 +354,13 @@ def default_fetch(url: str, max_bytes: int = 2_000_000) -> FetchResult:
     if human_check.left_alone(url):
         raise PermissionError(human_check.SAYS)
     request = Request(quote_http_url(url), headers={"User-Agent": OUR_NAME, "Accept": "*/*"})
-    with urlopen(request, timeout=25) as response:
+    try:
+        answer = urlopen(request, timeout=25)
+    except HTTPError as exc:
+        if human_check.shown(exc.read(20_000)):
+            human_check.leave_alone(url)
+        raise
+    with answer as response:
         body = response.read(max_bytes)
         if human_check.shown(body):
             human_check.leave_alone(url)
