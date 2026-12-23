@@ -368,8 +368,15 @@ NEWS = "Parish of Somewhere\nParish office hours and the names of our priests\nT
     ("Feast of the Holy Family 27th December 2026", ""),                          # the date on the front
     ("Masses this week\nMonday 28th December 10am\nFriday 1st January 11am", ""),  # undated, but it names the days to come
     ("Mountrath\nSun. 27th September 2026\n26th Sunday in Ordinary Time\nSunday 2nd January rota", "its front is dated 27/09/2026"),
-    ("Mass Schedule 27 December 2025\nMon 28th Dec 10am", "another year (27/12/2025)"),
+    ("Mountrath\nSat. 26th Sept. Sun. 27th Sept.\n26th Sunday in Ordinary Time\nMon. 28th Sept. 10am", "its front is dated 27/09/2026"),
+    ("Mass Schedule 27 December 2025\nSunday 28th Dec: Masses as normal\nMonday 29th Dec 11am", "another year (27/12/2025)"),
+    ("Mass Schedule for Christmas\nWednesday 24th December 6pm\nThursday 25th December 11am\nSunday 28th December 11am", "another year"),
     ("Assumption of the Blessed Virgin Mary 15.08.21", "names no day from this week on"),
+    ("Newsletter Saturday 24th January\nSunday 25th January 11am", "names no day from this week on"),   # last January's: no year on it
+    ("An Nollaig\nD\u00e9 Domhnaigh 27\u00fa 11:00r.n.", ""),                              # Irish, and no month beside the day
+    ("Our Masses\nSunday 27th 10am Monday 28th 9am", ""),
+    ("Our Masses\nSaturday December 26th 6pm and Sunday December 27th 11am", ""),
+    ("Our Masses\nSunday 10am and Sunday 3.30pm, Saturday 9 a.m.", "names no day from this week on"),       # hours are not days
 ])
 def test_what_is_not_this_sundays_newsletter(tmp_path, words, why):
     """Asked on 23/12/2026 for the papers of 27/12, the harvest took a paper of 2021, last Christmas's page, a rota, a form."""
@@ -402,3 +409,90 @@ def test_the_harvest_turns_it_away_before_it_decides_what_stays(parish):
     assert _keep(found, parish)[0] == ["a"]
     source = Path("main.py").read_text(encoding="utf-8")
     assert source.index("refuse_other_documents(results") < source.index("keep_this_weeks_good(results") < source.index("keep_papers_for_this_sunday_too(results")
+
+
+def test_a_file_named_for_this_sunday_is_enough_when_its_words_are_rubbish(tmp_path):
+    """Clonduff, Chapelizod, Castlepollard, 20/12/2026: real newsletters whose own words name no day."""
+    paper = _pdf(tmp_path / "p.pdf", "thE UJ 2 IFtn E I u C o I c U o o i oC tu o ai\n" + NEWS)
+    assert another_document(paper, "https://a.ie/uploads/2026/12/newsletter.pdf", T) == "it names no day from this week on"
+    for name in ("Sunday-27th-December-2026.pdf", "Newsletter-Dec-27th-2.pdf", "271226.pdf", "27122026-Notices-4.pdf"):
+        assert another_document(paper, f"https://a.ie/uploads/2026/12/{name}", T) == "", name
+
+
+def _scan(path, typed=""):
+    from PIL import Image
+    from reportlab.lib.utils import ImageReader
+    from reportlab.pdfgen import canvas
+
+    c = canvas.Canvas(str(path))
+    c.drawImage(ImageReader(Image.new("L", (900, 1200), 200)), 0, 0, 595, 842)
+    for n in range(0, len(typed), 60):
+        c.drawString(20, 700 - n // 5, typed[n:n + 60])
+    c.save()
+    return path
+
+
+def test_an_old_address_tells_on_a_scan(tmp_path, monkeypatch):
+    """Avoca's holiday list of July 2024 and Kilronan's paper of January 2022 are pictures: often only the address shows their age."""
+    scan = _scan(tmp_path / "scan.pdf")
+    monkeypatch.setattr(keep_this_week, "_read_picture", lambda pdf: "")
+    for url, why in (("https://a.ie/wp-content/uploads/2024/07/Holiday-Mass-Schedule-July-2024.pdf", "its address is of 12/2024"),
+                     ("https://a.ie/uploads/23.-.01.2022-.pub-Kilronan-2-pdf-1024x724.jpg", "its address is of 12/2022"),
+                     ("https://a.ie/uploads/2026/01/x.jpg", "its address is of 01/2026"), ("https://a.ie/uploads/2026/12/x.jpg", ""),
+                     ("https://a.ie/2019/2027-calendar.pdf", ""), ("https://a.ie/current.pdf", "")):
+        assert another_document(scan, url, T) == why, url
+    # Many parishes add every new paper to one old page of theirs, so it lands at an old address: Crossmolina, Eyrecourt.
+    assert another_document(scan, "https://a.ie/uploads/2021/01/Eyrecourt-b.pdf", T, None, "https://a.ie/uploads/2021/01/Eyrecourt-a.pdf") == ""
+    masses = _pdf(tmp_path / "m.pdf", "Christmas Masses\nThursday 24th December 6pm\nFriday 25th December 11am\nSunday 27th December 10am\n" + NEWS)
+    assert another_document(masses, "https://a.ie/uploads/2026/01/Searmanaisi.pdf", T) == ""       # Baile an Fheirtéaraigh: its days are this year's
+    assert another_document(masses, "https://a.ie/uploads/2020/12/christmas.pdf", T) == "its address is of 12/2020"  # the days fell the same then
+
+
+@pytest.mark.parametrize("read, why", [
+    ("Diamond Jubilee Mass of Thanksgiving Friday 19th June 2026 at 6pm", "its picture is dated 06/2026"),          # Dromore
+    ("Summer holiday Mass schedule July 2024 Avoca Sunday 10am", "its picture is dated 07/2024"),
+    ("Parish newsletter\nMass intentions\nSunday 27th 10am Mary Byrne, died 3rd May 2019", ""),                                    # this Sunday's, with an old date on it
+    ("Pansh newsletler Mass inlentions Sunday l0am", ""), ("", "")])                                               # badly read, or not at all: no reason to refuse it
+def test_a_scan_is_refused_only_for_what_can_be_read_on_it(tmp_path, monkeypatch, read, why):
+    scan = _scan(tmp_path / "scan.pdf")
+    monkeypatch.setattr(keep_this_week, "_read_picture", lambda pdf: read)
+    assert another_document(scan, "https://a.ie/current.jpg", T) == why
+
+
+def test_a_card_for_donations_is_no_newsletter(tmp_path, monkeypatch):
+    card = _scan(tmp_path / "card.pdf", "We would be most grateful for your support if you are in a position to donate to the parish please include "
+                 "your name so that the donation can be recorded name of account number reference bank transfer thanks again everyone")
+    monkeypatch.setattr(keep_this_week, "_read_picture", lambda pdf: "donate here thank you")
+    assert another_document(card, "https://a.ie/current.jpg", T) == "it has none of a newsletter's words"
+
+
+def test_our_paper_at_its_usual_place_counts_before_what_was_found_further_on(parish):
+    """The paper of 20/12 is refused for its date, the harvest looks further and brings home a rota: ours is still the newest."""
+    paper, _status, _row, root = parish
+    junk = lambda n: _pdf(root / f"raw/{n}.pdf", "Parish of Somewhere\nSunday 27th September 2026\n" + NEWS)  # noqa: E731
+    first = _result(status="ok", error="", file_path=junk("a"), refused_path=paper)
+    bare = _result(status="ok", error="", file_path=junk("b"))
+    refuse_other_documents([first, bare], T, root / "docs")
+    assert first.is_stale and bare.is_stale
+    assert _keep(bare, parish)[0] == []                                          # its usual place was not seen: not known ...
+    assert _keep(bare, parish, look_again=lambda keys, day: [_result(status="ok", error="", file_path=_pdf(root / "z/a.pdf", OLD))])[0] == ["a"]  # ... until it is asked
+    assert _keep(first, parish)[0] == ["a"]
+    newer = _result(status="ok", error="", file_path=_pdf(root / "raw/n.pdf", "Parish of Somewhere\n27th December 2026\nThe Holy Family\n" + NEWS), refused_path=paper)
+    assert refuse_other_documents([newer], T, root / "docs") == {} and _keep(newer, parish)[0] == []   # found further on, and it is the new one
+
+
+def test_the_refused_paper_is_known_when_another_one_was_found_further_on(tmp_path, monkeypatch):
+    from types import SimpleNamespace
+
+    from harvester import fetcher
+
+    paper = _pdf(tmp_path / "raw/a.pdf", OLD)
+    before = paper.read_bytes()
+
+    async def rescued(*a, **k):
+        return _result(status="ok", error="", url="https://a.ie/other.pdf", file_path=paper)
+    monkeypatch.setattr(fetcher, "_stale_rescue_from_discovery", rescued)
+    entry = SimpleNamespace(key="a", display_name="A", pattern="F", content_type="pdf", bulletin_page="", example_url="", website="", ignore_https_errors=False)
+    monkeypatch.setattr(fetcher, "_load_recipe_metadata", lambda *a, **k: {})
+    got = asyncio.run(fetcher._guard_and_recover_ok_result(_result(status="ok", error="", url="https://a.ie/x.pdf", file_path=paper), entry, T, paper, None, {}, {}))
+    assert got.url == "https://a.ie/other.pdf" and got.refused_path.read_bytes() == before

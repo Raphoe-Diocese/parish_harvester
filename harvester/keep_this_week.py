@@ -216,75 +216,150 @@ def picture_without_a_newsletter(pdf: Path) -> bool:
     return found > 0
 
 
-_FULL_DATE_RE = re.compile(
-    r"(?<!\d)(\d{1,2})(?:st|nd|rd|th)?\s*(?:of\s+)?(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?,?\s*(20\d\d)(?!\d)", re.I)
+ANOTHER_DOCUMENT = "not_this_sundays_newsletter"
 _NOTHING_YET_RE = re.compile(r"not (?:yet )?been uploaded|not (?:yet )?available|page (?:was )?not found|coming soon", re.I)
 _SURE_OF_THE_DATE = ("front_page", "masthead", "weighed", "liturgical", "church_name", "ocr")  # read on the paper, not in its address
+_WEEKDAYS = ("mon|luain", "tue|máirt", "wed|céadaoin", "thu|déardaoin", "fri|h?aoine", "sat|sath?airn", "sun|domhnaigh")
+_MONTHS = "jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec"
+# "Sunday 27th", "Sun. 27 Dec", "Saturday December 26th", "Dé Domhnaigh 27ú"; not "Sunday 10am", "Sunday 9.30".
+_WEEKDAY_AND_DAY_RE = re.compile(
+    rf"\b({'|'.join(_WEEKDAYS)})\w*\.?,?\s*(?:the\s+)?(?:(\d{{1,2}})(?!\d|\s*[.:]\s*\d|\s*(?:[ap]\.?m\b|[ri]\.\s?n\b|noon|o.clock))(?:st|nd|rd|th|ú)?"
+    rf"(?:\s*(?:of\s+)?({_MONTHS})[a-z]*)?|({_MONTHS})[a-z]*\.?\s*(\d{{1,2}})(?!\d))", re.I)
+_MONTH_AND_YEAR_RE = re.compile(rf"\b({_MONTHS})[a-z]*\.?,?\s+(20[12]\d)(?!\d)", re.I)
 
 
-def _date_or_none(parts: tuple[str, str, str]) -> date | None:
-    try:
-        return date(2000 + int(parts[2]), int(parts[1]), int(parts[0]))
-    except ValueError:
-        return None
+def _dates_with_a_year(text: str) -> set[date]:
+    """"27th December 2026", "Dec 27, 2026", "27.12.26"."""
+    found = set()
+    for m in _LINE_DATE_RE.finditer(text):
+        year, word = m["y"] or m["y2"] or m["y3"], m["m"] or m["m2"]
+        try:
+            if year:
+                month = _MONTHS.split("|").index(word[:3].lower()) + 1 if word else int(m["m3"])
+                found.add(date(2000 + int(year) % 100, month, int(m["d"] or m["d2"] or m["d3"])))
+        except ValueError:
+            pass
+    return found
 
 
-def another_document(pdf: Path, url: str, target: date, last: Path | None = None) -> str:
-    """Why *pdf* cannot be the newsletter for *target*, or "". *last*: the paper of this parish that is up.
+def _days_with_their_weekday(text: str, start: date) -> tuple[set[date], int]:
+    """The days of the three weeks from *start* that a paper names with the right weekday, and how many it names with a wrong
+    one: "Thursday 25th December" is of another year."""
+    from datetime import timedelta
+
+    near = [start + timedelta(days=n) for n in range(-7, 21)]
+    right, wrong = set(), 0
+    for m in _WEEKDAY_AND_DAY_RE.finditer(text):
+        weekday = next(i for i, names in enumerate(_WEEKDAYS) if re.match(names, m[1], re.I))
+        month = _MONTHS.split("|").index((m[3] or m[4])[:3].lower()) + 1 if m[3] or m[4] else 0
+        for day in near:
+            if day.day == int(m[2] or m[5]) and month in (0, day.month):
+                right |= {day} if day.weekday() == weekday and day >= start else set()
+                wrong += bool(month) and day.weekday() != weekday
+    return right, wrong
+
+
+def _old_address(url: str, target: date) -> date | None:
+    """The last day that an address can be of, when all it says about its time is more than two months ago."""
+    from datetime import timedelta
+
+    path = unquote(urlparse(url).path)
+    said = [date(int(y), int(m), 28) for y, m in re.findall(r"/(20[1-4]\d)/(0[1-9]|1[0-2])/", path)]
+    said += [date(int(y), 12, 31) for y in re.findall(r"(?<!\d)(20[1-4]\d)(?!\d|/(?:0[1-9]|1[0-2])/)", path)]
+    return max(said) if said and max(said) < target - timedelta(days=62) else None
+
+
+def _of_that_time(day: date, then: date) -> bool:
+    """True when *day* fell on the same weekday around *then*: 27 December was a Sunday in 2020 too."""
+    around = [day.replace(year=then.year + n, day=min(day.day, 28) if day.month == 2 else day.day) for n in (-1, 0, 1)]
+    return min(around, key=lambda d: abs((d - then).days)).weekday() == day.weekday()
+
+
+def _read_picture(pdf: Path) -> str:
+    """The words that the free local reader finds on the first two pages of a scan, turned until they can be read."""
+    if shutil.which("tesseract") is None:
+        return ""
+    import pymupdf
+
+    from ocr import sparse_page_ocr as reader
+
+    with pymupdf.open(pdf) as paper:
+        count = min(paper.page_count, 2) if any(page.get_images() for page in paper) else 0
+    images = [image for i in range(count) if (image := reader.render_pdf_page_image(pdf, i, dpi=150)) is not None]
+    best = ""
+    for turn in (0, 90, 270, 180) if images else ():
+        text = "\n".join(reader._tesseract_image(image.rotate(turn, expand=True) if turn else image, psm=3) for image in images)
+        if len(re.findall(r"[^\W\d_]{3,}", text)) >= 60:
+            return text
+        best = max(best, text, key=len)
+    return best
+
+
+def another_document(pdf: Path, url: str, target: date, last: Path | None = None, last_url: str = "") -> str:
+    """Why *pdf* cannot be the newsletter for *target*, or "". *last*: the paper of this parish that is up, from *last_url*.
 
     When a parish has nothing new yet, the harvest looks further on its website and brings home what it finds. Asked on
-    23/12/2026 for 27/12, 14 of 87 papers it took were a newsletter of September, of August 2021, a page of Christmas 2025, a
-    rota, a standing order form, a sheet on Daniel O'Connell. A paper that shows its date passes at once; so does a picture
-    (picture_without_a_newsletter judges those). Tried on the 551 papers of 20/12/2026: 8 are refused, seven of them because they name no day at all.
+    23/12/2026 for 27/12, 19 of 87 papers it took were a newsletter of September, of 2021 or 2022, a holiday list of July 2024,
+    a page of Christmas 2025, a rota, a standing order form. A paper that shows its date passes at once. Another one must not
+    be of another year or come from an old address, it must name a day from this week on, and it must have some words in
+    common with the parish's own newsletter. A scan is refused only for what can be read on it, never for what cannot.
     """
     from datetime import timedelta
 
     from harvester.bulletin_freshness import read_pdf_page_texts, saved_bulletin_issue_date, week_window
 
+    start = week_window(target)[0]
     found, way = saved_bulletin_issue_date(pdf, target=target, url=url)
-    if found is not None and way in _SURE_OF_THE_DATE:
+    dated = found is not None and start <= found <= target
+    if dated and way in _SURE_OF_THE_DATE:
         return ""
-    pages, words, start = read_pdf_page_texts(pdf), _words(pdf), week_window(target)[0]
+    pages, words = read_pdf_page_texts(pdf), _words(pdf)
+    if 0 < len(words) < 60 and _NOTHING_YET_RE.search(re.sub(r"\s+", " ", " ".join(pages))):
+        return "it says that nothing has been uploaded yet"
+    read = _read_picture(pdf) if len(words) < 60 else ""
+    pages = [*pages, read]
     text = re.sub(r"\s+", " ", " ".join(pages))
-    if len(words) < 60:
-        if words and _NOTHING_YET_RE.search(text):
-            return "it says that nothing has been uploaded yet"
-        import pymupdf
-
-        with pymupdf.open(pdf) as paper:
-            if len(words) < (25 if any(page.get_images() for page in paper) else 8):
-                return ""  # a picture
-    printed = []
-    for day, month, year in _FULL_DATE_RE.findall(text):
-        try:
-            printed.append(date(int(year), _MONTHS.split("|").index(month.lower()) + 1, int(day)))
-        except ValueError:
-            pass
+    printed = _dates_with_a_year(text)
     if any(start <= day <= target for day in printed):
         return ""
+    right, wrong = _days_with_their_weekday(text, start)
     week = {((start + timedelta(days=n)).month, (start + timedelta(days=n)).day) for n in range(8)}
-    if old := [day for day in printed if (day.month, day.day) in week and abs((day - target).days) > 200]:
-        return f"it is of another year ({max(old):%d/%m/%Y})"
-    if any(_date_or_none(m) in {start + timedelta(days=n) for n in range(7)} for m in re.findall(r"(?<!\d)(\d{1,2})[-._](\d{1,2})[-._](?:20)?(\d\d)(?!\d)", unquote(url))):
-        return ""  # nl-27.12.26.pdf
-    days = {day for page in pages for line in page.split("\n") for day in _line_dates(line, target)} | set(printed)
+    if not right and (past := [day for day in printed if (day.month, day.day) in week and day < start]):
+        return f"it is of another year ({max(past):%d/%m/%Y})"
+    if not right and wrong >= 2:
+        return "its days are those of another year"
+    if dated:
+        return ""  # its address names this Sunday: Newsletter-Dec-27th.pdf
+    old = _old_address(url, target)  # many parishes put every new paper at one old address
+    if old and old != _old_address(last_url, target) and not (right and not any(_of_that_time(day, old) for day in right)):
+        return f"its address is of {old:%m/%Y}"
+    # Without a weekday or a year, two weeks ahead and no more: the 24th January of a paper of last January is not to come.
+    named = {day for page in pages for line in page.split("\n") for day in _line_dates(line, target) if start <= day < start + timedelta(days=21)}
+    named |= right | {day for day in printed if start <= day <= target + timedelta(days=45)}
+    if not named and (read or not words):
+        months = {date(int(year), _MONTHS.split("|").index(month[:3].lower()) + 1, 28) for month, year in _MONTH_AND_YEAR_RE.findall(text)}
+        past = [day for day in printed | months if day < start - timedelta(days=7)]
+        if past and len(past) == len(printed | months):
+            return f"its picture is dated {max(past):%m/%Y}"
+        typed_only = len(words) >= 25 and len({word.lower() for word in _PAPER_WORDS_RE.findall(text)}) < 3
+        return "it has none of a newsletter's words" if typed_only else ""  # a card for donations
     front = _first_heading_dates(pages, target)
-    if front and max(front) < start and sum(start <= day <= target + timedelta(days=14) for day in days) < 3:
+    if front and max(front) < start and len(named) < 3:
         return f"its front is dated {max(front):%d/%m/%Y}"
-    if not any(start <= day <= target + timedelta(days=28) for day in days):
+    if not named:
         return "it names no day from this week on"
-    if last is not None:
+    if last is not None and not read:
         ours = _words(last)
         if len(ours) >= 60 and len(ours & words) < 0.12 * len(ours | words):
             return "it has hardly a word in common with this parish's newsletter"
     return ""
 
 
-def refuse_other_documents(results: list, target: date, published_root: Path = PUBLISHED_PARISH_PDFS) -> dict[str, str]:
+def refuse_other_documents(results: list, target: date, published_root: Path = PUBLISHED_PARISH_PDFS, status_path: Path = PARISH_STATUS_JSON) -> dict[str, str]:
     """Turn away what the harvest took for this Sunday's newsletter and is not. Returns {parish: why}."""
     from harvester.bulletin_freshness import FreshnessVerdict, mark_result_stale
 
-    refused: dict[str, str] = {}
+    refused, rows = {}, _status_rows(status_path)
     for result in results:
         own = result.diagnosis if isinstance(getattr(result, "diagnosis", None), dict) else {}
         file = Path(result.file_path) if getattr(result, "file_path", None) else None
@@ -293,12 +368,12 @@ def refuse_other_documents(results: list, target: date, published_root: Path = P
         if result_is_read_paper(result, target.isoformat()):
             continue  # a person read this very file and found it to be this week's
         try:
-            why = another_document(file, str(result.url or ""), target, _published_pdf(result.key, published_root))
+            why = another_document(file, str(result.url or ""), target, _published_pdf(result.key, published_root), str((rows.get(result.key) or {}).get("url") or ""))
         except Exception as exc:  # noqa: BLE001 - a paper that cannot be looked at is not judged here
             print(f"  ⚠️  {result.key}: could not be judged: {type(exc).__name__}: {exc}")
             continue
         if why:
-            mark_result_stale(result, FreshnessVerdict(status="stale", reason=f"not_this_sundays_newsletter: {why}"))
+            mark_result_stale(result, FreshnessVerdict(status="stale", reason=f"{ANOTHER_DOCUMENT}: {why}"))
             refused[result.key] = why
     return refused
 
@@ -307,7 +382,6 @@ NO_PROOF_ERROR = "second look: no proof this is this week's newsletter"
 _SAFEGUARDING_TITLE_RE = re.compile(r"safeguarding\s+(?:children\s+)?(?:newsletter|news\b)", re.I)
 
 
-_MONTHS = "jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec"
 _MONTH_WORD = (
     r"(?:january|february|march|april|may|june|july|august|september|october|november|"
     r"december|jan|feb|mar|apr|jun|jul|aug|sept|sep|oct|nov|dec)(?![a-z])\.?"
@@ -548,15 +622,19 @@ def _what_is_there(result, row: dict, ours: Path | None, printed: date, target: 
     it was taken or refused) or "" (nothing that settles it)."""
     from harvester.bulletin_freshness import read_pdf_page_texts
 
-    files = (getattr(result, "file_path", None), getattr(result, "refused_path", None))
-    met = next((Path(file) for file in files if file and Path(file).is_file()), None)
-    if met is not None:
+    own = result.diagnosis if isinstance(getattr(result, "diagnosis", None), dict) else {}
+    why = str(getattr(result, "stale_reason", "") or own.get("stale_reason") or "")
+    first, aside = (Path(file) if file and Path(file).is_file() else None for file in (getattr(result, "file_path", None), getattr(result, "refused_path", None)))
+    if (getattr(result, "status", "") != "ok" or getattr(result, "is_stale", False)) and _is_that_paper(row, ours, aside):
+        return "same"  # refused at its usual place for its date; whatever was found further on was refused too
+    if why.startswith(ANOTHER_DOCUMENT):
+        return ""  # a rota, a paper of another year: it says nothing about the newsletter
+    if met := first or aside:
         if _is_that_paper(row, ours, met):
             return "same"
         heading = _first_heading_dates(read_pdf_page_texts(met), target)
         return "" if heading and max(heading) < printed else "other"  # one older than ours says nothing about the newest
-    own = result.diagnosis if isinstance(getattr(result, "diagnosis", None), dict) else {}
-    if str(getattr(result, "stale_reason", "") or own.get("stale_reason") or "").startswith("unchanged_pdf"):
+    if why.startswith("unchanged_pdf"):
         return "same"
     return "other" if getattr(result, "is_stale", False) or getattr(result, "error", "") == NO_PROOF_ERROR else ""
 
@@ -566,7 +644,7 @@ def _what_is_there(result, row: dict, ours: Path | None, printed: date, target: 
 _NONE_FOR_THIS_SUNDAY = re.compile(
     r"no dated (?:bulletin|newsletter)|no sunday bulletin|did not resolve to a real file|no bulletin page images matching|"
     r"no file dated this week|no current (?:bulletin|newsletter)|proved stale|only stale dated|no scanner photo|"
-    r"did not find a matching document", re.I)
+    rf"did not find a matching document|{ANOTHER_DOCUMENT}", re.I)
 
 
 def keep_papers_for_this_sunday_too(

@@ -3046,9 +3046,12 @@ async def _guard_and_recover_ok_result(
             url=result.url,
             error=blocked,
         )
-    return await _recover_stale_bulletin(
+    got = await _recover_stale_bulletin(
         result, entry, target, dest, browser, recipe_meta, host_profile
     )
+    if got.refused_path is None:
+        got.refused_path = result.refused_path  # another paper was found further on: which one was refused first still counts
+    return got
 
 
 async def _retry_entry_headful(

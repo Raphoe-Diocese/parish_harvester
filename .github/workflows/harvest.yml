@@ -113,7 +113,8 @@ jobs:
           set -euo pipefail
           # One failed download skipped all of Meath on 13/12/2026: try three times (Frank 13/12/2026).
           for attempt in 1 2 3; do
-            if timeout -k 10 600 python -m playwright install --with-deps chromium; then exit 0; fi
+            if sudo timeout -k 10 420 "$(command -v python)" -m playwright install-deps chromium \
+              && timeout -k 10 300 python -m playwright install chromium; then exit 0; fi
             echo "::warning::Playwright install failed (attempt $attempt of 3)"
             sleep 30
           done
@@ -134,10 +135,11 @@ jobs:
             if sudo timeout -k 10 180 apt-get update -y \
               && sudo timeout -k 10 420 apt-get install -y --no-install-recommends libreoffice-writer ghostscript tesseract-ocr tesseract-ocr-eng; then break; fi
             echo "::warning::apt-get failed or hung (attempt $attempt of 3)"
-            sudo dpkg --configure -a || true
+            sudo timeout -k 10 120 dpkg --configure -a || true
             sleep 15
           done
-          command -v soffice && command -v tesseract
+          command -v soffice
+          command -v tesseract
           gs --version
 
       - name: Run tests
@@ -658,7 +660,8 @@ jobs:
           set -euo pipefail
           # One failed download skipped all of Meath on 13/12/2026: try three times (Frank 13/12/2026).
           for attempt in 1 2 3; do
-            if timeout -k 10 600 python -m playwright install --with-deps chromium; then exit 0; fi
+            if sudo timeout -k 10 420 "$(command -v python)" -m playwright install-deps chromium \
+              && timeout -k 10 300 python -m playwright install chromium; then exit 0; fi
             echo "::warning::Playwright install failed (attempt $attempt of 3)"
             sleep 30
           done
@@ -672,10 +675,11 @@ jobs:
             if sudo timeout -k 10 180 apt-get update -y \
               && sudo timeout -k 10 420 apt-get install -y --no-install-recommends libreoffice-writer ghostscript tesseract-ocr tesseract-ocr-eng; then break; fi
             echo "::warning::apt-get failed or hung (attempt $attempt of 3)"
-            sudo dpkg --configure -a || true
+            sudo timeout -k 10 120 dpkg --configure -a || true
             sleep 15
           done
-          command -v soffice && command -v tesseract
+          command -v soffice
+          command -v tesseract
 
       # Newsletters parishes uploaded themselves (GAMEPLAN G1): main.py uses
       # the newest one of the harvest week instead of the parish's recipe.
