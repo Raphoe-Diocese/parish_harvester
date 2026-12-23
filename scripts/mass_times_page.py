@@ -416,6 +416,11 @@ def _is_mass(row: dict) -> bool:
     return not row["kind"] or row["kind"].lower().endswith("mass")
 
 
+def own_mass(entry: dict, slot: str) -> bool:
+    """True when this newsletter gives a Mass of the parish itself for that day (not a carol service, not only its neighbours')."""
+    return any(not r["near"] and _is_mass(r) for r in _day_rows(entry["times"].get(slot) or [], None, slot == "eve", near_test(entry)))
+
+
 def _slot(group: list[dict], slot: str) -> tuple[list[dict], list[dict]]:
     """(the Masses of Christmas Eve or Day, the newsletters they came from).
 
@@ -445,7 +450,7 @@ def card(group: list[dict], *, today: date, year: int, diocese: str = "") -> str
     for slot, name in (("eve", "Christmas Eve"), ("day", "Christmas Day")):
         rows, papers = slots[slot]
         used += [e for e in papers if e not in used]
-        where = "for this parish in that newsletter" if first.get("printed_in") else "in this newsletter"
+        where = "for this parish in that newsletter" if first.get("printed_in") else "there" if first.get("from_list") else "in this newsletter"
         if rows:
             none = "" if any(not r.get("near") for r in rows) else '<p class="miss">We found none for this parish.</p>'
             parts.append(f'<h4 class="day">{name} <span>{date(year, 12, 24 if slot == "eve" else 25):%A}</span></h4>{none}{_rows(rows, church)}')
@@ -498,7 +503,8 @@ def card(group: list[dict], *, today: date, year: int, diocese: str = "") -> str
 
 # ── Whole pages ─────────────────────────────────────────────────────────
 CARE_TEXT = "Check with the parish before you travel."
-CARE_MORE = "We copy these times from parish newsletters. Times change, and we can miss some. Tap a time to see it in the newsletter."
+CARE_MORE = ("We copy these times from parish newsletters, and from the lists some dioceses and parishes put on their websites. "
+             "Times change, and we can miss some. Tap a time to see where it is printed.")
 CARE = f'<p class="care" role="note" data-pp-notice="1"><strong>{CARE_TEXT}</strong> {CARE_MORE}</p>'
 CARE_FIRST = f'<p class="care first" role="note" data-pp-notice="1"><strong>{CARE_TEXT}</strong></p>'
 

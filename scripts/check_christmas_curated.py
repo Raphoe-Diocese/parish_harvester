@@ -557,6 +557,70 @@ def report(errors: dict[str, list[str]], stats: dict[str, dict]) -> str:
     return "\n".join(lines)
 
 
+def _same_clock(printed: str, time_24: str) -> bool:
+    """'6.30pm' is 18:30, '12 noon' is 12:00, 'midnight' is 00:00."""
+    low = printed.lower().strip()
+    if low in ("midnight", "12 midnight"):
+        return time_24 in ("00:00", "24:00")
+    if low in ("noon", "12 noon"):
+        return time_24 == "12:00"
+    m = re.fullmatch(r"(\d{1,2})(?:[.:]([0-5]\d))?\s?([ap])m", low)
+    return bool(m) and time_24 == f"{int(m[1]) % 12 + (12 if m[3] == 'p' else 0):02d}:{m[2] or '00'}"
+
+
+def check_lists(table: Path, today: date, parishes: dict) -> list[str]:
+    """The lists the dioceses publish and the parishes' own websites (parishes/christmas_lists_YEAR.json).
+
+    Every Mass must stand in the words it was read from: its time, and its church when one is named.  A Christmas Day Mass
+    at night, a day that is not Christmas and a parish we do not know are refused; a list with a misprint is left at that."""
+    errs: list[str] = []
+    try:
+        data = json.loads(table.read_text(encoding="utf-8"))
+        lists, rows, year = data["lists"], data["parishes"], data["year"]
+    except (OSError, ValueError, KeyError, TypeError) as exc:
+        return [f"{table.name}: cannot be read ({exc})"]
+    for key, src in lists.items():
+        if not (str(src.get("url", "")).startswith("https://") and str(src.get("name", "")).strip()):
+            errs.append(f"lists/{key}: needs a name and an https address")
+        try:
+            if not date(year, 12, 1) <= date.fromisoformat(src["dated"]) <= today:
+                errs.append(f"lists/{key}: dated {src['dated']} is not in this Christmas")
+        except (KeyError, TypeError, ValueError):
+            errs.append(f"lists/{key}: needs the date it was printed or read")
+    for place, row in rows.items():
+        folder, _, key = place.partition("/")
+        if row.get("from") not in lists:
+            errs.append(f"{place}: from an unknown list")
+        known = parishes.get(key)
+        if known is None and not row.get("name") or known is not None and es._status_diocese_folder(known) != folder:
+            errs.append(f"{place}: not a parish we know, and no name given")
+        printed = re.sub(r"\s+", " ", row.get("printed") or "")
+        if not row.get("services"):
+            errs.append(f"{place}: no Masses")
+        seen = set()
+        for part, kinds in (("services", KINDS), ("confessions", CONF_KINDS)):
+            for n, s in enumerate(row.get(part) or []):
+                where = f"{place} {part}[{n}]"
+                same = (part, s.get("date"), s.get("time_24"), s.get("church"), s.get("kind"))
+                if same in seen:
+                    errs.append(f"{where}: given twice")
+                seen.add(same)
+                if s.get("kind") not in kinds:
+                    errs.append(f"{where}: kind {s.get('kind')!r}")
+                if not (f"{year}-12-22" <= str(s.get("date")) <= f"{year + 1}-01-10"):
+                    errs.append(f"{where}: {s.get('date')} is not in the Christmas season")
+                if not _same_clock(str(s.get("time")), str(s.get("time_24"))):
+                    errs.append(f"{where}: {s.get('time')} is not {s.get('time_24')}")
+                elif not _time_in(str(s["time"]), printed.lower()):
+                    errs.append(f"{where}: {s['time']} is not in the printed words")
+                elif part == "services" and s["date"] == f"{year}-12-25" and not "00:00" < s["time_24"] < "20:00":
+                    errs.append(f"{where}: a Christmas Day Mass at {s['time']} is a misprint")
+                if s.get("church") and not church_named(s["church"], re.sub(r"\([^)]*Mass[^)]*\)", " ", printed)) and not all(
+                        any(w == x or w + "s" == x or w == x + "s" for x in _words(printed)) for w in church_words(s["church"])):
+                    errs.append(f"{where}: {s['church']!r} is not in the printed words")
+    return errs
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("dioceses", nargs="*", help="diocese folder names (default: all curated files)")
@@ -575,7 +639,13 @@ def main(argv: list[str] | None = None) -> int:
             raise ValueError("Staged public parish status is not a nonempty object")
     errors, stats = check_all(Path(a.dir), Path(a.site), today, a.dioceses or None, public_status=public_status)
     print(report(errors, stats))
-    return 1 if any(errors.values()) else 0
+    table = Path(a.dir).parent / f"christmas_lists_{es.christmas_year(today)}.json"
+    wrong = []
+    if table.is_file() and not a.dioceses:
+        known = public_status or json.loads((ROOT / "parishes" / "parish_status.json").read_text(encoding="utf-8"))["parishes"]
+        wrong = check_lists(table, today, known)
+        print("\n".join(f"      ERROR {e}" for e in wrong) + ("\n" if wrong else "") + f"TOTAL errors in the dioceses' lists: {len(wrong)}")
+    return 1 if any(errors.values()) or wrong else 0
 
 
 if __name__ == "__main__":

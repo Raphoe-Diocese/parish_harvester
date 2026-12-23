@@ -2728,6 +2728,84 @@ def add_neighbours(site: Path, parishes: dict, data: dict, year: int, table: Pat
     return added
 
 
+def _list_table(table: Path) -> tuple[dict, dict]:
+    """(source -> name, address and date; parish -> its Masses) from the checked file; a bad row is left out, never fatal."""
+    try:
+        data = json.loads(table.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}, {}
+    data = data if isinstance(data, dict) else {}
+    lists = {}
+    for key, src in (data.get("lists") or {}).items() if isinstance(data.get("lists"), dict) else ():
+        try:
+            if str(src["url"]).startswith("https://") and src["name"].strip() and date.fromisoformat(src["dated"]):
+                lists[key] = src
+        except (KeyError, TypeError, ValueError, AttributeError):
+            print(f"  (Christmas lists: the source {key!r} cannot be read, left out)", file=sys.stderr)
+    rows = {}
+    for place, row in (data.get("parishes") or {}).items() if isinstance(data.get("parishes"), dict) else ():
+        good = (isinstance(place, str) and place.count("/") == 1 and isinstance(row, dict) and row.get("from") in lists
+                and isinstance(row.get("services"), list) and all(isinstance(s, dict) and s.get("date") and s.get("time") for s in row["services"])
+                and isinstance(row.get("confessions", []), list) and all(isinstance(s, dict) for s in row.get("confessions", [])))
+        if good:
+            rows[place] = row
+        else:
+            print(f"  (Christmas lists: the row for {place!r} cannot be read, left out)", file=sys.stderr)
+    return lists, rows
+
+
+def add_lists(site: Path, parishes: dict, data: dict, year: int, table: Path | None = None) -> int:
+    """Masses from the list a diocese publishes, or from the parish's own website, where no newsletter we have gives them.
+
+    ``parishes/christmas_lists_YEAR.json`` holds them, checked by scripts/check_christmas_curated.py.  A parish's own checked
+    newsletter speaks first: the list only fills the days it leaves empty.  Times picked out by the automatic reading give way.
+    """
+    lists, rows = _list_table(table or NEIGHBOURS / f"christmas_lists_{year}.json")
+    by_diocese = data["by_diocese"]
+    folders = {}
+    for row in parishes.values():
+        folders.setdefault(_status_diocese_folder(row), _diocese_short(row.get("diocese") or ""))
+    days = {"eve": f"{year}-12-24", "day": f"{year}-12-25"}
+    added = 0
+    for place, row in rows.items():
+        folder, key = place.split("/")
+        known, source = parishes.get(key) or {}, lists[row["from"]]
+        if known and _status_diocese_folder(known) != folder:
+            known = {}
+        diocese = folders.get(folder) or folder.replace("_", " ").title()
+        name = row.get("name") or re.sub(r"\s*\((?:bulletin with [^)]*|[^)]*\bamalgamated)\)", "", html.unescape(known.get("display_name") or ""))
+        if not name:
+            continue
+        here = [e for e in by_diocese.get(diocese, []) if e["key"] == key]
+        given = {slot for slot in days for e in here if e.get("curated") and mass_times_page.own_mass(e, slot)}
+        services = sorted(row["services"], key=lambda s: (s["date"], *_cur_sort(s)))
+        times = {slot: [_cur_line(s) for s in services if s["date"] == day and slot not in given] for slot, day in days.items()}
+        if not any(times.values()):
+            continue
+        for e in here:
+            if not e.get("curated"):
+                for slot in days:
+                    if times[slot]:
+                        for part in ("times", "time_urls", "time_sources"):
+                            if isinstance(e.get(part), dict) and slot in e[part]:
+                                e[part][slot] = []
+        items = [] if any(e.get("curated") for e in here) else [
+            *(("cservice", f"{_cur_date(s)}: {_cur_line(s)}") for s in services if s["date"] not in days.values()),
+            *(("cconf", f"Confessions, {_cur_date(s)}: {_cur_line(s)}") for s in sorted(row.get("confessions") or [], key=lambda s: (s["date"], *_cur_sort(s))))]
+        page = f"/parishes/{folder}/{key}.html"
+        href = page if (site / page.lstrip("/")).is_file() else source["url"]
+        data["slug_for"].setdefault(diocese, FOLDER_TO_DIOCESE_SLUG.get(folder, folder.replace("_", "-")))
+        by_diocese.setdefault(diocese, []).append({
+            "key": key, "folder": folder, "name": here[0]["name"] if here else _CHRISTMAS_PARISH_NAMES.get((folder, key, name), name),
+            "href": href, "ocr_href": href, "date_uk": _issue_uk(source["dated"]), "curated": True, "from_list": True,
+            "source_label": f"{source['name']}, {_issue_uk(source['dated'])}", "times": times,
+            "time_urls": {slot: [source["url"]] * len(lines) for slot, lines in times.items()},
+            "time_sources": {slot: list(lines) for slot, lines in times.items()},
+            "items": items, "item_urls": [source["url"]] * len(items)})
+        added += not here
+    return added
+
+
 def build_christmas(site: Path, status: dict, today: date) -> int:
     if not season_is_on(today):
         return 0
@@ -2741,6 +2819,7 @@ def build_christmas(site: Path, status: dict, today: date) -> int:
         return 0
     year = christmas_year(today)
     beside = add_neighbours(site, status.get("parishes") or {}, data, year)
+    listed = add_lists(site, status.get("parishes") or {}, data, year)
     order = sorted(by_diocese)
     timed = 0
     for entry in (e for entries in by_diocese.values() for e in entries if e.get("publisher_schedule")):
@@ -2763,7 +2842,7 @@ def build_christmas(site: Path, status: dict, today: date) -> int:
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(_mass_page(title, desc, f"{BASE}/christmas/{slug_for[d]}/", body), encoding="utf-8")
         if with_times:
-            _write_christmas_broadcast(site, d, slug_for[d], year, [e for e in entries if not e.get("printed_in")])
+            _write_christmas_broadcast(site, d, slug_for[d], year, [e for e in entries if not e.get("printed_in") and not e.get("from_list")])
     title = f"Christmas Mass times {year} – Irish parishes | Parish Press"
     desc = f"Find Christmas Eve and Christmas Day Mass times {year} for {timed} parishes across Ireland, from the parish newsletters."
     body = mass_times_page.ireland_page(
@@ -2774,7 +2853,7 @@ def build_christmas(site: Path, status: dict, today: date) -> int:
     total = sum(counts.values())
     _add_home_banner(site, year, total)
     _add_diocese_banners(site, year, {slug_for[d]: (d, counts[d]) for d in order})
-    print(f"Christmas pages: {total} parishes in {len(order)} dioceses; Mass times: {timed} parishes, {beside} of them from a neighbour's newsletter.")
+    print(f"Christmas pages: {total} parishes in {len(order)} dioceses; Mass times: {timed} parishes, {beside} of them from a neighbour's newsletter, {listed} from a diocese's list or the parish's website.")
     return total
 
 
