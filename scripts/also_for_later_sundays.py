@@ -48,7 +48,15 @@ def readings(sunday: date, folder: Path = READINGS) -> dict[str, tuple[str, dict
     return out
 
 
-def proven(sunday: date, status: dict, read: dict[str, tuple[str, dict]], pages: Path = PAGES) -> tuple[dict[str, dict], dict[str, str]]:
+def on_its_front(key: str, status: dict, path: Path) -> str:
+    """The date on the front of the paper that is up: this week's, or an earlier one when it was already kept for this week."""
+    week, sha = str(status.get("target_date") or ""), (status["parishes"].get(key) or {}).get("last_pdf_sha256")
+    earlier = (json.loads(path.read_text(encoding="utf-8")).get(week) or {}).get(key) if path.is_file() else None
+    return earlier["printed"] if earlier and earlier.get("sha256") == sha else week
+
+
+def proven(sunday: date, status: dict, read: dict[str, tuple[str, dict]], pages: Path = PAGES,
+           path: Path = Path("none")) -> tuple[dict[str, dict], dict[str, str]]:
     """(entries, {parish: why not}). The paper must still be the one that was read: of the same week, and with that day in its words."""
     week = str(status.get("target_date") or "")
     entries, left = {}, {}
@@ -65,14 +73,15 @@ def proven(sunday: date, status: dict, read: dict[str, tuple[str, dict]], pages:
         if words.strip() and not re.search(rf"(?<!\d){sunday.day}(?!\d)|holy family|naofa|next sunday", words, re.I):
             left[key] = f"the paper that is up does not name the {sunday.day}th ({said})"
             continue
-        entries[key] = {"sha256": have["last_pdf_sha256"], "printed": week, "why": f"Masses of Sunday {sunday:%d/%m/%Y}: {said}"}
+        entries[key] = {"sha256": have["last_pdf_sha256"], "printed": on_its_front(key, status, path),
+                        "why": f"Masses of Sunday {sunday:%d/%m/%Y}: {said}"}
     return entries, left
 
 
-def write(sunday: date, entries: dict[str, dict], path: Path) -> None:
-    """Only Sundays from now on are kept: an entry of a Sunday that has passed is of no more use."""
+def write(sunday: date, entries: dict[str, dict], path: Path, week: str = "") -> None:
+    """The week in hand (*week*) and the Sundays after it are kept: an entry of a week that has passed is of no more use."""
     held = json.loads(path.read_text(encoding="utf-8")) if path.is_file() else {}
-    held = {day: rows for day, rows in held.items() if re.fullmatch(r"\d{4}-\d\d-\d\d", day) and day >= sunday.isoformat()}
+    held = {day: rows for day, rows in held.items() if re.fullmatch(r"\d{4}-\d\d-\d\d", day) and day >= (week or sunday.isoformat())}
     held[sunday.isoformat()] = dict(sorted(entries.items()))
     path.write_text(json.dumps({"about": ABOUT, **dict(sorted(held.items()))}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
@@ -91,7 +100,7 @@ def main(argv: list[str] | None = None, status_path: Path = PARISH_STATUS_PATH, 
     entries = {key: row for key, row in held.items() if row.get("by") == "a person"
                and (status["parishes"].get(key) or {}).get("last_pdf_sha256") == row.get("sha256")}
     if not said.read:
-        made, left = proven(said.sunday, status, readings(said.sunday, readings_dir), pages)
+        made, left = proven(said.sunday, status, readings(said.sunday, readings_dir), pages, path)
         entries = {**made, **entries}
         for key, why in left.items():
             if key not in entries:
@@ -102,8 +111,8 @@ def main(argv: list[str] | None = None, status_path: Path = PARISH_STATUS_PATH, 
             row = status["parishes"].get(key) or {}
             if row.get("outcome") != "ok" or row.get("last_pdf_week") != status.get("target_date") or not row.get("last_pdf_sha256"):
                 raise SystemExit(f"{key}: no paper of {status.get('target_date')} is up")
-            entries[key] = {"sha256": row["last_pdf_sha256"], "printed": status["target_date"], "why": words, "by": "a person"}
-    write(said.sunday, entries, path)
+            entries[key] = {"sha256": row["last_pdf_sha256"], "printed": on_its_front(key, status, path), "why": words, "by": "a person"}
+    write(said.sunday, entries, path, str(status.get("target_date") or ""))
     print(f"{len(entries)} papers of {status.get('target_date')} are for {said.sunday} too")
     return 0
 

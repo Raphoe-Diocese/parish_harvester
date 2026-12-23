@@ -175,6 +175,14 @@ def test_the_list_is_made_from_what_was_read_in_each_paper(tmp_path, capsys):
     assert list(made()) == ["a"]
     with pytest.raises(SystemExit):
         run(WEEK, "--read", "d", "x")                                           # no paper of this week
+    # a week later the same paper is up for 27/12: for 03/01 its front is still dated 20/12, and the list in use stays
+    status["target_date"] = status["parishes"]["a"]["last_pdf_week"] = WEEK
+    path.write_text(json.dumps(status))
+    run("2027-01-03", "--read", "a", "Sat 2nd to Sun 3rd January")
+    held = json.loads((tmp_path / "also_for_later_sundays.json").read_text())
+    assert held["2027-01-03"]["a"]["printed"] == LAST and list(held[WEEK]) == ["a"]
+    status["target_date"], status["parishes"]["a"]["last_pdf_week"] = LAST, LAST
+    path.write_text(json.dumps(status))
     with pytest.raises(SystemExit):
         run("2026-12-26")
 
