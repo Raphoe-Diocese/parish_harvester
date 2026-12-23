@@ -1,4 +1,4 @@
-name: Trial look (test copy, publishes nothing)
+name: Practice (test copy, publishes nothing)
 on:
   push:
     branches: [claude/trial-harvest]
@@ -10,7 +10,7 @@ concurrency:
 jobs:
   look:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 130
     strategy:
       fail-fast: false
       matrix:
@@ -33,9 +33,15 @@ jobs:
           cache-dependency-path: requirements.txt
       - run: |
           pip install -q -r requirements.txt
-          for a in 1 2 3; do python -m playwright install --with-deps chromium && break; sleep 20; done
-          sudo apt-get update -qq -y && sudo apt-get install -qq -y --no-install-recommends libreoffice-writer ghostscript tesseract-ocr tesseract-ocr-eng >/dev/null
-      - run: timeout 3000 python _trial/trial/break_look.py ${{ matrix.diocese }} 2026-12-27
+          for a in 1 2 3; do sudo timeout -k 10 420 "$(command -v python)" -m playwright install-deps chromium && timeout -k 10 300 python -m playwright install chromium && break; sleep 20; done
+          for a in 1 2 3; do sudo timeout -k 10 180 apt-get update -qq -y && sudo timeout -k 10 420 apt-get install -qq -y --no-install-recommends libreoffice-writer ghostscript tesseract-ocr tesseract-ocr-eng >/dev/null && break; sudo timeout -k 10 120 dpkg --configure -a || true; sleep 15; done
+          command -v soffice
+          command -v tesseract
+      - name: What the harvest remembered before last Sunday
+        run: |
+          git fetch -q --depth=1 origin 599095e5c01d1918c2ca72f3a747ba2ab1a22501
+          git show FETCH_HEAD:parishes/parish_status.json > /tmp/before.json
+      - run: timeout 6600 python _trial/trial/practice.py ${{ matrix.diocese }} 2026-12-20 /tmp/before.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
