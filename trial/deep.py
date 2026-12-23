@@ -7,9 +7,9 @@ JOB = json.loads(Path("trial/deep.json").read_text()); OUT = Path("trial-out"); 
 
 async def run():
     async with async_playwright() as p:
-        b = await p.chromium.launch(); log = {}
+        b = await p.chromium.launch(args=['--disable-http2']); log = {}
         ctx = await b.new_context(accept_downloads=False, viewport={"width": 1200, "height": 1500}, user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36")
-        sem = asyncio.Semaphore(6)
+        sem = asyncio.Semaphore(2)
 
         async def keep(name, url):
             async with sem:
