@@ -4,7 +4,7 @@
   "use strict";
   var box = document.getElementById("px-find"), found = document.getElementById("px-found");
   var said = document.getElementById("px-said"), rest = document.getElementById("px-rest");
-  var late = location.pathname.indexOf("/new-year/") === 0;  // the days after Christmas have pages of their own
+  var late = (location.pathname || "").indexOf("/new-year/") === 0;  // the days after Christmas have pages of their own
   // A link to one diocese (/christmas/#raphoe) opens that part of the list.
   function openPart() {
     var part = null;

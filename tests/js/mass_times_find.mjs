@@ -6,7 +6,7 @@ import vm from "node:vm";
 
 const code = readFileSync(new URL("../../docs/assets/mass-times.js", import.meta.url), "utf8");
 
-function setup({cards, dioceses = false, list = null, hash = ""} = {}) {
+function setup({cards, dioceses = false, list = null, hash = "", pathname} = {}) {
   const make = (attrs = {}) => ({
     attrs, children: [], hidden: false, on: {}, own: "",
     getAttribute(n) { return attrs[n] ?? null; },
@@ -20,6 +20,7 @@ function setup({cards, dioceses = false, list = null, hash = ""} = {}) {
   const px = cards.map(c => {
     const el = make({"data-n": c.n, "data-k": c.k, "data-z": c.z});
     el.cloneNode = () => el;
+    el.hidden = !!c.over;
     el.querySelectorAll = () => [{getAttribute: () => c.href}];
     return el;
   });
@@ -32,7 +33,7 @@ function setup({cards, dioceses = false, list = null, hash = ""} = {}) {
   };
   const jobs = [];
   const fetch = () => list ? Promise.resolve({json: () => Promise.resolve(list)}) : Promise.reject(new Error("no signal"));
-  const location = {hash}, window = {addEventListener() {}};
+  const location = {hash, pathname}, window = {addEventListener() {}};
   vm.runInContext(code, vm.createContext({document, window, location, fetch, setTimeout: fn => jobs.push(fn), clearTimeout() {}, Object, String}));
   async function type(text) { box.value = text; box.on.input(); jobs.pop()(); await new Promise(r => setImmediate(r)); await new Promise(r => setImmediate(r)); }
   return {type, found, said, rest, part};
@@ -59,6 +60,14 @@ await page.type("rathowen");
 assert.match(page.said.textContent, /^No Christmas times found yet\. Open the parish page: Rathowen$/);
 await page.type("");
 assert.equal(page.rest.hidden, false);
+
+page = setup({cards: [{...cards[0], over: true}, cards[1]], list: [["Rathowen", "", "/parishes/ardagh/rathowen.html", ""]], pathname: "/new-year/cork-and-ross/"});
+await page.type("rathowen");                                   // the days after Christmas have pages of their own
+assert.match(page.said.textContent, /^No New Year times found yet\. Open the parish page: Rathowen$/);
+await page.type("nowhere");
+assert.equal(page.said.children.at(-1).href, "/new-year/");
+await page.type("kinsale");                                    // its last day is over: nothing to show
+assert.equal(page.found.children.length, 0);
 
 assert.equal(setup({cards, hash: "#raphoe"}).part.open, true);  // a link to one diocese opens that part
 assert.equal(setup({cards, hash: "#%E0"}).part.open, false);    // a broken link does no harm

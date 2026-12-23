@@ -666,7 +666,7 @@ def new_year_ireland_page(dioceses: list[tuple[str, str, list[dict]]], *, today:
         cards = "".join(card(g, today=today, year=year, diocese=name, later=True) for g in [*main, *rest])
         if cards:
             every.append(f'<details id="{slug}"><summary>{html.escape(name)}</summary><div class="board">{cards}</div></details>')
-    return (f'<h1>New Year and Epiphany Masses</h1><p class="lead">New Year\'s Eve, New Year\'s Day and Epiphany Masses from {total} parishes across Ireland so far. '
+    return (f'<h1>New Year and Epiphany Masses</h1><p class="lead">New Year\'s Eve, New Year\'s Day and Epiphany Masses from {total} parish{"" if total == 1 else "es"} across Ireland so far. '
             f'More are added as the parish newsletters come out.</p>{CARE_FIRST}'
             f'{_find("Your parish, church or town")}<div id="px-rest"><h2>Or choose a diocese</h2><ul class="dios">{"".join(links)}</ul>'
             f'<div class="top" style="margin-top:22px"><span id="pp-share-here"></span></div><p class="care">{CARE_MORE}</p>'
