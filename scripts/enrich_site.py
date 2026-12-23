@@ -1570,7 +1570,7 @@ def _christmas_source_label(url: str, *, check: bool = False) -> str:
 def _from_line(entry: dict) -> str:
     """'From the <Parish> newsletter dated DD/MM/YYYY' linked to that newsletter's text version."""
     note = (f' · <a class="newer" href="{html.escape(entry.get("href") or "")}">{NEWER_NEWSLETTER_NOTE}</a>'
-            if entry.get("newer_note") else "")
+            if entry.get("newer_note") and entry.get("newer_here", True) else "")
     if shared := entry.get("shared_mass_proof"):
         note += " · Also printed in " + ", ".join(
             f'<a href="{html.escape(url)}">{html.escape(label)}</a>' for label, url in shared
@@ -1693,7 +1693,7 @@ def _christmas_plain(heading: str, entries: list[dict]) -> str:
             out.append(f"From the {(e.get('printed_in') or [e['name']])[0]} newsletter dated {e['date_uk']}")
         for label, url in e.get("shared_mass_proof", []):
             out.append(f"Also printed in {label}: {_broadcast_source_url(url)}")
-        if e.get("newer_note"):
+        if e.get("newer_note") and e.get("newer_here", True):
             out.append(f"{NEWER_NEWSLETTER_NOTE}: {BASE}{e['href']}")
         out.append("")
     return "\n".join(out).strip() + "\n"
@@ -2141,10 +2141,11 @@ def _add_kept_times(site: Path, parishes: dict, curated: dict, by_diocese: dict,
             published = newsletter_date(row)
             newer = automatic or bool(published and published > issue and row.get("outcome") == "ok"
                                       and not newsletter_problem(row, today))
+            here = row.get("outcome") == "ok" and not (published and published <= issue)
             by_diocese.setdefault(diocese, []).append({
                 "key": key, "name": name, "folder": folder, "href": f"/parishes/{folder}/{key}.html",
                 "ocr_href": f"/parishes/{folder}/{key}.html", "date_uk": _curated_display_issue(kept),
-                "curated": True, "kept": True, **({"newer_note": True} if newer else {}), **parts})
+                "curated": True, "kept": True, **({"newer_note": True, "newer_here": here} if newer else {}), **parts})
 
 
 def _past_or_superseded_confession(text, reviewed, today):

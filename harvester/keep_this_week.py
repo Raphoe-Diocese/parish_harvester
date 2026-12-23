@@ -213,11 +213,12 @@ def _first_heading_dates(pages: list[str], target: date) -> list[date]:
     Further down, a line dated only after the week is a Mass timetable entry
     ("Saturday 26th December"), not the masthead. Older dates count anywhere.
     """
+    from harvester.bulletin_freshness import whole_week_is_its_sunday
     from harvester.utils import join_split_years
 
     for number, page in enumerate(pages):
         previous, position = "", 0
-        for raw in page.splitlines():
+        for raw in whole_week_is_its_sunday(page, target).splitlines():
             line = join_split_years(" ".join(raw.split()))
             if not line:
                 continue

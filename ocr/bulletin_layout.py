@@ -468,14 +468,14 @@ def _line_is_issue_stamp(line: str) -> bool:
         return True
     if _MOSTLY_DATE_LINE_RE.match(line):
         return True
-    if _LEADING_SUNDAY_DATE_RE.search(line) or _is_named_date_line(line):
+    if _LEADING_SUNDAY_DATE_RE.search(line):
         return True
     return False
 
 
 def _is_named_date_line(line: str) -> bool:
     """A date with the Sunday's name after it, or a whole weekend as a line. A notice further down can look the same
-    ("13th December 2026, 3rd Sunday of Advent" over last week's collections), so see _winning_issue_line."""
+    ("13th December 2026, 3rd Sunday of Advent" over last week's collections), so see _is_a_notices_date."""
     line = _tidy_issue_source(line)
     named = _DATE_AND_NAME_RE.match(line)
     return bool(_WEEKEND_DATE_LINE_RE.match(line) or (named and _MOSTLY_DATE_LINE_RE.match(named["date"])))
@@ -619,7 +619,7 @@ def _winning_issue_line(text: str, not_after: str = "") -> tuple[str, str] | Non
             ceiling = None
     lines = [_SPACE_RE.sub(" ", line).strip() for line in (text or "").splitlines()]
     for idx, line in enumerate(lines):
-        if not line or not _line_is_issue_stamp(line):
+        if not line or not (_line_is_issue_stamp(line) or _is_named_date_line(line)):
             continue
         # "... who died on" / "13 December 2026": the day a person died, broken over two lines (Adamstown 20/12/2026).
         if _MOSTLY_DATE_LINE_RE.match(line) and idx and _ENDS_ON_A_DEATH_RE.search(lines[idx - 1]):
@@ -627,16 +627,30 @@ def _winning_issue_line(text: str, not_after: str = "") -> tuple[str, str] | Non
         parsed = _date_on_issue_line(line, ceiling)
         if parsed is None:
             continue
-        # Such a line dates a paper from its top only: "8th December 2026 - Feast of the Immaculate Conception" is a notice.
-        if _is_named_date_line(line) and not _MOSTLY_DATE_LINE_RE.match(_tidy_issue_source(line)) and (
-            parsed.weekday() < 5 or (parsed != ceiling and sum(map(bool, lines[:idx])) >= _TOP_LINES)
-        ):
+        if not _line_is_issue_stamp(line) and _is_a_notices_date(lines, idx, parsed, ceiling):
             continue
         later = _joined_second_sunday(lines, idx, parsed, ceiling)
         if later is not None:
             return later[0], later[1].isoformat()
         return line, parsed.isoformat()
     return None
+
+
+_MONEY_RE = re.compile(r"(?i)\b(?:collections?|offertory|offerings?|envelopes?|lotto|total)\b|[€£]\s?\d")
+
+
+def _is_a_notices_date(lines: list[str], idx: int, parsed: date, ceiling: date | None) -> bool:
+    """A date with a Sunday's or a feast's name after it dates a paper from its top only.
+
+    "16th December 2026 (Christmas concert)" is a notice, and so is last Sunday's name over its collections or
+    anywhere below the top of the paper.
+    """
+    if parsed.weekday() < 5:
+        return True
+    if parsed == ceiling:
+        return False
+    after = [line for line in lines[idx + 1:] if line][:2]
+    return sum(map(bool, lines[:idx])) >= _TOP_LINES or bool(_MONEY_RE.search(" ".join([lines[idx], *after])))
 
 
 _ISSUE_JOINER_ONLY_RE = re.compile(r"^\s*(?:&|and|to|–|-)\s*$", re.I)

@@ -12,8 +12,9 @@ from harvester import bulletin_freshness as freshness, keep_this_week, replay
 from harvester.bulletin_freshness import whole_week_is_its_sunday
 from harvester.fetcher import FetchResult
 from harvester.keep_this_week import keep_this_weeks_good, proven_current, read_papers
+from harvester.report import keep_this_weeks_downloads
 from ocr import bulletin_layout as layout
-from ocr.text_extract import prefer_pymupdf_page_lines
+from ocr.text_extract import page_text_is_garbage, prefer_pymupdf_page_lines
 from scripts import put_in_parish_paper as tool
 
 T = date(2026, 12, 20)
@@ -56,13 +57,23 @@ def test_last_weeks_paper_is_still_hidden():
 
 
 @pytest.mark.parametrize("line", [
-    "8th December 2026 - Feast of the Immaculate Conception", "Sat 12th & Sun 13th December 2026 collections: €1,234",
+    "16th December 2026 (Christmas concert)", "Sat 12th & Sun 13th December 2026 collections: €1,234",
     "13th December 2026, 3rd Sunday of Advent"])
 def test_a_notice_further_down_does_not_hide_this_weeks_paper(line):
     """Found in review, 23/12/2026: a paper with no date at its top was hidden for a line in its notices."""
     paper = "Parish of Somewhere\n" + "Notice of the week\n" * 14 + line + "\nThank you"
     assert not layout.body_should_be_hidden(paper, SUNDAY)
     assert layout.body_should_be_hidden("Parish of Somewhere\n13th December 2026, 3rd Sunday of Advent\nMass times", SUNDAY)
+    assert not layout.body_should_be_hidden("Parish of Somewhere\n9th December 2026 (Christmas concert)\nMass times", SUNDAY)
+    collections = "Parish of Somewhere\n13th December 2026, 3rd Sunday of Advent\nCollections: 1,234 euro. Thank you"
+    assert not layout.body_should_be_hidden(collections, SUNDAY)
+
+
+def test_last_weeks_sunday_still_hides_a_paper_wherever_it_stands():
+    """Found in the second review, 23/12/2026: the rule above also let last week's own heading through."""
+    paper = "Parish of Somewhere\n" + "Notice of the week\n" * 14 + "{} December 2026 – {} Sunday of Advent\nMass times"
+    assert layout.body_should_be_hidden(paper.format("Sunday 13th", "Third"), SUNDAY)
+    assert not layout.body_should_be_hidden(paper.format("Sunday 20th", "Fourth"), SUNDAY)
 
 
 def test_the_diocese_page_shows_a_paper_a_person_read():
@@ -72,20 +83,42 @@ def test_the_diocese_page_shows_a_paper_a_person_read():
     assert "Raffle results" not in built(seen_names={"Other"})
 
 
+def test_the_page_builder_knows_which_papers_a_person_read(tmp_path, monkeypatch):
+    from ocr import generate_bulletin_pages as pages
+
+    (tmp_path / "mega_pdf").mkdir()
+    (tmp_path / "mega_pdf/dublin_mega_bulletin.pages.json").write_text(json.dumps({"parishes": {"greenhills": {"display_name": "Greenhills"}}}))
+    monkeypatch.setattr(pages, "DOCS_DIR", tmp_path)
+    monkeypatch.setattr(pages, "_load_parish_entries", lambda *a: [("greenhills", "Greenhills")])
+    page = '<p class="page-label">Page 1</p><h2 class="b-title">Greenhills</h2><p>20 November 2026</p><p>Raffle results</p>'
+    built = lambda: pages.prepare_ocr_fragment("dublin", page, [("Greenhills", "https://g.ie/")], SUNDAY, parish_page_spans={})
+    monkeypatch.setattr(keep_this_week, "read_papers", lambda week: {})
+    assert "Raffle results" not in built()
+    monkeypatch.setattr(keep_this_week, "read_papers", lambda week: {"greenhills": {"why": "a slip"}} if week == SUNDAY else {})
+    assert "Raffle results" in built()
+
+
 @pytest.mark.parametrize("printed, read", [
     ("Parish Newsletter 13th – 19th December  2026", "Parish Newsletter 13th December 2026"),
     ("Sunday 13th to Saturday 19th December 2026", "Sunday 13th December 2026"),
-    ("27th December – 2nd January 2027", "27th December 2026"),
+    ("20 – 26\nDecember 2026", "20 December 2026"),
+    ("29th November – 5th December 2026", "29th November – 5th December 2026"),  # a notice: neither this week nor last
     ("Saturday 19th – Sunday 27th December 2026", "Saturday 19th – Sunday 27th December 2026"),
     ("14th to 20th December 2026", "14th to 20th December 2026"), ("19th & 20th December 2026", "19th & 20th December 2026"),
 ])
 def test_a_week_from_sunday_to_saturday_is_the_paper_of_its_sunday(printed, read):
-    assert whole_week_is_its_sunday(printed) == read
+    assert whole_week_is_its_sunday(printed, T) == read
 
 
 def test_last_weeks_fairview_is_not_this_weeks(tmp_path):
-    paper = _pdf(tmp_path / "f.pdf", "Fairview\nParish Newsletter 13th - 19th December 2026\nMass times")
+    words = "Fairview\nParish Newsletter 13th - 19th December 2026\nMass times"
+    paper = _pdf(tmp_path / "f.pdf", words)
+    assert freshness.issue_date_from_pages([words], T) == (None, "front_outside") and freshness.front_page_issue_date(words, T) is None
+    assert keep_this_week._first_heading_dates([words], T) == [date(2026, 12, 13)]
+    assert freshness.pdf_body_heading_verdict(paper, T).extracted_date == date(2026, 12, 13)
     assert proven_current(paper, "https://fairviewparish.ie/Sunday-13th-December-2026-Parish-Newsletter.pdf", T)[0] is False
+    assert proven_current(paper, "https://fairviewparish.ie/newsletter.pdf", T)[0] is False
+    assert proven_current(_pdf(tmp_path / "t.pdf", "Trim\nParish Newsletter 20th - 26th December 2026\nMass times"), "https://t.ie/n.pdf", T)[0]
 
 
 def test_scanner_rubbish_is_no_words_but_spaced_letters_are():
@@ -93,8 +126,9 @@ def test_scanner_rubbish_is_no_words_but_spaced_letters_are():
                 "c0 () .9 Cc E o Ot !, o.) (] o aI L {a ,q ; o = .C s ,6 o E a\": CJ irl l\\, E u -o -o '- ; E E(! o Or IJ").split()]
     # (Clonduff's own first letters, 20/12/2026: a page scanned lying on its side)
     assert prefer_pymupdf_page_lines(rubbish, rubbish) == [[]]
-    for words in (["B R I A N , H E L E N", "M A S S"],
-                  ["Sat 26 7.30p.m. (A) (A) | (A) Also – Pat Martin, Woodview Drive (A)", "{A} Also – Paddy & Ellen Connors, The Hill (A)"]):
+    names = ["Sat 26 th Dec – Sam Sample, Long Road", "Sun 27 th Dec – People of the Parish", "Sat 2 nd Jan – Una Sample, Long Road"]
+    for words in (["B R I A N , H E L E N", "M A S S , A T , T E N", "J O H N , M A R Y"], names):
+        assert page_text_is_garbage(words)  # so the rule below is what keeps them
         assert prefer_pymupdf_page_lines([words], [words]) == [words]
 
 
@@ -166,6 +200,24 @@ def test_a_wrong_paper_that_was_taken_down_does_not_come_back(tmp_path, monkeypa
         results = [FetchResult(key="greenhills", display_name="G", status="ok", url="https://g.ie/n.pdf", file_path=file)]
         keep_this_weeks_good(results, T, tmp_path / "raw", status, tmp_path / "docs")
         assert results[0].status == kept
+
+
+def test_one_diocese_run_again_does_not_bring_it_back_either(tmp_path, monkeypatch):
+    """Found in the second review, 23/12/2026: this path has its own way of keeping this week's papers (Greystones, Kilquade)."""
+    from scripts import withhold_misfiled_kerry as down
+
+    current = tmp_path / "Bulletins/current"
+    raw = _pdf(current / "greenhills.pdf", "Greenhills\nSunday 20th December 2026")
+    published = _pdf(tmp_path / "docs/parishes/dublin/greenhills.pdf", "Greenhills\nSunday 20th December 2026\nParish Press")
+    report = tmp_path / "Bulletins/report.json"
+    report.write_text(json.dumps({"target_date": SUNDAY, "downloaded": [
+        {"parish": "greenhills", "last_pdf_week": SUNDAY, "url": "https://g.ie/n.pdf",
+         "last_pdf_sha256": hashlib.sha256(raw.read_bytes()).hexdigest()}]}))
+    failed = lambda: [FetchResult(key="greenhills", display_name="G", status="error", error="timeout")]
+    assert keep_this_weeks_downloads(failed(), report, T, current) == ["greenhills"]
+    digest = hashlib.sha256(published.read_bytes()).hexdigest()
+    monkeypatch.setattr(down, "REVIEWED", (down.Incident("dublin", {"greenhills": "Greenhills"}, digest, lambda _: False, {}, kind="reviewed"),))
+    assert keep_this_weeks_downloads(failed(), report, T, current) == []
 
 
 def test_the_note_is_for_one_paper_and_one_week(tmp_path):
@@ -263,6 +315,14 @@ def test_a_lighter_copy_must_look_the_same(tmp_path):
     with pymupdf.open(light) as doc:
         assert "Mass 11am" in doc[0].get_text()
     assert not pdf_compress._looks_the_same(heavy, _pdf(tmp_path / "other.pdf", "Mass 11am"))
+    for name, colour in (("blue", (0, 0, 0.7)), ("black", (0, 0, 0))):  # Balally's blue headings had turned black
+        with pymupdf.open() as doc:
+            page = doc.new_page()
+            page.draw_rect(pymupdf.Rect(60, 60, 460, 140), color=colour, fill=colour)
+            page.insert_text((60, 400), "Mass 11am")
+            doc.save(tmp_path / f"{name}.pdf")
+    assert pdf_compress._looks_the_same(tmp_path / "blue.pdf", tmp_path / "blue.pdf")
+    assert not pdf_compress._looks_the_same(tmp_path / "blue.pdf", tmp_path / "black.pdf")
 
 
 # --- wrong papers

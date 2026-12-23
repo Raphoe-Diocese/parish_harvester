@@ -1102,13 +1102,40 @@ def _pick_in_week(found: list[date], target: date) -> date | None:
     return max(in_week)
 
 
+_WHOLE_WEEK_RE = re.compile(
+    r"(?<![\d./])(?P<d1>\d{1,2})(?P<s1>\s?(?:st|nd|rd|th))?(?:\s+(?P<m1>[a-z]{3,9}))?\s*(?:–|—|-|\bto\b|\buntil\b)\s*"
+    r"(?:sat(?:urday)?\.?,?\s+)?(?P<d2>\d{1,2})\s?(?:st|nd|rd|th)?\s+(?:of\s+)?(?P<m2>[a-z]{3,9})\.?,?\s*(?P<y>20\d\d)", re.I
+)
+
+
+def whole_week_is_its_sunday(text: str, target: date) -> str:
+    """"Parish Newsletter 13th – 19th December 2026" is the paper of Sunday the 13th, not of the weekend it ends on.
+
+    Fairview's went up as the newsletter of 20/12/2026 because the 19th is that weekend's Saturday. Only this week and
+    last week, printed from their Sunday to the Saturday after it, are shortened to their first day.
+    """
+    def first_day(m: re.Match) -> str:
+        end_month = _MONTH_NUMBER_BY_ABBR.get(m["m2"][:3].lower())
+        start_month = _MONTH_NUMBER_BY_ABBR.get((m["m1"] or m["m2"])[:3].lower())
+        if not start_month or not end_month:
+            return m[0]
+        year = int(m["y"])
+        start = _safe_date(year - 1 if start_month > end_month else year, start_month, int(m["d1"]))
+        end = _safe_date(year, end_month, int(m["d2"]))
+        if start not in (target, target - timedelta(days=7)) or end != start + timedelta(days=6):
+            return m[0]
+        return f"{m['d1']}{(m['s1'] or '').strip()} {m['m1'] or m['m2']} {start.year}"
+
+    return _WHOLE_WEEK_RE.sub(first_day, text)
+
+
 def front_page_issue_date(text: str, target: date) -> date | None:
     """This week's date on the front page. The word newsletter is not required.
 
     "Sunday 8th November 2026" counts. "died on 9th July 2023" does not.
     A photo of a page has no text, so this returns nothing.
     """
-    return _pick_in_week(_front_page_issue_dates(text), target)
+    return _pick_in_week(_front_page_issue_dates(whole_week_is_its_sunday(text, target)), target)
 
 
 def _later_page_issue_dates(text: str) -> list[date]:
@@ -1415,6 +1442,7 @@ def issue_date_from_pages(
     week beginning 25 October). Last Sunday's own paper (1 November when
     harvest Sunday is 8 November) still stays out.
     """
+    pages = [whole_week_is_its_sunday(page, target) for page in pages]
     front = pages[0] if pages else ""
     finglas_issue = greater_finglas_issue_date(front)
     if finglas_issue is not None:
@@ -1519,7 +1547,7 @@ def _ocr_first_page_text(path: Path) -> str:
         lines = ocr_pdf_page_lines(path, 0)
     except Exception:
         return ""
-    return whole_week_is_its_sunday("\n".join(lines or []))
+    return "\n".join(lines or [])
 
 
 def church_calendar_refusal(path: Path, target: date) -> str:
@@ -1609,52 +1637,24 @@ def heading_date_in_pdf_bytes(
     except Exception:
         return None
     if target is None:
-        return _date_from_pdf_text(whole_week_is_its_sunday("\n".join(_pdf_page_texts(reader, max_pages, data))), None)
+        return _date_from_pdf_text("\n".join(_pdf_page_texts(reader, max_pages, data)), None)
     found, _way = issue_date_from_pages(
-        [whole_week_is_its_sunday(page) for page in _pdf_page_texts(reader, None, data)],
+        _pdf_page_texts(reader, None, data),
         target,
         url=url,
     )
     return found
 
 
-_WHOLE_WEEK_RE = re.compile(
-    r"(?<![\d./])(?P<d1>\d{1,2})(?P<s1>\s?(?:st|nd|rd|th))?(?:\s+(?P<m1>[a-z]{3,9}))?\s*(?:–|—|-|\bto\b|\buntil\b)\s*"
-    r"(?:sat(?:urday)?\.?,?\s+)?(?P<d2>\d{1,2})\s?(?:st|nd|rd|th)?\s+(?:of\s+)?(?P<m2>[a-z]{3,9})\.?,?\s*(?P<y>20\d\d)", re.I
-)
-
-
-def whole_week_is_its_sunday(text: str) -> str:
-    """"Parish Newsletter 13th – 19th December 2026" is the paper of Sunday the 13th, not of the weekend it ends on.
-
-    Fairview's went up as the newsletter of 20/12/2026 because the 19th is that weekend's Saturday. Only a week that
-    begins on a Sunday and ends on the Saturday after it is shortened to its first day.
-    """
-    def first_day(m: re.Match) -> str:
-        end_month = _MONTH_NUMBER_BY_ABBR.get(m["m2"][:3].lower())
-        start_month = _MONTH_NUMBER_BY_ABBR.get((m["m1"] or m["m2"])[:3].lower())
-        if not start_month or not end_month:
-            return m[0]
-        year = int(m["y"])
-        start = _safe_date(year - 1 if start_month > end_month else year, start_month, int(m["d1"]))
-        end = _safe_date(year, end_month, int(m["d2"]))
-        if start is None or end is None or start.weekday() != 6 or (end - start).days != 6:
-            return m[0]
-        return f"{m['d1']}{(m['s1'] or '').strip()} {m['m1'] or m['m2']} {start.year}"
-
-    return _WHOLE_WEEK_RE.sub(first_day, text)
-
-
-def read_pdf_page_texts(path: Path, max_pages: int | None = None, *, as_printed: bool = False) -> list[str]:
-    """Embedded text of each page, in order, for dating it. Empty when the PDF cannot be read."""
+def read_pdf_page_texts(path: Path, max_pages: int | None = None) -> list[str]:
+    """Embedded text of each page, in order. Empty when the PDF cannot be read."""
     try:
         from pypdf import PdfReader
 
         reader = PdfReader(str(path))
     except Exception:
         return []
-    pages = _pdf_page_texts(reader, max_pages, path)
-    return pages if as_printed else [whole_week_is_its_sunday(page) for page in pages]
+    return _pdf_page_texts(reader, max_pages, path)
 
 
 def heading_date_in_pdf(
@@ -1740,7 +1740,7 @@ def pdf_body_heading_verdict(
     path: Path, target: date, url: str | None = None
 ) -> FreshnessVerdict | None:
     """Newest heading date in the PDF, or an ancient-years stale verdict."""
-    text = read_pdf_text_head(path)
+    text = whole_week_is_its_sunday(read_pdf_text_head(path), target)
     if not text.strip():
         return None
     # Page by page: Murragh's later pages (20/12/2026) name other Sundays; the first two decide.
@@ -2005,7 +2005,7 @@ def pdf_sha256(path: Path) -> str | None:
 
 def pdf_text_sha256(path: Path) -> str | None:
     """Fingerprint substantive embedded text, ignoring whitespace and PDF metadata."""
-    text = " ".join(unicodedata.normalize("NFC", " ".join(read_pdf_page_texts(path, as_printed=True))).split())
+    text = " ".join(unicodedata.normalize("NFC", " ".join(read_pdf_page_texts(path))).split())
     if len(text) < 200 or len(text.split()) < 30:
         return None
     return hashlib.sha256(text.encode("utf-8")).hexdigest()

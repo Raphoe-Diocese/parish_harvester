@@ -118,6 +118,12 @@ def test_the_newest_newsletter_speaks_and_an_older_one_only_fills_the_gap():
     assert "A newer one is out" in out
 
 
+def test_no_newer_newsletter_is_promised_when_there_is_none_here():
+    """Fairview 23/12/2026: its newsletter of 20 December is not online, and the card said a newer one was out."""
+    out = diocese(entry("fairview", "Fairview", ["Mass, 6pm"], ["Mass, 9.30am"], date_uk="13/12/2026", newer_note=True, newer_here=False))
+    assert "A newer one is out" not in out and "We don't have a newer one, so please <a href=" in out
+
+
 def test_the_page_finds_a_parish_by_its_town_and_by_any_of_its_churches():
     out = page.ireland_page([("Raphoe", "raphoe", [entry("steunanscathedral", "St Eunans Cathedral", ["Mass, 6pm"], folder="raphoe")]),
                              ("Meath", "meath", [entry("navan", "Navan", ["St Oliver's: Mass, 7pm", "St Mary's: Mass, 6pm"])])], today=TODAY, year=2026)

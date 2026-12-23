@@ -406,7 +406,8 @@ def _source(e: dict) -> str:
     if e.get("shared_mass_proof"):
         line += ". Also printed in " + ", ".join(f'<a href="{html.escape(u)}">{html.escape(name)}</a>' for name, u in e["shared_mass_proof"])
     if e.get("newer_note") and e.get("href"):
-        line += f'. A newer one is out: <a href="{html.escape(e["href"])}">check it for changes</a>'
+        said, ask = ("A newer one is out:", "check it for changes") if e.get("newer_here", True) else ("We don't have a newer one, so please", "check with the parish")
+        line += f'. {said} <a href="{html.escape(e["href"])}">{ask}</a>'
     return line
 
 
