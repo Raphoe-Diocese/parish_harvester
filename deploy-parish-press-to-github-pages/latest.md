@@ -1,10 +1,10 @@
-# Deploy Parish Press to GitHub Pages — run 51317368565
+# Deploy Parish Press to GitHub Pages — run 51330686446
 
-- Title: Merge pull request #856 from Raphoe-Diocese/claude/no-dead-ends
-- Event: push · branch main · commit 3b6d3f88
-- Started: 2026-12-23T11:09:22Z · updated: 2026-12-23T11:15:36Z
+- Title: Merge pull request #857 from Raphoe-Diocese/claude/no-dead-ends-2
+- Event: push · branch main · commit 58ebf135
+- Started: 2026-12-23T12:20:09Z · updated: 2026-12-23T12:26:47Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/51317368565
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/51330686446
 
 ## Jobs
 
@@ -15,4 +15,4 @@
 
 - warning: 1
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/51317368565) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/51330686446) for details.
