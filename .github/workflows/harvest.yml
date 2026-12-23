@@ -108,39 +108,8 @@ jobs:
           path: ~/.cache/ms-playwright
           key: playwright-chromium-${{ runner.os }}-py312
 
-      - name: Install Playwright browsers
-        run: |
-          set -euo pipefail
-          # One failed download skipped all of Meath on 13/12/2026: try three times (Frank 13/12/2026).
-          for attempt in 1 2 3; do
-            if sudo timeout -k 10 420 "$(command -v python)" -m playwright install-deps chromium \
-              && timeout -k 10 300 python -m playwright install chromium; then exit 0; fi
-            echo "::warning::Playwright install failed (attempt $attempt of 3)"
-            sleep 30
-          done
-          exit 1
-
-      - name: Install LibreOffice (DOCX → PDF conversion)
-        run: |
-          set -euo pipefail
-          # Several parishes (Down & Connor + Derry) publish bulletins as .docx,
-          # never PDF (see harvester/fetcher.py:_download_docx_as_pdf). Without
-          # a real LibreOffice binary this silently falls back to a text-only
-          # python-docx+reportlab reconstruction that drops all images/layout
-          # and is often small enough to be discarded by the tiny-PDF guard
-          # (config.MIN_PDF_BYTES) — reporting a false "failed" for parishes
-          # whose bulletin was genuinely available.
-          # On 23/12/2026 this step hung for 45 minutes in a trial, and Cashel & Emly was never fetched: stop it and try again.
-          for attempt in 1 2 3; do
-            if sudo timeout -k 10 180 apt-get update -y \
-              && sudo timeout -k 10 420 apt-get install -y --no-install-recommends libreoffice-writer ghostscript tesseract-ocr tesseract-ocr-eng; then break; fi
-            echo "::warning::apt-get failed or hung (attempt $attempt of 3)"
-            sudo timeout -k 10 120 dpkg --configure -a || true
-            sleep 15
-          done
-          command -v soffice
-          command -v tesseract
-          gs --version
+      - name: Set up this computer (browser, LibreOffice for Word files, reader of scans)
+        run: bash scripts/set_up_runner.sh
 
       - name: Run tests
         if: github.event_name != 'workflow_dispatch' || github.event.inputs.run_tests == 'true'
@@ -655,31 +624,8 @@ jobs:
           path: ~/.cache/ms-playwright
           key: playwright-chromium-${{ runner.os }}-py312
 
-      - name: Install Playwright browsers
-        run: |
-          set -euo pipefail
-          # One failed download skipped all of Meath on 13/12/2026: try three times (Frank 13/12/2026).
-          for attempt in 1 2 3; do
-            if sudo timeout -k 10 420 "$(command -v python)" -m playwright install-deps chromium \
-              && timeout -k 10 300 python -m playwright install chromium; then exit 0; fi
-            echo "::warning::Playwright install failed (attempt $attempt of 3)"
-            sleep 30
-          done
-          exit 1
-
-      - name: Install LibreOffice (DOCX → PDF conversion)
-        run: |
-          set -euo pipefail
-          # On 23/12/2026 this step hung for 45 minutes in a trial, and Cashel & Emly was never fetched: stop it and try again.
-          for attempt in 1 2 3; do
-            if sudo timeout -k 10 180 apt-get update -y \
-              && sudo timeout -k 10 420 apt-get install -y --no-install-recommends libreoffice-writer ghostscript tesseract-ocr tesseract-ocr-eng; then break; fi
-            echo "::warning::apt-get failed or hung (attempt $attempt of 3)"
-            sudo timeout -k 10 120 dpkg --configure -a || true
-            sleep 15
-          done
-          command -v soffice
-          command -v tesseract
+      - name: Set up this computer (browser, LibreOffice for Word files, reader of scans)
+        run: bash scripts/set_up_runner.sh
 
       # Newsletters parishes uploaded themselves (GAMEPLAN G1): main.py uses
       # the newest one of the harvest week instead of the parish's recipe.
