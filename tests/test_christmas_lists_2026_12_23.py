@@ -8,6 +8,7 @@ import pytest
 
 from scripts import check_christmas_curated as check, enrich_site, mass_times_page as page
 from scripts.listing_completeness import card_rows, plain
+from tests.mass_page import seen_other_days
 from tests.test_mass_times_page_2026_12_22 import TODAY, entry
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -111,8 +112,10 @@ def test_the_days_after_christmas_come_from_the_list_only_where_no_newsletter_sp
     own = entry("croom", "Croom", ["Mass, 7pm"], folder="limerick", items=[("cservice", "Sat 26 Dec: Mass, 9am"), ("cconf", "Confessions, Thu 24 Dec: Confessions, 11am")])
     row = {"services": [mass(25, "10am", "10:00", "Croom"), mass(26, "11am", "11:00", "Croom"), mass(27, "12 noon", "12:00", "Croom")],
            "confessions": [mass(24, "3pm", "15:00", "Croom", "Confessions"), mass(23, "5pm", "17:00", "Croom", "Confessions")]}
-    _, entries, _ = built(tmp_path, {"croom": row}, own)
-    assert [text for _, text in entries[1]["items"]] == ["Sun 27 Dec: Croom: Mass, 12 noon", "Confessions, Wed 23 Dec: Croom: Confessions, 5pm"]
+    out = built(tmp_path, {"croom": {"from": "cam", **row}}, own)[2]  # the list is newer than the newsletter
+    # (the test helper writes "Mass" for any line that names its church: the heading says these are confessions)
+    assert seen_other_days(out) == ["Confessions, Wednesday 23 December: Croom: Mass, 5pm", "Confessions, Christmas Eve Thursday 24 December: Confessions, 11am",
+                                    "St Stephen's Day Saturday 26 December: Mass, 9am", "Holy Family Sunday Sunday 27 December: Croom: Mass, 12 noon"]
 
 
 @pytest.mark.parametrize("note, shown", [("Polish Mass", "in Polish"), ("Irish Mass", "in Irish"), ("Syro Malabar rite", "Syro-Malabar Mass"),

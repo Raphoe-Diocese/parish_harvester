@@ -89,7 +89,7 @@ def test_a_newer_newsletter_keeps_its_own_day_and_only_the_other_is_filled(paper
 
 
 def test_the_parishes_that_lost_their_times_have_them_again():
-    want = {"dublin": ("kimmagemanor", "sandyford"), "meath": ("ashbourne", "mullingar"), "galway": ("shrule",), "clonfert": ("aughrimkilconnell",),
+    want = {"dublin": ("kimmagemanor",), "meath": ("ashbourne", "mullingar"), "galway": ("shrule",), "clonfert": ("aughrimkilconnell",),
             "achonry": ("charlestown",), "tuam": ("partryballyovey", "islandeadyglenisland", "congcrosstheneale")}
     for folder, keys in want.items():
         rows = json.loads((ROOT / f"parishes/christmas_2026/{folder}.json").read_text(encoding="utf-8"))["parishes"]

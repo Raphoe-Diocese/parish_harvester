@@ -466,7 +466,8 @@ def card(group: list[dict], *, today: date, year: int, diocese: str = "") -> str
     dated: list[tuple] = []
     loose: list[tuple[str, str]] = []
     seen_days: set[tuple[date, bool]] = set()
-    for e in group:  # newest first: a day already given by a newer newsletter is not repeated from an older one
+    # Newest first: a day already given by a newer newsletter is not repeated from an older one, nor from a list.
+    for e in sorted(group, key=lambda e: bool(e.get("from_list"))):
         mine, rest = other_days(e, year)
         new = [(*x, near_test(e)) for x in mine if x[0] >= today and (x[0], x[1]) not in seen_days]
         seen_days |= {(x[0], x[1]) for x in new}

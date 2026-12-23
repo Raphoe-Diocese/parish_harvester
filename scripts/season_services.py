@@ -506,7 +506,7 @@ def keep(commit: str, key: str, issue: str, read_dir: Path, docs: Path = ROOT / 
 
 def receipt(docs: Path = ROOT / "docs", data_dir: Path = ROOT / "parishes" / f"christmas_{YEAR}",
             receipts: Path = ROOT / "tests" / "fixtures" / "christmas_review_receipts.json", *, today: date | None = None) -> int:
-    """Note the fingerprints of the entries read from the current newsletters, only when the strict check finds nothing wrong.
+    """Note the fingerprints of the entries read from the current newsletters and of the kept ones, only when the strict check finds nothing wrong.
 
     The next harvest replaces the newsletters. The tests then know these entries were checked against the right ones."""
     today = today or date.today()
@@ -522,7 +522,10 @@ def receipt(docs: Path = ROOT / "docs", data_dir: Path = ROOT / "parishes" / f"c
                 pinned = entry.get("source_pdf_sha256")
                 issue = es.newsletter_date(row) if row else None
                 current = pinned == row.get("last_pdf_sha256") if pinned else bool(issue) and issue.isoformat() == entry.get("newsletter_date")
-                if row.get("outcome") == "ok" and current and page.is_file():
+                if entry.get("keep_until_newer") is True:  # an earlier newsletter: checked against its own dated copy
+                    rows[key] = entry
+                    evidence[f"{path.stem}/{key}"] = [entry["evidence"]["source_text_sha256"], entry["evidence"]["source_pdf_sha256"]]
+                elif row.get("outcome") == "ok" and current and page.is_file():
                     rows[key] = entry
                     evidence[f"{path.stem}/{key}"] = [hashlib.sha256(page.read_bytes()).hexdigest(), row.get("last_pdf_sha256")]
             part = Path(tmp) / path.name

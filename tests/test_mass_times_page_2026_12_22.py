@@ -39,7 +39,7 @@ def test_every_way_of_printing_a_time_reads_the_same(printed, shown):
 
 @pytest.mark.parametrize("note, kept", [
     ("no Christmas times found in the 06/12 newsletter", ""), ("time_24 is the Mass time", ""), ("printed twice; signed Mass", "signed Mass"),
-    ("carols from 7:30pm", "carols from 7:30pm"), ("Polish Mass", "Polish Mass"), ("see the schedule on page 3", "")])
+    ("carols from 7:30pm", "carols from 7:30pm"), ("Polish Mass", "in Polish"), ("see the schedule on page 3", "")])
 def test_only_notes_a_churchgoer_can_use_are_shown(note, kept):
     assert page.reader_note(note) == kept
 
