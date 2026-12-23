@@ -42,6 +42,7 @@ def test_unflagged_checked_times_stay_whatever_happened_to_the_file(tmp_path, ou
     kept = _run(tmp_path, _entry(source_pdf_sha256="0" * 64), row={"outcome": outcome, "last_pdf_sha256": "f" * 64})
     assert len(kept) == 1 and kept[0]["times"]["eve"] and kept[0]["times"]["day"]
     assert kept[0]["date_uk"] == "06/12/2026" and kept[0]["newer_note"] is True
+    assert kept[0]["newer_here"] is (outcome == "ok")  # only then is there a newer newsletter to look at
     assert all("from the 06/12/2026 newsletter" in line for day in ("eve", "day") for line in kept[0]["times"][day])
 
 

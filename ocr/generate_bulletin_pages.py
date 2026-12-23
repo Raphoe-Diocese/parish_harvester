@@ -643,6 +643,22 @@ def _flatten_legacy_parish_accordions(fragment: str) -> str:
     return _LEGACY_PARISH_DETAILS_RE.sub(_replace, fragment or "")
 
 
+def _names_read_by_a_person(diocese: str, bulletin_date: str) -> set[str]:
+    """Names, as the diocese book gives them, of the parishes whose paper a person read for this Sunday."""
+    from harvester.keep_this_week import read_papers
+
+    config = DIOCESES.get(diocese)
+    read = read_papers((bulletin_date or "")[:10]) if config and bulletin_date else {}
+    if not read:
+        return set()
+    index = (DOCS_DIR / "mega_pdf" / Path(config.pdf_filename).name).with_suffix(".pages.json")
+    try:
+        rows = json.loads(index.read_text(encoding="utf-8")).get("parishes") or {}
+    except (OSError, ValueError, AttributeError):
+        return set()
+    return {str(rows[key].get("display_name") or "") for key in read if key in rows} - {""}
+
+
 def _parish_page_spans(diocese: str) -> dict[str, tuple[int, int]]:
     """Display name -> ``(start, end)`` pages from the stitcher's page index."""
     config = DIOCESES.get(diocese)
@@ -703,6 +719,7 @@ def prepare_ocr_fragment(
         parish_page_spans=(
             _parish_page_spans(diocese) if parish_page_spans is None else parish_page_spans
         ),
+        seen_names=_names_read_by_a_person(diocese, bulletin_date),
     )
     if not parish_links or not entries:
         return structured

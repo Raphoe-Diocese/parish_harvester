@@ -179,7 +179,15 @@ _ALWAYS_NON_BULLETIN_RE = re.compile(
     r"dataentry|data[-_\s]?entry|new[-_\s]?parishioner|parishioner[-_\s]?form|"
     # LOOK! is a children's leaflet many parishes post beside the newsletter; the
     # diocese's safeguarding newsletter went up as Sutton's (14/12 and 20/12/2026).
-    r"/look[-_\s!]+(?:sunday|\d)|safeguarding[-_\s]*newsletter",
+    r"/look[-_\s!]+(?:sunday|\d)|safeguarding[-_\s]*newsletter|"
+    # Wrong papers of the 20/12/2026 run, by website: elsewhere the same words can name the real
+    # newsletter (Ballinteer's "Sunday Message", Clonmellon's "Missalette"). In order: a prayer leaflet,
+    # a children's sheet, a Mass leaflet twice, a blurred thumbnail, Mass leaflet pictures, posters
+    # (Dromore's bulletins are under /wp-content/gallery/), and a family leaflet.
+    r"stcronanscluster\.ie/.*missalette|edgeworthstownparish\.ie/.*(?:thought[-_\s]for[-_\s]the[-_\s]week|kids[-_\s]bulletin)|"
+    r"stgerardsparish\.org/.*sunday[-_\s]message|gkpastoralarea\.ie/.*bfi_thumb|"
+    r"wexfordparish\.com/.*/sunday-(?:january|february|march|april|may|june|july|august|september|october|november|december)-|"
+    r"dromorecatholicparish\.com/wp-content/uploads/|dungarvanparish\.ie/.*faith[-_\s]at[-_\s]home",
     re.IGNORECASE,
 )
 _NON_BULLETIN_RE = re.compile(

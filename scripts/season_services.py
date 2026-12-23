@@ -210,17 +210,18 @@ def _printed_time(hhmm: str, text: str) -> str:
                 return re.sub(r"\s+", " ", m.group(0)).strip()
         return ""
 
+    # A stray dot before the time is no part of it: "next at .7.30p.m." (Greenhills), "3-4.p.m.8.15.p.m." (Castlepollard).
     zero = r"(?:\s*[.:]\s*00|\s00)"
     if hour in (0, 24):
-        return first(rf"12{zero}?\s*mid-?night|mid-?night", rf"(?<![\d.:])12{zero}?\s*a\s*\.?\s*m\b\.?") if minute == "00" else ""
+        return first(rf"12{zero}?\s*mid-?night|mid-?night", rf"(?<!\d)(?<!\d[.:])12{zero}?\s*a\s*\.?\s*m\b\.?") if minute == "00" else ""
     twelve = hour if hour <= 12 else hour - 12
     half = "p" if hour >= 12 else "a"
     mins = rf"\s*[.:]?\s*{minute}" if minute != "00" else rf"(?:{zero})?(?!\s*[.:]\s*\d)(?!\d)"
-    noon = (rf"(?<![\d.:])12{zero}?\s*(?:noon|mid-?day)", r"\bnoon\b", r"\bmid-?day\b") if hour == 12 and minute == "00" else ()
+    noon = (rf"(?<!\d)(?<!\d[.:])12{zero}?\s*(?:noon|mid-?day)", r"\bnoon\b", r"\bmid-?day\b") if hour == 12 and minute == "00" else ()
     return first(*noon,
-                 rf"(?<![\d.:])0?{twelve}{mins}\s*{half}\s*\.?\s*m\b\.?",
-                 rf"(?<![\d.:])0?{twelve}{mins}(?!\d)(?!\s*(?:[ap]\s*\.?\s*m\b|(?:st|nd|rd|th)\b|mid-?night|noon))",
-                 *((rf"(?<![\d.:]){hour}[.:]{minute}(?!\d)",) if hour > 12 else ()))
+                 rf"(?<!\d)(?<!\d[.:])0?{twelve}{mins}\s*{half}\s*\.?\s*m\b\.?",
+                 rf"(?<!\d)(?<!\d[.:])0?{twelve}{mins}(?!\d)(?!\s*(?:[ap]\s*\.?\s*m\b|(?:st|nd|rd|th)\b|mid-?night|noon))",
+                 *((rf"(?<!\d)(?<!\d[.:]){hour}[.:]{minute}(?!\d)",) if hour > 12 else ()))
 
 
 def _quote(lines: list[str], n: int, whole: str) -> str:
@@ -421,7 +422,8 @@ def take(read_dirs: list[Path], docs: Path = ROOT / "docs", data_dir: Path = ROO
         issue = es.newsletter_date(row)
         data = files.setdefault(folder, {"diocese": folder, "edition": f"{YEAR}-12-20", "parishes": {}})
         old = data["parishes"].get(key)
-        if old and (old.get("keep_until_newer") or old.get("native_source_url") or "by eye" in (old.get("checked_by") or "")):
+        newer = bool(old and issue) and old.get("newsletter_date", "") < issue.isoformat()  # what was kept "until newer" ends here
+        if old and not newer and (old.get("keep_until_newer") or old.get("native_source_url") or "by eye" in (old.get("checked_by") or "")):
             left_out.setdefault(key, []).append("kept as it was: already checked against the original by eye")
             continue
         entry = {"newsletter_date": (issue or date.fromisoformat(row["last_pdf_week"])).isoformat(), "status": "complete" if services else "partial",

@@ -1102,13 +1102,47 @@ def _pick_in_week(found: list[date], target: date) -> date | None:
     return max(in_week)
 
 
+_WHOLE_WEEK_RE = re.compile(
+    r"(?<![\d./])(?P<d1>\d{1,2})(?P<s1>\s?(?:st|nd|rd|th))?(?:\s+(?P<m1>[a-z]{3,9}))?\s*(?:–|—|-|\bto\b|\buntil\b)\s*"
+    r"(?:sat(?:urday)?\.?,?\s+)?(?P<d2>\d{1,2})\s?(?:st|nd|rd|th)?\s+(?:of\s+)?(?P<m2>[a-z]{3,9})\.?,?\s*(?P<y>20\d\d)", re.I
+)
+
+
+def _its_sunday(m: re.Match, target: date) -> date | None:
+    """The Sunday of a printed Sunday to Saturday, when that is this week or last week."""
+    end_month = _MONTH_NUMBER_BY_ABBR.get(m["m2"][:3].lower())
+    start_month = _MONTH_NUMBER_BY_ABBR.get((m["m1"] or m["m2"])[:3].lower())
+    if not start_month or not end_month:
+        return None
+    year = int(m["y"])
+    start = _safe_date(year - 1 if start_month > end_month else year, start_month, int(m["d1"]))
+    end = _safe_date(year, end_month, int(m["d2"]))
+    return start if start in (target, target - timedelta(days=7)) and end == start + timedelta(days=6) else None
+
+
+def whole_week_is_its_sunday(text: str, target: date) -> str:
+    """"Parish Newsletter 13th – 19th December 2026" is the paper of Sunday the 13th, not of the weekend it ends on.
+
+    Fairview's went up as the newsletter of 20/12/2026 because the 19th is that weekend's Saturday. Only this week and
+    last week, printed from their Sunday to the Saturday after it, are shortened to their first day.
+    """
+    return _WHOLE_WEEK_RE.sub(
+        lambda m: f"{m['d1']}{(m['s1'] or '').strip()} {m['m1'] or m['m2']} {sunday.year}" if (sunday := _its_sunday(m, target)) else m[0], text)
+
+
+def _printed_for_last_week(path: Path, target: date) -> bool:
+    """True when the paper says it runs from last Sunday to yesterday: listing this Sunday's Masses does not make it this week's."""
+    return any(_its_sunday(m, target) == target - timedelta(days=7)
+               for page in read_pdf_page_texts(path, 2) for m in _WHOLE_WEEK_RE.finditer(page))
+
+
 def front_page_issue_date(text: str, target: date) -> date | None:
     """This week's date on the front page. The word newsletter is not required.
 
     "Sunday 8th November 2026" counts. "died on 9th July 2023" does not.
     A photo of a page has no text, so this returns nothing.
     """
-    return _pick_in_week(_front_page_issue_dates(text), target)
+    return _pick_in_week(_front_page_issue_dates(whole_week_is_its_sunday(text, target)), target)
 
 
 def _later_page_issue_dates(text: str) -> list[date]:
@@ -1415,6 +1449,7 @@ def issue_date_from_pages(
     week beginning 25 October). Last Sunday's own paper (1 November when
     harvest Sunday is 8 November) still stays out.
     """
+    pages = [whole_week_is_its_sunday(page, target) for page in pages]
     front = pages[0] if pages else ""
     finglas_issue = greater_finglas_issue_date(front)
     if finglas_issue is not None:
@@ -1712,7 +1747,7 @@ def pdf_body_heading_verdict(
     path: Path, target: date, url: str | None = None
 ) -> FreshnessVerdict | None:
     """Newest heading date in the PDF, or an ancient-years stale verdict."""
-    text = read_pdf_text_head(path)
+    text = whole_week_is_its_sunday(read_pdf_text_head(path), target)
     if not text.strip():
         return None
     # Page by page: Murragh's later pages (20/12/2026) name other Sundays; the first two decide.
@@ -2166,6 +2201,34 @@ def _first_seen_late_in_prior_week(
     )
 
 
+def in_the_christmas_break(sunday: date) -> bool:
+    """The Sundays from St Stephen's Day to 5 January: most parishes bring out one paper before Christmas for all of them."""
+    return (sunday.month, sunday.day) >= (12, 26) or (sunday.month, sunday.day) <= (1, 5)
+
+
+def _an_earlier_weeks_file(path: Path, url: str, previous: dict, target: date) -> bool:
+    """True for a file we already had by the Wednesday before this Sunday: a new name does not make it this week's.
+
+    Moville put its paper of 13/12/2026 online again as 201226.pdf, and it went up as the paper of the 20th. Only a paper
+    that is dated this Sunday on its front, or says there or in its name that it is for this Sunday too, stays. In the
+    Christmas break the last paper is still the parish's newest when it gives this Sunday's Masses.
+    """
+    seen = _parse_iso_date(previous.get("last_pdf_first_seen"))
+    if seen is None or seen > target - timedelta(days=4):
+        return False
+    if pdf_sha256(path) != previous.get("last_pdf_sha256") and (
+        not previous.get("last_pdf_text_sha256") or pdf_text_sha256(path) != previous["last_pdf_text_sha256"]
+    ):
+        return False
+    printed, way = saved_bulletin_issue_date(path, target=target)
+    if printed == target and way in {"front_page", "masthead", "weighed", "liturgical", "church_name", "ocr"}:
+        return False
+    if in_the_christmas_break(target) and _issue_schedule_covers_target_sunday(path, target, target - timedelta(days=7)):
+        return False
+    top = _nonempty_text_lines("\n".join(read_pdf_page_texts(path, 1)))[:12]
+    return not any(range_covering_target(words, target) for words in [url.rsplit("/", 1)[-1], *top])
+
+
 def _publisher_scan_masthead_date(path: Path, url: str) -> date | None:
     """Read a standalone front-page date on our stable publisher-upload URLs."""
     source = urlparse(url)
@@ -2323,6 +2386,8 @@ def freshness_verdict_for_ok_result(
     previous_digest = previous.get("last_pdf_sha256")
     saved_pdf = next((path for path in candidates if path.is_file()), None)
     early_next_issue = _first_seen_late_in_prior_week(previous, previous_week, target)
+    if saved_pdf is not None and _an_earlier_weeks_file(saved_pdf, url, previous, target):
+        return FreshnessVerdict(status="stale", reason="same_file_as_an_earlier_week")
     if saved_pdf is not None:
         scan_date = _publisher_scan_masthead_date(saved_pdf, url)
         # A masthead from last week is just as clear: Gortahork's link kept 13/12 up on 20/12/2026.
@@ -2382,7 +2447,7 @@ def freshness_verdict_for_ok_result(
             continue
         too_old = pdf_date_before_harvest_week(path, target, url or None)
         if too_old is not None:
-            if _issue_schedule_covers_target_sunday(path, target, too_old):
+            if not _printed_for_last_week(path, target) and _issue_schedule_covers_target_sunday(path, target, too_old):
                 return FreshnessVerdict(
                     status="fresh",
                     extracted_date=too_old,
@@ -2428,7 +2493,7 @@ def freshness_verdict_for_ok_result(
             # URL/report date only as a bounded hint; the downloaded PDF must
             # still name the target Sunday and a Mass time.
             schedule_date = printed or verdict.extracted_date
-            if schedule_date is not None and _issue_schedule_covers_target_sunday(
+            if schedule_date is not None and not _printed_for_last_week(path, target) and _issue_schedule_covers_target_sunday(
                 path, target, schedule_date
             ):
                 return FreshnessVerdict(
@@ -2503,6 +2568,7 @@ def reclassify_stale_downloaded_in_report(
     20/09 still in downloaded for week 04/10) before the mega stitch stubs
     every file on disk as ok.
     """
+    from .keep_this_week import is_read_paper
     from .report import _recompute_summary, _remove_parish_from_sections
     from .utils import format_uk_date
 
@@ -2539,6 +2605,10 @@ def reclassify_stale_downloaded_in_report(
                 row_digest = str(item.get("last_pdf_sha256") or "")
                 if proof.exists() and row_digest and pdf_sha256(proof) == row_digest:
                     pdf_path = proof
+
+        if is_read_paper(key, str(item.get("last_pdf_sha256") or ""), target.isoformat()):
+            kept.append(item)  # a person read this very file and found it to be this week's
+            continue
 
         if pdf_path is None and accepted_this_week_elsewhere(item, target):
             # 07/12/2026: a late pickup for Clonfert/Derry re-judged Raphoe's
@@ -2761,6 +2831,8 @@ def apply_freshness_safety_net(
     No printed date is not treated as the harvest Sunday. A this-week body
     heading does not invent ``fresh`` over an unknown URL.
     """
+    from .keep_this_week import picture_without_a_newsletter, result_is_read_paper
+
     entries_by_key = entries_by_key or {}
     queue_path = retry_queue_path or _RETRY_QUEUE_PATH
     rejected: list[dict[str, object]] = []
@@ -2776,8 +2848,13 @@ def apply_freshness_safety_net(
             continue
 
         verdict = freshness_verdict_for_ok_result(result, target)
+        own = result.diagnosis if isinstance(result.diagnosis, dict) else {}
+        if verdict.status != "stale" and has_pdf and own.get("source") != "parish_upload" and picture_without_a_newsletter(Path(result.file_path)):
+            verdict = FreshnessVerdict(status="stale", reason="a_picture_not_a_newsletter")
         if verdict.status != "stale":
             continue
+        if result_is_read_paper(result, target.isoformat()):
+            continue  # a person read this very file and found it to be this week's
 
         entry = entries_by_key.get(result.key)
         mark_result_stale(result, verdict, entry=entry)

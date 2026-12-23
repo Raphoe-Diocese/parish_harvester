@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5" />
-  <title>Cong-Cross-The Neale Bulletin</title>
+  <title>Cong-Cross-The Neale Bulletin — 20/12/2026</title>
   <link rel="icon" type="image/png" href="/favicon.png" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   
@@ -29,7 +29,7 @@
     }
     .diocese-label {
       margin: 0 0 8px;
-      color: #14524f;
+      color: #166678;
       font-size: 0.8rem;
       letter-spacing: 0.14em;
       text-transform: uppercase;
@@ -37,7 +37,7 @@
     }
     h1 {
       margin: 0 0 8px;
-      color: #14524f;
+      color: #166678;
       font-family: Georgia, "Times New Roman", serif;
       font-size: clamp(1.55rem, 3.2vw, 2.15rem);
       font-weight: 700;
@@ -59,7 +59,7 @@
       position: relative;
       overflow: hidden;
       border: 0;
-      background-color: #14524f;
+      background-color: #166678;
       background-size: cover;
       background-repeat: no-repeat;
       padding: clamp(70px, 14vw, 150px) 20px 22px;
@@ -78,7 +78,7 @@
     .header.has-hero .stale-note { color: #ffd89a; }
     .header.has-hero .download-link-top {
       background: #fff;
-      color: #14524f;
+      color: #166678;
       padding: 8px 18px;
       border-radius: 4px;
     }
@@ -151,7 +151,7 @@
       flex: 0 0 auto;
       margin-left: 8px;
       padding: 8px 14px;
-      background: #14524f;
+      background: #166678;
       color: #fff;
       font-weight: 700;
       font-size: 0.95rem;
@@ -160,7 +160,7 @@
       border-radius: 6px;
       white-space: nowrap;
     }
-    .ocr-open-text:hover { background: #0e3b39; color: #fff; }
+    .ocr-open-text:hover { background: #11525f; color: #fff; }
     .pdf-wait-note {
       display: none;
       margin: 0 0 10px;
@@ -223,13 +223,19 @@
       justify-content: flex-start;
       gap: 8px;
       padding: 8px 10px;
-      background: #14524f;
+      background: #166678;
       color: #fff;
       flex: 0 0 auto;
     }
-    .pdf-inpage-backup { display: flex; gap: 8px; flex-wrap: wrap; }
-    .pdf-inpage-backup a { color: #fff; font-weight: 700; font-size: 0.85rem; }
-    .pdf-inpage-status { padding: 10px 12px; background: #1f3d3c; color: #d8f0ee; font-size: 0.9rem; }
+    /* Open PDF (left) / Download (right) buttons; same rules as the
+       pp-pdf-toolbar-style block that pdf-inpage-viewer.js injects. */
+    .pdf-inpage-toolbar .pdf-inpage-backup{display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:8px;width:100%}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-width:44px;min-height:44px;padding:8px 18px;background:#166678;color:#fff;border:2px solid #fff;border-radius:8px;font-weight:700;font-size:1rem;line-height:1.2;text-decoration:none;white-space:nowrap;cursor:pointer}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab:hover,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download:hover{background:#fff;color:#166678}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab:focus-visible,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download:focus-visible{outline:3px solid #ffd89a;outline-offset:2px}
+    .pdf-inpage-status { padding: 10px 12px; background: #166678; color: #fff; font-size: 0.9rem; }
+    html body .pdf-inpage-viewer .pdf-inpage-status{background:#166678;color:#fff;border-top:1px solid rgba(255,255,255,.2)}
+    html body .pdf-inpage-viewer .pdf-inpage-status.is-error{background:#ffd89a;color:#3b1f00;border-top-color:#8a5a00}
     .pdf-inpage-pages {
       box-sizing: border-box;
       flex: 0 0 auto;
@@ -374,6 +380,12 @@
       .az-expand { display: none; }
     }
 
+    html body .pdf-frame-wrap,html body .pdf-standalone-shell,html body .pdf-frame-wrap.is-native-pdf,html body .pdf-standalone-shell.is-native-pdf,html body.is-native-pdf .pdf-standalone-shell,html body .pdf-inpage-viewer,html body .pdf-mobile-fallback,html body #panel-pdf.az-expanded .pdf-inpage-viewer{height:auto!important;min-height:0!important;max-height:none!important}
+    html body .pdf-inpage-pages,html body #panel-pdf.az-expanded .pdf-inpage-pages{height:auto!important;min-height:450px!important;max-height:none!important;aspect-ratio:210/305}
+    html body #ocr-panel,html body #panel-ocr.az-expanded #ocr-panel{height:auto!important;min-height:450px!important;max-height:none!important;aspect-ratio:210/297}
+    html body .az-expand{display:none!important}
+    
+
 
     /* Search comes first in the OCR block and reads like the JUMP TO bar, so
        a reader cannot scroll past it looking for "where is the search". */
@@ -393,7 +405,7 @@
       font-weight: 700;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: #14524f;
+      color: #166678;
     }
     .search-input {
       flex: 1 1 auto;
@@ -488,7 +500,7 @@
       transform: none;
     }
     .scroll-top-btn:focus-visible {
-      outline: 3px solid #14524f;
+      outline: 3px solid #166678;
       outline-offset: 2px;
     }
     @media (prefers-reduced-motion: reduce) {
@@ -512,7 +524,7 @@
       font-weight: 700;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: #14524f;
+      color: #166678;
     }
     .az-letter {
       min-width: 30px;
@@ -559,11 +571,11 @@
       color: #5a6a68;
       font-style: italic;
     }
-    .diocese-intro .intro-count { font-weight: 600; color: #14524f; }
+    .diocese-intro .intro-count { font-weight: 600; color: #166678; }
     .diocese-intro h3 {
       margin: 14px 0 8px;
       font-size: 0.92rem;
-      color: #14524f;
+      color: #166678;
     }
     .diocese-intro .intro-stale-note { color: #5a6a68; font-size: 0.9rem; }
     .diocese-intro .intro-names {
@@ -605,7 +617,7 @@
       font-weight: 700;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: #14524f;
+      color: #166678;
     }
     .ocr-zoom-bar button {
       min-width: 34px; height: 30px; border: 1px solid #cfdedd; border-radius: 4px;
@@ -613,7 +625,7 @@
     }
     .ocr-zoom-bar button:hover { background: #1a6b6b; border-color: #1a6b6b; color: #fff; }
     .ocr-zoom-pct {
-      min-width: 3.2rem; text-align: center; font-weight: 700; font-size: 0.9rem; color: #14524f;
+      min-width: 3.2rem; text-align: center; font-weight: 700; font-size: 0.9rem; color: #166678;
     }
     .ocr-zoom-hint { display: none; font-size: 0.75rem; color: #5a6a68; }
     @media (pointer: coarse) { .ocr-zoom-hint { display: inline; margin-left: 6px; } }
@@ -636,7 +648,7 @@
       touch-action: pan-x pan-y pinch-zoom;
     }
     #ocr-panel h1, #ocr-panel h2 {
-      color: #14524f;
+      color: #166678;
       margin: 1.35em 0 0.45em;
       font-weight: 700;
       font-size: 1.22em;
@@ -760,7 +772,7 @@
     #ocr-panel .ocr-parish-masthead {
       margin: 2.1em 0 1.15em;
       padding: 0.85em 0 0.7em;
-      border-top: 3px solid #14524f;
+      border-top: 3px solid #166678;
       border-bottom: 1px solid #c5d0c9;
     }
     #ocr-panel .ocr-parish-masthead:first-child {
@@ -772,7 +784,7 @@
       font-size: 1.45em;
       font-weight: 700;
       letter-spacing: 0.02em;
-      color: #14524f;
+      color: #166678;
       margin: 0 0 0.2em;
       line-height: 1.25;
       border: 0;
@@ -842,7 +854,7 @@
       border: 0;
     }
     .parish-section h2.section-heading {
-      color: #14524f;
+      color: #166678;
       font-size: 1.15rem;
       margin-bottom: 16px;
     }
@@ -892,7 +904,7 @@
     .empty-state { margin: 0 0 12px; color: #6b7280; font-size: 0.95rem; text-align: center; }
 
     
-    footer.pp-footer { margin-top: 40px; background: #114b4b; color: white; padding: 16px 20px; }
+    footer.pp-footer { margin-top: 40px; background: #166678; color: white; padding: 16px 20px; }
     footer.pp-footer .footer-inner { max-width: 960px; margin: 0 auto; display: flex; justify-content: flex-start; align-items: baseline; gap: 18px; flex-wrap: wrap; font-size: 0.88rem; }
     footer.pp-footer .footer-inner a { color: #d8f0ee; font-weight: 600; }
     footer.pp-footer .footer-inner a.pp-credits-link { font-size: 0.7rem; font-weight: 400; color: #9cc3bf; text-decoration: none; }
@@ -982,13 +994,12 @@
   <div class="page">
     
     <header class="header has-hero" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/Tuam_Cathedral_of_the_Assumption_2009_09_14.jpg/1280px-Tuam_Cathedral_of_the_Assumption_2009_09_14.jpg');background-position:center 30%;">
-      <a class="back-link" href="../../dioceses/tuam/index.html" target="_blank" rel="noopener noreferrer">← Back to Tuam Archdiocese newsletters</a>
+      <a class="back-link" href="../../dioceses/tuam/index.html">← Back to Tuam Archdiocese newsletters</a>
       <p class="diocese-label">TUAM ARCHDIOCESE</p>
       <h1>Cong-Cross-The Neale Parish Bulletin</h1>
-      <p class="stale-note">Latest bulletin we have is not from this week</p>
       <p class="hero-text">Mass times, notices and parish news from Cong-Cross-The Neale.</p>
       
-      <p class="meta">Latest bulletin we have is not from this week.</p>
+      <p class="meta">This week&#x27;s bulletin for Cong-Cross-The Neale — 20/12/2026. Also in the Tuam Archdiocese newsletters.</p>
       <a class="download-link-top pdf-force-download" href="congcrosstheneale.pdf" download="congcrosstheneale.pdf">Download (PDF)</a>
     </header>
     
@@ -1045,789 +1056,215 @@
         </div>
         <a class="ocr-open-text" href="congcrosstheneale-ocr.html" target="_blank" rel="noopener noreferrer">Open text in new tab</a>
       </div>
-      <div id="ocr-panel"><header class="ocr-parish-masthead" id="ocr-parish-cong-cross-the-neale" data-parish-name="Cong-Cross-The Neale"><h2 class="ocr-parish-name">Cong-Cross-The Neale</h2></header>
+      <div id="ocr-panel"><header class="ocr-parish-masthead" id="ocr-parish-cong-cross-the-neale" data-parish-name="Cong-Cross-The Neale" data-seen-for="2026-12-20"><h2 class="ocr-parish-name">Cong-Cross-The Neale</h2><p class="ocr-parish-date">20/12/2026</p></header>
 <p class="page-label">Page 1</p>
-<p>Cong</p>
-<p>Cross</p>
-<p>The</p>
-<p>Neale</p>
-<p>Parish</p>
-<p>Newsletter</p>
-<p>Email</p>
-<p>; <a href="mailto:congcrossneale@gmail.com" target="_blank" rel="noopener noreferrer">congcrossneale@gmail.com</a></p>
-<p>Parish</p>
-<p>Website</p>
-<p>Address;</p>
-<p>Fr.</p>
-<p>De-</p>
-<p>clan</p>
-<p>Carroll</p>
-<p>Phone;</p>
-<p>094</p>
-<p>9546030</p>
-<p>Marie</p>
-<p>Molloy</p>
-<p>in Parish</p>
-<p>Office</p>
-<p>Tues-Fri</p>
-<p>11am·2pm</p>
-<p>Christmas</p>
-<p>Day</p>
-<p>Thursday</p>
-<p>December</p>
-<p>25th</p>
-<p>Mass</p>
-<p>at</p>
-<p>11am</p>
-<p>in</p>
-<p>Cong</p>
-<p>Sunday</p>
-<p>December</p>
-<p>28th</p>
-<p>at</p>
-<p>11am.</p>
-<p>Kevin</p>
-<p>Kennedy</p>
-<p>(18th</p>
-<p>Anniv)</p>
-<p>&amp; Cara</p>
-<p>&amp; Luke</p>
-<p>Killeen</p>
-<p>Julia</p>
-<p>&amp; John</p>
-<p>Collins</p>
-<p>Chris</p>
-<p>Wells</p>
-<p>&amp; Catherine</p>
-<p>O·Hare</p>
-<p>Annie</p>
-<p>&amp; Daniel</p>
-<p>O·Sullivan</p>
-<p>&amp; dec</p>
-<p>family</p>
-<p>members</p>
-<p>George</p>
-<p>Conroy</p>
-<p>&amp; Liam</p>
-<p>Beirne</p>
-<p>Sunday</p>
-<p>January</p>
-<p>4th</p>
-<p>at</p>
-<p>11am</p>
-<p>Special</p>
-<p>Intention</p>
-<p>The</p>
-<p>Priest·s</p>
-<p>Christmas</p>
-<p>Collection</p>
-<p>will</p>
-<p>be</p>
-<p>taken</p>
-<p>up</p>
-<p>at</p>
-<p>all</p>
-<p>Masses</p>
-<p>in</p>
-<p>the</p>
-<p>Parish</p>
-<p>on</p>
-<p>Christmas</p>
-<p>Eve</p>
-<p>and</p>
-<p>Christmas</p>
-<p>Day.</p>
-<p>·Many</p>
-<p>thanks</p>
-<p>for</p>
-<p>your</p>
-<p>ongoing</p>
-<p>kindness</p>
-<p>and</p>
-<p>support</p>
-<p>to</p>
-<p>me.·</p>
-<p>Fr.</p>
-<p>Declan</p>
-<p>Weekly</p>
-<p>Church</p>
-<p>Collection</p>
-<p>The</p>
-<p>amount</p>
-<p>lodged</p>
-<p>to</p>
-<p>the</p>
-<p>Parish</p>
-<p>account</p>
-<p>this</p>
-<p>week</p>
-<p>was</p>
-<p>·2,075.</p>
-<p>Many</p>
-<p>thanks</p>
-<p>to</p>
-<p>all</p>
-<p>who</p>
-<p>contribute</p>
-<p>to</p>
-<p>the</p>
-<p>weekly</p>
-<p>collection,</p>
-<p>which</p>
-<p>goes</p>
-<p>towards</p>
-<p>the</p>
-<p>upkeep</p>
-<p>and</p>
-<p>maintenance</p>
-<p>of</p>
-<p>our</p>
-<p>three</p>
-<p>churches.</p>
-<p>Zambian</p>
-<p>Housing</p>
-<p>Project</p>
-<p>A total</p>
-<p>of</p>
-<p>·45</p>
-<p>was</p>
-<p>lodged</p>
-<p>to</p>
-<p>the</p>
-<p>account</p>
-<p>this</p>
-<p>week.</p>
-<p>Many</p>
-<p>thanks</p>
-<p>for</p>
-<p>your</p>
-<p>continued</p>
-<p>support</p>
-<p>to</p>
-<p>the</p>
-<p>project.</p>
-<p>Remember</p>
-<p>in</p>
-<p>your</p>
-<p>prayers;</p>
-<p>Rose</p>
-<p>Wall,</p>
-<p>Carnakib,</p>
-<p>Headford,</p>
-<p>wife</p>
-<p>of</p>
-<p>Jimmy</p>
-<p>Wall</p>
-<p>(Ashford)</p>
-<p>May</p>
-<p>her</p>
-<p>soul</p>
-<p>Rest</p>
-<p>in</p>
-<p>Peace.</p>
-<p>We</p>
-<p>extend</p>
-<p>our</p>
-<p>sympathy</p>
-<p>to</p>
-<p>the</p>
-<p>family</p>
-<p>and</p>
-<p>friends</p>
-<p>of</p>
-<p>Rose.</p>
-<p>Mass</p>
-<p>Inten·ons</p>
-<p>for</p>
-<p>the</p>
-<p>week</p>
-<p>St.</p>
-<p>Mary</p>
-<p>of</p>
-<p>the</p>
-<p>Rosary</p>
-<p>Church,</p>
-<p>Cong</p>
-<p>Christmas</p>
-<p>Eve</p>
-<p>Wednesday</p>
-<p>December</p>
-<p>24th</p>
-<p>Mass</p>
-<p>at</p>
-<p>6.30pm</p>
-<p>in</p>
-<p>Cross</p>
-<p>Intentions</p>
-<p>of</p>
-<p>the</p>
-<p>People</p>
-<p>of</p>
-<p>the</p>
-<p>Parish</p>
-<p>Saturday</p>
-<p>December</p>
-<p>27th</p>
-<p>at</p>
-<p>6.30pm</p>
-<p>Noel</p>
-<p>Maye</p>
-<p>(Anniv)</p>
-<p>The</p>
-<p>McTigue</p>
-<p>Family,</p>
-<p>Dowagh</p>
-<p>Saturday</p>
-<p>January</p>
-<p>3rd</p>
-<p>at</p>
-<p>6.30pm</p>
-<p>Elaine</p>
-<p>Culleton</p>
-<p>(Anniv)</p>
-<p>James</p>
-<p>Waldron,</p>
-<p>Cross</p>
-<p>East</p>
-<p>&amp; dec</p>
-<p>family</p>
-<p>members</p>
-<p>Christmas</p>
-<p>Eve</p>
-<p>Wednesday</p>
-<p>December</p>
-<p>24th</p>
-<p>Mass</p>
-<p>at</p>
-<p>4.30pm</p>
-<p>in</p>
-<p>The</p>
-<p>Neale</p>
-<p>Intentions</p>
-<p>of</p>
-<p>the</p>
-<p>People</p>
-<p>of</p>
-<p>the</p>
-<p>Parish</p>
-<p>Sunday</p>
-<p>December</p>
-<p>28th</p>
-<p>at</p>
-<p>9.30am</p>
-<p>Dympna</p>
-<p>Mullins</p>
-<p>(nee</p>
-<p>Varley)</p>
-<p>Breda</p>
-<p>O·Malley</p>
-<p>(Anniv)</p>
-<p>Thursday</p>
-<p>January</p>
-<p>1st</p>
-<p>New</p>
-<p>Year·s</p>
-<p>Day</p>
-<p>Mass</p>
-<p>at</p>
-<p>7pm</p>
-<p>Sunday</p>
-<p>January</p>
-<p>4th</p>
-<p>at</p>
-<p>9.30am</p>
-<p>Richard</p>
-<p>Swords</p>
-<p>&amp; dec</p>
-<p>family</p>
-<p>members</p>
-<p>Fr.</p>
-<p>Luke</p>
-<p>Carney</p>
-<p>All</p>
-<p>Masses</p>
-<p>from</p>
-<p>The</p>
-<p>Neale</p>
-<p>Church</p>
-<p>are</p>
-<p>broadcast</p>
-<p>on</p>
-<p>Parish</p>
-<p>Radio</p>
-<p>95FM.</p>
-<p>Gluten</p>
-<p>Free</p>
-<p>Hosts</p>
-<p>are</p>
-<p>available</p>
-<p>in</p>
-<p>our</p>
-<p>three</p>
-<p>Churches.</p>
-<p>People</p>
-<p>can</p>
-<p>come</p>
-<p>forward</p>
-<p>and</p>
-<p>consume</p>
-<p>the</p>
-<p>Host</p>
-<p>themselves.</p>
-<p>A</p>
-<p>Ciborium</p>
-<p>will</p>
-<p>be</p>
-<p>left</p>
-<p>on</p>
-<p>a table</p>
-<p>at</p>
-<p>the</p>
-<p>front</p>
-<p>of</p>
-<p>the</p>
-<p>sanctuary.</p>
-<p>St.</p>
-<p>John</p>
-<p>the</p>
-<p>Baptist</p>
-<p>Church,</p>
-<p>The</p>
-<p>Neale</p>
-<p>Church</p>
-<p>of</p>
-<p>the</p>
-<p>Sacred</p>
-<p>Heart,</p>
-<p>Cross</p>
-<p>Christmas</p>
-<p>Message</p>
-<p>2025</p>
-<p>Dear</p>
-<p>Parishioners,</p>
-<p>As</p>
-<p>we</p>
-<p>celebrate</p>
-<p>the</p>
-<p>joy</p>
-<p>of</p>
-<p>Christmas,</p>
-<p>I</p>
-<p>would</p>
-<p>like</p>
-<p>to</p>
-<p>sincerely</p>
-<p>thank</p>
-<p>you</p>
-<p>all</p>
-<p>for</p>
-<p>your</p>
-<p>kindness,</p>
-<p>friendship,</p>
-<p>and</p>
-<p>generous</p>
-<p>support</p>
-<p>to</p>
-<p>me</p>
-<p>throughout</p>
-<p>the</p>
-<p>past</p>
-<p>year.</p>
-<p>I</p>
-<p>am</p>
-<p>deeply</p>
-<p>grateful</p>
-<p>to</p>
-<p>everyone</p>
-<p>involved</p>
-<p>in the</p>
-<p>many</p>
-<p>ministries</p>
-<p>across</p>
-<p>our</p>
-<p>three</p>
-<p>churches,</p>
-<p>and</p>
-<p>to</p>
-<p>all</p>
-<p>those</p>
-<p>who</p>
-<p>erected</p>
-<p>the</p>
-<p>cribs</p>
-<p>and</p>
-<p>beautifully</p>
-<p>decorated</p>
-<p>our</p>
-<p>churches,</p>
-<p>both</p>
-<p>inside</p>
-<p>and</p>
-<p>out.</p>
-<p>Your</p>
-<p>dedication</p>
-<p>and</p>
-<p>care</p>
-<p>are</p>
-<p>truly</p>
-<p>appreciated.</p>
-<p>A warm</p>
-<p>welcome</p>
-<p>home</p>
-<p>to</p>
-<p>all</p>
-<p>who</p>
-<p>are</p>
-<p>visiting</p>
-<p>family</p>
-<p>and</p>
-<p>friends</p>
-<p>for</p>
-<p>Christmas,</p>
-<p>and</p>
-<p>to</p>
-<p>those</p>
-<p>visiting</p>
-<p>our</p>
-<p>parish</p>
-<p>at</p>
-<p>this</p>
-<p>special</p>
-<p>time.</p>
-<p>I</p>
-<p>hope</p>
-<p>your</p>
-<p>Christmas</p>
-<p>is truly</p>
-<p>memorable,</p>
-<p>peaceful,</p>
-<p>and</p>
-<p>joyful.</p>
-<p>To</p>
-<p>all</p>
-<p>the</p>
-<p>young</p>
-<p>people</p>
-<p>in our</p>
-<p>parish,</p>
-<p>thank</p>
-<p>you</p>
-<p>for</p>
-<p>the</p>
-<p>happiness</p>
-<p>and</p>
-<p>excitement</p>
-<p>you</p>
-<p>bring</p>
-<p>to</p>
-<p>our</p>
-<p>Christmas</p>
-<p>celebrations.</p>
-<p>May</p>
-<p>you</p>
-<p>enjoy</p>
-<p>every</p>
-<p>moment</p>
-<p>of</p>
-<p>this</p>
-<p>special</p>
-<p>season</p>
-<p>as you</p>
-<p>delight</p>
-<p>in the</p>
-<p>gifts</p>
-<p>brought</p>
-<p>by</p>
-<p>Santy</p>
-<p>and</p>
-<p>by</p>
-<p>your</p>
-<p>families</p>
-<p>and</p>
-<p>friends.</p>
-<p>I</p>
-<p>also</p>
-<p>remember</p>
-<p>in a special</p>
-<p>way</p>
-<p>those</p>
-<p>who</p>
-<p>cannot</p>
-<p>make</p>
-<p>it</p>
-<p>home</p>
-<p>this</p>
-<p>Christmas,</p>
-<p>and</p>
-<p>anyone</p>
-<p>who</p>
-<p>may</p>
-<p>be</p>
-<p>ill</p>
-<p>at</p>
-<p>this</p>
-<p>time.</p>
-<p>Please</p>
-<p>know</p>
-<p>that</p>
-<p>my</p>
-<p>thoughts,</p>
-<p>prayers,</p>
-<p>and</p>
-<p>blessings</p>
-<p>are</p>
-<p>with</p>
-<p>you.</p>
-<p>To</p>
-<p>the</p>
-<p>homes</p>
-<p>where</p>
-<p>there</p>
-<p>is a vacant</p>
-<p>chair</p>
-<p>since</p>
-<p>this</p>
-<p>time</p>
-<p>last</p>
-<p>year,</p>
-<p>be</p>
-<p>assured</p>
-<p>that</p>
-<p>I</p>
-<p>will</p>
-<p>remember</p>
-<p>you</p>
-<p>in a special</p>
-<p>way</p>
-<p>in my</p>
-<p>Masses</p>
-<p>throughout</p>
-<p>this</p>
-<p>Christmas</p>
-<p>season.</p>
-<p>To</p>
-<p>one</p>
-<p>and</p>
-<p>all,</p>
-<p>I</p>
-<p>wish</p>
-<p>you</p>
-<p>the</p>
-<p>blessings</p>
-<p>and</p>
-<p>joy</p>
-<p>of</p>
-<p>Christmas,</p>
-<p>and</p>
-<p>best</p>
-<p>wishes</p>
-<p>for</p>
-<p>health,</p>
-<p>happiness,</p>
-<p>and</p>
-<p>good</p>
-<p>fortune</p>
-<p>in the</p>
-<p>year</p>
-<p>ahead.</p>
-<p>With</p>
-<p>every</p>
-<p>blessing,</p>
-<p>Fr</p>
-<p>Declan.</p>
-<p>Children</p>
-<p>Carrying</p>
-<p>Baby</p>
-<p>Jesus</p>
-<p>to</p>
-<p>our</p>
-<p>Cribs</p>
-<p>We</p>
-<p>wish</p>
-<p>our</p>
-<p>First</p>
-<p>Communion</p>
-<p>children</p>
-<p>every</p>
-<p>blessing</p>
-<p>as we</p>
-<p>approach</p>
-<p>Christmas</p>
-<p>&amp; best</p>
-<p>of</p>
-<p>luck</p>
-<p>to</p>
-<p>the</p>
-<p>youngest</p>
-<p>member</p>
-<p>of</p>
-<p>each</p>
-<p>class</p>
-<p>as they</p>
-<p>get</p>
-<p>to</p>
-<p>carry</p>
-<p>Baby</p>
-<p>Jesus</p>
-<p>to</p>
-<p>the</p>
-<p>crib.</p>
-<p>Eoin</p>
-<p>O·Brien</p>
-<p>in</p>
-<p>The</p>
-<p>Neale</p>
-<p>Church</p>
-<p>Rebecca</p>
-<p>Cummins</p>
-<p>in</p>
-<p>Cross</p>
-<p>Church</p>
-<p>Diarmuid</p>
-<p>Rodgers</p>
-<p>in</p>
-<p>Cong</p>
-<p>Church</p>
-<p>A special</p>
-<p>Christmas</p>
-<p>Blessing</p>
-<p>on all</p>
-<p>children.</p>
-<p>St. Stephen·s</p>
-<p>Day</p>
-<p>Walk</p>
-<p>Annual</p>
-<p>St.</p>
-<p>Stephen·s</p>
-<p>Day</p>
-<p>Walk</p>
-<p>from</p>
-<p>the</p>
-<p>Crossroads</p>
-<p>Community</p>
-<p>Centre</p>
-<p>on Friday</p>
-<p>26th</p>
-<p>. Registration</p>
-<p>from</p>
-<p>11.30am</p>
-<p>, walk</p>
-<p>begins</p>
-<p>at</p>
-<p>12 Noon.</p>
-<p>A lovely</p>
-<p>way</p>
-<p>to</p>
-<p>walk</p>
-<p>off</p>
-<p>the</p>
-<p>turkey</p>
-<p>and</p>
-<p>Annual</p>
-<p>Clonbur</p>
-<p>Fun</p>
-<p>Run/Walk</p>
-<p>(following</p>
-<p>the</p>
-<p>Clonbur</p>
-<p>Woods</p>
-<p>parkrun</p>
-<p>route)</p>
-<p>on</p>
-<p>Sunday</p>
-<p>December</p>
-<p>28th</p>
-<p>at</p>
-<p>12</p>
-<p>noon.</p>
-<p>Start/finish</p>
-<p>and</p>
-<p>delicious</p>
-<p>refreshments</p>
-<p>afterwards</p>
-<p>in Clonbur</p>
-<p>Community</p>
-<p>Centre.</p>
-<p>All</p>
-<p>proceeds</p>
-<p>this</p>
-<p>year</p>
-<p>go</p>
-<p>to</p>
-<p>Cancer</p>
-<p>Fund</p>
-<p>for</p>
-<p>Children/Daisy</p>
-<p>Lodge</p>
-<p>in</p>
-<p>Cong.</p>
-<p>All</p>
-<p>welcome,</p>
-<p>even</p>
-<p>if</p>
-<p>you·d</p>
-<p>just</p>
-<p>like</p>
-<p>to</p>
-<p>call</p>
-<p>for</p>
-<p>a cuppa</p>
-<p>to</p>
-<p>show</p>
-<p>your</p>
-<p>support,</p>
-<p>all</p>
-<p>of</p>
-<p>which</p>
-<p>is greatly</p>
-<p>appreciated.</p>
-<p>Thank</p>
-<p>you.</p>
-<p>·ALONE·</p>
-<p>seeking</p>
-<p>Volunteers</p>
-<p>in</p>
-<p>our</p>
-<p>area-Would</p>
-<p>you</p>
-<p>be</p>
-<p>willing</p>
-<p>to</p>
-<p>provide</p>
-<p>companionship</p>
-<p>to</p>
-<p>an older</p>
-<p>person</p>
-<p>locally?</p>
-<p>ALONE</p>
-<p>are</p>
-<p>seeking</p>
-<p>volunteers</p>
-<p>in your</p>
-<p>area.</p>
-<p>Full</p>
-<p>training</p>
-<p>and</p>
-<p>support</p>
-<p>provided.</p>
-<p>If</p>
-<p>interested,</p>
-<p>please</p>
-<p>apply</p>
-<p>via</p>
-<p>the</p>
-<p>ALONE</p>
-<p>website</p>
-<p>at</p>
-<p>Cong-Cross-The</p>
-<p>Neale</p></div>
+<p>Cong Cross The Neale Parish Newsletter</p>
+<p>Email; <a href="mailto:congcrossneale@gmail.com" target="_blank" rel="noopener noreferrer">congcrossneale@gmail.com</a></p>
+<p>Parish Website Address; congcrossnealeparish.com</p>
+<p>Fr. Declan Carroll Phone; <a href="tel:+353949546030" style="color:#1d4ed8;font-weight:600;">094 9546030</a></p>
+<p>Marie Molloy in Parish Office Tues-Fri 11am—2pm</p>
+<p>Sunday December 20th at 11.30am</p>
+<p>Mylie, Margaret &amp; dec of the Molloy Family</p>
+<p>James Murphy (5th Anniv)</p>
+<p>Kitty Luskin (30th Anniv) &amp; her husband John</p>
+<p>Tuesday December 22nd</p>
+<p>No Mass in Cong</p>
+<p>Christmas Day Friday December 25th</p>
+<p>Mass at 11,30am</p>
+<p>Intentions of the People of the Parish</p>
+<p>Sunday December 27th at 11.30am</p>
+<p>Seamus Morrin Months Mind</p>
+<p>Sean McDaid 1st Anniversary</p>
+<p>Kevin Kennedy (19th Anniv) &amp; Cara &amp; Luke Killeen</p>
+<p>Annie &amp; Daniel O’Sullivan &amp; dec family members</p>
+<p>Julia &amp; John Collins</p>
+<p>Chris Wells &amp; Catherine O’Hare</p>
+<p>Stephen Lydon &amp; dec family members</p>
+<p>Jim Appleton &amp; dec family members</p>
+<p>——————————————————————–—</p>
+<p>Weekly Offetory Collection</p>
+<p>A total of €2,050 was lodged to the Parish</p>
+<p>Account this week. A sincere thank you to all who</p>
+<p>contribute so generously to the Weekly Offertory</p>
+<p>Collection which goes towards the upkeep of our</p>
+<p>three Churches.</p>
+<p>Zambian Housing Project</p>
+<p>A total of €65 was lodged to the account this</p>
+<p>week. Many thanks for your continued support to</p>
+<p>the project.</p>
+<p>Remember in your Prayers;</p>
+<p>Pat Cormican of Killimor, whose</p>
+<p>funeral took place in Cong Church on</p>
+<p>Wednesday, also</p>
+<p>Esther McGreal (nee O’Connor)</p>
+<p>Cahernacole, The Neale, whose Funeral</p>
+<p>took place in The Neale Church on</p>
+<p>Friday. May their Souls Rest in Peace.</p>
+<p>We extend our sympathy to the family &amp;</p>
+<p>friends of the deceased.</p>
+<p>Mass Intentions for the week</p>
+<p>St. Mary of the Rosary Church, Cong</p>
+<p>Saturday December 19th at 5.00pm</p>
+<p>Patrick Moran (9th Anniv)</p>
+<p>Paddy Mullahy (10th Anniv) &amp; his daughter Karen</p>
+<p>Donal Lenihan (19th Anniv)</p>
+<p>Christmas Eve Thursday December 24th</p>
+<p>Mass at 5.00pm</p>
+<p>Intentions of the People of the Parish</p>
+<p>Saturday Dec. 26th St. Stphen’s Day 5.00pm</p>
+<p>Noel Maye, Ballinamona (10th Anniv)</p>
+<p>Patrick &amp; Kathleen Carney</p>
+<p>Sunday December 20th at 9.30am</p>
+<p>Ellen &amp; Tom Kennedy (Beechgrove) &amp; Kevin Kennedy</p>
+<p>(19th Anniv)</p>
+<p>Brian Morrin</p>
+<p>Wednesday December 23rd</p>
+<p>No Mass in The Neale</p>
+<p>Christmas Eve Thursday December 24th</p>
+<p>Mass at 4.00pm</p>
+<p>Intentions of the People of the Parish</p>
+<p>Sunday December 27th at 9.30am</p>
+<p>Patrick &amp; Annie Biggins &amp; their son Mattie</p>
+<p>All Masses from the Neale Church are</p>
+<p>broadcast on Parish Radio 95FM</p>
+<p>Gluten Free Hosts are available in our three</p>
+<p>Churches at Mass Times.</p>
+<p>People can come forward and consume the Host</p>
+<p>themselves from the Ciborium which is on a table</p>
+<p>on the right hand side as you approach the altar.</p>
+<p>St. John the Baptist Church, The Neale</p>
+<p>Church of the Sacred Heart, Cross</p>
+<p>Christmas Mass Times in Neighbouring Parishes</p>
+<p>Christmas Eve Corr na Móna at 5pm</p>
+<p>Clonbur at 7pm</p>
+<p>Christmas Day Corr na Móna 10am</p>
+<p>Clonbur at 11.30am</p>
+<p>Ballinrobe Christmas Eve at 8.00pm &amp;</p>
+<p>Christmas Day 11.30am</p>
+<h3 class="b-head">Parish Notice</h3>
+<p>Board</p>
+<p>Fourth Sunday of Advent</p>
+<p>This Sunday we will light the fourth</p>
+<p>candle on the Advent Wreath. This candle</p>
+<p>which represents LOVE, focusing on</p>
+<p>God’s love on sending Jesus.</p>
+<p>Christmas Mass Time Arrangements</p>
+<p>A Christmas Penitential Service will take place at</p>
+<p>all Masses in the Parish on</p>
+<p>the weekend of 19th/20th December</p>
+<p>Christmas Eve December 24th</p>
+<p>Mass at 4pm in The Neale Church &amp; Mass in Cross</p>
+<p>Church at 5pm</p>
+<p>Christmas Day December 25th</p>
+<p>Mass in Cong Church at 11.30am</p>
+<p>Priest’s Christmas Collection</p>
+<p>The Priest’s Christmas Collection takes place at all the</p>
+<p>Masses on Christmas Eve &amp; Christmas Day. Fr. Declan</p>
+<p>appreciates your continued support &amp; friendship.</p>
+<p>The Cross Choir</p>
+<p>will be singing Christmas carols before</p>
+<p>Mass on Christmas Eve. We will be</p>
+<p>starting at 4:30PM and will go until just</p>
+<p>before Mass. All are invited to sing along</p>
+<p>and there will be song sheets by the door.</p>
+<p>Christmas Carol Service</p>
+<p>A service of 9 lessons and carols on Sunday December</p>
+<p>20th at 4pm in St. Mary’s Church of Ireland. This brings</p>
+<p>together our two Church Communities. All are welcome.</p>
+<p>Light refreshments will be served after the service.</p>
+<p>St. Vincent de Paul— Annual Collection</p>
+<p>Please return your completed envelopes with the weekly</p>
+<p>church collection or placed in the collection boxes in</p>
+<p>Ballinrobe Post Office or the Credit Union. We sincerely</p>
+<p>thank you for your continued generosity &amp; support and</p>
+<p>assure you that all funds raised locally are used to support</p>
+<p>those in need in our community.</p>
+<p>Knock Shrine News</p>
+<p>‘Follow the Star’ Family Christmas Experience at Knock</p>
+<p>Shrine This free family event takes place on Sunday, the</p>
+<p>20th of December from 5.30pm to 7.30pm.</p>
+<p>Sensory-friendly hour from 4.30pm to 5.30pm.</p>
+<p>This outdoor Family Christmas experience takes place at</p>
+<p>the Creation Walk, where the first Christmas comes to life.</p>
+<p>See <a href="https://www.knockshrine.ie" target="_blank" rel="noopener noreferrer">www.knockshrine.ie</a> for more details.</p>
+<p>Carols by Candlelight at Knock Basilica</p>
+<p>An evening of festive, sacred music takes place at Knock</p>
+<p>Basilica from 8pm to 9pm on Sunday, December 20th.</p>
+<p>This is a free event and all are welcome.</p>
+<p>See <a href="https://www.knockshrine.ie" target="_blank" rel="noopener noreferrer">www.knockshrine.ie</a> for more details.</p>
+<p>Wedding Bells</p>
+<p>Congratulations to James McGrath</p>
+<p>Cross East &amp; Aoife Munroe from Partry</p>
+<p>who were married in Cross Church on</p>
+<p>Friday last, Congratulations also to</p>
+<p>Michael Glynn, Gortaroe, Cong &amp;</p>
+<p>Jenny O’Donnell from Waterford who</p>
+<p>were married in Cong Church on Satur-</p>
+<p>day last. Wishing both couples every happiness in the</p>
+<p>years ahead.</p>
+<p>Art &amp; Yoga Classes</p>
+<p>Yoga &amp; Self-Care Classes – Cong, Tuesday mornings.</p>
+<p>10-week term starting 12th January. All levels, shapes</p>
+<p>&amp; sizes welcome.</p>
+<p>Breath &amp; Colour – One-day painting &amp; breathwork</p>
+<p>workshop. Cong, Sunday 10th January, 10am–4pm.</p>
+<p>Weekly Art Classes – Cong, Wednesday mornings.</p>
+<p>10-week term starting 13th January.</p>
+<p>For details: <a href="https://www.denisehogan.ie" target="_blank" rel="noopener noreferrer">www.denisehogan.ie</a> or call/text 087</p>
+<p>6731199. Limited spaces – booking essential. Gift</p>
+<p>vouchers available.</p>
+<p>Neale GAA Lotto Results</p>
+<p>The winning numbers drawn were 17, 20, 25 &amp; 27.</p>
+<p>There was no Jackpot winner. Next week&#x27;s Jackpot</p>
+<p>now stands at €4,000.</p>
+<p>Gold Member Winners; Gerry Flannery &amp; Marie</p>
+<p>Walsh-Cosgrove. each winning €30</p>
+<p>Online Winner of €25; Mary T. McGrath</p>
+<p>Offline Winner of €25; Vincent Campbell.</p>
+<p>Congratulations to all the winners. Next Lotto Draw is</p>
+<p>Tuesday December 22nd in Mellotte’s, The Neale.</p>
+<p>Tickets available in Ryan’s Hotel, Lydon’s Lodge,</p>
+<p>Danagher’s, Melotte’s, Midway Stores, and O’Malley’s</p>
+<p>Cross Online tickets available at: <a href="https://www.smartlotto.ie/" target="_blank" rel="noopener noreferrer">www.smartlotto.ie/</a></p>
+<p>theneale</p>
+<p>Annual St. Stephen’s Day Walk</p>
+<p>Annual St. Stephen&#x27;s Day Walk from The Crossroads</p>
+<p>Community Centre. Saturday the 26th of</p>
+<p>December. Registration from 11.30am walk at 12pm. A</p>
+<p>lovely way to walk off the turkey and meet with friends</p>
+<p>home for Christmas. Donations only for The</p>
+<p>Crossroads Community Centre</p>
+<p>Annual Clonbur 5K Fun Run/Walk</p>
+<p>(following the Clonbur Woods parkrun route) on</p>
+<p>Sunday December 27th at 12 noon. Registration, start/</p>
+<p>finish and delicious refreshments afterwards in Clonbur</p>
+<p>Community Centre All proceeds this year to Cancer</p>
+<p>Care West. Everyone welcome, even if you only want to</p>
+<p>call for a cuppa to show your support, all greatly</p>
+<p>appreciated. Thank you.</p>
+<p>Accord Castlebar –Office Administrator</p>
+<p>Accord have a vacancy for an office administrator for</p>
+<p>the Castlebar office. (15 hours per week) The role</p>
+<p>involves dealing with enquiries from those seeking the</p>
+<p>services of ACCORD, &amp; the completion of the range of</p>
+<p>administrative tasks &amp; duties required to support the</p>
+<p>Castlebar centre in the delivery of services.</p>
+<p>The successful candidate will have:</p>
+<p>Computer and IT Skills including Excel, Word,</p>
+<p>PowerPoint and Microsoft Teams. Genuine interest in</p>
+<p>supporting the professional delivery of our services.</p>
+<p>Please email C.V. (including references) together with a</p>
+<p>covering letter to Breda Landy Horgan</p>
+<p><a href="mailto:blandyhorgan@gmail.com" target="_blank" rel="noopener noreferrer">blandyhorgan@gmail.com</a> Closing Date for</p>
+<p>applications is Tuesday 22nd December 2026.</p>
+<p>Cong-Cross-The Neale</p></div>
       <div class="note-box">Note: The text version is made automatically from the PDF and may contain errors, so please check the original PDF.</div>
     </div>
 
     <section class="parish-section">
       <h2 class="section-heading">Other TUAM ARCHDIOCESE Parishes</h2>
       <input id="parish-filter" class="parish-filter" type="search" placeholder="Filter parishes..." aria-label="Filter parishes" />
-      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="an cheathrú rua"><a class="parish-link" href="ancheathruarua.html" target="_blank" rel="noopener noreferrer">An Cheathrú Rua</a></li><li class="parish-item" data-name="an cnoc indreabhán"><a class="parish-link" href="ancnocindreabhn.html" target="_blank" rel="noopener noreferrer">An Cnoc Indreabhán</a></li><li class="parish-item" data-name="annaghdown/corrandulla"><a class="parish-link" href="annaghdowncorrandulla.html" target="_blank" rel="noopener noreferrer">Annaghdown/Corrandulla</a></li><li class="parish-item" data-name="athenry"><a class="parish-link" href="athenry.html" target="_blank" rel="noopener noreferrer">Athenry</a></li><li class="parish-item" data-name="balla-mayo abbey"><a class="parish-link" href="ballamayoabbey.html" target="_blank" rel="noopener noreferrer">Balla-Mayo Abbey</a></li><li class="parish-item" data-name="ballindine (kilvine)"><a class="parish-link" href="ballindinekilvine.html" target="_blank" rel="noopener noreferrer">Ballindine (Kilvine)</a></li><li class="parish-item" data-name="ballyhaunis (annagh)"><a class="parish-link" href="ballyhaunisannagh.html" target="_blank" rel="noopener noreferrer">Ballyhaunis (Annagh)</a></li><li class="parish-item" data-name="bekan"><a class="parish-link" href="bekan.html" target="_blank" rel="noopener noreferrer">Bekan</a></li><li class="parish-item" data-name="carnacon (burriscarra)"><a class="parish-link" href="carnacon.html" target="_blank" rel="noopener noreferrer">Carnacon (Burriscarra)</a></li><li class="parish-item" data-name="castlebar (aglish)"><a class="parish-link" href="castlebar.html" target="_blank" rel="noopener noreferrer">Castlebar (Aglish)</a></li><li class="parish-item" data-name="cummer &amp; kilmoylan"><a class="parish-link" href="cummerkilmoylan.html" target="_blank" rel="noopener noreferrer">Cummer &amp; Kilmoylan</a></li><li class="parish-item" data-name="headford-claran (killursa &amp; killower)"><a class="parish-link" href="headford.html" target="_blank" rel="noopener noreferrer">Headford-Claran (Killursa &amp; Killower)</a></li><li class="parish-item" data-name="islandeady-glenisland"><a class="parish-link" href="islandeadyglenisland.html" target="_blank" rel="noopener noreferrer">Islandeady-Glenisland</a></li><li class="parish-item" data-name="louisburgh (kilgeever)"><a class="parish-link" href="louisburghkilgeever.html" target="_blank" rel="noopener noreferrer">Louisburgh (Kilgeever)</a></li><li class="parish-item" data-name="partry (ballyovey)"><a class="parish-link" href="partryballyovey.html" target="_blank" rel="noopener noreferrer">Partry (Ballyovey)</a></li><li class="parish-item" data-name="tuam (cathedral parish)"><a class="parish-link" href="tuamparish.html" target="_blank" rel="noopener noreferrer">Tuam (Cathedral Parish)</a></li><li class="parish-item" data-name="westport (aughaval)"><a class="parish-link" href="westportaughaval.html" target="_blank" rel="noopener noreferrer">Westport (Aughaval)</a></li></ul>
+      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="an cheathrú rua"><a class="parish-link" href="ancheathruarua.html" target="_blank" rel="noopener noreferrer">An Cheathrú Rua</a></li><li class="parish-item" data-name="an cnoc indreabhán"><a class="parish-link" href="ancnocindreabhn.html" target="_blank" rel="noopener noreferrer">An Cnoc Indreabhán</a></li><li class="parish-item" data-name="annaghdown/corrandulla"><a class="parish-link" href="annaghdowncorrandulla.html" target="_blank" rel="noopener noreferrer">Annaghdown/Corrandulla</a></li><li class="parish-item" data-name="athenry"><a class="parish-link" href="athenry.html" target="_blank" rel="noopener noreferrer">Athenry</a></li><li class="parish-item" data-name="ballyhaunis (annagh)"><a class="parish-link" href="ballyhaunisannagh.html" target="_blank" rel="noopener noreferrer">Ballyhaunis (Annagh)</a></li><li class="parish-item" data-name="bekan"><a class="parish-link" href="bekan.html" target="_blank" rel="noopener noreferrer">Bekan</a></li><li class="parish-item" data-name="carnacon (burriscarra)"><a class="parish-link" href="carnacon.html" target="_blank" rel="noopener noreferrer">Carnacon (Burriscarra)</a></li><li class="parish-item" data-name="castlebar (aglish)"><a class="parish-link" href="castlebar.html" target="_blank" rel="noopener noreferrer">Castlebar (Aglish)</a></li><li class="parish-item" data-name="cummer &amp; kilmoylan"><a class="parish-link" href="cummerkilmoylan.html" target="_blank" rel="noopener noreferrer">Cummer &amp; Kilmoylan</a></li><li class="parish-item" data-name="glenamaddy-williamstown"><a class="parish-link" href="glenamaddywilliamstown.html" target="_blank" rel="noopener noreferrer">Glenamaddy-Williamstown</a></li><li class="parish-item" data-name="headford-claran (killursa &amp; killower)"><a class="parish-link" href="headford.html" target="_blank" rel="noopener noreferrer">Headford-Claran (Killursa &amp; Killower)</a></li><li class="parish-item" data-name="louisburgh (kilgeever)"><a class="parish-link" href="louisburghkilgeever.html" target="_blank" rel="noopener noreferrer">Louisburgh (Kilgeever)</a></li><li class="parish-item" data-name="tuam (cathedral parish)"><a class="parish-link" href="tuamparish.html" target="_blank" rel="noopener noreferrer">Tuam (Cathedral Parish)</a></li><li class="parish-item" data-name="westport (aughaval)"><a class="parish-link" href="westportaughaval.html" target="_blank" rel="noopener noreferrer">Westport (Aughaval)</a></li></ul>
     </section>
   </div>
   <footer class="pp-footer"><div class="footer-inner"><span>© 2026 Parish Press</span><a class="pp-credits-link" href="/credits/">Photo credits</a></div></footer>

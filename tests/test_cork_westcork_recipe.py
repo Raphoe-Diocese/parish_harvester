@@ -1,30 +1,20 @@
+"""Each West Cork parish shows its own weekly sheet. Until 23/12/2026 all five showed the family leaflet (FOP-), which has no
+Mass times, so three of them had no Christmas Masses although their own sheet printed them."""
 from __future__ import annotations
 
 import json
 from pathlib import Path
-import unittest
+
+import pytest
+
+RECIPES = Path(__file__).resolve().parent.parent / "parishes" / "recipes" / "cork_and_ross"
 
 
-REPO = Path(__file__).resolve().parent.parent
-RECIPE = REPO / "parishes" / "recipes" / "cork_and_ross" / "aughadown.json"
-
-
-class WestCorkFamilyRecipeTests(unittest.TestCase):
-    def test_harvests_family_file_once_without_pinning_the_date(self) -> None:
-        recipe = json.loads(RECIPE.read_text(encoding="utf-8"))
-        self.assertEqual(recipe["parish_key"], "aughadown")
-        self.assertEqual(recipe["diocese"], "cork_and_ross")
-        self.assertEqual(recipe["start_url"], "https://westcorkparishes.ie/newsletters")
-        self.assertEqual(recipe["site_type"], "http_scrape_newest_pdf")
-        self.assertEqual(recipe["href_patterns"], ["FOP-"])
-        self.assertIn("FOP-", recipe["example_url"])
-        self.assertFalse(recipe["steps"][0].get("use_captured_url"))
-        siblings = {p.name for p in (REPO / "parishes" / "recipes" / "cork_and_ross").glob("*.json")}
-        self.assertIn("aughadown.json", siblings)
-        for banned in (
-            "castlehavenmyross.json",
-            "kilmacabea.json",
-            "raththeislands.json",
-            "skibbereen.json",
-        ):
-            self.assertNotIn(banned, siblings)
+@pytest.mark.parametrize("key, start", [("aughadown", "Augh-"), ("castlehavenmyross", "Cast-"), ("kilmacabea", "Kilm-"),
+                                        ("raththeislands", "Rath-"), ("skibbereen", "Skib-")])
+def test_each_parish_takes_its_own_sheet_from_the_list(key, start):
+    recipe = json.loads((RECIPES / f"{key}.json").read_text(encoding="utf-8"))
+    assert (recipe["parish_key"], recipe["diocese"], recipe["site_type"]) == (key, "cork_and_ross", "http_scrape_newest_pdf")
+    assert recipe["start_url"] == "https://westcorkparishes.ie/newsletters"
+    assert recipe["href_patterns"] == [start]
+    assert not recipe["steps"][0].get("use_captured_url")

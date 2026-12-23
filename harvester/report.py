@@ -908,10 +908,14 @@ def merge_diocese_reports(reports: list[dict]) -> dict:
 
 
 def _saved_copies(current_dir: Path, key: str) -> list[Path]:
-    copies = [current_dir / f"{key}.pdf", _proof_pdf_path(current_dir, key)]
+    """This parish's saved copies of the week. None at all when the published one was taken down as a wrong paper."""
+    from .keep_this_week import taken_down
+
     docs = current_dir.parent.parent / "docs" / "parishes"
-    copies += sorted(docs.glob(f"*/{key}.pdf")) if docs.is_dir() else []
-    return [p for p in copies if p.is_file()]
+    published = [p for p in sorted(docs.glob(f"*/{key}.pdf")) if p.is_file()] if docs.is_dir() else []
+    if any(taken_down(p) for p in published):
+        return []
+    return [p for p in (current_dir / f"{key}.pdf", _proof_pdf_path(current_dir, key)) if p.is_file()] + published
 
 
 def _same_file_as(entry: dict, copies: list[Path]) -> Path | None:

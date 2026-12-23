@@ -94,8 +94,10 @@ def test_the_parishes_that_lost_their_times_have_them_again():
     for folder, keys in want.items():
         rows = json.loads((ROOT / f"parishes/christmas_2026/{folder}.json").read_text(encoding="utf-8"))["parishes"]
         for key in keys:
-            assert rows[key]["keep_until_newer"] is True, key
             assert {s["day"] for s in rows[key]["services"]} >= {"Christmas Eve", "Christmas Day"}, key
+            if rows[key]["newsletter_date"] >= "2026-12-20":  # its own newer newsletter was found (Cong, 23/12/2026) and speaks now
+                continue
+            assert rows[key]["keep_until_newer"] is True, key
             assert check.retained_evidence_errors(rows[key], ROOT / "docs", folder, key, key) == []
 
 

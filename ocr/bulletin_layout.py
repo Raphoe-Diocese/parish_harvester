@@ -420,10 +420,24 @@ _MOSTLY_DATE_LINE_RE = re.compile(
     r"\d{1,2}(?:st|nd|rd|th|ú|u)?(?:\s+of)?\s+"
     r"[A-Za-zÀ-ÿ][\wÀ-ÿ'’.\-]*"
     r"(?:\s+[A-Za-zÀ-ÿ][\wÀ-ÿ'’.\-]*){0,3}"
-    r"\s+20\d{2}\s*$"
+    r",?\s+20\d{2}\s*$"
+)
+# The same with the Sunday's name after it: "20th December 2026 – Fourth Sunday of Advent", "20 December 2026 (Cycle B)".
+_DATE_AND_NAME_RE = re.compile(
+    r"(?P<date>.*20\d{2})\s*[-–—(,]+\s*[^-–—(,]{0,30}\b(?:sunday|advent|christmas|lent|easter|ordinary|feast|solemnity|week|year|cycle)\b"
+    r"[^.:;]{0,30}$", re.I
+)
+_TOP_LINES = 12
+# The weekend itself as a line: "Saturday 19th & Sunday 20th December 2026".
+_WEEKEND_DATE_LINE_RE = re.compile(
+    r"(?i)^(?:sat(?:urday)?|vigil)\.?,?\s+\d{1,2}(?:st|nd|rd|th)?(?:\s+[a-z]{3,9})?\s*(?:&|and|/|–|-|to)\s*"
+    r"sun(?:day)?\.?,?\s+\d{1,2}(?:st|nd|rd|th)?(?:\s+of)?\s+[a-z]{3,9}\.?,?\s+20\d{2}\s*$"
 )
 _MEMORIAL_DATE_RE = re.compile(
     r"(?i)\b(?:died|death|anniversar(?:y|ies)|in\s+memory|deceased|\brip\b)\b"
+)
+_ENDS_ON_A_DEATH_RE = re.compile(
+    r"(?i)\b(?:died|death|passed\s+away|buried|anniversar(?:y|ies)|born)(?:\s+(?:on|of|was|occurs|is))?\s*:?\s*$"
 )
 _WEEK_BEGINNING_NUMERIC_RE = re.compile(
     r"(?i)\bweek\s+beginning\b\D{0,20}(\d{1,2})[./-](\d{1,2})[./-](20\d{2})"
@@ -459,11 +473,20 @@ def _line_is_issue_stamp(line: str) -> bool:
     return False
 
 
+def _is_named_date_line(line: str) -> bool:
+    """A date with the Sunday's name after it, or a whole weekend as a line. A notice further down can look the same
+    ("13th December 2026, 3rd Sunday of Advent" over last week's collections), so see _is_a_notices_date."""
+    line = _tidy_issue_source(line)
+    named = _DATE_AND_NAME_RE.match(line)
+    return bool(_WEEKEND_DATE_LINE_RE.match(line) or (named and _MOSTLY_DATE_LINE_RE.match(named["date"])))
+
+
 def _tidy_issue_source(line: str) -> str:
     """Normalise OCR punctuation and a masthead URL fused with its date."""
     text = (line or "").replace("’", "'").replace("‘", "'")
     text = re.sub(r"[“”„]", " ", text)
     text = re.sub(r"(\d)\s*[*]+\s*", r"\1 ", text)
+    text = re.sub(r"([A-Za-z]),\s*(20\d{2})\b", r"\1 \2", text)  # "20th December, 2026"
     return re.sub(
         r"(?i)^\s*(?:https?://|www\.)\S+\s+(?=sunday\s+\d)",
         "",
@@ -596,16 +619,38 @@ def _winning_issue_line(text: str, not_after: str = "") -> tuple[str, str] | Non
             ceiling = None
     lines = [_SPACE_RE.sub(" ", line).strip() for line in (text or "").splitlines()]
     for idx, line in enumerate(lines):
-        if not line or not _line_is_issue_stamp(line):
+        if not line or not (_line_is_issue_stamp(line) or _is_named_date_line(line)):
+            continue
+        # "... who died on" / "13 December 2026": the day a person died, broken over two lines (Adamstown 20/12/2026).
+        if _MOSTLY_DATE_LINE_RE.match(line) and idx and _ENDS_ON_A_DEATH_RE.search(lines[idx - 1]):
             continue
         parsed = _date_on_issue_line(line, ceiling)
         if parsed is None:
+            continue
+        if not _line_is_issue_stamp(line) and _is_a_notices_date(lines, idx, parsed, ceiling):
             continue
         later = _joined_second_sunday(lines, idx, parsed, ceiling)
         if later is not None:
             return later[0], later[1].isoformat()
         return line, parsed.isoformat()
     return None
+
+
+_MONEY_RE = re.compile(r"(?i)\b(?:collections?|offertory|offerings?|envelopes?|lotto|total)\b|[€£]\s?\d")
+
+
+def _is_a_notices_date(lines: list[str], idx: int, parsed: date, ceiling: date | None) -> bool:
+    """A date with a Sunday's or a feast's name after it dates a paper from its top only.
+
+    "16th December 2026 (Christmas concert)" is a notice, and so is last Sunday's name over its collections or
+    anywhere below the top of the paper.
+    """
+    if parsed.weekday() < 5:
+        return True
+    if parsed == ceiling:
+        return False
+    after = [line for line in lines[idx + 1:] if line][:2]
+    return sum(map(bool, lines[:idx])) >= _TOP_LINES or bool(_MONEY_RE.search(" ".join([lines[idx], *after])))
 
 
 _ISSUE_JOINER_ONLY_RE = re.compile(r"^\s*(?:&|and|to|–|-)\s*$", re.I)
@@ -692,6 +737,22 @@ def _mark_withheld_header(header: str, iso: str) -> str:
     return cleaned.replace("<header", "<header" + extra, 1)
 
 
+_MASTHEAD_RE = re.compile(r'<header class="ocr-parish-masthead"[^>]*data-parish-name="([^"]*)"[^>]*>.*?</header>', re.S)
+
+
+def seen_for(header: str, harvest_iso: str) -> bool:
+    """A person read this paper for this Sunday: a slip in its own heading does not hide it (Greenhills 20/12/2026)."""
+    day = (harvest_iso or "").strip()[:10]
+    return bool(day) and f'data-seen-for="{day}"' in (header or "")
+
+
+def mark_seen(header: str, harvest_iso: str) -> str:
+    """The masthead of a paper a person read: this Sunday's date, and the mark that says so."""
+    day = harvest_iso.strip()[:10]
+    clean = _set_masthead_date(re.sub(r' data-seen-for="[^"]*"', "", header), day)
+    return re.sub(r"(<header\b[^>]*)>", rf'\1 data-seen-for="{day}">', clean, count=1)
+
+
 def withhold_stale_issue_bodies(fragment: str, harvest_iso: str) -> str:
     """Drop a parish body whose own date is before this harvest week.
 
@@ -725,6 +786,9 @@ def withhold_stale_issue_bodies(fragment: str, harvest_iso: str) -> str:
             continue
         end += len("</header>")
         header, body = part[:end], part[end:]
+        if seen_for(header, harvest):
+            out.append(part)
+            continue
         # The body's own dated issue line decides, irrespective of language.
         # A date already stamped on the masthead is not enough.
         plain = _html_to_issue_text(body)
@@ -775,6 +839,9 @@ def restamp_masthead_dates(fragment: str, *, not_after: str = "") -> str:
             continue
         end += len("</header>")
         header, body = part[:end], part[end:]
+        if seen_for(header, not_after):
+            out.append(part)
+            continue
         text = re.sub(r"<[^>]+>", "\n", body)
         text = html.unescape(text)
         lines = [_SPACE_RE.sub(" ", line).strip() for line in text.splitlines()]
@@ -1006,8 +1073,11 @@ def structure_ocr_html(
     parish_urls: dict[str, str] | None = None,
     single_parish_name: str | None = None,
     parish_page_spans: dict[str, tuple[int, int]] | None = None,
+    seen_names: Iterable[str] = (),
 ) -> str:
     """Idempotent reader layout: parish mastheads + real section headings.
+
+    ``seen_names``: parishes whose paper a person read for this Sunday, so a slip in its printed date does not hide it.
 
     Page order is preserved. No accordion / ``<details>``. Existing
     ``ocr-parish-masthead`` blocks are kept. Topic headings already marked
@@ -1244,6 +1314,9 @@ def structure_ocr_html(
     harvest = (bulletin_date or "").strip()[:10]
     if not harvest:
         return linked
+    if names := {name.strip() for name in seen_names}:
+        linked = _MASTHEAD_RE.sub(
+            lambda m: mark_seen(m[0], harvest) if html.unescape(m[1]).strip() in names else m[0], linked)
     return withhold_stale_issue_bodies(linked, harvest)
 
 
