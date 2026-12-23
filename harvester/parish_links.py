@@ -102,6 +102,11 @@ def _mine(root: Path, folder: str, key: str) -> str:
     return key + folder.replace("_", "")
 
 
+def is_lasting(url: str) -> bool:
+    """True for a link that hands over the newest paper itself, the same link every week: /bulletin/raphoe/drumholm-parish."""
+    return bool(_RAPHOE_OWN.search(url or "")) and "drive.google" not in url
+
+
 def place(folder: str, key: str, url: object, *, root: Path = ROOT) -> tuple[str, str] | None:
     """(kind, address) for one address of a parish; None when a reader should not be sent there."""
     if not (url := _http(url)):

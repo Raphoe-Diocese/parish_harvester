@@ -121,6 +121,23 @@ def test_the_offices_own_lines_come_before_the_schools_on_the_same_page(monkeypa
         assert made[key]["contacts"][0]["key"] == "+35345879730"
 
 
+def test_a_number_that_says_it_is_somebody_elses_is_not_the_parish_office():
+    """Killeigh's "Parish office" was "Revolut Instalment To Kevin at 087 ..." (referee, 23/12/2026)."""
+    import contact_directory as cd
+
+    said = lambda context, label="", name="Killeigh": cd.said_plainly({"context": context, "label": label}, name)  # noqa: E731
+    for other in ("Revolut Instalment To Kevin at 087 1111111", "MABS - (0761) 07 20 00", "HSE: 053 943 0100", "Gretta- 086 1111111. Easter- 086 2222222.",
+                  "Parish Hall booking Phone James at 087 1111111", "Would you like to join the Parish Folk Group? Please contact Trina 085 1111111",
+                  "Tel. +353 (0) 1 4082568 (Civil Letter of Freedom for marriage abroad)", "PIONEERS: (087) 1111111"):
+        assert not said(other), other
+    assert not said("Tel: 059 647 3131", "Parish Historian") and not said("087 1111111", "For more information, please contact Eileen")
+    for own in ("021 4778055", "Tel: 066 1234567", "Parish Mobile: 085-1111111", "Call us on: 043 668 6270 or complete the form below...", "Call Now Button",
+                "31 Herbert Avenue, Dublin 4, D04 X2W6 \u2022 Email: [email protected]; Mobile: 086-1111111", "Killeigh 057 1111111 / Rahan: 057 2222222",
+                "Tel \u2013 068 21188 / E-mail \u2013 listowel@dioceseofkerry.ie", "Monday to Thursday 9am-2pm (01 8423865) and"):
+        assert said(own), own
+    assert said("01 847 7740", "DONATE")      # a word of the website's menu on the line above
+
+
 def test_no_other_number_is_guessed_to_be_the_office_when_its_own_is_known(tmp_path):
     import contact_directory as cd
 

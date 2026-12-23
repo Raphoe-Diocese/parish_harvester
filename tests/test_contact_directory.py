@@ -263,6 +263,8 @@ def test_five_digit_local_numbers_and_office_names():
     assert cd.phone_key("027 56398") == cd.phone_key("+353 27 56398") == cd.phone_key("02756398") == "+3532756398"      # Bantry
     assert cd.phone_key("(098) 25551") == "+3539825551" and cd.phone_key("047-81122") == "+3534781122"      # Westport, Monaghan
     assert cd.phone_key("02 29 12 31") is None                 # the numbers of a draw
+    assert cd.far_from("+3539721154", "kildare_and_leighlin") and not cd.far_from("+3539721154", "killala")   # a slip on Bagenalstown's page
+    assert not cd.far_from("+3532756398", "cork_and_ross") and not cd.far_from("+353214346711", "raphoe")
     assert cd.phone_key("028 9269 2218") == "+442892692218"    # Northern Ireland, not Skibbereen
     rows = [
         {"kind": "phone", "key": "+35350421497", "value": "0504 21497", "label": "Parish office", "raw_label": "",

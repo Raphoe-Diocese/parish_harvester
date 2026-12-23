@@ -172,6 +172,25 @@ def test_no_hotel_and_no_school_stands_as_the_parish_office():
     assert [label for label, _ in links] == ["Facebook", "Diocese page"] and not any("ballymascanlon.com" in url for _, url in links)
 
 
+def test_a_reader_is_told_the_date_of_the_paper_at_the_parishs_own_link(monkeypatch):
+    """Drumholm, Frank 23/12/2026: "is permanent page but not this week's"."""
+    link = "https://www.parishpress.net/bulletin/raphoe/drumholm-parish"
+    assert pl.links("raphoe", "drumholm-parish") == [("newsletter", link)] and pl.is_lasting(link)
+    monkeypatch.setattr(hp, "WEEK", ["2026-12-20"])
+    old = {"outcome": "failed", "diagnosis": {"second_look": "refused: heading date 2026-12-13 is not this weekend"}}
+    assert hp._found_there(old) == "13/12/2026"
+    assert hp._found_there({"outcome": "failed", "error": "Stale bulletin rejected for mega PDF (bulletin date 2026-11-29, date_behind_of_target)"}) == "29/11/2026"
+    assert hp._found_there({"outcome": "failed", "error": "Stale (bulletin date 2008-09-07, date_behind_of_target)"}) == ""   # some other file
+    assert hp._found_there({"outcome": "failed", "error": "Stale (bulletin date 2026-12-27, date_ahead_of_target)"}) == ""
+    assert hp._found_there(dict(old, outcome="ok")) == "" and hp._found_there(None) == ""
+    page = hp.holding_page("Drumholm (Ballintra)", "raphoe", "", links=[("newsletter", link)], found="13/12/2026")
+    assert f'<a class="pp-go" data-kind="newsletter" href="{link}"' in page
+    assert "The parish puts each week's newsletter at" in page and "When we last looked, the newest one we found was for 13/12/2026." in page
+    assert "We know of no website" not in page
+    # its own last text here says the same thing better
+    assert "When we last looked" not in hp.holding_page("X", "raphoe", "", links=[], last=("13/12/2026", "x-ocr.html"), found="13/12/2026")
+
+
 def test_every_parish_of_a_diocese_has_a_contacts_card(tmp_path):
     from scripts import contact_directory as cd
 

@@ -172,8 +172,19 @@ def _norm(text: str) -> str:
 # ---------------------------------------------------------------- contacts in text
 # Area codes that still have five-digit local numbers (8 digits in all).
 # Until 23/12/2026 north and west Cork, Monaghan, Tuam and Mayo were left out, so no landline there was ever listed.
-SHORT_AREAS = {"022", "024", "025", "026", "027", "028", "029", "047", "058", "062", "063", "067", "068", "069",
-               "093", "095", "096", "097", "098", "099"}
+# With the dioceses they are in: "+353 97 21154" on Bagenalstown's page is 059 97 21154 with a slip in it, not a number in Belmullet.
+SHORT_AREAS = {
+    "022": "cloyne cork_and_ross kerry", "024": "cloyne waterford_and_lismore", "025": "cloyne cork_and_ross limerick waterford_and_lismore",
+    "026": "cork_and_ross cloyne kerry", "027": "cork_and_ross kerry", "028": "cork_and_ross", "029": "cloyne kerry limerick", "047": "clogher kilmore armagh",
+    "058": "waterford_and_lismore cloyne", "062": "cashel_and_emly waterford_and_lismore limerick", "063": "cloyne limerick",
+    "067": "killaloe cashel_and_emly clonfert", "068": "kerry", "069": "limerick kerry", "093": "tuam galway clonfert", "095": "tuam galway",
+    "096": "killala tuam", "097": "killala", "098": "tuam", "099": "galway tuam"}
+
+
+def far_from(key: str, diocese: str) -> bool:
+    """True for a five-digit number of an area at the other end of the country."""
+    m = re.fullmatch(r"\+353(\d\d)\d{5}", key or "")
+    return bool(m) and diocese not in SHORT_AREAS.get("0" + m[1], diocese).split()
 
 
 def phone_key(raw: str) -> str | None:
@@ -1176,6 +1187,30 @@ _SCHOOL_MAIL = re.compile(
 _SAYS_WHOSE = re.compile(r"office|presbytery|parochial|parish (?:phone|tel|cent(?:re|er))|emergency|priest|secretary|curate|sacrist|\bfr\b|\brev\b|\bp\.?p\b", re.I)
 
 
+# A number with no name beside it is called "Parish office" only when its line holds nothing but the number and words like these.
+# "Revolut Instalment To Kevin at 087 ..." and "MABS - (0761) 07 20 00" stood there as well until 23/12/2026.
+_PLAIN_LINE = re.compile(
+    r"^(?:tel(?:ephones?)?|phones?|ph|mob(?:ile)?|mbl|e-?mail|mail|landline|locall|numbers?|nos?|web(?:site)?|parish|duty|house|home|cell|personal|call|us|on|now"
+    r"|button|click|get|in|touch|can|we|help|contact|map|address|reception|emergenc(?:y|ies)|welcome|mass|times|directions|complete|form|below|temporary|option"
+    r"|into|open|this|from|diocese|pastoral|area|protected|being|spambots|need|javascript|enabled|view|it|mon-?(?:day)?-?(?:fri)?(?:day)?|tue(?:sday)?s?|wed(?:nesday)?|thu(?:rsday)?s?|fri(?:day)?|sat(?:urday)?"
+    r"|sun(?:day)?|am-\d*pm?|co(?:unty)?|street|road|rd|avenue|ave|dublin|cork|kerry|galway|mayo|sligo|clare|limerick|tipperary|waterford|kilkenny|wexford"
+    r"|wicklow|carlow|kildare|laois|offaly|(?:west)?meath|louth|longford|cavan|monaghan|donegal|leitrim|roscommon|antrim|armagh|derry|down|tyrone|fermanagh"
+    r"|ireland|\w{1,3})$", re.I)
+_FOR_A_PURPOSE = re.compile(r"\bcontact (?!us|details|number|no|info)[a-z]|\binterested\b|\bjoin\b|\brevolut\b|\bhistorian\b|\bfolk\b|\bbook (?:a|seats)\b|\bbooking\b"
+                            r"|\bchairperson\b|\bcouncil\b|\bsupport\b|\bcrisis\b|\baccount\b|\b(?:hse|aa|na|svp|gaa|ica)\b", re.I)
+
+
+def said_plainly(c: dict, name: str) -> bool:
+    """True when nothing beside a number says that it is somebody else's: "Tel: 021 4778055", "31 Herbert Avenue, Dublin 4, Mobile: ..."."""
+    line = re.sub(r"\S+@\S+|\[email.?protected\]|https?://\S+|www\.\S+|\binfo\(at\)\S+", " ", html.unescape(str(c.get("context") or "")))
+    if _FOR_A_PURPOSE.search(f'{c.get("label") or ""} | {line}'):
+        return False
+    words = re.findall(r"[^\W\d_][\w'’\-]*", line)
+    left = [w for w in words if not _PLAIN_LINE.match(w) and _norm(w) not in _norm(name)]
+    first = re.match(r"\W*(?:tel(?:ephone)?|phone)\W", line, re.I) or any(len(w) > 3 and _norm(w) in _norm(name) for w in words)  # "Tel: ..." or its own name
+    return len(left) <= (2 if first else 0) or (len(left) <= 4 and bool(re.search(r"\b(?:street|road|avenue|co\.? \w)", line, re.I)))
+
+
 def a_schools_mail(c: dict) -> bool:
     return c.get("kind") == "email" and bool(_SCHOOL_MAIL.search(str(c.get("key") or c.get("value") or "").strip()))
 
@@ -1424,11 +1459,13 @@ def build_model(data: dict, site: Path | None = None, office: dict | None = None
                     if c["key"] in news_keys or c["key"] in {o["key"] for o in official} \
                             or c["key"] in SVP_REGION_KEYS:
                         continue
-                    if not_the_office(c, key):
+                    if not_the_office(c, key) or (c["kind"] == "phone" and far_from(c["key"], dio)):
                         continue
                     o = dict(c)
                     o["raw_label"] = c.get("label") or ""
                     lab = tidy_label(c.get("label") or "")
+                    if _norm(lab) in idx and _norm(lab) != _norm(name):
+                        continue                          # "The Lough" beside a number on Ballyphehane's page: another parish's
                     if not lab or re.match(r"(?:address|ireland|dublin|parish|contact|office hours|opening hours|"
                                            r"please note|(?:call )?now button)\b", lab, re.I) or \
                             re.fullmatch(r"[A-ZÁÉÍÓÚ][\w'’\-]+", lab) or \
@@ -1442,10 +1479,16 @@ def build_model(data: dict, site: Path | None = None, office: dict | None = None
                     o["official"] = "diocese website" if _site_root(c.get("source") or "") in DIOCESE_HOSTS.get(dio, ()) \
                         else "parish website"
                     official.append(o)
+            def elses(o: dict) -> bool:                     # a number that is only guessed to be the office's, on a line that says it is not
+                return o["kind"] == "phone" and bool(o.get("guessed")) and not said_plainly(o, name)
+
             # Where the office's own lines are known, no other number on that website is guessed to be it: those are the schools'.
             known = {_site_root(o.get("source") or "") for o in official if o.get("own") and o["kind"] == "phone"}
-            official = [o for o in official if o["kind"] != "phone" or not o.get("guessed") or _site_root(o.get("source") or "") not in known]
-            official = best_office(official, phones=4, emails=3) if known else best_office(official)
+            if known:
+                official = best_office([o for o in official if not elses(o) and not (
+                    o["kind"] == "phone" and o.get("guessed") and _site_root(o.get("source") or "") in known)], phones=4, emails=3)
+            else:                                          # nothing moves up into the place of a number that goes
+                official = [o for o in best_office(official) if not elses(o)]
             local_svp = any(r["category"] == "svp" for r in contacts)
             if not contacts and not links and not page and not official and _norm(name) not in idx:
                 continue                                  # a parish of the diocese has a card, even when we know nothing but its name
