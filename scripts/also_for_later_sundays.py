@@ -180,7 +180,10 @@ def main(argv: list[str] | None = None, status_path: Path = PARISH_STATUS_PATH, 
         for key, words in said.read + said.none:
             coming.pop(key, None)
             old = entries.get(key) or {"sha256": have(key)["last_pdf_sha256"], "printed": on_its_front(key, status, path), "why": words}
-            entries[key] = {**old, "by": "a person"} | ({"why": words} if [key, words] in said.read else {"no_other": words})
+            entries[key] = {**old, "by": "a person", "no_other": words}
+            if [key, words] in said.read:
+                entries[key] = {**entries[key], "why": words}
+                entries[key].pop("no_other")
         for key, words in said.coming:
             coming[key] = {"sha256": have(key)["last_pdf_sha256"], "words": words}
     entries = {key: row for key, row in entries.items() if key not in coming}

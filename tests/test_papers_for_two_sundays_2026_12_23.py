@@ -3,9 +3,9 @@
 On Sunday 27/12/2026 the paper of 20/12 stays up when the harvest finds nothing newer and the paper is listed, by exact file,
 as one that gives that Sunday too (parishes/also_for_later_sundays.json). Its own date is shown.
 """
+import asyncio
 import json
 import re
-import subprocess
 from datetime import date
 from pathlib import Path
 
@@ -15,7 +15,7 @@ from reportlab.pdfgen import canvas
 from harvester import keep_this_week
 from harvester.bulletin_freshness import apply_freshness_safety_net, build_mega_stitch_results, pdf_sha256, pdf_text_sha256
 from harvester.fetcher import FetchResult
-from harvester.keep_this_week import is_read_paper, keep_papers_for_this_sunday_too, papers_for_this_sunday_too, result_is_read_paper
+from harvester.keep_this_week import NO_PROOF_ERROR, is_read_paper, keep_papers_for_this_sunday_too, papers_for_this_sunday_too, result_is_read_paper
 from harvester.report import _result_to_report_entry, generate_report
 from harvester.report_quality import reject_future_dated_downloads
 from harvester.stitcher import stitch_mega_pdf
@@ -25,13 +25,15 @@ from scripts import put_in_parish_paper as put_in_tool
 
 T = date(2026, 12, 27)
 WEEK, LAST = T.isoformat(), "2026-12-20"
+STANDING = ("Priest on duty Father Murphy Presbytery Main Street telephone office hours weekday mornings\n"  # stands in every paper
+            "Baptisms Saturday afternoons weddings six months notice sacristan webcam safeguarding contact")
 OLD = "Parish of Somewhere\n20th December 2026\nFourth Sunday of Advent\nSunday 27th Mass 10am\nNo newsletter until 10th January 2027"
 
 
 def _pdf(path: Path, text: str) -> Path:
     path.parent.mkdir(parents=True, exist_ok=True)
     c = canvas.Canvas(str(path), pagesize=(595, 842), pageCompression=0)
-    for i, line in enumerate((text + "\n" + "Notices of the parish\n" * 12).split("\n")):
+    for i, line in enumerate((text + "\n" + STANDING + "\nNotices of the parish" * 8).split("\n")):
         c.drawString(60, 760 - 20 * i, line)
     c.showPage()
     c.save()
@@ -61,10 +63,9 @@ def _result(**more):
     return FetchResult(**{"key": "a", "display_name": "A", "status": "error", "url": "https://a.ie/", "error": "timed out", **more})
 
 
-def _stale(day, why="date_behind_of_target"):
-    """What fetch_parish hands back for an old paper: refused, and the file gone because it looked further."""
-    return _result(is_stale=True, stale_reason=why, error=f"Stale bulletin rejected for mega PDF (bulletin date {day}, {why})",
-                   diagnosis={"bulletin_date": day, "stale_reason": why})
+def _stale(refused=None, why="date_behind_of_target"):
+    """What fetch_parish hands back for an old paper: refused, the download gone, the paper itself kept aside."""
+    return _result(is_stale=True, stale_reason=why, error=f"Stale bulletin rejected for mega PDF (bulletin date unknown, {why})", refused_path=refused)
 
 
 def _says_no_other(parish):
@@ -88,26 +89,28 @@ def test_the_list_is_by_exact_file_and_by_sunday(parish):
 def test_a_paper_that_is_still_the_newest_there_stays(parish):
     paper, _status, row, root = parish
     for found in (_result(status="ok", error="", file_path=_pdf(root / "same.pdf", OLD)),                       # the same words again
-                  _result(status="ok", error="", file_path=_pdf(root / "saved.pdf", OLD + "\nSaved once more")),  # the same Sunday's, saved again
+                  _result(status="ok", error="", file_path=_pdf(root / "saved.pdf", OLD + "\nSaved again")),     # one line put right
                   _result(is_stale=True, stale_reason="date_behind_of_target", file_path=paper),
-                  _stale(LAST), _stale("unknown", "unchanged_pdf_from_prior_week"), _stale("unknown", "unchanged_pdf_text_from_prior_week")):
+                  _stale(paper), _stale(_pdf(root / "x/a.pdf", OLD)), _stale(None, "unchanged_pdf_from_prior_week")):
         kept, result = _keep(found, parish)
         assert kept == ["a"] and result.status == "ok" and not result.is_stale and result.url == row["url"], found
         assert Path(result.file_path).read_bytes() == paper.read_bytes()
         assert result.diagnosis["kept_evidence"]["last_pdf_sha256"] == row["last_pdf_sha256"] and result.diagnosis["kept_evidence"]["last_pdf_week"] == WEEK
 
 
+OLDER = "Parish of Somewhere\n13th December 2026\nThird Sunday of Advent\nToy appeal, choir practice Tuesday, thanks to the flower arrangers"
+CAROLS = "Parish of Somewhere\nCarols on Sunday 20th December at the crib\nHappy Christmas to everybody at home and far away\nMass times over Christmas"
+
+
 def test_finding_nothing_is_no_proof(parish):
     """20/12/2026: the harvest came back empty from 113 parishes that had a paper the week before; 72 had a new one."""
     _paper, _status, _row, root = parish
-    older = lambda: _pdf(root / "older.pdf", "Parish of Somewhere\n13th December 2026\nThird Sunday of Advent")  # noqa: E731
-    unplaced = lambda: _pdf(root / "poster.pdf", "Parish of Somewhere\nChristmas greetings to all")  # noqa: E731
     asked = []
     look = lambda keys, sunday: asked.append(keys) or []  # noqa: E731
     nothing = lambda: (_result(), _result(error="HTTP 403"), _result(status="skipped", error="off"), _result(status="html_link", error=""),  # noqa: E731
-                       _stale("2026-12-13"), _result(status="ok", error="", file_path=older()),   # an older one than ours: the wrong file was picked
-                       _stale("2027-01-03", "date_ahead_of_target"),                              # something newer that was refused
-                       _result(is_stale=True, stale_reason="x", file_path=unplaced()), _result(error="Too many pages: 40 pages (max 16)"))
+                       _stale(_pdf(root / "o.pdf", OLDER)), _result(status="ok", error="", file_path=_pdf(root / "older.pdf", OLDER)),  # the wrong file was picked
+                       _stale(), _stale(_pdf(root / "c.pdf", CAROLS)), _stale(_pdf(root / "n.pdf", "Parish of Somewhere\n3rd January 2027"), "date_ahead_of_target"),
+                       _result(error="Too many pages: 40 pages (max 16)"), _result(error=NO_PROOF_ERROR))
     for found in nothing():
         kept, result = _keep(found, parish, look_again=look)
         assert kept == [] and result is found, found
@@ -128,13 +131,32 @@ def test_a_page_that_has_none_for_this_sunday_is_asked_for_our_own_paper(parish)
     kept, result = _keep(none(), parish, look_again=look(_result(status="ok", error="", file_path=_pdf(root / "x/a.pdf", OLD))))
     assert kept == ["a"] and asked == [(["a"], date(2026, 12, 20))] and Path(result.file_path).read_bytes() == paper.read_bytes()
     assert "gives this Sunday's Masses too, and its page still gives that paper" in result.diagnosis["second_look"]
-    for answer in (_result(), _result(status="ok", error="", file_path=_pdf(root / "y/a.pdf", "Parish of Somewhere\n20th December 2026\nAnother paper"))):
+    for answer in (_result(), _result(status="ok", error="", file_path=_pdf(root / "y/a.pdf", CAROLS))):
         assert _keep(none(), parish, look_again=look(answer))[0] == []           # the page does not work, or gives something else
-    # A second run of the same week never takes down what the first one proved, and a newer paper still wins.
+    # A second run of the same week never takes down what the first one proved, unless something else is there now.
     status.write_text(json.dumps({"target_date": WEEK, "parishes": {"a": dict(row, last_pdf_week=WEEK)}}))
     assert _keep(_result(), parish)[0] == ["a"]
-    assert _keep(_stale("2027-01-03", "date_ahead_of_target"), parish)[0] == []
-    assert _keep(_result(status="ok", error="", file_path=_pdf(root / "n.pdf", "Parish of Somewhere\n27th December 2026\nThe Holy Family")), parish)[0] == []
+    for other in (_result(error=NO_PROOF_ERROR), _stale(_pdf(root / "n.pdf", CAROLS)),
+                  _result(status="ok", error="", file_path=_pdf(root / "h.pdf", "Parish of Somewhere\n27th December 2026\nThe Holy Family"))):
+        assert _keep(other, parish)[0] == [], other
+
+
+def test_the_harvest_keeps_the_refused_paper_aside(tmp_path, monkeypatch):
+    """Looking further replaces the download; which paper was refused must still be known afterwards."""
+    from types import SimpleNamespace
+
+    from harvester import fetcher
+
+    paper = _pdf(tmp_path / "raw/a.pdf", OLD)
+    before = paper.read_bytes()
+
+    async def none(*a, **k):
+        paper.unlink(missing_ok=True)
+        return None
+    monkeypatch.setattr(fetcher, "_stale_rescue_from_discovery", none)
+    entry = SimpleNamespace(key="a", display_name="A", pattern="F", content_type="pdf", bulletin_page="", example_url="", website="")
+    got = asyncio.run(fetcher._recover_stale_bulletin(_result(status="ok", error="", url="https://a.ie/x.pdf", file_path=paper), entry, T, paper, None, {}, {}))
+    assert got.is_stale and not paper.exists() and got.refused_path.read_bytes() == before
 
 
 def test_a_newer_paper_always_wins(parish):
@@ -163,7 +185,7 @@ def test_a_kept_paper_passes_every_later_gate(parish, monkeypatch):
     _paper, status, row, root = parish
     monkeypatch.setattr(keep_this_week, "person_read_json", lambda path=None: root / "none.json")
     monkeypatch.setattr(keep_this_week, "later_sundays_json", lambda path=None: root / "also_for_later_sundays.json")
-    _kept, result = _keep(_stale(LAST), parish)
+    _kept, result = _keep(_stale(parish[0]), parish)
     assert result_is_read_paper(result, WEEK)
     apply_freshness_safety_net([result], T, retry_queue_path=root / "retry.json")
     assert result.status == "ok" and not result.is_stale
@@ -296,38 +318,44 @@ def test_the_list_that_is_kept_is_whole():
     assert all(re.fullmatch(r"[0-9a-f]{64}", row["sha256"]) and row["words"].strip() for rows in coming.values() for row in rows.values())
 
 
-def test_words_a_person_typed_stay_with_their_paper(tmp_path, monkeypatch):
-    """Eleven scans that a person typed stay up for 27/12: the Sunday run reads every page again and would lose those words."""
-    head = '<header class="ocr-parish-masthead" data-parish-name="{0}"><h2>{0}</h2></header>\n<p class="page-label">Page {1}</p>'
-    page = "<div>" + "".join(head.format(n, p) + f"<p>{n} typed</p>\n<hr>\n" for n, p in (("A &amp; Co", 4), ("B", 5), ("C", 7))) + "</div>"
-    assert put_in_tool.words_on_page(page, "B") == '<p class="page-label">Page 1</p><p>B typed</p>'
-    assert put_in_tool.words_on_page(page, "C") == '<p class="page-label">Page 1</p><p>C typed</p>'
-    assert put_in_tool.words_on_page(page, "D") == ""
-    # last week's page is cleared away before this runs, so it is taken from what was last published
-    docs = tmp_path / "docs"
-    (docs / "bulletins").mkdir(parents=True)
-    for day, text in ((LAST, page), ("2026-12-13", "older")):
-        (docs / "bulletins" / f"raphoe-{day}-ocr.html").write_text(text)
-    monkeypatch.chdir(tmp_path)
-    git = ["git", "-c", "user.name=t", "-c", "user.email=t"]
-    for what in (["init", "-q"], ["add", "."], ["commit", "-q", "-m", "x"]):
-        subprocess.run(git + what, check=True)
-    for old in (docs / "bulletins").iterdir():
-        old.unlink()
-    (docs / "mega_pdf").mkdir()
-    (docs / "mega_pdf" / "raphoe_mega_bulletin.pages.json").write_text(json.dumps(
-        {"parishes": {"a": {"display_name": "A & Co"}, "b": {"display_name": "B"}, "gone": {"display_name": "D"}}}))
-    status = tmp_path / "parish_status.json"
+def test_words_a_person_typed_stay_with_their_paper(tmp_path, monkeypatch, capsys):
+    """Scans that a person typed stay up for 27/12: the Sunday run reads every page again and would lose those words."""
+    docs, status = tmp_path / "docs", tmp_path / "parish_status.json"
+    (docs / "mega_pdf").mkdir(parents=True)
+    (docs / "mega_pdf" / "raphoe_mega_bulletin.pages.json").write_text(json.dumps({"parishes": {k: {"display_name": k} for k in ("a", "b", "bad", "last")}}))
     status.write_text(json.dumps({"target_date": WEEK, "parishes": {
-        "a": {"last_pdf_sha256": "a" * 64}, "b": {"last_pdf_sha256": "n" * 64}, "c": {"last_pdf_sha256": "c" * 64}, "gone": {"last_pdf_sha256": "d" * 64}}}))
-    for key, sha, diocese in (("a", "a", "raphoe"), ("b", "b", "raphoe"), ("c", "c", "derry"), ("gone", "d", "raphoe")):
-        put_in_tool.note_typed(diocese, key, sha * 64, put_in_tool.typed_json(status))
+        "a": {"last_pdf_sha256": "a" * 64}, "b": {"last_pdf_sha256": "n" * 64}, "c": {"last_pdf_sha256": "c" * 64},
+        "bad": {"last_pdf_sha256": "d" * 64}, "last": {"last_pdf_sha256": "e" * 64}}}))
+    for key, sha, diocese in (("a", "a", "raphoe"), ("b", "b", "raphoe"), ("c", "c", "derry"), ("bad", "d", "raphoe"), ("last", "e", "raphoe")):
+        put_in_tool.note_typed(diocese, key, sha * 64, f"<p>{key} typed</p>", put_in_tool.typed_json(status))
     put = []
-    monkeypatch.setattr(put_in_tool, "put_words", lambda *what: put.append(what[:3]))
-    assert put_in_tool.typed_again("raphoe", Path("docs"), status) == ["a"]      # b has a newer paper, c is in another diocese
-    assert put == [("raphoe", "a", '<p class="page-label">Page 1</p><p>A &amp; Co typed</p>')]
+
+    def put_words(diocese, key, words, *_):
+        if key == "bad":
+            raise ValueError("the words have 1 pages, the paper has 2")
+        put.append((diocese, key, words))
+    monkeypatch.setattr(put_in_tool, "put_words", put_words)
+    assert put_in_tool.typed_again("raphoe", docs, status) == ["a", "last"]      # b has a newer paper, c is in another diocese
+    assert put == [("raphoe", "a", "<p>a typed</p>"), ("raphoe", "last", "<p>last typed</p>")]
+    assert "::warning::raphoe/bad" in capsys.readouterr().out                    # and one that fails does not stop the next
+    held = json.loads(Path("parishes/words_by_a_person.json").read_text(encoding="utf-8"))["papers"]
+    assert all(re.fullmatch(r"[0-9a-f]{64}", sha) and put_in_tool.LABEL.search(note["words"]) and "/" in note["paper"] for sha, note in held.items())
     # the copy the page is made from knows that the paper is for this Sunday too
     (tmp_path / "also_for_later_sundays.json").write_text(json.dumps({WEEK: {"a": {"sha256": "a" * 64, "printed": LAST}}}))
     (tmp_path / "work").mkdir()
     assert papers_for_this_sunday_too(WEEK, put_in_tool._copy(status, str(tmp_path / "work"))) == {"a": LAST}
     assert "scripts.put_in_parish_paper typed" in (Path(__file__).parent.parent / ".github/workflows/ocr-bulletin.yml").read_text()
+
+
+def test_a_shared_link_does_not_call_an_earlier_paper_this_weeks(tmp_path):
+    from scripts import enrich_site
+
+    folder = tmp_path / "parishes/raphoe"
+    folder.mkdir(parents=True)
+    row = lambda day: {"outcome": "ok", "display_name": "Ardara", "diocese": "Raphoe Diocese", "bulletin_date": day, "bulletin_date_uk": layout.format_uk_date(day)}  # noqa: E731
+    for key in ("ardara", "inver"):
+        (folder / f"{key}.html").write_text("<html><head><title>x</title></head><body><h1>x</h1></body></html>")
+    enrich_site.improve_pages(tmp_path, {"target_date": WEEK, "parishes": {"ardara": row(LAST), "inver": row(WEEK)}})
+    said = [re.search(r'<meta name="description" content="([^"]*)"', (folder / f"{key}.html").read_text())[1] for key in ("ardara", "inver")]
+    assert said[0].startswith("The latest Ardara parish newsletter we have found (20/12/2026)")
+    assert said[1].startswith("This week&#x27;s Ardara parish newsletter we have found (27/12/2026)")

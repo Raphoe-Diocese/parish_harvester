@@ -433,37 +433,45 @@ def _dated_outside_week(pdf: Path, target: date) -> bool:
     return found is not None and not start <= found <= end
 
 
-def _is_that_paper(row: dict, file: Path | None) -> bool:
-    """True when *file* is the paper we have: the same file, or the same words in a new copy."""
+def _words(pdf: Path) -> set[str]:
+    from harvester.bulletin_freshness import read_pdf_page_texts
+
+    return set(re.findall(r"[^\W_]{2,}", " ".join(read_pdf_page_texts(Path(pdf))).lower()))
+
+
+def _is_that_paper(row: dict, ours: Path | None, file: Path | None) -> bool:
+    """True when *file* is the paper we have: the same file, the same words, or nearly the same (a web page printed again,
+    a paper saved again with one line put right)."""
     from harvester.bulletin_freshness import pdf_sha256, pdf_text_sha256
 
     if file is None or not Path(file).is_file():
         return False
     if row.get("last_pdf_sha256") and pdf_sha256(Path(file)) == row["last_pdf_sha256"]:
         return True
-    return bool(row.get("last_pdf_text_sha256")) and pdf_text_sha256(Path(file)) == row["last_pdf_text_sha256"]
+    if row.get("last_pdf_text_sha256") and pdf_text_sha256(Path(file)) == row["last_pdf_text_sha256"]:
+        return True
+    if ours is None:
+        return False
+    here, there = _words(ours), _words(Path(file))
+    return len(here) >= 40 and len(here & there) >= 0.9 * len(here | there)
 
 
-def _what_is_there(result, row: dict, printed: date, target: date) -> str:
-    """What the harvest met at the parish: "same" (the paper we have is still the one there), "other" (a newer one, or one
-    that nobody can place) or "" (nothing that settles it)."""
-    from harvester.bulletin_freshness import read_pdf_page_texts, saved_bulletin_issue_date, week_window
+def _what_is_there(result, row: dict, ours: Path | None, printed: date, target: date) -> str:
+    """What the harvest met at the parish: "same" (the paper we have is still the one there), "other" (another one, whether
+    it was taken or refused) or "" (nothing that settles it)."""
+    from harvester.bulletin_freshness import read_pdf_page_texts
 
-    file = Path(result.file_path) if getattr(result, "file_path", None) else None
-    if file is not None and file.is_file():
-        if _is_that_paper(row, file):
+    files = (getattr(result, "file_path", None), getattr(result, "refused_path", None))
+    met = next((Path(file) for file in files if file and Path(file).is_file()), None)
+    if met is not None:
+        if _is_that_paper(row, ours, met):
             return "same"
-        found, _way = saved_bulletin_issue_date(file, target=target, url=None)
-        dates = [found] if found is not None else _first_heading_dates(read_pdf_page_texts(file), target)
-        if not dates or max(dates) >= week_window(target)[0]:
-            return "other"
-        return "same" if max(dates) >= printed else ""  # one older than ours says nothing about the newest
-    # The file is gone when the harvest looked further afterwards; what it read on it is kept.
+        heading = _first_heading_dates(read_pdf_page_texts(met), target)
+        return "" if heading and max(heading) < printed else "other"  # one older than ours says nothing about the newest
     own = result.diagnosis if isinstance(getattr(result, "diagnosis", None), dict) else {}
-    why = str(getattr(result, "stale_reason", "") or own.get("stale_reason") or "")
-    if why.startswith("unchanged_pdf") or (why == "date_behind_of_target" and own.get("bulletin_date") == printed.isoformat()):
+    if str(getattr(result, "stale_reason", "") or own.get("stale_reason") or "").startswith("unchanged_pdf"):
         return "same"
-    return "other" if getattr(result, "is_stale", False) and why != "date_behind_of_target" else ""
+    return "other" if getattr(result, "is_stale", False) or getattr(result, "error", "") == NO_PROOF_ERROR else ""
 
 
 # The website answered and its list was read, but no paper for this Sunday stood there. A website that did not answer, a
@@ -498,6 +506,7 @@ def keep_papers_for_this_sunday_too(
 
     notes = _notes_for_this_sunday_too(target.isoformat(), status_path)
     rows = _status_rows(status_path) if notes else {}
+    ours: dict[str, Path] = {}
     how: dict[int, str] = {}
     ask: dict[str, list[int]] = {}
     for i, result in enumerate(results):
@@ -506,7 +515,11 @@ def keep_papers_for_this_sunday_too(
             continue
         own = result.diagnosis if isinstance(getattr(result, "diagnosis", None), dict) else {}
         took = getattr(result, "status", "") == "ok" and not getattr(result, "is_stale", False)
-        met = _what_is_there(result, row, date.fromisoformat(note["printed"]), target)
+        source = _published_pdf(result.key, published_root)
+        if source is None or taken_down(source):
+            continue
+        ours[result.key] = source
+        met = _what_is_there(result, row, source, date.fromisoformat(note["printed"]), target)
         if took and (own.get("source") == "parish_upload" or met == "other"):
             continue  # something newer: that is the paper for this Sunday
         if note.get("no_other"):
@@ -521,14 +534,12 @@ def keep_papers_for_this_sunday_too(
         found = {r.key: r for r in look_again([results[i].key for i in places], date.fromisoformat(printed))}
         for i in places:
             again = found.get(results[i].key)
-            if again is not None and again.status == "ok" and _is_that_paper(rows[again.key], again.file_path):
+            if again is not None and again.status == "ok" and _is_that_paper(rows[again.key], ours[again.key], again.file_path):
                 how[i] = "its page still gives that paper and has none for this Sunday"
     kept: dict[str, str] = {}
     for i, why in sorted(how.items()):
         result = results[i]
-        source, row, printed = _published_pdf(result.key, published_root), rows[result.key], str(notes[result.key]["printed"])
-        if source is None or taken_down(source):
-            continue
+        source, row, printed = ours[result.key], rows[result.key], str(notes[result.key]["printed"])
         Path(raw_dir).mkdir(parents=True, exist_ok=True)
         dest = Path(raw_dir) / f"{result.key}.pdf"
         shutil.copyfile(source, dest)

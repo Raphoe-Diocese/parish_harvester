@@ -4279,6 +4279,10 @@ def improve_pages(site: Path, status: dict) -> int:
     diocese_names = {_status_diocese_folder(row): _diocese_short(row.get("diocese") or "")
                      for row in parishes.values() if row.get("diocese")}
     changed = 0
+    try:
+        last_sunday = (date.fromisoformat(str(status.get("target_date"))[:10]) - timedelta(days=7)).isoformat()
+    except ValueError:
+        last_sunday = ""
     for page in site.glob("parishes/*/*.html"):
         original = text = page.read_text(encoding="utf-8", errors="replace")
         # A compatibility redirect owns its title and canonical URL. Looking
@@ -4317,8 +4321,10 @@ def improve_pages(site: Path, status: dict) -> int:
         where = f" | {diocese}" if diocese else ""
         kind = " (text)" if is_text else " (PDF)" if is_pdf else ""
         title = f"{name} Parish Newsletter{kind}{when}{where} | Parish Press"
+        # A paper of last Sunday that is for this one too (the Christmas break) is the latest we have, not this week's.
+        last = str(row.get("bulletin_date") or "")[:10] <= last_sunday if last_sunday and row.get("bulletin_date") else False
         description = (
-            f"{'This week' if current else 'The latest'}'s {name} parish newsletter we have found"
+            f"{'The latest' if last or not current else "This week's"} {name} parish newsletter we have found"
             f"{' (' + _date_uk(row) + ')' if when else ''}"
             f"{', ' + diocese if diocese else ''}: Mass times, notices and parish news. "
             "Read the PDF or the searchable text."

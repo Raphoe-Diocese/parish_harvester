@@ -251,3 +251,17 @@ def test_rerun_is_identical_strip_restores_and_no_pdf_or_text_change(tmp_path):
         assert dl.strip_marks(p.read_text(encoding="utf-8")) == text, p
     for p, data in pdfs_ocr.items():
         assert p.read_bytes() == data
+
+
+def test_an_earlier_paper_that_is_for_this_sunday_too_says_which_one_it_is(tmp_path):
+    """Christmas 2026: the paper of 20/12 may stand for 27/12. The list says so before anybody taps."""
+    site = _site(tmp_path)
+    zeta = site / "parishes/raphoe/zeta.html"
+    zeta.write_text(zeta.read_text().replace("<p>newsletter</p>", '<header class="ocr-parish-masthead" data-seen-for="2026-12-13" data-also-printed="2026-12-06"></header>'))
+    dl.main(str(site))
+    page = (site / "dioceses/raphoe/index.html").read_text(encoding="utf-8")
+    top = re.search(r'<section class="pp-dl-wk".*?</section>', page, re.S).group(0)
+    assert '>Zeta <small>newsletter of 06/12/2026, for this Sunday too</small></a>' in top and top.count("<small>") == 1
+    before = page
+    dl.main(str(site))
+    assert (site / "dioceses/raphoe/index.html").read_text(encoding="utf-8") == before

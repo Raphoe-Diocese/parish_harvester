@@ -190,7 +190,9 @@ def classify(path: Path, week_iso: str, status_rows: dict) -> Page:
         not has_pdf and bool(issue) and issue.group(1) < week_iso
     )
     if not older:
-        return Page("week", pdf=pdf.name) if has_pdf else Page("none")
+        # In the Christmas break an earlier Sunday's paper may stand for this one too: the list says which one it is.
+        also = re.search(r'data-also-printed="(\d{4}-\d{2}-\d{2})"', text)
+        return Page("week", date=_uk(also[1]) if also else "", pdf=pdf.name) if has_pdf else Page("none")
     date = ""
     if stale:
         m = _DATE.search(html.unescape(stale.group(2)))
@@ -384,8 +386,9 @@ def _top_html(index: Path, items: list[Item], week: str, also: list[Item] = ()) 
                 continue
             pdf_href = _esc(_rel(index, i.file.with_name(i.page.pdf)))
             label = _esc(i.name)
+            of = f" <small>newsletter of {i.page.date}, for this Sunday too</small>" if i.page.date else ""
             lis.append(
-                f'<li><a class="pp-dl-n" href="{page_href}">{i.name_html}</a>'
+                f'<li><a class="pp-dl-n" href="{page_href}">{i.name_html}{of}</a>'
                 f'<a class="pp-dl-pdf" href="{pdf_href}" target="_blank" rel="noopener noreferrer" '
                 f'aria-label="{label} newsletter (PDF)">PDF</a></li>'
             )
