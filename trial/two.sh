@@ -1,1 +1,1 @@
-python trial/grab.py $1 4
+python trial/cert2.py $1 4
