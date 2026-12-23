@@ -179,3 +179,86 @@ def test_a_newsletter_that_is_a_web_page_is_printed(tmp_path, web, monkeypatch):
         assert list(last_look.last_look(results, entries, T, tmp_path / "raw", print_pages=printer, get=get, published_root=tmp_path, status_path=tmp_path / "none.json")) == taken
         assert (results[0].status == "ok") == bool(taken)
     assert asked == ["https://a.ie/newsletter-27th-december-2026/"] * 2
+
+
+def test_a_newsletter_in_pictures_comes_with_all_its_pages(tmp_path, web, monkeypatch):
+    """Ballymote's stood on the site as its second page alone."""
+    import io
+
+    from PIL import Image
+
+    def picture(shade):
+        out = io.BytesIO()
+        Image.new("L", (900, 1200), shade).save(out, "JPEG")
+        return out.getvalue()
+    monkeypatch.setattr(keep_this_week, "_read_picture", lambda pdf: "Parish newsletter Sunday 27th December Mass 10am")
+    monkeypatch.setattr(keep_this_week, "picture_without_a_newsletter", lambda pdf: False)
+    site, _, get = web
+    names = ["27th-December-2026_page-0002.jpg", "27th-December-2026_page-0001.jpg", "27th-December-2026_page-0001-300x212.jpg"]
+    site["https://a.ie/"] = "".join(f'<a href="/u/{name}">Newsletter</a>' for name in names)
+    site.update({f"https://a.ie/u/{name}": picture(150 + n) for n, name in enumerate(names)})
+    look = last_look.find(T, {}, ["https://a.ie/"], tmp_path / "a.pdf", get=get)
+    assert look.url == "https://a.ie/u/27th-December-2026_page-0001.jpg" and last_look._pages(look.file) == 2
+    assert last_look.page_series("https://a.ie/december 27th 2026 newsletter p2.jpg", {"https://a.ie/december 27th 2026 newsletter p1.jpg"})[0].endswith("p1.jpg")
+    assert last_look.page_series("https://a.ie/Newsletter-27-12-26.pdf", {"https://a.ie/Newsletter-27-12-26.pdf"}) == ["https://a.ie/Newsletter-27-12-26.pdf"]
+
+
+@pytest.mark.parametrize("lines, address, taken", [
+    (("Weekday Masses", "Saturday 5th December 7pm", "Sunday 6th December 11am", "Tuesday 8th December"), "Islandeady-27-12-2026.pdf", False),    # an old paper under a new name
+    (("25th October 2026", "Thirtieth Sunday in Ordinary Time"), "Weekly-27-12-2026.pdf", False),
+    (("Our Masses", "Saturday 26th 7pm", "Sunday 27th 10am", "Friday 1st January 11am"), "Newsletter-27-12-2026.pdf", True),
+    (("Our Masses", "Saturday 26th 7pm", "Sunday 27th 10am", "Friday 1st January 11am"), "x7.pdf", True),                                         # its days say enough
+    (("Our Masses", "Sunday 20th 10am", "Friday 25th", "Saturday 26th 7pm", "Sunday 27th 10am", "Friday 1st January"), "x7.pdf", False),          # last Sunday's, that looks ahead
+    (("Forbidden", "You don't have permission to access this resource"), "december-27th-2026.pdf", False)])
+def test_what_counts_as_proof(tmp_path, lines, address, taken):
+    paper = _pdf(tmp_path / "p.pdf", *lines)
+    assert bool(last_look.proof(paper, f"https://a.ie/{address}", T, None, "", True)) == taken
+
+
+def test_a_date_that_we_made_up_ourselves_proves_nothing(tmp_path, monkeypatch):
+    """Charleville and Three Patrons hand over an old paper whatever name is asked for."""
+    from PIL import Image
+    from reportlab.lib.utils import ImageReader
+
+    scan = tmp_path / "s.pdf"
+    c = canvas.Canvas(str(scan))
+    c.drawImage(ImageReader(Image.new("L", (900, 1200), 200)), 0, 0, 595, 842)
+    c.save()
+    monkeypatch.setattr(keep_this_week, "_read_picture", lambda pdf: "Parish newsletter Masses Sunday 27th December 10am")
+    asked = lambda url, **k: bool(last_look.proof(scan, url, T, None, "", True, **k))  # noqa: E731
+    assert not asked("https://a.ie/download/27th-december-2026/?id=6247", named=False)
+    assert asked("https://a.ie/uploads/2026/12/27th-December-2026.jpg")
+
+
+@pytest.mark.parametrize("address, was", [
+    ("https://www.mayo.ie/getmedia/2a5a340e/Ballycroy-20-12-2026.pdf", "https://www.mayo.ie/getmedia/2a5a340e/Ballycroy-27-12-2026.pdf"),
+    ("https://charlevilleparish.ie/download/20th-december-2026/?id=6247", "https://charlevilleparish.ie/download/27th-december-2026/?id=6247")])
+def test_a_website_that_takes_any_name_is_not_believed(tmp_path, monkeypatch, address, was):
+    """mayo.ie (nine parishes), charlevilleparish.ie, threepatrons.org and Newtowncashel's pictures: the old paper, whatever name is asked for."""
+    scan = _pdf(tmp_path / "made/undated.pdf", "Mass Sunday 10am", "Sunday 27th December").read_bytes()
+    host, asked = address.split("/")[2], []
+
+    def get(url, cap=0):
+        asked.append(url)
+        return (200, "application/pdf", scan, url) if host in url and url.count("/") > 3 else (404, "", b"", url)
+    look = last_look.find(T, {"2026-12-20": address}, [f"https://{host}/"], tmp_path / "a.pdf", get=get)
+    assert look.file is None and was in asked and len([url for url in asked if "27" in url]) <= 3     # and it is not asked fourteen times
+    dated = _pdf(tmp_path / "made/dated.pdf", "27th December 2026").read_bytes()                        # the paper says it itself
+    look = last_look.find(T, {"2026-12-20": address}, [], tmp_path / "b.pdf", get=lambda url, cap=0: (200, "application/pdf", dated, url))
+    assert look.why == "this Sunday's date is printed on it"
+
+
+@pytest.mark.parametrize("sunday, taken", [("Third Sunday in Advent", False), ("Fourth Sunday of Advent. Next week: the Holy Family", False),
+                                           ("The Holy Family of Jesus, Mary and Joseph", True), ("Our Masses", True)])
+def test_the_church_sunday_on_it(tmp_path, sunday, taken):
+    """Ballycroy's and Newtowncashel's papers of 13 December came back as 20 December's."""
+    paper = _pdf(tmp_path / "p.pdf", sunday, "Mass Sunday 27th December 10am")
+    assert bool(last_look.proof(paper, "https://a.ie/Newsletter-27-12-2026.pdf", T, None, "", True)) == taken
+
+
+def test_a_diocese_website_needs_a_paper_to_compare_with(tmp_path):
+    """Eight Kerry parishes were given one paper, "20.12.2026.pdf"."""
+    assert not last_look.proof(_pdf(tmp_path / "p.pdf", "27th December 2026"), "https://www.dioceseofkerry.ie/up/2026/12/27.12.2026.pdf", T, None, "", False)
+    named = _pdf(tmp_path / "q.pdf", "MOYVANE PARISH NEWSLETTER", "27th December 2026")
+    assert last_look.proof(named, "https://www.dioceseofkerry.ie/up/27.12.26.pdf", T, None, "", False, parish="Moyvane")
+    assert not last_look.proof(named, "https://www.dioceseofkerry.ie/up/27.12.26.pdf", T, None, "", False, parish="Sneem")

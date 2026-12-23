@@ -3269,6 +3269,10 @@ async def fetch_all(
                 error=str(result) or f"{type(result).__name__} with no message",
             ))
         else:
+            if result.status == "ok" and not (result.file_path and Path(result.file_path).is_file()):
+                # Kildare, 23/12/2026: "found", then thrown out as too small, and still called found with no file behind it.
+                result.status, result.file_path = "error", None
+                result.error = result.error or "Found, but there is no usable file"
             final.append(result)
 
     return final
