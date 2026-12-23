@@ -1,4 +1,4 @@
-name: Trial our own server (test copy, reads only)
+name: Trial honest or Chrome (test copy, reads only)
 on:
   push:
     branches: [claude/trial-apt]
@@ -7,20 +7,16 @@ permissions:
 jobs:
   ask:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
-    strategy:
-      fail-fast: false
-      matrix:
-        n: [1, 2, 3]
+    timeout-minutes: 25
     steps:
-      - run: |
-          curl -s -m 10 https://api.ipify.org; echo
-          for u in https://templecroneparish.ie/bulletin/raphoe/templecrone https://parishofraphoe.ie/wp-content/uploads/parish-bulletins/unassigned/raphoe/test-parish/bulletin.pdf https://kilbarronparish.ie/bulletin/raphoe/kilbarron https://newtownkilleaparish.ie/bulletin/raphoe/newtown-killea/ https://www.parishpress.net/bulletin/raphoe/drumholm-parish https://www.parishpress.net/bulletin/raphoe/gort-a-choirce https://milfordrathmullanparishes.ie/bulletins/ https://carrickonline.net/links/st-columbas-church-newsletter https://www.steunanscathedral.ie/; do
-            h=$(echo "$u" | cut -d/ -f3)
-            echo "== $h  A: $(dig +short A $h | tr '\n' ' ') AAAA: $(dig +short AAAA $h | tr '\n' ' ')"
-            for i in 1 2; do
-              curl -sS -o /tmp/b -L -m 40 -A 'ParishPress/1.0 (+https://www.parishpress.ie/)' -w "%{http_code} %{content_type} ip %{remote_ip} connect %{time_connect} total %{time_total} size %{size_download} %{url_effective}\n" "$u" 2>&1 | cut -c1-300
-              head -c 160 /tmp/b | tr -d '\000' | tr '\n' ' ' | cut -c1-160; echo
-            done
-            echo | timeout 15 openssl s_client -connect $h:443 -servername $h 2>/dev/null | openssl x509 -noout -subject -enddate 2>/dev/null | tr '\n' ' '; echo
-          done
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+          persist-credentials: false
+          sparse-checkout: |
+            parishes
+      - uses: actions/checkout@v5
+        with:
+          path: _t
+          persist-credentials: false
+      - run: python3 _t/trial/ua.py
