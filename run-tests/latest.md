@@ -1,18 +1,16 @@
-# Run tests — run 51410194163
+# Run tests — run 51416361639
 
 - Title: A newsletter for two or three Sundays stays up in the Christmas break when nothing newer is found
-- Event: pull_request · branch claude/christmas-break · commit a0d3f6f0
-- Started: 2026-12-23T18:44:29Z · updated: 2026-12-23T18:51:57Z
-- Result: **failure**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/51410194163
+- Event: pull_request · branch claude/christmas-break · commit 56e73f62
+- Started: 2026-12-23T19:15:05Z · updated: 2026-12-23T19:21:09Z
+- Result: **success**
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/51416361639
 
 ## Jobs
 
-- test: failure
-    - step 'Run tests': failure
+- test: success
 
-## Warnings and errors (1)
+## Warnings and errors (0)
 
-- failure: 1
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/51410194163) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/51416361639) for details.
