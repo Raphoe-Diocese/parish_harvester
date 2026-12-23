@@ -1,10 +1,10 @@
-# Run tests — run 51277646376
+# Run tests — run 51279853085
 
 - Title: Real newsletters for 48 parishes, five wrong papers down, Christmas times for 855 parishes
-- Event: pull_request · branch claude/wrong-papers · commit 872266b7
-- Started: 2026-12-23T07:36:40Z · updated: 2026-12-23T07:42:54Z
+- Event: pull_request · branch claude/wrong-papers · commit e90a8a2c
+- Started: 2026-12-23T07:49:43Z · updated: 2026-12-23T07:57:07Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/51277646376
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/51279853085
 
 ## Jobs
 
@@ -13,4 +13,4 @@
 ## Warnings and errors (0)
 
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/51277646376) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/51279853085) for details.
