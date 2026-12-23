@@ -252,3 +252,22 @@ def test_newtown_no_longer_shows_the_masses_of_waterford_city():
     row = json.loads((ROOT / "parishes/christmas_lists_2026.json").read_text(encoding="utf-8"))["parishes"]["waterford_and_lismore/newtownwaterford"]
     assert "waterford_and_lismore/newtownwaterford" not in pairs
     assert {(s["church"], s["time"]) for s in row["services"]} == {("Kill", "6pm"), ("Kilmacthomas", "11am")}
+
+
+def test_a_list_read_in_a_newsletter_that_is_no_longer_up_leads_to_the_parishs_page(tmp_path):
+    """Kinsealy's Masses stand in Malahide's newsletter of 20/12. Played through for 27/12, Malahide had none, and the dead link would
+    have kept the whole site from going live."""
+    lists = {**SOURCES, "limerick": {"url": "https://www.parishpress.ie/parishes/limerick/adare.pdf", "name": "Adare newsletter", "dated": "2026-12-20"}}
+    row = {"raheen": {"services": [mass(25, "11am", "11:00", "Raheen")]}}
+    folder = tmp_path / "parishes/limerick"
+    folder.mkdir(parents=True)
+    (folder / "adare.html").write_text("Adare")
+    assert "https://www.parishpress.ie/parishes/limerick/adare.html" in built(tmp_path, row, lists=lists)[2]
+    (folder / "adare.pdf").write_bytes(b"%PDF")
+    NAMES_NOW = {**NAMES, "adare": {**NAMES["adare"], "bulletin_date": "2026-12-20"}}
+    source = lambda names: enrich_site._where_it_is_now(tmp_path, names, dict(lists["limerick"]))  # noqa: E731
+    assert source(NAMES_NOW).endswith("adare.pdf")                                                        # still that very newsletter
+    assert source({**NAMES, "adare": {**NAMES["adare"], "bulletin_date": "2026-12-27"}}).endswith("adare.html")   # a newer one
+    (folder / "adare.html").unlink()
+    assert source(NAMES) == "https://www.parishpress.ie/"
+    assert enrich_site._where_it_is_now(tmp_path, NAMES, dict(SOURCES["cam"])) == SOURCES["cam"]["url"]
