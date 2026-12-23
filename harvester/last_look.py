@@ -431,10 +431,14 @@ def headed_for_another(head: str, parish: str) -> bool:
     return bool(first) and says_another(first[1] or first[2], parish)
 
 
-def headed(head: str, parish: str) -> bool:
+def headed(head: str, parish: str, together: bool = False) -> bool:
     """Is the paper headed as this parish's? "MOYVANE PARISH NEWSLETTER", "Parish of Downpatrick", "Newsletter Sneem". The name further on is
-    no heading: "Mass in Falcarragh 7pm"."""
+    no heading: "Mass in Falcarragh 7pm". *together*: one of its places beside another parish will do, "Parishes of Ardara and Glencolmcille"."""
     said, places = re.sub(r"[^a-z]+", " ", _plain(head)), _places(parish)
+    if together:
+        name = r"(?:(?!(?:mass|masses|holy|days?|at|in|on|for|from|sunday|newsletter|bulletin|phone|church|office|priest) )[a-z]+ )"
+        return names_parish(head, parish, part=True) and any(
+            re.search(rf"\bparish(?:es)? of {name}{{0,5}}{word}\b|\b{word} {name}{{0,4}}(?:parish(?:es)?|newsletter|bulletin)\b", said) for word in places)
     if not places or not names_parish(head, parish) or headed_for_another(head, parish):
         return False
     small = rf"(?:(?:of|the|for|na|an|and|in|st|saint|our|weekly|sunday|{'|'.join(_plain(parish).split())}) )"

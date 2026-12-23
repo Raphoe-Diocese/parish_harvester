@@ -393,7 +393,7 @@ def not_this_parishs(pdf: Path, key: str, parish: str) -> str:
         return ""  # a scan that the free reader cannot read
     owner = paper_marks.whose(text, key)
     head = re.sub(r"\s+", " ", text).strip()[:300]
-    if owner == paper_marks.ANOTHERS and not headed(head, parish):
+    if owner == paper_marks.ANOTHERS and not headed(head, parish, together=True):
         return "it is another parish's newsletter"
     if owner == paper_marks.STRANGE and not names_parish(head, parish, part=True):
         return "it has nothing of this parish's newsletter in it"

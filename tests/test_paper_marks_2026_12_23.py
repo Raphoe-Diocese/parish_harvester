@@ -155,6 +155,15 @@ def test_whose_heading_it_is(head, parish, ours):
     assert last_look.headed(head, parish) == ours
 
 
+@pytest.mark.parametrize("head, parish, together", [
+    ("Parish of Glencolmcille", "Glencolmcille (Carrick & Meenaneary)", True), ("Parishes of Glencolmcille and Ardara", "Glencolmcille (Carrick & Meenaneary)", True),
+    ("Parish of Ardara and Glencolmcille", "Glencolmcille (Carrick & Meenaneary)", True), ("Parishes of Ardclough and Johnstown Newsletter", "Johnstown", True), ("Straide & Bohola Newsletter", "Bohola", True),
+    ("Bunbeg Parish Newsletter. Holy Days: Mass in Falcarragh 7pm", "Falcarragh", False), ("Parish of Bunbeg. Mass in Falcarragh 7pm", "Falcarragh", False)])
+def test_a_newsletter_of_two_parishes_together(head, parish, together):
+    """The referee's: a Christmas issue made up mostly of the neighbour's news is still this parish's when it says so. For the Sunday harvest only."""
+    assert last_look.headed(head, parish, together=True) == together
+
+
 def test_two_parishes_that_share_their_priests(tmp_path, monkeypatch):
     """Ashford and Wicklow: 23 of Ashford's 28 marks stand in Wicklow's newsletter as well."""
     team = "Priests: Donnellson, Oreillyson, Fitzsimonsen, Kavanaghson. Phone 0404 67196, 0404 45140. team@wicklowcluster.ie. Cluster of Wicklow, Rathnew, Ashford, Glenealy, Roundwood, Barndarrig, Brittas."
