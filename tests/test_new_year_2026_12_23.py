@@ -41,7 +41,7 @@ def test_the_diocese_page_and_the_page_for_all_of_ireland():
     assert '<section data-until="2026-12-27"><h2>Between' in out                                                                                  # St Stephen's Day and the Sunday are over then
     everywhere = page.new_year_ireland_page([("Kerry", "kerry", []), ("Meath", "meath", entries)], today=TODAY, year=2026)
     assert "from 1 parishes" not in everywhere and "from 1 parish " in everywhere and "none yet" in everywhere and '<a href="/new-year/meath/">Meath <small>1 parish</small>' in everywhere
-    assert '<p class="care" data-from="2026-12-26" hidden><a href="/new-year/meath/">' in page.diocese_page("Meath", "meath", entries, [], today=TODAY, year=2026, radio=False)
+    assert '<p class="lead" data-from="2026-12-26" hidden><a href="/new-year/meath/">' in page.diocese_page("Meath", "meath", entries, [], today=TODAY, year=2026, radio=False)
 
 
 HOME = '<html><head></head><body><div class="topbar"><div>x</div></div><main>m</main></body></html>'
@@ -97,3 +97,23 @@ def test_the_switch_on_st_stephens_day(site, tmp_path):
 
 def test_after_the_epiphany_nothing_is_built(tmp_path):
     assert enrich_site.build_new_year(tmp_path, [("Meath", "meath", [entry("navan", "Navan", items=BOTH)])], today=date(2027, 1, 7), year=2026) == {} and not (tmp_path / "new-year").exists()
+
+
+@pytest.mark.parametrize("meta, today, says", [
+    ("The newsletter of 20/12/2026 for Coolaney. We found no newer one, and it covers this Sunday too, 27/12/2026.", "2026-12-30", ""),        # nine days after 20/12, but it is for 27/12 as well
+    ("The newsletter of 20/12/2026 for Coolaney. We found no newer one, and it covers this Sunday too, 27/12/2026.", "2027-01-05", "9 days old"),
+    ("This week's newsletter for Navan — 20/12/2026.", "2026-12-28", ""), ("This week's newsletter for Navan — 20/12/2026.", "2026-12-29", "9 days old"), ("Generated 2026-12-20", "2027-01-01", "12 days old"), ("No date", "2027-01-01", "")])
+def test_a_newsletter_for_two_sundays_is_not_called_old(meta, today, says):
+    """From 29/12/2026 a red box would have said so on the pages of some 300 newsletters that cover 27/12 too."""
+    import json
+    source = (ROOT / "ocr/generate_bulletin_pages.py").read_text(encoding="utf-8")
+    code = source.split("// ── Self-Check: Is this week's bulletin available?")[1].split("}})();")[0]
+    code = code[code.index("(function()"):].replace("{{", "{").replace("}}", "}").replace("\\\\", "\\") + "})();"
+    run = f"""
+const put = [], page = {{firstChild: null, insertBefore(b) {{ put.push(b.innerHTML); }}}};
+const document = {{querySelector: q => q === ".meta" ? {{textContent: {json.dumps(meta)}}} : page, createElement: () => ({{style: {{}}}})}};
+const Real = Date; globalThis.Date = class extends Real {{ constructor(...a) {{ super(...(a.length ? a : ["{today}T12:00:00"])); }} }};
+{code}
+console.log(put.join(""));"""
+    out = subprocess.run(["node", "-e", run], capture_output=True, text=True, check=True).stdout
+    assert (says in out and "check with the parish" in out) if says else not out.strip()

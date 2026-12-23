@@ -628,7 +628,7 @@ def diocese_page(name: str, slug: str, entries: list[dict], missing: list[tuple[
     return "".join(out)
 
 
-_OVER = '<p class="care" data-from="{year}-12-26" hidden><a href="{link}"><strong>New Year and Epiphany Masses are here</strong></a>. This page is about Christmas Eve and Christmas Day.</p>'
+_OVER = '<p class="lead" data-from="{year}-12-26" hidden><a href="{link}"><strong>New Year and Epiphany Masses are here</strong></a>. This page is about Christmas Eve and Christmas Day.</p>'
 
 
 def _later_groups(entries: list[dict], today: date, year: int) -> tuple[list[list[dict]], list[list[dict]]]:
