@@ -1,10 +1,10 @@
-# Run tests — run 51300002640
+# Run tests — run 51301879348
 
-- Title: Christmas times for twelve more parishes, and all of Armagh city's churches
-- Event: pull_request · branch claude/christmas-late · commit 4a912612
-- Started: 2026-12-23T09:38:40Z · updated: 2026-12-23T09:44:50Z
+- Title: Merge pull request #855 from Raphoe-Diocese/claude/christmas-late
+- Event: push · branch main · commit 1331380f
+- Started: 2026-12-23T09:48:37Z · updated: 2026-12-23T09:55:05Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/51300002640
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/51301879348
 
 ## Jobs
 
@@ -13,4 +13,4 @@
 ## Warnings and errors (0)
 
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/51300002640) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/51301879348) for details.
