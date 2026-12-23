@@ -1,1 +1,1 @@
-python trial/grab.py $1 4
+python trial/links.py $1 4
