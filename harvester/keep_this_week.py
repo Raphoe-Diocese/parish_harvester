@@ -216,6 +216,93 @@ def picture_without_a_newsletter(pdf: Path) -> bool:
     return found > 0
 
 
+_FULL_DATE_RE = re.compile(
+    r"(?<!\d)(\d{1,2})(?:st|nd|rd|th)?\s*(?:of\s+)?(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?,?\s*(20\d\d)(?!\d)", re.I)
+_NOTHING_YET_RE = re.compile(r"not (?:yet )?been uploaded|not (?:yet )?available|page (?:was )?not found|coming soon", re.I)
+_SURE_OF_THE_DATE = ("front_page", "masthead", "weighed", "liturgical", "church_name", "ocr")  # read on the paper, not in its address
+
+
+def _date_or_none(parts: tuple[str, str, str]) -> date | None:
+    try:
+        return date(2000 + int(parts[2]), int(parts[1]), int(parts[0]))
+    except ValueError:
+        return None
+
+
+def another_document(pdf: Path, url: str, target: date, last: Path | None = None) -> str:
+    """Why *pdf* cannot be the newsletter for *target*, or "". *last*: the paper of this parish that is up.
+
+    When a parish has nothing new yet, the harvest looks further on its website and brings home what it finds. Asked on
+    23/12/2026 for 27/12, 14 of 87 papers it took were a newsletter of September, of August 2021, a page of Christmas 2025, a
+    rota, a standing order form, a sheet on Daniel O'Connell. A paper that shows its date passes at once; so does a picture
+    (picture_without_a_newsletter judges those). Tried on the 551 papers of 20/12/2026: 8 are refused, seven of them because they name no day at all.
+    """
+    from datetime import timedelta
+
+    from harvester.bulletin_freshness import read_pdf_page_texts, saved_bulletin_issue_date, week_window
+
+    found, way = saved_bulletin_issue_date(pdf, target=target, url=url)
+    if found is not None and way in _SURE_OF_THE_DATE:
+        return ""
+    pages, words, start = read_pdf_page_texts(pdf), _words(pdf), week_window(target)[0]
+    text = re.sub(r"\s+", " ", " ".join(pages))
+    if len(words) < 60:
+        if words and _NOTHING_YET_RE.search(text):
+            return "it says that nothing has been uploaded yet"
+        import pymupdf
+
+        with pymupdf.open(pdf) as paper:
+            if len(words) < (25 if any(page.get_images() for page in paper) else 8):
+                return ""  # a picture
+    printed = []
+    for day, month, year in _FULL_DATE_RE.findall(text):
+        try:
+            printed.append(date(int(year), _MONTHS.split("|").index(month.lower()) + 1, int(day)))
+        except ValueError:
+            pass
+    if any(start <= day <= target for day in printed):
+        return ""
+    week = {((start + timedelta(days=n)).month, (start + timedelta(days=n)).day) for n in range(8)}
+    if old := [day for day in printed if (day.month, day.day) in week and abs((day - target).days) > 200]:
+        return f"it is of another year ({max(old):%d/%m/%Y})"
+    if any(_date_or_none(m) in {start + timedelta(days=n) for n in range(7)} for m in re.findall(r"(?<!\d)(\d{1,2})[-._](\d{1,2})[-._](?:20)?(\d\d)(?!\d)", unquote(url))):
+        return ""  # nl-27.12.26.pdf
+    days = {day for page in pages for line in page.split("\n") for day in _line_dates(line, target)} | set(printed)
+    front = _first_heading_dates(pages, target)
+    if front and max(front) < start and sum(start <= day <= target + timedelta(days=14) for day in days) < 3:
+        return f"its front is dated {max(front):%d/%m/%Y}"
+    if not any(start <= day <= target + timedelta(days=28) for day in days):
+        return "it names no day from this week on"
+    if last is not None:
+        ours = _words(last)
+        if len(ours) >= 60 and len(ours & words) < 0.12 * len(ours | words):
+            return "it has hardly a word in common with this parish's newsletter"
+    return ""
+
+
+def refuse_other_documents(results: list, target: date, published_root: Path = PUBLISHED_PARISH_PDFS) -> dict[str, str]:
+    """Turn away what the harvest took for this Sunday's newsletter and is not. Returns {parish: why}."""
+    from harvester.bulletin_freshness import FreshnessVerdict, mark_result_stale
+
+    refused: dict[str, str] = {}
+    for result in results:
+        own = result.diagnosis if isinstance(getattr(result, "diagnosis", None), dict) else {}
+        file = Path(result.file_path) if getattr(result, "file_path", None) else None
+        if result.status != "ok" or result.is_stale or file is None or not file.is_file() or own.get("source") == "parish_upload":
+            continue
+        if result_is_read_paper(result, target.isoformat()):
+            continue  # a person read this very file and found it to be this week's
+        try:
+            why = another_document(file, str(result.url or ""), target, _published_pdf(result.key, published_root))
+        except Exception as exc:  # noqa: BLE001 - a paper that cannot be looked at is not judged here
+            print(f"  ⚠️  {result.key}: could not be judged: {type(exc).__name__}: {exc}")
+            continue
+        if why:
+            mark_result_stale(result, FreshnessVerdict(status="stale", reason=f"not_this_sundays_newsletter: {why}"))
+            refused[result.key] = why
+    return refused
+
+
 NO_PROOF_ERROR = "second look: no proof this is this week's newsletter"
 _SAFEGUARDING_TITLE_RE = re.compile(r"safeguarding\s+(?:children\s+)?(?:newsletter|news\b)", re.I)
 

@@ -113,7 +113,7 @@ jobs:
           set -euo pipefail
           # One failed download skipped all of Meath on 13/12/2026: try three times (Frank 13/12/2026).
           for attempt in 1 2 3; do
-            if python -m playwright install --with-deps chromium; then exit 0; fi
+            if timeout -k 10 600 python -m playwright install --with-deps chromium; then exit 0; fi
             echo "::warning::Playwright install failed (attempt $attempt of 3)"
             sleep 30
           done
@@ -129,8 +129,15 @@ jobs:
           # and is often small enough to be discarded by the tiny-PDF guard
           # (config.MIN_PDF_BYTES) — reporting a false "failed" for parishes
           # whose bulletin was genuinely available.
-          sudo apt-get update -y
-          sudo apt-get install -y --no-install-recommends libreoffice-writer ghostscript tesseract-ocr tesseract-ocr-eng
+          # On 23/12/2026 this step hung for 45 minutes in a trial, and Cashel & Emly was never fetched: stop it and try again.
+          for attempt in 1 2 3; do
+            if sudo timeout -k 10 180 apt-get update -y \
+              && sudo timeout -k 10 420 apt-get install -y --no-install-recommends libreoffice-writer ghostscript tesseract-ocr tesseract-ocr-eng; then break; fi
+            echo "::warning::apt-get failed or hung (attempt $attempt of 3)"
+            sudo dpkg --configure -a || true
+            sleep 15
+          done
+          command -v soffice && command -v tesseract
           gs --version
 
       - name: Run tests
@@ -651,7 +658,7 @@ jobs:
           set -euo pipefail
           # One failed download skipped all of Meath on 13/12/2026: try three times (Frank 13/12/2026).
           for attempt in 1 2 3; do
-            if python -m playwright install --with-deps chromium; then exit 0; fi
+            if timeout -k 10 600 python -m playwright install --with-deps chromium; then exit 0; fi
             echo "::warning::Playwright install failed (attempt $attempt of 3)"
             sleep 30
           done
@@ -660,8 +667,15 @@ jobs:
       - name: Install LibreOffice (DOCX → PDF conversion)
         run: |
           set -euo pipefail
-          sudo apt-get update -y
-          sudo apt-get install -y --no-install-recommends libreoffice-writer ghostscript tesseract-ocr tesseract-ocr-eng
+          # On 23/12/2026 this step hung for 45 minutes in a trial, and Cashel & Emly was never fetched: stop it and try again.
+          for attempt in 1 2 3; do
+            if sudo timeout -k 10 180 apt-get update -y \
+              && sudo timeout -k 10 420 apt-get install -y --no-install-recommends libreoffice-writer ghostscript tesseract-ocr tesseract-ocr-eng; then break; fi
+            echo "::warning::apt-get failed or hung (attempt $attempt of 3)"
+            sudo dpkg --configure -a || true
+            sleep 15
+          done
+          command -v soffice && command -v tesseract
 
       # Newsletters parishes uploaded themselves (GAMEPLAN G1): main.py uses
       # the newest one of the harvest week instead of the parish's recipe.

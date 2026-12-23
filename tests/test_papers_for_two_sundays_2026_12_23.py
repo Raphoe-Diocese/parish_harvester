@@ -15,7 +15,7 @@ from reportlab.pdfgen import canvas
 from harvester import keep_this_week
 from harvester.bulletin_freshness import apply_freshness_safety_net, build_mega_stitch_results, pdf_sha256, pdf_text_sha256
 from harvester.fetcher import FetchResult
-from harvester.keep_this_week import NO_PROOF_ERROR, is_read_paper, keep_papers_for_this_sunday_too, papers_for_this_sunday_too, result_is_read_paper
+from harvester.keep_this_week import NO_PROOF_ERROR, another_document, is_read_paper, refuse_other_documents, keep_papers_for_this_sunday_too, papers_for_this_sunday_too, result_is_read_paper
 from harvester.report import _result_to_report_entry, generate_report
 from harvester.report_quality import reject_future_dated_downloads
 from harvester.stitcher import stitch_mega_pdf
@@ -30,10 +30,10 @@ STANDING = ("Priest on duty Father Murphy Presbytery Main Street telephone offic
 OLD = "Parish of Somewhere\n20th December 2026\nFourth Sunday of Advent\nSunday 27th Mass 10am\nNo newsletter until 10th January 2027"
 
 
-def _pdf(path: Path, text: str) -> Path:
+def _pdf(path: Path, text: str, standing: bool = True) -> Path:
     path.parent.mkdir(parents=True, exist_ok=True)
     c = canvas.Canvas(str(path), pagesize=(595, 842), pageCompression=0)
-    for i, line in enumerate((text + "\n" + STANDING + "\nNotices of the parish" * 8).split("\n")):
+    for i, line in enumerate((text + ("\n" + STANDING + "\nNotices of the parish" * 8 if standing else "")).split("\n")):
         c.drawString(60, 760 - 20 * i, line)
     c.showPage()
     c.save()
@@ -359,3 +359,46 @@ def test_a_shared_link_does_not_call_an_earlier_paper_this_weeks(tmp_path):
     said = [re.search(r'<meta name="description" content="([^"]*)"', (folder / f"{key}.html").read_text())[1] for key in ("ardara", "inver")]
     assert said[0].startswith("The latest Ardara parish newsletter we have found (20/12/2026)")
     assert said[1].startswith("This week&#x27;s Ardara parish newsletter we have found (27/12/2026)")
+
+
+NEWS = "Parish of Somewhere\nParish office hours and the names of our priests\nThe crib stays up until Candlemas and the choir sings again\nLotto numbers drawn were four eleven nineteen twenty nobody won\nCollections last weekend came to a good sum and many thanks to all\nPlease pray for the sick of the parish and for everybody who minds them at home"
+
+
+@pytest.mark.parametrize("words, why", [
+    ("Feast of the Holy Family 27th December 2026", ""),                          # the date on the front
+    ("Masses this week\nMonday 28th December 10am\nFriday 1st January 11am", ""),  # undated, but it names the days to come
+    ("Mountrath\nSun. 27th September 2026\n26th Sunday in Ordinary Time\nSunday 2nd January rota", "its front is dated 27/09/2026"),
+    ("Mass Schedule 27 December 2025\nMon 28th Dec 10am", "another year (27/12/2025)"),
+    ("Assumption of the Blessed Virgin Mary 15.08.21", "names no day from this week on"),
+])
+def test_what_is_not_this_sundays_newsletter(tmp_path, words, why):
+    """Asked on 23/12/2026 for the papers of 27/12, the harvest took a paper of 2021, last Christmas's page, a rota, a form."""
+    got = another_document(_pdf(tmp_path / "a.pdf", words + "\n" + NEWS.split("\n", 1)[1]), "https://a.ie/a.pdf", T)
+    assert (why in got) if why else got == "", got
+
+
+def test_a_rota_or_an_empty_page_is_not_a_newsletter(tmp_path):
+    last = _pdf(tmp_path / "last.pdf", NEWS + "\n" + OLD)
+    rota = _pdf(tmp_path / "rota.pdf", "Rota for ministers of the word\nJanuary 3rd\n" + "\n".join(f"Reader{chr(97 + i)} Surname{chr(97 + i)} vigil{chr(97 + i)} sunday{chr(97 + i)} late{chr(97 + i)}" for i in range(22)), standing=False)
+    assert another_document(rota, "https://a.ie/rota.pdf", T, last) == "it has hardly a word in common with this parish's newsletter"
+    assert another_document(rota, "https://a.ie/rota.pdf", T) == ""               # nothing to compare it with
+    from reportlab.pdfgen import canvas
+
+    c = canvas.Canvas(str(tmp_path / "none.pdf"))
+    c.drawString(60, 700, "This newsletter has not been uploaded yet. Please try again later, thank you.")
+    c.save()
+    assert another_document(tmp_path / "none.pdf", "https://a.ie/271226.pdf", T) == "it says that nothing has been uploaded yet"
+
+
+def test_the_harvest_turns_it_away_before_it_decides_what_stays(parish):
+    """The listed paper says that no other comes out, and the harvest brought home a paper of September: ours stays."""
+    _paper, status, _row, root = parish
+    _says_no_other(parish)
+    found = _result(status="ok", error="", file_path=_pdf(root / "raw/a.pdf", "Parish of Somewhere\nSunday 27th September 2026\n" + NEWS))
+    good = _result(key="b", status="ok", error="", file_path=_pdf(root / "raw/b.pdf", "Parish of Elsewhere\nSunday 27th December 2026\n" + NEWS))
+    sent = _result(key="c", status="ok", error="", file_path=found.file_path, diagnosis={"source": "parish_upload"})
+    refused = refuse_other_documents([found, good, sent], T, root / "docs")
+    assert list(refused) == ["a"] and found.is_stale and not good.is_stale and not sent.is_stale
+    assert _keep(found, parish)[0] == ["a"]
+    source = Path("main.py").read_text(encoding="utf-8")
+    assert source.index("refuse_other_documents(results") < source.index("keep_this_weeks_good(results") < source.index("keep_papers_for_this_sunday_too(results")
