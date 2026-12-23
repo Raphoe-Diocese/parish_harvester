@@ -1,10 +1,10 @@
-# Run tests — run 51201772300
+# Run tests — run 51241408031
 
-- Title: Merge pull request #851 from Raphoe-Diocese/claude/christmas-masses-2
-- Event: push · branch main · commit 00591c37
-- Started: 2026-12-22T23:50:34Z · updated: 2026-12-22T23:57:40Z
+- Title: Christmas Masses: diocese lists, parish websites, webcams and lost December newsletters (816 parishes)
+- Event: pull_request · branch claude/diocese-lists · commit acc1d7c4
+- Started: 2026-12-23T03:50:53Z · updated: 2026-12-23T03:56:57Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/51201772300
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/51241408031
 
 ## Jobs
 
@@ -13,4 +13,4 @@
 ## Warnings and errors (0)
 
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/51201772300) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/51241408031) for details.
