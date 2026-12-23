@@ -1,30 +1,26 @@
-name: Trial set-up (test copy, publishes nothing)
+name: Trial our own server (test copy, reads only)
 on:
   push:
     branches: [claude/trial-apt]
 permissions:
   contents: read
 jobs:
-  setup:
+  ask:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 15
     strategy:
       fail-fast: false
       matrix:
-        n: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40]
+        n: [1, 2, 3]
     steps:
-      - uses: actions/checkout@v5
-        with:
-          ref: claude/christmas-break
-          persist-credentials: false
-          sparse-checkout: |
-            scripts
-      - uses: actions/setup-python@v6
-        with:
-          python-version: '3.12'
       - run: |
-          pip install -q playwright==1.49.1
-          t=$(date +%s); bash scripts/set_up_runner.sh > /tmp/log 2>&1 && r=good || r=BAD
-          echo "RESULT ${{ matrix.n }} $r $(( $(date +%s)-t )) $(grep -c '::warning' /tmp/log) $(command -v soffice || echo no-office) $(command -v tesseract || echo no-tesseract)"
-          grep '::warning\|The browser' /tmp/log || true
-          [ $r = good ]
+          curl -s -m 10 https://api.ipify.org; echo
+          for u in https://templecroneparish.ie/bulletin/raphoe/templecrone https://parishofraphoe.ie/wp-content/uploads/parish-bulletins/unassigned/raphoe/test-parish/bulletin.pdf https://kilbarronparish.ie/bulletin/raphoe/kilbarron https://newtownkilleaparish.ie/bulletin/raphoe/newtown-killea/ https://www.parishpress.net/bulletin/raphoe/drumholm-parish https://www.parishpress.net/bulletin/raphoe/gort-a-choirce https://milfordrathmullanparishes.ie/bulletins/ https://carrickonline.net/links/st-columbas-church-newsletter https://www.steunanscathedral.ie/; do
+            h=$(echo "$u" | cut -d/ -f3)
+            echo "== $h  A: $(dig +short A $h | tr '\n' ' ') AAAA: $(dig +short AAAA $h | tr '\n' ' ')"
+            for i in 1 2; do
+              curl -sS -o /tmp/b -L -m 40 -A 'ParishPress/1.0 (+https://www.parishpress.ie/)' -w "%{http_code} %{content_type} ip %{remote_ip} connect %{time_connect} total %{time_total} size %{size_download} %{url_effective}\n" "$u" 2>&1 | cut -c1-300
+              head -c 160 /tmp/b | tr -d '\000' | tr '\n' ' ' | cut -c1-160; echo
+            done
+            echo | timeout 15 openssl s_client -connect $h:443 -servername $h 2>/dev/null | openssl x509 -noout -subject -enddate 2>/dev/null | tr '\n' ' '; echo
+          done
