@@ -373,6 +373,24 @@ def test_public_gate_checks_active_services_not_held_notes(tmp_path):
     assert cc.check_file(path, site, TODAY, public_status=rows)[0] == []
 
 
+def test_a_kept_paper_that_reads_a_letter_differently_does_not_stop_the_site(tmp_path, monkeypatch):
+    """Played through on 23/12/2026: "Saturday 26th December" in Borris's kept newsletter came back as "Saturday 26'4", and with that
+    one error nothing at all would have gone live on Sunday 27/12/2026."""
+    parish = _good()
+    site, cur = _setup(tmp_path, parish, ocr=OCR.replace("Christmas Eve: St Mary's Church 6pm", "Christmas Evc: St Mary's Church 6pm"))
+    rows = _status()["parishes"]
+    rows["ballyroan"].update(last_pdf_sha256="a" * 64, last_pdf_week="2026-12-27")
+    listed = tmp_path / "later.json"
+    listed.write_text(json.dumps({"2026-12-27": {"ballyroan": {"sha256": "a" * 64, "printed": "2026-12-20"}}}))
+    real = cc.the_paper_that_was_read
+    monkeypatch.setattr(cc, "the_paper_that_was_read", lambda key, row: real(key, row, listed))
+    path = cur / "achonry.json"
+    assert cc.check_file(path, site, TODAY, public_status=rows)[0] == []
+    for change in ({"last_pdf_sha256": "b" * 64}, {"last_pdf_sha256": ""}, {"last_pdf_week": "2026-12-20"}):   # another paper, or not kept
+        other = {"ballyroan": {**rows["ballyroan"], **change}}
+        assert any("not found in the newsletter text" in e for e in cc.check_file(path, site, TODAY, public_status=other)[0]), change
+
+
 def test_stamullen_native_web_source_christmas_reader_and_broadcast(tmp_path, monkeypatch):
     from scripts.stamullen_reader import SOURCE, reader_page
 

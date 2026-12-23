@@ -2777,6 +2777,18 @@ def _list_table(table: Path) -> tuple[dict, dict]:
     return lists, rows
 
 
+_OUR_PAPER = re.compile(r"https://www\.parishpress\.ie/(parishes/[\w-]+/([\w-]+))\.pdf")
+
+
+def _where_it_is_now(site: Path, parishes: dict, source: dict) -> str:
+    """Two of the lists were read in a newsletter that stood on this site (Malahide's gives Kinsealy's Masses, Kilmichael's another
+    parish's). When that parish has a newer one, or none, the link goes to the parish's page."""
+    ours = _OUR_PAPER.fullmatch(source["url"])
+    if not ours or (site / f"{ours[1]}.pdf").is_file() and (parishes.get(ours[2]) or {}).get("bulletin_date") == source["dated"]:
+        return source["url"]
+    return f"https://www.parishpress.ie/{ours[1]}.html" if (site / f"{ours[1]}.html").is_file() else "https://www.parishpress.ie/"
+
+
 def add_lists(site: Path, parishes: dict, data: dict, year: int, table: Path | None = None) -> int:
     """Masses from the list a diocese publishes, the parish's own website or its webcam timetable, where no newsletter we have gives them.
 
@@ -2785,6 +2797,8 @@ def add_lists(site: Path, parishes: dict, data: dict, year: int, table: Path | N
     Mass marked "add" (one the newsletter leaves out) stands beside the newsletter's.
     """
     lists, rows = _list_table(table or NEIGHBOURS / f"christmas_lists_{year}.json")
+    for source in lists.values():
+        source["url"] = _where_it_is_now(site, parishes, source)
     by_diocese = data["by_diocese"]
     folders = {}
     for row in parishes.values():
@@ -4279,6 +4293,10 @@ def improve_pages(site: Path, status: dict) -> int:
     diocese_names = {_status_diocese_folder(row): _diocese_short(row.get("diocese") or "")
                      for row in parishes.values() if row.get("diocese")}
     changed = 0
+    try:
+        last_sunday = (date.fromisoformat(str(status.get("target_date"))[:10]) - timedelta(days=7)).isoformat()
+    except ValueError:
+        last_sunday = ""
     for page in site.glob("parishes/*/*.html"):
         original = text = page.read_text(encoding="utf-8", errors="replace")
         # A compatibility redirect owns its title and canonical URL. Looking
@@ -4317,8 +4335,10 @@ def improve_pages(site: Path, status: dict) -> int:
         where = f" | {diocese}" if diocese else ""
         kind = " (text)" if is_text else " (PDF)" if is_pdf else ""
         title = f"{name} Parish Newsletter{kind}{when}{where} | Parish Press"
+        # A paper of last Sunday that is for this one too (the Christmas break) is the latest we have, not this week's.
+        last = str(row.get("bulletin_date") or "")[:10] <= last_sunday if last_sunday and row.get("bulletin_date") else False
         description = (
-            f"{'This week' if current else 'The latest'}'s {name} parish newsletter we have found"
+            f"{'The latest' if last or not current else "This week's"} {name} parish newsletter we have found"
             f"{' (' + _date_uk(row) + ')' if when else ''}"
             f"{', ' + diocese if diocese else ''}: Mass times, notices and parish news. "
             "Read the PDF or the searchable text."

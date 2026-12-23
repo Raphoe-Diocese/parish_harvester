@@ -242,3 +242,16 @@ def test_time_under_an_unrecognised_notice_is_not_the_masthead(heading):
 def test_standalone_date_directly_under_issue_title_or_volume_is_a_masthead():
     for heading in ("Weekly Bulletin\n20/12/2026", "Parish Newsletter\nVol. 12 No. 8\n20/12/2026"):
         assert future_sunday_heading(heading, date(2026, 12, 13))
+
+
+def test_a_dead_link_on_the_christmas_pages_leads_to_the_parishs_page(tmp_path):
+    from scripts.publication_guard import lead_to_the_page, verify_generated_readers
+
+    for folder in ("parishes/dublin", "christmas/dublin"):
+        (tmp_path / folder).mkdir(parents=True)
+    (tmp_path / "parishes/dublin/malahide.html").write_text("Malahide")
+    page = tmp_path / "christmas/dublin/index.html"
+    page.write_text('<a href="https://www.parishpress.ie/parishes/dublin/malahide.pdf#page=1">Kinsealy</a><a href="/parishes/dublin/gone.pdf">Gone</a>')
+    assert len(lead_to_the_page(tmp_path)) == 1
+    assert '<a href="/parishes/dublin/malahide.html' in page.read_text() and "malahide.pdf" not in page.read_text()
+    assert [line for line in verify_generated_readers(tmp_path) if "gone.pdf" in line]        # a parish without a page is still an error

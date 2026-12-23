@@ -367,6 +367,9 @@ jobs:
               FAILURES=$((FAILURES + 1))
               continue
             fi
+            # A scan that a person typed keeps those words while the paper is still up.
+            python -m scripts.put_in_parish_paper typed "${diocese}" \
+              || echo "::warning::typed words of ${diocese} not put back"
             python -m ocr.ocr_done record "${diocese}" "${WEEK}" "${pdf_path}" || true
             PROCESSED=$((PROCESSED + 1))
             echo "OK: ${diocese}"

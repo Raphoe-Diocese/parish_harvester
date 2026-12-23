@@ -643,20 +643,22 @@ def _flatten_legacy_parish_accordions(fragment: str) -> str:
     return _LEGACY_PARISH_DETAILS_RE.sub(_replace, fragment or "")
 
 
-def _names_read_by_a_person(diocese: str, bulletin_date: str) -> set[str]:
-    """Names, as the diocese book gives them, of the parishes whose paper a person read for this Sunday."""
-    from harvester.keep_this_week import read_papers
+def _names_read_by_a_person(diocese: str, bulletin_date: str) -> dict[str, str]:
+    """Names, as the diocese book gives them, of the parishes whose paper a person read for this Sunday (date ''), or whose
+    earlier paper is for this Sunday too (with the date on its front)."""
+    from harvester.keep_this_week import papers_for_this_sunday_too, read_papers
 
     config = DIOCESES.get(diocese)
-    read = read_papers((bulletin_date or "")[:10]) if config and bulletin_date else {}
+    week = (bulletin_date or "")[:10]
+    read = {**{key: "" for key in read_papers(week)}, **papers_for_this_sunday_too(week)} if config and week else {}
     if not read:
-        return set()
+        return {}
     index = (DOCS_DIR / "mega_pdf" / Path(config.pdf_filename).name).with_suffix(".pages.json")
     try:
         rows = json.loads(index.read_text(encoding="utf-8")).get("parishes") or {}
     except (OSError, ValueError, AttributeError):
-        return set()
-    return {str(rows[key].get("display_name") or "") for key in read if key in rows} - {""}
+        return {}
+    return {name: day for key, day in read.items() if key in rows and (name := str(rows[key].get("display_name") or ""))}
 
 
 def _parish_page_spans(diocese: str) -> dict[str, tuple[int, int]]:

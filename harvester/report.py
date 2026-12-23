@@ -737,6 +737,12 @@ def _keep_fingerprint(entry: dict, r: "FetchResult") -> None:
     if evidence:
         entry.pop("last_pdf_text_sha256", None)
         entry.update(evidence)
+    if diag.get("source") == "also_for_this_sunday" and diag.get("printed"):
+        # The date on its front is known. Read again for the new Sunday, Inver's "no newsletter until 10th January"
+        # became its date and it was refused as next year's (rehearsal of 23/12/2026).
+        from .utils import format_uk_date
+
+        entry.update(bulletin_date=diag["printed"], bulletin_date_uk=format_uk_date(diag["printed"]))
 
 
 def _failure_text(r: "FetchResult") -> str:

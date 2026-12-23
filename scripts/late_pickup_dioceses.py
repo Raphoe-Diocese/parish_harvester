@@ -22,6 +22,7 @@ REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO))
 
 from harvester.discovery_fallback import eligible_discovery_url  # noqa: E402
+from harvester.keep_this_week import papers_for_this_sunday_too  # noqa: E402
 from harvester.report import _recipe_is_inactive  # noqa: E402
 
 LEDGER = REPO / "docs" / "discovery" / "batch-bulletin-probes.json"
@@ -70,12 +71,14 @@ def late_pickups() -> tuple[str, list[dict]]:
     recipes = recipe_index()
     rows: list[dict] = []
     seen: set[str] = set()
+    # In the Christmas break an earlier Sunday's paper may stand for this one: a newer paper is still wanted.
+    earlier = papers_for_this_sunday_too(target.isoformat(), STATUS)
     for row in ledger.get("rows") or []:
         key = str((row or {}).get("parish") or "")
         if not key or key in seen or key not in recipes:
             continue
         outcome = (status.get(key) or {}).get("outcome")
-        if outcome == "ok":
+        if outcome == "ok" and key not in earlier:
             continue
         folder, recipe = recipes[key]
         if _recipe_is_inactive(recipe):

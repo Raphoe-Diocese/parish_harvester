@@ -11,6 +11,7 @@ import io
 import json
 import os
 import re
+import shutil
 import subprocess
 import tempfile
 import time
@@ -148,6 +149,7 @@ class FetchResult:
     stale_reason: str = ""
     retry_strategy: str = ""  # Hint for next harvest: rescrape, retrain, etc.
     diagnosis: dict = field(default_factory=dict)  # timeout budget, recipe hints for failures
+    refused_path: Optional[Path] = None  # the old paper that was refused, kept aside while the harvest looks further
 
     # Legacy compat — old code used .parish
     @property
@@ -2326,6 +2328,14 @@ async def _recover_stale_bulletin(
     if verdict.status != "stale":
         return result
 
+    # Looking further below replaces the file. Which one it was matters in the Christmas break, when the paper of last
+    # Sunday may be for this one too (harvester/keep_this_week.py).
+    if check_dest.exists():
+        try:
+            result.refused_path = Path(shutil.copy(check_dest, tempfile.mkdtemp(prefix="refused-")))
+        except OSError as exc:
+            print(f"  ⚠️  {entry.key}: the refused paper was not kept aside: {exc}")
+
     recipe_meta = recipe_meta or {}
     if recipe_meta.get("parish_scoped_only") is True:
         return mark_result_stale(result, verdict, entry=entry)
@@ -3036,9 +3046,12 @@ async def _guard_and_recover_ok_result(
             url=result.url,
             error=blocked,
         )
-    return await _recover_stale_bulletin(
+    got = await _recover_stale_bulletin(
         result, entry, target, dest, browser, recipe_meta, host_profile
     )
+    if got.refused_path is None:
+        got.refused_path = result.refused_path  # another paper was found further on: which one was refused first still counts
+    return got
 
 
 async def _retry_entry_headful(

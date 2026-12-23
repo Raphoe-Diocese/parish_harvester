@@ -332,6 +332,11 @@ def main() -> int:
                 key=lambda r: order.get(r.key, len(order)),
             )
         results = [reject_drive_folder_listing(r) for r in results]
+        # A parish with nothing new yet: what the harvest brought home instead may be a rota or a paper of another year.
+        from harvester.keep_this_week import refuse_other_documents
+
+        for key, why in refuse_other_documents(results, target).items():
+            print(f"  🚫 Not this Sunday's newsletter: {key}: {why}")
         if not target_parish_key:
             # A re-run in the same week must never drop a parish that already
             # has this week's newsletter (03/12/2026: a Thursday re-run lost 18).
@@ -340,6 +345,29 @@ def main() -> int:
             kept = keep_this_weeks_good(results, target, RAW_DIR)
             if kept:
                 print(f"  📌 Kept this week's newsletter for {len(kept)} parish(es) whose re-run failed or proved nothing: {', '.join(kept)}")
+        # In the Christmas break many parishes have one paper for two or three Sundays. Listed by exact file.
+        from harvester.keep_this_week import keep_papers_for_this_sunday_too
+
+        def look_again(keys: list[str], sunday) -> list:
+            """The same parishes asked for an earlier Sunday: does the page still hand over the paper we have?"""
+            loop = asyncio.new_event_loop()
+            loop.set_exception_handler(_silence_playwright_shutdown)
+            asyncio.set_event_loop(loop)
+            try:
+                return loop.run_until_complete(asyncio.wait_for(  # 23/12/2026: two parishes took 17 minutes
+                    fetch_all([e for e in entries if e.key in keys], RAW_DIR / "asked_again", sunday), timeout=600
+                ))
+            except Exception as exc:  # noqa: BLE001 - a second question must never cost a diocese its harvest
+                print(f"  ⚠️  Could not ask again: {type(exc).__name__}: {exc}")
+                return []
+            finally:
+                loop.close()
+
+        again = keep_papers_for_this_sunday_too(results, target, RAW_DIR, look_again=look_again)
+        if again:
+            print(f"  📌 Nothing newer from {len(again)} parish(es) whose last newsletter gives this Sunday's Masses too:")
+            for key, why in again.items():
+                print(f"       {key}: {why}")
 
         ok_count = sum(1 for r in results if r.status == "ok")
         html_count = sum(1 for r in results if r.status == "html_link")

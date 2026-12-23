@@ -12,6 +12,10 @@ run report. Refuses a paper that does not prove it is this week's.
 python -m scripts.put_in_parish_paper words raphoe drive-1jmslbrliw words.txt
                 only the words of a paper that is already up (its own were missing or rubbish)
 
+python -m scripts.put_in_parish_paper typed raphoe
+                after a diocese's pages were read again (every Sunday, ocr-bulletin.yml): a paper that is still up
+                gets back the words a person typed for it (parishes/words_by_a_person.json says which papers)
+
 python -m scripts.put_in_parish_paper seen enniskillen "headed 20th December 2026"
                 a paper that is already up, read by a person: a later harvest in the same week keeps it
 No paid reading. First used for Raphoe, 22/12/2026 (Frank yes).
@@ -33,7 +37,7 @@ from reportlab.pdfgen import canvas
 
 from harvester.bulletin_freshness import pdf_sha256, pdf_text_sha256, saved_bulletin_issue_date
 from harvester.diocese_intro import public_diocese_slug
-from harvester.keep_this_week import person_read_json, read_papers
+from harvester.keep_this_week import later_sundays_json, person_read_json, read_papers
 from harvester.parish_status import PARISH_STATUS_PATH
 from harvester.pdf_compress import lighten
 from harvester.report import _pdf_error_page_reason
@@ -47,6 +51,8 @@ REPORT_PATH = Path("Bulletins/report.json")
 MAST = re.compile(r'<header class="ocr-parish-masthead"[^>]*data-parish-name="([^"]*)"[^>]*>.*?</header>', re.S)
 READ_ABOUT = ("Papers a person read and found to be this Sunday's although the front page does not say so clearly. "
               "Written by scripts/put_in_parish_paper.py; a second run in the same week keeps them (harvester/keep_this_week.py).")
+TYPED_ABOUT = ("Papers whose words a person typed (a scan the readers could not read well), by exact file. When the pages are read again "
+               "the same paper gets those words back (scripts/put_in_parish_paper.py typed DIOCESE).")
 PROOFS = {"front_page", "masthead", "weighed", "ocr"}  # ways the paper's own words can date it
 LABEL = re.compile(r'(<p class="page-label">Page )(\d+)(</p>)')
 INDEX = re.compile(r'(<script type="application/json" id="parish-page-index">)(.*?)(</script>)', re.S)
@@ -175,14 +181,45 @@ def seen(key: str, why: str, status_path: Path = PARISH_STATUS_PATH) -> None:
     print(f"{key}: read by a person")
 
 
-def put_words(diocese: str, key: str, words: Path, docs: Path = Path("docs"), status_path: Path = PARISH_STATUS_PATH) -> None:
-    """The words of a paper that is already up, read by a person: the paper itself is not touched."""
+def typed_json(status_path: Path) -> Path:
+    return status_path.with_name("words_by_a_person.json")
+
+
+def note_typed(diocese: str, key: str, sha256: str, words: str, path: Path) -> None:
+    """Keep the words that a person typed for a paper (by exact file), so that a later run does not lose them."""
+    held = json.loads(path.read_text(encoding="utf-8")).get("papers", {}) if path.is_file() else {}
+    held = {sha: note for sha, note in held.items() if note["paper"] != f"{diocese}/{key}"} | {sha256: {"paper": f"{diocese}/{key}", "words": words}}
+    path.write_text(json.dumps({"about": TYPED_ABOUT, "papers": dict(sorted(held.items(), key=lambda i: i[1]["paper"]))},
+                               ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+
+
+def typed_again(diocese: str, docs: Path = Path("docs"), status_path: Path = PARISH_STATUS_PATH) -> list[str]:
+    """After a diocese's pages were read again: a paper that is still up gets back the words that a person typed for it."""
+    path = typed_json(status_path)
+    typed = json.loads(path.read_text(encoding="utf-8"))["papers"] if path.is_file() else {}
+    status = json.loads(status_path.read_text(encoding="utf-8"))
+    layout = json.loads((docs / "mega_pdf" / f"{diocese}_mega_bulletin.pages.json").read_text(encoding="utf-8"))["parishes"]
+    done = []
+    for sha, note in typed.items():
+        folder, _, key = note["paper"].partition("/")
+        if folder != diocese or key not in layout or (status["parishes"].get(key) or {}).get("last_pdf_sha256") != sha:
+            continue  # another diocese's, or the parish has a newer paper
+        try:
+            put_words(diocese, key, note["words"], docs, status_path)
+            done.append(key)
+        except (KeyError, OSError, ValueError) as exc:  # one paper never stops the next
+            print(f"::warning::{note['paper']}: the words a person typed were not put back: {exc}")
+    return done
+
+
+def put_words(diocese: str, key: str, words: Path | str, docs: Path = Path("docs"), status_path: Path = PARISH_STATUS_PATH) -> None:
+    """The words of a paper that is already up, read by a person (a file, or laid out already): the paper itself is not touched."""
     status = json.loads(status_path.read_text(encoding="utf-8"))
     target = date.fromisoformat(status["target_date"])
     book = docs / "mega_pdf" / f"{diocese}_mega_bulletin.pdf"
     layout = json.loads(book.with_suffix(".pages.json").read_text(encoding="utf-8"))
     row = layout["parishes"][key]
-    first, last, body = row["start_page"], row["end_page"], words_html(words)
+    first, last, body = row["start_page"], row["end_page"], words if isinstance(words, str) else words_html(words)
     if len(LABEL.findall(body)) != last - first + 1:
         raise ValueError(f"{key}: the words have {len(LABEL.findall(body))} pages, the paper has {last - first + 1}")
     read = read_papers(target.isoformat(), status_path)
@@ -194,10 +231,15 @@ def put_words(diocese: str, key: str, words: Path, docs: Path = Path("docs"), st
         pages = diocese_pages(diocese, key, row["display_name"], body, first, last, 0, target, docs, book, seen=key in read)
         put_up(pages, {out / f"{key}{end}": docs / "parishes" / diocese / f"{key}{end}" for end in (".html", "-ocr.html", "-pdf.html")},
                diocese, target, docs, book)
+    if status["parishes"][key].get("last_pdf_sha256"):
+        note_typed(diocese, key, status["parishes"][key]["last_pdf_sha256"], body, typed_json(status_path))
     print(f"{diocese}/{key}: words of pages {first} to {last}")
 
 
 def _copy(path: Path, folder: str) -> Path:
+    later = later_sundays_json(path)
+    if later.is_file():  # a paper that is for this Sunday too says so on its page
+        shutil.copyfile(later, Path(folder) / later.name)
     return Path(shutil.copyfile(path, Path(folder) / "status.json"))
 
 
@@ -313,6 +355,8 @@ def put_in(diocese: str, key: str, paper: Path, url: str, website: str, docs: Pa
         write_report_row(report_path, key, dict(row, read_by_a_person=read))
     if read:
         note_read(target, key, paper, read, person_read_json(status_path))
+    if words:
+        note_typed(diocese, key, row["last_pdf_sha256"], body, typed_json(status_path))
     print(f"{diocese}/{key}: {'read by a person' if read and printed != target else f'dated {printed}'}; "
           f"pages {first} to {last + shift}{' (new)' if new else ''}")
 
@@ -322,6 +366,9 @@ if __name__ == "__main__":
 
     if sys.argv[1:2] == ["words"]:
         put_words(sys.argv[2], sys.argv[3], Path(sys.argv[4]))
+        raise SystemExit
+    if sys.argv[1:2] == ["typed"]:
+        typed_again(sys.argv[2])
         raise SystemExit
     if sys.argv[1:2] == ["seen"]:
         seen(sys.argv[2], sys.argv[3])
