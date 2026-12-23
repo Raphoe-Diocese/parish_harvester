@@ -711,6 +711,13 @@ def remember(status: dict, path: Path = WHERE_FOUND, weeks: int = 10) -> int:
 
 # ── All parishes of a diocese that came back empty ──────────────────────
 
+def _starts_at(recipe: Path, hosts: set[str]) -> bool:
+    try:
+        return _host(str(json.loads(recipe.read_text(encoding="utf-8-sig")).get("start_url") or "")) in hosts
+    except (OSError, ValueError, AttributeError):
+        return False
+
+
 def _is_empty(result, target: date) -> bool:
     """No paper, or one that the last gate turns away after all: Kimmage Manor's of 13/12 at its usual address, an error page."""
     from harvester.bulletin_freshness import safety_net_verdict
@@ -741,7 +748,7 @@ def last_look(results: list, entries: list, target: date, raw_dir: Path, *, prin
     published_root, rows = published_root or kw.PUBLISHED_PARISH_PDFS, kw._status_rows(status_path or kw.PARISH_STATUS_JSON)
     by_key, known, jobs = {entry.key: entry for entry in entries}, trails(), []
     shared = neighbours({key: trail for key, trail in known.items() if key in rows or not rows})  # not the old names of the same parish
-    everywhere = {_host(trail[max(trail)]) for trail in known.values() if trail} - _MANY
+    everywhere = {(_host(trail[max(trail)]), key) for key, trail in known.items() if trail}
     for place, result in enumerate(results):
         entry, row = by_key.get(result.key), rows.get(result.key) or {}
         if entry is None or row.get("outcome") == "disabled" or not _is_empty(result, target):
@@ -759,10 +766,9 @@ def last_look(results: list, entries: list, target: date, raw_dir: Path, *, prin
         starts = own + [u for u in here if of_many(u) and _PARISH_PAGE.search(u)]
         root = next((f"{urlparse(u).scheme}://{urlparse(u).netloc}/" for u in own), "")
         others = {name for u in starts for key, name in shared.get(_host(u), {}).items() if key != result.key}
-        if recipe.get("parish_scoped_only") is True and any(_host(u) in path.read_text(encoding="utf-8", errors="ignore") for u in own
-                                                            for path in Path(PARISHES_DIR).glob("recipes/*/*.json") if path.stem != result.key):
+        if recipe.get("parish_scoped_only") is True and any(_starts_at(path, {_host(u) for u in own}) for path in Path(PARISHES_DIR).glob("recipes/*/*.json") if path.stem != result.key):
             others |= {"?"}  # its publisher has other parishes too
-        elsewhere = everywhere - {_host(u) for u in own}
+        elsewhere = {host for host, key in everywhere if key != result.key} - _MANY - {_host(u) for u in own}
         jobs.append((place, entry, row, trail, list(dict.fromkeys([*starts, *([root] if root else [])])), bool(own), others, elsewhere))
     jobs.sort(key=lambda job: not job[3])  # time can run out: first those that had newsletters before
 
