@@ -223,6 +223,17 @@ def test_every_parish_gets_basic_contacts_and_a_short_source(tmp_path):
     assert 'id="svp-offices"' in page
 
 
+def test_a_schools_mail_in_a_newsletter_is_not_the_parish_office():
+    data = cd.load_data(Path("/nonexistent"))
+    for issue in WEEKS:
+        cd.ingest_page(data, "kerry", issue, _page({"Rathmore": [
+            "#Parish Office", "If you wish to express your viewpoint on the proposal, please write to office@hollymountns.ie",
+            "Parish email address: rathmoreparish@gmail.com"]}))
+    model = cd.build_model(data, office={})
+    rathmore = next(p for p in model["dioceses"]["kerry"]["parishes"] if p["name"] == "Rathmore")
+    assert [c["key"] for c in rathmore["contacts"] if c["kind"] == "email"] == ["rathmoreparish@gmail.com"]
+
+
 def test_a_card_promises_this_weeks_newsletter_only_where_there_is_one(tmp_path):
     folder = tmp_path / "parishes" / "dromore"
     folder.mkdir(parents=True)

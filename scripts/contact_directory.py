@@ -1156,7 +1156,7 @@ OFFICE_PATH = ROOT / "parishes" / "parish_office_contacts.json"
 
 
 NOT_PARISH_OFFICE = re.compile(r"accord|principal|\bschool|\bn\.?\s?s\b|national school|scoil|col[aá]iste|cookie|privacy|"
-                               r"\btusla\b|garda|\bfax\b|gdpr|webmaster|web design", re.I)
+                               r"\btusla\b|garda|\bfax\b|gdpr|webmaster|web design|funeral home|funerals\.ie|sponsored by", re.I)
 OFFICE_WORDS = re.compile(r"parish (?:office|centre|center|secretary)|secretary|parochial|presbytery|priest|"
                           r"\bp\.?p\b|\bfr\.?\s|\brev\b|office", re.I)
 
@@ -1332,11 +1332,11 @@ def build_model(data: dict, site: Path | None = None, office: dict | None = None
             r = finish(best, key)
             printed_cat = category_for(f'{r.get("label") or ""} {r.get("about") or ""}', "")
             r["label"] = display_label(r, guess)
-            if a_schools_mail(r) and r["category"] in ("office", "priests", "other"):
-                return None                               # "enrol at office@dromleighns.ie" is the school's, not the parish office
             r["about"] = ""
             if not verified:            # what the name and its own sentence say, not the heading above
                 r["category"] = category_for(r["label"], (r.get("context") or "").split(" | ", 1)[-1])
+            if a_schools_mail(r) and r["category"] in ("office", "priests", "other"):
+                return None                               # "enrol at office@dromleighns.ie" is the school's, not the parish office
             r["weeks"] = len({week_of(i) for x in rows for i in x["issues"]})
             r["first"] = min(x["first"] for x in rows)
             r["last"] = max(x["last"] for x in rows)
@@ -1442,9 +1442,10 @@ def build_model(data: dict, site: Path | None = None, office: dict | None = None
                     o["official"] = "diocese website" if _site_root(c.get("source") or "") in DIOCESE_HOSTS.get(dio, ()) \
                         else "parish website"
                     official.append(o)
-            if any(o.get("own") for o in official):       # the office's own lines are known: no other number is guessed to be it
-                official = [o for o in official if not o.get("guessed")]
-            official = best_office(official)
+            # Where the office's own lines are known, no other number on that website is guessed to be it: those are the schools'.
+            known = {_site_root(o.get("source") or "") for o in official if o.get("own") and o["kind"] == "phone"}
+            official = [o for o in official if o["kind"] != "phone" or not o.get("guessed") or _site_root(o.get("source") or "") not in known]
+            official = best_office(official, phones=4, emails=3) if known else best_office(official)
             local_svp = any(r["category"] == "svp" for r in contacts)
             if not contacts and not links and not page and not official and _norm(name) not in idx:
                 continue                                  # a parish of the diocese has a card, even when we know nothing but its name

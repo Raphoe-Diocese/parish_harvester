@@ -125,9 +125,14 @@ def test_no_other_number_is_guessed_to_be_the_office_when_its_own_is_known(tmp_p
     import contact_directory as cd
 
     row = lambda value, label, **more: {"kind": "phone", "key": cd.phone_key(value), "value": value, "href": "tel:x", "label": label,  # noqa: E731
-                                        "context": more.pop("context", label), "source": "https://www.kandle.ie/parish/naas/", **more}
+                                        "context": more.pop("context", label), "source": more.pop("source", "https://www.kandle.ie/parish/naas/"), **more}
+    mail = {"kind": "email", "key": "naasparish@gmail.com", "value": "naasparish@gmail.com", "href": "mailto:x", "label": "", "context": "Email the Parish",
+            "source": "https://www.kandle.ie/parish/naas/"}
     office = {"dioceses": {"kildare_and_leighlin": {"naas": {"name": "Naas", "checked": "2026-12-23", "contacts": [
-        row("045 111111", "", context="T: 045 111111"), row("045 222222", "Fr Joe Bloggs CC"), row("045 879730", "Parish office", own=True)]}}}}
+        row("045 111111", "", context="T: 045 111111"), row("045 222222", "Fr Joe Bloggs CC"), row("045 879730", "Parish office", own=True),
+        row("045 333333", "", context="Phone: 045 333333", source="https://www.naasparish.ie/contact"), mail]}}}}
     model = cd.build_model(cd.load_data(tmp_path / "none"), site=tmp_path, office=office)
     naas = next(p for p in model["dioceses"]["kildare_and_leighlin"]["parishes"] if p["name"] == "Naas")
-    assert [(c["value"], c["label"]) for c in naas["official"]] == [("045 879730", "Parish office"), ("045 222222", "Fr Joe Bloggs CC")]
+    # what the parish's own website gives stays, and so does a mail: Ballyphehane's stood there as "Email the Parish"
+    assert {c["value"] for c in naas["official"]} == {"045 879730", "045 222222", "045 333333", "naasparish@gmail.com"}
+    assert naas["official"][0]["value"] == "045 879730"
