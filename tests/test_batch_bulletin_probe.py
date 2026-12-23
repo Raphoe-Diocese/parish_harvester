@@ -370,17 +370,17 @@ class BatchProbeTests(TestCase):
 class BatchProbeReachTests(TestCase):
     """02/12/2026: 156 of 836 leads were 'unreachable'."""
 
-    def test_fetch_retries_with_plain_agents_only_after_a_failure(self):
+    def test_fetch_asks_twice_and_only_in_our_own_name(self):
         agents = []
 
         def once(url, limit, timeout, agent, verify=True):
             agents.append(agent)
-            return (b"<html></html>", "text/html", url) if agent == "curl/8.5.0" else (b"", "", "")
+            return (b"<html></html>", "text/html", url) if len(agents) == 2 else (b"", "", "")
 
         with patch.object(batch, "_fetch_once", side_effect=once):
             body, _kind, _final = batch.fetch(HOME, 1000)
         self.assertEqual(body, b"<html></html>")
-        self.assertEqual(agents, [batch.USER_AGENT, "Mozilla/5.0", "curl/8.5.0"])
+        self.assertEqual(agents, [batch.USER_AGENT] * 2)
 
     def test_fetch_tries_www_and_http_variants_then_skips_bad_certificate(self):
         seen = []

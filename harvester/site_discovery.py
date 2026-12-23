@@ -38,17 +38,13 @@ from pathlib import Path
 from typing import Callable
 from urllib.parse import parse_qs, urljoin, urlparse
 
-from .utils import extract_date_from_string
+from .config import OUR_NAME
+from .utils import extract_date_from_string, quote_http_url
 from .discovery_identity import disproved_parish_origin
 
 MAX_FOLLOW_PAGES = 6
 MAX_DOCUMENT_PROBES = 8
 MAX_FILE_BYTES = 25_000_000
-USER_AGENT = (
-    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
-    "(KHTML, like Gecko) Chrome/131.0 Safari/537.36 ParishPress/1.0 "
-    "(+https://www.parishpress.ie/)"
-)
 
 # (status, content_type, body, final_url)
 FetchResult = tuple[int, str, bytes, str]
@@ -349,33 +345,10 @@ def wordpress_candidates(payload: bytes, target: date) -> list[Candidate]:
 
 
 def default_fetch(url: str, max_bytes: int = 2_000_000) -> FetchResult:
-    """GET with a real browser TLS fingerprint when curl_cffi is installed.
-
-    Several parish hosts return a 403 page to Python's urllib but serve
-    Chrome normally (see requirements.txt: curl_cffi).
-    """
-    try:
-        from curl_cffi import requests as curl_requests
-
-        response = curl_requests.get(
-            url,
-            impersonate="chrome",
-            timeout=25,
-            headers={"User-Agent": USER_AGENT},
-            allow_redirects=True,
-        )
-        body = response.content[:max_bytes]
-        return (
-            int(response.status_code),
-            str(response.headers.get("content-type") or ""),
-            body,
-            str(response.url or url),
-        )
-    except ImportError:
-        pass
+    """One plain GET in our own name."""
     from urllib.request import Request, urlopen
 
-    request = Request(url, headers={"User-Agent": USER_AGENT})
+    request = Request(quote_http_url(url), headers={"User-Agent": OUR_NAME, "Accept": "*/*"})
     with urlopen(request, timeout=25) as response:
         return (
             int(response.status),

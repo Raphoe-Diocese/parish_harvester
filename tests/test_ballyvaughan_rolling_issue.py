@@ -30,7 +30,7 @@ def test_recipe_prints_only_the_dated_section(monkeypatch, tmp_path):
         assert url == source
         return PAGE.encode(), {"content-type": "text/html"}
 
-    monkeypatch.setattr(replay, "_fetch_short_ua_hit", fetch)
+    monkeypatch.setattr(replay, "_fetch_plain_hit", fetch)
     dest = tmp_path / "ballyvaughan.pdf"
     result = asyncio.run(replay.replay_recipe(PATH, dest, object(), target_date=TARGET))
     assert result == (dest, "print_to_pdf", source)

@@ -2,8 +2,6 @@ from __future__ import annotations
 
 import asyncio
 import base64
-from concurrent.futures import ThreadPoolExecutor
-from concurrent.futures import TimeoutError as FuturesTimeout
 import fnmatch
 import io
 import os
@@ -70,7 +68,7 @@ from .cloud_urls import (
     normalize_document_url,
     unwrap_docs_viewer_url,
 )
-from .config import MAX_BULLETIN_PAGES, PAGE_LOAD_TIMEOUT_MS, PARISHES_DIR
+from .config import MAX_BULLETIN_PAGES, OUR_NAME, PAGE_LOAD_TIMEOUT_MS, PARISHES_DIR
 from .liturgical import liturgical_date_from_text, year_hint_from_upload_url
 from .utils import (
     _is_within_opaque_hash,
@@ -1327,81 +1325,9 @@ def _ok_http_body(response) -> tuple[bytes, dict[str, str]] | None:
     return body, headers
 
 
-def _hard_page_forbidden(exc: HTTPError) -> bool:
-    """A static 403 page. Retrying urllib never turns it into the PDF.
-
-    Cloyne 24/10/2026: HEAD is the newsletter, urllib and curl GET are this
-    HTML page, and a Chrome TLS fingerprint GET is the PDF.
-    """
-    if getattr(exc, "code", None) != 403:
-        return False
-    try:
-        snippet = (exc.read(2000) or b"").lower()
-    except Exception:
-        return False
-    return (
-        b"access to this page is forbidden" in snippet
-        or b"<title>403 - forbidden</title>" in snippet
-    )
-
-
-def _chrome_impersonation_get(
-    url: str,
-    timeout_s: float,
-) -> tuple[bytes, dict[str, str]] | None:
-    """One Chrome-fingerprint GET. The caller caps how long this may run."""
-    try:
-        from curl_cffi import requests as curl_requests
-    except ImportError:
-        return None
-    try:
-        response = curl_requests.get(
-            url,
-            impersonate="chrome",
-            timeout=max(5.0, float(timeout_s)),
-            allow_redirects=True,
-        )
-    except Exception:
-        return None
-    if getattr(response, "status_code", None) != 200:
-        return None
-    body = getattr(response, "content", None) or b""
-    if not body:
-        return None
-    raw_headers = getattr(response, "headers", {}) or {}
-    headers = {str(key).lower(): str(value) for key, value in raw_headers.items()}
-    return body, headers
-
-
-def _fetch_with_chrome_impersonation(
-    url: str,
-    timeout_s: float,
-) -> tuple[bytes, dict[str, str]] | None:
-    """One GET using Chrome's TLS fingerprint. Only after a hard 403.
-
-    A stuck handshake must not hold the parish until the 190s budget dies.
-    The worker is not waited on after the cap.
-    """
-    cap = max(5.0, float(timeout_s))
-    pool = ThreadPoolExecutor(max_workers=1)
-    try:
-        future = pool.submit(_chrome_impersonation_get, url, cap)
-        return future.result(timeout=cap + 2)
-    except FuturesTimeout:
-        return None
-    except Exception:
-        return None
-    finally:
-        pool.shutdown(wait=False, cancel_futures=True)
-
-
-def _fetch_pdf_short_ua(url: str, timeout_s: float) -> tuple[int | None, bytes]:
-    """GET with a short browser token.
-
-    Cloyne 24/10/2026 returns the PDF to ``Mozilla/5.0`` and a 403 page to
-    the long Chrome token the normal downloader sends.
-    """
-    request = Request(quote_http_url(url), headers={"User-Agent": "Mozilla/5.0"})
+def _fetch_pdf_plain(url: str, timeout_s: float) -> tuple[int | None, bytes]:
+    """(status, body) of one plain request for a file."""
+    request = Request(quote_http_url(url), headers={"User-Agent": OUR_NAME, "Accept": "*/*"})
     try:
         with _urlopen_ipv4(request, timeout=timeout_s) as response:
             body = response.read()
@@ -1413,44 +1339,19 @@ def _fetch_pdf_short_ua(url: str, timeout_s: float) -> tuple[int | None, bytes]:
         return None, b""
 
 
-def _fetch_short_ua_hit(
+def _fetch_plain_hit(
     url: str,
     timeout_s: float,
     cookie_jar: CookieJar | None = None,
     context: ssl.SSLContext | None = None,
 ) -> tuple[bytes, dict[str, str]] | None:
-    """Short-token GET. SiteGround's long Chrome token often stays on 202.
-
-    13/11/2026: Assumption Ballyfermot, Cloyne, and Crossmolina returned the
-    PDF to ``Mozilla/5.0`` and an sgcaptcha page to the long Chrome token.
-    Foxrock's WAF 403s that same short browser token from some cloud IPs and
-    still returns the PDF to ``curl/8.5.0``.
-    """
-    # Batch discovery run 44843561638 recovered real current-week files on
-    # three SiteGround/WAF parishes using this third, truthful project UA while
-    # their WAF replay recipes failed under Chrome/short/curl tokens.
-    for user_agent in (
-        "Mozilla/5.0",
-        "curl/8.5.0",
-        "ParishPress-BatchDiscovery/1.0 (+https://www.parishpress.ie/)",
-    ):
-        request = Request(
-            quote_http_url(url),
-            headers={"User-Agent": user_agent, "Accept": "*/*"},
-        )
-        try:
-            with _urlopen_ipv4(
-                request,
-                timeout=timeout_s,
-                context=context,
-                cookie_jar=cookie_jar,
-            ) as response:
-                hit = _ok_http_body(response)
-                if hit:
-                    return hit
-        except Exception:
-            continue
-    return None
+    """One plain request in our own name; None for anything but a good answer."""
+    request = Request(quote_http_url(url), headers={"User-Agent": OUR_NAME, "Accept": "*/*"})
+    try:
+        with _urlopen_ipv4(request, timeout=timeout_s, context=context, cookie_jar=cookie_jar) as response:
+            return _ok_http_body(response)
+    except Exception:
+        return None
 
 
 def _http_body_is_html(body: bytes, headers: dict[str, str]) -> bool:
@@ -1504,13 +1405,13 @@ async def _try_http_first_html_print(
     target_date: date | None,
     recipe: dict,
 ) -> tuple[str, str] | None:
-    """GET HTML with Mozilla/5.0 then curl/8.5.0, then print_to_pdf.
+    """GET the HTML by a plain request, then print_to_pdf.
 
     Chromium Page.goto of magherafeltparish.org hits ERR_HTTP2_PROTOCOL_ERROR.
     urllib is HTTP/1.1. Fail-fast if the GET misses — do not goto the live URL.
     Abort page subresources so print does not reopen HTTP2.
     """
-    hit = await asyncio.to_thread(_fetch_short_ua_hit, url, 20)
+    hit = await asyncio.to_thread(_fetch_plain_hit, url, 20)
     if not hit:
         return None
     body, headers = hit
@@ -1563,16 +1464,9 @@ async def _try_http_first_html_print(
 
 
 def _fetch_sunday_pdf_bytes(url: str) -> bytes | None:
-    """One Sunday upload. 404 is a miss. A 403 page gets one Chrome GET."""
-    status, body = _fetch_pdf_short_ua(url, 12)
-    if body[:5] == b"%PDF-":
-        return body
-    if status == 404:
-        return None
-    hit = _fetch_with_chrome_impersonation(url, 12)
-    if hit and hit[0][:5] == b"%PDF-":
-        return hit[0]
-    return None
+    """One Sunday upload, or None."""
+    _status, body = _fetch_pdf_plain(url, 12)
+    return body if body[:5] == b"%PDF-" else None
 
 
 async def _browser_pdf_bytes(browser: Browser, url: str) -> bytes | None:
@@ -1673,19 +1567,6 @@ async def _try_sunday_upload_pdf(
     return None
 
 
-def _chrome_file_or_none(
-    url: str,
-    timeout_s: float,
-    want_file: bool,
-) -> tuple[bytes, dict[str, str]] | None:
-    hit = _fetch_with_chrome_impersonation(url, timeout_s)
-    if hit and (
-        not want_file or _dropfiles_body_looks_like_file(hit[1], hit[0])
-    ):
-        return hit
-    return None
-
-
 def _fetch_bytes_with_retries(
     url: str,
     *,
@@ -1694,159 +1575,40 @@ def _fetch_bytes_with_retries(
     total_budget_s: float,
     want_file: bool = False,
 ) -> tuple[bytes, dict[str, str]] | None:
-    """Plain-HTTP (no browser) GET with retries, run off the event loop.
+    """Plain-HTTP (no browser) GET in our own name with retries, run off the event loop.
 
-    See the module-level _DROPFILES_HTTP_* comment for why this exists —
-    urllib gets through the sg-captcha challenge far more often than a full
-    Playwright navigation to the identical URL. Redirects are followed
-    (SEF URL -> index.php?task=frontfile.download -> file). Connects IPv4
-    first so a blackholed AAAA cannot burn the attempt. Tries verified TLS
-    first; one unverified retry only when the cert is expired / unverifiable.
-    Do not raise per_attempt_timeout_s or total_budget_s to paper over this.
+    Redirects are followed (SEF URL -> index.php?task=frontfile.download ->
+    file). Connects IPv4 first so a blackholed AAAA cannot burn the attempt.
+    Tries verified TLS first; unverified only when the certificate is expired
+    (limavadyparish.org) or its chain is broken (mucknoparish.ie). A missing
+    file (404, 410) and a refusal (401, 403) are final: a website that does
+    not want us is not asked again under another name. Do not raise
+    per_attempt_timeout_s or total_budget_s to paper over a failure.
     """
     started = time.monotonic()
-    attempts = 0
     cookie_jar = CookieJar()
-    headers_out = {"User-Agent": (
-        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
-        "(KHTML, like Gecko) Chrome/128.0.0.0 Safari/537.36"
-    )}
     url = quote_http_url(url)
     if not url:
         return None
-    insecure_ctx: ssl.SSLContext | None = None
-    prefer_unverified = False
-    tried_short_ua = False
+    context: ssl.SSLContext | None = None
+    attempts = 0
     while attempts < max_attempts and (time.monotonic() - started) < total_budget_s:
         attempts += 1
-        request = Request(url, headers=headers_out)
+        request = Request(url, headers={"User-Agent": OUR_NAME, "Accept": "*/*"})
         try:
-            ctx = insecure_ctx if prefer_unverified else None
-            with _urlopen_ipv4(
-                request,
-                timeout=per_attempt_timeout_s,
-                context=ctx,
-                cookie_jar=cookie_jar,
-            ) as response:
-                status = getattr(response, "status", None)
-                if status not in {None, 200}:
-                    # 202 is a bot challenge, not an HTTP error. One short
-                    # token. Cong Cross & The Neale (05/12/2026): its 202 body
-                    # did not say "sgcaptcha", the long token stayed on 202/502
-                    # and Mozilla/5.0, curl and the ParishPress token all got
-                    # the 200 page — so any 202 earns the short-token try.
-                    if status == 202 and not tried_short_ua:
-                        tried_short_ua = True
-                        short_hit = _fetch_short_ua_hit(
-                            url, per_attempt_timeout_s, None
-                        )
-                        if short_hit and (
-                            not want_file
-                            or _dropfiles_body_looks_like_file(
-                                short_hit[1], short_hit[0]
-                            )
-                        ):
-                            return short_hit
+            with _urlopen_ipv4(request, timeout=per_attempt_timeout_s, context=context, cookie_jar=cookie_jar) as response:
+                if getattr(response, "status", None) not in {None, 200}:
                     continue
                 hit = _ok_http_body(response)
-                if hit and (
-                    not want_file
-                    or _dropfiles_body_looks_like_file(hit[1], hit[0])
-                ):
+                if hit and (not want_file or _dropfiles_body_looks_like_file(hit[1], hit[0])):
                     return hit
         except HTTPError as exc:
-            # Missing predicted files are a hard miss — do not burn the
-            # shared retry budget on 404/410 (newtownkillea dated uploads).
-            if exc.code in {404, 410}:
+            if exc.code in {401, 403, 404, 410}:
                 return None
-            # A 5xx/429 to the long Chrome token (Cong's host: 502 to Chrome,
-            # 200 to short tokens, 05/12/2026). One short-token try first.
-            if exc.code in {429, 500, 502, 503, 504} and not tried_short_ua:
-                tried_short_ua = True
-                short_hit = _fetch_short_ua_hit(url, per_attempt_timeout_s, None)
-                if short_hit and (
-                    not want_file
-                    or _dropfiles_body_looks_like_file(short_hit[1], short_hit[0])
-                ):
-                    return short_hit
-            # 403 is final for the long Chrome token. One short token
-            # (Cloyne / Churchtown Apache page), then one Chrome GET.
-            # Do not loop the long token until the parish budget dies.
-            if exc.code == 403:
-                if not tried_short_ua:
-                    tried_short_ua = True
-                    short_hit = _fetch_short_ua_hit(
-                        url, per_attempt_timeout_s, None
-                    )
-                    if short_hit and (
-                        not want_file
-                        or _dropfiles_body_looks_like_file(
-                            short_hit[1], short_hit[0]
-                        )
-                    ):
-                        return short_hit
-                return _chrome_file_or_none(
-                    url, per_attempt_timeout_s, want_file
-                )
-            if _hard_page_forbidden(exc):
-                return _chrome_file_or_none(
-                    url, per_attempt_timeout_s, want_file
-                )
         except Exception as exc:
-            cert_error = _is_certificate_verify_error(exc)
-            # SiteGround sometimes drops the long Chrome token (RemoteDisconnected)
-            # instead of returning the 202 page. One short token, same as 202.
-            # Do not do that on an expired certificate: the next try is unverified TLS.
-            if not cert_error and not tried_short_ua:
-                tried_short_ua = True
-                short_hit = _fetch_short_ua_hit(url, per_attempt_timeout_s, None)
-                if short_hit and (
-                    not want_file
-                    or _dropfiles_body_looks_like_file(short_hit[1], short_hit[0])
-                ):
-                    return short_hit
-            if prefer_unverified or not cert_error:
-                continue
-            # Expired leaf (limavadyparish.org) or missing intermediate
-            # (mucknoparish.ie). Retry this URL once without verify.
-            prefer_unverified = True
-            if insecure_ctx is None:
-                insecure_ctx = _insecure_ssl_context()
-            try:
-                with _urlopen_ipv4(
-                    request,
-                    timeout=per_attempt_timeout_s,
-                    context=insecure_ctx,
-                    cookie_jar=cookie_jar,
-                ) as response:
-                    hit = _ok_http_body(response)
-                    if hit and (
-                        not want_file
-                        or _dropfiles_body_looks_like_file(hit[1], hit[0])
-                    ):
-                        return hit
-            except HTTPError as ssl_exc:
-                if ssl_exc.code in {404, 410}:
-                    return None
-                # Muckno (04/12/2026): broken certificate chain AND a WAF that
-                # 403s the long Chrome token. The short-token retry above ran
-                # with verification on, so it never got past the certificate.
-                # Try the short/honest tokens unverified before giving up.
-                if ssl_exc.code == 403:
-                    short_hit = _fetch_short_ua_hit(
-                        url, per_attempt_timeout_s, None, context=insecure_ctx
-                    )
-                    if short_hit and (
-                        not want_file
-                        or _dropfiles_body_looks_like_file(short_hit[1], short_hit[0])
-                    ):
-                        return short_hit
-                if _hard_page_forbidden(ssl_exc):
-                    return _chrome_file_or_none(
-                        url, per_attempt_timeout_s, want_file
-                    )
-            except Exception:
-                pass
+            if context is None and _is_certificate_verify_error(exc):
+                context = _insecure_ssl_context()
+                attempts -= 1  # the same try again, not a new one
     return None
 
 
@@ -1929,10 +1691,7 @@ def _mcn_fetch_newsletter_url(
         return None
     api = mcn_profile_data_url(camera_url, church_id)
     headers = {
-        "User-Agent": (
-            "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
-            "(KHTML, like Gecko) Chrome/128.0.0.0 Safari/537.36"
-        ),
+        "User-Agent": OUR_NAME,
         "Content-Type": "application/json;charset=UTF-8",
         "Accept": "application/json",
     }
@@ -2075,10 +1834,7 @@ def _churchmedia_fetch_newsletter_url(listing_url: str, slug: str = "") -> str |
         return None
     api = churchmedia_channel_about_url(token)
     headers = {
-        "User-Agent": (
-            "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
-            "(KHTML, like Gecko) Chrome/128.0.0.0 Safari/537.36"
-        ),
+        "User-Agent": OUR_NAME,
         "Accept": "application/json",
     }
     try:

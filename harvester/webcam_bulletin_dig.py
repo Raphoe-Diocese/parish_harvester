@@ -18,6 +18,7 @@ from pathlib import Path
 from urllib.parse import urljoin
 from urllib.request import Request, urlopen
 
+from .config import OUR_NAME
 from .utils import (
     churchmedia_channel_about_url,
     churchmedia_newsletter_url_from_about,
@@ -64,10 +65,7 @@ MCN_COUNTIES: tuple[str, ...] = (
     "Wicklow",
 )
 
-_UA = (
-    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
-    "(KHTML, like Gecko) Chrome/128.0.0.0 Safari/537.36"
-)
+_UA = OUR_NAME
 _CAMERA_HREF_RE = re.compile(r"""href=["'](/Camera/[^"']+)["']""", re.I)
 _CSTV_PLAYER_RE = re.compile(
     r"""href=["'](https?://(?:www\.)?churchservices\.tv/([a-z0-9][a-z0-9-]{1,80}))/?["']""",

@@ -23,6 +23,8 @@ from urllib.error import HTTPError
 from urllib.parse import quote, unquote, urljoin, urlparse
 from urllib.request import Request, urlopen
 
+from harvester.config import OUR_NAME
+
 WHERE_FOUND = Path(__file__).resolve().parent.parent / "parishes" / "where_found.json"
 
 _LONG = ("january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december")
@@ -122,7 +124,6 @@ _FRAME = re.compile(r"<(?:iframe|embed|object|img|source)\b[^>]*?(?:data-src|dat
 _IN_CODE = re.compile(r"https?:(?:\\?/){2}[^\s\"'<>\\]+(?:\\?/[^\s\"'<>\\]+)*?\.(?:pdf|docx?|rtf)(?=[\"'\\?&<\s])", re.I)
 _DRIVE = re.compile(r"(?:drive|docs)\.google\.com/(?:file/d/|open\?id=|uc\?(?:[^\"']*&)?id=|document/d/)([\w-]{20,})")
 _CLOSED_DOOR = re.compile(r"captcha|cf-chl|verify you are human|are you a robot|access denied|just a moment", re.I)
-WHO = "ParishPress/1.0 (+https://www.parishpress.ie/; newsletters of Irish parishes)"
 
 
 @dataclass
@@ -147,7 +148,7 @@ class Look:
 def plain_get(url: str, cap: int = 2_000_000) -> tuple[int, str, bytes, str]:
     """(status, type, body, final address) for a plain, honest request."""
     try:
-        with urlopen(Request(quote(url, safe=":/?&=#%+~,;@!$'()*[]"), headers={"User-Agent": WHO, "Accept": "*/*"}), timeout=25) as r:
+        with urlopen(Request(quote(url, safe=":/?&=#%+~,;@!$'()*[]"), headers={"User-Agent": OUR_NAME, "Accept": "*/*"}), timeout=25) as r:
             return r.status, r.headers.get("Content-Type", ""), r.read(cap), r.geturl()
     except HTTPError as exc:
         return exc.code, "", b"", url
@@ -352,12 +353,17 @@ def find(target: date, trail: dict[str, str], starts: list[str], dest: Path, *, 
     # 1. The address it should have, and the address that never changes.
     guesses = [g for week, url in before[:3] for g in next_addresses(url, date.fromisoformat(week), target)]
     same_every_week = [url for url, n in Counter(url for _, url in before).items() if n > 1][:2]
+    offers: dict[str, Offer] = {}
     for url in dict.fromkeys([*guesses[:14], *same_every_week]):
-        if take(url):
+        got = fetch(url, 25_000_000)
+        if got is None:
+            continue
+        if keep(got[1], url, got[2]):
             return look
+        if "html" in got[0] and urlparse(got[2]).path.strip("/") == urlparse(url).path.strip("/") and day_named(url.rstrip("/").rsplit("/", 1)[-1], target, url) == target:
+            offers[url] = Offer(url, "", "page", 70)  # the newsletter is a web page of its own
     # 2. Its pages: the newsletter page first, then the front page, then what they call the newsletter.
     pages = [url for url in dict.fromkeys(starts) if url and not _FILE.search(url)]
-    offers: dict[str, Offer] = {}
     opened, ours_there = 0, False
     while pages and opened < 8:
         page = pages.pop(0)
@@ -404,6 +410,7 @@ def find(target: date, trail: dict[str, str], starts: list[str], dest: Path, *, 
         elif take(offer.url):
             return look
     for offer in pages_offered[:2]:  # the newsletter can hang on this Sunday's own page
+        tried.discard(offer.url)
         got = fetch(offer.url)
         if got is None:
             continue
@@ -448,11 +455,11 @@ def remember(status: dict, path: Path = WHERE_FOUND, weeks: int = 10) -> int:
 
 # ── All parishes of a diocese that came back empty ──────────────────────
 
-def last_look(results: list, entries: list, target: date, raw_dir: Path, *, print_page=None, minutes: float = 12, get=plain_get,
+def last_look(results: list, entries: list, target: date, raw_dir: Path, *, print_pages=None, minutes: float = 12, get=plain_get,
               published_root: Path | None = None, status_path: Path | None = None) -> dict[str, str]:
     """Fill the empty places in *results*. Returns {parish: what shows that it is this Sunday's}. Never raises.
 
-    *print_page(entry, address, file)* prints a newsletter that is a web page; without it such a page is only named.
+    *print_pages([(entry, address, file), ...])* prints newsletters that are web pages and returns the parishes it could print.
     """
     from harvester import keep_this_week as kw
     from harvester.fetcher import FetchResult, _load_recipe_metadata, _recipe_start_url
@@ -498,21 +505,22 @@ def last_look(results: list, entries: list, target: date, raw_dir: Path, *, prin
     pool.shutdown(wait=False, cancel_futures=True)
     if late:
         print(f"  \u26a0\ufe0f  Last look: out of time for {len(late)} of {len(jobs)} parishes")
-    for future in sorted(done, key=lambda f: futures[f][0]):
-        (place, entry, row, trail, starts, own), look = futures[future], future.result()
-        file, why = look.file, look.why
-        if file is None and look.page and print_page is not None:
-            page = Path(raw_dir) / "last_look" / f"{entry.key}.pdf"
-            page.unlink(missing_ok=True)
-            ours = kw._published_pdf(entry.key, published_root)
-            if print_page(entry, look.page, page) and page.is_file() and not kw._is_that_paper(row, ours, page):
-                last_url = max(trail.items())[1] if trail else ""
-                why = proof(page, look.page, target, ours, last_url, own)
-                file, look.url = (page, look.page) if why else (None, "")
-        if file is not None:
-            results[place] = FetchResult(key=entry.key, display_name=entry.display_name, status="ok", url=look.url, file_path=file, file_type="pdf",
-                                         diagnosis={"recovery": "last_look", "proof": why})
-            took[entry.key] = f"{why}: {look.url}"
+    looks = sorted(((futures[future], future.result()) for future in done), key=lambda pair: pair[0][0])
+    pages = {job[1].key: Path(raw_dir) / "last_look" / f"{job[1].key}.pdf" for job, look in looks if look.file is None and look.page}
+    for page in pages.values():
+        page.unlink(missing_ok=True)
+        page.parent.mkdir(parents=True, exist_ok=True)
+    printed = print_pages([(job[1], look.page, pages[job[1].key]) for job, look in looks if job[1].key in pages]) if pages and print_pages else set()
+    for (place, entry, row, trail, _, own), look in looks:
+        page, ours = pages.get(entry.key), kw._published_pdf(entry.key, published_root)
+        if entry.key in printed and page.is_file() and not kw._is_that_paper(row, ours, page):
+            look.why = proof(page, look.page, target, ours, max(trail.items())[1] if trail else "", own)
+            if look.why:
+                look.file, look.url = page, look.page
+        if look.file is not None:
+            results[place] = FetchResult(key=entry.key, display_name=entry.display_name, status="ok", url=look.url, file_path=look.file, file_type="pdf",
+                                         diagnosis={"recovery": "last_look", "proof": look.why})
+            took[entry.key] = f"{look.why}: {look.url}"
         elif look.met_ours is not None and getattr(results[place], "refused_path", None) is None:
             results[place].refused_path = look.met_ours  # the paper we have is still the one there: keep_this_week.py weighs that
     return took

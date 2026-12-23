@@ -46,6 +46,7 @@ from .config import (
     MAX_TOTAL_TIMEOUT_S,
     MIN_PARISH_TIMEOUT_S,
     MIN_PDF_BYTES,
+    OUR_NAME,
     PAGE_LOAD_TIMEOUT_MS,
     PARISHES_DIR,
     TOTAL_TIMEOUT_S,
@@ -1105,7 +1106,7 @@ async def _download_image_bytes(url: str, page: Page | None = None) -> bytes:
             if not hit:
                 raise RuntimeError(f"HTTP download failed for image {url}")
             return hit[0]
-        request = Request(url, headers={"User-Agent": "Mozilla/5.0"})
+        request = Request(url, headers={"User-Agent": OUR_NAME})
         with urlopen(request, timeout=PAGE_LOAD_TIMEOUT_MS / 1000) as response:
             return response.read()
 
@@ -3273,11 +3274,23 @@ async def fetch_all(
     return final
 
 
-async def print_newsletter_page(entry: ParishEntry, url: str, dest: Path, target: date) -> bool:
-    """Print one web page that is a newsletter (harvester/last_look.py found it). True when *dest* is a usable file."""
+async def print_newsletter_pages(jobs: list[tuple[ParishEntry, str, Path]], target: date) -> set[str]:
+    """Print web pages that are newsletters (harvester/last_look.py found them). Returns the parishes whose file is usable."""
+    good: set[str] = set()
+    one_by_one = asyncio.Semaphore(CONCURRENCY)
     async with async_playwright() as pw:
         browser = await launch_harvester_browser(pw, headless=True)
+
+        async def one(entry: ParishEntry, url: str, dest: Path) -> None:
+            async with one_by_one:
+                try:
+                    if await asyncio.wait_for(_try_force_html_to_pdf(entry, url, dest, browser, target, {}), timeout=100) is not None:
+                        good.add(entry.key)
+                except Exception as exc:  # noqa: BLE001 - one page that cannot be printed
+                    print(f"  ⚠️  {entry.key}: could not print {url}: {type(exc).__name__}")
+
         try:
-            return await _try_force_html_to_pdf(entry, url, dest, browser, target, {}) is not None
+            await asyncio.gather(*(one(*job) for job in jobs))
         finally:
             await browser.close()
+    return good

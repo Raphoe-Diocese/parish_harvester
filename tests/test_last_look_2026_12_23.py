@@ -158,3 +158,24 @@ def test_where_it_stood_is_remembered_for_ten_sundays(tmp_path):
     known = last_look.trails(path)
     assert set(known) == {"a"} and len(known["a"]) == 10 and known["a"]["2026-12-27"] == "https://a.ie/1.pdf" and "2026-10-01" not in known["a"]
     assert last_look.remember(status, path) == 0
+
+
+def test_a_newsletter_that_is_a_web_page_is_printed(tmp_path, web, monkeypatch):
+    """Stamullen, Moycarkey, Terryglass: the newsletter is a page of the website, not a file."""
+    site, _, get = web
+    site["https://a.ie/"] = '<a href="/newsletter-27th-december-2026/">Newsletter 27th December 2026</a><a href="/newsletter-20th-december-2026/">Newsletter 20th December</a>'
+    site["https://a.ie/newsletter-27th-december-2026/"] = "<html>Newsletter 27th December</html>"
+    monkeypatch.setattr(last_look, "trails", lambda *a: {"a": {"2026-12-20": "https://a.ie/newsletter-20th-december-2026/"}})
+    entries = [ParishEntry(key="a", display_name="A", pattern="F", content_type="pdf", example_url="https://a.ie/", bulletin_page="https://a.ie/", all_urls=[])]
+    asked = []
+
+    def print_pages(jobs, words=("27th December 2026", "Holy Family")):
+        asked.extend(url for _, url, _ in jobs)
+        for _, _, file in jobs:
+            _pdf(file, *words)
+        return {entry.key for entry, _, _ in jobs}
+    for printer, taken in ((print_pages, ["a"]), (lambda jobs: print_pages(jobs, ("Sunday 20th December 2026",)), []), (lambda jobs: set(), []), (None, [])):
+        results = [FetchResult(key="a", display_name="A", status="error", url="", error="x")]
+        assert list(last_look.last_look(results, entries, T, tmp_path / "raw", print_pages=printer, get=get, published_root=tmp_path, status_path=tmp_path / "none.json")) == taken
+        assert (results[0].status == "ok") == bool(taken)
+    assert asked == ["https://a.ie/newsletter-27th-december-2026/"] * 2
