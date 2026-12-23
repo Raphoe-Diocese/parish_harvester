@@ -396,7 +396,7 @@ def test_a_download_button_and_a_page_before_loose_files(tmp_path, web):
     look = last_look.find(T, {}, ["https://a.ie/"], tmp_path / "a.pdf", get=get)
     assert look.file and "wpdmdl=31" in look.url
     site.update({"https://b.ie/newsletters/": '<a href="/files/christmas-day-message.pdf">Christmas Day Message</a><a href="/newsletter/feast-of-the-holy-family-27th-december-2026/">Open this week\'s newsletter</a>',
-                 "https://b.ie/newsletter/feast-of-the-holy-family-27th-december-2026/": "<p>words</p>", "https://b.ie/files/christmas-day-message.pdf": this(tmp_path)})
+                 "https://b.ie/newsletter/feast-of-the-holy-family-27th-december-2026/": "<p>Parish newsletter. Masses Sunday 27th December 10am, Monday 28th 9am. Confessions, rosary, anniversaries, the collection.</p>", "https://b.ie/files/christmas-day-message.pdf": this(tmp_path)})
     look = last_look.find(T, {}, ["https://b.ie/newsletters/"], tmp_path / "b.pdf", get=get)
     assert look.page.endswith("holy-family-27th-december-2026/") and "https://b.ie/files/christmas-day-message.pdf" not in asked
 
@@ -417,3 +417,47 @@ def test_a_file_that_the_parish_keeps_somewhere_else(tmp_path, web):
                                                   ("https://nextparish.ie/x.pdf", frozenset({"nextparish.ie"}), False), ("https://www.dublindiocese.ie/x.pdf", frozenset(), False)]):
         site.update({"https://a.ie/": f'<a href="{kept}">Newsletter Sunday 27th December</a>', kept: this(tmp_path)})
         assert bool(last_look.find(T, {}, ["https://a.ie/"], tmp_path / f"{n}.pdf", elsewhere=elsewhere, get=get).file) == taken, kept
+
+
+@pytest.mark.parametrize("parish, words", [("Holy Family", "Holy Family Parish Newsletter"), ("Holy Family", "Newsletter - Holy Family"), ("Clonmel", "Church of the Holy Family Newsletter"),
+                                           ("Christ the King", "Christ the King Parish newsletter")])
+def test_a_parish_that_is_named_for_a_feast(tmp_path, parish, words):
+    """27/12/2026 is the feast of the Holy Family: thirteen parishes carry such a name every week, and many a church."""
+    assert last_look.day_named(words, T, parish=parish) is None
+    paper = _pdf(tmp_path / "p.pdf", words, "Third Sunday of Advent", "Masses Sunday 11am", "Friday 25th December Christmas Day Mass 10am")
+    assert not last_look.proof(paper, "https://a.ie/x7.pdf", T, None, "", True, words, parish=parish)
+    paper = _pdf(tmp_path / "q.pdf", words, "Masses Sunday 27th December 11am", "Monday 28th December 10am", "Friday 1st January 11am")
+    assert last_look.proof(paper, "https://a.ie/x7.pdf", T, None, "", True, words, parish=parish)
+    assert last_look.day_named("Newsletter for the feast of the Holy Family", T, parish="Falcarragh") == T
+
+
+@pytest.mark.parametrize("name, lines", [
+    ("dues.pdf", ["Christmas Dues and Envelope Returns 2026", "22nd December", "Mass offering collection envelopes baptism anniversary"]),
+    ("x7.pdf", ["Carol Service", "Tuesday 22nd December 2026", "after the 7pm Mass, with the Christmas lotto draw and a collection"]),
+    ("newsletter.pdf", ["A message from the Bishop", "24th December 2026", "At Mass this Sunday and at every vigil we pray for you"])])
+def test_a_date_of_the_week_alone_does_not_make_a_newsletter(tmp_path, name, lines):
+    assert not last_look.proof(_pdf(tmp_path / "p.pdf", *lines), f"https://a.ie/{name}", T, None, "", True, "Newsletter")
+
+
+def test_a_page_that_only_promises_the_newsletter(tmp_path, web):
+    site, asked, get = web
+    site.update({"https://a.ie/newsletters/": '<a href="/newsletter-27th-december-2026/">Newsletter 27th December 2026</a><a href="/files/newsletter.pdf">Download</a>',
+                 "https://a.ie/newsletter-27th-december-2026/": "<p>The newsletter will be here shortly.</p>", "https://a.ie/files/newsletter.pdf": this(tmp_path)})
+    look = last_look.find(T, {}, ["https://a.ie/newsletters/"], tmp_path / "a.pdf", get=get)
+    assert look.file and look.url.endswith("/files/newsletter.pdf")
+
+
+def test_links_are_meant_from_the_base_address():
+    """Malahide's list stands at /newsletters/, its links are meant from the front page: fourteen addresses that do not exist were asked for."""
+    body = '<head><base href="https://www.malahideparish.ie/"></head><a href="_webedit/Newsletter%2027th%20December%202026.pdf">December 27th 2026</a>'
+    assert last_look.links_on(body, "https://www.malahideparish.ie/newsletters/")[0][0] == "https://www.malahideparish.ie/_webedit/Newsletter%2027th%20December%202026.pdf"
+
+
+def test_waiting_for_the_reader_does_not_cost_a_parish_its_time(tmp_path, web, monkeypatch):
+    import time
+
+    site, asked, get = web
+    site.update({"https://a.ie/": '<a href="/1.pdf">Newsletter</a><a href="/2.pdf">Newsletter 27th December</a>', "https://a.ie/1.pdf": this(tmp_path), "https://a.ie/2.pdf": this(tmp_path)})
+    slow = iter([0.6, 0.0])
+    monkeypatch.setattr(last_look, "proof", lambda *a, **k: time.sleep(wait) or ("proved" if not wait else "") if (wait := next(slow)) is not None else "")
+    assert last_look.find(T, {}, ["https://a.ie/"], tmp_path / "a.pdf", get=get, seconds=0.5).why == "proved"
