@@ -14,7 +14,12 @@ async def main():
         for name, url in WANT:
             try:  # a plain, honest request first: some parish sites serve that and refuse a browser from here
                 import subprocess
-                body = subprocess.run(["curl", "-sSL", "--max-time", "60", url], capture_output=True).stdout
+                import time
+                for wait in (0, 20, 40, 60):  # "202, come back later": ask again after a pause
+                    time.sleep(wait)
+                    r0 = subprocess.run(["curl", "-sSL", "--max-time", "60", "-w", "\n@@%{http_code}", url], capture_output=True).stdout
+                    body, _, code = r0.rpartition(b"\n@@")
+                    if code != b"202": break
                 if body[:4] == b"%PDF":
                     (OUT / f"{name}.pdf").write_bytes(body); log[name] = [url, "plain", "pdf", len(body)]; continue
                 if body[:3] == b"\xff\xd8\xff" or body[:4] == b"\x89PNG":
