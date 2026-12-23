@@ -1,18 +1,16 @@
-# Run tests — run 51325232532
+# Run tests — run 51326165654
 
 - Title: Contacts: no hotel or school as the parish office; this week's newsletter only where there is one
-- Event: pull_request · branch claude/no-dead-ends-2 · commit 41c85a96
-- Started: 2026-12-23T11:51:11Z · updated: 2026-12-23T11:56:31Z
-- Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/51325232532
+- Event: pull_request · branch claude/no-dead-ends-2 · commit 96e53509
+- Started: 2026-12-23T11:56:15Z · updated: 2026-12-23T12:04:02Z
+- Result: **success**
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/51326165654
 
 ## Jobs
 
-- test: cancelled
-    - step 'Run tests': cancelled
+- test: success
 
-## Warnings and errors (2)
+## Warnings and errors (0)
 
-- failure: 2
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/51325232532) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/51326165654) for details.
