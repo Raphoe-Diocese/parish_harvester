@@ -352,6 +352,9 @@ def main() -> int:
                 return loop.run_until_complete(
                     fetch_all([e for e in entries if e.key in keys], RAW_DIR / "asked_again", sunday)
                 )
+            except Exception as exc:  # noqa: BLE001 - a second question must never cost a diocese its harvest
+                print(f"  ⚠️  Could not ask again: {type(exc).__name__}: {exc}")
+                return []
             finally:
                 loop.close()
 
