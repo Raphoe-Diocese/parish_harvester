@@ -1,1 +1,1 @@
-python trial/links.py $1 4
+python trial/certs.py $1 4
