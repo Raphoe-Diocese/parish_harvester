@@ -11,7 +11,7 @@ jobs:
     steps:
       - uses: actions/checkout@v5
         with:
-          ref: claude/christmas-break
+          ref: claude/last-look
           persist-credentials: false
           sparse-checkout: |
             parishes
@@ -27,4 +27,4 @@ jobs:
       - run: |
           pip install -q playwright==1.49.1
           timeout -k 10 300 python -m playwright install chromium > /dev/null
-          python _t/trial/ua2.py
+          python _t/trial/ua3.py
