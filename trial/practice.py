@@ -80,5 +80,7 @@ finally:
     for k in want & set(rows):
         rows[k].update(look=found_by_look.get(k, ""), known=k in ours, known_url=(now.get(k) or {}).get("url") or "", display=(now.get(k) or {}).get("display_name") or k)
     (out / f"{diocese}.json").write_text(json.dumps({"exit": code, **clock, "rows": rows}, indent=1, ensure_ascii=False))
+for f in Path(harvest.RAW_DIR, "last_look").glob("*.pdf"):
+    if f.stat().st_size < 6_000_000: shutil.copy(f, out / "files" / f"ll_{f.name}")
 good = sum(bool(r.get("last", {}).get("same")) and r["last"]["status"] == "ok" and not r["last"]["stale"] for r in rows.values())
 print(diocese, len(rows), "asked;", len(found_by_look), "by the last look;", sum(k in ours for k in rows), "known;", good, "found again;", clock)
