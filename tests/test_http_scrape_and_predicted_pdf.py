@@ -2396,7 +2396,8 @@ class HarvestMissRecipeTests(unittest.TestCase):
         self.assertNotIn("?t=", recipe["start_url"])
         self.assertNotIn("?t=", recipe["steps"][0].get("url") or "")
         self.assertFalse(recipe["steps"][0].get("use_captured_url"))
-        self.assertTrue(recipe["start_url"].endswith("bulletin.pdf"))
+        # Frank gave the permanent link itself on 23/12/2026 ("this one exactly").
+        self.assertEqual(recipe["start_url"], "https://www.parishpress.net/bulletin/raphoe/drumholm-parish")
 
     def test_proved_dc_this_week_examples(self) -> None:
         cases = {

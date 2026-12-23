@@ -194,7 +194,7 @@ class ParishAliasTests(unittest.TestCase):
         )
         self.assertEqual(ballintra.get("alias_of"), "drumholm-parish")
         self.assertTrue(ballintra.get("skip"))
-        self.assertIn("drumholm-parish/bulletin.pdf", drumholm.get("start_url", ""))
+        self.assertEqual("https://www.parishpress.net/bulletin/raphoe/drumholm-parish", drumholm.get("start_url", ""))
         self.assertNotEqual(drumholm.get("skip"), True)
 
     def test_armoy_and_ballintoy_are_ballycastle(self) -> None:

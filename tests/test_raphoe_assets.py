@@ -54,7 +54,7 @@ class RaphoeAssetsTests(unittest.TestCase):
         recipe_path = REPO_ROOT / "parishes" / "recipes" / "raphoe" / "drumholm-parish.json"
         payload = json.loads(recipe_path.read_text(encoding="utf-8"))
         self.assertEqual(payload.get("site_type"), "static_pdf")
-        self.assertIn("drumholm-parish/bulletin.pdf", payload.get("start_url", ""))
+        self.assertEqual("https://www.parishpress.net/bulletin/raphoe/drumholm-parish", payload.get("start_url", ""))
 
 
 if __name__ == "__main__":
