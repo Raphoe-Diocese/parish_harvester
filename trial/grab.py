@@ -19,6 +19,8 @@ async def main():
                     (OUT / f"{name}.pdf").write_bytes(body); log[name] = [url, "plain", "pdf", len(body)]; continue
                 if body[:3] == b"\xff\xd8\xff" or body[:4] == b"\x89PNG":
                     (OUT / f"{name}.img").write_bytes(body); log[name] = [url, "plain", "picture", len(body)]; continue
+                if body[:2] == b"PK":
+                    (OUT / f"{name}.docx").write_bytes(body); log[name] = [url, "plain", "docx", len(body)]; continue
                 if body[:200].lstrip().lower().startswith((b"<!doctype", b"<html")):
                     (OUT / f"{name}.html").write_bytes(body[:3_000_000])
             except Exception as exc:
