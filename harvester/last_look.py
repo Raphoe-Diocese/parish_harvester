@@ -150,6 +150,13 @@ class Look:
     said: str = ""                 # what the website calls that page
     met_ours: Path | None = None   # the paper we have already, still offered as the newest
     asked: list[str] = field(default_factory=list)
+    turned_down: list[str] = field(default_factory=list)  # papers that did not show that they are this Sunday's
+
+    def story(self) -> str:
+        """For the log: what was asked and what came back, so that "nothing found" can be checked."""
+        answers = Counter(line.split(" ")[0].rstrip(":") for line in self.asked)
+        said = ", ".join(f"{n} x {answer}" for answer, n in answers.most_common(5)) or "nobody to ask"
+        return f"nothing for this Sunday ({said})" + (f"; not proved: {' '.join(self.turned_down[:3])}" if self.turned_down else "")
 
 
 def plain_get(url: str, cap: int = 2_000_000) -> tuple[int, str, bytes, str]:
@@ -348,7 +355,10 @@ def proof(pdf: Path, url: str, target: date, last: Path | None, last_url: str, o
         return ""
     words = kw._words(pdf)
     typed = len(words) >= 60
-    pages = [*read_pdf_page_texts(pdf), "" if typed else kw._read_picture(pdf)]
+    seen = "" if typed else kw._read_picture(pdf)
+    if not typed and len(words | set(re.findall(r"[^\W\d_]{3,}", seen.lower()))) < 60:
+        return ""  # a blank page, a poster, "Please wait while your request is being verified": of 56 picture newsletters 51 had 175 words
+    pages = [*read_pdf_page_texts(pdf), seen]
     text = re.sub(r"\s+", " ", " ".join(pages)).strip()
     if not own_site and not _names(text[:300], parish):  # on a website of many parishes it must read like this one's
         ours = kw._words(last) if last is not None else set()
@@ -435,6 +445,7 @@ def find(target: date, trail: dict[str, str], starts: list[str], dest: Path, *, 
         if look.why:
             look.url, look.file = url, dest
             return True
+        look.turned_down.append(url[-110:])
         dest.unlink(missing_ok=True)
         return False
 
@@ -467,7 +478,7 @@ def find(target: date, trail: dict[str, str], starts: list[str], dest: Path, *, 
                 loose.add(_host(url))
             elif keep([got[1]], url, got[2]):
                 return look
-        if "html" in got[0] and urlparse(got[2]).path.strip("/") == urlparse(url).path.strip("/") and day_named(url.rstrip("/").rsplit("/", 1)[-1], target, url) == target:
+        if "html" in got[0] and not _FILE.search(url) and urlparse(got[2]).path.strip("/") == urlparse(url).path.strip("/") and day_named(url.rstrip("/").rsplit("/", 1)[-1], target, url) == target:
             offers[url] = Offer(url, "", "page", 70, guessed=True)  # the newsletter is a web page of its own
     # 2. Its pages: the newsletter page first, then the front page, then what they call the newsletter.
     pages = [url for url in dict.fromkeys(starts) if url and not _FILE.search(url)]
@@ -621,7 +632,7 @@ def last_look(results: list, entries: list, target: date, raw_dir: Path, *, prin
     printed = print_pages([(job[1], look.page, pages[job[1].key]) for job, look in looks if job[1].key in pages]) if pages and print_pages else set()
     for (place, entry, row, trail, _, own), look in looks:
         page, ours = pages.get(entry.key), kw._published_pdf(entry.key, published_root)
-        if entry.key in printed and page.is_file() and not kw._is_that_paper(row, ours, page):
+        if entry.key in printed and page.is_file() and len(kw._words(page)) >= 60 and not kw._is_that_paper(row, ours, page):
             look.why = proof(page, look.page, target, ours, max(trail.items())[1] if trail else "", own, look.said, named=False, parish=entry.display_name)
             if look.why:
                 look.file, look.url = page, look.page
@@ -631,6 +642,8 @@ def last_look(results: list, entries: list, target: date, raw_dir: Path, *, prin
             took[entry.key] = f"{look.why}: {look.url}"
         elif look.met_ours is not None and getattr(results[place], "refused_path", None) is None:
             results[place].refused_path = look.met_ours  # the paper we have is still the one there: keep_this_week.py weighs that
+        if entry.key not in took:
+            print(f"  \U0001f50e Last look: {entry.key}: {look.story()}"[:420])
     return took
 
 

@@ -32,7 +32,9 @@ _ERROR_PAGE_PATTERN = re.compile(
     r"500\s*-?\s*internal server error|"
     r"service unavailable|bad gateway|gateway time-?out|"
     r"internal server error|under maintenance|temporarily unavailable|"
-    r"temporarily unable to service your request)"
+    r"temporarily unable to service your request|"
+    r"your request is being verified|requested page (?:could not|cannot|can['\u2019]t) be found|"
+    r"page you (?:are|were) (?:trying to view|looking for)[^.]{0,30}(?:not|n['\u2019]t)\b)"
 )
 # Raphoe (20/12/2026) and Star of the Sea: an empty list page and Google's
 # "404. That's an error." were saved as newsletters. The only phrases looked for in
@@ -55,10 +57,11 @@ def _pdf_error_page_reason(path: Path) -> str | None:
             from .bulletin_freshness import _ocr_first_page_text
             words = _ocr_first_page_text(Path(path))
             texts = [words] if _EMPTY_PAGE_PATTERN.search(words) else []
-        for text in texts:
+        for page in texts:
+            text = " ".join(page.split())  # "Please wait while your / request is being verified..." stands on two lines
             if len(text) <= _ERROR_PAGE_MAX_CHARS and (
-                text.strip().casefold() == "forbidden" or _ERROR_PAGE_PATTERN.search(text)
-                or _EMPTY_PAGE_PATTERN.search(text)
+                {"forbidden", "not found"} & {line.strip().casefold() for line in page.split("\n")}
+                or _ERROR_PAGE_PATTERN.search(text) or _EMPTY_PAGE_PATTERN.search(text)
             ):
                 return "Downloaded file looks like a website error/security page, not a bulletin PDF"
     except Exception:

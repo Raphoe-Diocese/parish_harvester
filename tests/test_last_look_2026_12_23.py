@@ -191,7 +191,7 @@ def test_a_newsletter_in_pictures_comes_with_all_its_pages(tmp_path, web, monkey
         out = io.BytesIO()
         Image.new("L", (900, 1200), shade).save(out, "JPEG")
         return out.getvalue()
-    monkeypatch.setattr(keep_this_week, "_read_picture", lambda pdf: "Parish newsletter Sunday 27th December Mass 10am")
+    monkeypatch.setattr(keep_this_week, "_read_picture", lambda pdf: "Parish newsletter Sunday 27th December Mass 10am " + " ".join(NEWS))
     monkeypatch.setattr(keep_this_week, "picture_without_a_newsletter", lambda pdf: False)
     site, _, get = web
     names = ["27th-December-2026_page-0002.jpg", "27th-December-2026_page-0001.jpg", "27th-December-2026_page-0001-300x212.jpg"]
@@ -224,7 +224,7 @@ def test_a_date_that_we_made_up_ourselves_proves_nothing(tmp_path, monkeypatch):
     c = canvas.Canvas(str(scan))
     c.drawImage(ImageReader(Image.new("L", (900, 1200), 200)), 0, 0, 595, 842)
     c.save()
-    monkeypatch.setattr(keep_this_week, "_read_picture", lambda pdf: "Parish newsletter Masses Sunday 27th December 10am")
+    monkeypatch.setattr(keep_this_week, "_read_picture", lambda pdf: "Parish newsletter Masses Sunday 27th December 10am " + " ".join(NEWS))
     asked = lambda url, **k: bool(last_look.proof(scan, url, T, None, "", True, **k))  # noqa: E731
     assert not asked("https://a.ie/download/27th-december-2026/?id=6247", named=False)
     assert asked("https://a.ie/uploads/2026/12/27th-December-2026.jpg")
@@ -262,3 +262,37 @@ def test_a_diocese_website_needs_a_paper_to_compare_with(tmp_path):
     named = _pdf(tmp_path / "q.pdf", "MOYVANE PARISH NEWSLETTER", "27th December 2026")
     assert last_look.proof(named, "https://www.dioceseofkerry.ie/up/27.12.26.pdf", T, None, "", False, parish="Moyvane")
     assert not last_look.proof(named, "https://www.dioceseofkerry.ie/up/27.12.26.pdf", T, None, "", False, parish="Sneem")
+
+
+@pytest.mark.parametrize("words", [["Please wait while your", "request is being verified..."], ["The requested page could not be found.", "Privacy Policy"], ["Newsletters", "Not Found"],
+                                   ["Home Main Menu Parish Bulletin Churches Parish Schools Parish Groups Community Groups", "The above stained glass window is over the main doorway"]])
+def test_a_web_page_without_a_newsletter_on_it(tmp_path, words):
+    """Printed in the practice of 23/12/2026 under the newsletter's own address: Monaleen, Kildress, Caherdavin, Termonfechin, Kilskyre."""
+    c = canvas.Canvas(str(tmp_path / "p.pdf"))
+    for n, line in enumerate(words):
+        c.drawString(50, 780 - 18 * n, line)
+    c.save()
+    assert not last_look.proof(tmp_path / "p.pdf", "https://a.ie/newsletter-27th-december-2026/", T, None, "", True, "Newsletter 27th December 2026")
+
+
+def test_the_log_tells_what_was_asked(tmp_path, web, monkeypatch, capsys):
+    site, asked, get = web
+    entry = ParishEntry(key="a", display_name="A", pattern="F", content_type="pdf", bulletin_page="https://a.ie/", example_url="https://a.ie/")
+    monkeypatch.setattr(last_look, "trails", lambda: {"a": {"2026-12-20": "https://a.ie/20.12.2026.pdf"}})
+    site["https://a.ie/27.12.2026.pdf"] = _pdf(tmp_path / "made/x.pdf", "20th December 2026", "Fourth Sunday of Advent").read_bytes()
+    results = [FetchResult(key="a", display_name="A", status="error", url="", error="x")]
+    assert last_look.last_look(results, [entry], T, tmp_path / "raw", get=get, published_root=tmp_path, status_path=tmp_path / "none.json") == {}
+    told = capsys.readouterr().out
+    assert "a: nothing for this Sunday" in told and "x 404" in told and "not proved: https://a.ie/27.12.2026.pdf" in told
+
+
+def test_a_sheet_on_the_never_list_does_not_hide_the_parishs_own_page(tmp_path):
+    """Assumption, Ballyfermot: the scanner kept offering the diocese's "look" sheet, and the parish's own newsletter page was never asked."""
+    from harvester.discovery_fallback import eligible_discovery_url
+
+    row = {"parish": "a", "verdict": "candidate_verified_masthead", "issue_date": "2026-12-27", "file_kind": "pdf"}
+    look, news = ("https://assumptionballyfermot.ie/assets/uploads/files/look-27-dec-2026.pdf", "https://assumptionballyfermot.ie/uploads/newsletter-27-dec-2026.pdf")
+    ledger = tmp_path / "l.json"
+    ask = lambda *urls: (ledger.write_text(json.dumps({"target_date": "2026-12-27", "rows": [{**row, "document_url": url} for url in urls]})),  # noqa: E731
+                         eligible_discovery_url("a", T, ["https://assumptionballyfermot.ie/"], ledger_path=ledger))[1]
+    assert ask(look) is None and ask(news) == news and ask(news, look) == news
