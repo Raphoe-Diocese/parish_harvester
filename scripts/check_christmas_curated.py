@@ -568,6 +568,13 @@ def _same_clock(printed: str, time_24: str) -> bool:
     return bool(m) and time_24 == f"{int(m[1]) % 12 + (12 if m[3] == 'p' else 0):02d}:{m[2] or '00'}"
 
 
+def _clock_words(minutes: int) -> str:
+    hour, minute = divmod(minutes % 1440, 60)
+    if (hour, minute) in ((0, 0), (12, 0)):
+        return "midnight" if hour == 0 else "12 noon"
+    return f"{(hour - 1) % 12 + 1}{f'.{minute:02d}' if minute else ''}{'am' if hour < 12 else 'pm'}"
+
+
 def check_lists(table: Path, today: date, parishes: dict) -> list[str]:
     """The lists the dioceses publish and the parishes' own websites (parishes/christmas_lists_YEAR.json).
 
@@ -583,7 +590,7 @@ def check_lists(table: Path, today: date, parishes: dict) -> list[str]:
         if not (str(src.get("url", "")).startswith("https://") and str(src.get("name", "")).strip()):
             errs.append(f"lists/{key}: needs a name and an https address")
         try:
-            if not date(year, 12, 1) <= date.fromisoformat(src["dated"]) <= today:
+            if not date(year, 11, 15) <= date.fromisoformat(src["dated"]) <= today:
                 errs.append(f"lists/{key}: dated {src['dated']} is not in this Christmas")
         except (KeyError, TypeError, ValueError):
             errs.append(f"lists/{key}: needs the date it was printed or read")
@@ -611,10 +618,18 @@ def check_lists(table: Path, today: date, parishes: dict) -> list[str]:
                     errs.append(f"{where}: {s.get('date')} is not in the Christmas season")
                 if not _same_clock(str(s.get("time")), str(s.get("time_24"))):
                     errs.append(f"{where}: {s.get('time')} is not {s.get('time_24')}")
+                elif s.get("camera"):  # the camera's own time is what is printed; the Mass begins with it or up to a quarter of an hour later
+                    begins, on = (int(x[:2]) * 60 + int(x[3:]) for x in (str(s["time_24"]), str(s["camera"])))
+                    if not 0 <= (begins - on) % 1440 <= 60 or (begins - on) % 1440 > 15 and not _time_in(str(s["time"]), printed.lower()):
+                        errs.append(f"{where}: {s['time']} is too long after the camera comes on at {s['camera']}")
+                    if not _time_in(_clock_words(on), printed.lower()):
+                        errs.append(f"{where}: the camera's {_clock_words(on)} is not in the printed words")
                 elif not _time_in(str(s["time"]), printed.lower()):
                     errs.append(f"{where}: {s['time']} is not in the printed words")
                 elif part == "services" and s["date"] == f"{year}-12-25" and not "00:00" < s["time_24"] < "20:00":
                     errs.append(f"{where}: a Christmas Day Mass at {s['time']} is a misprint")
+                if s.get("url") and not str(s["url"]).startswith("https://"):
+                    errs.append(f"{where}: needs an https address")
                 if s.get("church") and not church_named(s["church"], re.sub(r"\([^)]*Mass[^)]*\)", " ", printed)) and not all(
                         any(w == x or w + "s" == x or w == x + "s" for x in _words(printed)) for w in church_words(s["church"])):
                     errs.append(f"{where}: {s['church']!r} is not in the printed words")

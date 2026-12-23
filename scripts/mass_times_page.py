@@ -391,7 +391,7 @@ def _source(e: dict) -> str:
     url = e.get("publisher_schedule") or (urls[0] if urls else e.get("href") or "")
     link = f'<a href="{html.escape(url)}">'
     if e.get("source_label"):  # the parish's or the diocese's own timetable rather than a newsletter
-        line = f'From the {link}{html.escape(e["source_label"])}</a>'
+        line = f'From the {link}{html.escape(e["source_label"])}</a>' + (f'. {html.escape(e["source_note"])}' if e.get("source_note") else "")
     elif e.get("printed_in"):  # this parish has no newsletter here: its Masses are in the neighbour's
         neighbour = re.sub(r"\s*\([^)]*\)", "", e["printed_in"][0])
         line = f'From the {html.escape(neighbour)} newsletter of {html.escape(e["date_uk"])}, which prints these too. {link}See the newsletter</a>'
@@ -429,14 +429,16 @@ def _slot(group: list[dict], slot: str) -> tuple[list[dict], list[dict]]:
     """
     rows: list[dict] = []
     used: list[dict] = []
-    for e in group:
+    spoken = False
+    for e in sorted(group, key=lambda e: slot in (e.get("adds") or ())):  # a list that adds a Mass to the newsletter's comes after it
+        if spoken and slot not in (e.get("adds") or ()):
+            continue
         new = [r for r in _day_rows(e["times"][slot], (e.get("time_urls") or {}).get(slot), slot == "eve", near_test(e))
                if not any(_same_mass(r, x, other_paper=True) for x in rows)]
         if new:
             rows += new
             used.append(e)
-        if any(not r["near"] and _is_mass(r) for r in new):
-            break
+        spoken = spoken or any(not r["near"] and _is_mass(r) for r in new)
     return sorted(rows, key=lambda r: r["sort"]), used
 
 
@@ -503,7 +505,7 @@ def card(group: list[dict], *, today: date, year: int, diocese: str = "") -> str
 
 # ── Whole pages ─────────────────────────────────────────────────────────
 CARE_TEXT = "Check with the parish before you travel."
-CARE_MORE = ("We copy these times from parish newsletters, and from the lists some dioceses and parishes put on their websites. "
+CARE_MORE = ("We copy these times from parish newsletters, from parish and diocese websites, and from church webcam timetables. "
              "Times change, and we can miss some. Tap a time to see where it is printed.")
 CARE = f'<p class="care" role="note" data-pp-notice="1"><strong>{CARE_TEXT}</strong> {CARE_MORE}</p>'
 CARE_FIRST = f'<p class="care first" role="note" data-pp-notice="1"><strong>{CARE_TEXT}</strong></p>'
