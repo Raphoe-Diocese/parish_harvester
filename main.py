@@ -340,12 +340,26 @@ def main() -> int:
             kept = keep_this_weeks_good(results, target, RAW_DIR)
             if kept:
                 print(f"  📌 Kept this week's newsletter for {len(kept)} parish(es) whose re-run failed or proved nothing: {', '.join(kept)}")
-        # In the Christmas break most parishes have one paper for two or three Sundays. Listed by exact file.
+        # In the Christmas break many parishes have one paper for two or three Sundays. Listed by exact file.
         from harvester.keep_this_week import keep_papers_for_this_sunday_too
 
-        again = keep_papers_for_this_sunday_too(results, target, RAW_DIR)
+        def look_again(keys: list[str], sunday) -> list:
+            """The same parishes asked for an earlier Sunday: does the page still hand over the paper we have?"""
+            loop = asyncio.new_event_loop()
+            loop.set_exception_handler(_silence_playwright_shutdown)
+            asyncio.set_event_loop(loop)
+            try:
+                return loop.run_until_complete(
+                    fetch_all([e for e in entries if e.key in keys], RAW_DIR / "asked_again", sunday)
+                )
+            finally:
+                loop.close()
+
+        again = keep_papers_for_this_sunday_too(results, target, RAW_DIR, look_again=look_again)
         if again:
-            print(f"  📌 Nothing newer from {len(again)} parish(es) whose last newsletter gives this Sunday's Masses too: {', '.join(again)}")
+            print(f"  📌 Nothing newer from {len(again)} parish(es) whose last newsletter gives this Sunday's Masses too:")
+            for key, why in again.items():
+                print(f"       {key}: {why}")
 
         ok_count = sum(1 for r in results if r.status == "ok")
         html_count = sum(1 for r in results if r.status == "html_link")

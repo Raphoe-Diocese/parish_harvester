@@ -50,15 +50,28 @@ def parish(tmp_path):
     return paper, status, row, tmp_path
 
 
-def _keep(result, parish):
+def _keep(result, parish, **more):
     paper, status, _row, root = parish
     results = [result]
-    kept = keep_papers_for_this_sunday_too(results, T, root / "raw", status, root / "docs")
-    return kept, results[0]
+    kept = keep_papers_for_this_sunday_too(results, T, root / "raw", status, root / "docs", **more)
+    return list(kept), results[0]
 
 
 def _result(**more):
     return FetchResult(**{"key": "a", "display_name": "A", "status": "error", "url": "https://a.ie/", "error": "timed out", **more})
+
+
+def _stale(day, why="date_behind_of_target"):
+    """What fetch_parish hands back for an old paper: refused, and the file gone because it looked further."""
+    return _result(is_stale=True, stale_reason=why, error=f"Stale bulletin rejected for mega PDF (bulletin date {day}, {why})",
+                   diagnosis={"bulletin_date": day, "stale_reason": why})
+
+
+def _says_no_other(parish):
+    listed = parish[3] / "also_for_later_sundays.json"
+    held = json.loads(listed.read_text())
+    held[WEEK]["a"]["no_other"] = "No newsletter until 10th January 2027"
+    listed.write_text(json.dumps(held))
 
 
 def test_the_list_is_by_exact_file_and_by_sunday(parish):
@@ -72,20 +85,61 @@ def test_the_list_is_by_exact_file_and_by_sunday(parish):
     assert papers_for_this_sunday_too(WEEK, status) == {}
 
 
-def test_nothing_newer_found_keeps_the_paper(parish):
+def test_a_paper_that_is_still_the_newest_there_stays(parish):
     paper, _status, row, root = parish
-    for found in (_result(), _result(status="skipped", error=""), _result(status="html_link"),
-                  _result(status="ok", error="", file_path=_pdf(root / "same.pdf", OLD)),                       # the same words again
-                  _result(status="ok", error="", file_path=_pdf(root / "older.pdf", "Parish of Somewhere\n13th December 2026\nThird Sunday of Advent")),
-                  _result(status="ok", is_stale=True, stale_reason="date_behind_of_target", file_path=paper)):
+    for found in (_result(status="ok", error="", file_path=_pdf(root / "same.pdf", OLD)),                       # the same words again
+                  _result(status="ok", error="", file_path=_pdf(root / "saved.pdf", OLD + "\nSaved once more")),  # the same Sunday's, saved again
+                  _result(is_stale=True, stale_reason="date_behind_of_target", file_path=paper),
+                  _stale(LAST), _stale("unknown", "unchanged_pdf_from_prior_week"), _stale("unknown", "unchanged_pdf_text_from_prior_week")):
         kept, result = _keep(found, parish)
         assert kept == ["a"] and result.status == "ok" and not result.is_stale and result.url == row["url"], found
         assert Path(result.file_path).read_bytes() == paper.read_bytes()
         assert result.diagnosis["kept_evidence"]["last_pdf_sha256"] == row["last_pdf_sha256"] and result.diagnosis["kept_evidence"]["last_pdf_week"] == WEEK
 
 
+def test_finding_nothing_is_no_proof(parish):
+    """20/12/2026: the harvest came back empty from 113 parishes that had a paper the week before; 72 had a new one."""
+    _paper, _status, _row, root = parish
+    older = lambda: _pdf(root / "older.pdf", "Parish of Somewhere\n13th December 2026\nThird Sunday of Advent")  # noqa: E731
+    unplaced = lambda: _pdf(root / "poster.pdf", "Parish of Somewhere\nChristmas greetings to all")  # noqa: E731
+    asked = []
+    look = lambda keys, sunday: asked.append(keys) or []  # noqa: E731
+    nothing = lambda: (_result(), _result(error="HTTP 403"), _result(status="skipped", error="off"), _result(status="html_link", error=""),  # noqa: E731
+                       _stale("2026-12-13"), _result(status="ok", error="", file_path=older()),   # an older one than ours: the wrong file was picked
+                       _stale("2027-01-03", "date_ahead_of_target"),                              # something newer that was refused
+                       _result(is_stale=True, stale_reason="x", file_path=unplaced()), _result(error="Too many pages: 40 pages (max 16)"))
+    for found in nothing():
+        kept, result = _keep(found, parish, look_again=look)
+        assert kept == [] and result is found, found
+    assert asked == []
+    _says_no_other(parish)                                                       # but the paper's own words settle it
+    for found in nothing():
+        assert _keep(found, parish)[0] == ["a"], found
+
+
+def test_a_page_that_has_none_for_this_sunday_is_asked_for_our_own_paper(parish):
+    paper, status, row, root = parish
+    none = lambda: _result(error="Recipe replay failed: HTTP-scrape listing https://a.ie/ — no dated bulletin PDF matching ['x']")  # noqa: E731
+    asked = []
+
+    def look(answer):
+        return lambda keys, sunday: asked.append((keys, sunday)) or [answer]
+    assert _keep(none(), parish)[0] == []                                        # nobody asked: not known
+    kept, result = _keep(none(), parish, look_again=look(_result(status="ok", error="", file_path=_pdf(root / "x/a.pdf", OLD))))
+    assert kept == ["a"] and asked == [(["a"], date(2026, 12, 20))] and Path(result.file_path).read_bytes() == paper.read_bytes()
+    assert "gives this Sunday's Masses too, and its page still gives that paper" in result.diagnosis["second_look"]
+    for answer in (_result(), _result(status="ok", error="", file_path=_pdf(root / "y/a.pdf", "Parish of Somewhere\n20th December 2026\nAnother paper"))):
+        assert _keep(none(), parish, look_again=look(answer))[0] == []           # the page does not work, or gives something else
+    # A second run of the same week never takes down what the first one proved, and a newer paper still wins.
+    status.write_text(json.dumps({"target_date": WEEK, "parishes": {"a": dict(row, last_pdf_week=WEEK)}}))
+    assert _keep(_result(), parish)[0] == ["a"]
+    assert _keep(_stale("2027-01-03", "date_ahead_of_target"), parish)[0] == []
+    assert _keep(_result(status="ok", error="", file_path=_pdf(root / "n.pdf", "Parish of Somewhere\n27th December 2026\nThe Holy Family")), parish)[0] == []
+
+
 def test_a_newer_paper_always_wins(parish):
     root = parish[3]
+    _says_no_other(parish)
     for n, words in enumerate(("Parish of Somewhere\n27th December 2026\nThe Holy Family", "Parish of Somewhere\nChristmas greetings to all\nMass times over Christmas",
                                "Parish of Somewhere\n27th December 2026 & 3rd January 2027")):
         kept, result = _keep(_result(status="ok", error="", file_path=_pdf(root / f"new{n}.pdf", words)), parish)
@@ -96,6 +150,7 @@ def test_a_newer_paper_always_wins(parish):
 
 def test_a_paper_that_was_taken_down_or_a_parish_that_is_off_is_not_kept(parish, monkeypatch):
     _paper, status, row, _root = parish
+    _says_no_other(parish)
     monkeypatch.setattr(keep_this_week, "taken_down", lambda pdf: True)
     assert _keep(_result(), parish)[0] == []
     monkeypatch.setattr(keep_this_week, "taken_down", lambda pdf: False)
@@ -108,7 +163,7 @@ def test_a_kept_paper_passes_every_later_gate(parish, monkeypatch):
     _paper, status, row, root = parish
     monkeypatch.setattr(keep_this_week, "person_read_json", lambda path=None: root / "none.json")
     monkeypatch.setattr(keep_this_week, "later_sundays_json", lambda path=None: root / "also_for_later_sundays.json")
-    _kept, result = _keep(_result(), parish)
+    _kept, result = _keep(_stale(LAST), parish)
     assert result_is_read_paper(result, WEEK)
     apply_freshness_safety_net([result], T, retry_queue_path=root / "retry.json")
     assert result.status == "ok" and not result.is_stale
@@ -140,7 +195,8 @@ def test_its_page_shows_its_own_date_and_says_it_is_for_this_sunday_too():
     assert "Raffle results" in layout.withhold_stale_issue_bodies(page.replace(head, marked), WEEK)
     assert "Raffle results" not in layout.withhold_stale_issue_bodies(page.replace(head, marked), "2027-01-03")
     shown, words, iso = parish_pages.parish_page_date_bits(WEEK, LAST, "Malahide", "Dublin Archdiocese", also=True)
-    assert (shown, iso) == ("20/12/2026", LAST) and words.startswith("The bulletin of 20/12/2026 for Malahide. It is for this Sunday too, 27/12/2026.")
+    assert (shown, iso) == ("20/12/2026", LAST) and words.startswith(
+        "The bulletin of 20/12/2026 for Malahide. We found no newer one, and it covers this Sunday too, 27/12/2026.")
     assert "not this Sunday" in parish_pages.parish_page_date_bits(WEEK, LAST, "Malahide", "Dublin Archdiocese")[1]
     book = '<p class="page-label">Page 1</p><h2 class="b-title">Malahide</h2><p>20 December 2026</p><p>Raffle results</p>'
     built = lambda names: layout.structure_ocr_html(book, parish_entries=[("malahide", "Malahide")], bulletin_date=WEEK, seen_names=names)  # noqa: E731
@@ -175,6 +231,27 @@ def test_the_list_is_made_from_what_was_read_in_each_paper(tmp_path, capsys):
     assert list(made()) == ["a"]
     with pytest.raises(SystemExit):
         run(WEEK, "--read", "d", "x")                                           # no paper of this week
+    # what the paper says of the next one, read by a person
+    run(WEEK, "--none", "a", "No newsletter until 10th January")
+    assert made()["a"] == {"sha256": "a" * 64, "printed": LAST, "why": "Masses of Sunday 27/12/2026: 10am St Mary's", "by": "a person",
+                           "no_other": "No newsletter until 10th January"}
+    run(WEEK, "--coming", "a", "Next week's newsletter will have the draw")
+    run(WEEK)                                                                   # never listed again while that paper is up
+    coming = lambda: json.loads((tmp_path / "also_for_later_sundays.json").read_text())[tool.COMING]  # noqa: E731
+    assert made() == {} and coming() == {WEEK: {"a": {"sha256": "a" * 64, "words": "Next week's newsletter will have the draw"}}}
+    assert papers_for_this_sunday_too(WEEK, path) == {} and not is_read_paper("a", "a" * 64, WEEK, path)
+    run(WEEK, "--read", "a", "Sunday 27th December 10am")
+    assert list(made()) == ["a"] and coming() == {}
+    (tmp_path / "pages/raphoe/a-ocr.html").write_text("<p>Sunday 27th December 10am. Notices for next weekend's newsletter by Tuesday 22nd December.</p>")
+    before = made()
+    capsys.readouterr()
+    run(WEEK, "--next")
+    assert "a: Notices for next weekend's newsletter by Tuesday 22nd December" in capsys.readouterr().out and made() == before
+    (tmp_path / "also_for_later_sundays.json").unlink()
+    run(WEEK)
+    assert made() == {} and "says that another one is coming" in capsys.readouterr().out
+    (tmp_path / "pages/raphoe/a-ocr.html").write_text("<p>Sunday 27th December 10am</p>")
+    run(WEEK, "--read", "a", "Sunday 27th December 10am")
     # a week later the same paper is up for 27/12: for 03/01 its front is still dated 20/12, and the list in use stays
     status["target_date"] = status["parishes"]["a"]["last_pdf_week"] = WEEK
     path.write_text(json.dumps(status))
@@ -187,15 +264,36 @@ def test_the_list_is_made_from_what_was_read_in_each_paper(tmp_path, capsys):
         run("2026-12-26")
 
 
+def test_a_paper_that_announces_another_one():
+    """21 of the 432 papers first listed for 27/12/2026 said that a new one was coming for that very Sunday."""
+    for words in ("ARTICLES FOR NEXT WEEKEND’S NEWSLETTER MUST BE LEFT IN BY 12 NOON ON TUESDAY 22ND DECEMBER",
+                  "Any notices for next weekends Newsletter need to be in by Monday 21st December",
+                  "notices for bulletin dates 27 Dec & 3 Jan are submitted no later than 2pm Monday 21 Dec",
+                  "anniversary names for inclusion in the bulletin next weekend, are given by Tuesday 22nd at 11.30am",
+                  "ITEMS FOR THE NEWSLETTERS OF 26TH/27TH DECEMBER AND 2nd/3RDJANUARY TO BE RECEIVED BY MONDAY",
+                  "There will be a joint newsletter next weekend, 27 December, and for the weekends of 3 and 10 January",
+                  "this newsletter will be published on Christmas Eve, next Thursday", "Next week we will publish an excerpt",
+                  "NOTICES FOR BULLETINS SUN 27 TH & SUN 3 RD MUST BE IN BY 9AM", "Please have any newsletter notes in by 22nd December",
+                  "for the parish newsletter for next Sunday 27th Dec. to be in the parish office by 12 noon"):
+        assert tool.announced(words, T), words
+    for words in ("There will be no newsletter for the weekends of 26th/27th December and 2nd/3rd January", "No newsletter until 10th January",
+                  "There will be no Bulletin next weekend. The next Bulletin will be on the 3rd Jan 2027", "Parish Newsletter 20th & 27th December 2026",
+                  "The next bulletin will be printed on weekend 9/10 January", "Newsletter Sunday 20th December 2026. Sunday 27th December Mass 10am",
+                  "Items for the newsletter by 12 noon on Thursday", "This is the last newsletter for the year"):
+        assert not tool.announced(words, T), words
+
+
 def test_the_list_that_is_kept_is_whole():
     held = json.loads(Path("parishes/also_for_later_sundays.json").read_text(encoding="utf-8"))
+    coming = held.pop(tool.COMING, {})
+    held.pop("about")
     for day, rows in held.items():
-        if day == "about":
-            continue
         assert date.fromisoformat(day).weekday() == 6
         for key, row in rows.items():
-            assert re.fullmatch(r"[0-9a-f]{64}", row["sha256"]) and row["why"].strip(), key
+            assert re.fullmatch(r"[0-9a-f]{64}", row["sha256"]) and row["why"].strip() and row.get("no_other", "x").strip(), key
             assert 0 < (date.fromisoformat(day) - date.fromisoformat(row["printed"])).days <= 14, key
+        assert not set(rows) & set(coming.get(day) or {})
+    assert all(re.fullmatch(r"[0-9a-f]{64}", row["sha256"]) and row["words"].strip() for rows in coming.values() for row in rows.values())
 
 
 def test_words_a_person_typed_stay_with_their_paper(tmp_path, monkeypatch):

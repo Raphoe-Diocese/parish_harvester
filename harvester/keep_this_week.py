@@ -36,9 +36,11 @@ week's file is never reused.
 One exception, by exact file (23/12/2026). Before Christmas most parishes bring out one paper for
 two or three Sundays. On 27/12/2026 the paper of 20/12 is still the parish's newest when it gives the
 Masses of the 27th. parishes/also_for_later_sundays.json lists those papers by fingerprint with the
-words that prove it (scripts/also_for_later_sundays.py). When the harvest finds nothing newer for such a
-parish, keep_papers_for_this_sunday_too() keeps the paper, and its page says that it is the paper
-of 20/12/2026 and gives this Sunday too. A newer paper always wins.
+words that prove it (scripts/also_for_later_sundays.py). When the parish has nothing newer,
+keep_papers_for_this_sunday_too() keeps the paper, and its page says that it is the paper
+of 20/12/2026 and gives this Sunday too. A newer paper always wins, and a harvest that found nothing is
+no proof that there is nothing: the paper itself says that no other comes out ("no newsletter until
+10th January"), or the parish's own page still hands over that very paper and has none for this Sunday.
 """
 from __future__ import annotations
 
@@ -94,12 +96,16 @@ def _noted(path: Path, week: str) -> dict:
     return noted if isinstance(noted, dict) else {}
 
 
-def papers_for_this_sunday_too(week: str, status_path: Path = PARISH_STATUS_JSON) -> dict[str, str]:
-    """{parish: the date printed on its paper} for the accepted papers of an earlier Sunday that give the Masses of *week* too."""
+def _notes_for_this_sunday_too(week: str, status_path: Path) -> dict[str, dict]:
     rows = _status_rows(status_path)
-    return {key: str(note["printed"]) for key, note in _noted(later_sundays_json(status_path), week).items()
+    return {key: note for key, note in _noted(later_sundays_json(status_path), week).items()
             if isinstance(note, dict) and note.get("printed") and note.get("sha256")
             and (rows.get(key) or {}).get("last_pdf_sha256") == note["sha256"]}
+
+
+def papers_for_this_sunday_too(week: str, status_path: Path = PARISH_STATUS_JSON) -> dict[str, str]:
+    """{parish: the date printed on its paper} for the accepted papers of an earlier Sunday that give the Masses of *week* too."""
+    return {key: str(note["printed"]) for key, note in _notes_for_this_sunday_too(week, status_path).items()}
 
 
 def is_read_paper(key: str, digest: str, week: str, status_path: Path = PARISH_STATUS_JSON) -> bool:
@@ -427,19 +433,45 @@ def _dated_outside_week(pdf: Path, target: date) -> bool:
     return found is not None and not start <= found <= end
 
 
-def _no_newer(result, row: dict, target: date) -> bool:
-    """True when the file a harvest took is the paper we already have, or one from before this week: nothing newer."""
-    from harvester.bulletin_freshness import pdf_text_sha256, read_pdf_page_texts, saved_bulletin_issue_date, week_window
+def _is_that_paper(row: dict, file: Path | None) -> bool:
+    """True when *file* is the paper we have: the same file, or the same words in a new copy."""
+    from harvester.bulletin_freshness import pdf_sha256, pdf_text_sha256
 
-    file = Path(result.file_path) if result.file_path else None
-    if file is None or not file.is_file() or _same_bytes(row, result):
+    if file is None or not Path(file).is_file():
+        return False
+    if row.get("last_pdf_sha256") and pdf_sha256(Path(file)) == row["last_pdf_sha256"]:
         return True
-    if row.get("last_pdf_text_sha256") and pdf_text_sha256(file) == row["last_pdf_text_sha256"]:
-        return True
-    start, _end = week_window(target)
-    found, _way = saved_bulletin_issue_date(file, target=target, url=None)
-    dates = [found] if found is not None else _first_heading_dates(read_pdf_page_texts(file), target)
-    return bool(dates) and all(day < start for day in dates)
+    return bool(row.get("last_pdf_text_sha256")) and pdf_text_sha256(Path(file)) == row["last_pdf_text_sha256"]
+
+
+def _what_is_there(result, row: dict, printed: date, target: date) -> str:
+    """What the harvest met at the parish: "same" (the paper we have is still the one there), "other" (a newer one, or one
+    that nobody can place) or "" (nothing that settles it)."""
+    from harvester.bulletin_freshness import read_pdf_page_texts, saved_bulletin_issue_date, week_window
+
+    file = Path(result.file_path) if getattr(result, "file_path", None) else None
+    if file is not None and file.is_file():
+        if _is_that_paper(row, file):
+            return "same"
+        found, _way = saved_bulletin_issue_date(file, target=target, url=None)
+        dates = [found] if found is not None else _first_heading_dates(read_pdf_page_texts(file), target)
+        if not dates or max(dates) >= week_window(target)[0]:
+            return "other"
+        return "same" if max(dates) >= printed else ""  # one older than ours says nothing about the newest
+    # The file is gone when the harvest looked further afterwards; what it read on it is kept.
+    own = result.diagnosis if isinstance(getattr(result, "diagnosis", None), dict) else {}
+    why = str(getattr(result, "stale_reason", "") or own.get("stale_reason") or "")
+    if why.startswith("unchanged_pdf") or (why == "date_behind_of_target" and own.get("bulletin_date") == printed.isoformat()):
+        return "same"
+    return "other" if getattr(result, "is_stale", False) and why != "date_behind_of_target" else ""
+
+
+# The website answered and its list was read, but no paper for this Sunday stood there. A website that did not answer, a
+# file that was too long or another parish's, a recipe that no longer fits: those say nothing.
+_NONE_FOR_THIS_SUNDAY = re.compile(
+    r"no dated (?:bulletin|newsletter)|no sunday bulletin|did not resolve to a real file|no bulletin page images matching|"
+    r"no file dated this week|no current (?:bulletin|newsletter)|proved stale|only stale dated|no scanner photo|"
+    r"did not find a matching document", re.I)
 
 
 def keep_papers_for_this_sunday_too(
@@ -448,27 +480,53 @@ def keep_papers_for_this_sunday_too(
     raw_dir: Path,
     status_path: Path = PARISH_STATUS_JSON,
     published_root: Path = PUBLISHED_PARISH_PDFS,
-) -> list[str]:
-    """Keep the paper of an earlier Sunday that gives this Sunday's Masses too, when the harvest found nothing newer.
+    look_again=None,
+) -> dict[str, str]:
+    """Keep the paper of an earlier Sunday that gives this Sunday's Masses too, when the parish has nothing newer.
 
-    Only the papers listed by exact file in parishes/also_for_later_sundays.json. Returns the parishes that keep theirs.
+    Only the papers listed by exact file in parishes/also_for_later_sundays.json. Returns {parish: how we know}.
+
+    A harvest that found nothing proves nothing: on Sunday 20/12/2026 it came back empty-handed from 113 parishes that had
+    a newsletter the week before, and 72 of them had a new one (all 8 whose website did not answer). So a paper stays when
+    - the paper itself says that no other comes out for this Sunday ("no_other" in the list), or
+    - the parish still has that very paper up as its newest, or
+    - its list has none for this Sunday, and asked for the Sunday of our paper (*look_again*) it hands over that very paper:
+      the page works, the recipe fits, and there is nothing newer, or
+    - an earlier run of this week proved it already.
     """
     from harvester.fetcher import FetchResult
 
-    week = target.isoformat()
-    listed = papers_for_this_sunday_too(week, status_path)
-    rows = _status_rows(status_path) if listed else {}
-    kept: list[str] = []
+    notes = _notes_for_this_sunday_too(target.isoformat(), status_path)
+    rows = _status_rows(status_path) if notes else {}
+    how: dict[int, str] = {}
+    ask: dict[str, list[int]] = {}
     for i, result in enumerate(results):
-        row = rows.get(result.key) or {}
-        if result.key not in listed or row.get("outcome") == "disabled":
+        note, row = notes.get(result.key), rows.get(result.key) or {}
+        if note is None or row.get("outcome") == "disabled":
             continue
-        own = getattr(result, "diagnosis", None)
-        own = own if isinstance(own, dict) else {}
+        own = result.diagnosis if isinstance(getattr(result, "diagnosis", None), dict) else {}
         took = getattr(result, "status", "") == "ok" and not getattr(result, "is_stale", False)
-        if took and (own.get("source") == "parish_upload" or not _no_newer(result, row, target)):
+        met = _what_is_there(result, row, date.fromisoformat(note["printed"]), target)
+        if took and (own.get("source") == "parish_upload" or met == "other"):
             continue  # something newer: that is the paper for this Sunday
-        source = _published_pdf(result.key, published_root)
+        if note.get("no_other"):
+            how[i] = f"it says itself: {note['no_other']}"
+        elif met == "same":
+            how[i] = "it is still the newest one there"
+        elif not met and row.get("last_pdf_week") == target.isoformat():
+            how[i] = "an earlier run of this week found nothing newer, and neither did this one"
+        elif not met and _NONE_FOR_THIS_SUNDAY.search(str(getattr(result, "error", "") or "")):
+            ask.setdefault(str(note["printed"]), []).append(i)
+    for printed, places in ask.items() if look_again else ():
+        found = {r.key: r for r in look_again([results[i].key for i in places], date.fromisoformat(printed))}
+        for i in places:
+            again = found.get(results[i].key)
+            if again is not None and again.status == "ok" and _is_that_paper(rows[again.key], again.file_path):
+                how[i] = "its page still gives that paper and has none for this Sunday"
+    kept: dict[str, str] = {}
+    for i, why in sorted(how.items()):
+        result = results[i]
+        source, row, printed = _published_pdf(result.key, published_root), rows[result.key], str(notes[result.key]["printed"])
         if source is None or taken_down(source):
             continue
         Path(raw_dir).mkdir(parents=True, exist_ok=True)
@@ -485,12 +543,12 @@ def keep_papers_for_this_sunday_too(
                 "source": "also_for_this_sunday",
                 "kept_from": str(source.relative_to(BASE_DIR)) if source.is_relative_to(BASE_DIR) else str(source),
                 "new_attempt_error": str(getattr(result, "error", "") or getattr(result, "stale_reason", "") or "")[:300],
-                "kept_evidence": kept_evidence(row, week),
-                "printed": listed[result.key],
-                "second_look": f"nothing newer found; the paper of {listed[result.key]} gives this Sunday's Masses too",
+                "kept_evidence": kept_evidence(row, target.isoformat()),
+                "printed": printed,
+                "second_look": f"the paper of {printed} gives this Sunday's Masses too, and {why}",
             },
         )
-        kept.append(result.key)
+        kept[result.key] = why
     return kept
 
 

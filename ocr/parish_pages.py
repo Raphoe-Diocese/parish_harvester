@@ -420,7 +420,7 @@ def parish_page_date_bits(
     if also and parish and harvest and parish != harvest:
         parish_uk = format_uk_date(parish)
         meta = (
-            f"The bulletin of {parish_uk} for {name}. It is for this Sunday too, {harvest_uk}. "
+            f"The bulletin of {parish_uk} for {name}. We found no newer one, and it covers this Sunday too, {harvest_uk}. "
             f"Also in the {diocese} newsletters."
         )
         return parish_uk, meta, parish
