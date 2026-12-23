@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5" />
+  <title>Malahide text version — 20/12/2026</title>
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      background: #f3f5f4;
+      color: #141918;
+      line-height: 1.7;
+      font-size: 1.125rem;
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+      overflow-x: hidden;
+    }
+    a { color: #1a6b6b; text-decoration: underline; font-weight: 600; }
+    .page {
+      max-width: min(68ch, 100%);
+      margin: 0 auto;
+      padding: 14px 18px 40px;
+    }
+    .top {
+      display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
+      gap: 8px 14px;
+      margin-bottom: 12px;
+    }
+    .top-left { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 14px; }
+    .back-link {
+      font-size: 0.9rem; font-weight: 700;
+      color: #166678; text-decoration: none;
+    }
+    .title-line {
+      font-size: 1rem; font-weight: 700; color: #141918;
+    }
+    .font-size-controls { display: none; }
+    
+    .ocr-sticky-chrome {
+      position: relative;
+      top: auto;
+      z-index: 8;
+      background: #f3f5f4;
+      padding: 8px 0 10px;
+      margin: 0 0 8px;
+    }
+    .ocr-sticky-chrome.is-searching {
+      position: sticky;
+      top: 0;
+    }
+    .ocr-sticky-chrome .ocr-zoom-bar {
+      position: relative;
+      top: auto;
+    }
+    html.is-ocr-searching { scroll-padding-top: 10rem; }
+    mark.search-active { scroll-margin-top: 10rem; }
+    
+    
+    .scroll-top-btn {
+      position: fixed;
+      right: 16px;
+      bottom: 20px;
+      z-index: 9999;
+      width: 46px;
+      height: 46px;
+      border: 0;
+      border-radius: 999px;
+      background: #1a6b6b;
+      color: #fff;
+      font-size: 1.35rem;
+      line-height: 1;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(17, 75, 75, 0.28);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(8px);
+      transition: opacity 160ms ease, transform 160ms ease;
+    }
+    .scroll-top-btn.is-visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: none;
+    }
+    .scroll-top-btn:focus-visible {
+      outline: 3px solid #166678;
+      outline-offset: 2px;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .scroll-top-btn { transition: none; }
+    }
+    
+    .ocr-zoom-bar {
+      display: flex; justify-content: center; align-items: center; gap: 8px;
+      margin: 0 0 10px; padding: 6px 10px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid #d4ddd9; border-radius: 8px;
+    }
+    .ocr-zoom-bar button {
+      min-width: 40px; min-height: 40px; border: 1px solid #1a6b6b; border-radius: 6px;
+      background: #fff; color: #1a6b6b; font-weight: 700; font-size: 1.1rem; cursor: pointer;
+      line-height: 1;
+    }
+    .ocr-zoom-pct {
+      min-width: 3.25rem; text-align: center; font-weight: 700; font-size: 0.9rem; color: #166678;
+    }
+    .ocr-zoom-hint { display: none; font-size: 0.75rem; color: #5a6a68; }
+    @media (pointer: coarse) { .ocr-zoom-hint { display: inline; margin-left: 4px; } }
+    
+    .ocr-body {
+      background: #f3f5f4;
+      color: #141918;
+      font-family: Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, "Times New Roman", Times, serif;
+      font-size: calc(1.125rem * var(--ocr-scale, 1));
+      line-height: 1.7;
+      max-width: min(68ch, 100%);
+      margin-left: auto;
+      margin-right: auto;
+      overflow-x: hidden;
+      overflow-wrap: anywhere;
+      word-wrap: break-word;
+      hyphens: auto;
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+      touch-action: pan-x pan-y pinch-zoom;
+    }
+    .ocr-body h1, .ocr-body h2 {
+      color: #166678;
+      margin: 1.35em 0 0.45em;
+      font-weight: 700;
+      font-size: 1.22em;
+      line-height: 1.3;
+      max-width: 100%;
+    }
+    .ocr-body h2.b-title, .ocr-body .b-title {
+      font-size: 1.28em;
+      color: #0f2b5b;
+      border-bottom: 2px solid #c5d0c9;
+      padding-bottom: 0.18em;
+      margin-top: 1.5em;
+    }
+    .ocr-body h3.b-head, .ocr-body .b-head {
+      font-size: 1.2em;
+      color: #0a3333;
+      margin: 1.5em 0 0.5em;
+      padding: 0.35em 0.55em 0.35em 0.65em;
+      border-left: 4px solid #1a6b6b;
+      border-bottom: 1px solid #cfd8d4;
+      background: #e7ecea;
+      font-weight: 700;
+      line-height: 1.35;
+      max-width: 100%;
+      letter-spacing: 0.01em;
+    }
+    .ocr-body h4.b-sub, .ocr-body .b-sub {
+      font-size: 1.08em;
+      color: #145a3d;
+      margin: 1.1em 0 0.35em;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+    .ocr-body h3, .ocr-body h4 {
+      color: #1a6b6b;
+      margin: 1.2em 0 0.4em;
+      font-weight: 700;
+      line-height: 1.35;
+      max-width: 100%;
+    }
+    .ocr-body p {
+      margin: 0 0 0.95em;
+    }
+    .ocr-body h3.ocr-page-heading,
+    .ocr-body .page-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin: 1.6em 0 0.55em;
+      color: #5a6a68;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    .ocr-body p {
+      margin: 0 0 0.9em;
+      max-width: 100%;
+    }
+    .ocr-body hr {
+      border: 0;
+      border-top: 1px solid #d4ddd9;
+      margin: 1.35em 0;
+    }
+    .ocr-body strong { color: #0f2b5b; }
+    .ocr-body a {
+      color: #1554b0;
+      font-weight: 700;
+      text-decoration: underline;
+      text-decoration-thickness: 0.1em;
+      text-underline-offset: 0.16em;
+      overflow-wrap: anywhere;
+    }
+    .ocr-body a:visited { color: #6535a5; }
+    .ocr-body a:hover, .ocr-body a:focus-visible {
+      color: #103b80;
+      text-decoration-thickness: 0.15em;
+    }
+    .ocr-body a:focus-visible {
+      outline: 2px solid #103b80;
+      outline-offset: 2px;
+    }
+    .ocr-body mark {
+      background: #fef08a;
+      padding: 1px 3px;
+      border-radius: 2px;
+    }
+    .ocr-body mark.search-active {
+      background: #fde047;
+      outline: 2px solid #0f5e5e;
+    }
+    .ocr-body table.b-table {
+      border-collapse: collapse;
+      width: 100%;
+      max-width: 100%;
+      margin: 0.55em 0 1em;
+      font-size: 0.95em;
+      display: block;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .ocr-body table.b-table td, .ocr-body table.b-table th {
+      border: 1px solid #c9d4cf;
+      padding: 6px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    .ocr-body table.b-table th {
+      background: #e4ebe8;
+      color: #0f2b5b;
+    }
+    .ocr-body table.b-table tr:nth-child(even) td {
+      background: #f7f9f8;
+    }
+    .ocr-body img, .ocr-body iframe, .ocr-body video {
+      max-width: 100%;
+      height: auto;
+    }
+    .ocr-body > :first-child {
+      margin-top: 0;
+    }
+    
+    .ocr-body .ocr-parish-masthead {
+      margin: 2.1em 0 1.15em;
+      padding: 0.85em 0 0.7em;
+      border-top: 3px solid #166678;
+      border-bottom: 1px solid #c5d0c9;
+    }
+    .ocr-body .ocr-parish-masthead:first-child {
+      margin-top: 0;
+    }
+    .ocr-body h2.ocr-parish-name,
+    .ocr-body .ocr-parish-name {
+      font-family: Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, "Times New Roman", Times, serif;
+      font-size: 1.45em;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: #166678;
+      margin: 0 0 0.2em;
+      line-height: 1.25;
+      border: 0;
+      padding: 0;
+      text-transform: none;
+    }
+    .ocr-body .ocr-parish-date {
+      margin: 0;
+      font-size: 0.88rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: #5a6a68;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    .ocr-body .ocr-parish-link {
+      margin: 0.25em 0 0;
+      font-size: 0.88rem;
+    }
+    .ocr-body h3.b-head {
+      margin-top: 1.45em;
+      margin-bottom: 0.5em;
+      padding-bottom: 0.2em;
+      border-bottom: 1px solid #d4ddd9;
+      color: #0f3d3d;
+    }
+
+
+    .ocr-body {
+      padding: 4px 2px 8px;
+    }
+    .search-panel {
+      margin: 0 0 12px;
+      border: 1px solid #d4ddd9;
+      border-radius: 8px;
+      padding: 10px 12px;
+      background: rgba(255, 255, 255, 0.85);
+    }
+    .search-panel .ocr-search-bar { margin-bottom: 6px; }
+    .ocr-search-bar { position: relative; margin-bottom: 6px; }
+    .search-input {
+      width: 100%; min-height: 44px; border: 1px solid #c9d4cf; border-radius: 8px;
+      padding: 8px 36px 8px 12px; font-size: 1rem;
+      color: #141918; background: #fff;
+    }
+    .search-clear { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); width: 32px; height: 32px; border: 0; background: transparent; color: #5a6a68; font-size: 1.1rem; cursor: pointer; }
+    .search-clear[hidden] { display: none; }
+    .ocr-search-tools {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      flex-wrap: wrap;
+    }
+    .ocr-search-tools button {
+      border: 1px solid #1a6b6b; border-radius: 6px; background: #fff; color: #1a6b6b;
+      font-weight: 600; min-height: 40px; padding: 6px 12px; cursor: pointer; font-size: 0.9rem;
+    }
+    .ocr-search-tools button:disabled { color: #999; border-color: #d4ddd9; cursor: not-allowed; }
+    .match-count { color: #5a6a68; font-size: 0.85rem; font-weight: 600; }
+    .note-box {
+      margin-top: 18px;
+      color: #5a6a68;
+      font-weight: 400;
+      font-size: 0.85rem;
+      line-height: 1.5;
+      padding: 0;
+    }
+    .ocr-failed-banner {
+      margin: 12px 0;
+      padding: 12px 14px;
+      background: #fff4df;
+      border: 1px solid #f5d08d;
+      border-radius: 8px;
+      color: #713f12;
+      font-weight: 600;
+      font-size: 0.9rem;
+      line-height: 1.45;
+    }
+    body.embed-mode .top { display: none !important; }
+    body.embed-mode .page { padding-top: 8px; }
+    @media (max-width: 600px) {
+      .page { padding: 12px 14px 32px; }
+      .ocr-search-tools button { min-height: 48px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="top" id="ocr-top">
+      <div class="top-left">
+        <a class="back-link" href="malahide.html">← Viewer</a>
+        <span class="title-line">MALAHIDE text version · 20/12/2026</span>
+      </div>
+    </div>
+    <div class="ocr-sticky-chrome">
+    <div class="ocr-zoom-bar" role="group" aria-label="Text zoom">
+      <button type="button" data-ocr-zoom="-1" aria-label="Zoom out">−</button>
+      <span class="ocr-zoom-pct" id="ocr-zoom-pct">100%</span>
+      <button type="button" data-ocr-zoom="1" aria-label="Zoom in">+</button>
+      <span class="ocr-zoom-hint">or pinch to zoom</span>
+    </div>
+    <div class="search-panel" role="search">
+      <div class="ocr-search-bar">
+        <input id="ocr-search" class="search-input" type="search" placeholder="Search text (mass, bingo, parish…)" aria-label="Search bulletin text" />
+        <button id="clear-search" class="search-clear" type="button" aria-label="Clear search" hidden>×</button>
+      </div>
+      <div class="ocr-search-tools">
+        <span id="ocr-match-count" class="match-count">0 matches</span>
+        <div>
+          <button id="ocr-prev" type="button" disabled>← Prev</button>
+          <button id="ocr-next" type="button" disabled>Next →</button>
+        </div>
+      </div>
+    </div>
+    </div>
+    <div class="ocr-body" id="ocr-text"><header class="ocr-parish-masthead" id="ocr-parish-malahide" data-parish-name="Malahide" data-seen-for="2026-12-20"><h2 class="ocr-parish-name">Malahide</h2><p class="ocr-parish-date">20/12/2026</p></header>
+<p class="page-label">Page 1</p>
+<p>Registered Charity No: 20016166</p>
+<p><a href="mailto:stsylvesters@malahideparish.ie" target="_blank" rel="noopener noreferrer">stsylvesters@malahideparish.ie</a></p>
+<p>St Sylvester’s Parish Newsletter</p>
+<p>Fr. Des Doyle</p>
+<p>Fourth Sunday of Advent</p>
+<p>Fr. Brian O’Toole 20th December 2026</p>
+<p>20(, — 27(, D)/)01)2 2026</p>
+<p>S3&#x27;4$5 20(, D)/)01)2 2026</p>
+<p>8:30$0: Niall Burgess (A); Violet Burgess (RIP); Patrick Clarke (RIP); Imelda</p>
+<p>Cunnane (A); Catherine Lawrence (A); Brigid &amp; Seamus Mahon (RIP) &amp; Brian</p>
+<p>McKee (RIP); Dearbhla &amp; Marco Bianci O’Dwyer (Special Intention); Paul O’Dwyer</p>
+<p>(RIP); Noel Quinn (RIP / Birthday Remembrance)</p>
+<p>11:30$0: Margaret Peg Burke (A); Charles &amp; Mary Craig (A); Michael D’Arcy (26th</p>
+<p>Bill &amp; Maura Domoney (A); Bridie Doyle (A); Jack &amp; Anne Duggan (A); John,</p>
+<p>Elizabeth, Alan &amp; David Forristal (A); Maura Hughes (6th Breda &amp; Thomas</p>
+<p>McCann (A); Kathleen &amp; Daniel McCann (A); Alacoque &amp; Christopher Newman</p>
+<p>(A); Timlin Family &amp; Pat O’Connor (A); Betty O’Rourke (A); Tom Reddy (A)</p>
+<p>Shared Mass Intentions T3)%: Albert, Matt, Joe, Mona &amp; Jason Connolly</p>
+<p>(A); Caroline Doherty (A); Pearl Doherty (A); Patrick &amp; Kathleen Forrestal (A); Pat</p>
+<p>Forrestal Junior (A); Julie Thompson &amp; Noel Kealy (A) W)4: Edward Dempsey (1st</p>
+<p>Eoghan Doherty (14th Joe Hickey (A); John &amp; Maureen Kelly (A); Bill &amp; Ita</p>
+<p>Maher (A); Theresa Maher (A); Carolann Mahon (A); Maurita O’Brien (A); Joan</p>
+<p>Shine (A) Jimmy &amp; Gertie Fleming (A); Michael Gilmartin (A); Special</p>
+<p>Intention</p>
+<p>S3&#x27;4$5 27(, D)/)01)2 2026</p>
+<p>8:30$0: Maureen &amp; Jim Devereux (A); Orla Hedderman (A); Aidan &amp; Wena</p>
+<p>McDonald (A); Paddy O’Neill (RIP); Special Intention</p>
+<p>11:30$0: Miriam Colgan (1st Christina Condron (A); Joe Davy (25th Una</p>
+<p>Flanagan (Month’s Mind); Kathleen Forrestal &amp; Pat Forrestal Junior (A); Don</p>
+<p>Geraghty (A); Anne McCabe (4th Patrick &amp; Nancy McMahon (A); Maisie &amp; Pat</p>
+<p>O’Dwyer (A); Rose &amp; Jack Rodgers (A); Stephen Scanlan (3rd A)</p>
+<p>P$42)</p>
+<p>There will be no St Padre Pio</p>
+<p>Mass in January 2027 as the first</p>
+<p>Friday falls on 1st January 2027.</p>
+<p>The next St. Padre Pio Devotions</p>
+<p>and Mass will take place on</p>
+<p>Friday 5th February 2027 at</p>
+<p>7:30pm in Sacred Heart Church,</p>
+<p>Seabury. Celebrant will be the</p>
+<p>Very Reverend Father Bryan</p>
+<p>Shortall</p>
+<p>OFM,</p>
+<p>Capuchin</p>
+<p>Franciscan, who will give a</p>
+<p>blessing with a relic of St. Pio. All</p>
+<p>are welcome.</p>
+<p>This mass will continue to be</p>
+<p>celebrated on the first Friday of</p>
+<p>every month.</p>
+<p>M*&#x27;*%(25</p>
+<p>+A</p>
+<p>W)B/+0)</p>
+<p>–</p>
+<p>V+B3&#x27;())2%</p>
+<p>N))4)4</p>
+<p>A+2</p>
+<p>C,2*%(0$%</p>
+<p>We are looking for volunteers to</p>
+<p>help steward at our Christmas</p>
+<p>Eve and Christmas Day Masses</p>
+<p>in St Sylvester’s.</p>
+<p>The role involves welcoming</p>
+<p>people as they arrive, handing</p>
+<p>out Mass leaflets, helping people</p>
+<p>find seats and directing them to</p>
+<p>the overflow seating in the Parish</p>
+<p>Centre when needed.</p>
+<p>Christmas is a special time when</p>
+<p>many people who may not</p>
+<p>regularly attend Mass come to</p>
+<p>celebrate with us. We want</p>
+<p>everyone</p>
+<p>to</p>
+<p>feel</p>
+<p>warmly</p>
+<p>welcomed in our church. A</p>
+<p>friendly face, a warm smile and a</p>
+<p>helping hand can make all the</p>
+<p>difference.</p>
+<p>If you would like to help, please</p>
+<p>leave your name with the Parish</p>
+<p>Office. Many thanks for your</p>
+<p>generosity and support!</p>
+<p>P$2*%, OAA*/) CB+%32)</p>
+<p>The Parish Office will close on</p>
+<p>Wednesday 23rd December at</p>
+<p>12:30pm and will reopen on</p>
+<p>Monday 4th January 2027 at</p>
+<p>10:00am.</p>
+<p>CHURCH OF ST. SYLVESTER, MALAHIDE</p>
+<p>CHRISTMAS ARRANGEMENTS 2026</p>
+<p>Monday 21st December</p>
+<p>Service of Reconciliation at 7.30pm in Yellow Walls</p>
+<p>Christmas Eve – Thursday 24th December</p>
+<p>4.00pm Mass for Vigil of Christmas (Family Mass)</p>
+<p>7.00pm Mass for Vigil of Christmas</p>
+<p>9.00pm Mass for Christmas (Parish Choir preceded by Carols)</p>
+<p>Christmas Day – Friday 25th December</p>
+<p>8.30am; 10.00am; 11.30am (Parish Choir preceded by Carols)</p>
+<p>St. Stephen’s Day – Saturday 26th December</p>
+<p>Mass for Parish Grouping at 11.00am in St. Sylvester’s Church</p>
+<p>Sunday 27th December</p>
+<p>8.30am; 11.30am</p>
+<p>Monday 28th December</p>
+<p>Mass for Parish Grouping at 11.00am in Portmarnock</p>
+<p>Tuesday 29th &amp; Wednesday 30th December</p>
+<p>11.00am Mass</p>
+<p>Friday 1st January 2027</p>
+<p>Mass for Parish Grouping at 11.00am in Yellow Walls</p>
+<p>Saturday 2nd January 2027</p>
+<p>11.00am Mass</p>
+<p>Sunday 3rd January 2027</p>
+<p>8.30am; 11.30am</p>
+<p>ST. NICHOLAS OF MYRA CHURCH, KINSEALY</p>
+<p>Christmas Eve 24th December – Carols 7.30pm, Mass 8.00pm</p>
+<p>Christmas Day 25th December – Mass 10.00am</p>
+<p>Malahide</p>
+<hr>
+<p class="page-label">Page 2</p>
+<p>Registered Charity No: 20016166</p>
+<p><a href="mailto:stsylvesters@malahideparish.ie" target="_blank" rel="noopener noreferrer">stsylvesters@malahideparish.ie</a></p>
+<p>Please send news items to <a href="mailto:newsletter@malahideparish.ie" target="_blank" rel="noopener noreferrer">newsletter@malahideparish.ie</a> to reach us by 12:00 noon on Tuesdays</p>
+<p>— Y+3</p>
+<p>8th December 1st Collection: €530</p>
+<p>Share Collection: €140</p>
+<p>1st Collection: €1,450</p>
+<p>St. Vincent de Paul: €9,400</p>
+<p>R)&#x27;)R)4 ASS)$B A+2 S31-</p>
+<p>%/2*1)2% 2026/2027</p>
+<p>The Parish Draw was established in</p>
+<p>2013 to provide funds for the repair,</p>
+<p>maintenance and future capital ex-</p>
+<p>penditure, as required, for the Parish</p>
+<p>Pastoral Centre and St Sylvester’s</p>
+<p>Church. The Draw currently had 551</p>
+<p>in subscribers in 2025/2026 and we</p>
+<p>express our sincere thanks to all of</p>
+<p>them and look forward to their contin-</p>
+<p>ued support. We urge those who have</p>
+<p>yet to renew to do so as soon as they</p>
+<p>can.</p>
+<p>Renewed Appeal for New Sub-</p>
+<p>scribers. We are delighted to wel-</p>
+<p>come over 20 new subscribers to the</p>
+<p>Parish Draw and we renew our appeal</p>
+<p>for additional subscribers. To enter</p>
+<p>the Draw will cost €120 per annum or</p>
+<p>€10 per month. Alternatively, you can</p>
+<p>download a registration form from</p>
+<p>Registration forms are also available</p>
+<p>from the Parish Office. The closing</p>
+<p>date was November 30th but late ap-</p>
+<p>plications will still be very gratefully</p>
+<p>accepted.</p>
+<p>There are very valuable monthly cash</p>
+<p>prizes of €1,000, €500 and €250, as</p>
+<p>well as end-of-year top prizes of</p>
+<p>€10,000 and €3,000. The total prize</p>
+<p>money each year is €32,250 and the</p>
+<p>chances of winning are much greater</p>
+<p>than in most other Draws.</p>
+<p>A subscription to St Sylvester’s Parish</p>
+<p>Draw would be a wonderful Christmas</p>
+<p>gift for a loved one or friend.</p>
+<p>Enquiries to draw@malahideparish.</p>
+<p>Please support your Parish Draw.</p>
+<p>J3&#x27;*+2 E&#x27;2+B0)&#x27;(</p>
+<p>Enrolment for Junior Infants 2027–</p>
+<p>2028 has started in St. Oliver Plunkett</p>
+<p>School. All details can be found on</p>
+<p>their website stops.ie. Closing date for</p>
+<p>applications is 8th January 2027.</p>
+<p>C,2*%(0$% B+3V3)(%</p>
+<p>Christmas Mass Bouquets are now</p>
+<p>available in the Parish Office.</p>
+<p>Christmas Cards with a picture of St.</p>
+<p>Sylvester&#x27;s Church are also available</p>
+<p>in the Parish Cafe shop.</p>
+<p>“G+4 /,32/, 15 %32S2*%) ,) /$0)”</p>
+<p>Our gospel today focuses particularly on Our Lady as we celebrate the</p>
+<p>Fourth Sunday of Advent. The quiet stillness of Mary’s encounter with the</p>
+<p>Angel Gabriel contrasts with our busyness and running around to get things</p>
+<p>done at this time of the year. The news of the coming birth of Jesus slips</p>
+<p>into the world almost unnoticed. The Angel speaks the consoling words</p>
+<p>“The Lord is with you” something that is also addressed to each on every</p>
+<p>one of us today as we reach the threshold of Christmas.</p>
+<p>As is said in the Liturgy of the Hours: “Let everything within you watch and</p>
+<p>wait, for the Lord our God draws near.”</p>
+<p>The birth stories about Jesus are found only in the gospels of Matthew and</p>
+<p>Luke. In the birth of Jesus, we see our God made visible. The thrilling</p>
+<p>reality of the Word made flesh is both gift and call to mission. As Saint John</p>
+<p>Henry Newman said, “he took his church by surprise when he came”. The</p>
+<p>child Jesus of Bethlehem, Newman says, is “none other than the creator of</p>
+<p>heaven and earth, the eternal Son of God.”Yet the birth of Jesus was</p>
+<p>hidden from the world and only witnesses by the shepherds and Mary and</p>
+<p>Joseph and, of course, later the Three Wise Men.</p>
+<p>Pope Francis tells us that on receiving the grace of being the Mother of the</p>
+<p>Incarnate Word, Mary did not keep that gift to herself; shesetoff from her</p>
+<p>home and went in haste to help her kinswoman Elizabeth, who needed</p>
+<p>assistance (cf. Lk 1:38-39). Here we have our model. She who received the</p>
+<p>most precious gift from God, as her immediate response, sets off to be of</p>
+<p>service [to others] and to bring Jesus [to them]. And we are challenged to</p>
+<p>do the same.</p>
+<p>The scripture scholar Father Martin Hogan explains:</p>
+<p>“God had freely chosen Mary, and, yet, God needed Mary’s free response.</p>
+<p>When she gave her free response, she created a space for God’s Son to</p>
+<p>dwell within her, and this allowed God’s Son to dwell among us all. God did</p>
+<p>not chose Mary for her own sake, but for all our sakes. In choosing Mary,</p>
+<p>God was choosing us all. Mary’s ‘yes’ to God’s choice of her was spoken</p>
+<p>on behalf of us all”.</p>
+<p>Let us ask for Our Lady’s to help us too to give Christ’s joy to our families,</p>
+<p>our companions, our friends, to everyone we meet over the Christmas</p>
+<p>holidays.</p>
+<p>I know that for many of you this Christmas may be tinged with sadness as</p>
+<p>you remember a loved one who has gone home to God in the past year.</p>
+<p>And others will have relatives and friends living abroad who are greatly</p>
+<p>missed at this time of the year.</p>
+<p>I hope that you will have some time to relax and reflect on God’s mercy,</p>
+<p>forgiveness, and love. And, in particular, the gift of his son Jesus to us at</p>
+<p>this very special time of the year. If you have time, it’s a lovely tradition to</p>
+<p>visit the crib and perhaps say a prayer like this one:</p>
+<p>“Hail and Blessed be the hour and moment when the Son of God was born</p>
+<p>to the most pure Virgin Mary at midnight in the stable at Bethlehem in the</p>
+<p>piercing cold. In that same hour and moment, vouchsafe, Oh my God, to</p>
+<p>hear my prayer and grant my request. Amen.”</p>
+<p>I would like to wish you all a very happy and peaceful Christmas.</p>
+<p>Deacon Gerard</p>
+<p>The book “Faith, Thatch, Stone &amp; Sea&quot; describes the probable evolution of</p>
+<p>St Sylvester’s Parish from 430 AD onwards.</p>
+<p>It is priced at €20 and makes an excellent Christmas present, and is</p>
+<p>available after Mass most days in the Parish Pastoral Centre. All proceeds</p>
+<p>go to the “Raise the Roof Project” for St Sylvester’s Church.</p>
+<p>P$2*%, C)&#x27;(2) O&lt;)2AB+R</p>
+<p>The St. Finian and St. Francis rooms in the Parish Centre are available as</p>
+<p>an overflow to attend Sunday Masses if the Church is full.</p>
+<p>C,2*%(0$% P344*&#x27;Y%</p>
+<p>Christmas puddings are available to order from Breege in the Parish Café.</p></div>
+    <p class="note-box">Made automatically from the newsletter PDF. Irish (Gaeilge) and English preserved as printed. Check mass times and names against the original PDF.</p>
+  </div>
+  <script>
+    (function () {
+      try {
+        if (new URLSearchParams(window.location.search).get('embed') === '1') {
+          document.body.classList.add('embed-mode');
+        }
+      } catch (e) {}
+    })();
+    (function () {
+      var KEY = 'ph_ocr_scale';
+      var percents = [75, 85, 100, 115, 130, 150, 175, 200];
+      var root = document.getElementById('ocr-text');
+      var label = document.getElementById('ocr-zoom-pct');
+      if (!root) return;
+      function apply(pct) {
+        root.style.setProperty('--ocr-scale', String(pct / 100));
+        if (label) label.textContent = pct + '%';
+        try { localStorage.setItem(KEY, String(pct)); } catch (e) {}
+      }
+      var saved = 100;
+      try {
+        var raw = localStorage.getItem(KEY);
+        if (raw) {
+          var n = parseFloat(raw);
+          if (n > 0 && n < 3) saved = Math.round(n * 100);
+          else if (n >= 50 && n <= 250) saved = Math.round(n);
+        }
+      } catch (e) {}
+      if (percents.indexOf(saved) < 0) {
+        saved = percents.reduce(function (best, p) {
+          return Math.abs(p - saved) < Math.abs(best - saved) ? p : best;
+        }, 100);
+      }
+      apply(saved);
+      document.querySelectorAll('[data-ocr-zoom]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var dir = parseInt(btn.getAttribute('data-ocr-zoom'), 10) || 0;
+          var idx = percents.indexOf(saved);
+          if (idx < 0) idx = percents.indexOf(100);
+          idx = Math.max(0, Math.min(percents.length - 1, idx + dir));
+          saved = percents[idx];
+          apply(saved);
+        });
+      });
+    })();
+    (function () {
+      const ocrRoot = document.getElementById('ocr-text');
+      const ocrSearch = document.getElementById('ocr-search');
+      const clearSearch = document.getElementById('clear-search');
+      const matchCount = document.getElementById('ocr-match-count');
+      const prevMatchBtn = document.getElementById('ocr-prev');
+      const nextMatchBtn = document.getElementById('ocr-next');
+      if (!ocrRoot || !ocrSearch) return;
+      const originalHtml = ocrRoot.innerHTML;
+      let ocrMatches = [];
+      let currentMatchIndex = -1;
+      function escapeRegExp(text) {
+        return text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      }
+      function scrollToMatch(idx) {
+        if (!ocrMatches.length || idx < 0 || idx >= ocrMatches.length) return;
+        ocrMatches.forEach((mark) => mark.classList.remove('search-active'));
+        ocrMatches[idx].classList.add('search-active');
+        ocrMatches[idx].scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+      function updateMatchUi() {
+        const total = ocrMatches.length;
+        if (!total) {
+          matchCount.textContent = '0 matches';
+          prevMatchBtn.disabled = true;
+          nextMatchBtn.disabled = true;
+          return;
+        }
+        matchCount.textContent = `${currentMatchIndex + 1} of ${total} matches`;
+        prevMatchBtn.disabled = false;
+        nextMatchBtn.disabled = false;
+      }
+      function applySearch(query) {
+        ocrRoot.innerHTML = originalHtml;
+        ocrMatches = [];
+        currentMatchIndex = -1;
+        if (!query) {
+          clearSearch.hidden = true;
+          updateMatchUi();
+          return;
+        }
+        clearSearch.hidden = false;
+        const regex = new RegExp(escapeRegExp(query), 'gi');
+        const walker = document.createTreeWalker(ocrRoot, NodeFilter.SHOW_TEXT, null);
+        const nodes = [];
+        while (walker.nextNode()) {
+          const node = walker.currentNode;
+          if (node.parentElement && node.parentElement.tagName !== 'MARK' && node.nodeValue.trim()) nodes.push(node);
+        }
+        nodes.forEach((node) => {
+          const text = node.nodeValue;
+          regex.lastIndex = 0;
+          if (!regex.test(text)) return;
+          regex.lastIndex = 0;
+          const fragment = document.createDocumentFragment();
+          let lastIndex = 0;
+          let match;
+          while ((match = regex.exec(text)) !== null) {
+            if (match.index > lastIndex) fragment.appendChild(document.createTextNode(text.slice(lastIndex, match.index)));
+            const mark = document.createElement('mark');
+            mark.textContent = match[0];
+            fragment.appendChild(mark);
+            ocrMatches.push(mark);
+            lastIndex = match.index + match[0].length;
+          }
+          if (lastIndex < text.length) fragment.appendChild(document.createTextNode(text.slice(lastIndex)));
+          node.parentNode.replaceChild(fragment, node);
+        });
+        ocrRoot.querySelectorAll('details.parish-block').forEach((details) => {
+          details.open = Boolean(details.querySelector('mark'));
+        });
+        if (ocrMatches.length) {
+          currentMatchIndex = 0;
+          scrollToMatch(currentMatchIndex);
+        }
+        updateMatchUi();
+      }
+      ocrSearch.addEventListener('input', (e) => applySearch(e.target.value.trim()));
+      clearSearch.addEventListener('click', () => { ocrSearch.value = ''; applySearch(''); ocrSearch.focus(); });
+      prevMatchBtn.addEventListener('click', () => {
+        if (!ocrMatches.length) return;
+        currentMatchIndex = (currentMatchIndex - 1 + ocrMatches.length) % ocrMatches.length;
+        updateMatchUi();
+        scrollToMatch(currentMatchIndex);
+      });
+      nextMatchBtn.addEventListener('click', () => {
+        if (!ocrMatches.length) return;
+        currentMatchIndex = (currentMatchIndex + 1) % ocrMatches.length;
+        updateMatchUi();
+        scrollToMatch(currentMatchIndex);
+      });
+      ocrSearch.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' && ocrMatches.length) {
+          e.preventDefault();
+          currentMatchIndex = (currentMatchIndex + 1) % ocrMatches.length;
+          updateMatchUi();
+          scrollToMatch(currentMatchIndex);
+        }
+      });
+    })();
+    
+    (function () {
+      function syncOcrSearchSticky() {
+        var chrome = document.querySelector('.ocr-sticky-chrome');
+        var input = document.getElementById('ocr-search');
+        if (!chrome || !input) return;
+        var active = Boolean((input.value || '').trim());
+        chrome.classList.toggle('is-searching', active);
+        document.documentElement.classList.toggle('is-ocr-searching', active);
+      }
+      document.addEventListener('input', function (event) {
+        if (event.target && event.target.id === 'ocr-search') syncOcrSearchSticky();
+      }, true);
+      document.addEventListener('click', function (event) {
+        if (event.target && event.target.id === 'clear-search') {
+          window.setTimeout(syncOcrSearchSticky, 0);
+        }
+      }, true);
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', syncOcrSearchSticky);
+      } else {
+        syncOcrSearchSticky();
+      }
+    })();
+    
+    
+    (function () {
+      function boot() {
+        var btn = document.getElementById('scroll-top-btn');
+        if (!btn) {
+          if (!document.body) return;
+          btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'scroll-top-btn';
+          btn.id = 'scroll-top-btn';
+          btn.setAttribute('aria-label', 'Back to top');
+          btn.textContent = '↑';
+          document.body.appendChild(btn);
+        }
+        function innerBoxes() {
+          return Array.prototype.slice.call(
+            document.querySelectorAll('.pdf-inpage-pages, #ocr-panel')
+          );
+        }
+        function maxInnerScroll() {
+          return innerBoxes().reduce(function (max, el) {
+            return Math.max(max, el.scrollTop || 0);
+          }, 0);
+        }
+        function shown() {
+          var y = window.scrollY || document.documentElement.scrollTop || 0;
+          btn.classList.toggle('is-visible', y > 80 || maxInnerScroll() > 16);
+        }
+        function shownSoon() {
+          shown();
+          if (window.requestAnimationFrame) window.requestAnimationFrame(shown);
+          else window.setTimeout(shown, 16);
+        }
+        function bindBox(el) {
+          if (!el || el.getAttribute('data-pp-scroll-top') === '1') return;
+          el.setAttribute('data-pp-scroll-top', '1');
+          el.addEventListener('scroll', shownSoon, { passive: true });
+        }
+        function bindBoxes() {
+          innerBoxes().forEach(bindBox);
+          shown();
+        }
+        window.parishPressBindScrollTopBoxes = bindBoxes;
+        if (btn.getAttribute('data-pp-bound') !== 'inner-2') {
+          btn.setAttribute('data-pp-bound', 'inner-2');
+          var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          window.addEventListener('scroll', shownSoon, { passive: true });
+          document.addEventListener('scroll', shownSoon, { capture: true, passive: true });
+          document.addEventListener('wheel', shownSoon, { capture: true, passive: true });
+          document.addEventListener('touchmove', shownSoon, { capture: true, passive: true });
+          if (window.MutationObserver && document.body) {
+            new MutationObserver(bindBoxes).observe(document.body, { childList: true, subtree: true });
+          }
+          btn.addEventListener('click', function () {
+            var behavior = reduce ? 'auto' : 'smooth';
+            window.scrollTo({ top: 0, behavior: behavior });
+            innerBoxes().forEach(function (el) {
+              el.scrollTop = 0;
+              if (el.scrollTo) el.scrollTo({ top: 0, behavior: behavior });
+            });
+            window.setTimeout(shown, reduce ? 0 : 400);
+          });
+        }
+        bindBoxes();
+      }
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', boot);
+      } else {
+        boot();
+      }
+    })();
+    
+  </script>
+  <button type="button" class="scroll-top-btn" id="scroll-top-btn" aria-label="Back to top">↑</button>
+</body>
+</html>
