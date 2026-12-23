@@ -124,7 +124,7 @@ _NEWS = re.compile(r"news\s*-?_?letter|bulletin|nuacht|notices?\b|parish[\s_-]*n
 _NOT_NEWS = re.compile(
     r"safeguard|child[\s_-]*protection|policy|privacy|gdpr|cookie|annual[\s_-]*report|accounts|statement|standing[\s_-]*order|\bform\b|"
     r"application|consent|synod|pastoral[\s_-]*plan|gift[\s_-]*aid|donat|envelope|wedding|baptism|rota|missalette|thought[\s_-]*for|"
-    r"kids|children|colou?ring|logo|banner|header|icon|avatar|thumb|poster|raffle|lotto|\bdues\b|concert|carol|\bmessage\b|reflection", re.I)
+    r"kids|children|colou?ring|logo|banner|header|\bicon|avatar|thumb|poster|raffle|lotto|\bdues\b|concert|carol|\bmessage\b|reflection", re.I)
 _FILE = re.compile(r"\.(pdf|docx?|rtf|jpe?g|png|webp)(?:$|[?#])", re.I)
 _LINK = re.compile(r"<a\b[^>]{0,2000}?href\s*=\s*[\"']([^\"']+)[\"'][^>]*>(.{0,3000}?)</a>", re.I | re.S)
 _FRAME = re.compile(r"<(?:iframe|embed|object|img|source)\b[^>]*?(?:data-src|data-lazy-src|src|data)\s*=\s*[\"']([^\"']+)[\"'][^>]*>", re.I)
@@ -447,8 +447,9 @@ def proof(pdf: Path, url: str, target: date, last: Path | None, last_url: str, o
         ours = kw._words(last) if last is not None else set()
         if len(ours) < 60 or len(ours & words) < 0.2 * len(ours | words):
             return ""
-    called = bool(_NEWS.search(f"{said} {name} {text[:600]}")) or bool(last_url) and shape(url) == shape(last_url)
-    if not _is_a_newsletter(text, typed, called) or _NOT_NEWS.search(name) and not _NEWS.search(name):
+    as_before = bool(last_url) and shape(url) == shape(last_url)  # "Missalette-20122026.pdf" is Clonmellon's newsletter
+    called = as_before or bool(_NEWS.search(f"{said} {name} {text[:600]}"))
+    if not _is_a_newsletter(text, typed, called) or _NOT_NEWS.search(name) and not _NEWS.search(name) and not as_before:
         return ""
     start = week_window(target)[0]
     found, _ = saved_bulletin_issue_date(pdf, target=target)

@@ -461,3 +461,11 @@ def test_waiting_for_the_reader_does_not_cost_a_parish_its_time(tmp_path, web, m
     slow = iter([0.6, 0.0])
     monkeypatch.setattr(last_look, "proof", lambda *a, **k: time.sleep(wait) or ("proved" if not wait else "") if (wait := next(slow)) is not None else "")
     assert last_look.find(T, {}, ["https://a.ie/"], tmp_path / "a.pdf", get=get, seconds=0.5).why == "proved"
+
+
+def test_a_name_that_says_something_else(tmp_path):
+    """Clonmellon's newsletter is called Missalette every week, and there is an "icon" in Bonniconlon."""
+    paper = _pdf(tmp_path / "p.pdf", "27th December 2026")
+    ask = lambda name, before="": bool(last_look.proof(paper, f"https://a.ie/{name}", T, None, before, True, "Newsletter"))  # noqa: E731
+    assert not ask("Missalette-27122026.pdf") and ask("Missalette-27122026.pdf", "https://a.ie/Missalette-20122026.pdf")
+    assert ask("Bonniconlon-27-12-2026.pdf") and not ask("Christmas-Envelopes-27-12-2026.pdf")
