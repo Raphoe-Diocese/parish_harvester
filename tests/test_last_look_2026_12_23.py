@@ -296,3 +296,25 @@ def test_a_sheet_on_the_never_list_does_not_hide_the_parishs_own_page(tmp_path):
     ask = lambda *urls: (ledger.write_text(json.dumps({"target_date": "2026-12-27", "rows": [{**row, "document_url": url} for url in urls]})),  # noqa: E731
                          eligible_discovery_url("a", T, ["https://assumptionballyfermot.ie/"], ledger_path=ledger))[1]
     assert ask(look) is None and ask(news) == news and ask(news, look) == news
+
+
+def test_one_website_with_the_papers_of_several_parishes(tmp_path, web, monkeypatch):
+    """westcorkparishes.ie has five, clonfertgalway.ie twelve: a neighbour's newsletter is as wrong as an old one."""
+    at = lambda name, day: f"https://westcorkparishes.ie/n/{name}-{day}.pdf"  # noqa: E731
+    known = {name.lower(): {"2026-12-20": at(name, "20-12-2026")} for name in ("Rath", "Skib", "Augh")} | {"one": {"2026-12-20": "https://one.ie/20-12-2026.pdf"}}
+    assert last_look.neighbours(known) == {"westcorkparishes.ie": {"rath": "rath#", "skib": "skib#", "augh": "augh#"}}
+    assert last_look.neighbours({"a": {"2026-12-20": "https://c.ie/x.pdf"}, "b": {"2026-12-20": "https://c.ie/x.pdf"}}) == {}   # one paper for both
+    monkeypatch.setattr(last_look, "trails", lambda: known)
+    site, asked, get = web
+    site["https://westcorkparishes.ie/"] = "".join(f'<a href="/n/{name}-27-12-2026.pdf">Newsletter 27th December</a>' for name in ("Skib", "Augh", "Rath"))
+    site[at("Skib", "27-12-2026")] = site[at("Augh", "27-12-2026")] = this(tmp_path)
+    entry = ParishEntry(key="rath", display_name="Rath & The Islands", pattern="F", content_type="pdf", bulletin_page="https://westcorkparishes.ie/", example_url="https://westcorkparishes.ie/")
+
+    def look(folder):
+        results = [FetchResult(key="rath", display_name="Rath & The Islands", status="error", url="", error="x")]
+        last_look.last_look(results, [entry], T, tmp_path / folder, get=get, published_root=tmp_path, status_path=tmp_path / "none.json")
+        return results[0].url
+    assert look("a") == ""                                   # only the neighbours' papers are up
+    site[at("Rath", "27-12-2026")] = this(tmp_path)
+    assert look("b") == at("Rath", "27-12-2026")
+    assert not last_look.says_whose("newsletter#sunday#") and last_look.says_whose("wgh#")
