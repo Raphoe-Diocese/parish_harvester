@@ -95,3 +95,39 @@ def test_empty_result_keeps_last_good_one_and_unlisted_parish_goes():
     got = f.merge_runs(old, new, rows, "2026-12-12")["dioceses"]["dublin"]
     assert got["balbriggan"]["contacts"] and got["balbriggan"]["checked"] == "2026-12-05"
     assert "gone" not in got
+
+
+NAAS = """<div class="parish-box"><h1> Parish of Naas </h1><h6>Parish Priest</h6><p>Liam Morgan PP VF</p><h6>Address</h6><address>Naas</address>
+<h6>Contact</h6> <ul> <li><a href="tel:+353 45 879730">T: +353 45 879730</a></li> <li> <a href="mailto: office@naasparish.net"> Email Us </a> </li>
+<li><a href="https://www.naasparish.ie" target="_blank"> Go to our website </a></li></ul></div>
+<h4>St Corban's</h4><p>Paul Ennis</p><p>T: 045-875311 <a href="mailto:office@stcorbansbns.ie">Email us</a> <a href="https://x.ie">Go to our website</a></p>"""
+CORK = """<h2>Parish Office</h2> <h3>Telephone: 021-4346711</h3> <p>Office Hours<br />Fax: 021 4000000</p> <h3>Address</h3><p>Western Road</p>
+<h3>Sacristy</h3><p>021 4999999</p>"""
+
+
+def test_the_offices_own_lines_come_before_the_schools_on_the_same_page(monkeypatch):
+    """Naas, 23/12/2026: the numbers of six principals were kept as the parish office and the office's own was cut off."""
+    own = f.own_lines(NAAS, "https://www.kandle.ie/parish/naas/")
+    assert [(c["kind"], c["key"], c["label"]) for c in own] == [("phone", "+35345879730", "Parish office"), ("email", "office@naasparish.net", "Parish office")]
+    assert [c["key"] for c in f.own_lines(CORK, "https://corkandross.org/parishes/sacred-heart")] == ["+353214346711"]
+    assert f.own_lines(CARD, "https://cashel-emly.ie/parish/x/") == []
+    monkeypatch.setattr(f, "fetch", lambda url, timeout=15: NAAS)
+    # one office for three parishes: its number stands on three cards and is still theirs
+    jobs = [{"diocese": "kildare_and_leighlin", "key": k, "name": k.title(), "cards": [f"https://www.kandle.ie/parish/{k}/"], "sites": []}
+            for k in ("naas", "sallins", "kill")]
+    made = f.combine([f.run_job(job) for job in jobs], {}, "2026-12-23")["kildare_and_leighlin"]
+    for key in ("naas", "sallins", "kill"):
+        assert [c["key"] for c in made[key]["contacts"] if c.get("own")] == ["+35345879730", "office@naasparish.net"], key
+        assert made[key]["contacts"][0]["key"] == "+35345879730"
+
+
+def test_no_other_number_is_guessed_to_be_the_office_when_its_own_is_known(tmp_path):
+    import contact_directory as cd
+
+    row = lambda value, label, **more: {"kind": "phone", "key": cd.phone_key(value), "value": value, "href": "tel:x", "label": label,  # noqa: E731
+                                        "context": more.pop("context", label), "source": "https://www.kandle.ie/parish/naas/", **more}
+    office = {"dioceses": {"kildare_and_leighlin": {"naas": {"name": "Naas", "checked": "2026-12-23", "contacts": [
+        row("045 111111", "", context="T: 045 111111"), row("045 222222", "Fr Joe Bloggs CC"), row("045 879730", "Parish office", own=True)]}}}}
+    model = cd.build_model(cd.load_data(tmp_path / "none"), site=tmp_path, office=office)
+    naas = next(p for p in model["dioceses"]["kildare_and_leighlin"]["parishes"] if p["name"] == "Naas")
+    assert [(c["value"], c["label"]) for c in naas["official"]] == [("045 879730", "Parish office"), ("045 222222", "Fr Joe Bloggs CC")]

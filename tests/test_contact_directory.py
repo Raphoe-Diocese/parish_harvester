@@ -249,6 +249,10 @@ def test_a_card_promises_this_weeks_newsletter_only_where_there_is_one(tmp_path)
 def test_five_digit_local_numbers_and_office_names():
     assert cd.phone_key("062 52727") == "+3536252727"          # Tipperary still has five-digit numbers
     assert cd.phone_key("0749 1234") is None
+    assert cd.phone_key("027 56398") == cd.phone_key("+353 27 56398") == cd.phone_key("02756398") == "+3532756398"      # Bantry
+    assert cd.phone_key("(098) 25551") == "+3539825551" and cd.phone_key("047-81122") == "+3534781122"      # Westport, Monaghan
+    assert cd.phone_key("02 29 12 31") is None                 # the numbers of a draw
+    assert cd.phone_key("028 9269 2218") == "+442892692218"    # Northern Ireland, not Skibbereen
     rows = [
         {"kind": "phone", "key": "+35350421497", "value": "0504 21497", "label": "Parish office", "raw_label": "",
          "context": "T: 0504 21497"},

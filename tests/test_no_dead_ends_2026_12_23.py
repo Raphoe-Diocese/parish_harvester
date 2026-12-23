@@ -124,7 +124,7 @@ def test_a_newsletter_taken_down_is_not_named_for_its_mass_times_either(tmp_path
     assert "nenagh.html" not in page_.read_text() and "No newsletter here this week." in page_.read_text()
 
 
-def test_the_full_newsletter_of_a_diocese_leads_where_the_diocese_page_leads(tmp_path):
+def test_the_full_newsletter_of_a_diocese_leads_where_the_diocese_page_leads(tmp_path, monkeypatch):
     index, viewer = tmp_path / "dioceses/cork-and-ross/index.html", tmp_path / "bulletins/cork_and_ross-2026-12-20.html"
     index.parent.mkdir(parents=True)
     viewer.parent.mkdir()
@@ -135,6 +135,14 @@ def test_the_full_newsletter_of_a_diocese_leads_where_the_diocese_page_leads(tmp
     out = viewer.read_text()
     assert '<a class="parish-link" href="../parishes/cork_and_ross/sacredheart-cork.html">Sacred Heart</a>' in out
     assert "mscmissions" not in out and "https://unknown.ie/" in out and hp.same_links_in_viewers(tmp_path) == 0
+    # the two lists do not always use the same words for a parish, and an old paper is never led to
+    monkeypatch.setitem(hp.ROWS, "monaghanrackwallace", {"display_name": "Monaghan & Rackwallace (Tyholland)", "diocese": "Cork and Ross Diocese"})
+    (tmp_path / "parishes/cork_and_ross").mkdir(parents=True)
+    (tmp_path / "parishes/cork_and_ross/monaghanrackwallace.html").write_text("x")
+    viewer.write_text('<a class="parish-link" href="https://m.com/uploads/2026/08/23082026.pdf" target="_blank" rel="noopener noreferrer">Monaghan &amp; Rackwallace '
+                      '(includes Tyholland)</a><a class="parish-link" href="https://n.ie/old.pdf">Nobody</a>')
+    assert hp.same_links_in_viewers(tmp_path, {}) == 1
+    assert viewer.read_text() == '<a class="parish-link" href="../parishes/cork_and_ross/monaghanrackwallace.html">Monaghan &amp; Rackwallace (includes Tyholland)</a>Nobody'
 
 
 def test_no_hotel_and_no_school_stands_as_the_parish_office():
@@ -148,9 +156,46 @@ def test_no_hotel_and_no_school_stands_as_the_parish_office():
     assert cd.not_the_office(row("+353 (0)42 9358200", "please contact the events team", "https://www.ballymascanlon.com/"))
     assert not cd.not_the_office(row("+353 45 450501", "T: +353 45 450501", kandle))
     assert not cd.not_the_office(row("allenparishoffice@gmail.com", "Email Us", kandle, "email"))
+    # the parish's own address stays, whoever's website it is on; another parish's on the same page does not
+    msc = "https://www.mscmissions.ie/contact-us/"
+    assert not cd.not_the_office(row("sacredheartparishcork@mscmissions.ie", "Email: sacredheartparishcork@mscmissions.ie", msc, "email"), "sacredheart-cork")
+    assert cd.not_the_office(row("ballinfoyleparish@gmail.com", "Email: ballinfoyleparish@gmail.com", msc, "email"), "sacredheart-cork")
+    assert cd.not_the_office(row("021 4516874", "Gaelscoil Mhuscrai Tel. 021 4516874", "https://cloynediocese.ie/x"))
+    assert cd.not_the_office(row("061 378360", "T: 061 378360 E: lackamorens@gmail.com", "https://cashel-emly.ie/parish/x/"))
+    school = lambda mail: cd.a_schools_mail({"kind": "email", "value": mail})  # noqa: E731
+    assert all(map(school, ("office@dromleighns.ie", "stfrancisns@gmail.com", "info@stpeters.belfast.ni.sch.uk", "schooloffice@x.ie", "secretary@stcanicesns.com",
+                            "strynaghs@strynaghsns.com", "ballyconnellnationalschool@gmail.com")))
+    assert not any(map(school, ("clontarfstjohns@gmail.com", "office@stjohns.ie", "stbrendans@dioceseofkerry.ie", "info@stcolmans.org", "frkearns@gmail.com",
+                                "pat.burns@eircom.net", "stmullinsparish@gmail.com", "info@recoverycollegesoutheast.com", "vocations@dioceseofmeath.ie")))
     index = cd._parish_index("armagh")
     links = index[cd._norm("Lordship (Lordship & Ballymascanlon)")]["links"]
     assert [label for label, _ in links] == ["Facebook", "Diocese page"] and not any("ballymascanlon.com" in url for _, url in links)
+
+
+def test_every_parish_of_a_diocese_has_a_contacts_card(tmp_path):
+    from scripts import contact_directory as cd
+
+    (tmp_path / "parishes").mkdir()
+    model = cd.build_model(cd.load_data(tmp_path / "none"), site=tmp_path, office={})
+    names = [p["name"] for p in model["dioceses"]["down_and_connor"]["parishes"]]
+    assert "Nativity" in names       # its website opens empty, so there is nothing to link to; the card stays
+
+
+def test_an_address_of_facebook_itself_is_no_parishs_page():
+    for nobody in ("groups", "reel", "group.php", "search", "Plesk", "DomainMarketCom", "mayodotie", ""):
+        assert pl.place("limerick", "corpuschristi", f"https://www.facebook.com/{nobody}") is None, nobody
+    for page in ("https://www.facebook.com/people/Slane-Monknewtown-Parish/100080694741773", "https://www.facebook.com/profile.php?id=100064499539515",
+                 "https://www.facebook.com/groups/1234567", "https://www.facebook.com/corkcathedral"):
+        assert pl.place("meath", "slane", page) == ("facebook", page)
+
+
+def test_the_parishs_own_website_comes_before_one_it_shares():
+    site = lambda folder, key: dict(pl.links(folder, key)).get("site")  # noqa: E731
+    assert site("derry", "camusparish") == "https://camusparish.com"
+    assert site("cork_and_ross", "glanmire") == "https://parishestogether.ie/"               # its own only says that a new one is being made
+    assert site("derry", "desertmartinparish") == "https://www.desertmartinparish.com"       # not Ballinascreen's
+    assert site("dromore", "moyraverty") == "https://www.stanthonyscraigavon.org/moyravertyparish"
+    assert site("cork_and_ross", "goleen") == "https://bantryfamilyofparishes.ie/notices"    # where its notices are put
 
 
 def test_addresses_in_the_text_of_a_newsletter_are_whole():

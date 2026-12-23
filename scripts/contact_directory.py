@@ -171,7 +171,9 @@ def _norm(text: str) -> str:
 
 # ---------------------------------------------------------------- contacts in text
 # Area codes that still have five-digit local numbers (8 digits in all).
-SHORT_AREAS = {"058", "062", "063", "067", "068", "069"}
+# Until 23/12/2026 north and west Cork, Monaghan, Tuam and Mayo were left out, so no landline there was ever listed.
+SHORT_AREAS = {"022", "024", "025", "026", "027", "028", "029", "047", "058", "062", "063", "067", "068", "069",
+               "093", "095", "096", "097", "098", "099"}
 
 
 def phone_key(raw: str) -> str | None:
@@ -184,7 +186,7 @@ def phone_key(raw: str) -> str | None:
             d = "353" + d[4:]
         if d.startswith("440"):
             d = "44" + d[3:]
-        if d.startswith("353") and 11 <= len(d) <= 12:
+        if d.startswith("353") and (11 <= len(d) <= 12 or (len(d) == 10 and "0" + d[3:5] in SHORT_AREAS)):
             return "+" + d
         if d.startswith("44") and len(d) == 12:
             return "+" + d
@@ -205,7 +207,7 @@ def phone_key(raw: str) -> str | None:
         return "+353" + d[1:]
     if len(d) in (9, 10) and not d.startswith("08"):
         return "+353" + d[1:]                      # Irish landline (01, 021, 074 …)
-    if len(d) == 8 and d[:3] in SHORT_AREAS:
+    if len(d) == 8 and d[:3] in SHORT_AREAS and re.match(r"\(?0\d\d\)?(?:\D|\d{5}$)", raw.strip()):  # not the numbers of a draw
         return "+353" + d[1:]                      # five-digit local numbers: Tipperary 062 52727, Nenagh 067 …
     return None
 
@@ -1153,7 +1155,7 @@ SVP_REGION_KEYS = {phone_key(v[2]) for v in SVP_REGIONS.values()} | {v[3] for v 
 OFFICE_PATH = ROOT / "parishes" / "parish_office_contacts.json"
 
 
-NOT_PARISH_OFFICE = re.compile(r"accord|principal|\bschool|\bn\.?\s?s\b|national school|\bscoil\b|col[aá]iste|cookie|privacy|"
+NOT_PARISH_OFFICE = re.compile(r"accord|principal|\bschool|\bn\.?\s?s\b|national school|scoil|col[aá]iste|cookie|privacy|"
                                r"\btusla\b|garda|\bfax\b|gdpr|webmaster|web design", re.I)
 OFFICE_WORDS = re.compile(r"parish (?:office|centre|center|secretary)|secretary|parochial|presbytery|priest|"
                           r"\bp\.?p\b|\bfr\.?\s|\brev\b|office", re.I)
@@ -1162,13 +1164,33 @@ OFFICE_WORDS = re.compile(r"parish (?:office|centre|center|secretary)|secretary|
 # The schools of a parish on five dioceses' websites: "T: 045 433230 Email us Go to our website". The parish's own lines there say
 # "Tel:", "E-mail office:" or "Email Us". Until 23/12/2026 many a school stood here as "Parish office".
 _SCHOOL_BLOCK = re.compile(r"^(?:T: .*)?\bEmail us(?: Go to our website)?$|\bGo to our website$")
+# A school by its address: "office@dromleighns.ie", "stfrancisns@gmail.com", "info@scoilchriostri.ie". Not St John's, and not
+# people called Burns, Kearns or Flynn.
+_SCHOOL_MAIL = re.compile(
+    r"\.sch\.uk$|school|scoil|(?<!recovery)college|montessori|^principal@"
+    r"|(?:[bcdfghjklpstvy]|-)(?<!joh)(?:s|j)?ns(?:\d*|\.ias)@|@[\w-]*(?:[bcdfghjklpstvy]|-)(?<!joh)(?:s|j)?ns\.(?:ie|com|org|net)$"
+    r"|^(?:lackamorens|driminans3)@gmail\.com$", re.I)
 
 
-def not_the_office(c: dict) -> bool:
-    """A school, a cookie notice, an agency or a hotel on the page an office's number was looked for."""
+# Words beside a number that say it is the parish's: "Office hours: Tuesday 9:30-12:30", "The Presbytery, Rochestown, Cork".
+_SAYS_WHOSE = re.compile(r"office|presbytery|parochial|parish (?:phone|tel|cent(?:re|er))|emergency|priest|secretary|curate|sacrist|\bfr\b|\brev\b|\bp\.?p\b", re.I)
+
+
+def a_schools_mail(c: dict) -> bool:
+    return c.get("kind") == "email" and bool(_SCHOOL_MAIL.search(str(c.get("key") or c.get("value") or "").strip()))
+
+
+def not_the_office(c: dict, key: str = "") -> bool:
+    """A school, a cookie notice, an agency or a hotel on the page an office's number was looked for. The parish's own address
+    (sacredheartparishcork@mscmissions.ie) stays, whoever's website it is on."""
     context = " ".join(str(c.get("context") or "").split())
-    where = [str(c.get("source") or ""), "https://" + str(c.get("value") or "").rsplit("@", 1)[-1] if c.get("kind") == "email" else ""]
-    return bool(NOT_PARISH_OFFICE.search(f'{c.get("label") or ""} {context}') or _SCHOOL_BLOCK.search(context) or any(map(not_a_parish_site, where)))
+    mail = str(c.get("value") or "").lower() if c.get("kind") == "email" else ""
+    name = re.split(r"[-_]", key)[0]
+    if name and "parish" in mail.split("@")[0] and name in mail.split("@")[0]:
+        return False
+    where = [str(c.get("source") or ""), "https://" + mail.rsplit("@", 1)[-1] if mail else ""]
+    return bool(NOT_PARISH_OFFICE.search(f'{c.get("label") or ""} {context}') or _SCHOOL_BLOCK.search(context)
+                or any(_SCHOOL_MAIL.search(m) for m in [mail, *EMAIL_RE.findall(context)]) or any(map(not_a_parish_site, where)))
 
 
 def best_office(rows: list[dict], phones: int = 3, emails: int = 2) -> list[dict]:
@@ -1310,6 +1332,8 @@ def build_model(data: dict, site: Path | None = None, office: dict | None = None
             r = finish(best, key)
             printed_cat = category_for(f'{r.get("label") or ""} {r.get("about") or ""}', "")
             r["label"] = display_label(r, guess)
+            if a_schools_mail(r) and r["category"] in ("office", "priests", "other"):
+                return None                               # "enrol at office@dromleighns.ie" is the school's, not the parish office
             r["about"] = ""
             if not verified:            # what the name and its own sentence say, not the heading above
                 r["category"] = category_for(r["label"], (r.get("context") or "").split(" | ", 1)[-1])
@@ -1363,7 +1387,7 @@ def build_model(data: dict, site: Path | None = None, office: dict | None = None
             links, seen = [], set()
             facebook = [u for lab, u in ent["links"] if lab == "Facebook"]
             for key in ent["keys"]:
-                facebook += (off_by_key.get(key) or {}).get("facebook") or []
+                facebook += [u for u in (off_by_key.get(key) or {}).get("facebook") or [] if parish_links.place(dio, key, u)]
             have_fb = False
             for label, url in ent["links"] + [("Facebook", u) for u in facebook]:
                 k = _link_key(url)
@@ -1400,7 +1424,7 @@ def build_model(data: dict, site: Path | None = None, office: dict | None = None
                     if c["key"] in news_keys or c["key"] in {o["key"] for o in official} \
                             or c["key"] in SVP_REGION_KEYS:
                         continue
-                    if not_the_office(c):
+                    if not_the_office(c, key):
                         continue
                     o = dict(c)
                     o["raw_label"] = c.get("label") or ""
@@ -1411,16 +1435,19 @@ def build_model(data: dict, site: Path | None = None, office: dict | None = None
                             ("," in lab and re.search(r"\d|\broad\b|\brd\b|street|avenue|lane|dublin|cork\b|\bco\.",
                                                       lab, re.I)):
                         lab = "Parish office"              # an address or a bare place name says nothing more
+                        o["guessed"] = not _SAYS_WHOSE.search(f'{c.get("label") or ""} {c.get("context") or ""}')
                     o["label"] = lab
                     o["category"] = "office"
                     o["checked"] = row.get("checked") or ""
                     o["official"] = "diocese website" if _site_root(c.get("source") or "") in DIOCESE_HOSTS.get(dio, ()) \
                         else "parish website"
                     official.append(o)
+            if any(o.get("own") for o in official):       # the office's own lines are known: no other number is guessed to be it
+                official = [o for o in official if not o.get("guessed")]
             official = best_office(official)
             local_svp = any(r["category"] == "svp" for r in contacts)
-            if not contacts and not links and not page and not official:
-                continue
+            if not contacts and not links and not page and not official and _norm(name) not in idx:
+                continue                                  # a parish of the diocese has a card, even when we know nothing but its name
             plist.append({"name": name, "page": page, "here": newsletter_here(site, page), "links": links, "contacts": contacts,
                           "official": official, "checked": checked,
                           "svp": [] if local_svp else (svp_rows(regions[0]) if len(regions) == 1 else []),

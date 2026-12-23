@@ -43,6 +43,9 @@ _NOWHERE = re.compile(
     r"(?:^|\.)(?:goo\.gl|google\.com|cloudfront\.net|wixmp\.com|wixstatic\.com|wsimg\.com|squarespace\.com|squarespace-cdn\.com|dropbox\.com"
     r"|parishpress\.(?:net|ie)|malinparish\.ie|ipcamlive\.com|twitch\.tv)$", re.I)
 _WEBCAMS = re.compile(r"(?:^|\.)(?:churchmedia\.tv|churchservices\.tv|churchtv\.ie|mcn\.live|mcnmedia\.tv)$", re.I)
+# Facebook addresses that are no parish's page: a part of Facebook itself, or the page of a web company or the council.
+_NOT_A_PAGE = re.compile(r"^/?(?:(?:groups?|group\.php|reel|search|watch|share|sharer(?:\.php)?|events|hashtag|photo(?:\.php)?|login|pages|people|p"
+                         r"|plesk|domainmarketcom|wix|squarespace|wordpress|godaddy|mayodotie)/?)?$", re.I)
 _FOR_MANY = frozenset(("mayo.ie", "carrickonline.net"))  # a council or town website: only its page for this parish will do, not its front page
 _RAPHOE_OWN = re.compile(r"//(?:www\.)?parishpress\.net/bulletin/raphoe/[\w-]+/?$|//drive\.google\.com/file/d/[\w-]+", re.I)
 
@@ -114,6 +117,8 @@ def place(folder: str, key: str, url: object, *, root: Path = ROOT) -> tuple[str
     if host in gone or _NOWHERE.search(host) or disproved_parish_origin(key, url) or not_a_parish_site(url):
         return None
     if host.endswith("facebook.com"):
+        if _NOT_A_PAGE.match(path):
+            return None
         return None if re.search(r"diocese|catholicbishops|facebook\.com/downandconnor/?$", url, re.I) else ("facebook", url)  # the diocese's own page is not the parish's
     if is_social_url(url):
         return None
@@ -128,6 +133,12 @@ def place(folder: str, key: str, url: object, *, root: Path = ROOT) -> tuple[str
     return None if host in _FOR_MANY else (site, url)
 
 
+def _says_its_name(url: str, key: str) -> bool:
+    """True for an address with the parish's own name in it: glanmireparish.ie, stanthonyscraigavon.org/moyravertyparish."""
+    name = re.sub(r"parishof|parish", "", _squash(key))
+    return len(name) > 3 and name in _squash(_host(url) + unquote(urlparse(url).path))
+
+
 def links(folder: str, key: str, row: dict | None = None, *, root: Path = ROOT) -> list[tuple[str, str]]:
     """[(kind, address)] for a parish, the best kind first; one address of each kind at most."""
     if (mine := _mine(root, folder, key)) != key:
@@ -139,6 +150,10 @@ def links(folder: str, key: str, row: dict | None = None, *, root: Path = ROOT) 
     for n, url in enumerate(said):
         kind, at = place(folder, key, url, root=root) or ("", "")
         if kind and (kind != "webcam" or (n == 0 and not recipe.get("skip"))):  # a webcam alone has no newsletter
+            # Desertmartin's newsletter is on Ballinascreen's website, but it has one of its own.
+            if kind == "site" and kind in out and _says_its_name(at, key) and not _says_its_name(out[kind], key) \
+                    and (_host(at) != _host(out[kind]) or not urlparse(out[kind]).path.strip("/")):
+                out[kind] = at
             out.setdefault(kind, at)
     if not out and (front := _checked(root)[2].get(folder)):
         out["front"] = front

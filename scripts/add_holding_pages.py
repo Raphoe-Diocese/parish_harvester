@@ -342,11 +342,12 @@ def _moved(name: str, to: str) -> str:
             f'</head><body><a href="{to}">{n}</a></body></html>')
 
 
-def same_links_in_viewers(site: Path) -> int:
+def same_links_in_viewers(site: Path, names: dict[str, list[str]] | None = None) -> int:
     """The full newsletter of a diocese (bulletins/armagh-2026-12-20.html) has the diocese page's list of parishes as well.
 
     Its names still led straight to the addresses the list was made from, a hotel's among them; now they lead where the
-    diocese page's own list leads.
+    diocese page's own list leads, or to the parish's page when the two lists do not use the same words for it (Monaghan
+    & Rackwallace led to a newsletter of August). An old paper is never led to.
     """
     done = 0
     for viewer in sorted((site / "bulletins").glob("*-20[0-9][0-9]-[0-9][0-9]-[0-9][0-9].html")):
@@ -354,12 +355,18 @@ def same_links_in_viewers(site: Path) -> int:
         page = viewer.read_text(encoding="utf-8", errors="surrogateescape")
         if not index.is_file() or 'class="parish-link"' not in page:
             continue
-        said = {_norm(m[4]): m[2] for m in _LINK_RE.finditer(index.read_text(encoding="utf-8", errors="ignore")) if m[2].startswith("../../parishes/")}
+        listed = index.read_text(encoding="utf-8", errors="ignore")
+        said = {_norm(m[4]): m[2] for m in _LINK_RE.finditer(listed) if m[2].startswith("../../parishes/")}
+        folder = found[1] if (found := _INTERNAL_DIR_RE.search(listed)) else ""
 
-        def lead(m: re.Match) -> str:
-            to = said.get(_norm(m[4]))
-            if not to or m[2].startswith(("../parishes/", "/parishes/")):
+        def lead(m: re.Match, said: dict = said, folder: str = folder) -> str:
+            if m[2].startswith(("../parishes/", "/parishes/")):
                 return m[0]
+            to = said.get(_norm(m[4])) or next(
+                (f"../../parishes/{folder}/{key}.html" for key in _known(html.unescape(m[4]), names or {}, folder)
+                 if (site / "parishes" / folder / f"{key}.html").is_file()), "")
+            if not to:
+                return m[4] if re.search(r"\.(?:pdf|docx?)(?:$|[?#])", m[2], re.I) else m[0]
             return m[1] + to.removeprefix("../") + m[3].replace(' target="_blank" rel="noopener noreferrer"', "") + m[4] + m[5]
 
         new = _LINK_RE.sub(lead, page)
@@ -689,7 +696,7 @@ def main(site_dir: str, status_path: str = str(ROOT / "parishes" / "parish_statu
             total += process_diocese(site, d.name, names)
     missing = add_missing_parishes(site)
     originals = add_original_links(site, week)
-    viewers = same_links_in_viewers(site)
+    viewers = same_links_in_viewers(site, names)
     beacons = add_click_beacon(site) if (site / "parishes").exists() else 0
     print(f"Holding pages: {total}; parishes on no list yet: {missing}; click counters: {beacons}; pages with the parish's own copy: "
           f"{originals[0]}, older ones now plain: {originals[1]}, led to the neighbour's newsletter: {originals[2]}; "
