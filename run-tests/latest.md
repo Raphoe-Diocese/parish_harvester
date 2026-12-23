@@ -1,10 +1,10 @@
-# Run tests — run 51447234348
+# Run tests — run 51457943977
 
-- Title: Merge pull request #858 from Raphoe-Diocese/claude/christmas-break
-- Event: push · branch main · commit 38c0d4bd
-- Started: 2026-12-23T21:55:03Z · updated: 2026-12-23T22:02:52Z
+- Title: A second way in for parishes that come back empty, and proof of whose newsletter it is
+- Event: pull_request · branch claude/last-look · commit 2b08a938
+- Started: 2026-12-23T22:54:32Z · updated: 2026-12-23T23:00:28Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/51447234348
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/51457943977
 
 ## Jobs
 
@@ -13,4 +13,4 @@
 ## Warnings and errors (0)
 
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/51447234348) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/51457943977) for details.
