@@ -79,7 +79,7 @@ Overseer rule: when Frank asks for something, add a row the same day. A row leav
 | 19/12 | What mistakes the harvest makes and what checks and balances exist | Not started. First answer: the audit of what drops bulletins is in STATUS.md. |
 | 19/12 | Get more bulletins, more reliably | Not started. Audit lists the biggest losses (our own filters). Needs Frank's yes per change. |
 | 19/12 | What's On: missing events and repeat events | Not started. Report-only first. |
-| 19/12 | Contacts: look at the contacts pages | Not started; Frank has not looked at them yet. |
+| 19/12 | Contacts: look at the contacts pages | Partly done 23/12: #857. A hotel (Lordship), a missionary order's charity offices (Sacred Heart, Cork) and the schools on five dioceses' websites stood there as "Parish office"; all out (148 numbers, 100 emails). 705 of 1,271 cards promised "This week's newsletter" where there was none; the 566 left all have one. Five parishes have no office number now: Naas, Sallins, Carrigaholt, Silvermines, Toomevara. Still to do: find the missing office numbers. |
 | 19/12 | Feature freeze until three weeks of more or less bang-on bulletins | Agreed. Definition of a "clean Sunday" still to be written for Frank's approval. |
 | 07/12 | Outreach emails to parishes from 04/01/2027 | Fable advises 11/01 at the earliest; "clean Sunday" to be defined (suspected wrong 5 or fewer, no open reader reports). |
 | 07/12 | Church-year pages, community events page per diocese, ads (stats first) | In GAMEPLAN sections below. |

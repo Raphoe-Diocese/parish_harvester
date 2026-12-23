@@ -36,6 +36,9 @@ from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+from harvester import parish_links  # noqa: E402
+from harvester.discovery_identity import not_a_parish_site  # noqa: E402
 DATA_PATH = ROOT / "parishes" / "contact_directory.json"
 DIOCESES_PATH = ROOT / "parishes" / "dioceses.json"
 
@@ -648,6 +651,10 @@ def ingest_paths(data: dict, paths: list[Path]) -> tuple[int, int]:
 NATIONAL_CATEGORIES = {"safeguarding", "svp", "helplines", "food"}
 
 
+_LINK_NAMES = {"newsletter": "Newsletter page", "webcam": "Webcam page", "site": "Website", "village": "Local website", "facebook": "Facebook",
+               "diocese": "Diocese page"}
+
+
 def _parish_index(diocese: str) -> dict[str, dict]:
     """normalised display name -> {'keys': [...], 'website', 'facebook', 'card', 'name'}"""
     fname = CONTACT_FILES.get(diocese, f"{diocese}_diocese_contacts.json")
@@ -659,16 +666,14 @@ def _parish_index(diocese: str) -> dict[str, dict]:
         name = (row.get("display_name") or key).strip()
         ent = idx.setdefault(_norm(name), {"name": name, "keys": [], "links": []})
         ent["keys"].append(key)
-        for field, label in (("website", "Website"), ("website_alt", "Website"), ("facebook", "Facebook"),
-                             ("diocese_card", "Diocese page")):
-            url = row.get(field)
-            if not url or not re.match(r"https?://", url):
-                continue
-            if re.search(r"parishpress\.(?:net|ie)|mcn\.live|churchservices|drive\.google|docs\.google", url):
-                continue
-            if "facebook.com" in url:
-                label = "Facebook"
-            ent["links"].append((label, url))
+        # The same honest links as on the parish's own page (harvester/parish_links.py): until 23/12/2026 a hotel stood here as
+        # Lordship's website, and pages that are gone.
+        said = parish_links.links(diocese, key)
+        if not any(kind == "diocese" for kind, _ in said) and (card := parish_links.place(diocese, key, row.get("diocese_card"))):
+            said.append(card)
+        for kind, url in said:
+            if kind in _LINK_NAMES and not re.search(r"//(?:drive|docs)\.google", url):
+                ent["links"].append((_LINK_NAMES[kind], url))
     return idx
 
 
@@ -1154,6 +1159,18 @@ OFFICE_WORDS = re.compile(r"parish (?:office|centre|center|secretary)|secretary|
                           r"\bp\.?p\b|\bfr\.?\s|\brev\b|office", re.I)
 
 
+# The schools of a parish on five dioceses' websites: "T: 045 433230 Email us Go to our website". The parish's own lines there say
+# "Tel:", "E-mail office:" or "Email Us". Until 23/12/2026 many a school stood here as "Parish office".
+_SCHOOL_BLOCK = re.compile(r"^(?:T: .*)?\bEmail us(?: Go to our website)?$|\bGo to our website$")
+
+
+def not_the_office(c: dict) -> bool:
+    """A school, a cookie notice, an agency or a hotel on the page an office's number was looked for."""
+    context = " ".join(str(c.get("context") or "").split())
+    where = [str(c.get("source") or ""), "https://" + str(c.get("value") or "").rsplit("@", 1)[-1] if c.get("kind") == "email" else ""]
+    return bool(NOT_PARISH_OFFICE.search(f'{c.get("label") or ""} {context}') or _SCHOOL_BLOCK.search(context) or any(map(not_a_parish_site, where)))
+
+
 def best_office(rows: list[dict], phones: int = 3, emails: int = 2) -> list[dict]:
     """The parish office first, then priests; a few numbers, not every one on the page."""
     def score(r):
@@ -1178,6 +1195,23 @@ def load_office(path: Path | None = None) -> dict:
         return json.loads((path or OFFICE_PATH).read_text(encoding="utf-8"))
     except (OSError, ValueError):
         return {}
+
+
+def newsletter_here(site: Path | None, page: str | None) -> tuple[str, str] | None:
+    """(words, address) of this week's newsletter when it can be read on the parish's page, or on the page of the neighbour it
+    shares one with. Until 23/12/2026 705 of 1,271 parishes had a link "This week's newsletter" to a page without one."""
+    if not page:
+        return None
+    if site is None:
+        return "This week’s newsletter", page
+    from scripts.diocese_links import classify
+
+    held = classify(site / page.lstrip("/"), "", {})
+    if held.kind == "week":
+        return "This week’s newsletter", page
+    if held.kind == "shared" and held.out:
+        return f"This week’s newsletter (with {held.out[0]})", page.rsplit("/", 1)[0] + "/" + held.out[1]
+    return None
 
 
 def build_model(data: dict, site: Path | None = None, office: dict | None = None) -> dict:
@@ -1366,8 +1400,8 @@ def build_model(data: dict, site: Path | None = None, office: dict | None = None
                     if c["key"] in news_keys or c["key"] in {o["key"] for o in official} \
                             or c["key"] in SVP_REGION_KEYS:
                         continue
-                    if NOT_PARISH_OFFICE.search(f'{c.get("label") or ""} {c.get("context") or ""}'):
-                        continue                          # a school, cookie notice or agency on the same page
+                    if not_the_office(c):
+                        continue
                     o = dict(c)
                     o["raw_label"] = c.get("label") or ""
                     lab = tidy_label(c.get("label") or "")
@@ -1387,7 +1421,7 @@ def build_model(data: dict, site: Path | None = None, office: dict | None = None
             local_svp = any(r["category"] == "svp" for r in contacts)
             if not contacts and not links and not page and not official:
                 continue
-            plist.append({"name": name, "page": page, "links": links, "contacts": contacts,
+            plist.append({"name": name, "page": page, "here": newsletter_here(site, page), "links": links, "contacts": contacts,
                           "official": official, "checked": checked,
                           "svp": [] if local_svp else (svp_rows(regions[0]) if len(regions) == 1 else []),
                           "svp_local": local_svp,
@@ -1617,14 +1651,14 @@ def _basic_html(p: dict, d: dict) -> str:
     svp_rows_ = [r for r in p["contacts"] if r["category"] == "svp"] + p["svp"]
     parts = ['<h3 class="c-cat">Parish office</h3>']
     if office_rows:
-        parts.append(_rows_html(office_rows, page=p["page"]))
+        parts.append(_rows_html(office_rows, page=(p["here"] or ("", ""))[1]))
     else:
         card = next((u for lab, u in p["links"] if lab == "Diocese page"), "")
         where = f" — see its {_a(card, 'diocese page')}" if card else ""
         parts.append(f'<p class="c-none">No parish office number found yet{where}.</p>')
     parts.append('<h3 class="c-cat">St Vincent de Paul</h3>')
     if svp_rows_:
-        parts.append(_rows_html(svp_rows_, page=p["page"]))
+        parts.append(_rows_html(svp_rows_, page=(p["here"] or ("", ""))[1]))
     else:
         parts.append('<p class="c-none">Ask your nearest SVP regional office — '
                      '<a href="#svp-offices">see the SVP offices for this diocese</a> or '
@@ -1635,9 +1669,9 @@ def _basic_html(p: dict, d: dict) -> str:
 def _status(p: dict) -> str:
     if p["contacts"]:
         return (f'<p class="p-status ok">Newsletter contacts · last printed {uk(p["latest"])}</p>')
-    if p["page"]:
+    if p["here"]:
         return '<p class="p-status basic">Newsletter read — no regular contacts printed in it. Basic contacts only.</p>'
-    return '<p class="p-status basic">No newsletter read yet — basic contacts only.</p>'
+    return '<p class="p-status basic">No newsletter here this week — basic contacts only.</p>'
 
 
 def render_diocese(d: dict, today: str) -> str:
@@ -1671,9 +1705,9 @@ def render_diocese(d: dict, today: str) -> str:
                 if svp else "")
     parts.append('<section class="box" id="diocese-wide"><h2>Diocese-wide</h2>' + svp_html + wide_html + "</section>")
     for p in parishes:
-        links = [_a(p["page"], "This week’s newsletter")] if p["page"] else []
+        links = [_a(p["here"][1], p["here"][0])] if p["here"] else []
         links += [_a(u, lab) for lab, u in p["links"]]
-        more = _by_category(p["contacts"], page=p["page"], skip=BASIC_CATS)
+        more = _by_category(p["contacts"], page=(p["here"] or ("", ""))[1], skip=BASIC_CATS)
         more = f'<div class="c-more">{more}</div>' if more else ""
         cls = "box" if p["contacts"] else "box basic"
         parts.append(f'<section class="{cls}" id="{esc(_slug(p["name"]))}"><h2>{esc(p["name"])}</h2>'

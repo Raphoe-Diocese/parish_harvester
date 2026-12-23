@@ -342,11 +342,45 @@ def _moved(name: str, to: str) -> str:
             f'</head><body><a href="{to}">{n}</a></body></html>')
 
 
+def same_links_in_viewers(site: Path) -> int:
+    """The full newsletter of a diocese (bulletins/armagh-2026-12-20.html) has the diocese page's list of parishes as well.
+
+    Its names still led straight to the addresses the list was made from, a hotel's among them; now they lead where the
+    diocese page's own list leads.
+    """
+    done = 0
+    for viewer in sorted((site / "bulletins").glob("*-20[0-9][0-9]-[0-9][0-9]-[0-9][0-9].html")):
+        index = site / "dioceses" / public_diocese_slug(viewer.stem[:-11]) / "index.html"
+        page = viewer.read_text(encoding="utf-8", errors="surrogateescape")
+        if not index.is_file() or 'class="parish-link"' not in page:
+            continue
+        said = {_norm(m[4]): m[2] for m in _LINK_RE.finditer(index.read_text(encoding="utf-8", errors="ignore")) if m[2].startswith("../../parishes/")}
+
+        def lead(m: re.Match) -> str:
+            to = said.get(_norm(m[4]))
+            if not to or m[2].startswith(("../parishes/", "/parishes/")):
+                return m[0]
+            return m[1] + to.removeprefix("../") + m[3].replace(' target="_blank" rel="noopener noreferrer"', "") + m[4] + m[5]
+
+        new = _LINK_RE.sub(lead, page)
+        if new != page:
+            viewer.write_text(new, encoding="utf-8", errors="surrogateescape")
+            done += 1
+    return done
+
+
+_TIMES = re.compile(r'\n?<p>You may find its Mass times in the <a href="([^"]+)">.*?</a>\.</p>')
+
+
 def lead_nowhere(folder: Path, key: str) -> int:
-    """The newsletter of ``key`` was taken down after the pages were made: the pages that lead to it become plain ones."""
+    """The newsletter of ``key`` was taken down after the pages were made: no page may lead to it any more."""
     done = 0
     for page in folder.glob("*.html"):
         text = page.read_text(encoding="utf-8", errors="ignore")
+        if MARK in text and (m := _TIMES.search(text)) and m[1] == f"{key}.html":
+            text = text.replace(m[0], "", 1)
+            page.write_text(text, encoding="utf-8")
+            done += 1
         if MARK in text and f'data-kind="here" href="{key}.html"' in text and page.stem != key:
             name = html.unescape(re.sub(r"<[^>]+>", "", re.search(r"<h1>(.*?)</h1>", text, re.S)[1])).strip()
             page.write_text(holding_page(name, public_diocese_slug(folder.name), "", links=parish_links.links(folder.name, page.stem)), encoding="utf-8")
@@ -655,9 +689,11 @@ def main(site_dir: str, status_path: str = str(ROOT / "parishes" / "parish_statu
             total += process_diocese(site, d.name, names)
     missing = add_missing_parishes(site)
     originals = add_original_links(site, week)
+    viewers = same_links_in_viewers(site)
     beacons = add_click_beacon(site) if (site / "parishes").exists() else 0
     print(f"Holding pages: {total}; parishes on no list yet: {missing}; click counters: {beacons}; pages with the parish's own copy: "
-          f"{originals[0]}, older ones now plain: {originals[1]}, led to the neighbour's newsletter: {originals[2]}")
+          f"{originals[0]}, older ones now plain: {originals[1]}, led to the neighbour's newsletter: {originals[2]}; "
+          f"full newsletters with the same parish links: {viewers}")
     return 0
 
 

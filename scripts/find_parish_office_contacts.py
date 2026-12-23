@@ -59,6 +59,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
 import contact_directory as cd  # noqa: E402
+from harvester.discovery_identity import not_a_parish_site  # noqa: E402
 
 OUTPUT = ROOT / "parishes" / "parish_office_contacts.json"
 USER_AGENT = "Mozilla/5.0 (compatible; ParishPress-ContactFinder/1.0; +https://www.parishpress.ie/)"
@@ -304,7 +305,7 @@ def plan(rows_by_dio: dict[str, dict]) -> list[dict]:
             cards, sites = [], []
             if card.startswith("http") and card_uses[card] == 1 and not re.search(r"[?&][a-z]+ID$", card):
                 cards.append(card)
-            if website.startswith("http") and not cd.SKIP_HOSTS.search(host(website)) and \
+            if website.startswith("http") and not not_a_parish_site(website) and not cd.SKIP_HOSTS.search(host(website)) and \
                     not re.search(r"drive\.google|docs\.google|mcn\.live|churchservices|facebook\.com", website):
                 shared_host = web_hosts[host(website)] >= 3 or "diocese" in host(website)
                 if shared_host:

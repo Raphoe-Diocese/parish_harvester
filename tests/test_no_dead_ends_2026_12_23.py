@@ -117,6 +117,54 @@ def test_nobody_is_sent_to_a_neighbour_that_has_no_newsletter_either(tmp_path, m
     assert hp._shared("clonfert", ["kilnadeema"], pages, ask) is None
 
 
+def test_a_newsletter_taken_down_is_not_named_for_its_mass_times_either(tmp_path):
+    page_ = tmp_path / "portroe.html"
+    page_.write_text(hp.holding_page("Portroe", "killaloe", "", links=[], times=("Nenagh", "nenagh.html")))
+    assert hp.lead_nowhere(tmp_path, "nenagh") == 1
+    assert "nenagh.html" not in page_.read_text() and "No newsletter here this week." in page_.read_text()
+
+
+def test_the_full_newsletter_of_a_diocese_leads_where_the_diocese_page_leads(tmp_path):
+    index, viewer = tmp_path / "dioceses/cork-and-ross/index.html", tmp_path / "bulletins/cork_and_ross-2026-12-20.html"
+    index.parent.mkdir(parents=True)
+    viewer.parent.mkdir()
+    index.write_text('<a class="parish-link" href="../../parishes/cork_and_ross/sacredheart-cork.html">Sacred Heart</a>')
+    viewer.write_text('<a class="parish-link" href="https://www.mscmissions.ie/" target="_blank" rel="noopener noreferrer">Sacred Heart</a>'
+                      '<a class="parish-link" href="https://unknown.ie/">Nobody</a>')
+    assert hp.same_links_in_viewers(tmp_path) == 1
+    out = viewer.read_text()
+    assert '<a class="parish-link" href="../parishes/cork_and_ross/sacredheart-cork.html">Sacred Heart</a>' in out
+    assert "mscmissions" not in out and "https://unknown.ie/" in out and hp.same_links_in_viewers(tmp_path) == 0
+
+
+def test_no_hotel_and_no_school_stands_as_the_parish_office():
+    from scripts import contact_directory as cd
+
+    row = lambda value, context, source, kind="phone": {"kind": kind, "value": value, "context": context, "source": source}  # noqa: E731
+    kandle = "https://www.kandle.ie/parish/allen/"
+    assert cd.not_the_office(row("045 433230", "T: 045 433230 Email us Go to our website", kandle))
+    assert cd.not_the_office(row("scoilepn16@gmail.com", "T: 057-8731865 Email us", kandle, "email"))
+    assert cd.not_the_office(row("office@broadfordns.com", "Email Us", "https://www.killaloediocese.ie/parish/broadford/", "email"))
+    assert cd.not_the_office(row("+353 (0)42 9358200", "please contact the events team", "https://www.ballymascanlon.com/"))
+    assert not cd.not_the_office(row("+353 45 450501", "T: +353 45 450501", kandle))
+    assert not cd.not_the_office(row("allenparishoffice@gmail.com", "Email Us", kandle, "email"))
+    index = cd._parish_index("armagh")
+    links = index[cd._norm("Lordship (Lordship & Ballymascanlon)")]["links"]
+    assert [label for label, _ in links] == ["Facebook", "Diocese page"] and not any("ballymascanlon.com" in url for _, url in links)
+
+
+def test_addresses_in_the_text_of_a_newsletter_are_whole():
+    from scripts.site_polish import entities_once, whole_addresses
+
+    assert whole_addresses('or eventbrite.ie &lt;<a href="http://eventbrite.ie&amp;amp;gt" target="_blank">http://eventbrite.ie&amp;amp;gt</a>;.</p>') \
+        == 'or eventbrite.ie <a href="http://eventbrite.ie" target="_blank">http://eventbrite.ie</a>.</p>'
+    assert whole_addresses('<a href="https://www.dundrumparish.com](http://www.dundrumparish.com)" rel="x">a</a>') \
+        == '<a href="https://www.dundrumparish.com" rel="x">https://www.dundrumparish.com</a>'
+    good = '<a href="https://a.ie/x?b=1&amp;c=2" rel="x">a</a>;'
+    assert whole_addresses(good) == good
+    assert entities_once("Dolphin&amp;#8217;s Barn") == "Dolphin\u2019s Barn"
+
+
 def test_every_pair_found_by_reading_is_between_parishes_of_one_diocese():
     data = json.loads((ROOT / "parishes/neighbour_newsletters.json").read_text())
     for ref, row in data["parishes"].items():
