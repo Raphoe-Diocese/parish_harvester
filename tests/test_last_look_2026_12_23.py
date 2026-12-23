@@ -526,3 +526,13 @@ def test_a_newsletters_own_page_is_printed_as_it_stands(tmp_path, monkeypatch):
     take = lambda own: asyncio.run(fetcher._try_force_html_to_pdf(entry, "https://a.ie/n", tmp_path / "a.pdf", None, T, {}, its_own_page=own))  # noqa: E731
     assert take(True) and asked == {"nothing clicked": True}
     assert take(False) is None and asked == {"nothing clicked": False}          # six pages of a list are still too many
+
+
+def test_where_the_parishs_page_at_the_diocese_leads_to(tmp_path, web):
+    """Sacred Heart, Galway has a blog, and only its page on the diocese's website leads there."""
+    site, asked, get = web
+    there, blog = "https://clonfertgalway.ie/parish/sacred-heart/", "https://sacredheart.blogspot.com/27-december.pdf"
+    site.update({there: f'<a href="{blog}">Newsletter Sunday 27th December</a><a href="/up/notice.pdf">Newsletter Sunday 27th December</a>', blog: 404, "https://clonfertgalway.ie/up/notice.pdf": this(tmp_path)})
+    assert last_look.find(T, {}, [there], tmp_path / "a.pdf", own=False, parish="Sacred Heart", get=get).file is None      # the diocese's own paper
+    site[blog] = this(tmp_path)
+    assert last_look.find(T, {}, [there], tmp_path / "b.pdf", own=False, parish="Sacred Heart", get=get).url == blog

@@ -157,6 +157,7 @@ class Look:
     why: str = ""
     page: str = ""                 # a newsletter that is a web page: to be printed by the browser
     said: str = ""                 # what the website calls that page
+    ours: bool = False             # and that page is this parish's
     met_ours: Path | None = None   # the paper we have already, still offered as the newest
     asked: list[str] = field(default_factory=list)
     turned_down: list[str] = field(default_factory=list)  # papers that did not show that they are this Sunday's
@@ -561,7 +562,7 @@ def find(target: date, trail: dict[str, str], starts: list[str], dest: Path, *, 
                 look.met_ours = dest.rename(dest.with_suffix(".ours.pdf"))
             return False
         name = shape(url)
-        its_own = mine(final) or ours and _host(final) not in elsewhere and not is_directory_url(final) or name in shapes and name not in others and says_whose(name)
+        its_own = trusted(final, ours) or name in shapes and name not in others and says_whose(name)
         look.why = proof(dest, url, target, last, last_url, its_own, said, named, parish)
         if look.why:
             look.url, look.file = url, dest
@@ -572,6 +573,10 @@ def find(target: date, trail: dict[str, str], starts: list[str], dest: Path, *, 
 
     def mine(address: str) -> bool:
         return own and not others and _host(address) in homes
+
+    def trusted(address: str, ours: bool) -> bool:
+        """On its own website, or where its own page leads to: Google Drive, a blog; not another parish's website or a diocese's."""
+        return mine(address) or ours and _host(address) not in elsewhere and not is_directory_url(address)
 
     def take(url: str, said: str = "", ours: bool = False) -> bool:
         series = page_series(url, offers) if _FILE.search(url) else [url]
@@ -626,7 +631,9 @@ def find(target: date, trail: dict[str, str], starts: list[str], dest: Path, *, 
             continue
         links = links_on(body.decode("utf-8", "ignore"), final)
         ours_there = ours_there or any(unquote(url) == unquote(last_url) for url, _ in links)
+        its_page_there = of_many(final) and page in starts  # the parish's own page on the diocese's website: what leads away from it is the parish's
         for offer in offers_on(links, target, shapes, bool(_NEWS.search(final)), ours=mine(final), parish=parish):
+            offer.ours = offer.ours or its_page_there and _host(offer.url) != _host(final)
             if offer.url not in tried and offer.score > (offers[offer.url].score if offer.url in offers else 0):
                 offers[offer.url] = offer
         if not of_many(final):
@@ -665,6 +672,7 @@ def find(target: date, trail: dict[str, str], starts: list[str], dest: Path, *, 
             if inner.kind != "page" and inner.url not in tried and take(inner.url, f"{inner.said} {offer.said}", mine(got[2])):
                 return look
         look.page, look.said = offer.url, "" if offer.guessed else f"{offer.said} {unquote(offer.url).rstrip('/').rsplit('/', 1)[-1]}"  # or be it: for the browser to print
+        look.ours = trusted(offer.url, offer.ours)
         whole = _reads_like_one(got[1].decode("utf-8", "ignore"), target)
     if ours_there and not look.page and not any(offer.score >= 45 for offer in offers.values()):
         take(last_url)  # nothing for this Sunday on its pages, and our paper still is: keep_this_week.py weighs that in the Christmas break
@@ -732,7 +740,7 @@ def last_look(results: list, entries: list, target: date, raw_dir: Path, *, prin
 
     published_root, rows = published_root or kw.PUBLISHED_PARISH_PDFS, kw._status_rows(status_path or kw.PARISH_STATUS_JSON)
     by_key, known, jobs = {entry.key: entry for entry in entries}, trails(), []
-    shared = neighbours(known)
+    shared = neighbours({key: trail for key, trail in known.items() if key in rows or not rows})  # not the old names of the same parish
     everywhere = {_host(trail[max(trail)]) for trail in known.values() if trail} - _MANY
     for place, result in enumerate(results):
         entry, row = by_key.get(result.key), rows.get(result.key) or {}
@@ -751,7 +759,9 @@ def last_look(results: list, entries: list, target: date, raw_dir: Path, *, prin
         starts = own + [u for u in here if of_many(u) and _PARISH_PAGE.search(u)]
         root = next((f"{urlparse(u).scheme}://{urlparse(u).netloc}/" for u in own), "")
         others = {name for u in starts for key, name in shared.get(_host(u), {}).items() if key != result.key}
-        others |= {"?"} if recipe.get("parish_scoped_only") is True else set()  # its publisher has other parishes too
+        if recipe.get("parish_scoped_only") is True and any(_host(u) in path.read_text(encoding="utf-8", errors="ignore") for u in own
+                                                            for path in Path(PARISHES_DIR).glob("recipes/*/*.json") if path.stem != result.key):
+            others |= {"?"}  # its publisher has other parishes too
         elsewhere = everywhere - {_host(u) for u in own}
         jobs.append((place, entry, row, trail, list(dict.fromkeys([*starts, *([root] if root else [])])), bool(own), others, elsewhere))
     jobs.sort(key=lambda job: not job[3])  # time can run out: first those that had newsletters before
@@ -780,12 +790,12 @@ def last_look(results: list, entries: list, target: date, raw_dir: Path, *, prin
         page.unlink(missing_ok=True)
         page.parent.mkdir(parents=True, exist_ok=True)
     printed = print_pages([(job[1], look.page, pages[job[1].key]) for job, look in looks if job[1].key in pages]) if pages and print_pages else set()
-    for (place, entry, row, trail, _, own, others, _), look in looks:
+    for (place, entry, row, trail, *_), look in looks:
         page, ours = pages.get(entry.key), kw._published_pdf(entry.key, published_root)
         if page is not None:
             with _ONE_READER:
                 if entry.key in printed and page.is_file() and len(kw._words(page)) >= 60 and not kw._is_that_paper(row, ours, page):
-                    look.why = proof(page, look.page, target, ours, max(trail.items())[1] if trail else "", own and not others, look.said, named=False, parish=entry.display_name)
+                    look.why = proof(page, look.page, target, ours, max(trail.items())[1] if trail else "", look.ours, look.said, named=False, parish=entry.display_name)
             if look.why:
                 look.file, look.url = page, look.page
             else:
