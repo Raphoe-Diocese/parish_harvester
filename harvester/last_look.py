@@ -730,12 +730,14 @@ def trails(path: Path = WHERE_FOUND) -> dict[str, dict[str, str]]:
 
 def remember(status: dict, path: Path = WHERE_FOUND, weeks: int = 10) -> int:
     """Add this Sunday's addresses. A paper kept from an earlier Sunday, or put up by the parish on our own page, teaches nothing."""
+    from harvester.keep_this_week import of_an_earlier_sunday
+
     week, known = str(status.get("target_date") or ""), trails(path)
     added = 0
     for key, row in (status.get("parishes") or {}).items():
-        url, own = str(row.get("url") or ""), row.get("diagnosis") if isinstance(row.get("diagnosis"), dict) else {}
-        if row.get("outcome") != "ok" or row.get("last_pdf_week") != week or not url.startswith("http") or own.get("source") in ("parish_upload", "also_for_this_sunday") \
-                or human_check.is_its_address(url):
+        url = str(row.get("url") or "")
+        if row.get("outcome") != "ok" or row.get("last_pdf_week") != week or not url.startswith("http") or _host(url) == "parishpress.ie" \
+                or of_an_earlier_sunday(row, week) or human_check.is_its_address(url):
             continue
         trail = known.setdefault(key, {})
         added += trail.get(week) != url

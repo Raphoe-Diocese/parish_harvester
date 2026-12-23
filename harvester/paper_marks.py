@@ -150,18 +150,17 @@ def learn(papers: dict[str, str], week: str, path: Path | None = None, *, old: f
     return learnt
 
 
-def learn_from_the_site(status: dict, path: Path | None = None, published_root: Path | None = None, checked: bool = False) -> int:
+def learn_from_the_site(status: dict, path: Path | None = None, published_root: Path | None = None, **how) -> int:
     """After a harvest: the newsletters of its Sunday that are on the site. A paper kept from an earlier Sunday teaches nothing new."""
     from harvester import keep_this_week as kw
     from harvester.bulletin_freshness import read_pdf_page_texts
 
     week, before, papers, old = str(status.get("target_date") or ""), known(path), {}, set()
     for key, row in (status.get("parishes") or {}).items():
-        own = row.get("diagnosis") if isinstance(row.get("diagnosis"), dict) else {}
         pdf = kw._published_pdf(key, published_root or kw.PUBLISHED_PARISH_PDFS)
         if row.get("outcome") != "ok" or row.get("last_pdf_week") != week or pdf is None:
             continue
-        if own.get("source") == "also_for_this_sunday":
+        if kw.of_an_earlier_sunday(row, week):
             old.add(key)
         try:
             text = "\n".join(read_pdf_page_texts(pdf))
@@ -170,4 +169,4 @@ def learn_from_the_site(status: dict, path: Path | None = None, published_root: 
             papers[key] = text
         except Exception as exc:  # noqa: BLE001 - a paper that cannot be read teaches nothing
             print(f"  paper marks: {key}: {type(exc).__name__}: {exc}")
-    return learn(papers, week, path, old=frozenset(old), checked=checked)
+    return learn(papers, week, path, old=frozenset(old), **how)

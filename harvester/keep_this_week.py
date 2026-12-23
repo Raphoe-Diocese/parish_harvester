@@ -108,6 +108,12 @@ def papers_for_this_sunday_too(week: str, status_path: Path = PARISH_STATUS_JSON
     return {key: str(note["printed"]) for key, note in _notes_for_this_sunday_too(week, status_path).items()}
 
 
+def of_an_earlier_sunday(row: dict, week: str) -> bool:
+    """Is the paper that a parish has for *week* (a row of parish_status.json) one that we had by the Wednesday before: kept for a second Sunday?"""
+    seen = str(row.get("last_pdf_first_seen") or "")[:10]
+    return bool(seen) and seen <= (date.fromisoformat(week) - timedelta(days=4)).isoformat()
+
+
 def is_read_paper(key: str, digest: str, week: str, status_path: Path = PARISH_STATUS_JSON) -> bool:
     """True when the file with this fingerprint is the one a person read for *week*, or one that gives that Sunday's Masses
     too: no later check drops it for its date."""

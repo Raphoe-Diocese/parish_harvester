@@ -66,6 +66,19 @@ def test_it_knows_a_parish_better_every_sunday(known):
     assert paper_marks.learn({"falcarragh": FACTSHEET}, "2027-01-03", known) == 0                                                                     # too few to tell what is common
 
 
+def test_what_is_learnt_after_a_harvest(known, tmp_path):
+    """Played through for 27/12/2026: papers kept from 20/12 passed for new ones, because the record does not say that they were kept."""
+    (tmp_path / "raphoe").mkdir()
+    row = {"outcome": "ok", "last_pdf_week": "2026-12-27", "last_pdf_first_seen": "2026-12-27"}
+    for key, text in (("falcarragh", paper(*FALCARRAGH, "Late Philomena Xavier")), ("bunbeg", paper(*BUNBEG, "Late Philomena Xavier")), ("gortahork", paper(*GORTAHORK, "Late Philomena Xavier"))):
+        _pdf(tmp_path / f"raphoe/{key}.pdf", f"{text} {EVERYWHERE * 6}")
+    status = {"target_date": "2026-12-27", "parishes": {"falcarragh": row, "bunbeg": {**row, "last_pdf_first_seen": "2026-12-20"}, "gortahork": {**row, "last_pdf_week": "2026-12-20"}}}
+    start = paper_marks.known(known)
+    assert paper_marks.learn_from_the_site(status, known, tmp_path, fewest=1) == 1
+    after = paper_marks.known(known)
+    assert after["falcarragh"] != start["falcarragh"] and after["bunbeg"] == start["bunbeg"] and after["gortahork"] == start["gortahork"]
+
+
 def test_a_wrong_newsletter_that_slipped_through_teaches_nothing(known):
     """The referee's: learnt twice on one Sunday (the harvest and the late pickup), it became the parish's own, for good."""
     learn = lambda week, text: paper_marks.learn({"falcarragh": text, **OTHERS}, week, known, fewest=1)  # noqa: E731

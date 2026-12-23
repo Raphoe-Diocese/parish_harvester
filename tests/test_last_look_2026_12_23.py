@@ -168,7 +168,7 @@ def test_where_it_stood_is_remembered_for_ten_sundays(tmp_path):
     row = lambda url, **more: {"outcome": "ok", "last_pdf_week": "2026-12-27", "url": url, **more}  # noqa: E731
     path.write_text(json.dumps({"parishes": {"a": {f"2026-10-{d:02d}": "x" for d in range(1, 11)}}}))
     status = {"target_date": "2026-12-27", "parishes": {"a": row("https://a.ie/1.pdf"), "b": row("https://b.ie/1.pdf", outcome="failed"), "c": row("https://c.ie/1.pdf", last_pdf_week="2026-12-20"),
-                                                        "d": row("https://d.ie/1.pdf", diagnosis={"source": "also_for_this_sunday"})}}
+                                                        "d": row("https://d.ie/1.pdf", last_pdf_first_seen="2026-12-20"), "e": row("https://www.parishpress.ie/parishes/raphoe/e.pdf")}}   # kept from 20/12; put up with us
     assert last_look.remember(status, path) == 1
     known = last_look.trails(path)
     assert set(known) == {"a"} and len(known["a"]) == 10 and known["a"]["2026-12-27"] == "https://a.ie/1.pdf" and "2026-10-01" not in known["a"]
