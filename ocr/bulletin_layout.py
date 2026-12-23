@@ -746,11 +746,22 @@ def seen_for(header: str, harvest_iso: str) -> bool:
     return bool(day) and f'data-seen-for="{day}"' in (header or "")
 
 
-def mark_seen(header: str, harvest_iso: str) -> str:
-    """The masthead of a paper a person read: this Sunday's date, and the mark that says so."""
+def mark_seen(header: str, harvest_iso: str, printed: str = "") -> str:
+    """The masthead of a paper a person read: this Sunday's date, and the mark that says so.
+
+    *printed*: the date on the front of an earlier paper that is for this Sunday too; that date is shown, not this Sunday's.
+    """
     day = harvest_iso.strip()[:10]
-    clean = _set_masthead_date(re.sub(r' data-seen-for="[^"]*"', "", header), day)
-    return re.sub(r"(<header\b[^>]*)>", rf'\1 data-seen-for="{day}">', clean, count=1)
+    shown = (printed or day).strip()[:10]
+    clean = _set_masthead_date(re.sub(r' data-(?:seen-for|also-printed)="[^"]*"', "", header), shown)
+    also = f' data-also-printed="{shown}"' if shown != day else ""
+    return re.sub(r"(<header\b[^>]*)>", rf'\1 data-seen-for="{day}"{also}>', clean, count=1)
+
+
+def also_printed(header: str, harvest_iso: str) -> str:
+    """The date on the front of an earlier paper that is for this Sunday too; '' for any other paper."""
+    found = re.search(r'data-also-printed="(\d{4}-\d\d-\d\d)"', header or "")
+    return found[1] if found and seen_for(header, harvest_iso) else ""
 
 
 def withhold_stale_issue_bodies(fragment: str, harvest_iso: str) -> str:
@@ -1073,11 +1084,12 @@ def structure_ocr_html(
     parish_urls: dict[str, str] | None = None,
     single_parish_name: str | None = None,
     parish_page_spans: dict[str, tuple[int, int]] | None = None,
-    seen_names: Iterable[str] = (),
+    seen_names: Iterable[str] | dict[str, str] = (),
 ) -> str:
     """Idempotent reader layout: parish mastheads + real section headings.
 
     ``seen_names``: parishes whose paper a person read for this Sunday, so a slip in its printed date does not hide it.
+    With a date beside the name, an earlier paper that is for this Sunday too: that date is shown.
 
     Page order is preserved. No accordion / ``<details>``. Existing
     ``ocr-parish-masthead`` blocks are kept. Topic headings already marked
@@ -1314,9 +1326,9 @@ def structure_ocr_html(
     harvest = (bulletin_date or "").strip()[:10]
     if not harvest:
         return linked
-    if names := {name.strip() for name in seen_names}:
+    if names := {name.strip(): seen_names[name] if isinstance(seen_names, dict) else "" for name in seen_names}:
         linked = _MASTHEAD_RE.sub(
-            lambda m: mark_seen(m[0], harvest) if html.unescape(m[1]).strip() in names else m[0], linked)
+            lambda m: mark_seen(m[0], harvest, names[name]) if (name := html.unescape(m[1]).strip()) in names else m[0], linked)
     return withhold_stale_issue_bodies(linked, harvest)
 
 

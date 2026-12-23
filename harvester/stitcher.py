@@ -335,6 +335,9 @@ def stitch_mega_pdf(
         _issue_schedule_covers_target_sunday,
         pdf_date_before_harvest_week,
     )
+    from .keep_this_week import result_is_read_paper
+
+    listed = {r.key for r in results if result_is_read_paper(r, target.isoformat())}  # for this Sunday, by exact file
 
     for parish_key, (pdf_path, parish_url, display_name) in sorted_entries:
         info = contacts.get(parish_key, {})
@@ -357,7 +360,8 @@ def stitch_mega_pdf(
                 # it out and the diocese page called it missing. Same rule
                 # in both places.
                 if too_old is not None and (
-                    _issue_schedule_covers_target_sunday(pdf_path, target, too_old)
+                    parish_key in listed
+                    or _issue_schedule_covers_target_sunday(pdf_path, target, too_old)
                     or _link_dates_this_week_over_old_notice(parish_url, too_old, target)
                 ):
                     too_old = None

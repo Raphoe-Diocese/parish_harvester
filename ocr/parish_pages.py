@@ -399,8 +399,11 @@ def parish_page_date_bits(
     parish_iso: str,
     display_name: str,
     diocese_name: str,
+    also: bool = False,
 ) -> tuple[str, str, str]:
     """Return (title date, meta line, masthead ISO) for one parish page.
+
+    *also*: the paper of an earlier Sunday that is for this Sunday too (parishes/also_for_later_sundays.json).
 
     ``parish_iso`` is the date printed on that bulletin. A different day is
     the latest bulletin we have, not this Sunday. A blank date is left blank.
@@ -414,6 +417,13 @@ def parish_page_date_bits(
     harvest_uk = format_uk_date(harvest) if harvest else ""
     name = (display_name or "").strip() or "this parish"
     diocese = (diocese_name or "").strip() or "this diocese"
+    if also and parish and harvest and parish != harvest:
+        parish_uk = format_uk_date(parish)
+        meta = (
+            f"The bulletin of {parish_uk} for {name}. It is for this Sunday too, {harvest_uk}. "
+            f"Also in the {diocese} newsletters."
+        )
+        return parish_uk, meta, parish
     if parish and harvest and parish != harvest:
         parish_uk = format_uk_date(parish)
         meta = (
@@ -569,13 +579,14 @@ def write_parish_pages_for_diocese(
     )
 
     from harvester.hero_images import parish_hero
-    from harvester.keep_this_week import read_papers
+    from harvester.keep_this_week import papers_for_this_sunday_too, read_papers
     from harvester.parish_aliases import canonical_key
 
     config = DIOCESES[diocese_key]
     parishes = load_ok_parishes(diocese_key, parish_status_path)
     if read_by_a_person is None:
         read_by_a_person = set(read_papers(bulletin_date, parish_status_path or PARISH_STATUS_PATH))
+    also = papers_for_this_sunday_too(bulletin_date, parish_status_path or PARISH_STATUS_PATH)
     out_root = out_dir or (PARISHES_OUT_DIR / diocese_key)
     if not parishes:
         relabel_leftover_parish_pages(
@@ -708,7 +719,8 @@ def write_parish_pages_for_diocese(
                 structure_ocr_html,
             )
 
-            seen = parish.key in read_by_a_person
+            seen = parish.key in read_by_a_person or parish.key in also
+            shown = also.get(parish.key) or bulletin_date
             ocr_fragment = structure_ocr_html(
                 tighten_ocr_paragraphs(ocr_fragment),
                 bulletin_date="" if seen else bulletin_date,
@@ -716,10 +728,10 @@ def write_parish_pages_for_diocese(
             )
             if seen:
                 head, close, rest = ocr_fragment.partition("</header>")
-                ocr_fragment = mark_seen(head + close, bulletin_date) + rest
+                ocr_fragment = mark_seen(head + close, bulletin_date, shown) + rest
             # The date on the paper, not the file name or the harvest Sunday.
             # A withheld body no longer contains that date, so read the masthead mark.
-            printed_iso = bulletin_date if seen else leading_parish_issue_iso(ocr_fragment)
+            printed_iso = shown if seen else leading_parish_issue_iso(ocr_fragment)
             if not printed_iso:
                 printed_iso = read_parish_issue_date(
                     _fragment_to_plain_text(ocr_fragment),
@@ -730,6 +742,7 @@ def write_parish_pages_for_diocese(
                 printed_iso,
                 parish.display_name,
                 config.display_name,
+                also=parish.key in also,
             )
             # structure_ocr_html marks an English issue date before this week.
             # An Irish date line, or no date, is not marked and the body stays.
@@ -945,6 +958,7 @@ def refresh_parish_page_html(
     from ocr.bulletin_layout import (
         NO_BULLETIN_THIS_SUNDAY,
         _html_to_issue_text,
+        also_printed,
         body_should_be_hidden,
         read_parish_issue_date,
         restamp_masthead_dates,
@@ -955,7 +969,8 @@ def refresh_parish_page_html(
     structured = restamp_masthead_dates(match.group(2), not_after=harvest_iso)
     plain = _html_to_issue_text(structured)
     seen = seen_for(structured, harvest_iso)
-    printed = harvest_iso if seen else read_parish_issue_date(plain, not_after=harvest_iso)
+    also = also_printed(structured, harvest_iso)
+    printed = (also or harvest_iso) if seen else read_parish_issue_date(plain, not_after=harvest_iso)
     already_hidden = (
         'data-no-bulletin="1"' in structured and NO_BULLETIN_THIS_SUNDAY in plain
     )
@@ -968,6 +983,7 @@ def refresh_parish_page_html(
             printed,
             display_name,
             diocese_name,
+            also=bool(also),
         )
     structured = withhold_stale_issue_bodies(structured, harvest_iso)
     updated = page_html[: match.start(2)] + structured + page_html[match.end(2) :]

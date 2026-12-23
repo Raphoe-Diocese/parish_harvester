@@ -2753,14 +2753,20 @@ def build_mega_stitch_results(
                 url=str(item.get("url") or ""),
                 file_path=pdf_path,
                 file_type=str(item.get("file_type") or "pdf"),
+                # Which accepted file this is: a kept copy has other bytes than the download it came from.
+                diagnosis={"kept_evidence": {"last_pdf_sha256": item["last_pdf_sha256"]}} if item.get("last_pdf_sha256") else {},
             )
         )
     apply_freshness_safety_net(results, target)
+    from .keep_this_week import result_is_read_paper
+
     # Last gate (08/12/2026): an OLD newsletter never goes into the collated PDF, whatever
     # the earlier "its schedule covers the target Sunday" guesses said.
     for result in results:
         if result.status != "ok" or result.is_stale or not result.file_path or not Path(result.file_path).exists():
             continue
+        if result_is_read_paper(result, target.isoformat()):
+            continue  # listed by exact file for this Sunday: read by a person, or a paper for two or three Sundays
         item = by_key.get(result.key) or {}
         old = old_issue_for_mega(Path(result.file_path), target, _parse_iso_date(item.get("bulletin_date")))
         if old is not None:

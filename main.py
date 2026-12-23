@@ -340,6 +340,12 @@ def main() -> int:
             kept = keep_this_weeks_good(results, target, RAW_DIR)
             if kept:
                 print(f"  📌 Kept this week's newsletter for {len(kept)} parish(es) whose re-run failed or proved nothing: {', '.join(kept)}")
+        # In the Christmas break most parishes have one paper for two or three Sundays. Listed by exact file.
+        from harvester.keep_this_week import keep_papers_for_this_sunday_too
+
+        again = keep_papers_for_this_sunday_too(results, target, RAW_DIR)
+        if again:
+            print(f"  📌 Nothing newer from {len(again)} parish(es) whose last newsletter gives this Sunday's Masses too: {', '.join(again)}")
 
         ok_count = sum(1 for r in results if r.status == "ok")
         html_count = sum(1 for r in results if r.status == "html_link")
