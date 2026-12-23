@@ -97,3 +97,10 @@ def test_the_parishes_that_lost_their_times_have_them_again():
             assert rows[key]["keep_until_newer"] is True, key
             assert {s["day"] for s in rows[key]["services"]} >= {"Christmas Eve", "Christmas Day"}, key
             assert check.retained_evidence_errors(rows[key], ROOT / "docs", folder, key, key) == []
+
+
+def test_a_mass_taken_from_an_older_newsletter_keeps_that_newsletters_date():
+    """Dromtariffe: the newsletter of 20/12 gives Christmas Eve, the one of 13/12 Christmas Day; each stays labelled with its own."""
+    row = {"newsletter_date": "2026-12-20", "status": "complete", "services": [{"date": "2026-12-24"}, {"date": "2026-12-25", "from_issue": "2026-12-13"}], "confessions": []}
+    kept = enrich_site.kept_times_entry(row, date(2026, 12, 28), 2026, automatic=True)
+    assert [s["from_issue"] for s in kept["services"]] == ["2026-12-20", "2026-12-13"]

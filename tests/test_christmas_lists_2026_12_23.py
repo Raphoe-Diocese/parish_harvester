@@ -165,6 +165,19 @@ def test_a_spoilt_list_never_stops_the_site(tmp_path, text):
     assert enrich_site.add_lists(tmp_path, NAMES, d, 2026, file) == 0 and d["by_diocese"]["Limerick"] == []
 
 
+def test_the_printable_page_carries_the_list_and_never_a_neighbours_mass_under_the_wrong_name(tmp_path, monkeypatch):
+    """Newspapers and radio copy from this page: it had only the newsletters' own parishes on it."""
+    adare = {**entry("adare", "Adare", ["Adare: Mass, 6pm", "Croagh: Mass, 7pm"], folder="limerick"), "guests": ["Croagh"]}
+    croagh = {**entry("croagh", "Croagh", ["Croagh: Mass, 7pm"], folder="limerick"), "printed_in": ("Adare", "/parishes/limerick/adare.html")}
+    _, entries, _ = built(tmp_path, {"croom": {"from": "cam", "services": [mass(24, "6pm", "18:00", "Croom")]}}, adare, croagh)
+    enrich_site._write_christmas_broadcast(tmp_path, "Limerick", "limerick", 2026, [enrich_site._own_masses_only(e) for e in entries])
+    out = (tmp_path / "christmas/limerick/broadcast/index.html").read_text(encoding="utf-8")
+    blocks = {b.split("</h2>")[0]: plain(b) for b in out.split('<div class="bp"><h2>')[1:]}
+    assert "Croagh: Mass" not in blocks["Adare"] and "Croagh: Mass, 7pm" in blocks["Croagh"]
+    assert "From the Adare newsletter dated" in blocks["Croagh"] and "From the Croom webcam timetable, 23/12/2026" in blocks["Croom"]
+    assert "https://webcam.example.ie/croom" in out and "https://www.parishpress.iehttps" not in out
+
+
 # ── The checker every list must pass before the site is built ──────────────────────────────
 GOOD = {"services": [mass(24, "6.30pm", "18:30", "Croom"), mass(25, "12 noon", "12:00", "Croom")], "printed": "Croom: Christmas Eve 6.30pm; Christmas Day 12 noon"}
 CAM = {"from": "cam", "services": [mass(24, "6pm", "18:00", camera="17:55")], "printed": "5.55pm Christmas Eve Mass"}

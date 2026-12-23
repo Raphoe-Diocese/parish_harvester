@@ -1699,6 +1699,17 @@ def _christmas_plain(heading: str, entries: list[dict]) -> str:
     return "\n".join(out).strip() + "\n"
 
 
+def _own_masses_only(entry: dict) -> dict:
+    """For the printable page: a neighbour's Masses that this newsletter prints stand there under the neighbour's own name."""
+    guests = tuple(f"{church}: " for church in entry.get("guests") or ())
+    if not guests:
+        return entry
+    mine = {day: [i for i, line in enumerate(lines) if not line.startswith(guests)] for day, lines in entry["times"].items()}
+    return {**entry, "times": {day: [entry["times"][day][i] for i in at] for day, at in mine.items()},
+            "time_urls": {day: [entry["time_urls"][day][i] for i in at] for day, at in mine.items()},
+            "extra": [x for x in entry.get("extra") or [] if not x[1].startswith(guests) and not x[1].split(": ", 1)[-1].startswith(guests)]}
+
+
 def _write_christmas_broadcast(site: Path, diocese: str, slug: str, year: int, entries: list[dict]) -> None:
     rows = [e for e in entries if any(e["times"].values()) or e.get("extra")]
     heading = f"Christmas Mass times — {diocese} — for broadcast and print"
@@ -2031,7 +2042,7 @@ def kept_times_entry(cur: dict, today: date, year: int, *, automatic: bool = Fal
         return None
     out = dict(cur)
     for lst in ("services", "confessions"):
-        out[lst] = [{**it, "from_issue": issue.isoformat()} for it in cur.get(lst) or []]
+        out[lst] = [{**it, "from_issue": it.get("from_issue") or issue.isoformat()} for it in cur.get(lst) or []]
     if automatic:
         out["confessions"] = [it for it in out["confessions"]
                               if (it.get("end_date") or it.get("date") or "") >= today.isoformat()]
@@ -2860,7 +2871,7 @@ def build_christmas(site: Path, status: dict, today: date) -> int:
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(_mass_page(title, desc, f"{BASE}/christmas/{slug_for[d]}/", body), encoding="utf-8")
         if with_times:
-            _write_christmas_broadcast(site, d, slug_for[d], year, entries)
+            _write_christmas_broadcast(site, d, slug_for[d], year, [_own_masses_only(e) for e in entries])
     title = f"Christmas Mass times {year} – Irish parishes | Parish Press"
     desc = f"Find Christmas Eve and Christmas Day Mass times {year} for {timed} parishes across Ireland, from parish newsletters, parish websites and diocese lists."
     body = mass_times_page.ireland_page(
