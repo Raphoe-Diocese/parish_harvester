@@ -74,7 +74,16 @@
   var STAR = '<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' +
     '<path fill="#c9a227" d="M12 1.5l2.6 7.1h7.4l-6 4.5 2.3 7.2L12 15.9l-6.3 4.4L8 13.1 2 8.6h7.4z"/></svg>';
 
+  /* A box marked data-until="2026-12-26" is gone the day after, without a site rebuild. */
+  function endOld(doc, now) {
+    var two = function (n) { return (n < 10 ? "0" : "") + n; };
+    var today = now.getFullYear() + "-" + two(now.getMonth() + 1) + "-" + two(now.getDate());
+    var boxes = doc.querySelectorAll ? doc.querySelectorAll("[data-until]") : [];
+    for (var i = 0; i < boxes.length; i++) if (today > boxes[i].getAttribute("data-until")) boxes[i].hidden = true;
+  }
+
   function apply(doc, now) {
+    endOld(doc, now || new Date());
     var s = seasonFor(now || new Date());
     if (!s || doc.getElementById("pp-season")) return s;
     var advent = s.season === "advent";
@@ -104,7 +113,7 @@
     return s;
   }
 
-  root.ppSeason = { seasonFor: seasonFor, adventSunday1: adventSunday1, baptismOfTheLord: baptismOfTheLord };
+  root.ppSeason = { seasonFor: seasonFor, adventSunday1: adventSunday1, baptismOfTheLord: baptismOfTheLord, endOld: endOld };
   if (typeof document !== "undefined") {
     if (document.readyState === "loading") {
       document.addEventListener("DOMContentLoaded", function () { apply(document); });

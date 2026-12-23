@@ -154,7 +154,9 @@ def add_box(page: str, key: str, name: str, parish: tuple[str, str] | None = Non
         return page
     if parish:
         pn = html.escape(parish[1], quote=False)
-        heading = f"Get {pn}'s newsletter by email every Sunday"
+        # The email goes out only once the parish's page has this week's newsletter, so a page without one promises no Sunday.
+        waiting = 'class="holding"' in page
+        heading = f"Get {pn}'s newsletter by email " + ("when it is here" if waiting else "every Sunday")
         intro = PARISH_INTRO.format(parish=pn)
         parish_attr = f' data-parish-name="{html.escape(parish[1], quote=True)}"'
         parish_js = f", parish: {_js(parish[0])}, parish_name: {_js(parish[1])}"
@@ -164,7 +166,9 @@ def add_box(page: str, key: str, name: str, parish: tuple[str, str] | None = Non
         parish_attr = ""
         parish_js = ""
     box = BOX.format(name=html.escape(name, quote=True), heading=heading, intro=intro, parish_attr=parish_attr, key_js=_js(key), parish_js=parish_js, chooser_js="", chooser="", fallback=FALLBACK, version=_version())
-    return page.replace("</header>", "</header>\n" + box, 1)
+    # A page without a newsletter first says where to look; the form comes after that.
+    after = "</main>" if 'class="holding"' in page and "</main>" in page else "</header>"
+    return page.replace(after, after + "\n" + box, 1)
 
 
 def _diocese_key(folder: str) -> str:

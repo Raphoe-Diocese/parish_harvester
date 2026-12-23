@@ -2879,12 +2879,39 @@ def build_christmas(site: Path, status: dict, today: date) -> int:
         [(d, slug_for[d], sorted(by_diocese[d], key=lambda e: e["name"].lower())) for d in order], today=today, year=year)
     (site / "christmas").mkdir(parents=True, exist_ok=True)
     (site / "christmas" / "index.html").write_text(_mass_page(title, desc, f"{BASE}/christmas/", body), encoding="utf-8")
+    on_pages = add_christmas_to_parish_pages(site, [(d, slug_for[d], by_diocese[d]) for d in order], today=today, year=year)
     counts = {d: len({(e.get("folder"), e["key"]) for e in by_diocese[d]}) for d in order}
     total = sum(counts.values())
     _add_home_banner(site, year, total)
     _add_diocese_banners(site, year, {slug_for[d]: (d, counts[d]) for d in order})
-    print(f"Christmas pages: {total} parishes in {len(order)} dioceses; Mass times: {timed} parishes, {beside} of them from a neighbour's newsletter, {listed} from a diocese's list, the parish's website or its webcam timetable.")
+    print(f"Christmas pages: {total} parishes in {len(order)} dioceses; Mass times: {timed} parishes, {beside} of them from a neighbour's newsletter, {listed} from a diocese's list, the parish's website or its webcam timetable; shown on {on_pages} parish pages too.")
     return total
+
+
+# Where the Christmas box goes: before the newsletter itself; on a page without one, before "Where to look instead".
+_FIRST_SECTION = re.compile(r'<h2 class="section-heading">|<div id="panel-(?:pdf|ocr)"|<main class="holding">')
+
+
+def add_christmas_to_parish_pages(site: Path, dioceses: list[tuple[str, str, list[dict]]], *, today: date, year: int) -> int:
+    """dioceses: (name, slug, entries). Every parish with Christmas Masses has them near the top of its own page as well (Frank, 23/12/2026)."""
+    if today > date(year, 12, 26):
+        return 0
+    done = 0
+    for name, slug, entries in dioceses:
+        for group in mass_times_page.parishes(entries):
+            box = mass_times_page.on_parish_page(group, today=today, year=year, name=name, slug=slug)
+            for e in (group[0], *group[0].get("with", [])) if box else ():
+                page = site / "parishes" / str(e.get("folder") or "") / f"{e['key']}.html"
+                if not page.is_file():
+                    continue
+                text = page.read_text(encoding="utf-8", errors="surrogateescape")
+                at = _FIRST_SECTION.search(text)
+                if not at or 'id="pp-christmas"' in text or "<head>" not in text:
+                    continue
+                text = (text[:at.start()] + box + "\n" + text[at.start():]).replace("<head>", "<head>\n" + mass_times_page.CSS_LINK, 1)
+                page.write_text(text, encoding="utf-8", errors="surrogateescape")
+                done += 1
+    return done
 
 
 def _add_home_banner(site: Path, year: int, total: int) -> None:

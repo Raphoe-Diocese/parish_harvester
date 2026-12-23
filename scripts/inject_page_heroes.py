@@ -105,6 +105,9 @@ def add_text_button(page: str) -> str:
     if start < 0:
         return page
     end = page.find("</header>", start)
+    own = page.find('<p class="pp-own"', start, end)  # the link to the parish's own copy stays under the buttons
+    if own >= 0:
+        return drop_duplicate_text_box(page[:own] + TEXT_BUTTON + "\n      " + page[own:])
     return drop_duplicate_text_box(page[:end] + "  " + TEXT_BUTTON + "\n    " + page[end:])
 
 

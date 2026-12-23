@@ -18,8 +18,17 @@ on:
       - extension/**
       - .github/workflows/deploy-pages.yml
       - .github/run-now/deploy-pages.txt
-      - scripts/contact_directory.py
       - parishes/parish_office_contacts.json
+      # What the pages are made from and made with: until 23/12/2026 a merge of only these did not go live until the next one.
+      - scripts/**
+      - harvester/parish_links.py
+      - harvester/reader_notice.py
+      - parishes/parish_links.json
+      - parishes/found_websites.json
+      - parishes/christmas_2026/**
+      - parishes/christmas_lists_2026.json
+      - parishes/christmas_neighbours_2026.json
+      - parishes/christmas_publisher_schedules.json
   workflow_dispatch:
   # Monday 07:00 Europe/Dublin: rebuild the "this week" What's on and broadcast pages
   # (events are built at deploy time). GitHub cron is UTC: 07:00 in winter (GMT),

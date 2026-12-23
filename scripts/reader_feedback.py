@@ -50,7 +50,7 @@ def _attach(site, status, folder_for, endpoint, week):
         context["endpoint"] = endpoint
         context["missing"] = any(marker in text for marker in (
             'class="holding"', 'class="stale-note"', 'class="pdf-unavailable"'
-        ))
+        )) and 'class="pp-go" data-kind="here"' not in text  # its newsletter is here, in the neighbour's
         data = html.escape(json.dumps(context), quote=True)
         tag = f'<script defer id="pp-feedback" src="/assets/reader-feedback.js" data-context="{data}"></script>'
         page.write_text(text.replace("</body>", tag + "</body>", 1), encoding="utf-8")

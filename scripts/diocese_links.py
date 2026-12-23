@@ -11,7 +11,8 @@ Diocese page (docs/dioceses/<slug>/index.html):
     "older issue, DD/MM/YYYY". The link and its class="parish-link" stay as they
     were (other scripts and the scoreboard read them).
   * BOTTOM: "No newsletter this week": the parishes that have none, so readers
-    do not open a parish page only to find nothing.
+    do not open a parish page only to find nothing. Beside each name a button goes
+    straight to where the parish itself puts its news (Frank, 22/12/2026).
 
 Parish page (docs/parishes/<dir>/<key>.html, holding pages too):
   * "Other newsletters in <Diocese> this week": a compact list of parishes in the
@@ -36,11 +37,13 @@ import json
 import posixpath
 import re
 import sys
+import unicodedata
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
+from harvester import parish_links  # noqa: E402
 from harvester.diocese_intro import public_diocese_slug  # noqa: E402
 
 NEAR = 10  # neighbours shown on a parish page when the diocese has many newsletters
@@ -64,7 +67,14 @@ CSS = (
     ".pp-dl-list a.pp-dl-n{flex:1 1 0;min-width:0}"
     ".pp-dl-list a.pp-dl-pdf{flex:none;min-width:56px;justify-content:center;padding:0 10px;font-size:.85rem;"
     "border:1px solid #166678;border-radius:6px}"
+    ".pp-dl-wk .pp-dl-list a.pp-dl-n{flex-wrap:wrap;align-content:center}"
+    ".pp-dl-n small{flex:0 0 100%;color:#5d6878;font-weight:400;font-size:.9rem}"
     ".pp-dl-none .pp-dl-list a{color:#4f5b69;font-weight:500}"
+    ".pp-dl-none .pp-dl-list a.pp-dl-out{flex:none;padding:0 12px;font-size:.95rem;font-weight:600;color:#12545d;"
+    "background:#eaf3f2;border-radius:8px}"
+    ".pp-dl-none .pp-dl-list li.pp-dl-two{display:grid;grid-template-columns:minmax(0,1fr) auto;align-content:center;padding:6px 0}"
+    ".pp-dl-two .pp-dl-n{grid-column:1;min-height:0!important}.pp-dl-two .pp-dl-note{grid-column:1}"
+    ".pp-dl-two .pp-dl-out{grid-column:2;grid-row:1/3;align-self:center}"
     ".pp-dl-note{color:#5d6878;font-size:.85rem}"
     ".pp-dl-more{margin:8px 0 0;display:flex;flex-wrap:wrap;gap:0 18px}"
     ".pp-dl-more a{display:inline-flex;align-items:center;min-height:44px;color:#166678;font-weight:600}"
@@ -135,12 +145,27 @@ def _norm(text: str) -> str:
 
 
 class Page:
-    """What a reader finds on one parish page: this week / older / none."""
+    """What a reader finds on one parish page: this week / older / none / shared (its news is in a neighbour's newsletter;
+    out is then the neighbour's name and page file)."""
 
-    __slots__ = ("kind", "date", "pdf")
+    __slots__ = ("kind", "date", "pdf", "out")
 
-    def __init__(self, kind: str, date: str = "", pdf: str = ""):
-        self.kind, self.date, self.pdf = kind, date, pdf
+    def __init__(self, kind: str, date: str = "", pdf: str = "", out: tuple[str, str] | None = None):
+        self.kind, self.date, self.pdf, self.out = kind, date, pdf, out
+
+
+_GO = re.compile(r'<a class="pp-go" data-kind="(\w+)" href="([^"]+)"')
+_SHARES = re.compile(r'<a class="pp-go" data-kind="here" href="([^"/]+\.html)"[^>]*>Read this week\'s (.*?) newsletter</a>')
+_OUT = {"newsletter": "Newsletter page", "webcam": "Webcam page", "site": "Website", "facebook": "Facebook", "diocese": "Diocese page"}
+
+
+HERE = ("week", "shared")  # this week's newsletter can be read here: its own, or the one it shares
+
+
+def _outside(text: str) -> tuple[str, str] | None:
+    """(kind, address) of the button on the parish's page that leads to the parish's own page."""
+    m = _GO.search(text)
+    return (m[1], html.unescape(m[2])) if m and m[1] in _OUT else None
 
 
 def classify(path: Path, week_iso: str, status_rows: dict) -> Page:
@@ -150,7 +175,10 @@ def classify(path: Path, week_iso: str, status_rows: dict) -> Page:
     except OSError:
         return Page("none")
     if 'name="pp-holding-page"' in text:
-        return Page("none")
+        m = _SHARES.search(text)
+        if m and path.with_name(html.unescape(m[1])).is_file():
+            return Page("shared", out=(html.unescape(m[2]), html.unescape(m[1])))
+        return Page("none", out=_outside(text))
     pdf = path.with_suffix(".pdf")
     has_pdf = pdf.is_file()
     stale = re.search(
@@ -186,7 +214,7 @@ def classify(path: Path, week_iso: str, status_rows: dict) -> Page:
             date = m.group(0)
     if date and week_iso and _iso(date) >= week_iso:
         date = ""  # never print this week's date next to "older issue"
-    return Page("older", date=date)
+    return Page("older", date=date, out=_outside(text))
 
 
 class Item:
@@ -272,8 +300,67 @@ def _unique(items: list[Item]) -> list[Item]:
     return out
 
 
-def _top_html(index: Path, items: list[Item], week: str) -> str:
-    wk = [i for i in _unique(items) if i.page.kind == "week"]
+def _words(text: str) -> str:
+    return " " + re.sub(r"[^a-z0-9]+", " ", _fold(text).replace("'", "").replace("\u2019", "").replace("&", " and ")).strip() + " "
+
+
+def _fold(text: str) -> str:
+    return "".join(c for c in unicodedata.normalize("NFKD", text) if not unicodedata.combining(c)).lower()
+
+
+def shared_parishes(site: Path, rows: dict) -> list[tuple[str, str, str, str]]:
+    """(folder, name, file of the neighbour's page, the neighbour's name) for every parish whose newsletter is its neighbour's."""
+    from scripts.enrich_site import _status_diocese_folder
+
+    out = []
+    for key, row in rows.items():
+        folder = _status_diocese_folder(row) if row.get("diocese") else ""
+        name = html.unescape(str(row.get("display_name") or key))
+        other = parish_links.newsletter_with(folder, key, name, site / "parishes") if folder else ""
+        if other and (site / "parishes" / folder / f"{other}.html").is_file():
+            short = [re.sub(r"\s*\(.*", "", html.unescape(str((rows.get(k) or {}).get("display_name") or k))) for k in (key, other)]
+            out.append((folder, short[0], f"{other}.html", short[1]))
+    return out
+
+
+def _says(entry: str, name: str) -> bool:
+    """A list entry already names this parish: "Tynagh & Killeen (Abbey & Duniry)" says "Duniry & Abbey", "Mallow & Mourneabbey" says "Mourne Abbey"."""
+    return set(_words(name).split()) - {"and"} <= set(_words(entry).split()) or _words(name).replace(" ", "") in _words(entry).replace(" ", "")
+
+
+def _not_named(index: Path, site: Path, items: list[Item], rows: dict, cache: dict, week_iso: str) -> list[Item]:
+    """What the diocese's own list leaves out: a newsletter of this week that no entry leads to (St Agnes in Belfast), and
+    the parishes that share a newsletter and are not named beside it (Portrush and Bushmills, in Portstewart's)."""
+    folders = {i.file.parent.name for i in items if i.file}
+    named = [i.name for i in items if i.page.kind in HERE]
+    linked = {i.file for i in items if i.file}
+    out = []
+    for folder in folders:
+        for page in sorted((site / "parishes" / folder).glob("*.pdf")):
+            page = page.with_suffix(".html").resolve()
+            if page in linked or not page.is_file():
+                continue
+            if page not in cache:
+                cache[page] = classify(page, week_iso, rows)
+            name = html.unescape(str((rows.get(page.stem) or {}).get("display_name") or ""))
+            if cache[page].kind == "week" and name and not any(_says(n, name) for n in named):
+                out.append(Item(_esc(name), page, cache[page]))
+                named.append(name)
+    for folder, name, file, other in shared_parishes(site, rows):
+        if folder not in folders or any(_says(n, name) for n in named):
+            continue
+        page = (site / "parishes" / folder / file).resolve()
+        if page not in cache:
+            cache[page] = classify(page, week_iso, rows)
+        if cache[page].kind == "week":
+            out.append(Item(_esc(name), page, Page("shared", out=(other, file))))
+    return out
+
+
+def _top_html(index: Path, items: list[Item], week: str, also: list[Item] = ()) -> str:
+    wk = [i for i in _unique(items) if i.page.kind in HERE]
+    if also:
+        wk = sorted([*wk, *also], key=lambda i: _fold(i.name))
     parts = [
         "<!--pp-dl:top-->",
         '<section class="pp-dl-wk" id="pp-this-week" aria-labelledby="pp-wk-h">',
@@ -289,6 +376,12 @@ def _top_html(index: Path, items: list[Item], week: str) -> str:
         lis = []
         for i in wk:
             page_href = _esc(_rel(index, i.file))
+            if i.page.kind == "shared":  # straight to the newsletter that has its news
+                other, file = i.page.out
+                own = f' data-own="{page_href}"' if i.file.name != file else ""
+                lis.append(f'<li><a class="pp-dl-n" href="{_esc(_rel(index, i.file.with_name(file)))}"{own}>'
+                           f'{i.name_html} <small>in the {_esc(other)} newsletter</small></a></li>')
+                continue
             pdf_href = _esc(_rel(index, i.file.with_name(i.page.pdf)))
             label = _esc(i.name)
             lis.append(
@@ -297,7 +390,7 @@ def _top_html(index: Path, items: list[Item], week: str) -> str:
                 f'aria-label="{label} newsletter (PDF)">PDF</a></li>'
             )
         parts.append(f'<ul class="pp-dl-list">{"".join(lis)}</ul>')
-    if any(i.page.kind != "week" for i in _unique(items)):
+    if any(i.page.kind not in HERE for i in _unique(items)):
         parts.append('<p class="pp-dl-more"><a href="#pp-no-newsletter">Parishes with no newsletter this week &darr;</a></p>')
     parts.append("</section>")
     parts.append("<!--/pp-dl:top-->")
@@ -307,21 +400,26 @@ def _top_html(index: Path, items: list[Item], week: str) -> str:
 def _note(i: Item) -> str:
     if i.page.kind == "older":
         return f"older issue, {i.page.date}" if i.page.date else "older issue"
-    return "newsletter on Facebook only" if i.facebook else ""
+    return "newsletter on Facebook only" if i.facebook and not i.page.out else ""  # the button beside it says so already
 
 
 def _bottom_html(index: Path, items: list[Item]) -> str:
-    rest = [i for i in _unique(items) if i.page.kind != "week"]
+    rest = [i for i in _unique(items) if i.page.kind not in HERE]
     if not rest:
         return ""
     lis = []
     for i in rest:
         note = _note(i)
         tail = f'<span class="pp-dl-note">{_esc(note)}</span>' if note else ""
+        if i.page.out:
+            kind, url = i.page.out
+            tail += (f'<a class="pp-dl-out" href="{_esc(url)}" target="_blank" rel="noopener noreferrer" '
+                     f'aria-label="{_esc(i.name)}: {_OUT[kind].lower()}, opens outside Parish Press">{_OUT[kind]}</a>')
+        li = '<li class="pp-dl-two">' if note else "<li>"  # the note stands under the name
         if i.file is None:
-            lis.append(f'<li><span class="pp-dl-n">{i.name_html}</span>{tail}</li>')
+            lis.append(f'{li}<span class="pp-dl-n">{i.name_html}</span>{tail}</li>')
         else:
-            lis.append(f'<li><a class="pp-dl-n" href="{_esc(_rel(index, i.file))}">{i.name_html}</a>{tail}</li>')
+            lis.append(f'{li}<a class="pp-dl-n" href="{_esc(_rel(index, i.file))}">{i.name_html}</a>{tail}</li>')
     return (
         "<!--pp-dl:bottom-->\n"
         '<section class="pp-dl-none" id="pp-no-newsletter" aria-labelledby="pp-none-h">\n'
@@ -347,7 +445,9 @@ def mark_grid(grid_html: str, page_file: Path, site: Path, cache: dict, week_iso
             kind, date = cache[file].kind, cache[file].date
         if kind == "week":
             return m.group(0)
-        if kind == "older":
+        if kind == "shared":
+            cls, tag = "pp-dl-st", f"in the {cache[file].out[0]} newsletter"
+        elif kind == "older":
             cls, tag = "pp-dl-st pp-dl-st-old", f"older issue, {date}" if date else "older issue"
         else:
             cls, tag = "pp-dl-st pp-dl-st-no", "no newsletter this week"
@@ -428,7 +528,7 @@ def process_diocese(site: Path, index: Path, rows: dict, status_week: str, cache
     page = page[: grid.start(2)] + marked + page[grid.end(2) :]
     grid_end = _GRID.search(page).end()
     page = _insert_bottom(page, _bottom_html(index, items), grid_end)
-    page = _insert_top(page, _top_html(index, items, week))
+    page = _insert_top(page, _top_html(index, items, week, _not_named(index, site, items, rows, cache, status_week)))
     _write(index, _put_css(page))
     return items, _diocese_name(page, index.parent.name)
 

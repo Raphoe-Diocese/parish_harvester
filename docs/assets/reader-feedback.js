@@ -133,5 +133,5 @@
   if (pdf) button(pdf, "pdf");
   if (pdf && !ctx.mega) button(pdf, "pdf", true);
   if (ocr) button(ocr, "text");
-  if (!pdf && !ocr) button(document.querySelector("main, h1") || dialog, "reader");
+  if (!pdf && !ocr) button(document.querySelector("main") || document.querySelector("h1") || dialog, "reader");
 })();

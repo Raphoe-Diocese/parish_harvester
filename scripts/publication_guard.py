@@ -12,6 +12,7 @@ from urllib.parse import unquote, urljoin, urlsplit
 
 from harvester.bulletin_freshness import future_sunday_heading
 from harvester.diocese_intro import public_diocese_slug
+from harvester import parish_links
 from scripts.add_holding_pages import holding_page
 from scripts.enrich_site import _status_diocese_folder
 from scripts.offload_pdfs import _ATTR
@@ -82,7 +83,7 @@ def guard(site: Path, status: dict, rules=None):
                     row.update(outcome="upcoming" if reason == "Following edition" else "failed",
                                url="", last_error=reason)
                 name = row.get("display_name") or key.replace("-", " ").title()
-                replacement = holding_page(name, public_diocese_slug(folder.name), "")
+                replacement = holding_page(name, public_diocese_slug(folder.name), "", links=parish_links.links(folder.name, key, row))
                 pdf.unlink(missing_ok=True)
                 for page in set(pages) | {main}:
                     page.write_text(replacement, encoding="utf-8")
