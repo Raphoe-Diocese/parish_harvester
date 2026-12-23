@@ -354,6 +354,20 @@ def retained_evidence_errors(p: dict, site: Path, folder: str, key: str, where: 
     return errs
 
 
+def the_paper_that_was_read(key: str, row: dict, listed: Path = ROOT / "parishes" / "also_for_later_sundays.json") -> bool:
+    """True when the paper that is up was kept from the Sunday before, by exact file (harvester/keep_this_week.py).
+
+    Its text is read again for the new week, and one letter read differently is no reason to doubt a Mass that was read in the
+    very same file: Borris's "Saturday 26th December" came back as "Saturday 26'4", and the whole site would not have gone live
+    on Sunday 27/12/2026 (played through on 23/12/2026).
+    """
+    try:
+        note = json.loads(listed.read_text(encoding="utf-8")).get(str(row.get("last_pdf_week") or "")) or {}
+    except (OSError, ValueError):
+        return False
+    return bool(row.get("last_pdf_sha256")) and (note.get(key) or {}).get("sha256") == row["last_pdf_sha256"]
+
+
 def check_file(path: Path, site: Path, today: date, status_keys: set[str] | None = None, *, public_status: dict | None = None) -> tuple[list[str], dict]:
     errs: list[str] = []
     warns: list[str] = []
@@ -422,6 +436,7 @@ def check_file(path: Path, site: Path, today: date, status_keys: set[str] | None
                 if p is None:
                     continue
                 carried = True
+        found: list[str] = []  # what the text, as it reads now, does not bear out
         text = newsletter_text(site, folder, key)
         if text is None:
             errs.append(f"{w}: no published newsletter text (docs/parishes/{folder}/{key}-ocr.html) - unknown parish key?")
@@ -498,7 +513,7 @@ def check_file(path: Path, site: Path, today: date, status_keys: set[str] | None
                         errs.append(f"{w2}: from_issue item without an issue OCR text needs pdf_verified/pdf_page/pdf_quote")
                 if carried and not retained and t_i is None and pdf_i[0] is None:
                     continue  # nothing saved for that older issue (warned above); validated when it was current
-                _check_service(svc, w2, conf, t_i, errs, seen, pdf_i, warns, churches)
+                _check_service(svc, w2, conf, t_i, found, seen, pdf_i, warns, churches)
                 if public_status is not None and isinstance(svc, dict):
                     focus, quote = svc.get("source_focus"), svc.get("source")
                     if isinstance(focus, str) and isinstance(quote, str) and focus:
@@ -509,7 +524,11 @@ def check_file(path: Path, site: Path, today: date, status_keys: set[str] | None
                             records = [(str(n), line) for n, line in enumerate((t_i or "").splitlines())]
                             location = "archived newsletter"
                         if not es._contextual_source_focus(records, quote, focus):
-                            errs.append(f"{w2}: no unique reviewed source line in the {location}")
+                            found.append(f"{w2}: no unique reviewed source line in the {location}")
+        if public_status is not None and not carried and the_paper_that_was_read(key, public_status.get(key) or {}):
+            warns += [f"{line} (the very paper that was read for it; only its text was read again)" for line in found]
+        else:
+            errs += found
         # a back-dated item must not conflict with a current-issue item for the same church/day
         cur_items = [x for x in services if isinstance(x, dict) and not (x.get("from_issue") or p.get("from_issue"))]
         for i, x in enumerate(services):
