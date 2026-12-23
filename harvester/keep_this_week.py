@@ -225,6 +225,7 @@ _MONTHS = "jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec"
 _WEEKDAY_AND_DAY_RE = re.compile(
     rf"\b({'|'.join(_WEEKDAYS)})\w*\.?,?\s*(?:the\s+)?(?:(\d{{1,2}})(?!\d|\s*[.:]\s*\d|\s*(?:[ap]\.?m\b|[ri]\.\s?n\b|noon|o.clock))(?:st|nd|rd|th|ú)?"
     rf"(?:\s*(?:of\s+)?({_MONTHS})[a-z]*)?|({_MONTHS})[a-z]*\.?\s*(\d{{1,2}})(?!\d))", re.I)
+_MASS_INTENTION_RE = re.compile(r"\b(?:died|r\.?i\.?p|late|memory|born)\b|\d[.:]\d\d|\d\s*[ap]\.?m\b", re.I)  # "Sunday 10am Mary Byrne, died 3rd May 2019"
 _MONTH_AND_YEAR_RE = re.compile(rf"\b({_MONTHS})[a-z]*\.?,?\s+(20[12]\d)(?!\d)", re.I)
 
 
@@ -301,8 +302,9 @@ def another_document(pdf: Path, url: str, target: date, last: Path | None = None
     When a parish has nothing new yet, the harvest looks further on its website and brings home what it finds. Asked on
     23/12/2026 for 27/12, 19 of 87 papers it took were a newsletter of September, of 2021 or 2022, a holiday list of July 2024,
     a page of Christmas 2025, a rota, a standing order form. A paper that shows its date passes at once. Another one must not
-    be of another year or come from an old address, it must name a day from this week on, and it must have some words in
-    common with the parish's own newsletter. A scan is refused only for what can be read on it, never for what cannot.
+    be of another year or come from an old address, it must name a day from this week on (a scan is read for it by the free
+    local reader), and it must have some words in common with the parish's own newsletter. Of the 551 newsletters of
+    20/12/2026 this refuses one, and it was wrong: a poster of June 2026.
     """
     from datetime import timedelta
 
@@ -324,7 +326,7 @@ def another_document(pdf: Path, url: str, target: date, last: Path | None = None
         return ""
     right, wrong = _days_with_their_weekday(text, start)
     week = {((start + timedelta(days=n)).month, (start + timedelta(days=n)).day) for n in range(8)}
-    if not right and (past := [day for day in printed if (day.month, day.day) in week and day < start]):
+    if past := [day for day in printed if (day.month, day.day) in week and day < start]:  # the days of 2020 fell as these do
         return f"it is of another year ({max(past):%d/%m/%Y})"
     if not right and wrong >= 2:
         return "its days are those of another year"
@@ -341,10 +343,10 @@ def another_document(pdf: Path, url: str, target: date, last: Path | None = None
         past = [day for day in printed | months if day < start - timedelta(days=7)]
         if past and len(past) == len(printed | months):
             return f"its picture is dated {max(past):%m/%Y}"
-        typed_only = len(words) >= 25 and len({word.lower() for word in _PAPER_WORDS_RE.findall(text)}) < 3
-        return "it has none of a newsletter's words" if typed_only else ""  # a card for donations
-    front = _first_heading_dates(pages, target)
-    if front and max(front) < start and len(named) < 3:
+        return "nothing that can be read on this picture shows which Sunday it is for"
+    heads = ["\n".join(line for line in page.split("\n") if not _MASS_INTENTION_RE.search(line)) for page in pages]
+    front = _first_heading_dates(heads, target)
+    if front and max(front) < start and (len(named) < 3 or max(front) < target - timedelta(days=200)):
         return f"its front is dated {max(front):%d/%m/%Y}"
     if not named:
         return "it names no day from this week on"

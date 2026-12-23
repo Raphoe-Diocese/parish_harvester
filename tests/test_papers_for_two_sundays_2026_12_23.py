@@ -370,6 +370,8 @@ NEWS = "Parish of Somewhere\nParish office hours and the names of our priests\nT
     ("Mountrath\nSun. 27th September 2026\n26th Sunday in Ordinary Time\nSunday 2nd January rota", "its front is dated 27/09/2026"),
     ("Mountrath\nSat. 26th Sept. Sun. 27th Sept.\n26th Sunday in Ordinary Time\nMon. 28th Sept. 10am", "its front is dated 27/09/2026"),
     ("Mass Schedule 27 December 2025\nSunday 28th Dec: Masses as normal\nMonday 29th Dec 11am", "another year (27/12/2025)"),
+    ("Parish Newsletter\n27th December 2020\nSunday 27th 10am, Monday 28th 9am", "another year (27/12/2020)"),            # the same days as in 2026
+    ("Parish Newsletter\n20th December 2020\nMonday 21st 9am Thursday 24th 6pm Sunday 27th 10am", "its front is dated 20/12/2020"),
     ("Mass Schedule for Christmas\nWednesday 24th December 6pm\nThursday 25th December 11am\nSunday 28th December 11am", "another year"),
     ("Assumption of the Blessed Virgin Mary 15.08.21", "names no day from this week on"),
     ("Newsletter Saturday 24th January\nSunday 25th January 11am", "names no day from this week on"),   # last January's: no year on it
@@ -436,13 +438,14 @@ def test_an_old_address_tells_on_a_scan(tmp_path, monkeypatch):
     """Avoca's holiday list of July 2024 and Kilronan's paper of January 2022 are pictures: often only the address shows their age."""
     scan = _scan(tmp_path / "scan.pdf")
     monkeypatch.setattr(keep_this_week, "_read_picture", lambda pdf: "")
+    unknown = "nothing that can be read on this picture shows which Sunday it is for"
     for url, why in (("https://a.ie/wp-content/uploads/2024/07/Holiday-Mass-Schedule-July-2024.pdf", "its address is of 12/2024"),
                      ("https://a.ie/uploads/23.-.01.2022-.pub-Kilronan-2-pdf-1024x724.jpg", "its address is of 12/2022"),
-                     ("https://a.ie/uploads/2026/01/x.jpg", "its address is of 01/2026"), ("https://a.ie/uploads/2026/12/x.jpg", ""),
-                     ("https://a.ie/2019/2027-calendar.pdf", ""), ("https://a.ie/current.pdf", "")):
+                     ("https://a.ie/uploads/2026/01/x.jpg", "its address is of 01/2026"),
+                     ("https://a.ie/uploads/2026/12/x.jpg", unknown), ("https://a.ie/2019/2027-calendar.pdf", unknown), ("https://a.ie/current.pdf", unknown)):
         assert another_document(scan, url, T) == why, url
     # Many parishes add every new paper to one old page of theirs, so it lands at an old address: Crossmolina, Eyrecourt.
-    assert another_document(scan, "https://a.ie/uploads/2021/01/Eyrecourt-b.pdf", T, None, "https://a.ie/uploads/2021/01/Eyrecourt-a.pdf") == ""
+    assert another_document(scan, "https://a.ie/uploads/2021/01/Eyrecourt-b.pdf", T, None, "https://a.ie/uploads/2021/01/Eyrecourt-a.pdf") == unknown  # not for its address
     masses = _pdf(tmp_path / "m.pdf", "Christmas Masses\nThursday 24th December 6pm\nFriday 25th December 11am\nSunday 27th December 10am\n" + NEWS)
     assert another_document(masses, "https://a.ie/uploads/2026/01/Searmanaisi.pdf", T) == ""       # Baile an Fheirtéaraigh: its days are this year's
     assert another_document(masses, "https://a.ie/uploads/2020/12/christmas.pdf", T) == "its address is of 12/2020"  # the days fell the same then
@@ -452,18 +455,13 @@ def test_an_old_address_tells_on_a_scan(tmp_path, monkeypatch):
     ("Diamond Jubilee Mass of Thanksgiving Friday 19th June 2026 at 6pm", "its picture is dated 06/2026"),          # Dromore
     ("Summer holiday Mass schedule July 2024 Avoca Sunday 10am", "its picture is dated 07/2024"),
     ("Parish newsletter\nMass intentions\nSunday 27th 10am Mary Byrne, died 3rd May 2019", ""),                                    # this Sunday's, with an old date on it
-    ("Pansh newsletler Mass inlentions Sunday l0am", ""), ("", "")])                                               # badly read, or not at all: no reason to refuse it
-def test_a_scan_is_refused_only_for_what_can_be_read_on_it(tmp_path, monkeypatch, read, why):
+    ("Pansh newsletler Mass inlentions Sunday l0am", "nothing that can be read on this picture shows which Sunday it is for"),
+    ("", "nothing that can be read on this picture shows which Sunday it is for")])                                 # no proof, no newsletter
+def test_a_scan_must_show_which_sunday_it_is_for(tmp_path, monkeypatch, read, why):
     scan = _scan(tmp_path / "scan.pdf")
     monkeypatch.setattr(keep_this_week, "_read_picture", lambda pdf: read)
     assert another_document(scan, "https://a.ie/current.jpg", T) == why
-
-
-def test_a_card_for_donations_is_no_newsletter(tmp_path, monkeypatch):
-    card = _scan(tmp_path / "card.pdf", "We would be most grateful for your support if you are in a position to donate to the parish please include "
-                 "your name so that the donation can be recorded name of account number reference bank transfer thanks again everyone")
-    monkeypatch.setattr(keep_this_week, "_read_picture", lambda pdf: "donate here thank you")
-    assert another_document(card, "https://a.ie/current.jpg", T) == "it has none of a newsletter's words"
+    assert another_document(scan, "https://a.ie/Newsletter-27th-December-2026.jpg", T) == ""  # its name says so
 
 
 def test_our_paper_at_its_usual_place_counts_before_what_was_found_further_on(parish):
