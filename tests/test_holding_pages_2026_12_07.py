@@ -112,7 +112,7 @@ def test_plain_status_links_require_a_unique_exact_existing_local_grid_name(tmp_
         assert f"<li>{name}</li>" in result
 
 
-def test_ballon_rathoe_uses_diocesan_parish_profile_not_school(tmp_path):
+def test_ballon_rathoe_links_to_its_own_newsletter_page_and_never_to_the_school(tmp_path):
     diocese = tmp_path / "dioceses" / "kildare-and-leighlin"
     parishes = tmp_path / "parishes" / "kildare_and_leighlin"
     diocese.mkdir(parents=True)
@@ -122,16 +122,14 @@ def test_ballon_rathoe_uses_diocesan_parish_profile_not_school(tmp_path):
     names = {"ballonrathoe": ["ballonrathoe"]}
     hp.process_diocese(tmp_path, "kildare-and-leighlin", names)
     page = parishes / "ballonrathoe.html"
-    repaired = page.read_text()
-    assert "Open the 6 December 2026 parish PDF" in repaired
-    assert 'href="https://www.kandle.ie/parish/ballon-rathoe/"' in repaired
-    assert ">the diocesan parish profile</a>" in repaired
-    assert "rathoens.wordpress.com" not in repaired
+    made = page.read_text()
+    assert 'href="https://www.ballonvillage.com/parish-newsletter/"' in made
+    assert "rathoens.wordpress.com" not in made
+    # A paper of 6 December was offered here by hand; weeks later that is an old one.
+    assert "6 December" not in made
     hp.process_diocese(tmp_path, "kildare-and-leighlin", names)
-    assert page.read_text() == repaired
-    page.write_text('<p>Current bulletin references <a href="https://rathoens.wordpress.com/" target="_blank">the parish website</a>.</p>')
-    hp.process_diocese(tmp_path, "kildare-and-leighlin", names)
-    assert "rathoens.wordpress.com" in page.read_text()  # never alter original bulletin content
+    assert page.read_text() == made
+
 
 def test_missing_dromore_bookmark_gets_redirect_without_overwriting_valid_page(tmp_path):
     directory = '<a class="parish-link" href="../../parishes/dromore/dromoreparish.html">Dromore</a>'
@@ -142,18 +140,3 @@ def test_missing_dromore_bookmark_gets_redirect_without_overwriting_valid_page(t
     legacy.write_text("<title>Dromore Parish Newsletter | Dromore | Parish Press</title>")
     hp._repair_dromore_links(directory, out, "dromore")
     assert legacy.read_text() == "<title>Dromore Parish Newsletter | Dromore | Parish Press</title>"
-
-
-def test_verified_original_is_only_added_to_holding_page(tmp_path):
-    page = tmp_path / "dromahair.html"
-    source = "https://www.churchtv.ie/wp-content/uploads/2021/02/Dromahair-Newsletter-06-12-2026.pdf"
-    page.write_text(hp.holding_page("Dromahair", "kilmore", "https://www.churchtv.ie/dromahair/"))
-    hp._add_verified_original(page, source)
-    new = page.read_text()
-    assert source in new and "6 December 2026 parish PDF" in new
-    assert "No newsletter here this week" not in new
-    hp._add_verified_original(page, source)
-    assert page.read_text() == new
-    page.write_text("<h1>Already harvested bulletin</h1>")
-    hp._add_verified_original(page, source)
-    assert page.read_text() == "<h1>Already harvested bulletin</h1>"

@@ -449,7 +449,8 @@ def _slot(group: list[dict], slot: str) -> tuple[list[dict], list[dict]]:
     return sorted(rows, key=lambda r: r["sort"]), used
 
 
-def card(group: list[dict], *, today: date, year: int, diocese: str = "") -> str:
+def _body(group: list[dict], today: date, year: int) -> tuple[list[str], list[dict], str, dict[bool, list[str]]]:
+    """(the days and notices, the newsletters they came from, the one church of every Mass, the churches named) of one card."""
     first = group[0]
     used: list[dict] = []
     parts = []
@@ -489,6 +490,27 @@ def card(group: list[dict], *, today: date, year: int, diocese: str = "") -> str
         notices = "".join(f'<li class="plain">{html.escape(t)}' + (f' <a href="{html.escape(u)}">See it printed</a>' if u else "") + "</li>"
                           for t, u in dict(loose).items())
         parts.append(f'<details><summary>Christmas notices</summary><ul class="rows">{notices}</ul></details>')
+    return parts, used, church, places
+
+
+def on_parish_page(group: list[dict], *, today: date, year: int, name: str, slug: str) -> str:
+    """The same Christmas times on the parish's own page, near the top; '' when it has no Masses. Gone after St Stephen's Day."""
+    parts, used, church, _ = _body(group, today, year)
+    if not parts or not has_masses(group):
+        return ""
+    called = names(group)
+    under = [f"For {', '.join(called[:-1])} and {called[-1]}"] if len(called) > 1 else []
+    if church and key_words(church) not in key_words(" ".join(called)):
+        under.append(church)
+    return (f'<section class="pp pp-here" id="pp-christmas" data-until="{year}-12-26" aria-label="Christmas Mass times"><article class="px"><h2>Christmas Masses</h2>'
+            + (f'<p class="dio">{html.escape(". ".join(under))}</p>' if under else "") + "".join(parts)
+            + f'<p class="from">{"<br>".join(_source(e) for e in used[:2])}<br><strong>{CARE_TEXT}</strong></p>'
+            f'<p class="from"><a href="/christmas/{slug}/">Christmas Masses in other {html.escape(name)} parishes</a></p></article></section>')
+
+
+def card(group: list[dict], *, today: date, year: int, diocese: str = "") -> str:
+    first = group[0]
+    parts, used, church, places = _body(group, today, year)
     if not parts:
         return ""
     sources = "<br>".join(_source(e) for e in used[:2])

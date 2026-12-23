@@ -272,9 +272,11 @@ def apply(text: str, rel: str) -> str:
     return text
 
 
-def published_status(site: Path) -> dict[str, str]:
-    """Use the staged lists after publication holds, keyed by full parish path."""
-    result = {}
+def _listed(site: Path) -> list[tuple[str, str, str, str]]:
+    """(page, name, "current" or "missing", own page) for every parish on the staged diocese lists, after the publication holds.
+
+    The own page is given for a parish whose news is in a neighbour's newsletter: the page is then the neighbour's."""
+    result = []
     for index in (site / "dioceses").glob("*/index.html"):
         page = index.read_text(encoding="utf-8")
         for block, status in (("bottom", "missing"), ("top", "current")):
@@ -283,9 +285,80 @@ def published_status(site: Path) -> dict[str, str]:
             if start not in page or end not in page:
                 continue
             section = page.split(start, 1)[1].split(end, 1)[0]
-            for href in re.findall(r'<a class="pp-dl-n" href="([^"]+)"', section):
-                result[urljoin("/" + index.relative_to(site).as_posix(), html.unescape(href))] = status
+            at = "/" + index.relative_to(site).as_posix()
+            for href, own, name in re.findall(r'<a class="pp-dl-n" href="([^"]+)"(?: data-own="([^"]+)")?[^>]*>(.*?)</a>', section, re.S):
+                name = re.sub(r"\s*<small>(.*?)</small>", r" (\1)", name)
+                result.append((urljoin(at, html.unescape(href)), html.unescape(re.sub(r"<[^>]+>", "", name)), status,
+                               urljoin(at, html.unescape(own)) if own else ""))
     return result
+
+
+def published_status(site: Path) -> dict[str, str]:
+    """Use the staged lists after publication holds, keyed by full parish path."""
+    return {page: status for page, _, status, _ in _listed(site)}
+
+
+def add_other_names(site: Path, rows: list[list[str]], statuses: dict[str, str]) -> int:
+    """Every parish can be found by its own name, and lands on the page that has its news.
+
+    73 could not on 23/12/2026: Kinsealy is in the Portmarnock newsletter, Clonakilty in OneFaith's, and St John's in
+    Waterford has a page under another file name. Typing the name said "No parish found".
+    """
+    from harvester import parish_links
+    from scripts.diocese_links import _words
+    from scripts.enrich_site import _status_diocese_folder
+
+    status = json.loads((REPO / "parishes" / "parish_status.json").read_text(encoding="utf-8")).get("parishes") or {}
+    known: dict[str, list[tuple[str, str]]] = {}
+    diocese: dict[str, str] = {}
+    for name, dio, page, *_ in rows:
+        if m := re.match(r"/parishes/([^/]+)/", page):
+            known.setdefault(m[1], []).append((_words(re.sub(r"\(in the .*? newsletter\)", "", name)), page))
+            diocese.setdefault(m[1], dio)
+    listed: dict[str, list[tuple[str, str]]] = {}  # folder -> (name, page)
+    shares = {}
+    for page, name, _, theirs in _listed(site):
+        listed.setdefault(page.split("/")[2], []).append((name, page))
+        if theirs:
+            shares[theirs] = (name, page)
+    for row in rows:  # "Bohola (in the Straide newsletter)" goes straight to that newsletter
+        if row[2] in shares and row[2] != shares[row[2]][1]:
+            row[0], row[2] = shares[row[2]]
+
+    def own_name(name: str) -> str:  # "Bohola (in the Straide newsletter)" does not say where Straide is
+        return _words(re.sub(r"\(in the .*? newsletter\)", "", name))
+
+    def short(key: str) -> str:
+        return re.sub(r"\s*\(.*", "", html.unescape(str((status.get(key) or {}).get("display_name") or key)))
+
+    added = 0
+    for key, row in status.items():
+        folder = _status_diocese_folder(row) if row.get("diocese") else ""
+        name = short(key)
+        own = f"/parishes/{folder}/{key}.html"
+        here = known.get(folder)
+        if not here or any(page == own or _words(name) in words for words, page in here):
+            continue
+        other = parish_links.newsletter_with(folder, key, html.unescape(str(row.get("display_name") or key)), site / "parishes")
+        page = f"/parishes/{folder}/{other}.html"
+        if statuses.get(own) == "current":
+            page = own
+        elif other and statuses.get(page) == "current":
+            name = f"{name} (in the {short(other)} newsletter)"
+        else:
+            page = next((p for n, p in listed.get(folder, []) if _words(name) in own_name(n)), own if (site / own.lstrip("/")).is_file() else page)
+            if not (site / page.lstrip("/")).is_file():
+                continue
+        rows.append([name, diocese[folder], page])
+        here.append((own_name(name), page))
+        added += 1
+    for folder, entries in listed.items():  # a parish that only the diocese's own list names (Glenswilly, Killymard)
+        for name, page in entries:
+            if folder in diocese and not any(own_name(name) in words for words, _ in known[folder]):
+                rows.append([name, diocese[folder], page])
+                known[folder].append((own_name(name), page))
+                added += 1
+    return added
 
 
 def align_group_results(rows, statuses):
@@ -303,6 +376,8 @@ def align_group_results(rows, statuses):
 PARISH_SEARCH_ALIASES = {
     "/parishes/raphoe/naomhfionan.html": "An Fál Carrach Fál Carrach Naomh Fionán",
     # https://www.logainm.ie/en/4478/ and the parish’s own bulletin heading.
+    "/parishes/raphoe/stranorlarparish.html": "Stranorlar",
+    "/parishes/derry/culmoreparish.html": "Culmore",
     "/parishes/raphoe/gort-a-choirce.html": "Gort an Choirce Gort a’ Choirce Gort a Choirce Gortachurk",
 }
 
@@ -314,6 +389,16 @@ def _town(page: str) -> str:
         return ""
     towns = json.loads((REPO / "parishes" / "parish_towns.json").read_text(encoding="utf-8"))["dioceses"]
     return (towns.get(m[1]) or {}).get(m[2], "")
+
+
+def _state(site: Path, page: str) -> str:
+    """The state of a parish page that no diocese list leads to (Long Tower in Derry), from the page itself."""
+    from scripts.diocese_links import HERE, classify
+
+    path = site / page.split("#", 1)[0].lstrip("/")
+    if not path.is_file():
+        return "unknown"
+    return "current" if classify(path, "", {}).kind in HERE else "missing"
 
 
 def write_find_list(site: Path) -> int:
@@ -332,10 +417,11 @@ def write_find_list(site: Path) -> int:
                                             '<li id="pp-gweedore">Gaoth Dobhair (Gweedore)</li>', 1), encoding="utf-8")
     statuses = published_status(site)
     align_group_results(rows, statuses)
+    add_other_names(site, rows, statuses)
     statuses["/dioceses/raphoe/#pp-gweedore"] = "missing"
     for row in rows:
         row.append(" ".join(x for x in (PARISH_SEARCH_ALIASES.get(row[2], ""), _town(row[2])) if x))
-        row.append(statuses.get(row[2], "unknown"))
+        row.append(statuses.get(row[2]) or _state(site, row[2]))
     out = site / "assets" / "parish-find.json"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(rows, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")

@@ -38,6 +38,9 @@ from urllib.parse import parse_qs, quote_plus, urljoin, urlparse
 from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from harvester.discovery_identity import disproved_parish_origin, not_a_parish_site  # noqa: E402
+
 OUTPUT = ROOT / "parishes" / "found_websites.json"
 STATUS = ROOT / "parishes" / "parish_status.json"
 USER_AGENT = "Mozilla/5.0 (compatible; ParishPress-WebsiteFinder/1.0; +https://www.parishpress.ie/)"
@@ -126,7 +129,7 @@ def outside_links(page_html: str, card_url: str) -> list[tuple[str, str]]:
         if not href.startswith(("http://", "https://")):
             continue
         name = host(href)
-        if not name or name == own or name.endswith("." + own) or NOT_PARISH.search(name):
+        if not name or name == own or name.endswith("." + own) or NOT_PARISH.search(name) or not_a_parish_site(href):
             continue
         if re.search(r"\.(pdf|jpe?g|png|docx?)(?:$|[?#])", href, re.I):
             continue
@@ -231,7 +234,7 @@ def web_search(query: str, dead: Counter) -> list[str]:
 
 def pick_search_site(results: list[str], name: str) -> str:
     for url in results[:8]:
-        if NOT_PARISH.search(host(url)) or "diocese" in host(url):
+        if NOT_PARISH.search(host(url)) or "diocese" in host(url) or not_a_parish_site(url):
             continue
         if host_matches_name(url, name):
             return site_root(url)
@@ -317,7 +320,8 @@ def franks_list_sites(status: dict, path: Path | None = None) -> dict[str, dict]
         state = (status.get(key) or {}).get("outcome")
         if not key or not url.startswith("http") or state in ("ok", "disabled"):
             continue
-        if host(url) in SHARED_HOSTS or NOT_PARISH.search(host(url)) or "diocese" in host(url):
+        if host(url) in SHARED_HOSTS or NOT_PARISH.search(host(url)) or "diocese" in host(url) \
+                or not_a_parish_site(url) or disproved_parish_origin(key, url):
             continue
         out[key] = {"website": url, "how": "Frank's list (29/10/2026)", "display_name": row.get("name") or key}
     return out

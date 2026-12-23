@@ -41,6 +41,8 @@ def add_notice(page_html: str) -> str:
     ocr_body = page_html.find('<div class="ocr-body"')
     if ocr_body >= 0:  # the text version of a bulletin: above the text
         return page_html[:ocr_body] + block + page_html[ocr_body:]
+    if 'class="holding"' in page_html and "</main>" in page_html:  # no newsletter here: where to look comes first
+        return page_html.replace("</main>", "</main>" + block, 1)
     home = re.search(r'<div class="intro[^"]*pp-welcome', page_html)
     main = re.search(r"<main\b[^>]*>", page_html, re.I)
     if home and main:  # the home page: top of the main column (its first h1 sits inside the photo slider)
