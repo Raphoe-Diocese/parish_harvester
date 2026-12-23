@@ -30,13 +30,16 @@ WHERE_FOUND = Path(__file__).resolve().parent.parent / "parishes" / "where_found
 _LONG = ("january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december")
 _MONTH = "january|february|march|april|may|june|july|august|september|october|november|december|jan|feb|mar|apr|jun|jul|aug|sept|sep|oct|nov|dec"
 _GAP = r"(?:%20|[\s_.,+-])*"
-# "20th-December-2026", "December-20th-2026", "20.12.2026", "20-12-26", "2026-12-20", "20261220", "201226", "20122026"
+# "20th-December-2026", "December-20th-2026", "20.12.2026", "20-12-26", "2026-12-20", "20261220", "201226", "20122026", ...
 _FORMS = tuple(re.compile(p, re.I) for p in (
     rf"(?<!\d)(?P<d>\d{{1,2}})(?P<o>st|nd|rd|th)?(?P<g1>{_GAP}(?:of{_GAP})?)(?P<m>{_MONTH})(?![a-z])(?:(?P<g2>{_GAP})(?P<y>20\d\d|\d\d)(?!\d))?",
     rf"(?<![a-z])(?P<m>{_MONTH})(?P<g1>{_GAP})(?P<d>\d{{1,2}})(?P<o>st|nd|rd|th)?(?!\d)(?:(?P<g2>{_GAP})(?P<y>20\d\d|\d\d)(?!\d))?",
     r"(?<!\d)(?P<d>\d{1,2})(?P<g1>[.\-_ ])(?P<n>\d{1,2})(?P<g2>[.\-_ ])(?P<y>20\d\d|\d\d)(?!\d)",
     r"(?<!\d)(?P<y>20\d\d)(?P<g1>[.\-_ ]?)(?P<n>0\d|1[0-2])(?P<g2>[.\-_ ]?)(?P<d>[0-3]\d)(?!\d)",
     r"(?<!\d)(?P<d>[0-3]\d)(?P<n>0\d|1[0-2])(?P<y>20\d\d|\d\d)(?!\d)",
+    # "26-12-20", "261220" (year first), "12-20-2026", "12.20.26" (month first)
+    r"(?<!\d)(?P<y>\d\d)(?P<g1>[.\-_ ]?)(?P<n>0\d|1[0-2])(?P<g2>[.\-_ ]?)(?P<d>[0-3]\d)(?!\d)",
+    r"(?<!\d)(?P<n>\d{1,2})(?P<g1>[.\-_ ])(?P<d>\d{1,2})(?P<g2>[.\-_ ])(?P<y>20\d\d|\d\d)(?!\d)",
 ))
 
 
