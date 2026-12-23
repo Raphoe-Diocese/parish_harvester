@@ -382,7 +382,7 @@ def not_this_parishs(pdf: Path, key: str, parish: str) -> str:
     """Why *pdf* is no newsletter of this parish, going by the marks that its newsletter carries every week (paper_marks.py), or ""."""
     from harvester import paper_marks
     from harvester.bulletin_freshness import read_pdf_page_texts
-    from harvester.last_look import names_parish
+    from harvester.last_look import headed, names_parish
 
     if len(paper_marks.known().get(key, ())) < 4:
         return ""
@@ -392,9 +392,12 @@ def not_this_parishs(pdf: Path, key: str, parish: str) -> str:
     if len(re.findall(r"[^\W\d_]{3,}", text)) < 40:
         return ""  # a scan that the free reader cannot read
     owner = paper_marks.whose(text, key)
-    if owner not in (paper_marks.STRANGE, paper_marks.ANOTHERS) or names_parish(re.sub(r"\s+", " ", text).strip()[:300], parish, part=True):
-        return ""  # Downpatrick's Mass sheet for Christmas Day has none of the marks, but "Parish of Downpatrick" at its head
-    return "it is another parish's newsletter" if owner == paper_marks.ANOTHERS else "it has nothing of this parish's newsletter in it"
+    head = re.sub(r"\s+", " ", text).strip()[:300]
+    if owner == paper_marks.ANOTHERS and not headed(head, parish):
+        return "it is another parish's newsletter"
+    if owner == paper_marks.STRANGE and not names_parish(head, parish, part=True):
+        return "it has nothing of this parish's newsletter in it"
+    return ""  # Downpatrick's Mass sheet for Christmas Day has none of the marks, but "Parish of Downpatrick" at its head
 
 
 def refuse_other_documents(results: list, target: date, published_root: Path = PUBLISHED_PARISH_PDFS, status_path: Path = PARISH_STATUS_JSON) -> dict[str, str]:

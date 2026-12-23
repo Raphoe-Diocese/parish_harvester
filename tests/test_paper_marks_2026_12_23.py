@@ -114,6 +114,7 @@ def test_the_harvest_turns_away_what_is_not_this_parishs(known, tmp_path, monkey
     why = lambda text, key="falcarragh", name="Falcarragh": keep_this_week.not_this_parishs(_pdf(tmp_path / "p.pdf", text), key, name)  # noqa: E731
     assert why(paper(*FALCARRAGH)) == "" and why(paper(*BUNBEG)) == "it is another parish's newsletter" and why(FACTSHEET) == "it has nothing of this parish's newsletter in it"
     assert why("Parish of Falcarragh 25 December 2026 The Nativity of Our Lord. " + EVERYWHERE) == ""                                                 # Downpatrick's Mass sheet for Christmas Day
+    assert why("Killala Diocese Newsletter 27th December 2026 " + EVERYWHERE, name="Killala") == "it has nothing of this parish's newsletter in it"
     assert why(FACTSHEET, "new-parish") == "" and why("Mass times") == ""                                                                              # nothing to go by
     result = SimpleNamespace(key="falcarragh", display_name="Falcarragh", status="ok", is_stale=False, stale_reason="", file_path=_pdf(tmp_path / "q.pdf", FACTSHEET), url="https://a.ie/x.pdf", diagnosis={},
                              error="", refused_path=None)
@@ -127,6 +128,7 @@ def test_the_second_way_in_goes_by_the_marks_wherever_the_paper_is_kept(known, t
         _pdf(tmp_path / "p.pdf", text), "https://a.ie/neighbours/newsletter-27-12-2026.pdf", T, None, "https://a.ie/files/newsletter-20-12-2026.pdf", said, True, "Falcarragh", "falcarragh")
     week = "Sunday 27th December 11am. Monday 28th December 10am. Friday 1st January 11am."
     assert ask(paper(*FALCARRAGH, week))
+    assert not ask(f"Bunbeg Parish. Holy Days: Mass in Falcarragh 7pm. {EVERYWHERE} 27th December 2026 {week}")
     assert not ask(paper(*BUNBEG, week)) and not ask(f"{paper(*BUNBEG, week)} and Falcarragh") and not ask(f"{FACTSHEET} {EVERYWHERE} Mass {week}")
     bunbegs = f"Bunbeg Parish Newsletter 27th December 2026 {EVERYWHERE} {week}"
     known.unlink()                                                                                                                                    # nothing known of any parish: by the names
@@ -136,10 +138,33 @@ def test_the_second_way_in_goes_by_the_marks_wherever_the_paper_is_kept(known, t
 
 
 @pytest.mark.parametrize("head, parish", [("Glencolmcille Parish Newsletter", "Glencolmcille (Carrick & Meenaneary)"), ("Parish of Newmarket-on-Fergus", "Newmarket-on-Fergus (includes Shannon & Sixmilebridge)"),
-                                          ("St. PATRICK\u2019S Church Downpatrick", "St Patrick's Downpatrick"), ("Emly Parish Bulletin", "Emly"), ("Parish of the Holy Family, Aughrim Street", "Holy Family")])
+                                          ("St. PATRICK\u2019S Church Downpatrick", "St Patrick's Downpatrick"), ("Emly Parish Bulletin", "Emly")])
 def test_the_name_at_the_head(head, parish):
     assert last_look.names_parish(head, parish, part=True)
-    assert not last_look.names_parish("Bunbeg Parish Newsletter, St Patrick's Church", parish.replace("St Patrick's ", ""), part=True)
+    assert not last_look.names_parish("Bunbeg Parish Newsletter, St Patrick's Church", parish, part=True)
+
+
+@pytest.mark.parametrize("head, parish, ours", [
+    ("MOYVANE PARISH NEWSLETTER 27th December", "Moyvane", True), ("Parish of Downpatrick 25 December 2026 St. Patrick\u2019s", "St Patrick's Downpatrick", True), ("Newsletter of the Parish of Sneem", "Sneem", True),
+    ("Fr John Murphy Parish Priest. Sneem Newsletter", "Sneem", True),
+    # the referee's: the name further on is no heading, and a church of the same name stands in every county
+    ("Bunbeg Parish. Holy Days: Mass in Falcarragh 7pm", "Falcarragh", False), ("Bunbeg Newsletter. Mass in Falcarragh 7pm, Gortahork 8pm", "Falcarragh", False),
+    ("Corca Dhuibhne Pastoral Area Christmas Masses, Sacred Heart 7pm, St Joseph's 8pm. Parish office", "Sacred Heart", False), ("Sacred Heart Parish Newsletter", "Sacred Heart", False),
+    ("Kill, Ardclough & Johnstown Parish Newsletter", "Johnstown", False), ("Killala Diocese Newsletter", "Killala", False)])
+def test_whose_heading_it_is(head, parish, ours):
+    assert last_look.headed(head, parish) == ours
+
+
+def test_two_parishes_that_share_their_priests(tmp_path, monkeypatch):
+    """Ashford and Wicklow: 23 of Ashford's 28 marks stand in Wicklow's newsletter as well."""
+    team = "Priests: Donnellson, Oreillyson, Fitzsimonsen, Kavanaghson. Phone 0404 67196, 0404 45140. team@wicklowcluster.ie. Cluster of Wicklow, Rathnew, Ashford, Glenealy, Roundwood, Barndarrig, Brittas."
+    ashford = lambda week: f"Ashford Glenealy Weekly {week} {team} Church of Holyrosaryash, Glenealychurch, Nunscrossway, Ballylusken, Killiskeyhall 0404 40224 {EVERYWHERE}"  # noqa: E731
+    wicklow = lambda week: f"Wicklow Rathnew {week} {team} Church of Patrickswick, Rathnewchurch, Dunburhead, Bolarnagate, Merrymeetinghall 0404 67101 {EVERYWHERE}"  # noqa: E731
+    file = tmp_path / "marks.json"
+    paper_marks.learn({"ashford": ashford("20th December"), "wicklow": wicklow("20th December"), **OTHERS}, "2026-12-20", file, fewest=1, checked=True)
+    monkeypatch.setattr(paper_marks, "FILE", file)
+    assert paper_marks.whose(ashford("27th December"), "ashford") == paper_marks.OURS == paper_marks.whose(wicklow("27th December"), "wicklow")
+    assert paper_marks.whose(ashford("27th December"), "wicklow") == paper_marks.ANOTHERS == paper_marks.whose(wicklow("27th December"), "ashford")
 
 
 def test_the_marks_on_file():

@@ -399,21 +399,47 @@ def page_series(url: str, offered) -> list[str]:
     return [url]
 
 
-_NOT_THE_NAME = frozenset("parish parishes saint church cathedral upper lower includes including with and the of st our lady".split())
-_SAINTS = frozenset("patricks patrick marys mary josephs joseph brigids brigid johns michaels peters pauls annes teresas columbas columba holy family sacred heart christ king cross".split())
+_NOT_THE_NAME = frozenset("parish parishes saint church cathedral upper lower includes including with and the for of st our lady".split())
+_SAINTS = frozenset("""patricks patrick marys mary josephs joseph brigids brigid johns john michaels michael peters peter pauls paul annes anne teresas columbas columba columbans columban finbarrs colmcilles colmans
+    kevins laurences pius bernadettes vincents francis agnes oliver plunkett plunketts malachys gerards holy family sacred heart christ king cross rosary spirit assumption immaculate conception queen
+    peace nativity trinity redeemer saviour evangelist baptist parish""".split())
+
+
+def _places(parish: str) -> list[str]:
+    """The words of a parish's name that no other parish of Ireland is likely to have: not "Sacred Heart", "St Joseph's"."""
+    words = [word for word in _plain(parish).split() if len(word) > 2 and word not in _NOT_THE_NAME and word not in _SAINTS and not word.isdigit()]
+    return [word for word in words if len(word) > 4] or words  # Cong, Emly, Kill
 
 
 def names_parish(head: str, parish: str, part: bool = False) -> bool:
-    """Does the head of the paper give this parish's name? "MOYVANE PARISH NEWSLETTER". *part*: one of its places will do, "Parish of
-    Glencolmcille" for Glencolmcille (Carrick & Meenaneary)."""
-    plain = lambda text: re.sub(r"[^a-z]+", " ", _plain(text))  # noqa: E731
-    words, said = [word for word in plain(parish).split() if len(word) > 2 and word not in _NOT_THE_NAME], f" {plain(head)} "
-    wanted = [word for word in words if len(word) > 4] or words  # Cong, Emly, Kill
-    if part and (places := [word for word in wanted if word not in _SAINTS]):
-        return any(f" {word} " in said for word in places)
+    """Does the head of a paper, or a file's name, give this parish's name? *part*: one of its places will do, "Parish of Glencolmcille"
+    for Glencolmcille (Carrick & Meenaneary). For a parish that is only called after a saint: his name."""
+    said = f" {_plain(head)} "
+    words = [word for word in _plain(parish).split() if len(word) > 2 and word not in _NOT_THE_NAME]
+    wanted = _places(parish) or [word for word in words if len(word) > 4] or words
     if not re.search(r"parish|parois", said) and any(re.search(rf" {word} (?:dioces|deois)| (?:diocese|deoise?) (?:of |na |an )?{word} ", said) for word in wanted):
         return False  # "Killala-Diocese-Newsletter-27-12-2026.pdf" is not the parish of Killala's
-    return bool(wanted) and all(f" {word} " in said for word in wanted)
+    return bool(wanted) and (any if part and _places(parish) else all)(f" {word} " in said for word in wanted)
+
+
+_OF_A_PARISH = r"(?! (?:priest|office|secretary|centre|hall|house|website|webcam|council|team|safeguarding|pastoral|clergy|phone|mobile|email|sister|worker|radio|shop|lotto|draw))"
+
+
+def headed_for_another(head: str, parish: str) -> bool:
+    """Is somebody else the first parish that the head of a paper names? "BUNBEG PARISH NEWSLETTER", "The Parish of Bunbeg", "Bunbeg Parish. Mass in Falcarragh"."""
+    first = re.search(rf"\b((?:[a-z]+ ){{0,3}}\b(?!(?:the|our|this|your|a|an|every|each|in|of) )[a-z]+ )(?:catholic )?parish(?:es)?\b{_OF_A_PARISH}|\bparish(?:es)? of (?:the )?((?:[a-z]+ ){{1,3}})", f"{re.sub(r'[^a-z]+', ' ', _plain(head))} ")
+    return bool(first) and says_another(first[1] or first[2], parish)
+
+
+def headed(head: str, parish: str) -> bool:
+    """Is the paper headed as this parish's? "MOYVANE PARISH NEWSLETTER", "Parish of Downpatrick", "Newsletter Sneem". The name further on is
+    no heading: "Mass in Falcarragh 7pm"."""
+    said, places = re.sub(r"[^a-z]+", " ", _plain(head)), _places(parish)
+    if not places or not names_parish(head, parish) or headed_for_another(head, parish):
+        return False
+    small = rf"(?:(?:of|the|for|na|an|and|in|st|saint|our|weekly|sunday|{'|'.join(_plain(parish).split())}) )"
+    paper = r"(?:parish(?:es)?|newsletter|bulletin|nuachtlitir|parois\w*|pharois\w*)"
+    return any(re.search(rf"\b{word} {small}{{0,4}}(?:catholic )?{paper}\b|\b{paper} {small}{{0,4}}{word}\b", said) for word in places)
 
 
 _MASS = re.compile(r"\bmass(?:es)?\b|\baif(?:reann|rinn|reannta)\b|\beucharist|\bliturg", re.I)
@@ -433,21 +459,15 @@ def _is_a_newsletter(text: str, typed: bool, called: bool) -> bool:
     return bool(_MASS.search(text)) and len(different) >= (3 if irish else 5 if typed and not called else 4)
 
 
-def headed_for_another(head: str, parish: str) -> bool:
-    """"BUNBEG PARISH NEWSLETTER", "The Parish of Bunbeg" at the head of the paper."""
-    word = r"[^\W\d_][\w'’.]*[\s,&-]+"
-    return any(says_another(m[1] or m[2], parish) for m in
-               re.finditer(rf"(?i)((?:{word}){{1,4}})(?:catholic )?parish(?:es)? (?:newsletter|bulletin|news|notes|link|leaflet)|\bparish(?:es)? of (?:the )?((?:{word}){{1,3}})", f"{head} "))
-
-
 def whose_it_says(text: str, name: str, parish: str, key: str) -> bool:
     """Is this the newsletter of this parish, by its marks, else by the name at its head or in its address?"""
     owner, head = paper_marks.whose(text, key), text[:300]
     if owner in (paper_marks.OURS, paper_marks.ANOTHERS):
         return owner == paper_marks.OURS
-    if names_parish(head, parish):
+    if headed(head, parish):
         return True  # Downpatrick's Mass sheet for Christmas Day
-    return owner == paper_marks.UNKNOWN and names_parish(name, parish) and not headed_for_another(head, parish)  # Edenderry-20th-Dec-2026-A3.pdf
+    # Nothing is known of this parish's newsletter: Edenderry-20th-Dec-2026-A3.pdf, and nobody else's name at its head.
+    return owner == paper_marks.UNKNOWN and bool(_places(parish)) and names_parish(name, parish) and not headed_for_another(head, parish)
 
 
 def proof(pdf: Path, url: str, target: date, last: Path | None, last_url: str, said: str = "", named: bool = True, parish: str = "", key: str = "") -> str:

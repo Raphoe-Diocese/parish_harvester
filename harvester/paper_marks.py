@@ -95,7 +95,15 @@ def whose(text: str, key: str, path: Path | None = None) -> str:
     share = _share(ours, found) if len(ours & found) >= 3 else 0.0
     least = 1.5 * share if share >= ENOUGH else 0.3
     for other, theirs in marks.items():
-        if other != key and len(theirs & found) >= 8 and _share(theirs, found) >= least and _share(ours, theirs) < 0.6 and _share(theirs, ours) < 0.6:
+        if other == key or len(theirs & found) < 8:
+            continue
+        if _share(ours, theirs) < 0.6 and _share(theirs, ours) < 0.6:
+            if _share(theirs, found) >= least:
+                return ANOTHERS
+            continue
+        # Parishes that share their priests (Ashford and Wicklow): what only one of them has decides. Nothing, when they bring out one newsletter.
+        mine, his = ours - theirs, theirs - ours
+        if len(his) >= 4 and _share(his, found) >= 0.3 and _share(mine, found) < _share(his, found) / 2:
             return ANOTHERS
     if share >= ENOUGH:
         return OURS

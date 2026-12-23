@@ -526,7 +526,7 @@ def test_a_newsletters_own_page_is_printed_as_it_stands(tmp_path, monkeypatch):
 def test_where_the_parishs_page_at_the_diocese_leads_to(tmp_path, web, whose):
     """Sacred Heart, Galway has a blog, and only its page on the diocese's website leads there."""
     site, asked, get = web
-    whose["is"] = paper_marks.UNKNOWN
+    whose["is"] = lambda text, key: paper_marks.OURS if "SACRED HEART PARISH" in text else paper_marks.STRANGE        # a name that every county has says nothing by itself
     there, blog = "https://clonfertgalway.ie/parish/sacred-heart/", "https://sacredheart.blogspot.com/27-december.pdf"
     site.update({there: f'<a href="{blog}">Newsletter Sunday 27th December</a><a href="/up/notice.pdf">Newsletter Sunday 27th December</a>', blog: 404, "https://clonfertgalway.ie/up/notice.pdf": this(tmp_path)})
     assert last_look.find(T, {}, [there], tmp_path / "a.pdf", own=False, parish="Sacred Heart", get=get).file is None      # the diocese's own paper
