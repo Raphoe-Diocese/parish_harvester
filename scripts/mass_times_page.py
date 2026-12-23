@@ -284,14 +284,14 @@ def day_heading(d: date) -> str:
     return f"{html.escape(name)} <span>{full}</span>" if name else full
 
 
-def _days(dated: list[tuple]) -> str:
+def _days(dated: list[tuple], church: str = "") -> str:
     """dated: (day, is confession, line, link, the test for a neighbour's church) ..."""
     out = []
     for d in sorted({x[0] for x in dated}):
         for conf in (False, True):
             here = [x for x in dated if x[0] == d and x[1] == conf]
             if here:
-                rows = _rows(_day_rows([x[2] for x in here], [x[3] for x in here], (d.month, d.day) == (12, 24), here[0][4]),
+                rows = _rows(_day_rows([x[2] for x in here], [x[3] for x in here], (d.month, d.day) == (12, 24), here[0][4]), church,
                              what="Confessions" if conf else "Mass")
                 out.append(f'<h4 class="day">{"Confessions, " if conf else ""}{day_heading(d)}</h4>{rows}')
     return "".join(out)
@@ -493,8 +493,62 @@ def _body(group: list[dict], today: date, year: int) -> tuple[list[str], list[di
     return parts, used, church, places
 
 
+# ── After Christmas: from St Stephen's Day to the Epiphany ──────────────
+# The pages carry both. The reader's own calendar shows one or the other (docs/assets/season.js), so nothing has to be rebuilt on St Stephen's Day.
+NEW_YEAR = ((12, 31), (1, 1), (1, 5), (1, 6))
+
+
+def _later(group: list[dict], today: date, year: int) -> tuple[list[tuple], list[dict]]:
+    """(the checked lines for the days after Christmas Day, the newsletters they came from). A day that a newer newsletter gives is not repeated."""
+    dated: list[tuple] = []
+    used: list[dict] = []
+    seen: set[tuple[date, bool]] = set()
+    for e in sorted(group, key=lambda e: bool(e.get("from_list"))):
+        new = [(*x, near_test(e)) for x in other_days(e, year)[0] if x[0] > date(year, 12, 25) and x[0] >= today and (x[0], x[1]) not in seen]
+        seen |= {(x[0], x[1]) for x in new}
+        if new:
+            dated += new
+            used.append({**e, "time_urls": {}, "item_urls": [x[3] for x in new if x[3]]})
+    return dated, used
+
+
+def has_new_year(group: list[dict], today: date, year: int) -> bool:
+    """A Mass for New Year or the Epiphany, not only for St Stephen's Day and the Sundays."""
+    return any((d.month, d.day) in NEW_YEAR and not conf for d, conf, *_ in _later(group, today, year)[0])
+
+
+def _body_later(group: list[dict], today: date, year: int) -> tuple[list[str], list[dict], str, dict[bool, list[str]]]:
+    """As _body, for the days after Christmas. Each day goes when it is over."""
+    dated, used = _later(group, today, year)
+    if not any(not conf for _, conf, *_ in dated):
+        return [], [], "", {False: [], True: []}
+    rows = [r for line in dated for r in _day_rows([line[2]], None, False, line[4])]
+    church = one_church(rows)
+    places = {near: [r["place"] for r in rows if r.get("place") and bool(r.get("near")) == near] for near in (False, True)}
+    parts = [f'<div data-until="{d}">{_days([x for x in dated if x[0] == d], church)}</div>' for d in sorted({x[0] for x in dated})]
+    return parts, used, church, places
+
+
+def last_day(group: list[dict], today: date, year: int) -> date:
+    return max((x[0] for x in _later(group, today, year)[0]), default=date(year, 12, 25))
+
+
+def later_on_parish_page(group: list[dict], *, today: date, year: int, name: str, slug: str) -> str:
+    """The Masses after Christmas on the parish's own page, from St Stephen's Day until the last of them."""
+    parts, used, church, _ = _body_later(group, today, year)
+    if not parts:
+        return ""
+    title = "New Year and Epiphany Masses" if has_new_year(group, today, year) else "Masses after Christmas"
+    under = html.escape(church) if church and key_words(church) not in key_words(" ".join(names(group))) else ""
+    return (f'<section class="pp pp-here" id="pp-new-year" data-from="{year}-12-26" data-until="{last_day(group, today, year)}" hidden aria-label="{title}"><article class="px"><h2>{title}</h2>'
+            + (f'<p class="dio">{under}</p>' if under else "") + "".join(parts)
+            + f'<p class="from">{"<br>".join(_source(e) for e in used[:2])}<br><strong>{CARE_TEXT}</strong></p>'
+            f'<p class="from"><a href="/new-year/{slug}/">New Year Masses in other {html.escape(name)} parishes</a></p></article></section>')
+
+
 def on_parish_page(group: list[dict], *, today: date, year: int, name: str, slug: str) -> str:
-    """The same Christmas times on the parish's own page, near the top; '' when it has no Masses. Gone after St Stephen's Day."""
+    """The same Christmas times on the parish's own page, near the top; '' when it has no Masses. Gone after Christmas Day, when
+    later_on_parish_page takes over."""
     parts, used, church, _ = _body(group, today, year)
     if not parts or not has_masses(group):
         return ""
@@ -502,15 +556,16 @@ def on_parish_page(group: list[dict], *, today: date, year: int, name: str, slug
     under = [f"For {', '.join(called[:-1])} and {called[-1]}"] if len(called) > 1 else []
     if church and key_words(church) not in key_words(" ".join(called)):
         under.append(church)
-    return (f'<section class="pp pp-here" id="pp-christmas" data-until="{year}-12-26" aria-label="Christmas Mass times"><article class="px"><h2>Christmas Masses</h2>'
+    return (f'<section class="pp pp-here" id="pp-christmas" data-until="{year}-12-25" aria-label="Christmas Mass times"><article class="px"><h2>Christmas Masses</h2>'
             + (f'<p class="dio">{html.escape(". ".join(under))}</p>' if under else "") + "".join(parts)
             + f'<p class="from">{"<br>".join(_source(e) for e in used[:2])}<br><strong>{CARE_TEXT}</strong></p>'
             f'<p class="from"><a href="/christmas/{slug}/">Christmas Masses in other {html.escape(name)} parishes</a></p></article></section>')
 
 
-def card(group: list[dict], *, today: date, year: int, diocese: str = "") -> str:
+def card(group: list[dict], *, today: date, year: int, diocese: str = "", later: bool = False) -> str:
+    """*later*: the days after Christmas."""
     first = group[0]
-    parts, used, church, places = _body(group, today, year)
+    parts, used, church, places = (_body_later if later else _body)(group, today, year)
     if not parts:
         return ""
     sources = "<br>".join(_source(e) for e in used[:2])
@@ -526,7 +581,8 @@ def card(group: list[dict], *, today: date, year: int, diocese: str = "") -> str
     only = f' data-c="{html.escape(church)}"' if church else ""
     under = ", ".join(x for x in ("" if key_words(church) in said else html.escape(church), "" if where and key_words(where) in said else html.escape(where),
                                   html.escape(f"{diocese} diocese") if diocese else "") if x)
-    return (f'<article class="px" data-n="{html.escape("|".join(key_words(n) for n in called))}" data-k="{html.escape(find)}"{only}'
+    until = f' data-until="{last_day(group, today, year)}"' if later else ""
+    return (f'<article class="px" data-n="{html.escape("|".join(key_words(n) for n in called))}" data-k="{html.escape(find)}"{only}{until}'
             + (f' data-z="{html.escape(nearby)}"' if nearby else "") + ">"
             f"<h3>{title}</h3>"
             + (f'<p class="dio">{under}</p>' if under else "")
@@ -554,7 +610,7 @@ def diocese_page(name: str, slug: str, entries: list[dict], missing: list[tuple[
     n = how_many([g for g in groups if has_masses(g)])
     said = f"{n} parish{'' if n == 1 else 'es'} with times so far." if cards else "No times found yet."
     out = [f'<a class="back" href="/christmas/">← All of Ireland</a><h1>Christmas Mass times {year} in {html.escape(name)}</h1>',
-           f'<p class="lead">{said}</p>{CARE}<div class="top"><span id="pp-share-here"></span></div>']
+           f'{_OVER.format(year=year, link=f"/new-year/{slug}/")}<p class="lead">{said}</p>{CARE}<div class="top"><span id="pp-share-here"></span></div>']
     if len(cards) > 8:
         out.append(_find("Your parish, church or town"))
     out.append('<div id="px-rest">')
@@ -572,6 +628,51 @@ def diocese_page(name: str, slug: str, entries: list[dict], missing: list[tuple[
     return "".join(out)
 
 
+_OVER = '<p class="care" data-from="{year}-12-26" hidden><a href="{link}"><strong>New Year and Epiphany Masses are here</strong></a>. This page is about Christmas Eve and Christmas Day.</p>'
+
+
+def _later_groups(entries: list[dict], today: date, year: int) -> tuple[list[list[dict]], list[list[dict]]]:
+    """(the parishes with a Mass for New Year or the Epiphany, those with one for St Stephen's Day or a Sunday only)."""
+    groups = [g for g in parishes(entries) if _body_later(g, today, year)[0]]
+    return [g for g in groups if has_new_year(g, today, year)], [g for g in groups if not has_new_year(g, today, year)]
+
+
+def new_year_diocese_page(name: str, slug: str, entries: list[dict], *, today: date, year: int) -> str:
+    main, rest = _later_groups(entries, today, year)
+    n = how_many(main)
+    said = f"{n} parish{'' if n == 1 else 'es'} with times so far." if main else "No New Year or Epiphany times found yet."
+    out = [f'<a class="back" href="/new-year/">← All of Ireland</a><h1>New Year and Epiphany Masses in {html.escape(name)}</h1>',
+           f'<p class="lead">{said} More are added as the parish newsletters come out.</p>{CARE}<div class="top"><span id="pp-share-here"></span></div>']
+    if len(main) + len(rest) > 8:
+        out.append(_find("Your parish, church or town"))
+    out.append('<div id="px-rest">')
+    if main:
+        out.append(f'<div class="board">{"".join(card(g, today=today, year=year, later=True) for g in main)}</div>')
+    if rest:
+        over = max(last_day(g, today, year) for g in rest)
+        out.append(f'<section data-until="{over}"><h2>Between Christmas and New Year</h2><div class="board">{"".join(card(g, today=today, year=year, later=True) for g in rest)}</div></section>')
+    out.append(f'</div><p class="from"><a href="/dioceses/{slug}/">All {html.escape(name)} newsletters</a></p>')
+    return "".join(out)
+
+
+def new_year_ireland_page(dioceses: list[tuple[str, str, list[dict]]], *, today: date, year: int) -> str:
+    """dioceses: (name, slug, entries), A to Z."""
+    total, links, every = 0, [], []
+    for name, slug, entries in dioceses:
+        main, rest = _later_groups(entries, today, year)
+        n = how_many(main)
+        total += n
+        links.append(f'<li><a href="/new-year/{slug}/">{html.escape(name)} <small>{f"{n} parish" + ("" if n == 1 else "es") if n else "none yet"}</small></a></li>')
+        cards = "".join(card(g, today=today, year=year, diocese=name, later=True) for g in [*main, *rest])
+        if cards:
+            every.append(f'<details id="{slug}"><summary>{html.escape(name)}</summary><div class="board">{cards}</div></details>')
+    return (f'<h1>New Year and Epiphany Masses</h1><p class="lead">New Year\'s Eve, New Year\'s Day and Epiphany Masses from {total} parishes across Ireland so far. '
+            f'More are added as the parish newsletters come out.</p>{CARE_FIRST}'
+            f'{_find("Your parish, church or town")}<div id="px-rest"><h2>Or choose a diocese</h2><ul class="dios">{"".join(links)}</ul>'
+            f'<div class="top" style="margin-top:22px"><span id="pp-share-here"></span></div><p class="care">{CARE_MORE}</p>'
+            f'<div class="every"><h2>The whole list on one page</h2>{"".join(every)}</div></div>')
+
+
 def ireland_page(dioceses: list[tuple[str, str, list[dict]]], *, today: date, year: int) -> str:
     """dioceses: (name, slug, entries), A to Z."""
     total = 0
@@ -585,7 +686,7 @@ def ireland_page(dioceses: list[tuple[str, str, list[dict]]], *, today: date, ye
         links.append(f'<li><a href="/christmas/{slug}/">{html.escape(name)} <small>{count}</small></a></li>')
         if cards:
             every.append(f'<details id="{slug}"><summary>{html.escape(name)}, {count}</summary><div class="board">{"".join(cards)}</div></details>')
-    return (f'<h1>Christmas Mass times {year}</h1><p class="lead">Christmas Eve and Christmas Day Masses from {total} parishes across Ireland.</p>{CARE_FIRST}'
+    return (f'<h1>Christmas Mass times {year}</h1>{_OVER.format(year=year, link="/new-year/")}<p class="lead">Christmas Eve and Christmas Day Masses from {total} parishes across Ireland.</p>{CARE_FIRST}'
             f'{_find("Your parish, church or town")}<div id="px-rest"><h2>Or choose a diocese</h2><ul class="dios">{"".join(links)}</ul>'
             f'<div class="top" style="margin-top:22px"><span id="pp-share-here"></span></div><p class="care">{CARE_MORE}</p>'
             f'<div class="every"><h2>The whole list on one page</h2>{"".join(every)}</div></div>')

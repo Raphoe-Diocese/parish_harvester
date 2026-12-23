@@ -74,12 +74,17 @@
   var STAR = '<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' +
     '<path fill="#c9a227" d="M12 1.5l2.6 7.1h7.4l-6 4.5 2.3 7.2L12 15.9l-6.3 4.4L8 13.1 2 8.6h7.4z"/></svg>';
 
-  /* A box marked data-until="2026-12-26" is gone the day after, without a site rebuild. */
+  /* A box marked data-until="2026-12-25" is gone the day after, and one marked data-from="2026-12-26" (and hidden) comes that
+     day, without a site rebuild. */
   function endOld(doc, now) {
     var two = function (n) { return (n < 10 ? "0" : "") + n; };
     var today = now.getFullYear() + "-" + two(now.getMonth() + 1) + "-" + two(now.getDate());
-    var boxes = doc.querySelectorAll ? doc.querySelectorAll("[data-until]") : [];
-    for (var i = 0; i < boxes.length; i++) if (today > boxes[i].getAttribute("data-until")) boxes[i].hidden = true;
+    var all = doc.querySelectorAll ? doc.querySelectorAll("[data-from],[data-until]") : [];
+    for (var i = 0; i < all.length; i++) {
+      var from = all[i].getAttribute("data-from"), until = all[i].getAttribute("data-until");
+      if (until && today > until) all[i].hidden = true;
+      else if (from && today >= from) all[i].hidden = false;
+    }
   }
 
   function apply(doc, now) {
@@ -101,7 +106,7 @@
     doc.head.appendChild(css);
 
     var path = (doc.location && doc.location.pathname) || "/";
-    var showRibbon = path === "/" || /\/index\.html$/.test(path) && path.split("/").length <= 2 || /^\/christmas\//.test(path);
+    var showRibbon = path === "/" || /\/index\.html$/.test(path) && path.split("/").length <= 2 || /^\/(christmas|new-year)\//.test(path);
     if (!showRibbon) return s;
     var ribbon = doc.createElement("div");
     ribbon.className = "pp-season-ribbon";

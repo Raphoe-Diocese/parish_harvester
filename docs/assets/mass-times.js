@@ -4,6 +4,7 @@
   "use strict";
   var box = document.getElementById("px-find"), found = document.getElementById("px-found");
   var said = document.getElementById("px-said"), rest = document.getElementById("px-rest");
+  var late = location.pathname.indexOf("/new-year/") === 0;  // the days after Christmas have pages of their own
   // A link to one diocese (/christmas/#raphoe) opens that part of the list.
   function openPart() {
     var part = null;
@@ -37,14 +38,14 @@
   }
   function lost() {
     if (rest.querySelector(".dios")) say("No parish found by that name. Try fewer letters, or choose a diocese below.");
-    else say("No parish found by that name here. Try fewer letters, or", [["search all of Ireland", "", "/christmas/"]]);
+    else say("No parish found by that name here. Try fewer letters, or", [["search all of Ireland", "", late ? "/new-year/" : "/christmas/"]]);
   }
   function others(q, mine, shown) {
     function use() {
       if (mine !== turn) return;
       var hits = (list || []).filter(function (p) { return (" " + flat(p[0] + " " + (p[3] || ""))).indexOf(" " + q) >= 0 && !shown[p[2]]; }).slice(0, 6);
       if (!Object.keys(shown).length) {
-        if (hits.length) say("No Christmas times found yet. Open the parish page:", hits);
+        if (hits.length) say("No " + (late ? "New Year" : "Christmas") + " times found yet. Open the parish page:", hits);
         else lost();
         rest.hidden = !!hits.length;
       }
@@ -57,7 +58,10 @@
     found.textContent = "";
     if (q.length < 2) { found.hidden = true; rest.hidden = false; say(""); return; }
     var words = q.split(" "), hits = [];
-    cards.forEach(function (c) { var s = score(c, q, words); if (s >= 0) hits.push([s, c]); });
+    cards.forEach(function (c) {
+      if (c.el.hidden || c.el.closest && c.el.closest("section[hidden]")) return;  // its days are over
+      var s = score(c, q, words); if (s >= 0) hits.push([s, c]);
+    });
     // A church that stands on no card of its own: the neighbour whose newsletter prints it.
     if (!hits.length) cards.forEach(function (c) { if (c.z.indexOf(" " + q) >= 0) hits.push([4, c]); });
     hits.sort(function (a, b) { return a[0] - b[0] || (a[1].n < b[1].n ? -1 : 1); });
