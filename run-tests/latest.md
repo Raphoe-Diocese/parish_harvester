@@ -1,16 +1,18 @@
-# Run tests — run 51301879348
+# Run tests — run 51312966405
 
-- Title: Merge pull request #855 from Raphoe-Diocese/claude/christmas-late
-- Event: push · branch main · commit 1331380f
-- Started: 2026-12-23T09:48:37Z · updated: 2026-12-23T09:55:05Z
-- Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/51301879348
+- Title: No more dead ends: the parish's own link on every page, and said at the top when there is no newsletter
+- Event: pull_request · branch claude/no-dead-ends · commit 225427e9
+- Started: 2026-12-23T10:46:17Z · updated: 2026-12-23T10:46:39Z
+- Result: **cancelled**
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/51312966405
 
 ## Jobs
 
-- test: success
+- test: cancelled
+    - step 'Run actions/checkout@v5': cancelled
 
-## Warnings and errors (0)
+## Warnings and errors (2)
 
+- failure: 2
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/51301879348) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/51312966405) for details.
