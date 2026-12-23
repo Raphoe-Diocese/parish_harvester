@@ -5,15 +5,11 @@ import json
 import tempfile
 import unittest
 from datetime import date
-from email.message import EmailMessage
-from io import BytesIO
 from pathlib import Path
-from unittest.mock import MagicMock, patch
-from urllib.error import HTTPError
+from unittest.mock import patch
 
 from harvester.replay import (
     RecipeReplayError,
-    _fetch_short_ua_hit,
     _http_body_is_html,
     _inject_html_base_href,
     _recipe_http_first_html,
@@ -71,6 +67,9 @@ class _FakePage:
 
 
 class _FakeContext:
+    def on(self, *a):
+        pass
+
     def __init__(self) -> None:
         self.page = _FakePage()
         self.closed = False
@@ -130,62 +129,6 @@ class MagherafeltHttpFirstTests(unittest.TestCase):
             _http_body_is_html(b"%PDF-1.7 fake", {"content-type": "application/pdf"})
         )
 
-    def test_short_ua_mozilla_then_curl_returns_html(self) -> None:
-        uas: list[str] = []
-        page = (
-            b"<!DOCTYPE HTML><html><head><title>403 Forbidden</title></head>"
-            b"<body><h1>Forbidden</h1></body></html>"
-        )
-
-        def fake_urlopen(req, timeout=None, context=None, cookie_jar=None):
-            ua = req.get_header("User-agent") or ""
-            uas.append(ua)
-            if ua == "curl/8.5.0":
-                resp = MagicMock()
-                resp.status = 200
-                resp.read.return_value = MAGHERAFELT_HTML
-                resp.headers = {"Content-Type": "text/html; charset=UTF-8"}
-                resp.__enter__.return_value = resp
-                resp.__exit__.return_value = False
-                return resp
-            raise HTTPError(
-                req.full_url, 403, "Forbidden", EmailMessage(), BytesIO(page)
-            )
-
-        with patch("harvester.replay._urlopen_ipv4", side_effect=fake_urlopen):
-            hit = _fetch_short_ua_hit(MAGHERAFELT_URL, 5)
-        self.assertIsNotNone(hit)
-        body, headers = hit
-        self.assertEqual(body, MAGHERAFELT_HTML)
-        self.assertIn("html", (headers.get("content-type") or "").lower())
-        self.assertEqual(uas, ["Mozilla/5.0", "curl/8.5.0"])
-
-    def test_batch_discovery_user_agent_recovers_siteground_waf(self) -> None:
-        attempts: list[str] = []
-
-        def fake_urlopen(req, timeout=None, context=None, cookie_jar=None):
-            ua = req.get_header("User-agent") or ""
-            attempts.append(ua)
-            if ua == "ParishPress-BatchDiscovery/1.0 (+https://www.parishpress.ie/)":
-                resp = MagicMock()
-                resp.status = 200
-                resp.read.return_value = MAGHERAFELT_HTML
-                resp.headers = {"Content-Type": "text/html; charset=UTF-8"}
-                resp.__enter__.return_value = resp
-                resp.__exit__.return_value = False
-                return resp
-            raise HTTPError(req.full_url, 403, "Forbidden", EmailMessage(), BytesIO(b"403"))
-
-        with patch("harvester.replay._urlopen_ipv4", side_effect=fake_urlopen):
-            hit = _fetch_short_ua_hit(MAGHERAFELT_URL, 5)
-        self.assertIsNotNone(hit)
-        self.assertEqual(hit[0], MAGHERAFELT_HTML)
-        self.assertEqual(
-            attempts,
-            ["Mozilla/5.0", "curl/8.5.0",
-             "ParishPress-BatchDiscovery/1.0 (+https://www.parishpress.ie/)"],
-        )
-
     def test_replay_prints_fetched_html_without_goto(self) -> None:
         import asyncio
 
@@ -213,7 +156,7 @@ class MagherafeltHttpFirstTests(unittest.TestCase):
             dest = root / "out.pdf"
             recipe_path.write_text(json.dumps(_recipe_payload()), encoding="utf-8")
             with patch(
-                "harvester.replay._fetch_short_ua_hit",
+                "harvester.replay._fetch_plain_hit",
                 return_value=(
                     MAGHERAFELT_HTML,
                     {"content-type": "text/html; charset=UTF-8"},
@@ -252,7 +195,7 @@ class MagherafeltHttpFirstTests(unittest.TestCase):
             recipe_path = root / "magherafelt.json"
             dest = root / "out.pdf"
             recipe_path.write_text(json.dumps(_recipe_payload()), encoding="utf-8")
-            with patch("harvester.replay._fetch_short_ua_hit", return_value=None):
+            with patch("harvester.replay._fetch_plain_hit", return_value=None):
                 with self.assertRaises(RecipeReplayError) as ctx:
                     asyncio.run(
                         replay_recipe(

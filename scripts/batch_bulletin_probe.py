@@ -57,11 +57,9 @@ def allowed(url: str) -> bool:
     return p.scheme in ("https", "http") and bool(p.hostname) and host(url) not in SOCIAL
 
 
-# Some parish hosts refuse an unknown client name but serve the short
-# "Mozilla/5.0" or curl/8.5.0 strings the harvest already uses (recipe notes
-# for Togher, Donaghmore-Knockea, Sandyford). 02/12/2026: 156 of 836 leads
-# were "unreachable". Try the honest name first, the others only on failure.
-FALLBACK_USER_AGENTS = ("Mozilla/5.0", "curl/8.5.0")
+# Only in our own name (harvester/config.py says why). It asked again as a
+# browser and as curl until 23/12/2026.
+FALLBACK_USER_AGENTS = ()
 
 
 _last_error = threading.local()
@@ -94,8 +92,7 @@ def url_variants(url: str) -> list[str]:
 def fetch(url: str, limit: int, timeout: int = 12) -> tuple[bytes, str, str]:
     """Tolerant GET for small volunteer-run sites.
 
-    Order: the URL as given (honest agent, then browser agents, the last one
-    with a longer timeout); then www/no-www and http/https variants; then, only
+    Order: the URL as given, once more with a longer timeout; then www/no-www and http/https variants; then, only
     for a broken or expired certificate, once without checking it (reading a
     public page; the harvest re-downloads and re-checks anything it uses).
     """
@@ -129,8 +126,7 @@ def fetch(url: str, limit: int, timeout: int = 12) -> tuple[bytes, str, str]:
     return b"", "", ""
 
 
-BROWSER_AGENT = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
-                 "(KHTML, like Gecko) Chrome/124.0 Safari/537.36")
+BROWSER_AGENT = USER_AGENT
 _NO_VERIFY = ssl.create_default_context()
 _NO_VERIFY.check_hostname = False
 _NO_VERIFY.verify_mode = ssl.CERT_NONE

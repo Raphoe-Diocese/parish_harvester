@@ -30,6 +30,15 @@ def _keep_retry_queue_out_of_the_repo(tmp_path, monkeypatch):
 
 
 @pytest.fixture(autouse=True)
+def _no_website_is_left_alone_yet(monkeypatch):
+    """A website that asks for proof of a human is left alone for the rest of a run (harvester/human_check.py): each test is a run."""
+    from harvester import human_check
+
+    monkeypatch.setattr(human_check, "_left", set())
+    yield
+
+
+@pytest.fixture(autouse=True)
 def _keep_vision_cache_out_of_the_repo(tmp_path, monkeypatch):
     """Tests must never read or write Bulletins/ocr_vision_cache.json. On a
     GitHub runner repo_root() is GITHUB_WORKSPACE, so a test that read the

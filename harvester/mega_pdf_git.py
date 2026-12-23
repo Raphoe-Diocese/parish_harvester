@@ -64,6 +64,10 @@ GENERATED_HARVEST_FILES = frozenset(
         # batch scanner. The scanner re-adds its finds from its week ledger on
         # every run, so a harvest keeping its own copy on a clash loses nothing.
         "parishes/discovery_memory.json",
+        # Where each newsletter stood, week by week (harvester/last_look.py): rebuilt from parish_status.json after every harvest.
+        "parishes/where_found.json",
+        # The marks of each parish's newsletter (harvester/paper_marks.py): learnt again from the newsletters after every harvest.
+        "parishes/paper_marks.json",
         # First sighting of each parish's newsletter per week (harvester/arrivals.py).
         # Clashes merge both sides, keeping the earliest time (07/12/2026).
         "parishes/arrival_log.json",

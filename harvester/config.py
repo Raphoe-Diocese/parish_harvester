@@ -25,6 +25,11 @@ PAGE_LOAD_TIMEOUT_MS: int = 90_000   # 90 s per page request (slow parish hostin
 TOTAL_TIMEOUT_S: int = 180           # 3 min default parish budget
 CONCURRENCY: int = 3                 # fewer parallel tabs = fewer CI false timeouts
 
+# We say who we are. Until 23/12/2026 the harvest called itself Chrome. Asked once each way that evening for the 551 newsletters
+# of 20/12, 64 parish websites turned "Chrome" away and gave the paper to this name; not one did the opposite. A website that
+# refuses this name is left alone.
+OUR_NAME: str = "ParishPress/1.0 (+https://www.parishpress.ie/; newsletters of Irish parishes)"
+
 # Extra headroom on top of recipe/trainer timings (extension uses the same values).
 HARVEST_TIMEOUT_BUFFER_S: int = 10
 HARVEST_TIMEOUT_BUFFER_MS: int = 10_000
