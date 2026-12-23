@@ -10,28 +10,36 @@ concurrency:
 jobs:
   look:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 60
     strategy:
       fail-fast: false
       matrix:
-        part: [1, 2, 3, 4]
+        diocese: [raphoe_diocese, achonry_diocese, ardagh_diocese, armagh_diocese, cashel_and_emly_diocese, clogher_diocese, cloyne_diocese, cork_and_ross, derry_diocese, down_and_connor, dromore_diocese, dublin_diocese, elphin_diocese, ferns_diocese, galway_diocese, kerry_diocese, kildare_and_leighlin_diocese, killala_diocese, killaloe_diocese, kilmore_diocese, limerick_diocese, clonfert_diocese, meath_diocese, ossory_diocese, tuam_diocese, waterford_and_lismore_diocese]
     steps:
       - uses: actions/checkout@v5
         with:
+          ref: claude/christmas-break
+          persist-credentials: false
+      - uses: actions/checkout@v5
+        with:
+          path: _trial
           persist-credentials: false
           sparse-checkout: |
             trial
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
+          cache: 'pip'
+          cache-dependency-path: requirements.txt
       - run: |
-          pip install -q playwright pillow
+          pip install -q -r requirements.txt
           for a in 1 2 3; do python -m playwright install --with-deps chromium && break; sleep 20; done
-      - run: timeout 2100 bash trial/two.sh ${{ matrix.part }}
+          sudo apt-get update -qq -y && sudo apt-get install -qq -y --no-install-recommends libreoffice-writer ghostscript tesseract-ocr tesseract-ocr-eng >/dev/null
+      - run: timeout 3000 python _trial/trial/break_look.py ${{ matrix.diocese }} 2026-12-27
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: trial-look-${{ matrix.part }}
+          name: trial-look-${{ matrix.diocese }}
           path: trial-out
           if-no-files-found: ignore
           retention-days: 7
