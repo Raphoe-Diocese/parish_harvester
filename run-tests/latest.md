@@ -1,10 +1,10 @@
-# Run tests — run 51296628270
+# Run tests — run 51297839670
 
-- Title: Nine more newsletters of this week, and their Christmas Masses
-- Event: pull_request · branch claude/late-papers · commit 7943c7fa
-- Started: 2026-12-23T09:21:01Z · updated: 2026-12-23T09:27:00Z
+- Title: Merge pull request #854 from Raphoe-Diocese/claude/late-papers
+- Event: push · branch main · commit f1753131
+- Started: 2026-12-23T09:27:20Z · updated: 2026-12-23T09:33:26Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/51296628270
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/51297839670
 
 ## Jobs
 
@@ -13,4 +13,4 @@
 ## Warnings and errors (0)
 
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/51296628270) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/51297839670) for details.
