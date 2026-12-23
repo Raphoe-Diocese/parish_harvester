@@ -1,1 +1,1 @@
-python trial/cam_look.py $1
+python trial/cam2.py $1
