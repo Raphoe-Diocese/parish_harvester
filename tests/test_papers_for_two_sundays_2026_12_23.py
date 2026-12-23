@@ -5,6 +5,7 @@ as one that gives that Sunday too (parishes/also_for_later_sundays.json). Its ow
 """
 import json
 import re
+import subprocess
 from datetime import date
 from pathlib import Path
 
@@ -20,6 +21,7 @@ from harvester.report_quality import reject_future_dated_downloads
 from harvester.stitcher import stitch_mega_pdf
 from ocr import bulletin_layout as layout, parish_pages
 from scripts import also_for_later_sundays as tool
+from scripts import put_in_parish_paper as put_in_tool
 
 T = date(2026, 12, 27)
 WEEK, LAST = T.isoformat(), "2026-12-20"
@@ -186,3 +188,40 @@ def test_the_list_that_is_kept_is_whole():
         for key, row in rows.items():
             assert re.fullmatch(r"[0-9a-f]{64}", row["sha256"]) and row["why"].strip(), key
             assert 0 < (date.fromisoformat(day) - date.fromisoformat(row["printed"])).days <= 14, key
+
+
+def test_words_a_person_typed_stay_with_their_paper(tmp_path, monkeypatch):
+    """Eleven scans that a person typed stay up for 27/12: the Sunday run reads every page again and would lose those words."""
+    head = '<header class="ocr-parish-masthead" data-parish-name="{0}"><h2>{0}</h2></header>\n<p class="page-label">Page {1}</p>'
+    page = "<div>" + "".join(head.format(n, p) + f"<p>{n} typed</p>\n<hr>\n" for n, p in (("A &amp; Co", 4), ("B", 5), ("C", 7))) + "</div>"
+    assert put_in_tool.words_on_page(page, "B") == '<p class="page-label">Page 1</p><p>B typed</p>'
+    assert put_in_tool.words_on_page(page, "C") == '<p class="page-label">Page 1</p><p>C typed</p>'
+    assert put_in_tool.words_on_page(page, "D") == ""
+    # last week's page is cleared away before this runs, so it is taken from what was last published
+    docs = tmp_path / "docs"
+    (docs / "bulletins").mkdir(parents=True)
+    for day, text in ((LAST, page), ("2026-12-13", "older")):
+        (docs / "bulletins" / f"raphoe-{day}-ocr.html").write_text(text)
+    monkeypatch.chdir(tmp_path)
+    git = ["git", "-c", "user.name=t", "-c", "user.email=t"]
+    for what in (["init", "-q"], ["add", "."], ["commit", "-q", "-m", "x"]):
+        subprocess.run(git + what, check=True)
+    for old in (docs / "bulletins").iterdir():
+        old.unlink()
+    (docs / "mega_pdf").mkdir()
+    (docs / "mega_pdf" / "raphoe_mega_bulletin.pages.json").write_text(json.dumps(
+        {"parishes": {"a": {"display_name": "A & Co"}, "b": {"display_name": "B"}, "gone": {"display_name": "D"}}}))
+    status = tmp_path / "parish_status.json"
+    status.write_text(json.dumps({"target_date": WEEK, "parishes": {
+        "a": {"last_pdf_sha256": "a" * 64}, "b": {"last_pdf_sha256": "n" * 64}, "c": {"last_pdf_sha256": "c" * 64}, "gone": {"last_pdf_sha256": "d" * 64}}}))
+    for key, sha, diocese in (("a", "a", "raphoe"), ("b", "b", "raphoe"), ("c", "c", "derry"), ("gone", "d", "raphoe")):
+        put_in_tool.note_typed(diocese, key, sha * 64, put_in_tool.typed_json(status))
+    put = []
+    monkeypatch.setattr(put_in_tool, "put_words", lambda *what: put.append(what[:3]))
+    assert put_in_tool.typed_again("raphoe", Path("docs"), status) == ["a"]      # b has a newer paper, c is in another diocese
+    assert put == [("raphoe", "a", '<p class="page-label">Page 1</p><p>A &amp; Co typed</p>')]
+    # the copy the page is made from knows that the paper is for this Sunday too
+    (tmp_path / "also_for_later_sundays.json").write_text(json.dumps({WEEK: {"a": {"sha256": "a" * 64, "printed": LAST}}}))
+    (tmp_path / "work").mkdir()
+    assert papers_for_this_sunday_too(WEEK, put_in_tool._copy(status, str(tmp_path / "work"))) == {"a": LAST}
+    assert "scripts.put_in_parish_paper typed" in (Path(__file__).parent.parent / ".github/workflows/ocr-bulletin.yml").read_text()
