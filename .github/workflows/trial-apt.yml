@@ -7,38 +7,24 @@ permissions:
 jobs:
   setup:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:
-        way: [as-now, quick-limits, other-mirror]
-        n: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+        n: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40]
     steps:
-      - name: Ways
-        run: |
-          echo "image $ImageVersion"; cat /etc/apt/apt-mirrors.txt 2>/dev/null || true
-          way=${{ matrix.way }}
-          if [ "$way" != as-now ]; then
-            printf 'Acquire::Retries "5";\nAcquire::http::Timeout "15";\nAcquire::https::Timeout "15";\nDPkg::Lock::Timeout "60";\n' | sudo tee /etc/apt/apt.conf.d/99quick >/dev/null
-          fi
-          if [ "$way" = other-mirror ]; then
-            sudo sed -i 's#http://azure.archive.ubuntu.com#http://archive.ubuntu.com#g' /etc/apt/apt-mirrors.txt /etc/apt/sources.list /etc/apt/sources.list.d/* 2>/dev/null || true
-          fi
-          t0=$(date +%s)
-          sudo timeout -k 10 300 apt-get update -y 2>&1 | while IFS= read -r l; do echo "$(date +%T) $l"; done | tail -25
-          t1=$(date +%s); echo "UPDATE $way ${{ matrix.n }} $((t1-t0)) seconds"
-          sudo timeout -k 10 600 apt-get install -y --no-install-recommends libreoffice-writer ghostscript tesseract-ocr tesseract-ocr-eng 2>&1 | while IFS= read -r l; do echo "$(date +%T) $l"; done > /tmp/log
-          t2=$(date +%s); echo "INSTALL $way ${{ matrix.n }} $((t2-t1)) seconds"
-          tail -30 /tmp/log
-          command -v soffice && command -v tesseract && echo "RESULT $way ${{ matrix.n }} good $((t2-t0))" || echo "RESULT $way ${{ matrix.n }} BAD $((t2-t0))"
-      - name: Browser without extra packages
-        run: |
+      - uses: actions/checkout@v5
+        with:
+          ref: claude/christmas-break
+          persist-credentials: false
+          sparse-checkout: |
+            scripts
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: |
           pip install -q playwright==1.49.1
-          t0=$(date +%s)
-          timeout -k 10 300 python -m playwright install chromium >/dev/null 2>&1 || true
-          python - <<'PY' && echo "BROWSER good $(( $(date +%s)-t0 ))" || echo "BROWSER BAD"
-          from playwright.sync_api import sync_playwright
-          with sync_playwright() as p:
-              b = p.chromium.launch(); page = b.new_page(); page.set_content("<h1>Aifreann</h1>"); page.pdf(path="/tmp/a.pdf"); b.close()
-          import os; assert os.path.getsize("/tmp/a.pdf") > 500
-          PY
+          t=$(date +%s); bash scripts/set_up_runner.sh > /tmp/log 2>&1 && r=good || r=BAD
+          echo "RESULT ${{ matrix.n }} $r $(( $(date +%s)-t )) $(grep -c '::warning' /tmp/log) $(command -v soffice || echo no-office) $(command -v tesseract || echo no-tesseract)"
+          grep '::warning\|The browser' /tmp/log || true
+          [ $r = good ]
