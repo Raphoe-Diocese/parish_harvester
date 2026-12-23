@@ -267,6 +267,9 @@ def test_a_diocese_website_needs_a_paper_to_compare_with(tmp_path):
     named = _pdf(tmp_path / "q.pdf", "MOYVANE PARISH NEWSLETTER", "27th December 2026")
     assert last_look.proof(named, "https://www.dioceseofkerry.ie/up/27.12.26.pdf", T, None, "", False, parish="Moyvane")
     assert not last_look.proof(named, "https://www.dioceseofkerry.ie/up/27.12.26.pdf", T, None, "", False, parish="Sneem")
+    plain = _pdf(tmp_path / "r.pdf", "27th December 2026")                                                  # Edenderry-20th-Dec-2026-A3.pdf
+    assert last_look.proof(plain, "https://www.dioceseofkerry.ie/up/Sneem-27.12.26.pdf", T, None, "", False, parish="Sneem")
+    assert not last_look.proof(plain, "https://www.dioceseofkerry.ie/up/Sneem-27.12.26.pdf", T, None, "", False, parish="Moyvane")
 
 
 @pytest.mark.parametrize("words", [["Please wait while your", "request is being verified..."], ["The requested page could not be found.", "Privacy Policy"], ["Newsletters", "Not Found"],
@@ -396,3 +399,21 @@ def test_a_download_button_and_a_page_before_loose_files(tmp_path, web):
                  "https://b.ie/newsletter/feast-of-the-holy-family-27th-december-2026/": "<p>words</p>", "https://b.ie/files/christmas-day-message.pdf": this(tmp_path)})
     look = last_look.find(T, {}, ["https://b.ie/newsletters/"], tmp_path / "b.pdf", get=get)
     assert look.page.endswith("holy-family-27th-december-2026/") and "https://b.ie/files/christmas-day-message.pdf" not in asked
+
+
+def test_the_list_at_the_address_that_never_changes(tmp_path, web):
+    """Creggan's list of bulletins was opened as "last week's address", found to be no paper, and never gone through."""
+    site, asked, get = web
+    listing = "https://a.ie/bulletins"
+    site.update({listing: '<a href="https://files.b.com/1/merged27thdec.pdf">Sunday 27th December</a>', "https://files.b.com/1/merged27thdec.pdf": this(tmp_path)})
+    look = last_look.find(T, {"2026-12-20": listing, "2026-12-13": listing}, [listing, "https://a.ie/"], tmp_path / "a.pdf", get=get)
+    assert look.file and look.url.endswith("merged27thdec.pdf") and asked.count(listing) == 1
+
+
+def test_a_file_that_the_parish_keeps_somewhere_else(tmp_path, web):
+    """Its own page links to Google Drive or Squarespace: the paper is its own. A link to another parish's or a diocese's website is not."""
+    site, asked, get = web
+    for n, (kept, elsewhere, taken) in enumerate([("https://files.b.com/x.pdf", frozenset(), True), ("https://drive.google.com/uc?export=download&id=1UzdvLEfNnuLoGkUyVqfBmL031L8PI", frozenset(), True),
+                                                  ("https://nextparish.ie/x.pdf", frozenset({"nextparish.ie"}), False), ("https://www.dublindiocese.ie/x.pdf", frozenset(), False)]):
+        site.update({"https://a.ie/": f'<a href="{kept}">Newsletter Sunday 27th December</a>', kept: this(tmp_path)})
+        assert bool(last_look.find(T, {}, ["https://a.ie/"], tmp_path / f"{n}.pdf", elsewhere=elsewhere, get=get).file) == taken, kept

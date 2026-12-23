@@ -142,6 +142,7 @@ class Offer:
     score: int
     guessed: bool = False
     news: bool = False  # the link, its name or the page it stands on is called newsletter
+    ours: bool = False  # it stands on the parish's own page, wherever the file itself is kept
 
     @property
     def said(self) -> str:
@@ -253,7 +254,7 @@ def day_named(text: str, target: date, url: str = "") -> date | None:
     return found
 
 
-def offers_on(links: list[tuple[str, str]], target: date, shapes: set[str], news_page: bool, posted: dict[str, date] | None = None) -> list[Offer]:
+def offers_on(links: list[tuple[str, str]], target: date, shapes: set[str], news_page: bool, posted: dict[str, date] | None = None, ours: bool = False) -> list[Offer]:
     """The links that can be this Sunday's newsletter, the likeliest first."""
     out = []
     for url, words in links:
@@ -275,7 +276,7 @@ def offers_on(links: list[tuple[str, str]], target: date, shapes: set[str], news
         score = (60 if day == target else 45 if near else 0) + 25 * same + 20 * news + 15 * fresh + 20 * (news_page and kind != "page")
         least = {"file": 20, "picture": 40, "page": 60}[kind]  # 40: named as last week's was, and put up this week (Wexford's page01-2.jpg)
         if score >= least:
-            out.append(Offer(url, words, kind, score, news=news or same or news_page))
+            out.append(Offer(url, words, kind, score, news=news or same or news_page, ours=ours))
     return sorted(out, key=lambda offer: -offer.score)
 
 
@@ -425,11 +426,11 @@ def proof(pdf: Path, url: str, target: date, last: Path | None, last_url: str, o
         return ""  # a blank page, a poster, "Please wait while your request is being verified": of 56 picture newsletters 51 had 175 words
     pages = [*read_pdf_page_texts(pdf), seen]
     text = re.sub(r"\s+", " ", " ".join(pages)).strip()
-    if not own_site and not _names(text[:300], parish):  # on a website of many parishes it must read like this one's
+    name = unquote(urlparse(url).path).rstrip("/").rsplit("/", 1)[-1]
+    if not own_site and not _names(text[:300], parish) and not _names(name, parish):  # on a website of many parishes it must read like this one's
         ours = kw._words(last) if last is not None else set()
         if len(ours) < 60 or len(ours & words) < 0.2 * len(ours | words):
             return ""
-    name = unquote(urlparse(url).path).rstrip("/").rsplit("/", 1)[-1]
     called = bool(_NEWS.search(f"{said} {name} {text[:600]}")) or bool(last_url) and shape(url) == shape(last_url)
     if not _is_a_newsletter(text, typed, called):
         return ""
@@ -470,16 +471,19 @@ def _pages(pdf: Path) -> int:
         return 0
 
 
-def find(target: date, trail: dict[str, str], starts: list[str], dest: Path, *, own: bool = True, last: Path | None = None, parish: str = "", others=frozenset(),
+def find(target: date, trail: dict[str, str], starts: list[str], dest: Path, *, own: bool = True, last: Path | None = None, parish: str = "", others=frozenset(), elsewhere=frozenset(),
          is_ours=lambda file: False, get=plain_get, seconds: float = 100, pause: float | None = None, look: Look | None = None) -> Look:
     """This Sunday's newsletter of one parish. *trail*: {Sunday: address} of earlier ones; *starts*: pages of its website.
 
     *own*: the website is not a diocese's or a webcam company's; there only the parish's own page and its next address count.
     *others*: the names of other parishes' papers on the same website (Clonfert's twelve, West Cork's five).
+    *elsewhere*: the websites of other parishes. A file kept anywhere else (Google Drive, Squarespace) is this parish's when its own page links to it.
     """
     look = look or Look()
     end = time.monotonic() + seconds
     pause = (1.0 if get is plain_get else 0.0) if pause is None else pause
+    from harvester.site_discovery import is_directory_url
+
     shut: set[str] = set()
     before = sorted(trail.items(), reverse=True)
     last_url = before[0][1] if before else ""
@@ -513,7 +517,7 @@ def find(target: date, trail: dict[str, str], starts: list[str], dest: Path, *, 
         with _ONE_READER:
             return judge(*paper, **said)
 
-    def judge(blobs: list[bytes], url: str, final: str, said: str = "", named: bool = True) -> bool:
+    def judge(blobs: list[bytes], url: str, final: str, said: str = "", named: bool = True, ours: bool = False) -> bool:
         if not _as_pdf(blobs, dest):
             return False
         if is_ours(dest):
@@ -521,7 +525,7 @@ def find(target: date, trail: dict[str, str], starts: list[str], dest: Path, *, 
                 look.met_ours = dest.rename(dest.with_suffix(".ours.pdf"))
             return False
         name = shape(url)
-        its_own = own and not others and _host(final) in homes or name in shapes and name not in others and says_whose(name)
+        its_own = mine(final) or ours and _host(final) not in elsewhere and not is_directory_url(final) or name in shapes and name not in others and says_whose(name)
         look.why = proof(dest, url, target, last, last_url, its_own, said, named, parish)
         if look.why:
             look.url, look.file = url, dest
@@ -530,10 +534,13 @@ def find(target: date, trail: dict[str, str], starts: list[str], dest: Path, *, 
         dest.unlink(missing_ok=True)
         return False
 
-    def take(url: str, said: str = "") -> bool:
+    def mine(address: str) -> bool:
+        return own and not others and _host(address) in homes
+
+    def take(url: str, said: str = "", ours: bool = False) -> bool:
         series = page_series(url, offers) if _FILE.search(url) else [url]
         parts = [got for page in series if (got := fetch(page, 25_000_000)) is not None]
-        return bool(parts) and keep([part[1] for part in parts], series[0], parts[0][2], said)
+        return bool(parts) and keep([part[1] for part in parts], series[0], parts[0][2], said, ours=ours)
 
     def takes_any_name(url: str, body: bytes) -> bool:
         """mayo.ie, charlevilleparish.ie and threepatrons.org hand over the same old paper whatever name is asked for."""
@@ -546,11 +553,15 @@ def find(target: date, trail: dict[str, str], starts: list[str], dest: Path, *, 
     guesses = [g for week, url in before[:3] for g in next_addresses(url, date.fromisoformat(week), target)]
     same_every_week = [url for url, n in Counter(url for _, url in before).items() if n > 1][:2]
     loose: set[str] = set()  # websites that take any name: guessing there brings nothing new
+    read: dict[str, tuple] = {}  # pages that were opened here and are gone through below
     for url in dict.fromkeys([*guesses[:14], *same_every_week]):
         if (guess := url not in same_every_week) and _host(url) in loose:
             continue
         got = fetch(url, 25_000_000)
         if got is None:
+            continue
+        if not guess and "html" in got[0]:
+            read[url] = got  # the list at the address that never changes (Creggan, Killannin, Kilskyre)
             continue
         if keep([got[1]], url, got[2], named=not guess):
             return look
@@ -562,11 +573,11 @@ def find(target: date, trail: dict[str, str], starts: list[str], dest: Path, *, 
         if "html" in got[0] and not _FILE.search(url) and urlparse(got[2]).path.strip("/") == urlparse(url).path.strip("/") and day_named(url.rstrip("/").rsplit("/", 1)[-1], target, url) == target:
             offers[url] = Offer(url, "", "page", 70, guessed=True)  # the newsletter is a web page of its own
     # 2. Its pages: the newsletter page first, then the front page, then what they call the newsletter.
-    pages = [url for url in dict.fromkeys(starts) if url and not _FILE.search(url)]
+    pages = [url for url in dict.fromkeys([*read, *starts]) if url and not _FILE.search(url)]
     opened, ours_there = 0, False
     while pages and opened < 8:
         page = pages.pop(0)
-        got = fetch(page)
+        got = read.pop(page, None) or fetch(page)
         if got is None:
             continue
         opened += 1
@@ -579,7 +590,7 @@ def find(target: date, trail: dict[str, str], starts: list[str], dest: Path, *, 
             continue
         links = links_on(body.decode("utf-8", "ignore"), final)
         ours_there = ours_there or any(unquote(url) == unquote(last_url) for url, _ in links)
-        for offer in offers_on(links, target, shapes, bool(_NEWS.search(final))):
+        for offer in offers_on(links, target, shapes, bool(_NEWS.search(final)), ours=mine(final)):
             if offer.url not in tried and offer.score > (offers[offer.url].score if offer.url in offers else 0):
                 offers[offer.url] = offer
         if not of_many(final):
@@ -593,18 +604,18 @@ def find(target: date, trail: dict[str, str], starts: list[str], dest: Path, *, 
             got = fetch(f"{root}/wp-json/wp/v2/media?per_page=40&orderby=date&order=desc&_fields=source_url,title,date")
             rows = _json_rows(got)
             posted = {row["source_url"]: day for row in rows if row.get("source_url") and (day := _day(row.get("date")))}
-            for offer in offers_on([(row["source_url"], _title(row)) for row in rows if row.get("source_url")], target, shapes, False, posted):
+            for offer in offers_on([(row["source_url"], _title(row)) for row in rows if row.get("source_url")], target, shapes, False, posted, mine(root)):
                 if offer.url not in tried and offer.score > (offers[offer.url].score if offer.url in offers else 0):
                     offers[offer.url] = offer
             if rows:
                 posts = _json_rows(fetch(f"{root}/wp-json/wp/v2/posts?per_page=20&_fields=link,title,date"))
                 posted = {row["link"]: day for row in posts if row.get("link") and (day := _day(row.get("date")))}
-                for offer in offers_on([(row["link"], _title(row)) for row in posts if row.get("link")], target, shapes, False, posted):
+                for offer in offers_on([(row["link"], _title(row)) for row in posts if row.get("link")], target, shapes, False, posted, mine(root)):
                     offers.setdefault(offer.url, offer)
     # 4. The likeliest first. This Sunday's own page comes before a file that nobody calls this Sunday's.
     for offer in sorted(offers.values(), key=lambda o: -o.score)[:8]:
         if offer.kind != "page":
-            if (not look.page or offer.score >= 80) and take(offer.url, offer.said):  # 80: a newsletter that names this very Sunday
+            if (not look.page or offer.score >= 80) and take(offer.url, offer.said, offer.ours):  # 80: a newsletter that names this very Sunday
                 return look
             continue
         if look.page:
@@ -614,7 +625,7 @@ def find(target: date, trail: dict[str, str], starts: list[str], dest: Path, *, 
         if got is None:
             continue
         for inner in offers_on(links_on(got[1].decode("utf-8", "ignore"), got[2]), target, shapes, True)[:3]:  # the newsletter can hang on that page
-            if inner.kind != "page" and inner.url not in tried and take(inner.url, f"{inner.said} {offer.said}"):
+            if inner.kind != "page" and inner.url not in tried and take(inner.url, f"{inner.said} {offer.said}", mine(got[2])):
                 return look
         look.page, look.said = offer.url, "" if offer.guessed else f"{offer.said} {unquote(offer.url).rstrip('/').rsplit('/', 1)[-1]}"  # or be it: for the browser to print
     if ours_there and not look.page and not any(offer.score >= 45 for offer in offers.values()):
@@ -683,6 +694,7 @@ def last_look(results: list, entries: list, target: date, raw_dir: Path, *, prin
     published_root, rows = published_root or kw.PUBLISHED_PARISH_PDFS, kw._status_rows(status_path or kw.PARISH_STATUS_JSON)
     by_key, known, jobs = {entry.key: entry for entry in entries}, trails(), []
     shared = neighbours(known)
+    everywhere = {_host(trail[max(trail)]) for trail in known.values() if trail} - _MANY
     for place, result in enumerate(results):
         entry, row = by_key.get(result.key), rows.get(result.key) or {}
         if entry is None or row.get("outcome") == "disabled" or not _is_empty(result, target):
@@ -701,16 +713,17 @@ def last_look(results: list, entries: list, target: date, raw_dir: Path, *, prin
         root = next((f"{urlparse(u).scheme}://{urlparse(u).netloc}/" for u in own), "")
         others = {name for u in starts for key, name in shared.get(_host(u), {}).items() if key != result.key}
         others |= {"?"} if recipe.get("parish_scoped_only") is True else set()  # its publisher has other parishes too
-        jobs.append((place, entry, row, trail, list(dict.fromkeys([*starts, *([root] if root else [])])), bool(own), others))
+        elsewhere = everywhere - {_host(u) for u in own}
+        jobs.append((place, entry, row, trail, list(dict.fromkeys([*starts, *([root] if root else [])])), bool(own), others, elsewhere))
     jobs.sort(key=lambda job: not job[3])  # time can run out: first those that had newsletters before
 
     def visit(job):
-        _, entry, row, trail, starts, own, others = job
+        _, entry, row, trail, starts, own, others, elsewhere = job
         ours = kw._published_pdf(entry.key, published_root)
         look = Look()
         dest = Path(raw_dir) / "last_look" / f"{entry.key}.pdf"
         try:
-            return find(target, trail, starts, dest, own=own, last=ours, parish=entry.display_name, others=others, is_ours=lambda file: kw._is_that_paper(row, ours, file), get=get, look=look)
+            return find(target, trail, starts, dest, own=own, last=ours, parish=entry.display_name, others=others, elsewhere=elsewhere, is_ours=lambda file: kw._is_that_paper(row, ours, file), get=get, look=look)
         except Exception as exc:  # noqa: BLE001 - a second look must never cost a diocese its harvest
             look.asked.append(f"{type(exc).__name__}: {exc}"[:200])
             return look
@@ -728,12 +741,14 @@ def last_look(results: list, entries: list, target: date, raw_dir: Path, *, prin
         page.unlink(missing_ok=True)
         page.parent.mkdir(parents=True, exist_ok=True)
     printed = print_pages([(job[1], look.page, pages[job[1].key]) for job, look in looks if job[1].key in pages]) if pages and print_pages else set()
-    for (place, entry, row, trail, _, own, others), look in looks:
+    for (place, entry, row, trail, _, own, others, _), look in looks:
         page, ours = pages.get(entry.key), kw._published_pdf(entry.key, published_root)
         if entry.key in printed and page.is_file() and len(kw._words(page)) >= 60 and not kw._is_that_paper(row, ours, page):
             look.why = proof(page, look.page, target, ours, max(trail.items())[1] if trail else "", own and not others, look.said, named=False, parish=entry.display_name)
             if look.why:
                 look.file, look.url = page, look.page
+        if page is not None and look.file is None:
+            look.turned_down.append(look.page[-110:] if entry.key in printed else f"could not be printed: {look.page[-90:]}")
         if look.file is not None:
             results[place] = FetchResult(key=entry.key, display_name=entry.display_name, status="ok", url=look.url, file_path=look.file, file_type="pdf",
                                          diagnosis={"recovery": "last_look", "proof": look.why})
