@@ -67,6 +67,9 @@ class _FakePage:
 
 
 class _FakeContext:
+    def on(self, *a):
+        pass
+
     def __init__(self) -> None:
         self.page = _FakePage()
         self.closed = False

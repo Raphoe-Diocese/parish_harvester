@@ -392,7 +392,7 @@ def not_this_parishs(pdf: Path, key: str, parish: str) -> str:
     if len(re.findall(r"[^\W\d_]{3,}", text)) < 40:
         return ""  # a scan that the free reader cannot read
     owner = paper_marks.whose(text, key)
-    if owner not in (paper_marks.STRANGE, paper_marks.ANOTHERS) or names_parish(re.sub(r"\s+", " ", text).strip()[:300], parish):
+    if owner not in (paper_marks.STRANGE, paper_marks.ANOTHERS) or names_parish(re.sub(r"\s+", " ", text).strip()[:300], parish, part=True):
         return ""  # Downpatrick's Mass sheet for Christmas Day has none of the marks, but "Parish of Downpatrick" at its head
     return "it is another parish's newsletter" if owner == paper_marks.ANOTHERS else "it has nothing of this parish's newsletter in it"
 

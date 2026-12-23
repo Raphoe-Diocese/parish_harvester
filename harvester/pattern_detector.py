@@ -137,6 +137,8 @@ async def detect_pattern(
         page = await context.new_page()
         for variant_url in variants:
             encoded = variant_url.replace(" ", "%20")
+            if human_check.left_alone(encoded):
+                return None
             try:
                 response = await page.request.fetch(
                     encoded,

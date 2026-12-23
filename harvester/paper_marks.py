@@ -6,8 +6,11 @@ parish's marks or more. The other six were a factsheet on Daniel O'Connell, a pr
 Downpatrick's Mass sheet (it has the parish's name at its head). Of all pairs of neighbours no newsletter passed for the neighbour's, but for those
 that bring out one together.
 
-parishes/paper_marks.json holds the marks as scrambled codes: no name, number or address can be read there. It is written after every harvest
-(python -m harvester.last_look). Marks that come back stay, those of one week (the dead, the lotto winners) go: it knows a parish better every Sunday.
+parishes/paper_marks.json holds the marks scrambled, so that nobody comes upon a name or a number there; whoever guesses one can test it, but every
+newsletter that they come from is on the site for all to read. It is written after every harvest (python -m harvester.last_look). Marks that come back
+stay, those of one week (the dead, the lotto winners) go: it knows a parish better every Sunday. A newsletter that is not like the ones before
+teaches nothing; after three Sundays of them the parish is learnt anew. A parish that we never had a newsletter of is known by its office's own
+phone number and e-mail address (parishes/parish_office_contacts.json).
 """
 from __future__ import annotations
 
@@ -20,8 +23,10 @@ from functools import lru_cache
 from pathlib import Path
 
 FILE = Path(__file__).resolve().parent.parent / "parishes" / "paper_marks.json"
+OFFICES = FILE.with_name("parish_office_contacts.json")
 ABOUT = ("Whose newsletter is it? The marks of each parish's newsletter that hardly any other has, as scrambled codes, the surest first. "
-         "Written after each harvest, read by harvester/paper_marks.py.")
+         "Written after each harvest, read by harvester/paper_marks.py. first: parishes of which only one newsletter is known, and of which Sunday. "
+         "unlike: the Sundays on which a parish's newsletter was not like the ones before.")
 MOST, ENOUGH = 60, 0.12  # marks kept for a parish; the share of them that shows its newsletter
 
 OURS, ANOTHERS, STRANGE, UNKNOWN = "ours", "another's", "strange", ""
@@ -42,16 +47,40 @@ def read_marks(text: str) -> dict[str, int]:
 
 
 @lru_cache(maxsize=2)
-def _load(path: str, written: float) -> dict[str, frozenset[str]]:
-    return {key: frozenset(codes.split()) for key, codes in json.loads(Path(path).read_text(encoding="utf-8"))["parishes"].items()}
+def _load(path: str, written: float) -> dict:
+    found = json.loads(Path(path).read_text(encoding="utf-8"))
+    return {"marks": {key: frozenset(codes.split()) for key, codes in found["parishes"].items()}, "first": found.get("first") or {}, "unlike": found.get("unlike") or {}}
 
 
-def known(path: Path | None = None) -> dict[str, frozenset[str]]:
+def _on_file(path: Path | None = None) -> dict:
     path = Path(path or FILE)
     try:
         return _load(str(path), path.stat().st_mtime)
     except (OSError, ValueError, KeyError, AttributeError):
-        return {}
+        return {"marks": {}, "first": {}, "unlike": {}}
+
+
+def known(path: Path | None = None) -> dict[str, frozenset[str]]:
+    return _on_file(path)["marks"]
+
+
+@lru_cache(maxsize=2)
+def _offices(path: str, written: float) -> dict[str, frozenset[str]]:
+    """{parish: its office's phone numbers and e-mail addresses that no other parish gives}."""
+    each: dict[str, set[str]] = {}
+    for parishes in (json.loads(Path(path).read_text(encoding="utf-8")).get("dioceses") or {}).values():
+        for key, row in parishes.items():
+            for contact in row.get("contacts") or []:
+                each.setdefault(key, set()).update(code for code, kind in read_marks(str(contact.get("key") or contact.get("value") or "")).items() if kind < 2)
+    count = Counter(code for codes in each.values() for code in codes)
+    return {key: frozenset(code for code in codes if count[code] == 1) for key, codes in each.items()}
+
+
+def office(key: str) -> frozenset[str]:
+    try:
+        return _offices(str(OFFICES), OFFICES.stat().st_mtime).get(key, frozenset())
+    except (OSError, ValueError, AttributeError):
+        return frozenset()
 
 
 def _share(marks: frozenset[str], found) -> float:
@@ -60,45 +89,60 @@ def _share(marks: frozenset[str], found) -> float:
 
 def whose(text: str, key: str, path: Path | None = None) -> str:
     """OURS; ANOTHERS: it carries the marks of another parish, far more than ours; STRANGE: we know this parish's newsletter and this is not
-    like it; UNKNOWN: we have no newsletter of this parish to go by."""
-    marks, found = known(path), read_marks(text).keys()
-    ours = marks.get(key, frozenset())
+    like it; UNKNOWN: we have no newsletter of this parish to go by, or only one."""
+    file, found = _on_file(path), read_marks(text).keys()
+    marks, ours = file["marks"], file["marks"].get(key, frozenset())
     share = _share(ours, found) if len(ours & found) >= 3 else 0.0
     least = 1.5 * share if share >= ENOUGH else 0.3
     for other, theirs in marks.items():
         if other != key and len(theirs & found) >= 8 and _share(theirs, found) >= least and _share(ours, theirs) < 0.6 and _share(theirs, ours) < 0.6:
             return ANOTHERS
-    return OURS if share >= ENOUGH else STRANGE if len(ours) >= 4 else UNKNOWN
+    if share >= ENOUGH:
+        return OURS
+    if len(ours) >= 4 and key not in file["first"]:
+        return STRANGE
+    return OURS if office(key) & found else UNKNOWN
 
 
-def learn(papers: dict[str, str], path: Path | None = None, *, old: frozenset[str] = frozenset(), fewest: int = 200) -> int:
+def learn(papers: dict[str, str], week: str, path: Path | None = None, *, old: frozenset[str] = frozenset(), fewest: int = 200, checked: bool = False) -> int:
     """Note what the newsletters of this Sunday ({parish: text}) have that hardly any other has. Returns how many parishes were noted.
 
     *old*: parishes whose paper is of an earlier Sunday: it shows what is common, no more. Below *fewest* papers nothing is noted: there
-    even "envelopes" looks like the mark of one parish.
+    even "envelopes" looks like the mark of one parish. *checked*: these papers were looked at, a first one counts at once.
     """
     path = Path(path or FILE)
-    before, found = known(path), {key: marks for key, text in papers.items() if len(marks := read_marks(text)) >= 60}
+    file, found = _on_file(path), {key: marks for key, text in papers.items() if len(marks := read_marks(text)) >= 60}
     if len(found) < fewest:
         return 0
     count = Counter(code for marks in found.values() for code in marks)
     codes = {key: marks.keys() for key, marks in found.items()}
-    noted, new = dict(before), {key: marks for key, marks in found.items() if key not in old}
-    for key, marks in new.items():
+    noted, first, unlike = {key: " ".join(sorted(marks)) for key, marks in file["marks"].items()}, dict(file["first"]), dict(file["unlike"])
+    learnt = 0
+    for key, marks in found.items():
+        if key in old:
+            continue
         together = sum(1 for other in codes.values() if len(other & codes[key]) > 0.8 * len(other | codes[key]))  # one newsletter for several parishes
         rare = sorted((code for code in marks if count[code] - together < 3), key=lambda code: (marks[code], count[code], code))
-        had = before.get(key, frozenset())
-        back = [code for code in rare if code in had]
-        if had and len(back) < ENOUGH * len(had):  # quite another paper than those before: it may be the wrong one, so what was known stays
-            back = sorted(had)[:MOST // 2]
-        noted[key] = [*back, *(code for code in rare if code not in set(back))][:MOST]
-    if new:
-        lines = ",\n".join(f'  {json.dumps(key)}: "{" ".join(noted[key])}"' for key in sorted(noted) if noted[key])
-        path.write_text(f'{{\n "about": {json.dumps(ABOUT)},\n "parishes": {{\n{lines}\n }}\n}}\n', encoding="utf-8")
-    return len(new)
+        had = file["marks"].get(key, frozenset())
+        alike = len(had & codes[key]) >= 3 and _share(had, codes[key]) >= ENOUGH
+        if had and not alike and key not in first:
+            unlike[key] = sorted({*unlike.get(key, []), week})
+            if len(unlike[key]) < 3:
+                continue  # it may be the wrong one: what is known stays
+        if alike:
+            rare = [*(code for code in rare if code in had), *(code for code in rare if code not in had)]
+            if first.get(key, week) != week:
+                del first[key]
+        elif not checked:
+            first[key] = week  # one newsletter may be the wrong one: it is known when the next is like it
+        unlike.pop(key, None)
+        noted[key], learnt = " ".join(rare[:MOST]), learnt + 1
+    lines = ",\n".join(f"  {json.dumps(key)}: {json.dumps(noted[key])}" for key in sorted(noted) if noted[key])
+    path.write_text(f'{{\n "about": {json.dumps(ABOUT)},\n "first": {json.dumps(first, sort_keys=True)},\n "unlike": {json.dumps(unlike, sort_keys=True)},\n "parishes": {{\n{lines}\n }}\n}}\n', encoding="utf-8")
+    return learnt
 
 
-def learn_from_the_site(status: dict, path: Path | None = None, published_root: Path | None = None) -> int:
+def learn_from_the_site(status: dict, path: Path | None = None, published_root: Path | None = None, checked: bool = False) -> int:
     """After a harvest: the newsletters of its Sunday that are on the site. A paper kept from an earlier Sunday teaches nothing new."""
     from harvester import keep_this_week as kw
     from harvester.bulletin_freshness import read_pdf_page_texts
@@ -118,4 +162,4 @@ def learn_from_the_site(status: dict, path: Path | None = None, published_root: 
             papers[key] = text
         except Exception as exc:  # noqa: BLE001 - a paper that cannot be read teaches nothing
             print(f"  paper marks: {key}: {type(exc).__name__}: {exc}")
-    return learn(papers, path, old=frozenset(old))
+    return learn(papers, week, path, old=frozenset(old), checked=checked)

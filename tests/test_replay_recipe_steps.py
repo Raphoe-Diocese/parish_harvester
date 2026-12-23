@@ -77,6 +77,9 @@ class _FakePage:
 
 
 class _FakeContext:
+    def on(self, *a):
+        pass
+
     def __init__(self) -> None:
         self.page = _FakePage()
         self.closed = False
@@ -784,6 +787,9 @@ class TestNavigationWaitUntil(unittest.TestCase):
 
 
 class _FakePageContext:
+    def on(self, *a):
+        pass
+
     def __init__(self) -> None:
         self.page = _FakePageWithWaitUntil()
         self.accept_downloads = False

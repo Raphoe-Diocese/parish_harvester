@@ -30,7 +30,7 @@ def known(tmp_path, monkeypatch):
     last = "20th December"
     paper_marks.learn({"falcarragh": paper(*FALCARRAGH, "Late Aloysius Zebedee", week=last), "bunbeg": paper(*BUNBEG, "Late Bartholomew Quigg", week=last), "gortahork": paper(*GORTAHORK, week=last),
                        **{f"p{n}": paper(f"Kil{word}", f"{word}son", f"913600{n}", week=last) for n, word in enumerate(("macrennan", "gordon", "townley", "macowen", "lybegs"))},
-                       "one": paper("Together", "Shareson", "9135009", week=last), "two": paper("Together", "Shareson", "9135009", week=last)}, file, fewest=1)
+                       "one": paper("Together", "Shareson", "9135009", week=last), "two": paper("Together", "Shareson", "9135009", week=last)}, "2026-12-20", file, fewest=1, checked=True)
     monkeypatch.setattr(paper_marks, "FILE", file)
     return file
 
@@ -51,19 +51,53 @@ def test_nothing_can_be_read_in_the_file(known):
     assert {"falcarragh", "bunbeg", "gortahork", "one", "two"} < set(real) and all(len(code) == 6 for codes in real.values() for code in codes.split())
 
 
+OTHERS = {f"p{n}": paper(f"Kil{word}", f"{word}son", f"913600{n}", f"Late Theophilus{word}") for n, word in enumerate(("macrennan", "gordon", "townley", "macowen", "lybegs"))}
+
+
 def test_it_knows_a_parish_better_every_sunday(known):
     start = paper_marks.known(known)
-    before = start["falcarragh"]
-    others = {f"p{n}": paper(f"Kil{word}", f"{word}son", f"913600{n}") for n, word in enumerate(("macrennan", "gordon", "townley", "macowen", "lybegs"))}
-    paper_marks.learn({"falcarragh": paper(*FALCARRAGH, "Late Philomena Xavier"), "bunbeg": paper(*BUNBEG), **{key: f"{text} Late Theophilus{'abcde'[int(key[1])]}" for key, text in others.items()}}, known, fewest=1, old=frozenset({"p1"}))
+    learn = lambda week, text, **more: paper_marks.learn({"falcarragh": text, "bunbeg": paper(*BUNBEG), **OTHERS}, week, known, fewest=1, **more)  # noqa: E731
+    learn("2026-12-27", paper(*FALCARRAGH, "Late Philomena Xavier"), old=frozenset({"p1"}))
     after = paper_marks.known(known)
     gone, came = paper_marks._code("zebedee"), paper_marks._code("philomena")
-    assert gone in before and gone not in after["falcarragh"] and came in after["falcarragh"] and paper_marks._code("9135001") in after["falcarragh"]
-    assert len(after["gortahork"]) > 4 and len(after) == 10                                                            # no newsletter this week: nothing forgotten
+    assert gone in start["falcarragh"] and gone not in after["falcarragh"] and came in after["falcarragh"] and paper_marks._code("9135001") in after["falcarragh"]
+    assert after["gortahork"] == start["gortahork"] and len(after) == 10                                                                             # no newsletter this week: nothing forgotten
     assert after["p1"] == start["p1"] and after["p0"] != start["p0"]                                                                                  # kept from last Sunday: nothing new to learn
-    assert paper_marks.learn({"falcarragh": FACTSHEET}, known) == 0                                                                                   # too few to tell what is common
-    paper_marks.learn({"falcarragh": FACTSHEET}, known, fewest=1)                                                                                               # a wrong one that slipped through
-    assert paper_marks.whose(paper(*FALCARRAGH), "falcarragh") == paper_marks.OURS
+    assert paper_marks.learn({"falcarragh": FACTSHEET}, "2027-01-03", known) == 0                                                                     # too few to tell what is common
+
+
+def test_a_wrong_newsletter_that_slipped_through_teaches_nothing(known):
+    """The referee's: learnt twice on one Sunday (the harvest and the late pickup), it became the parish's own, for good."""
+    learn = lambda week, text: paper_marks.learn({"falcarragh": text, **OTHERS}, week, known, fewest=1)  # noqa: E731
+    before = paper_marks.known(known)["falcarragh"]
+    for _ in range(3):
+        learn("2027-01-03", FACTSHEET)
+    assert paper_marks.known(known)["falcarragh"] == before and paper_marks.whose(FACTSHEET, "falcarragh") == paper_marks.STRANGE
+    moved = paper("Falcarragh", "Newpriestson", "9139999").replace("Falcarraghina", "Colmcille").replace("falcarraghparish", "crossroads").replace("Falcarraghmore", "Derryconor").replace("Falcarraghbeg", "Magheroarty").replace("Falcarraghtown", "Ballyconnell")
+    for week in ("2027-01-10", "2027-01-17", "2027-01-24"):                                                                                                         # everything new in the parish, three Sundays running
+        learn(week, moved)
+    assert paper_marks._code("9139999") in paper_marks.known(known)["falcarragh"]
+
+
+def test_one_newsletter_of_a_new_parish_is_not_enough_to_turn_another_away(known, monkeypatch):
+    learn = lambda week, text: paper_marks.learn({"newparish": text, **OTHERS}, week, known, fewest=1)  # noqa: E731
+    learn("2026-12-27", FACTSHEET)                                                                                                                    # the wrong one, first
+    real = paper("Cloghaneely", "Doohanson", "9135555")
+    assert paper_marks.whose(real, "newparish") == paper_marks.UNKNOWN
+    learn("2027-01-03", real)
+    assert paper_marks.whose(real, "newparish") == paper_marks.OURS and paper_marks.whose(FACTSHEET, "newparish") == paper_marks.UNKNOWN
+    learn("2027-01-10", paper("Cloghaneely", "Doohanson", "9135555", "Late Aloysius"))
+    assert paper_marks.whose(FACTSHEET, "newparish") == paper_marks.STRANGE
+
+
+def test_a_parish_without_a_newsletter_is_known_by_its_offices_phone(known, tmp_path, monkeypatch):
+    offices = tmp_path / "offices.json"
+    row = lambda *keys: {"contacts": [{"kind": "phone", "key": key} for key in keys]}  # noqa: E731
+    offices.write_text(json.dumps({"dioceses": {"raphoe": {"newparish": row("+353749135555", "+353749130000"), "neighbour": row("+353749130000")}}}), encoding="utf-8")
+    monkeypatch.setattr(paper_marks, "OFFICES", offices)
+    assert paper_marks.whose(paper("Cloghaneely", "Doohanson", "9135555"), "newparish") == paper_marks.OURS
+    assert paper_marks.whose(paper("Cloghaneely", "Doohanson", "9130000"), "newparish") == paper_marks.UNKNOWN                                        # the number of an office that two parishes share
+    assert paper_marks.whose(paper(*BUNBEG, "Tel 074 9135555"), "newparish") == paper_marks.ANOTHERS
 
 
 def _pdf(path, text):
@@ -87,16 +121,25 @@ def test_the_harvest_turns_away_what_is_not_this_parishs(known, tmp_path, monkey
     assert keep_this_week.refuse_other_documents([result], T) == {"falcarragh": "it has nothing of this parish's newsletter in it"} and result.is_stale
 
 
-def test_the_second_way_in_goes_by_the_marks_wherever_the_paper_is_kept(known, tmp_path):
+def test_the_second_way_in_goes_by_the_marks_wherever_the_paper_is_kept(known, tmp_path, monkeypatch):
     """The referee's: a neighbour's on this parish's own website, in its own series, under a heading that names the neighbour, or as a scan."""
-    ask = lambda text, key="falcarragh", own=True, said="Newsletter 27th December", last="https://a.ie/files/newsletter-20-12-2026.pdf": last_look.proof(  # noqa: E731
-        _pdf(tmp_path / "p.pdf", text), "https://a.ie/neighbours/newsletter-27-12-2026.pdf", T, None, last, own, said, True, "Falcarragh", key)
+    ask = lambda text, said="Newsletter 27th December": last_look.proof(  # noqa: E731
+        _pdf(tmp_path / "p.pdf", text), "https://a.ie/neighbours/newsletter-27-12-2026.pdf", T, None, "https://a.ie/files/newsletter-20-12-2026.pdf", said, True, "Falcarragh", "falcarragh")
     week = "Sunday 27th December 11am. Monday 28th December 10am. Friday 1st January 11am."
-    assert ask(paper(*FALCARRAGH, week)) and ask(paper(*FALCARRAGH, week), own=False)
+    assert ask(paper(*FALCARRAGH, week))
     assert not ask(paper(*BUNBEG, week)) and not ask(f"{paper(*BUNBEG, week)} and Falcarragh") and not ask(f"{FACTSHEET} {EVERYWHERE} Mass {week}")
     bunbegs = f"Bunbeg Parish Newsletter 27th December 2026 {EVERYWHERE} {week}"
     known.unlink()                                                                                                                                    # nothing known of any parish: by the names
-    assert not ask(bunbegs) and not ask(bunbegs, said="Our neighbours: Bunbeg Parish Newsletter") and ask(bunbegs.replace("Bunbeg", "Falcarragh"), own=False)
+    monkeypatch.setattr(paper_marks, "OFFICES", tmp_path / "none.json")
+    assert not ask(bunbegs.replace("Parish ", "")) and not ask(f"St Mary's Church, {bunbegs[7:]}")                                                    # "BUNBEG NEWSLETTER"
+    assert not ask(bunbegs) and not ask(bunbegs, said="Our neighbours: Bunbeg Parish Newsletter") and ask(bunbegs.replace("Bunbeg", "Falcarragh"))
+
+
+@pytest.mark.parametrize("head, parish", [("Glencolmcille Parish Newsletter", "Glencolmcille (Carrick & Meenaneary)"), ("Parish of Newmarket-on-Fergus", "Newmarket-on-Fergus (includes Shannon & Sixmilebridge)"),
+                                          ("St. PATRICK\u2019S Church Downpatrick", "St Patrick's Downpatrick"), ("Emly Parish Bulletin", "Emly"), ("Parish of the Holy Family, Aughrim Street", "Holy Family")])
+def test_the_name_at_the_head(head, parish):
+    assert last_look.names_parish(head, parish, part=True)
+    assert not last_look.names_parish("Bunbeg Parish Newsletter, St Patrick's Church", parish.replace("St Patrick's ", ""), part=True)
 
 
 def test_the_marks_on_file():

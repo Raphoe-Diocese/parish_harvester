@@ -87,8 +87,21 @@ def test_a_website_that_asks_for_proof_of_a_human_is_left_alone(monkeypatch, bod
     assert not human_check.left_alone("https://www.foxrockparish.ie/")
 
 
+def test_a_file_store_without_that_file_is_no_such_door(monkeypatch):
+    """Amazon says 403 "Access Denied" for a file that is not there. 238 newsletters are kept on one such address."""
+    nothing = b'<?xml version="1.0" encoding="UTF-8"?><Error><Code>AccessDenied</Code><Message>Access Denied</Message></Error>'
+
+    def website(request, *a, **k):
+        raise HTTPError(request.full_url, 403, "no", EmailMessage(), io.BytesIO(nothing))
+    assert not human_check.shown(nothing) and _ask(monkeypatch, lambda request, context, n: website(request)) == (None, 1) and not human_check.left_alone(URL)
+    monkeypatch.setattr("harvester.last_look.urlopen", website)
+    from harvester import last_look
+
+    assert last_look.plain_get("https://d3gxiup807zlof.cloudfront.net/x.pdf")[0] == 404
+
+
 def test_an_ordinary_page_with_a_contact_form_is_no_such_door():
-    assert human_check.shown(b"<html><h1>Are you a robot?</h1><div class='h-captcha'></div></html>") and human_check.shown(b"<html><h1>Access denied</h1>Please complete the CAPTCHA</html>")
+    assert human_check.shown(b"<html><h1>Are you a robot?</h1><div class='h-captcha'></div></html>") and human_check.shown(b"<html><h1>Access denied</h1>Please complete the CAPTCHA</html>") and not human_check.shown(b"<html><h1>403 Access denied</h1></html>")
     for body in (b"<html><script src='/_Incapsula_Resource?SWJIYLWA=1'></script><p>Welcome to our parish</p><a href='/n.pdf'>Newsletter</a>",
                  b"<html><a href='/27.pdf'>This week's newsletter</a><form>Please verify you are human: 3 + 4 = <input></form></html>",
                  b"<html>" + b"<p>Mass times and news of the parish. Captcha help below.</p>" * 40,
@@ -111,14 +124,18 @@ def test_the_browser_closes_its_window_there():
 
     async def visit(*addresses):
         met, window = human_check.listen(), human_check.watch(Window())
-        for address in addresses:
-            window.tell(type("Request", (), {"url": address}))
+        for address, page in addresses:
+            window.tell(type("Request", (), {"url": address, "is_navigation_request": lambda self, page=page: page, "frame": type("Frame", (), {"parent_frame": None})})())
             await asyncio.sleep(0)
         return window.closed, met
     form = "https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/g/orchestrate/chl_api/v1"   # the little box beside a contact form
-    assert asyncio.run(visit("https://a.ie/", form)) == (0, [])
-    assert asyncio.run(visit("https://a.ie/", "https://a.ie/.well-known/sgcaptcha/?r=%2F")) == (1, ["https://a.ie/.well-known/sgcaptcha/?r=%2F"])
-    assert asyncio.run(visit("https://b.ie/", "https://www.a.ie/newsletters")) == (1, ["https://www.a.ie/newsletters"])   # nor in a later window
+    door = "https://a.ie/.well-known/sgcaptcha/?r=%2F"
+    assert asyncio.run(visit(("https://a.ie/", True), (form, False))) == (0, [])
+    assert asyncio.run(visit(("https://a.ie/", True), (door, True))) == (1, [door])
+    assert asyncio.run(visit(("https://b.ie/", True), ("https://www.a.ie/newsletters", True))) == (1, ["https://www.a.ie/newsletters"])   # nor in a later window
+    assert asyncio.run(visit(("https://b.ie/", True), ("https://www.a.ie/logo.png", False))) == (0, [])                                  # a picture that another website shows
+    with pytest.raises(PermissionError):                                                                                                 # nor by a direct download
+        human_check.refuse("https://www.a.ie/27.pdf")
     assert human_check.left_alone("https://www.a.ie/newsletters") and not human_check.left_alone("https://b.ie/")
 
 

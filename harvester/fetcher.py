@@ -1081,7 +1081,7 @@ async def _render_page_to_pdf(page: Page, dest_path: str) -> bool:
 
 async def _download_image_bytes(url: str, page: Page | None = None) -> bytes:
     if page is not None:
-        response = await page.request.get(url, timeout=PAGE_LOAD_TIMEOUT_MS)
+        response = await page.request.get(human_check.refuse(url), timeout=PAGE_LOAD_TIMEOUT_MS)
         if not response.ok:
             raise RuntimeError(f"HTTP {response.status} downloading image from {url}")
         return await response.body()
@@ -1821,7 +1821,7 @@ async def _download_pdf(
         # Pre-download size check via HEAD request
         try:
             size_page = await context.new_page()
-            head_resp = await size_page.request.head(url, timeout=timeout_ms)
+            head_resp = await size_page.request.head(human_check.refuse(url), timeout=timeout_ms)
             content_length = head_resp.headers.get("content-length")
             if content_length:
                 size_bytes = int(content_length)
@@ -1871,7 +1871,7 @@ async def _download_pdf(
 
         # Attempt 3: direct HTTP request fallback
         page = await context.new_page()
-        response = await page.request.get(url, timeout=timeout_ms)
+        response = await page.request.get(human_check.refuse(url), timeout=timeout_ms)
         if response.ok:
             body = await response.body()
             # Accept the body if it is a valid PDF regardless of reported content-type
@@ -1907,7 +1907,7 @@ async def _download_docx_as_pdf(
     context = await new_harvester_context(browser)
     try:
         page = await context.new_page()
-        response = await page.request.get(url, timeout=timeout_ms)
+        response = await page.request.get(human_check.refuse(url), timeout=timeout_ms)
         if not response.ok:
             raise RuntimeError(f"HTTP {response.status} downloading DOCX from {url}")
         docx_bytes = await response.body()
@@ -1990,7 +1990,7 @@ async def _download_image_as_pdf(
     context = await new_harvester_context(browser)
     try:
         page = await context.new_page()
-        response = await page.request.get(url, timeout=timeout_ms)
+        response = await page.request.get(human_check.refuse(url), timeout=timeout_ms)
         if not response.ok:
             raise RuntimeError(f"HTTP {response.status} downloading image from {url}")
         img_bytes = await response.body()

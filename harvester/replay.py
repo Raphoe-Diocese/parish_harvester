@@ -1145,7 +1145,7 @@ async def _download_document_url(
     url = _normalize_doc_url(raw_url)
     if _is_non_bulletin_url(url):
         raise RecipeReplayError(f"Refusing non-bulletin document URL: {raw_url}")
-    response = await page.request.get(url, timeout=timeout_ms)
+    response = await page.request.get(human_check.refuse(url), timeout=timeout_ms)
     if not response.ok:
         raise RecipeReplayError(f"HTTP {response.status} for {raw_url}")
 
@@ -1161,7 +1161,7 @@ async def _download_document_url(
         if confirm:
             uuid = gdrive_confirm_uuid(interstitial_html)
             confirm_url = gdrive_download_url_with_confirm(url, confirm, uuid)
-            response = await page.request.get(confirm_url, timeout=timeout_ms)
+            response = await page.request.get(human_check.refuse(confirm_url), timeout=timeout_ms)
             if not response.ok:
                 raise RecipeReplayError(f"HTTP {response.status} for {confirm_url}")
             body = await response.body()
@@ -1320,6 +1320,8 @@ def _ok_http_body(response) -> tuple[bytes, dict[str, str]] | None:
 
 def _fetch_pdf_plain(url: str, timeout_s: float) -> tuple[int | None, bytes]:
     """(status, body) of one plain request for a file."""
+    if human_check.left_alone(url):
+        return None, b""
     request = Request(quote_http_url(url), headers={"User-Agent": OUR_NAME, "Accept": "*/*"})
     try:
         with _urlopen_ipv4(request, timeout=timeout_s) as response:
@@ -1339,6 +1341,8 @@ def _fetch_plain_hit(
     context: ssl.SSLContext | None = None,
 ) -> tuple[bytes, dict[str, str]] | None:
     """One plain request in our own name; None for anything but a good answer."""
+    if human_check.left_alone(url):
+        return None
     request = Request(quote_http_url(url), headers={"User-Agent": OUR_NAME, "Accept": "*/*"})
     try:
         with _urlopen_ipv4(request, timeout=timeout_s, context=context, cookie_jar=cookie_jar) as response:
@@ -5267,7 +5271,7 @@ def _fit_image_to_a4_page(image):
 async def _download_image_bytes(
     page: Page, raw_url: str, timeout_ms: int = PAGE_LOAD_TIMEOUT_MS
 ) -> bytes:
-    response = await page.request.get(raw_url, timeout=timeout_ms)
+    response = await page.request.get(human_check.refuse(raw_url), timeout=timeout_ms)
     if not response.ok:
         raise RecipeReplayError(f"HTTP {response.status} for {raw_url}")
     return await response.body()

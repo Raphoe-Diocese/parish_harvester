@@ -7,7 +7,7 @@ from pathlib import Path
 import pytest
 from reportlab.pdfgen import canvas
 
-from harvester import keep_this_week, last_look
+from harvester import keep_this_week, last_look, paper_marks
 from harvester.fetcher import FetchResult, ParishEntry
 
 W, T = date(2026, 12, 20), date(2026, 12, 27)
@@ -26,6 +26,14 @@ def _pdf(path, *lines):
         c.drawString(50, 780 - 18 * n, line)
     c.save()
     return path
+
+
+@pytest.fixture(autouse=True)
+def whose(monkeypatch):
+    """Whose newsletter it is: this parish's, unless a test says otherwise."""
+    says = {"is": paper_marks.OURS}
+    monkeypatch.setattr(paper_marks, "whose", lambda text, key, path=None: says["is"](text, key) if callable(says["is"]) else says["is"])
+    return says
 
 
 @pytest.fixture
@@ -116,18 +124,21 @@ def test_a_website_that_refuses_us_is_left_alone(tmp_path, web):
     assert asked == ["https://a.ie/"]
 
 
-def test_on_a_website_of_many_parishes_it_must_read_like_this_ones(tmp_path, web):
+def test_it_must_be_this_parishs_wherever_it_stands(tmp_path, web, whose):
+    """On a diocese's website, in a file store, on a blog: the newsletter itself says whose it is (tests/test_paper_marks_2026_12_23.py)."""
     site, _, get = web
-    ours, another = _pdf(tmp_path / "ours.pdf", "20th December 2026"), tmp_path / "x.pdf"
-    c = canvas.Canvas(str(another))
-    for n in range(30):
-        c.drawString(50, 800 - 20 * n, ["27th December 2026", "Holy Family"][n] if n < 2 else f"word{n}a word{n}b word{n}c word{n}d other text here")
-    c.save()
-    site["https://diocese.ie/up/2026/12/December-27th-2026.pdf"] = another.read_bytes()
     trail = {"2026-12-20": "https://diocese.ie/up/2026/12/December-20th-2026.pdf"}
-    assert last_look.find(T, trail, [], tmp_path / "a.pdf", own=False, last=ours, get=get).file is None
     site["https://diocese.ie/up/2026/12/December-27th-2026.pdf"] = this(tmp_path)
-    assert last_look.find(T, trail, [], tmp_path / "a.pdf", own=False, last=ours, get=get).file
+    for says, taken in ((paper_marks.OURS, True), (paper_marks.ANOTHERS, False), (paper_marks.STRANGE, False), (paper_marks.UNKNOWN, False)):
+        whose["is"] = says
+        assert bool(last_look.find(T, trail, [], tmp_path / "a.pdf", own=False, parish="Falcarragh", key="falcarragh", get=get).file) == taken
+    for n, kept in enumerate(["https://files.leadconnectorhq.com/x.pdf", "https://drive.google.com/uc?export=download&id=1UzdvLEfNnuLoGkUyVqfBmL031L8PI", "https://bunbegparish.blogspot.com/x.pdf",
+                              "https://a.ie/files/Bunbeg-Parish-Newsletter-27-12-2026.pdf", "https://www.mayo.ie/Bonniconlon-27-12-2026.pdf"]):
+        site.clear()
+        site.update({"https://a.ie/": f'<h3>Our neighbours: Bunbeg</h3><a href="{kept}">Newsletter Sunday 27th December</a>', kept: this(tmp_path)})
+        for says, taken in ((paper_marks.OURS, True), (paper_marks.ANOTHERS, False), (paper_marks.STRANGE, False), (paper_marks.UNKNOWN, False)):
+            whose["is"] = says
+            assert bool(last_look.find(T, {}, ["https://a.ie/"], tmp_path / f"{n}.pdf", parish="Falcarragh", key="falcarragh", get=get).file) == taken, (kept, says)
 
 
 def test_only_an_empty_place_is_filled_and_ours_is_known(tmp_path, web, monkeypatch):
@@ -217,7 +228,7 @@ def test_a_newsletter_in_pictures_comes_with_all_its_pages(tmp_path, web, monkey
     (("Forbidden", "You don't have permission to access this resource"), "december-27th-2026.pdf", False)])
 def test_what_counts_as_proof(tmp_path, lines, address, taken):
     paper = _pdf(tmp_path / "p.pdf", *lines)
-    assert bool(last_look.proof(paper, f"https://a.ie/{address}", T, None, "", True)) == taken
+    assert bool(last_look.proof(paper, f"https://a.ie/{address}", T, None, "")) == taken
 
 
 def test_a_date_that_we_made_up_ourselves_proves_nothing(tmp_path, monkeypatch):
@@ -230,7 +241,7 @@ def test_a_date_that_we_made_up_ourselves_proves_nothing(tmp_path, monkeypatch):
     c.drawImage(ImageReader(Image.new("L", (900, 1200), 200)), 0, 0, 595, 842)
     c.save()
     monkeypatch.setattr(keep_this_week, "_read_picture", lambda pdf: "Parish newsletter Masses Sunday 27th December 10am " + " ".join(NEWS))
-    asked = lambda url, **k: bool(last_look.proof(scan, url, T, None, "", True, **k))  # noqa: E731
+    asked = lambda url, **k: bool(last_look.proof(scan, url, T, None, "", **k))  # noqa: E731
     assert not asked("https://a.ie/download/27th-december-2026/?id=6247", named=False)
     assert asked("https://a.ie/uploads/2026/12/27th-December-2026.jpg")
 
@@ -258,18 +269,19 @@ def test_a_website_that_takes_any_name_is_not_believed(tmp_path, monkeypatch, ad
 def test_the_church_sunday_on_it(tmp_path, sunday, taken):
     """Ballycroy's and Newtowncashel's papers of 13 December came back as 20 December's."""
     paper = _pdf(tmp_path / "p.pdf", sunday, "Mass Sunday 27th December 10am")
-    assert bool(last_look.proof(paper, "https://a.ie/Newsletter-27-12-2026.pdf", T, None, "", True)) == taken
+    assert bool(last_look.proof(paper, "https://a.ie/Newsletter-27-12-2026.pdf", T, None, "")) == taken
 
 
-def test_a_diocese_website_needs_a_paper_to_compare_with(tmp_path):
+def test_a_parish_that_we_know_nothing_of_goes_by_its_name(tmp_path, whose):
     """Eight Kerry parishes were given one paper, "20.12.2026.pdf"."""
-    assert not last_look.proof(_pdf(tmp_path / "p.pdf", "27th December 2026"), "https://www.dioceseofkerry.ie/up/2026/12/27.12.2026.pdf", T, None, "", False)
+    whose["is"] = paper_marks.UNKNOWN
+    assert not last_look.proof(_pdf(tmp_path / "p.pdf", "27th December 2026"), "https://www.dioceseofkerry.ie/up/2026/12/27.12.2026.pdf", T, None, "", parish="Moyvane")
     named = _pdf(tmp_path / "q.pdf", "MOYVANE PARISH NEWSLETTER", "27th December 2026")
-    assert last_look.proof(named, "https://www.dioceseofkerry.ie/up/27.12.26.pdf", T, None, "", False, parish="Moyvane")
-    assert not last_look.proof(named, "https://www.dioceseofkerry.ie/up/27.12.26.pdf", T, None, "", False, parish="Sneem")
+    assert last_look.proof(named, "https://www.dioceseofkerry.ie/up/27.12.26.pdf", T, None, "", parish="Moyvane")
+    assert not last_look.proof(named, "https://www.dioceseofkerry.ie/up/27.12.26.pdf", T, None, "", parish="Sneem")
     plain = _pdf(tmp_path / "r.pdf", "27th December 2026")                                                  # Edenderry-20th-Dec-2026-A3.pdf
-    assert last_look.proof(plain, "https://www.dioceseofkerry.ie/up/Sneem-27.12.26.pdf", T, None, "", False, parish="Sneem")
-    assert not last_look.proof(plain, "https://www.dioceseofkerry.ie/up/Sneem-27.12.26.pdf", T, None, "", False, parish="Moyvane")
+    assert last_look.proof(plain, "https://www.dioceseofkerry.ie/up/Sneem-27.12.26.pdf", T, None, "", parish="Sneem")
+    assert not last_look.proof(plain, "https://www.dioceseofkerry.ie/up/Sneem-27.12.26.pdf", T, None, "", parish="Moyvane")
 
 
 @pytest.mark.parametrize("words", [["Please wait while your", "request is being verified..."], ["The requested page could not be found.", "Privacy Policy"], ["Newsletters", "Not Found"],
@@ -280,7 +292,7 @@ def test_a_web_page_without_a_newsletter_on_it(tmp_path, words):
     for n, line in enumerate(words):
         c.drawString(50, 780 - 18 * n, line)
     c.save()
-    assert not last_look.proof(tmp_path / "p.pdf", "https://a.ie/newsletter-27th-december-2026/", T, None, "", True, "Newsletter 27th December 2026")
+    assert not last_look.proof(tmp_path / "p.pdf", "https://a.ie/newsletter-27th-december-2026/", T, None, "", "Newsletter 27th December 2026")
 
 
 def test_the_log_tells_what_was_asked(tmp_path, web, monkeypatch, capsys):
@@ -306,12 +318,11 @@ def test_a_sheet_on_the_never_list_does_not_hide_the_parishs_own_page(tmp_path):
     assert ask(look) is None and ask(news) == news and ask(news, look) == news
 
 
-def test_one_website_with_the_papers_of_several_parishes(tmp_path, web, monkeypatch):
+def test_one_website_with_the_papers_of_several_parishes(tmp_path, web, monkeypatch, whose):
     """westcorkparishes.ie has five, clonfertgalway.ie twelve: a neighbour's newsletter is as wrong as an old one."""
     at = lambda name, day: f"https://westcorkparishes.ie/n/{name}-{day}.pdf"  # noqa: E731
-    known = {name.lower(): {"2026-12-20": at(name, "20-12-2026")} for name in ("Rath", "Skib", "Augh")} | {"one": {"2026-12-20": "https://one.ie/20-12-2026.pdf"}}
-    assert last_look.neighbours(known) == {"westcorkparishes.ie": {"rath": "rath#", "skib": "skib#", "augh": "augh#"}}
-    assert last_look.neighbours({"a": {"2026-12-20": "https://c.ie/x.pdf"}, "b": {"2026-12-20": "https://c.ie/x.pdf"}}) == {}   # one paper for both
+    known = {name.lower(): {"2026-12-20": at(name, "20-12-2026")} for name in ("Rath", "Skib", "Augh")}
+    whose["is"] = lambda text, key: paper_marks.OURS if "Oileán Chléire" in text else paper_marks.ANOTHERS
     monkeypatch.setattr(last_look, "trails", lambda: known)
     site, asked, get = web
     site["https://westcorkparishes.ie/"] = "".join(f'<a href="/n/{name}-27-12-2026.pdf">Newsletter 27th December</a>' for name in ("Skib", "Augh", "Rath"))
@@ -323,14 +334,14 @@ def test_one_website_with_the_papers_of_several_parishes(tmp_path, web, monkeypa
         last_look.last_look(results, [entry], T, tmp_path / folder, get=get, published_root=tmp_path, status_path=tmp_path / "none.json")
         return results[0].url
     assert look("a") == ""                                   # only the neighbours' papers are up
-    site[at("Rath", "27-12-2026")] = this(tmp_path)
+    site[at("Rath", "27-12-2026")] = _pdf(tmp_path / "made/rath.pdf", "Oileán Chléire", "27th December 2026").read_bytes()
     assert look("b") == at("Rath", "27-12-2026")
-    assert not last_look.says_whose("newsletter#sunday#") and last_look.says_whose("wgh#")
 
 
-def test_a_diocese_website_is_not_searched(tmp_path, web):
+def test_a_diocese_website_is_not_searched(tmp_path, web, whose):
     """Terryglass, 23/12/2026: its own website was down, and the diocese's leaflets of 2018 were looked through instead."""
     site, asked, get = web
+    whose["is"] = paper_marks.UNKNOWN
     there = "https://www.killaloediocese.ie"
     site.update({f"{there}/parish/terryglass/": '<a href="/newsletters/">Newsletters</a><a href="/up/27-december-2026.pdf">Newsletter 27th December</a>',
                  f"{there}/newsletters/": '<a href="/x.pdf">Newsletter</a>', f"{there}/up/27-december-2026.pdf": this(tmp_path), f"{there}/x.pdf": this(tmp_path)})
@@ -367,14 +378,7 @@ def test_a_poster_a_message_or_next_sundays_paper(tmp_path, lines):
         for n, line in enumerate([*lines, *filler]):
             c.drawString(20, 780 - 18 * n, line)
         c.save()
-    assert not last_look.proof(paper, "https://a.ie/uploads/x7.pdf", T, None, "", True, "Newsletter")
-
-
-def test_a_neighbour_that_missed_a_week_is_still_a_neighbour():
-    """mayo.ie carries ten parishes, and hardly one of them every week: Bonniconlon's paper was taken for Attymass."""
-    at = "https://straide.ie/n/{}.pdf".format
-    known = {"attymass": {"2026-12-13": at("Attymass-13-12-2026")}, "bonniconlon": {"2026-12-20": at("Bonniconlon-20-12-2026")}}
-    assert last_look.neighbours(known) == {"straide.ie": {"attymass": "attymass#", "bonniconlon": "bonniconlon#"}}
+    assert not last_look.proof(paper, "https://a.ie/uploads/x7.pdf", T, None, "", "Newsletter")
 
 
 @pytest.mark.parametrize("words, url, day", [
@@ -410,29 +414,15 @@ def test_the_list_at_the_address_that_never_changes(tmp_path, web):
     assert look.file and look.url.endswith("merged27thdec.pdf") and asked.count(listing) == 1
 
 
-def test_a_file_that_the_parish_keeps_somewhere_else(tmp_path, web):
-    """Its own page links to Google Drive or Squarespace: the paper is its own. A link to another parish's or a diocese's website is not."""
-    site, asked, get = web
-    for n, (kept, elsewhere, taken) in enumerate([("https://files.leadconnectorhq.com/x.pdf", frozenset(), True), ("https://drive.google.com/uc?export=download&id=1UzdvLEfNnuLoGkUyVqfBmL031L8PI", frozenset(), True),
-                                                  ("https://falcarraghparish.blogspot.com/x.pdf", frozenset(), True), ("https://falcarraghparish.blogspot.com/y.pdf", frozenset({"falcarraghparish.blogspot.com"}), False),
-                                                  ("https://sacredheart.blogspot.com/x.pdf", frozenset(), False), ("https://d3x8.cloudfront.net/live/Uploads/403/NewsLetter/6228cfa2-dead-beef.pdf", frozenset(), True),
-                                                  # the referee's: neighbours that we may never have heard of
-                                                  ("https://bunbeg-parish.ie/Bunbeg-Newsletter-27-12-2026.pdf", frozenset(), False), ("https://www.mayo.ie/Bonniconlon-27-12-2026.pdf", frozenset(), False),
-                                                  ("https://clonfertgalway.ie/mervue-27-12-2026.pdf", frozenset(), False), ("https://www.dublindiocese.ie/x.pdf", frozenset(), False),
-                                                  ("https://www.killaladiocese.org/Falcarragh-Diocese-Newsletter-27-12-2026.pdf", frozenset(), False)]):
-        site.update({"https://a.ie/": f'<a href="{kept}">Newsletter Sunday 27th December</a>', kept: this(tmp_path)})
-        assert bool(last_look.find(T, {}, ["https://a.ie/"], tmp_path / f"{n}.pdf", elsewhere=elsewhere, parish="Falcarragh", get=get).file) == taken, kept
-
-
 @pytest.mark.parametrize("parish, words", [("Holy Family", "Holy Family Parish Newsletter"), ("Holy Family", "Newsletter - Holy Family"), ("Clonmel", "Church of the Holy Family Newsletter"),
                                            ("Christ the King", "Christ the King Parish newsletter")])
 def test_a_parish_that_is_named_for_a_feast(tmp_path, parish, words):
     """27/12/2026 is the feast of the Holy Family: thirteen parishes carry such a name every week, and many a church."""
     assert last_look.day_named(words, T, parish=parish) is None
     paper = _pdf(tmp_path / "p.pdf", words, "Third Sunday of Advent", "Masses Sunday 11am", "Friday 25th December Christmas Day Mass 10am")
-    assert not last_look.proof(paper, "https://a.ie/x7.pdf", T, None, "", True, words, parish=parish)
+    assert not last_look.proof(paper, "https://a.ie/x7.pdf", T, None, "", words, parish=parish)
     paper = _pdf(tmp_path / "q.pdf", words, "Masses Sunday 27th December 11am", "Monday 28th December 10am", "Friday 1st January 11am")
-    assert last_look.proof(paper, "https://a.ie/x7.pdf", T, None, "", True, words, parish=parish)
+    assert last_look.proof(paper, "https://a.ie/x7.pdf", T, None, "", words, parish=parish)
     assert last_look.day_named("Newsletter for the feast of the Holy Family", T, parish="Falcarragh") == T
 
 
@@ -441,7 +431,7 @@ def test_a_parish_that_is_named_for_a_feast(tmp_path, parish, words):
     ("x7.pdf", ["Carol Service", "Tuesday 22nd December 2026", "after the 7pm Mass, with the Christmas lotto draw and a collection"]),
     ("newsletter.pdf", ["A message from the Bishop", "24th December 2026", "At Mass this Sunday and at every vigil we pray for you"])])
 def test_a_date_of_the_week_alone_does_not_make_a_newsletter(tmp_path, name, lines):
-    assert not last_look.proof(_pdf(tmp_path / "p.pdf", *lines), f"https://a.ie/{name}", T, None, "", True, "Newsletter")
+    assert not last_look.proof(_pdf(tmp_path / "p.pdf", *lines), f"https://a.ie/{name}", T, None, "", "Newsletter")
 
 
 def test_a_page_that_only_promises_the_newsletter(tmp_path, web):
@@ -471,14 +461,14 @@ def test_waiting_for_the_reader_does_not_cost_a_parish_its_time(tmp_path, web, m
 def test_a_name_that_says_something_else(tmp_path):
     """Clonmellon's newsletter is called Missalette every week, and there is an "icon" in Bonniconlon."""
     paper = _pdf(tmp_path / "p.pdf", "27th December 2026")
-    ask = lambda name, before="": bool(last_look.proof(paper, f"https://a.ie/{name}", T, None, before, True, "Newsletter"))  # noqa: E731
+    ask = lambda name, before="": bool(last_look.proof(paper, f"https://a.ie/{name}", T, None, before, "Newsletter"))  # noqa: E731
     assert not ask("Missalette-27122026.pdf") and ask("Missalette-27122026.pdf", "https://a.ie/Missalette-20122026.pdf")
     assert ask("Bonniconlon-27-12-2026.pdf") and not ask("Christmas-Envelopes-27-12-2026.pdf")
 
 
 def test_the_leaflet_with_the_readings_is_not_the_newsletter(tmp_path):
     paper = _pdf(tmp_path / "p.pdf", "27th December 2026", "The Holy Family", "Concordat cum originali: Archbishop of Armagh")
-    assert not last_look.proof(paper, "https://a.ie/holy-family-27-december-2026-1-doc.pdf", T, None, "", True, "Newsletter")
+    assert not last_look.proof(paper, "https://a.ie/holy-family-27-december-2026-1-doc.pdf", T, None, "", "Newsletter")
 
 
 def test_a_proven_paper_is_not_lost_for_its_address(tmp_path, web, monkeypatch):
@@ -533,23 +523,15 @@ def test_a_newsletters_own_page_is_printed_as_it_stands(tmp_path, monkeypatch):
     assert take(False) is None and asked == {"nothing clicked": False}          # six pages of a list are still too many
 
 
-def test_where_the_parishs_page_at_the_diocese_leads_to(tmp_path, web):
+def test_where_the_parishs_page_at_the_diocese_leads_to(tmp_path, web, whose):
     """Sacred Heart, Galway has a blog, and only its page on the diocese's website leads there."""
     site, asked, get = web
+    whose["is"] = paper_marks.UNKNOWN
     there, blog = "https://clonfertgalway.ie/parish/sacred-heart/", "https://sacredheart.blogspot.com/27-december.pdf"
     site.update({there: f'<a href="{blog}">Newsletter Sunday 27th December</a><a href="/up/notice.pdf">Newsletter Sunday 27th December</a>', blog: 404, "https://clonfertgalway.ie/up/notice.pdf": this(tmp_path)})
     assert last_look.find(T, {}, [there], tmp_path / "a.pdf", own=False, parish="Sacred Heart", get=get).file is None      # the diocese's own paper
-    site[blog] = this(tmp_path)
+    site[blog] = _pdf(tmp_path / "made/s.pdf", "SACRED HEART PARISH", "27th December 2026").read_bytes()
     assert last_look.find(T, {}, [there], tmp_path / "b.pdf", own=False, parish="Sacred Heart", get=get).url == blog
-
-
-def test_a_parish_with_a_page_at_the_diocese_and_a_blog_of_its_own(tmp_path, web, monkeypatch):
-    """Sacred Heart, Galway: the diocese's website has the papers of seventeen other parishes, its own blog has not."""
-    site, asked, get = web
-    others = {"clonfertgalway.ie": {"ballinasloe#", "eyrecourt#"}}
-    site.update({"https://sacredheart.blogspot.com/": '<a href="/27-december.pdf">Mass intentions Sunday 27th December</a>', "https://sacredheart.blogspot.com/27-december.pdf": this(tmp_path)})
-    look = last_look.find(T, {}, ["https://sacredheart.blogspot.com/", "https://clonfertgalway.ie/parish/sacred-heart/"], tmp_path / "a.pdf", others=others, parish="Sacred Heart", get=get)
-    assert look.file and look.url.endswith("27-december.pdf")
 
 
 def test_an_older_post_at_the_foot_of_the_page(tmp_path):
@@ -561,32 +543,25 @@ def test_an_older_post_at_the_foot_of_the_page(tmp_path):
         c.drawString(50, 800 - 18 * n, line)
     c.save()
     words = "Holy Family - 27th December 2026 newsletter"
-    assert last_look.proof(paper, "https://sjparish.ie/newsletter/holy-family/", T, None, "", True, words, named=False)
-    assert not last_look.proof(_pdf(tmp_path / "q.pdf", "Fourth Sunday of Advent", *lines[:-1]), "https://sjparish.ie/newsletter/holy-family/", T, None, "", True, words, named=False)
+    assert last_look.proof(paper, "https://sjparish.ie/newsletter/holy-family/", T, None, "", words, named=False)
+    assert not last_look.proof(_pdf(tmp_path / "q.pdf", "Fourth Sunday of Advent", *lines[:-1]), "https://sjparish.ie/newsletter/holy-family/", T, None, "", words, named=False)
 
 
-@pytest.mark.parametrize("address", ["https://bunbegparish.weebly.com/27-12-2026.pdf", "https://bunbegparish.wordpress.com/wp-content/uploads/27-12-2026.pdf",
-                                     "https://static.wixstatic.com/ugd/a46a59_174ccb44f1644170a97b.pdf", "https://drive.google.com/uc?export=download&id=1UzdvLEfNnuLoGkUyVqfBmL031L8PI",
-                                     "https://a.ie/files/Bunbeg-Parish-Newsletter-27-12-2026.pdf"])
-def test_a_neighbours_newsletter_wherever_it_is_kept(tmp_path, web, address):
-    """The referee's third round: Falcarragh's page has "Our neighbours: Bunbeg Parish Newsletter", kept at Wix, Weebly or on Falcarragh's own website."""
+def test_a_neighbours_newsletter_for_a_parish_that_we_know_nothing_of(tmp_path, web, whose):
+    """The referee's: "BUNBEG NEWSLETTER", "St Mary's Church, Bunbeg" on Falcarragh's own website."""
     site, asked, get = web
-    lines = ["Masses for the week and all our intentions", "Sunday 27th December 2026 11am", "Monday 28th December 10am", "Friday 1st January 2027 11am", "Newsletter notices: baptism, wedding, lotto, collection, "
-             "envelopes, choir, confession, rosary, adoration, novena, eucharistic ministers and readers, parish office and priest on duty, anniversaries, recently deceased, bingo, cemetery, "
-             "offertory, pilgrimage to Lourdes and Knock, school enrolment, family carers, credit union draw, accord marriage care, Trocaire boxes, volunteers for the hall committee meeting"]
-    for n, (head, words, last, taken) in enumerate([("Bunbeg Parish Newsletter", "Our neighbours: Bunbeg Parish Newsletter 27th December", None, False),
-                                                    ("Falcarragh Parish Newsletter", "Bunbeg and Falcarragh Parish Newsletter 27th December", None, True),
-                                                    ("Newsletter", "Bunbeg Parish Newsletter 27th December", "Falcarragh Parish Newsletter", True)]):     # reads like last week's of this parish
+    whose["is"] = paper_marks.UNKNOWN
+    for n, (head, name, taken) in enumerate([("Bunbeg Parish Newsletter", "x", False), ("BUNBEG NEWSLETTER", "Falcarragh-news", True), ("St Mary's Church, Bunbeg", "x", False), ("Falcarragh Newsletter", "x", True),
+                                             ("The Parish of Bunbeg", "Falcarragh-news", False), ("Newsletter", "Falcarragh", True), ("Newsletter", "Bunbeg", False)]):
         site.clear()
-        site.update({"https://a.ie/": f'<a href="{address}">{words}</a>', address: _pdf(tmp_path / f"paper{n}.pdf", head, *lines).read_bytes()})
-        before = _pdf(tmp_path / f"last{n}.pdf", last, *[line.replace("27th", "20th").replace("28th", "21st") for line in lines]) if last else None
-        assert bool(last_look.find(T, {}, ["https://a.ie/"], tmp_path / f"{n}.pdf", last=before, parish="Falcarragh", get=get).file) == taken, (address, words)
+        address = f"https://a.ie/{name}-27-12-2026.pdf"
+        site.update({"https://a.ie/": f'<a href="{address}">Newsletter 27th December</a>', address: _pdf(tmp_path / f"made/p{n}.pdf", head, "27th December 2026").read_bytes()})
+        assert bool(last_look.find(T, {}, ["https://a.ie/"], tmp_path / f"{n}.pdf", parish="Falcarragh", key="falcarragh", get=get).file) == taken, (head, name)
 
 
 @pytest.mark.parametrize("words, parish, another", [
-    ("Bunbeg Parish Newsletter", "Falcarragh", True), ("bunbegparish", "Falcarragh", True), ("Falcarragh Newsletter 27th December", "Falcarragh", False),
-    ("Download this week's Newsletter (PDF)", "Falcarragh", False), ("/ugd/a46a59_174ccb44f1644170a97b.pdf", "Falcarragh", False), ("stmarysnavan /wp-content/uploads/27-12.docx", "Navan", False),
-    ("Raheen", "Mungret - Crecora - Raheen", False), ("Welcome newsletter, Pentecost", "Falcarragh", False), ("/document/d/1AbC-dEfGh_ijKlMnOpQrStU/export", "Falcarragh", False), ("An Cheathrú Rua", "An Cheathrú Rua", False), ("Feast of the Holy Family - 27th December 2026", "Straide", False)])
+    ("Bunbeg", "Falcarragh", True), ("Welcome to our", "Falcarragh", False), ("Falcarragh", "Falcarragh", False), ("The Weekly", "Falcarragh", False), ("Raheen", "Mungret - Crecora - Raheen", False),
+    ("An Cheathrú Rua", "An Cheathrú Rua", False), ("Christmas and New Year", "Straide", False), ("St Patrick's", "Falcarragh", True)])
 def test_whose_name_it_is(words, parish, another):
     assert last_look.says_another(words, parish) == another
 
