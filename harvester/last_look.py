@@ -1,0 +1,524 @@
+"""A last look for a parish that came back empty: where its newsletters stood before, then its own website.
+
+Every parish has instructions of its own (parishes/recipes), and one changed page breaks them: asked on 23/12/2026 for the
+newsletters of 20/12 that we have, the harvest found 429 of 495. This is a second way in, the same for every parish, by
+plain requests. It remembers the addresses of the last ten Sundays (parishes/where_found.json) and puts this Sunday's date
+in them; then it reads the parish's newsletter page, its front page and, on WordPress, its list of new files.
+
+It only ever fills an empty place, and only with a paper that shows that it is this Sunday's. It says who it is, and a
+website that refuses it is left alone.
+"""
+from __future__ import annotations
+
+import html
+import json
+import re
+import time
+from collections import Counter
+from concurrent.futures import ThreadPoolExecutor, wait
+from dataclasses import dataclass, field
+from datetime import date, timedelta
+from pathlib import Path
+from urllib.error import HTTPError
+from urllib.parse import quote, unquote, urljoin, urlparse
+from urllib.request import Request, urlopen
+
+WHERE_FOUND = Path(__file__).resolve().parent.parent / "parishes" / "where_found.json"
+
+_LONG = ("january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december")
+_MONTH = "january|february|march|april|may|june|july|august|september|october|november|december|jan|feb|mar|apr|jun|jul|aug|sept|sep|oct|nov|dec"
+_GAP = r"(?:%20|[\s_.,+-])*"
+# "20th-December-2026", "December-20th-2026", "20.12.2026", "20-12-26", "2026-12-20", "20261220", "201226", "20122026"
+_FORMS = tuple(re.compile(p, re.I) for p in (
+    rf"(?<!\d)(?P<d>\d{{1,2}})(?P<o>st|nd|rd|th)?(?P<g1>{_GAP}(?:of{_GAP})?)(?P<m>{_MONTH})(?![a-z])(?:(?P<g2>{_GAP})(?P<y>20\d\d|\d\d)(?!\d))?",
+    rf"(?<![a-z])(?P<m>{_MONTH})(?P<g1>{_GAP})(?P<d>\d{{1,2}})(?P<o>st|nd|rd|th)?(?!\d)(?:(?P<g2>{_GAP})(?P<y>20\d\d|\d\d)(?!\d))?",
+    r"(?<!\d)(?P<d>\d{1,2})(?P<g1>[.\-_ ])(?P<n>\d{1,2})(?P<g2>[.\-_ ])(?P<y>20\d\d|\d\d)(?!\d)",
+    r"(?<!\d)(?P<y>20\d\d)(?P<g1>[.\-_ ]?)(?P<n>0\d|1[0-2])(?P<g2>[.\-_ ]?)(?P<d>[0-3]\d)(?!\d)",
+    r"(?<!\d)(?P<d>[0-3]\d)(?P<n>0\d|1[0-2])(?P<y>20\d\d|\d\d)(?!\d)",
+))
+
+
+def _ordinal(day: int) -> str:
+    return "th" if 10 <= day % 100 <= 20 else {1: "st", 2: "nd", 3: "rd"}.get(day % 10, "th")
+
+
+def _like(sample: str, word: str) -> str:
+    """*word* as long and as capital as *sample*: "Dec" -> "Jan", "DECEMBER" -> "JANUARY", "sept" -> "oct"."""
+    word = word if sample.lower() in _LONG and len(sample) > 3 else word[:3]
+    return word.upper() if sample.isupper() else word.lower() if sample.islower() else word.capitalize()
+
+
+def _moved(match: re.Match, week: date, target: date) -> str | None:
+    """The date in *match*, if it is of *week*, written the same way for *target*."""
+    parts = match.groupdict()
+    month = _LONG.index(next(m for m in _LONG if m[:3] == parts["m"][:3].lower())) + 1 if parts.get("m") else int(parts["n"])
+    year = int(parts["y"]) if parts.get("y") else None
+    for y in [year if year > 99 else 2000 + year] if year is not None else [week.year, week.year - 1, week.year + 1]:
+        try:
+            day = date(y, month, int(parts["d"]))
+        except ValueError:
+            continue
+        if -6 <= (day - week).days <= 1:
+            new = target + (day - week)
+            break
+    else:
+        return None
+    out = match[0]
+    changes = []
+    for name, value in (("d", f"{new.day:02d}" if len(parts["d"]) == 2 and (parts["d"][0] == "0" or not parts.get("m")) else str(new.day)),
+                        ("o", _ordinal(new.day) if parts.get("o") else None), ("m", _like(parts["m"], _LONG[new.month - 1]) if parts.get("m") else None),
+                        ("n", f"{new.month:02d}" if parts.get("n") and len(parts["n"]) == 2 else str(new.month) if parts.get("n") else None),
+                        ("y", None if year is None else str(new.year) if year > 99 else f"{new.year % 100:02d}")):
+        if value is not None:
+            changes.append((match.start(name) - match.start(), match.end(name) - match.start(), value.upper() if name == "o" and parts["o"].isupper() else value))
+    for start, end, value in sorted(changes, reverse=True):
+        out = out[:start] + value + out[end:]
+    return out
+
+
+def next_addresses(url: str, week: date, target: date) -> list[str]:
+    """The addresses that this Sunday's paper would have, going by where the one of *week* stood."""
+    address = unquote(url.split("?bulletin_date=")[0].split("&bulletin_date=")[0])
+    parsed = urlparse(address)
+    head, _, tail = address.partition(parsed.netloc)
+    folder = re.compile(r"/(20\d\d)/(0[1-9]|1[0-2])/")
+    path, kept = tail, []
+
+    def hide(match: re.Match) -> str:  # the upload folder is changed apart from the date
+        kept.append(match[0])
+        return "/\x00/"
+    path = folder.sub(hide, path)
+    changed = path
+    for form in _FORMS:  # one name can hold it twice: "Bulletin_20th_December_2026[2026-12-20].pdf"
+        changed = form.sub(lambda m: _moved(m, week, target) or m[0], changed)
+    if changed == path:
+        return []
+    this, following = week.isocalendar()[1], target.isocalendar()[1]  # "parish_notes_wk51_-_17.12.26.pdf", "46-Sunday-15th-November.pdf"
+    changed = re.sub(rf"((?:wk|week)[\s_.-]*|/){this}(?=[\s_.-])", rf"\g<1>{following}", changed, flags=re.I)
+    out = []
+    for month in dict.fromkeys((target + timedelta(days=n)).replace(day=1) for n in (0, -5, 3)):
+        new = changed
+        for old in kept:
+            same = folder.fullmatch(old)
+            recent = abs((date(int(same[1]), int(same[2]), 1) - week.replace(day=1)).days) < 45
+            new = new.replace("/\x00/", f"/{month:%Y/%m}/" if recent else old, 1)
+        for name in (new, re.sub(r"(?:-\d)?(-scaled|_compressed)?(\.\w{3,4})$", r"\1\2", new), re.sub(r"(\.\w{3,4})$", r"-1\1", new)):
+            whole = head + parsed.netloc + quote(name, safe="/:?=&%()',;~!*+@$")
+            if whole not in out:
+                out.append(whole)
+    return out
+
+
+# ── What a parish's website offers ──────────────────────────────────────
+
+_NEWS = re.compile(r"news\s*-?_?letter|bulletin|nuacht|notices?\b|parish[\s_-]*news|sunday[\s_-]*sheet|leaflet|notes\b", re.I)
+_NOT_NEWS = re.compile(
+    r"safeguard|child[\s_-]*protection|policy|privacy|gdpr|cookie|annual[\s_-]*report|accounts|statement|standing[\s_-]*order|\bform\b|"
+    r"application|consent|synod|pastoral[\s_-]*plan|gift[\s_-]*aid|donat|envelope|wedding|baptism|rota|missalette|thought[\s_-]*for|"
+    r"kids|children|colou?ring|logo|banner|header|icon|avatar|thumb|poster|raffle|lotto", re.I)
+_FILE = re.compile(r"\.(pdf|docx?|rtf|jpe?g|png|webp)(?:$|[?#])", re.I)
+_LINK = re.compile(r"<a\b[^>]*?href\s*=\s*[\"']([^\"']+)[\"'][^>]*>(.*?)</a>", re.I | re.S)
+_FRAME = re.compile(r"<(?:iframe|embed|object|img|source)\b[^>]*?(?:data-src|data-lazy-src|src|data)\s*=\s*[\"']([^\"']+)[\"'][^>]*>", re.I)
+_IN_CODE = re.compile(r"https?:(?:\\?/){2}[^\s\"'<>\\]+(?:\\?/[^\s\"'<>\\]+)*?\.(?:pdf|docx?|rtf)(?=[\"'\\?&<\s])", re.I)
+_DRIVE = re.compile(r"(?:drive|docs)\.google\.com/(?:file/d/|open\?id=|uc\?(?:[^\"']*&)?id=|document/d/)([\w-]{20,})")
+_CLOSED_DOOR = re.compile(r"captcha|cf-chl|verify you are human|are you a robot|access denied|just a moment", re.I)
+WHO = "ParishPress/1.0 (+https://www.parishpress.ie/; newsletters of Irish parishes)"
+
+
+@dataclass
+class Offer:
+    url: str
+    words: str
+    kind: str       # file, picture or page
+    score: int
+
+
+@dataclass
+class Look:
+    """One parish's visit: what was asked, what was offered, and what came of it."""
+    url: str = ""
+    file: Path | None = None
+    why: str = ""
+    page: str = ""                 # a newsletter that is a web page: to be printed by the browser
+    met_ours: Path | None = None   # the paper we have already, still offered as the newest
+    asked: list[str] = field(default_factory=list)
+
+
+def plain_get(url: str, cap: int = 2_000_000) -> tuple[int, str, bytes, str]:
+    """(status, type, body, final address) for a plain, honest request."""
+    try:
+        with urlopen(Request(quote(url, safe=":/?&=#%+~,;@!$'()*[]"), headers={"User-Agent": WHO, "Accept": "*/*"}), timeout=25) as r:
+            return r.status, r.headers.get("Content-Type", ""), r.read(cap), r.geturl()
+    except HTTPError as exc:
+        return exc.code, "", b"", url
+
+
+def shape(url: str) -> str:
+    """"Newsletter-20th-December-2026-1.pdf" -> "newsletter-#": the name without its numbers, months and extension."""
+    name = unquote(urlparse(url).path).rstrip("/").rsplit("/", 1)[-1].lower()
+    name = re.sub(rf"\.\w{{3,4}}$|(?<![a-z])(?:{_MONTH})(?![a-z])|(?<=\d)(?:st|nd|rd|th)|\d+", "#", name)
+    return re.sub(r"[#\s_.+-]+", "#", name)
+
+
+def links_on(body: str, base: str) -> list[tuple[str, str]]:
+    """(address, words) of everything a page links to, shows or names in its code. The newest thing usually stands first."""
+    text = lambda t: re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", t))).strip()  # noqa: E731
+    out = [(m[1], text(m[2]) or text(" ".join(re.findall(r"(?:title|aria-label|alt)\s*=\s*[\"']([^\"']+)", m[0], re.I)))) for m in _LINK.finditer(body)]
+    out += [(m[1], " ".join(re.findall(r"(?:alt|title)\s*=\s*[\"']([^\"']+)", m[0], re.I))) for m in _FRAME.finditer(body)]
+    out += [(m[0].replace("\\/", "/"), "") for m in _IN_CODE.finditer(body)]
+    done, whole = set(), []
+    for href, words in out:
+        href = html.unescape(href.strip())
+        if not href or href.startswith(("#", "mailto:", "tel:", "javascript:", "data:")):
+            continue
+        address = urljoin(base, href)
+        for inner in re.findall(r"[?&](?:file|url|src|pdf)=([^&]+)", address):  # a viewer names the real file
+            if _FILE.search(unquote(inner)):
+                address = urljoin(base, unquote(inner))
+        if m := _DRIVE.search(address):
+            address = f"https://drive.google.com/uc?export=download&id={m[1]}" if "document/d/" not in address else f"https://docs.google.com/document/d/{m[1]}/export?format=pdf"
+        address = address.split("#")[0]
+        if urlparse(address).scheme in ("http", "https") and address not in done:
+            done.add(address)
+            whole.append((address, words[:160]))
+    return whole
+
+
+def day_named(text: str, target: date, url: str = "") -> date | None:
+    """The Sunday or other day that a link's words or name give, or None."""
+    from harvester.bulletin_freshness import range_covering_target
+    from harvester.keep_this_week import _dates_with_a_year
+    from harvester.liturgical import liturgical_date_from_text
+    from harvester.site_discovery import date_from_label
+    from harvester.utils import _irish_month_date
+
+    if range_covering_target(text, target):
+        return target
+    spaced = re.sub(r"[_+]|%20", " ", unquote(text))
+    found = date_from_label(spaced, target, url) or liturgical_date_from_text(spaced, target.year) or _irish_month_date(spaced)
+    if found is None and (exact := _dates_with_a_year(spaced)):  # 27/12/2026
+        found = min(exact, key=lambda day: abs((day - target).days))
+    return found
+
+
+def offers_on(links: list[tuple[str, str]], target: date, shapes: set[str], news_page: bool, posted: dict[str, date] | None = None) -> list[Offer]:
+    """The links that can be this Sunday's newsletter, the likeliest first."""
+    out = []
+    for url, words in links:
+        name = unquote(urlparse(url).path).rstrip("/").rsplit("/", 1)[-1]
+        extension = _FILE.search(url)
+        kind = "file" if "google.com/" in url or (extension and extension[1].lower() in ("pdf", "doc", "docx", "rtf")) else "picture" if extension else "page"
+        day = day_named(words, target, url) or day_named(name, target, url)
+        near = day is not None and target - timedelta(days=2) <= day <= target + timedelta(days=6)
+        if day is not None and not near:
+            continue
+        said = f"{words} {name}"
+        if _NOT_NEWS.search(said) and not _NEWS.search(said):
+            continue
+        news, same = bool(_NEWS.search(f"{said} {urlparse(url).path}")), shape(url) in shapes and len(shape(url)) > 1
+        up = (posted or {}).get(url)
+        fresh = up is not None and up > target - timedelta(days=7)
+        if up is not None and not fresh and not near:
+            continue
+        score = (60 if day == target else 45 if near else 0) + 25 * same + 20 * news + 15 * fresh + 20 * (news_page and kind != "page")
+        least = {"file": 20, "picture": 45, "page": 60}[kind]
+        if score >= least:
+            out.append(Offer(url, words, kind, score))
+    return sorted(out, key=lambda offer: -offer.score)
+
+
+def _host(url: str) -> str:
+    return (urlparse(url).hostname or "").lower().removeprefix("www.")
+
+
+# Websites that carry the newsletters of many parishes: there only a parish's own page and its next address count.
+_MANY = frozenset("""churchservices.tv churchservices.ie churchmedia.tv churchtv.ie mcnmedia.tv mcn.live ipcamlive.com webcamsireland.ie drive.google.com
+    docs.google.com sites.google.com google.com d3gxiup807zlof.cloudfront.net img1.wsimg.com filesusr.com parishpress.ie parishpress.net""".split())
+
+
+def of_many(url: str) -> bool:
+    from harvester.site_discovery import is_directory_url, is_social_url
+
+    host = _host(url)
+    return host in _MANY or any(host.endswith("." + many) for many in _MANY) or is_directory_url(url) or is_social_url(url)
+
+
+def _json_rows(got) -> list[dict]:
+    try:
+        rows = json.loads(got[1].decode("utf-8", "ignore")) if got else []
+    except ValueError:
+        return []
+    return [row for row in rows if isinstance(row, dict)] if isinstance(rows, list) else []
+
+
+def _title(row: dict) -> str:
+    title = row.get("title")
+    return html.unescape(str(title.get("rendered") if isinstance(title, dict) else title or ""))
+
+
+def _day(stamp) -> date | None:
+    try:
+        return date.fromisoformat(str(stamp or "")[:10])
+    except ValueError:
+        return None
+
+
+# ── One parish ──────────────────────────────────────────────────────────
+
+def _as_pdf(blob: bytes, dest: Path) -> bool:
+    from harvester.site_discovery import _docx_to_pdf, _image_to_pdf
+
+    if blob[:5] == b"%PDF-":
+        pdf = blob
+    elif blob[:2] == b"PK" or blob[:4] == b"\xd0\xcf\x11\xe0" or blob[:5] == b"{\\rtf":
+        pdf = _docx_to_pdf(blob)
+    elif blob[:3] == b"\xff\xd8\xff" or blob[:8] == b"\x89PNG\r\n\x1a\n" or blob[:4] == b"RIFF":
+        pdf = _image_to_pdf(blob)
+    else:
+        pdf = None
+    if pdf:
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        dest.write_bytes(pdf)
+    return bool(pdf)
+
+
+def proof(pdf: Path, url: str, target: date, last: Path | None, last_url: str, own_site: bool) -> str:
+    """What shows that *pdf* is this Sunday's newsletter of this parish, or "". Stricter than the harvest: nobody pointed us to it."""
+    from harvester import keep_this_week as kw
+    from harvester.bulletin_freshness import saved_bulletin_issue_date, week_window
+
+    if kw.another_document(pdf, url, target, last, last_url) or kw.is_archive_landing_page(pdf) or kw.picture_without_a_newsletter(pdf):
+        return ""
+    if last is not None and not own_site:
+        ours, words = kw._words(last), kw._words(pdf)
+        if len(ours) < 60 or len(ours & words) < 0.2 * len(ours | words):
+            return ""  # on a website of many parishes it must read like this one's
+    start = week_window(target)[0]
+    found, way = saved_bulletin_issue_date(pdf, target=target, url=url)
+    if found is not None and start <= found <= target:
+        return "its address names this Sunday" if way == "url" else "this Sunday's date is printed on it"
+    return ""
+
+
+def find(target: date, trail: dict[str, str], starts: list[str], dest: Path, *, own: bool = True, last: Path | None = None,
+         is_ours=lambda file: False, get=plain_get, seconds: float = 100, look: Look | None = None) -> Look:
+    """This Sunday's newsletter of one parish. *trail*: {Sunday: address} of earlier ones; *starts*: pages of its website.
+
+    *own*: the website is this parish's alone. On a diocese's website only the parish's own page and its next address count.
+    """
+    look = look or Look()
+    end = time.monotonic() + seconds
+    shut: set[str] = set()
+    before = sorted(trail.items(), reverse=True)
+    last_url = before[0][1] if before else ""
+    shapes = {shape(url) for _, url in before if _FILE.search(url)}
+    tried: set[str] = set()
+
+    def fetch(url: str, cap: int = 2_000_000):
+        host = urlparse(url).netloc
+        if url in tried or host in shut or time.monotonic() > end:
+            return None
+        tried.add(url)
+        try:
+            status, kind, body, final = get(url, cap)
+        except Exception as exc:  # noqa: BLE001 - one address that does not answer
+            look.asked.append(f"{type(exc).__name__} {url}"[:200])
+            return None
+        look.asked.append(f"{status} {url}"[:200])
+        if status in (401, 403, 429) or (status == 200 and b"<html" in body[:2000].lower() and _CLOSED_DOOR.search(body[:6000].decode("utf-8", "ignore"))):
+            shut.add(host)  # it does not want us: leave it alone
+            return None
+        return (kind, body, final) if status == 200 and body else None
+
+    def keep(blob: bytes, url: str, final: str) -> bool:
+        if not _as_pdf(blob, dest):
+            return False
+        if is_ours(dest):
+            if look.met_ours is None:
+                look.met_ours = dest.rename(dest.with_suffix(".ours.pdf"))
+            return False
+        look.why = proof(dest, url, target, last, last_url, own and _host(final) in homes)
+        if look.why:
+            look.url, look.file = url, dest
+            return True
+        dest.unlink(missing_ok=True)
+        return False
+
+    def take(url: str) -> bool:
+        got = fetch(url, 25_000_000)
+        return got is not None and keep(got[1], url, got[2])
+
+    homes = {_host(url) for url in [*starts, last_url] if url}
+    # 1. The address it should have, and the address that never changes.
+    guesses = [g for week, url in before[:3] for g in next_addresses(url, date.fromisoformat(week), target)]
+    same_every_week = [url for url, n in Counter(url for _, url in before).items() if n > 1][:2]
+    for url in dict.fromkeys([*guesses[:14], *same_every_week]):
+        if take(url):
+            return look
+    # 2. Its pages: the newsletter page first, then the front page, then what they call the newsletter.
+    pages = [url for url in dict.fromkeys(starts) if url and not _FILE.search(url)]
+    offers: dict[str, Offer] = {}
+    opened, ours_there = 0, False
+    while pages and opened < 8:
+        page = pages.pop(0)
+        got = fetch(page)
+        if got is None:
+            continue
+        opened += 1
+        kind, body, final = got
+        if body[:5] == b"%PDF-":
+            if keep(body, page, final):
+                return look
+            continue
+        if "html" not in kind and b"<" not in body[:200]:
+            continue
+        links = links_on(body.decode("utf-8", "ignore"), final)
+        ours_there = ours_there or any(unquote(url) == unquote(last_url) for url, _ in links)
+        for offer in offers_on(links, target, shapes, bool(_NEWS.search(final))):
+            if offer.url not in tried and offer.score > (offers[offer.url].score if offer.url in offers else 0):
+                offers[offer.url] = offer
+        if own:
+            for url, words in links:
+                if _host(url) == _host(final) and not _FILE.search(url) and _NEWS.search(f"{words} {urlparse(url).path}") and not _NOT_NEWS.search(words) \
+                        and url not in pages and url not in tried and len(pages) < 10 and day_named(f"{words} {url}", target, url) is None:
+                    pages.append(url)
+    # 3. WordPress keeps a list of what was put up, the newest first.
+    if own:
+        for root in list(dict.fromkeys(f"{urlparse(u).scheme}://{urlparse(u).netloc}" for u in starts if u))[:2]:
+            got = fetch(f"{root}/wp-json/wp/v2/media?per_page=40&orderby=date&order=desc&_fields=source_url,title,date")
+            rows = _json_rows(got)
+            posted = {row["source_url"]: day for row in rows if row.get("source_url") and (day := _day(row.get("date")))}
+            for offer in offers_on([(row["source_url"], _title(row)) for row in rows if row.get("source_url")], target, shapes, False, posted):
+                if offer.url not in tried and offer.score > (offers[offer.url].score if offer.url in offers else 0):
+                    offers[offer.url] = offer
+            if rows:
+                posts = _json_rows(fetch(f"{root}/wp-json/wp/v2/posts?per_page=20&_fields=link,title,date"))
+                posted = {row["link"]: day for row in posts if row.get("link") and (day := _day(row.get("date")))}
+                for offer in offers_on([(row["link"], _title(row)) for row in posts if row.get("link")], target, shapes, False, posted):
+                    offers.setdefault(offer.url, offer)
+    # 4. The likeliest first; a web page is left for the browser.
+    pages_offered = []
+    for offer in sorted(offers.values(), key=lambda o: -o.score)[:8]:
+        if offer.kind == "page":
+            pages_offered.append(offer)
+        elif take(offer.url):
+            return look
+    for offer in pages_offered[:2]:  # the newsletter can hang on this Sunday's own page
+        got = fetch(offer.url)
+        if got is None:
+            continue
+        for inner in offers_on(links_on(got[1].decode("utf-8", "ignore"), got[2]), target, shapes, True)[:3]:
+            if inner.kind != "page" and inner.url not in tried and take(inner.url):
+                return look
+        look.page = look.page or offer.url
+    if ours_there and not look.page and not any(offer.score >= 45 for offer in offers.values()):
+        take(last_url)  # nothing for this Sunday on its pages, and our paper still is: keep_this_week.py weighs that in the Christmas break
+    return look
+
+
+# ── What is remembered from week to week ────────────────────────────────
+
+ABOUT = ("Where each parish's newsletter stood on the last ten Sundays, by parish and Sunday. Written after each harvest, read by "
+         "harvester/last_look.py: this Sunday's paper mostly stands at the same address with the new date in it.")
+
+
+def trails(path: Path = WHERE_FOUND) -> dict[str, dict[str, str]]:
+    try:
+        return json.loads(Path(path).read_text(encoding="utf-8")).get("parishes") or {}
+    except (OSError, ValueError):
+        return {}
+
+
+def remember(status: dict, path: Path = WHERE_FOUND, weeks: int = 10) -> int:
+    """Add this Sunday's addresses. A paper kept from an earlier Sunday, or put up by the parish on our own page, teaches nothing."""
+    week, known = str(status.get("target_date") or ""), trails(path)
+    added = 0
+    for key, row in (status.get("parishes") or {}).items():
+        url, own = str(row.get("url") or ""), row.get("diagnosis") if isinstance(row.get("diagnosis"), dict) else {}
+        if row.get("outcome") != "ok" or row.get("last_pdf_week") != week or not url.startswith("http") or own.get("source") in ("parish_upload", "also_for_this_sunday"):
+            continue
+        trail = known.setdefault(key, {})
+        added += trail.get(week) != url
+        trail[week] = url
+        known[key] = dict(sorted(trail.items())[-weeks:])
+    if added:
+        Path(path).write_text(json.dumps({"about": ABOUT, "parishes": dict(sorted(known.items()))}, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+    return added
+
+
+# ── All parishes of a diocese that came back empty ──────────────────────
+
+def last_look(results: list, entries: list, target: date, raw_dir: Path, *, print_page=None, minutes: float = 12, get=plain_get,
+              published_root: Path | None = None, status_path: Path | None = None) -> dict[str, str]:
+    """Fill the empty places in *results*. Returns {parish: what shows that it is this Sunday's}. Never raises.
+
+    *print_page(entry, address, file)* prints a newsletter that is a web page; without it such a page is only named.
+    """
+    from harvester import keep_this_week as kw
+    from harvester.fetcher import FetchResult, _load_recipe_metadata, _recipe_start_url
+    from harvester.config import PARISHES_DIR
+    from harvester.replay import recipe_path_for
+    from harvester.site_discovery import found_website_for, recipe_allows_discovery
+
+    published_root, rows = published_root or kw.PUBLISHED_PARISH_PDFS, kw._status_rows(status_path or kw.PARISH_STATUS_JSON)
+    by_key, known, jobs = {entry.key: entry for entry in entries}, trails(), []
+    for place, result in enumerate(results):
+        entry, row = by_key.get(result.key), rows.get(result.key) or {}
+        if entry is None or (result.status == "ok" and not result.is_stale) or row.get("outcome") == "disabled":
+            continue
+        recipe = _load_recipe_metadata(recipe_path_for(result.key, PARISHES_DIR)) or {}
+        site = found_website_for(result.key)
+        trail = {week: url for week, url in (known.get(result.key) or {}).items() if week < target.isoformat()}
+        if recipe.get("parish_scoped_only") is True or recipe.get("alias_of") or recipe.get("shared_with") or recipe.get("duplicate_of"):
+            continue
+        if not trail and not site and not recipe_allows_discovery(recipe):
+            continue
+        here = [u for u in dict.fromkeys([_recipe_start_url(entry, recipe, entry.bulletin_page or entry.example_url) or "", site, *(u for _, u in sorted(trail.items(), reverse=True)[:2])])
+                if u.startswith("http")]
+        own = [u for u in here if not of_many(u)]
+        starts = own + [u for u in here if of_many(u) and "/parish/" in u]
+        root = next((f"{urlparse(u).scheme}://{urlparse(u).netloc}/" for u in own), "")
+        jobs.append((place, entry, row, trail, list(dict.fromkeys([*starts, *([root] if root else [])])), bool(own)))
+
+    def visit(job):
+        _, entry, row, trail, starts, own = job
+        ours = kw._published_pdf(entry.key, published_root)
+        look = Look()
+        dest = Path(raw_dir) / "last_look" / f"{entry.key}.pdf"
+        try:
+            return find(target, trail, starts, dest, own=own, last=ours, is_ours=lambda file: kw._is_that_paper(row, ours, file), get=get, look=look)
+        except Exception as exc:  # noqa: BLE001 - a second look must never cost a diocese its harvest
+            look.asked.append(f"{type(exc).__name__}: {exc}"[:200])
+            return look
+
+    took: dict[str, str] = {}
+    pool = ThreadPoolExecutor(8)
+    futures = {pool.submit(visit, job): job for job in jobs}
+    done, late = wait(futures, timeout=minutes * 60)
+    pool.shutdown(wait=False, cancel_futures=True)
+    if late:
+        print(f"  \u26a0\ufe0f  Last look: out of time for {len(late)} of {len(jobs)} parishes")
+    for future in sorted(done, key=lambda f: futures[f][0]):
+        (place, entry, row, trail, starts, own), look = futures[future], future.result()
+        file, why = look.file, look.why
+        if file is None and look.page and print_page is not None:
+            page = Path(raw_dir) / "last_look" / f"{entry.key}.pdf"
+            page.unlink(missing_ok=True)
+            ours = kw._published_pdf(entry.key, published_root)
+            if print_page(entry, look.page, page) and page.is_file() and not kw._is_that_paper(row, ours, page):
+                last_url = max(trail.items())[1] if trail else ""
+                why = proof(page, look.page, target, ours, last_url, own)
+                file, look.url = (page, look.page) if why else (None, "")
+        if file is not None:
+            results[place] = FetchResult(key=entry.key, display_name=entry.display_name, status="ok", url=look.url, file_path=file, file_type="pdf",
+                                         diagnosis={"recovery": "last_look", "proof": why})
+            took[entry.key] = f"{why}: {look.url}"
+        elif look.met_ours is not None and getattr(results[place], "refused_path", None) is None:
+            results[place].refused_path = look.met_ours  # the paper we have is still the one there: keep_this_week.py weighs that
+    return took
+
+
+if __name__ == "__main__":  # python -m harvester.last_look: after a harvest, remember where this Sunday's papers stood
+    from harvester.keep_this_week import PARISH_STATUS_JSON
+
+    print(f"where_found.json: {remember(json.loads(Path(PARISH_STATUS_JSON).read_text(encoding='utf-8')))} addresses noted")

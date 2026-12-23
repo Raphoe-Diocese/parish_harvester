@@ -3271,3 +3271,13 @@ async def fetch_all(
             final.append(result)
 
     return final
+
+
+async def print_newsletter_page(entry: ParishEntry, url: str, dest: Path, target: date) -> bool:
+    """Print one web page that is a newsletter (harvester/last_look.py found it). True when *dest* is a usable file."""
+    async with async_playwright() as pw:
+        browser = await launch_harvester_browser(pw, headless=True)
+        try:
+            return await _try_force_html_to_pdf(entry, url, dest, browser, target, {}) is not None
+        finally:
+            await browser.close()

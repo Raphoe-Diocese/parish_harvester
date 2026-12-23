@@ -33,7 +33,7 @@ from harvester.bulletin_freshness import (
 )
 from harvester.dashboard_generator import generate_dashboard
 from harvester.email_notifier import send_harvest_notification
-from harvester.fetcher import FetchResult, ParishEntry, fetch_all, parse_evidence_file
+from harvester.fetcher import FetchResult, ParishEntry, fetch_all, parse_evidence_file, print_newsletter_page
 from harvester.harvest_log import (
     log_result,
     print_summary,
@@ -337,6 +337,24 @@ def main() -> int:
 
         for key, why in refuse_other_documents(results, target).items():
             print(f"  🚫 Not this Sunday's newsletter: {key}: {why}")
+        # The parish's own instructions brought nothing: look where its newsletters stood before, and on its own website.
+        from harvester.last_look import last_look
+
+        def print_page(entry, url: str, file: Path) -> bool:
+            loop = asyncio.new_event_loop()
+            loop.set_exception_handler(_silence_playwright_shutdown)
+            asyncio.set_event_loop(loop)
+            try:
+                return loop.run_until_complete(asyncio.wait_for(print_newsletter_page(entry, url, file, target), timeout=120))
+            except Exception as exc:  # noqa: BLE001 - one page that cannot be printed
+                print(f"  \u26a0\ufe0f  {entry.key}: could not print {url}: {type(exc).__name__}")
+                return False
+            finally:
+                loop.close()
+
+        if entries_to_fetch and os.environ.get("HARVEST_LAST_LOOK", "1") != "0":
+            for key, why in last_look(results, entries_to_fetch, target, RAW_DIR, print_page=print_page).items():
+                print(f"  \U0001f50e Last look: {key}: {why}")
         if not target_parish_key:
             # A re-run in the same week must never drop a parish that already
             # has this week's newsletter (03/12/2026: a Thursday re-run lost 18).
