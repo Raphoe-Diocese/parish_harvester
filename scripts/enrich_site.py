@@ -2777,6 +2777,18 @@ def _list_table(table: Path) -> tuple[dict, dict]:
     return lists, rows
 
 
+_OUR_PAPER = re.compile(r"https://www\.parishpress\.ie/(parishes/[\w-]+/([\w-]+))\.pdf")
+
+
+def _where_it_is_now(site: Path, parishes: dict, source: dict) -> str:
+    """Two of the lists were read in a newsletter that stood on this site (Malahide's gives Kinsealy's Masses, Kilmichael's another
+    parish's). When that parish has a newer one, or none, the link goes to the parish's page."""
+    ours = _OUR_PAPER.fullmatch(source["url"])
+    if not ours or (site / f"{ours[1]}.pdf").is_file() and (parishes.get(ours[2]) or {}).get("bulletin_date") == source["dated"]:
+        return source["url"]
+    return f"https://www.parishpress.ie/{ours[1]}.html" if (site / f"{ours[1]}.html").is_file() else "https://www.parishpress.ie/"
+
+
 def add_lists(site: Path, parishes: dict, data: dict, year: int, table: Path | None = None) -> int:
     """Masses from the list a diocese publishes, the parish's own website or its webcam timetable, where no newsletter we have gives them.
 
@@ -2785,6 +2797,8 @@ def add_lists(site: Path, parishes: dict, data: dict, year: int, table: Path | N
     Mass marked "add" (one the newsletter leaves out) stands beside the newsletter's.
     """
     lists, rows = _list_table(table or NEIGHBOURS / f"christmas_lists_{year}.json")
+    for source in lists.values():
+        source["url"] = _where_it_is_now(site, parishes, source)
     by_diocese = data["by_diocese"]
     folders = {}
     for row in parishes.values():

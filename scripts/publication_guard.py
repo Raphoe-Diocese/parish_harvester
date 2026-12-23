@@ -126,8 +126,28 @@ def verify_generated_readers(site: Path) -> list[str]:
     return errors
 
 
+def lead_to_the_page(site: Path) -> list[str]:
+    """Links to a newsletter that is not on the site go to its parish's page. One such link on the Christmas pages would have kept the
+    whole site from going live on Sunday 27/12/2026 (played through on 23/12/2026)."""
+    mended = []
+    for section in ("events", "christmas"):
+        for page in sorted((site / section).rglob("*.html")):
+            text = page.read_text(encoding="utf-8")
+            new = text
+            for url in set(missing(site, page, text)):
+                there = urlsplit(urljoin("/" + page.relative_to(site).as_posix(), html.unescape(url))).path.rsplit(".", 1)[0] + ".html"
+                if there.startswith("/parishes/") and (site / there.lstrip("/")).is_file():
+                    new = new.replace(url, there)
+                    mended.append(f"{page.relative_to(site)}: {url} -> {there}")
+            if new != text:
+                page.write_text(new, encoding="utf-8")
+    return mended
+
+
 if __name__ == "__main__":
     if sys.argv[1] == "verify-generated":
+        for line in lead_to_the_page(Path(sys.argv[2])):
+            print(f"::warning::{line}")
         failures = verify_generated_readers(Path(sys.argv[2]))
         for failure in failures:
             print(failure)
