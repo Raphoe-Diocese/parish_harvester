@@ -203,7 +203,21 @@ def fix_redirect_stub(text: str) -> str:
     return text
 
 
-FIXES = (remove_empty_pdf_buttons, back_links_same_tab, diocese_names_and, raw_timestamps_as_dates, fix_redirect_stub)
+def entities_once(text: str) -> str:
+    """"Dolphin&amp;#8217;s Barn" (a name escaped twice) shows its code to the reader; it is an apostrophe."""
+    return text.replace("&amp;#8217;", "\u2019")
+
+
+_HALF_ADDRESS = re.compile(r'(?:&lt;)?<a href="(https?://[^"\]<>\s]+?)(?:\]\(https?://[^"]*|&amp;(?:amp;)?(?:gt|lt);?)"([^>]*)>.*?</a>(?:;(?=[.,\s<]))?', re.S)
+
+
+def whole_addresses(text: str) -> str:
+    """An address printed as "<http://eventbrite.ie>" or "[site](site)" kept its brackets in the link, which then led nowhere."""
+    return _HALF_ADDRESS.sub(lambda m: f'<a href="{m[1]}"{m[2]}>{m[1]}</a>', text)
+
+
+FIXES = (remove_empty_pdf_buttons, back_links_same_tab, diocese_names_and, raw_timestamps_as_dates, fix_redirect_stub, entities_once,
+         whole_addresses)
 
 
 def compact_directory(text: str) -> str:

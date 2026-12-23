@@ -200,6 +200,7 @@ def test_every_parish_gets_basic_contacts_and_a_short_source(tmp_path):
                       "label": "Call Now Button", "context": "Call Now Button: 062 51111", "source": "https://cashel-emly.ie/parish/tipperary/"}]}}}}
     (tmp_path / "parishes" / "cashel_and_emly").mkdir(parents=True)
     (tmp_path / "parishes" / "cashel_and_emly" / "killenaulemoyglass.html").write_text("x", encoding="utf-8")
+    (tmp_path / "parishes" / "cashel_and_emly" / "killenaulemoyglass.pdf").write_bytes(b"%PDF")      # its newsletter of this week
     model = cd.build_model(data, site=tmp_path, office=office)   # Tipperary has no newsletter page this week
     cd.write_site(tmp_path, model, "2026-12-12")
     page = (tmp_path / "directory" / "cashel-and-emly" / "index.html").read_text(encoding="utf-8")
@@ -213,7 +214,7 @@ def test_every_parish_gets_basic_contacts_and_a_short_source(tmp_path):
     assert 'href="tel:+35361317327"' in kill                                 # SVP Mid West regional office
     tipp = page[page.index("<h2>Tipperary</h2>"):]
     tipp = tipp[:tipp.index("</section>")]
-    assert "No newsletter read yet — basic contacts only." in tipp
+    assert "No newsletter here this week — basic contacts only." in tipp
     assert 'href="tel:+353625111111"' in tipp
     assert "Now Button" not in tipp
     assert 'href="https://cashel-emly.ie/parish/tipperary/" target="_blank" rel="noopener">diocese website</a>' in tipp
@@ -222,9 +223,49 @@ def test_every_parish_gets_basic_contacts_and_a_short_source(tmp_path):
     assert 'id="svp-offices"' in page
 
 
+def test_a_schools_mail_in_a_newsletter_is_not_the_parish_office():
+    data = cd.load_data(Path("/nonexistent"))
+    for issue in WEEKS:
+        cd.ingest_page(data, "kerry", issue, _page({"Rathmore": [
+            "#Parish Office", "If you wish to express your viewpoint on the proposal, please write to office@hollymountns.ie",
+            "Parish email address: rathmoreparish@gmail.com"]}))
+    model = cd.build_model(data, office={})
+    rathmore = next(p for p in model["dioceses"]["kerry"]["parishes"] if p["name"] == "Rathmore")
+    assert [c["key"] for c in rathmore["contacts"] if c["kind"] == "email"] == ["rathmoreparish@gmail.com"]
+
+
+def test_a_card_promises_this_weeks_newsletter_only_where_there_is_one(tmp_path):
+    folder = tmp_path / "parishes" / "dromore"
+    folder.mkdir(parents=True)
+    (folder / "newry.html").write_text("x", encoding="utf-8")
+    (folder / "newry.pdf").write_bytes(b"%PDF")
+    (folder / "saval.html").write_text('<meta name="pp-holding-page"><a class="pp-go" data-kind="here" href="newry.html" style="x">'
+                                       "Read this week's Newry newsletter</a>", encoding="utf-8")
+    (folder / "dromara.html").write_text('<meta name="pp-holding-page"><h2>No newsletter here this week.</h2>', encoding="utf-8")
+    here = lambda key: cd.newsletter_here(tmp_path, f"/parishes/dromore/{key}.html")  # noqa: E731
+    assert here("newry") == ("This week’s newsletter", "/parishes/dromore/newry.html")
+    assert here("saval") == ("This week’s newsletter (with Newry)", "/parishes/dromore/newry.html")
+    assert here("dromara") is None and cd.newsletter_here(tmp_path, None) is None
+    data = cd.load_data(Path("/nonexistent"))
+    for issue in WEEKS:
+        cd.ingest_page(data, "dromore", issue, _page({"Dromara": ["#Parish Office", "Parish email address: dromaraoffice@gmail.com"]}))
+    cd.write_site(tmp_path, cd.build_model(data, site=tmp_path, office={}), "2026-12-12")
+    page = (tmp_path / "directory" / "dromore" / "index.html").read_text(encoding="utf-8")
+    card = lambda name: page[page.index(f"<h2>{name}</h2>"):].split("</section>")[0]  # noqa: E731
+    assert "This week’s newsletter" not in card("Dromara") and "dromara.html" not in card("Dromara")
+    assert "Source: newsletter · last printed 06/12/2026" in card("Dromara")       # still said where it came from
+    assert ">This week’s newsletter (with Newry)</a>" in card("Saval") and "No newsletter here this week" not in card("Saval")
+
+
 def test_five_digit_local_numbers_and_office_names():
     assert cd.phone_key("062 52727") == "+3536252727"          # Tipperary still has five-digit numbers
     assert cd.phone_key("0749 1234") is None
+    assert cd.phone_key("027 56398") == cd.phone_key("+353 27 56398") == cd.phone_key("02756398") == "+3532756398"      # Bantry
+    assert cd.phone_key("(098) 25551") == "+3539825551" and cd.phone_key("047-81122") == "+3534781122"      # Westport, Monaghan
+    assert cd.phone_key("02 29 12 31") is None                 # the numbers of a draw
+    assert cd.far_from("+3539721154", "kildare_and_leighlin") and not cd.far_from("+3539721154", "killala")   # a slip on Bagenalstown's page
+    assert not cd.far_from("+3532756398", "cork_and_ross") and not cd.far_from("+353214346711", "raphoe")
+    assert cd.phone_key("028 9269 2218") == "+442892692218"    # Northern Ireland, not Skibbereen
     rows = [
         {"kind": "phone", "key": "+35350421497", "value": "0504 21497", "label": "Parish office", "raw_label": "",
          "context": "T: 0504 21497"},

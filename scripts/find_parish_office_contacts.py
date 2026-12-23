@@ -42,6 +42,7 @@ last result.
 from __future__ import annotations
 
 import argparse
+import html
 import json
 import re
 import sys
@@ -59,6 +60,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
 import contact_directory as cd  # noqa: E402
+from harvester.discovery_identity import not_a_parish_site  # noqa: E402
 
 OUTPUT = ROOT / "parishes" / "parish_office_contacts.json"
 USER_AGENT = "Mozilla/5.0 (compatible; ParishPress-ContactFinder/1.0; +https://www.parishpress.ie/)"
@@ -238,6 +240,31 @@ def contacts_on_page(page_html: str, url: str, skip_furniture: bool) -> dict:
     return {"contacts": list(found.values()), "facebook": facebook, "anchors": doc.anchors}
 
 
+# The parish's own lines on its page on a diocese's website: "Parish of Naas ... Contact T: +353 45 879730 Email Us" (Kildare &
+# Leighlin, Killaloe, Clonfert, Galway, Achonry & Elphin), "Parish Office Telephone: 021 4346711" (Cork & Ross).
+_OWN_LINES = (re.compile(r'class="parish-box".*?<h6[^>]*>\s*Contact\s*</h6>(.*?)</ul>', re.S | re.I),
+              re.compile(r'<h2[^>]*>\s*Parish Office\s*</h2>(.*?)<h\d[^>]*>\s*Address', re.S | re.I))
+
+
+def own_lines(page_html: str, url: str) -> list[dict]:
+    """The parish office's phone and email where a diocese's page about the parish has them in a place of their own.
+
+    Until 23/12/2026 they were cut off: the principals of the parish's schools stand further down the same page with their
+    names beside their numbers, and the first six numbers with a name were kept."""
+    block = next((m[1] for rx in _OWN_LINES if (m := rx.search(page_html))), "")
+    said = " ".join(html.unescape(re.sub(r"<[^>]+>", " ", block)).split())
+    out: dict[str, dict] = {}
+    for m in cd.PHONE_RE.finditer(said):
+        key = cd.phone_key(m.group(0))
+        if key and not re.search(r"(?i)fax\W*$", said[:m.start()]):
+            out.setdefault(key, {"kind": "phone", "key": key, "value": " ".join(m.group(0).split()).strip("()"), "href": cd.tel_href(key)})
+    for address in re.findall(r'(?i)href="mailto:\s*([^"?]+)', block):
+        address = html.unescape(address).strip()
+        if cd.EMAIL_RE.fullmatch(address) and cd.email_ok(address):
+            out.setdefault(address.lower(), {"kind": "email", "key": address.lower(), "value": address, "href": "mailto:" + address})
+    return [{**c, "label": "Parish office", "context": "Parish office", "source": url, "own": True} for c in out.values()]
+
+
 def contact_pages(anchors: list[tuple[str, str]], root: str, limit: int = 2) -> list[str]:
     own = host(root)
     out = []
@@ -304,7 +331,7 @@ def plan(rows_by_dio: dict[str, dict]) -> list[dict]:
             cards, sites = [], []
             if card.startswith("http") and card_uses[card] == 1 and not re.search(r"[?&][a-z]+ID$", card):
                 cards.append(card)
-            if website.startswith("http") and not cd.SKIP_HOSTS.search(host(website)) and \
+            if website.startswith("http") and not not_a_parish_site(website) and not cd.SKIP_HOSTS.search(host(website)) and \
                     not re.search(r"drive\.google|docs\.google|mcn\.live|churchservices|facebook\.com", website):
                 shared_host = web_hosts[host(website)] >= 3 or "diocese" in host(website)
                 if shared_host:
@@ -323,7 +350,11 @@ def run_job(job: dict, timeout: int = 15) -> dict:
     pages, errors = [], []
     for url in job["cards"]:
         try:
-            pages.append(("card", url, contacts_on_page(fetch(url, timeout), url, skip_furniture=True)))
+            page = fetch(url, timeout)
+            got = contacts_on_page(page, url, skip_furniture=True)
+            own = own_lines(page, url)
+            have = {c["key"] for c in own}
+            pages.append(("card", url, {**got, "contacts": own + [c for c in got["contacts"] if c["key"] not in have]}))
         except Exception as exc:  # noqa: BLE001 - a dead page is a normal outcome
             errors.append(f"{url}: {type(exc).__name__}")
     for website in job["sites"]:
@@ -390,6 +421,9 @@ def combine(results: list[dict], rows_by_dio: dict[str, dict], checked: str) -> 
             sources.append(url)
             for c in got["contacts"]:
                 k = c["key"]
+                if c.get("own"):
+                    contacts[k] = c                            # one office can serve several parishes
+                    continue
                 if len(on_cards[(dio, k)]) >= 3 or len(on_hosts[k]) >= 3:
                     continue                                   # diocese office / page furniture
                 if c["kind"] == "email":
@@ -408,7 +442,7 @@ def combine(results: list[dict], rows_by_dio: dict[str, dict], checked: str) -> 
                     facebook.append(fb)
         if not res["pages"]:
             continue                                           # nothing opened: keep last run's result
-        rows = sorted(contacts.values(), key=lambda c: (("phone", "email").index(c["kind"]), not c["label"]))
+        rows = sorted(contacts.values(), key=lambda c: (("phone", "email").index(c["kind"]), not c.get("own"), not c["label"]))
         phones = [c for c in rows if c["kind"] == "phone"][:6]
         emails = [c for c in rows if c["kind"] == "email"][:4]
         out[dio][key] = {"name": job["name"], "checked": checked, "sources": sources,

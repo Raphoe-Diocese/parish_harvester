@@ -77,14 +77,17 @@ def _norm(name: str) -> str:
 
 OK_KEYS: set[str] = set()
 ROWS: dict[str, dict] = {}
+WEEK: list[str] = [""]  # the Sunday the status is for
 
 
 def status_names(status_path: Path) -> dict[str, list[str]]:
     """Normalised display name -> parish keys, from parishes/parish_status.json."""
     try:
-        rows = json.loads(status_path.read_text(encoding="utf-8")).get("parishes", {})
+        status = json.loads(status_path.read_text(encoding="utf-8"))
+        rows = status.get("parishes", {})
     except (OSError, ValueError):
         return {}
+    WEEK[0] = str(status.get("target_date") or "")
     out: dict[str, list[str]] = {}
     OK_KEYS.clear()
     ROWS.clear()
@@ -211,6 +214,8 @@ def _ways(links: list[tuple[str, str]]) -> str:
         return "<p>We know of no website for this parish.</p>"
     (kind, url), rest = links[0], links[1:]
     out = f"<p>{_KIND[kind][1].format(a=_a(url, _KIND[kind][2]))}</p>"
+    if parish_links.is_lasting(url):
+        out = f'<p>The parish puts each week\'s newsletter at {_a(url, "the same link")}.</p>'
     if rest:
         out += f'\n<p>You could also try {" or ".join(_a(u, _KIND[k][2]) for k, u in rest)}.</p>'
     return out
@@ -226,14 +231,34 @@ def _where_they_post(url: str) -> str:
     return _ways(_at(url)) if _at(url) else ""
 
 
+_OLD_DATE = re.compile(r"\b(?:heading|printed|bulletin) date (\d{4}-\d\d-\d\d)")
+
+
+def _found_there(row: dict | None, week: str = "") -> str:
+    """The date of the older paper the harvest found and turned away this week, when it is of the last six weeks; '' when there was none.
+
+    So a reader knows before tapping that the paper at the parish's own link is not this week's (Drumholm, Frank 23/12/2026).
+    """
+    row, week = row or {}, week or WEEK[0]
+    said = f'{json.dumps(row.get("diagnosis") or "")} {row.get("error") or ""}'
+    m = _OLD_DATE.search(said) if row.get("outcome") != "ok" and week else None
+    try:
+        day = date.fromisoformat(m[1]) if m else None
+        return f"{day:%d/%m/%Y}" if day and 0 < (date.fromisoformat(week) - day).days <= 42 else ""
+    except ValueError:
+        return ""
+
+
 def _holding_body(n: str, d: str, back: str, external_url: str, in_collated: bool,
                   links: list[tuple[str, str]] | None = None, shared: tuple[str, str] | None = None,
-                  last: tuple[str, str] | None = None, times: tuple[str, str] | None = None) -> str:
+                  last: tuple[str, str] | None = None, times: tuple[str, str] | None = None, found: str = "") -> str:
     where = _where_they_post(external_url) if links is None else _ways(links)
     if times:
         where += f'\n<p>You may find its Mass times in the <a href="{html.escape(times[1], quote=True)}">{html.escape(_short(times[0]), quote=False)} newsletter</a>.</p>'
     if last:
         where += f'\n<p>The last one here was for {last[0]}: <a href="{html.escape(last[1], quote=True)}">read its text</a>.</p>'
+    elif found:
+        where += f"\n<p>When we last looked, the newest one we found was for {found}.</p>"
     if shared:  # one newsletter for two or more parishes, kept here under the other's name
         other, href = html.escape(_short(shared[0]), quote=False), html.escape(shared[1], quote=True)
         return (
@@ -258,9 +283,10 @@ NONE_HERE = "No newsletter here this week."
 
 def holding_page(name: str, diocese_dir: str, external_url: str, in_collated: bool = False, *,
                  links: list[tuple[str, str]] | None = None, shared: tuple[str, str] | None = None,
-                 last: tuple[str, str] | None = None, times: tuple[str, str] | None = None) -> str:
+                 last: tuple[str, str] | None = None, times: tuple[str, str] | None = None, found: str = "") -> str:
     """The page of a parish whose newsletter of this week is not here. shared: (name, page) of the neighbour whose newsletter it shares;
-    times: of the one that prints its Mass times; last: (date, page) of its own last newsletter."""
+    times: of the one that prints its Mass times; last: (date, page) of its own last newsletter; found: the date of an older one
+    the harvest found and turned away."""
     diocese = _diocese_name(diocese_dir)
     hero = diocese_hero(diocese_dir)
     n = html.escape(name)
@@ -305,7 +331,7 @@ def holding_page(name: str, diocese_dir: str, external_url: str, in_collated: bo
 {button}
 </header>
 <main class="holding">
-{_holding_body(n, d, back, external_url, in_collated, links, shared, last, times)}
+{_holding_body(n, d, back, external_url, in_collated, links, shared, last, times, found)}
 <p><a href="{back}">See this week's newsletters from the other parishes in {d}</a></p>
 <div class="office"><strong>Parish office?</strong> Email your weekly newsletter to
 <a href="mailto:{EMAIL}">{EMAIL}</a> and it will appear on this page when we find it, free of charge.</div>
@@ -342,11 +368,52 @@ def _moved(name: str, to: str) -> str:
             f'</head><body><a href="{to}">{n}</a></body></html>')
 
 
+def same_links_in_viewers(site: Path, names: dict[str, list[str]] | None = None) -> int:
+    """The full newsletter of a diocese (bulletins/armagh-2026-12-20.html) has the diocese page's list of parishes as well.
+
+    Its names still led straight to the addresses the list was made from, a hotel's among them; now they lead where the
+    diocese page's own list leads, or to the parish's page when the two lists do not use the same words for it (Monaghan
+    & Rackwallace led to a newsletter of August). An old paper is never led to.
+    """
+    done = 0
+    for viewer in sorted((site / "bulletins").glob("*-20[0-9][0-9]-[0-9][0-9]-[0-9][0-9].html")):
+        index = site / "dioceses" / public_diocese_slug(viewer.stem[:-11]) / "index.html"
+        page = viewer.read_text(encoding="utf-8", errors="surrogateescape")
+        if not index.is_file() or 'class="parish-link"' not in page:
+            continue
+        listed = index.read_text(encoding="utf-8", errors="ignore")
+        said = {_norm(m[4]): m[2] for m in _LINK_RE.finditer(listed) if m[2].startswith("../../parishes/")}
+        folder = found[1] if (found := _INTERNAL_DIR_RE.search(listed)) else ""
+
+        def lead(m: re.Match, said: dict = said, folder: str = folder) -> str:
+            if m[2].startswith(("../parishes/", "/parishes/")):
+                return m[0]
+            to = said.get(_norm(m[4])) or next(
+                (f"../../parishes/{folder}/{key}.html" for key in _known(html.unescape(m[4]), names or {}, folder)
+                 if (site / "parishes" / folder / f"{key}.html").is_file()), "")
+            if not to:
+                return m[4] if re.search(r"\.(?:pdf|docx?)(?:$|[?#])", m[2], re.I) else m[0]
+            return m[1] + to.removeprefix("../") + m[3].replace(' target="_blank" rel="noopener noreferrer"', "") + m[4] + m[5]
+
+        new = _LINK_RE.sub(lead, page)
+        if new != page:
+            viewer.write_text(new, encoding="utf-8", errors="surrogateescape")
+            done += 1
+    return done
+
+
+_TIMES = re.compile(r'\n?<p>You may find its Mass times in the <a href="([^"]+)">.*?</a>\.</p>')
+
+
 def lead_nowhere(folder: Path, key: str) -> int:
-    """The newsletter of ``key`` was taken down after the pages were made: the pages that lead to it become plain ones."""
+    """The newsletter of ``key`` was taken down after the pages were made: no page may lead to it any more."""
     done = 0
     for page in folder.glob("*.html"):
         text = page.read_text(encoding="utf-8", errors="ignore")
+        if MARK in text and (m := _TIMES.search(text)) and m[1] == f"{key}.html":
+            text = text.replace(m[0], "", 1)
+            page.write_text(text, encoding="utf-8")
+            done += 1
         if MARK in text and f'data-kind="here" href="{key}.html"' in text and page.stem != key:
             name = html.unescape(re.sub(r"<[^>]+>", "", re.search(r"<h1>(.*?)</h1>", text, re.S)[1])).strip()
             page.write_text(holding_page(name, public_diocese_slug(folder.name), "", links=parish_links.links(folder.name, page.stem)), encoding="utf-8")
@@ -391,7 +458,7 @@ def process_diocese(site: Path, diocese_dir: str, names: dict[str, list[str]] | 
         out_dir.mkdir(parents=True, exist_ok=True)
         who = keys or [_slug(name)]
         target.write_text(holding_page(name, diocese_dir, href, in_collated, links=_links(parish_dir, keys, href), shared=_shared(parish_dir, who, out_dir),
-                                       times=_shared(parish_dir, who, out_dir, parish_links.times_with)), encoding="utf-8")
+                                       times=_shared(parish_dir, who, out_dir, parish_links.times_with), found=_found_there(ROWS.get(who[0]))), encoding="utf-8")
         made += 1
         _lead_on(out_dir, name, target.name, named)
         new_href = f"../../parishes/{parish_dir}/{target.name}"
@@ -527,7 +594,7 @@ def add_missing_parishes(site: Path, missing_path: Path = MISSING_PATH) -> int:
         if target.exists() and MARK not in target.read_text(encoding="utf-8", errors="ignore"):
             continue
         target.parent.mkdir(parents=True, exist_ok=True)
-        target.write_text(holding_page(name, diocese_dir, "", links=parish_links.links(parish_dir, key, ROWS.get(key))), encoding="utf-8")
+        target.write_text(holding_page(name, diocese_dir, "", links=parish_links.links(parish_dir, key, ROWS.get(key)), found=_found_there(ROWS.get(key))), encoding="utf-8")
         made += 1
         href = f"../../parishes/{parish_dir}/{key}.html"
         if href in page:
@@ -599,7 +666,7 @@ def add_original_links(site: Path, week: str = "") -> tuple[int, int, int]:
             shared = _shared(folder, [key], path.parent)
             last = _last_one(path, _STALE.search(page)[0] if _STALE.search(page) else "", week)
             path.write_text(holding_page(name, public_diocese_slug(folder), "", links=links, shared=shared, last=None if shared else last,
-                                         times=_shared(folder, [key], path.parent, parish_links.times_with)), encoding="utf-8")
+                                         times=_shared(folder, [key], path.parent, parish_links.times_with), found=_found_there(row, week)), encoding="utf-8")
             led += bool(shared)
             older += not shared
             continue
@@ -655,9 +722,11 @@ def main(site_dir: str, status_path: str = str(ROOT / "parishes" / "parish_statu
             total += process_diocese(site, d.name, names)
     missing = add_missing_parishes(site)
     originals = add_original_links(site, week)
+    viewers = same_links_in_viewers(site, names)
     beacons = add_click_beacon(site) if (site / "parishes").exists() else 0
     print(f"Holding pages: {total}; parishes on no list yet: {missing}; click counters: {beacons}; pages with the parish's own copy: "
-          f"{originals[0]}, older ones now plain: {originals[1]}, led to the neighbour's newsletter: {originals[2]}")
+          f"{originals[0]}, older ones now plain: {originals[1]}, led to the neighbour's newsletter: {originals[2]}; "
+          f"full newsletters with the same parish links: {viewers}")
     return 0
 
 

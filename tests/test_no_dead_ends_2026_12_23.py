@@ -117,6 +117,118 @@ def test_nobody_is_sent_to_a_neighbour_that_has_no_newsletter_either(tmp_path, m
     assert hp._shared("clonfert", ["kilnadeema"], pages, ask) is None
 
 
+def test_a_newsletter_taken_down_is_not_named_for_its_mass_times_either(tmp_path):
+    page_ = tmp_path / "portroe.html"
+    page_.write_text(hp.holding_page("Portroe", "killaloe", "", links=[], times=("Nenagh", "nenagh.html")))
+    assert hp.lead_nowhere(tmp_path, "nenagh") == 1
+    assert "nenagh.html" not in page_.read_text() and "No newsletter here this week." in page_.read_text()
+
+
+def test_the_full_newsletter_of_a_diocese_leads_where_the_diocese_page_leads(tmp_path, monkeypatch):
+    index, viewer = tmp_path / "dioceses/cork-and-ross/index.html", tmp_path / "bulletins/cork_and_ross-2026-12-20.html"
+    index.parent.mkdir(parents=True)
+    viewer.parent.mkdir()
+    index.write_text('<a class="parish-link" href="../../parishes/cork_and_ross/sacredheart-cork.html">Sacred Heart</a>')
+    viewer.write_text('<a class="parish-link" href="https://www.mscmissions.ie/" target="_blank" rel="noopener noreferrer">Sacred Heart</a>'
+                      '<a class="parish-link" href="https://unknown.ie/">Nobody</a>')
+    assert hp.same_links_in_viewers(tmp_path) == 1
+    out = viewer.read_text()
+    assert '<a class="parish-link" href="../parishes/cork_and_ross/sacredheart-cork.html">Sacred Heart</a>' in out
+    assert "mscmissions" not in out and "https://unknown.ie/" in out and hp.same_links_in_viewers(tmp_path) == 0
+    # the two lists do not always use the same words for a parish, and an old paper is never led to
+    monkeypatch.setitem(hp.ROWS, "monaghanrackwallace", {"display_name": "Monaghan & Rackwallace (Tyholland)", "diocese": "Cork and Ross Diocese"})
+    (tmp_path / "parishes/cork_and_ross").mkdir(parents=True)
+    (tmp_path / "parishes/cork_and_ross/monaghanrackwallace.html").write_text("x")
+    viewer.write_text('<a class="parish-link" href="https://m.com/uploads/2026/08/23082026.pdf" target="_blank" rel="noopener noreferrer">Monaghan &amp; Rackwallace '
+                      '(includes Tyholland)</a><a class="parish-link" href="https://n.ie/old.pdf">Nobody</a>')
+    assert hp.same_links_in_viewers(tmp_path, {}) == 1
+    assert viewer.read_text() == '<a class="parish-link" href="../parishes/cork_and_ross/monaghanrackwallace.html">Monaghan &amp; Rackwallace (includes Tyholland)</a>Nobody'
+
+
+def test_no_hotel_and_no_school_stands_as_the_parish_office():
+    from scripts import contact_directory as cd
+
+    row = lambda value, context, source, kind="phone": {"kind": kind, "value": value, "context": context, "source": source}  # noqa: E731
+    kandle = "https://www.kandle.ie/parish/allen/"
+    assert cd.not_the_office(row("045 433230", "T: 045 433230 Email us Go to our website", kandle))
+    assert cd.not_the_office(row("scoilepn16@gmail.com", "T: 057-8731865 Email us", kandle, "email"))
+    assert cd.not_the_office(row("office@broadfordns.com", "Email Us", "https://www.killaloediocese.ie/parish/broadford/", "email"))
+    assert cd.not_the_office(row("+353 (0)42 9358200", "please contact the events team", "https://www.ballymascanlon.com/"))
+    assert not cd.not_the_office(row("+353 45 450501", "T: +353 45 450501", kandle))
+    assert not cd.not_the_office(row("allenparishoffice@gmail.com", "Email Us", kandle, "email"))
+    # the parish's own address stays, whoever's website it is on; another parish's on the same page does not
+    msc = "https://www.mscmissions.ie/contact-us/"
+    assert not cd.not_the_office(row("sacredheartparishcork@mscmissions.ie", "Email: sacredheartparishcork@mscmissions.ie", msc, "email"), "sacredheart-cork")
+    assert cd.not_the_office(row("ballinfoyleparish@gmail.com", "Email: ballinfoyleparish@gmail.com", msc, "email"), "sacredheart-cork")
+    assert cd.not_the_office(row("021 4516874", "Gaelscoil Mhuscrai Tel. 021 4516874", "https://cloynediocese.ie/x"))
+    assert cd.not_the_office(row("061 378360", "T: 061 378360 E: lackamorens@gmail.com", "https://cashel-emly.ie/parish/x/"))
+    school = lambda mail: cd.a_schools_mail({"kind": "email", "value": mail})  # noqa: E731
+    assert all(map(school, ("office@dromleighns.ie", "stfrancisns@gmail.com", "info@stpeters.belfast.ni.sch.uk", "schooloffice@x.ie", "secretary@stcanicesns.com",
+                            "strynaghs@strynaghsns.com", "ballyconnellnationalschool@gmail.com")))
+    assert not any(map(school, ("clontarfstjohns@gmail.com", "office@stjohns.ie", "stbrendans@dioceseofkerry.ie", "info@stcolmans.org", "frkearns@gmail.com",
+                                "pat.burns@eircom.net", "stmullinsparish@gmail.com", "info@recoverycollegesoutheast.com", "vocations@dioceseofmeath.ie")))
+    index = cd._parish_index("armagh")
+    links = index[cd._norm("Lordship (Lordship & Ballymascanlon)")]["links"]
+    assert [label for label, _ in links] == ["Facebook", "Diocese page"] and not any("ballymascanlon.com" in url for _, url in links)
+
+
+def test_a_reader_is_told_the_date_of_the_paper_at_the_parishs_own_link(monkeypatch):
+    """Drumholm, Frank 23/12/2026: "is permanent page but not this week's"."""
+    link = "https://www.parishpress.net/bulletin/raphoe/drumholm-parish"
+    assert pl.links("raphoe", "drumholm-parish") == [("newsletter", link)] and pl.is_lasting(link)
+    monkeypatch.setattr(hp, "WEEK", ["2026-12-20"])
+    old = {"outcome": "failed", "diagnosis": {"second_look": "refused: heading date 2026-12-13 is not this weekend"}}
+    assert hp._found_there(old) == "13/12/2026"
+    assert hp._found_there({"outcome": "failed", "error": "Stale bulletin rejected for mega PDF (bulletin date 2026-11-29, date_behind_of_target)"}) == "29/11/2026"
+    assert hp._found_there({"outcome": "failed", "error": "Stale (bulletin date 2008-09-07, date_behind_of_target)"}) == ""   # some other file
+    assert hp._found_there({"outcome": "failed", "error": "Stale (bulletin date 2026-12-27, date_ahead_of_target)"}) == ""
+    assert hp._found_there(dict(old, outcome="ok")) == "" and hp._found_there(None) == ""
+    page = hp.holding_page("Drumholm (Ballintra)", "raphoe", "", links=[("newsletter", link)], found="13/12/2026")
+    assert f'<a class="pp-go" data-kind="newsletter" href="{link}"' in page
+    assert "The parish puts each week's newsletter at" in page and "When we last looked, the newest one we found was for 13/12/2026." in page
+    assert "We know of no website" not in page
+    # its own last text here says the same thing better
+    assert "When we last looked" not in hp.holding_page("X", "raphoe", "", links=[], last=("13/12/2026", "x-ocr.html"), found="13/12/2026")
+
+
+def test_every_parish_of_a_diocese_has_a_contacts_card(tmp_path):
+    from scripts import contact_directory as cd
+
+    (tmp_path / "parishes").mkdir()
+    model = cd.build_model(cd.load_data(tmp_path / "none"), site=tmp_path, office={})
+    names = [p["name"] for p in model["dioceses"]["down_and_connor"]["parishes"]]
+    assert "Nativity" in names       # its website opens empty, so there is nothing to link to; the card stays
+
+
+def test_an_address_of_facebook_itself_is_no_parishs_page():
+    for nobody in ("groups", "reel", "group.php", "search", "Plesk", "DomainMarketCom", "mayodotie", ""):
+        assert pl.place("limerick", "corpuschristi", f"https://www.facebook.com/{nobody}") is None, nobody
+    for page in ("https://www.facebook.com/people/Slane-Monknewtown-Parish/100080694741773", "https://www.facebook.com/profile.php?id=100064499539515",
+                 "https://www.facebook.com/groups/1234567", "https://www.facebook.com/corkcathedral"):
+        assert pl.place("meath", "slane", page) == ("facebook", page)
+
+
+def test_the_parishs_own_website_comes_before_one_it_shares():
+    site = lambda folder, key: dict(pl.links(folder, key)).get("site")  # noqa: E731
+    assert site("derry", "camusparish") == "https://camusparish.com"
+    assert site("cork_and_ross", "glanmire") == "https://parishestogether.ie/"               # its own only says that a new one is being made
+    assert site("derry", "desertmartinparish") == "https://www.desertmartinparish.com"       # not Ballinascreen's
+    assert site("dromore", "moyraverty") == "https://www.stanthonyscraigavon.org/moyravertyparish"
+    assert site("cork_and_ross", "goleen") == "https://bantryfamilyofparishes.ie/notices"    # where its notices are put
+
+
+def test_addresses_in_the_text_of_a_newsletter_are_whole():
+    from scripts.site_polish import entities_once, whole_addresses
+
+    assert whole_addresses('or eventbrite.ie &lt;<a href="http://eventbrite.ie&amp;amp;gt" target="_blank">http://eventbrite.ie&amp;amp;gt</a>;.</p>') \
+        == 'or eventbrite.ie <a href="http://eventbrite.ie" target="_blank">http://eventbrite.ie</a>.</p>'
+    assert whole_addresses('<a href="https://www.dundrumparish.com](http://www.dundrumparish.com)" rel="x">a</a>') \
+        == '<a href="https://www.dundrumparish.com" rel="x">https://www.dundrumparish.com</a>'
+    good = '<a href="https://a.ie/x?b=1&amp;c=2" rel="x">a</a>;'
+    assert whole_addresses(good) == good
+    assert entities_once("Dolphin&amp;#8217;s Barn") == "Dolphin\u2019s Barn"
+
+
 def test_every_pair_found_by_reading_is_between_parishes_of_one_diocese():
     data = json.loads((ROOT / "parishes/neighbour_newsletters.json").read_text())
     for ref, row in data["parishes"].items():
