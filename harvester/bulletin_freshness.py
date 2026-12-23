@@ -1519,7 +1519,7 @@ def _ocr_first_page_text(path: Path) -> str:
         lines = ocr_pdf_page_lines(path, 0)
     except Exception:
         return ""
-    return "\n".join(lines or [])
+    return whole_week_is_its_sunday("\n".join(lines or []))
 
 
 def church_calendar_refusal(path: Path, target: date) -> str:
@@ -1609,24 +1609,52 @@ def heading_date_in_pdf_bytes(
     except Exception:
         return None
     if target is None:
-        return _date_from_pdf_text("\n".join(_pdf_page_texts(reader, max_pages, data)), None)
+        return _date_from_pdf_text(whole_week_is_its_sunday("\n".join(_pdf_page_texts(reader, max_pages, data))), None)
     found, _way = issue_date_from_pages(
-        _pdf_page_texts(reader, None, data),
+        [whole_week_is_its_sunday(page) for page in _pdf_page_texts(reader, None, data)],
         target,
         url=url,
     )
     return found
 
 
-def read_pdf_page_texts(path: Path, max_pages: int | None = None) -> list[str]:
-    """Embedded text of each page, in order. Empty when the PDF cannot be read."""
+_WHOLE_WEEK_RE = re.compile(
+    r"(?<![\d./])(?P<d1>\d{1,2})(?P<s1>\s?(?:st|nd|rd|th))?(?:\s+(?P<m1>[a-z]{3,9}))?\s*(?:–|—|-|\bto\b|\buntil\b)\s*"
+    r"(?:sat(?:urday)?\.?,?\s+)?(?P<d2>\d{1,2})\s?(?:st|nd|rd|th)?\s+(?:of\s+)?(?P<m2>[a-z]{3,9})\.?,?\s*(?P<y>20\d\d)", re.I
+)
+
+
+def whole_week_is_its_sunday(text: str) -> str:
+    """"Parish Newsletter 13th – 19th December 2026" is the paper of Sunday the 13th, not of the weekend it ends on.
+
+    Fairview's went up as the newsletter of 20/12/2026 because the 19th is that weekend's Saturday. Only a week that
+    begins on a Sunday and ends on the Saturday after it is shortened to its first day.
+    """
+    def first_day(m: re.Match) -> str:
+        end_month = _MONTH_NUMBER_BY_ABBR.get(m["m2"][:3].lower())
+        start_month = _MONTH_NUMBER_BY_ABBR.get((m["m1"] or m["m2"])[:3].lower())
+        if not start_month or not end_month:
+            return m[0]
+        year = int(m["y"])
+        start = _safe_date(year - 1 if start_month > end_month else year, start_month, int(m["d1"]))
+        end = _safe_date(year, end_month, int(m["d2"]))
+        if start is None or end is None or start.weekday() != 6 or (end - start).days != 6:
+            return m[0]
+        return f"{m['d1']}{(m['s1'] or '').strip()} {m['m1'] or m['m2']} {start.year}"
+
+    return _WHOLE_WEEK_RE.sub(first_day, text)
+
+
+def read_pdf_page_texts(path: Path, max_pages: int | None = None, *, as_printed: bool = False) -> list[str]:
+    """Embedded text of each page, in order, for dating it. Empty when the PDF cannot be read."""
     try:
         from pypdf import PdfReader
 
         reader = PdfReader(str(path))
     except Exception:
         return []
-    return _pdf_page_texts(reader, max_pages, path)
+    pages = _pdf_page_texts(reader, max_pages, path)
+    return pages if as_printed else [whole_week_is_its_sunday(page) for page in pages]
 
 
 def heading_date_in_pdf(
@@ -1977,7 +2005,7 @@ def pdf_sha256(path: Path) -> str | None:
 
 def pdf_text_sha256(path: Path) -> str | None:
     """Fingerprint substantive embedded text, ignoring whitespace and PDF metadata."""
-    text = " ".join(unicodedata.normalize("NFC", " ".join(read_pdf_page_texts(path))).split())
+    text = " ".join(unicodedata.normalize("NFC", " ".join(read_pdf_page_texts(path, as_printed=True))).split())
     if len(text) < 200 or len(text.split()) < 30:
         return None
     return hashlib.sha256(text.encode("utf-8")).hexdigest()
@@ -2503,6 +2531,7 @@ def reclassify_stale_downloaded_in_report(
     20/09 still in downloaded for week 04/10) before the mega stitch stubs
     every file on disk as ok.
     """
+    from .keep_this_week import is_read_paper
     from .report import _recompute_summary, _remove_parish_from_sections
     from .utils import format_uk_date
 
@@ -2539,6 +2568,10 @@ def reclassify_stale_downloaded_in_report(
                 row_digest = str(item.get("last_pdf_sha256") or "")
                 if proof.exists() and row_digest and pdf_sha256(proof) == row_digest:
                     pdf_path = proof
+
+        if is_read_paper(key, str(item.get("last_pdf_sha256") or ""), target.isoformat()):
+            kept.append(item)  # a person read this very file and found it to be this week's
+            continue
 
         if pdf_path is None and accepted_this_week_elsewhere(item, target):
             # 07/12/2026: a late pickup for Clonfert/Derry re-judged Raphoe's
@@ -2761,6 +2794,8 @@ def apply_freshness_safety_net(
     No printed date is not treated as the harvest Sunday. A this-week body
     heading does not invent ``fresh`` over an unknown URL.
     """
+    from .keep_this_week import result_is_read_paper
+
     entries_by_key = entries_by_key or {}
     queue_path = retry_queue_path or _RETRY_QUEUE_PATH
     rejected: list[dict[str, object]] = []
@@ -2778,6 +2813,8 @@ def apply_freshness_safety_net(
         verdict = freshness_verdict_for_ok_result(result, target)
         if verdict.status != "stale":
             continue
+        if result_is_read_paper(result, target.isoformat()):
+            continue  # a person read this very file and found it to be this week's
 
         entry = entries_by_key.get(result.key)
         mark_result_stale(result, verdict, entry=entry)

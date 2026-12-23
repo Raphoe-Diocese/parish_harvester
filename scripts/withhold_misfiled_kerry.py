@@ -318,6 +318,31 @@ REVIEWED = (
              "18f6ea234bb7cbf79d09430cb7c2cc036bba56364d5521c186e9b04ad15c7862",
              lambda _: False, {"parishofmaghera": "https://www.parishofmaghera.com"},
              kind="reviewed", issue="2026-12-20"),
+    # 23/12/2026 (Frank yes 22/12/2026: "put everything live"; a stale paper is worse than none).
+    # Dromore, Co. Tyrone: a poster for a jubilee on 19/06/2026. Its website stopped at 14/06/2026.
+    Incident("clogher", {"dromore": "Dromore"},
+             "ed6f51a346ac9b10bc3439426c8ea051c31e830ed49b06c2b31239ec3d64713c",
+             lambda _: False, {"dromore": "https://www.dromorecatholicparish.com/latest-bulletin/"},
+             kind="reviewed", issue="2026-12-20"),
+    # Greystones and Kilquade: a blurred thumbnail of an Advent Liturgy poster.
+    Incident("dublin", {"greystones": "Greystones"},
+             "b7bdbed90006710a7c9ac7ad3feafda27a0201fb561e76f508aefa4e0867c3b3",
+             lambda _: False, {"greystones": "https://gkpastoralarea.ie/"},
+             kind="reviewed", issue="2026-12-20"),
+    Incident("dublin", {"kilquade": "Kilquade"},
+             "1f81d77abb7d17232d6cd68e05fb47fb294463f9037860ee5f2371e79e17d467",
+             lambda _: False, {"kilquade": "https://gkpastoralarea.ie/"},
+             kind="reviewed", issue="2026-12-20"),
+    # Fairview: its paper for 13th to 19th December; nothing newer on its website on 23/12/2026.
+    Incident("dublin", {"fairview": "Fairview"},
+             "fe6abeb843da43515950f81eae9703dbba83813a15c391ae14999560e1977d93",
+             lambda _: False, {"fairview": "https://fairviewparish.ie/news-events/"},
+             kind="reviewed", issue="2026-12-20"),
+    # St Gerard's: the "Sunday Message" Mass leaflet, not the parish's newsletter.
+    Incident("down_and_connor", {"stgerardsparish": "St Gerards"},
+             "2c33da6ffd8db302cbc684a7ac819287f83632d5efd20e39b7b2121ae8159ce1",
+             lambda _: False, {"stgerardsparish": "https://stgerardsparish.org/"},
+             kind="reviewed", issue="2026-12-20"),
     Incident("down_and_connor", {"stmacnissirandalstown": "St MacNissi Randalstown"},
              "2900665f8e73bd3fd55d7f30e7daf37f964de3370278853d7cde7c19371c72f9",
              lambda _: False, {"stmacnissirandalstown": "https://www.stmacnissirandalstown.com/"},

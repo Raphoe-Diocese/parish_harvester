@@ -6,8 +6,7 @@
   "start_url": "http://stcronanscluster.ie/",
   "site_type": "http_scrape_newest_pdf",
   "href_patterns": [
-    ".pdf",
-    "missalette"
+    ".pdf"
   ],
   "timeout_ms": 45000,
   "total_timeout_s": 180,
@@ -20,6 +19,7 @@
     }
   ],
   "operator_notes": [
+    "23/12/2026: the E-Missalette is a Mass leaflet, not the newsletter; it went up as Roscrea's on 20/12/2026. The newsletters are files/MM.DD.YY.pdf (month first: 12.20.26, 12.27.26), listed on newsletters.html.",
     "02/10/2026 hunt. One cluster PDF for Roscrea, Bournea, Kyle and Knock. Proved files/10.04.26.pdf GET 200 application/pdf 265857 bytes. PDF text: Oct 4th 2026. The filename 10.04.26 is read by the date parser as 10/04/2026. Harvest once under Roscrea.",
     "site_type http_scrape_newest_pdf. example_url records the proved file. Do not pin the dated filename.",
     "10/11/2026: homepage links E-Missalette-8th-November.jpg. GET 200 image/jpeg 1909668 bytes. Yearless filename date 08/11/2026. href pattern missalette so the JPEG is scored with the PDFs. Do not pin the filename.",
@@ -36,6 +36,7 @@
     "position": "top"
   },
   "href_skip_patterns": [
+    "missalette",
     "prayer",
     "bishop"
   ],

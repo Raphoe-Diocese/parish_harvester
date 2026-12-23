@@ -133,6 +133,45 @@ def compress_pdf_inplace(path: Path | str) -> bool:
         return True
 
 
+def lighten(path: Path | str, made: Path | str, dpi: int = 200, quality: int = 80) -> bool:
+    """Write a lighter copy of a paper to *made*: only the letters it uses of each font (a whole emoji font is 4 MB)
+    and photographs at the books' 200 dpi. Only when it saves a fifth and every page still reads and looks the same."""
+    import pymupdf
+
+    path, made = Path(path), Path(made)
+    for fonts in (True, False):  # a few papers lose their colours when the fonts are cut down; then only the pictures
+        with pymupdf.open(path) as paper:
+            try:
+                if fonts:
+                    paper.subset_fonts()
+                paper.rewrite_images(dpi_threshold=dpi * 11 // 10, dpi_target=dpi, quality=quality)
+                paper.save(made, garbage=4, deflate=True)
+            except (RuntimeError, ValueError, AttributeError):  # AttributeError: PyMuPDF older than 1.25
+                continue
+        if made.stat().st_size < 0.8 * path.stat().st_size and _looks_the_same(path, made):
+            return True
+    made.unlink(missing_ok=True)
+    return False
+
+
+def _looks_the_same(one: Path, two: Path) -> bool:
+    import pymupdf
+
+    with pymupdf.open(one) as a, pymupdf.open(two) as b:
+        if a.page_count != b.page_count:
+            return False
+        for x, y in zip(a, b):
+            if x.get_text() != y.get_text():
+                return False
+            p, q = (page.get_pixmap(dpi=60, colorspace=pymupdf.csRGB, alpha=False) for page in (x, y))  # colour: blue is nearly black in grey
+            if (p.width, p.height) != (q.width, q.height):
+                return False
+            far = sum(abs(m - n) > 48 for m, n in zip(p.samples, q.samples))
+            if far > 0.002 * len(p.samples):
+                return False
+    return True
+
+
 def first_page_preview_path(path: Path | str) -> Path:
     path = Path(path)
     return path.with_name(path.stem + "_p1.jpg")

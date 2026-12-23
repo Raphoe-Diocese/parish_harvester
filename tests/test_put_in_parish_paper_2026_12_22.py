@@ -51,9 +51,10 @@ def test_a_paper_not_dated_this_week_is_refused(tmp_path, front):
         tool.put_in("raphoe", "b", _pdf(tmp_path / "p.pdf", front), "u", "w", tmp_path, status)
 
 
-def test_three_wrong_papers_are_named_by_exact_file():
+def test_the_wrong_papers_are_named_by_exact_file():
     rules = {k: i for i in withhold.REVIEWED if i.issue == "2026-12-20" for k in i.names}
-    assert set(rules) == {"killimor", "limavadyparish", "parishofmaghera"}
+    assert set(rules) == {"killimor", "limavadyparish", "parishofmaghera",  # 22/12/2026
+                          "dromore", "greystones", "kilquade", "fairview", "stgerardsparish"}  # 23/12/2026
     assert all(i.kind == "reviewed" and len(i.digest) == 64 for i in rules.values())
 
 

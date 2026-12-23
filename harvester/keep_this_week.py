@@ -25,6 +25,9 @@ A re-run that brings the accepted paper again (same bytes, or the same address
 with nothing in it dated elsewhere) uses the fresh download. The published copy
 has been tidied and headed already.
 
+A paper that a person read (parishes/read_by_a_person.json) counts as proven for its week,
+whatever its front page prints: Greenhills headed its 20/12/2026 paper "20 November".
+
 The first run of a new week is not affected.
 
 It never applies across weeks: on Sunday the target week is new, so last
@@ -52,6 +55,58 @@ def _status_rows(path: Path) -> dict:
         return {}
     rows = data.get("parishes", data) if isinstance(data, dict) else {}
     return rows if isinstance(rows, dict) else {}
+
+
+def person_read_json(status_path: Path = PARISH_STATUS_JSON) -> Path:
+    """The papers a person read, beside parish_status.json. Written by scripts/put_in_parish_paper.py."""
+    return Path(status_path).with_name("read_by_a_person.json")
+
+
+def read_papers(week: str, status_path: Path = PARISH_STATUS_JSON) -> dict[str, str]:
+    """{parish: what the person saw} for the papers of *week* that are still the parish's accepted paper."""
+    try:
+        noted = json.loads(person_read_json(status_path).read_text(encoding="utf-8")).get(week) or {}
+    except (OSError, ValueError, AttributeError):
+        return {}
+    rows = _status_rows(status_path)
+    return {key: str(note.get("why") or "") for key, note in noted.items()
+            if str(rows.get(key, {}).get("last_pdf_week") or "") == week
+            and note.get("sha256") and rows[key].get("last_pdf_sha256") == note["sha256"]}
+
+
+def is_read_paper(key: str, digest: str, week: str, status_path: Path = PARISH_STATUS_JSON) -> bool:
+    """True when the file with this fingerprint is the one a person read for *week*: no later check drops it for its date."""
+    try:
+        note = (json.loads(person_read_json(status_path).read_text(encoding="utf-8")).get(week) or {}).get(key) or {}
+    except (OSError, ValueError, AttributeError):
+        return False
+    return bool(digest) and note.get("sha256") == digest
+
+
+def result_is_read_paper(result, week: str, status_path: Path = PARISH_STATUS_JSON) -> bool:
+    """The same for a harvest result: a fresh download of that very file, or the published copy kept in its place."""
+    from harvester.bulletin_freshness import pdf_sha256
+
+    own = getattr(result, "diagnosis", None)
+    kept = own.get("kept_evidence") if isinstance(own, dict) and own.get("source") == "kept_this_week" else None
+    digest = str(kept.get("last_pdf_sha256") or "") if isinstance(kept, dict) else ""
+    file = getattr(result, "file_path", None)
+    if not digest and file and Path(file).is_file():
+        digest = pdf_sha256(Path(file))
+    return is_read_paper(result.key, digest, week, status_path)
+
+
+def taken_down(pdf: Path) -> bool:
+    """True when this published copy is on the list of wrong papers taken down by exact file.
+
+    The list works when the site is put online, so the copy itself stays in docs/ until a harvest replaces it. A second
+    run in the same week must not bring it back in new bytes (review of 23/12/2026: Dromore, Greystones, Fairview).
+    """
+    from harvester.bulletin_freshness import pdf_sha256
+    from scripts import withhold_misfiled_kerry as down
+
+    lists = (down.INCIDENTS, down.OLD_INCIDENTS, down.EARLY_INCIDENTS, down.REVIEWED, down.PARISH_IDENTITY_HOLDS)
+    return pdf_sha256(Path(pdf)) in {incident.digest for group in lists for incident in group}
 
 
 def _published_pdf(key: str, root: Path) -> Path | None:
@@ -256,11 +311,17 @@ _OTHER_PAPER = (
 )
 
 
-def _same_paper(row: dict, result, proven: bool, why: str) -> bool:
-    from harvester.bulletin_freshness import _without_issue_stamp, pdf_sha256
+def _same_bytes(row: dict, result) -> bool:
+    from harvester.bulletin_freshness import pdf_sha256
 
     sha = str(row.get("last_pdf_sha256") or "")
-    if sha and result.file_path and Path(result.file_path).is_file() and pdf_sha256(Path(result.file_path)) == sha:
+    return bool(sha and result.file_path and Path(result.file_path).is_file() and pdf_sha256(Path(result.file_path)) == sha)
+
+
+def _same_paper(row: dict, result, proven: bool, why: str) -> bool:
+    from harvester.bulletin_freshness import _without_issue_stamp
+
+    if _same_bytes(row, result):
         return True
     # A failed row's address may belong to the failed attempt. A permanent
     # address can be overwritten, so a file dated elsewhere is not the same.
@@ -312,6 +373,7 @@ def keep_this_weeks_good(
 
     rows = _status_rows(status_path)
     week = target.isoformat()
+    read = read_papers(week, status_path)
     kept: list[str] = []
     for i, result in enumerate(results):
         ok = getattr(result, "status", "") == "ok"
@@ -331,14 +393,18 @@ def keep_this_weeks_good(
         # so together they prove an accepted file for this week. The row's
         # outcome itself may already say failed from an earlier re-run.
         source = None
-        outdated = False
+        outdated = wrong = False
         if str(row.get("last_pdf_week") or "") == week:
             source = _published_pdf(result.key, published_root)
-            if source is not None and is_archive_landing_page(source):
+            wrong = source is not None and taken_down(source)
+            if wrong:
+                source, outdated = None, True
+            seen = source is not None and result.key in read
+            if source is not None and not seen and is_archive_landing_page(source):
                 # Never copied back, but the very same download may still pass below
                 # (Rathdowney's real paper lists three weekends).
                 source, outdated = None, True
-            if source is not None and _dated_outside_week(source, target):
+            if source is not None and not seen and _dated_outside_week(source, target):
                 source, outdated = None, True
 
         rule, why = "", ""
@@ -347,11 +413,12 @@ def keep_this_weeks_good(
             new_proven, why = proven_current(result.file_path, result.url, target)
         if source is None:
             if ok and not stale:
-                if outdated and _same_paper(row, result, new_proven, why):
+                again = wrong and _same_bytes(row, result)
+                if outdated and not wrong and _same_paper(row, result, new_proven, why):
                     # The very file the full run accepted: a stray old date in its text must not drop it.
                     result.diagnosis = {**own, "second_look": "same paper: fresh download used"}
                     continue
-                if new_proven:
+                if new_proven and not again:
                     note = "replaced" if outdated else "gained"
                     result.diagnosis = {**own, "second_look": f"{note}: {why}"}
                 else:
@@ -361,7 +428,7 @@ def keep_this_weeks_good(
                         status="error",
                         url=result.url,
                         error=NO_PROOF_ERROR,
-                        diagnosis={**own, "second_look": f"refused: {why}"},
+                        diagnosis={**own, "second_look": f"refused: {'the paper that was taken down' if again else why}"},
                     )
             continue
         if ok:
@@ -370,7 +437,10 @@ def keep_this_weeks_good(
                 continue
             # A failed row's address may belong to the failed attempt.
             old_url = str(row.get("url") or "") if row.get("outcome") == "ok" else ""
-            old_proven, old_why = proven_current(source, old_url, target)
+            old_proven, old_why = (
+                (True, f"read by a person: {read[result.key]}") if result.key in read
+                else proven_current(source, old_url, target)
+            )
             if old_proven:
                 rule, why = "A", f"kept file is proven current: {old_why}"
             elif new_proven:

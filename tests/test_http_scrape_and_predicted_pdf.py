@@ -915,9 +915,8 @@ class StGerardsListingImageTests(unittest.TestCase):
     POST_16 = "https://stgerardsparish.org/sunday-bulletin-16th-august-2026/"
     POST_9 = "https://stgerardsparish.org/parish-bulletin-9th-august-2026/"
     PATTERNS = [
-        "sunday-message-",
-        "parish-bulletin-",
         "sunday-bulletin-",
+        "parish-bulletin-",
         "bulletin",
     ]
 
@@ -936,20 +935,21 @@ class StGerardsListingImageTests(unittest.TestCase):
         self.assertTrue(
             any(
                 p in example
-                for p in ("sunday-message-", "parish-bulletin-", "sunday-bulletin-")
+                for p in ("parish-bulletin-", "sunday-bulletin-")
             ),
             example,
         )
         self.assertNotIn("sunday-bulletin-16th-august-2026", json.dumps(recipe["steps"]))
         self.assertNotIn("Sunday-message-13th-September_", json.dumps(recipe["steps"]))
-        self.assertTrue(
-            any("sunday-message-" in p for p in recipe["post_slug_patterns"])
+        # The "Sunday Message" posts are a Mass leaflet. One went up as St Gerard's newsletter on 20/12/2026.
+        self.assertFalse(
+            any("sunday-message" in p for p in recipe["post_slug_patterns"])
         )
         self.assertTrue(
             any("sunday-bulletin-" in p for p in recipe["post_slug_patterns"])
         )
 
-    def test_listing_picks_sunday_message_over_older_bulletins(self) -> None:
+    def test_listing_picks_the_bulletin_not_the_mass_leaflet(self) -> None:
         html = f"""
         <a href="{self.POST_13}">Sunday Message: 13th Sept 2026</a>
         <a href="{self.POST_16}">Sunday Bulletin: 16th August 2026</a>
@@ -957,12 +957,12 @@ class StGerardsListingImageTests(unittest.TestCase):
         <a href="https://stgerardsparish.org/sunday-bulletin-2nd-august-2026/">2nd August</a>
         """
         hrefs = _extract_matching_hrefs(html, self.LISTING, self.PATTERNS)
-        self.assertIn(self.POST_13, hrefs)
+        self.assertNotIn(self.POST_13, hrefs)
         self.assertIn(self.POST_16, hrefs)
         self.assertIn(self.POST_9, hrefs)
-        scored = _score_wordpress_post_hrefs(hrefs, date(2026, 9, 13))
-        self.assertEqual(max(scored)[1], self.POST_13)
-        self.assertEqual(max(scored)[0], date(2026, 9, 13))
+        scored = _score_wordpress_post_hrefs(hrefs, date(2026, 8, 16))
+        self.assertEqual(max(scored)[1], self.POST_16)
+        self.assertEqual(max(scored)[0], date(2026, 8, 16))
 
     def test_extracts_full_size_scan_and_skips_wp_thumbnails(self) -> None:
         html = """
@@ -2732,8 +2732,9 @@ class HarvestMissRecipeTests(unittest.TestCase):
 
     def test_edgeworthstown_and_rathowen_discover_newest_parish_specific_media(self) -> None:
         for parish, token, other in (
-            ("edgeworthstown", "edgeworthstown_compressed.pdf", "rathowenstreete_compressed.pdf"),
-            ("rathowen", "rathowenstreete_compressed.pdf", "edgeworthstown_compressed.pdf"),
+            # No ".pdf" after the name: the 20/12/2026 file was uploaded twice and ends "_compressed-1.pdf".
+            ("edgeworthstown", "-edgeworthstown_compressed", "-rathowenstreete_compressed"),
+            ("rathowen", "-rathowenstreete_compressed", "-edgeworthstown_compressed"),
         ):
             recipe = json.loads(
                 Path(f"parishes/recipes/ardagh/{parish}.json").read_text(encoding="utf-8")

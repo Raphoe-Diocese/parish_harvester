@@ -285,7 +285,8 @@ class WriteParishPagesForDioceseTests(unittest.TestCase):
             self.assertTrue(status["parishes"]["unmatched-parish"]["slice_missing"])
             self.assertEqual(status["parishes"]["unmatched-parish"]["outcome"], "ok")
 
-    def test_skips_holy_cross_even_when_marked_ok(self) -> None:
+    def test_dunfanaghy_gets_its_page_like_any_other_parish(self) -> None:
+        # Skipped from August to 23/12/2026 for July papers with invented dates; its paper of 20/12/2026 is real.
         with tempfile.TemporaryDirectory() as tmpdir:
             root = Path(tmpdir)
             status_path = root / "parish_status.json"
@@ -309,8 +310,7 @@ class WriteParishPagesForDioceseTests(unittest.TestCase):
                 encoding="utf-8",
             )
             keys = [p.key for p in parish_pages.load_ok_parishes("raphoe", parish_status_path=status_path)]
-            self.assertEqual(keys, ["ardara"])
-            self.assertNotIn("holy-cross-church", keys)
+            self.assertEqual(keys, ["ardara", "holy-cross-church"])
 
     def test_page_index_writes_non_empty_parish_pdf(self) -> None:
         with tempfile.TemporaryDirectory() as tmpdir:

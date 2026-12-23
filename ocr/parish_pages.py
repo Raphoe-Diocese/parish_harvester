@@ -104,9 +104,9 @@ def _diocese_status_names() -> dict[str, str]:
 
 DIOCESE_STATUS_NAMES = _diocese_status_names()
 
-# Leave Holy Cross / Dunfanaghy failing — July fake dates (do not slice
-# a stale bulletin onto a "this week" parish page).
-SKIP_OK_PARISH_KEYS = frozenset({"holy-cross-church"})
+# Parishes that never get a page of their own. Dunfanaghy was here from August 2026 for its July papers with
+# invented dates; the harvest now proves every date, and its 20/12/2026 paper is real, so the list is empty.
+SKIP_OK_PARISH_KEYS: frozenset[str] = frozenset()
 
 _THIS_WEEK_META = re.compile(
     r'(<p class="meta">)\s*This week(?:&#x27;|\'|&apos;)s bulletin for [^<]+</p>',
@@ -533,8 +533,15 @@ def write_parish_pages_for_diocese(
     out_dir: Path | None = None,
     parish_status_path: Path | None = None,
     preserve_existing_pdfs: bool = False,
+    given_words: dict[str, str] | None = None,
+    read_by_a_person: set[str] | None = None,
 ) -> list[str]:
     """Generate one bulletin page per currently-"ok" parish in *diocese_key*.
+
+    *given_words* holds the text of a scanned paper that a person read, by parish key. A paper in
+    *read_by_a_person* is this week's even when its heading still has an older date (Greenhills printed
+    "20 November" on its Fourth Sunday of Advent paper), so it is not hidden for that date. Left out, they
+    are the ones noted for this week in parishes/read_by_a_person.json.
 
     *pdf_path* is the diocese's local mega PDF and *raw_ocr_fragment* is its
     OCR HTML **before** ``tighten_ocr_paragraphs`` regroups paragraphs (see
@@ -562,9 +569,13 @@ def write_parish_pages_for_diocese(
     )
 
     from harvester.hero_images import parish_hero
+    from harvester.keep_this_week import read_papers
+    from harvester.parish_aliases import canonical_key
 
     config = DIOCESES[diocese_key]
     parishes = load_ok_parishes(diocese_key, parish_status_path)
+    if read_by_a_person is None:
+        read_by_a_person = set(read_papers(bulletin_date, parish_status_path or PARISH_STATUS_PATH))
     out_root = out_dir or (PARISHES_OUT_DIR / diocese_key)
     if not parishes:
         relabel_leftover_parish_pages(
@@ -612,8 +623,11 @@ def write_parish_pages_for_diocese(
 
     for parish in parishes:
         try:
-            chunk = html_chunks.get(parish.key)
-            indexed = page_index.get(parish.key)
+            # One newsletter for several parishes is in the book once, under the parish that publishes it.
+            # The others show those same pages: Touraneena said "we couldn't show it" while Ardfinnan had it (20/12/2026).
+            book_key = parish.key if parish.key in page_index else canonical_key(parish.key)
+            chunk = html_chunks.get(book_key)
+            indexed = page_index.get(book_key)
             start_page = (indexed[0] if indexed else None) or (chunk.start_page if chunk else None)
             end_page = (indexed[1] if indexed else None) or (chunk.end_page if chunk else None)
             has_range = bool(start_page and end_page)
@@ -650,11 +664,11 @@ def write_parish_pages_for_diocese(
             slice_pdf = out_root / f"{parish.key}.pdf"
             embedded_html = None
             if slice_pdf.exists() and not fail_reason:
-                embedded_html = ocr_html_from_embedded_pdf(slice_pdf)
+                embedded_html = (given_words or {}).get(parish.key) or ocr_html_from_embedded_pdf(slice_pdf)
 
             if embedded_html:
                 # Sponsor/advert pages stay in the PDF but not in the text.
-                meta_row = page_meta.get(parish.key) or {}
+                meta_row = page_meta.get(book_key) or {}
                 if start_page and meta_row.get("advert_pages"):
                     from ocr.parish_splitter import drop_pages_from_fragment
 
@@ -689,18 +703,23 @@ def write_parish_pages_for_diocese(
             from ocr.bulletin_layout import (
                 NO_BULLETIN_THIS_SUNDAY,
                 leading_parish_issue_iso,
+                mark_seen,
                 read_parish_issue_date,
                 structure_ocr_html,
             )
 
+            seen = parish.key in read_by_a_person
             ocr_fragment = structure_ocr_html(
                 tighten_ocr_paragraphs(ocr_fragment),
-                bulletin_date=bulletin_date,
+                bulletin_date="" if seen else bulletin_date,
                 single_parish_name=parish.display_name,
             )
+            if seen:
+                head, close, rest = ocr_fragment.partition("</header>")
+                ocr_fragment = mark_seen(head + close, bulletin_date) + rest
             # The date on the paper, not the file name or the harvest Sunday.
             # A withheld body no longer contains that date, so read the masthead mark.
-            printed_iso = leading_parish_issue_iso(ocr_fragment)
+            printed_iso = bulletin_date if seen else leading_parish_issue_iso(ocr_fragment)
             if not printed_iso:
                 printed_iso = read_parish_issue_date(
                     _fragment_to_plain_text(ocr_fragment),
@@ -929,16 +948,18 @@ def refresh_parish_page_html(
         body_should_be_hidden,
         read_parish_issue_date,
         restamp_masthead_dates,
+        seen_for,
         withhold_stale_issue_bodies,
     )
 
     structured = restamp_masthead_dates(match.group(2), not_after=harvest_iso)
     plain = _html_to_issue_text(structured)
-    printed = read_parish_issue_date(plain, not_after=harvest_iso)
+    seen = seen_for(structured, harvest_iso)
+    printed = harvest_iso if seen else read_parish_issue_date(plain, not_after=harvest_iso)
     already_hidden = (
         'data-no-bulletin="1"' in structured and NO_BULLETIN_THIS_SUNDAY in plain
     )
-    hide = body_should_be_hidden(plain, harvest_iso) or already_hidden
+    hide = not seen and (body_should_be_hidden(plain, harvest_iso) or already_hidden)
     if hide:
         uk, meta = "", NO_BULLETIN_THIS_SUNDAY
     else:

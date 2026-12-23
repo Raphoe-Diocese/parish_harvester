@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5" />
-  <title>Three Patrons Bulletin</title>
+  <title>Three Patrons Bulletin — 20/12/2026</title>
   <link rel="icon" type="image/png" href="/favicon.png" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   
@@ -29,7 +29,7 @@
     }
     .diocese-label {
       margin: 0 0 8px;
-      color: #14524f;
+      color: #166678;
       font-size: 0.8rem;
       letter-spacing: 0.14em;
       text-transform: uppercase;
@@ -37,7 +37,7 @@
     }
     h1 {
       margin: 0 0 8px;
-      color: #14524f;
+      color: #166678;
       font-family: Georgia, "Times New Roman", serif;
       font-size: clamp(1.55rem, 3.2vw, 2.15rem);
       font-weight: 700;
@@ -46,6 +46,44 @@
       line-height: 1.25;
     }
     .meta { color: #6b7280; font-size: 0.92rem; margin-bottom: 10px; }
+    /* Hero photo behind the page title (diocese cathedral or parish church). */
+    html, body { overflow-x: hidden; }
+    .page:has(> .header.has-hero) { padding-top: 0; }
+    .header.has-hero > a.back-link {
+      position: absolute; top: 14px; left: 18px; z-index: 1; margin: 0;
+      color: #fff; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+    }
+    .header.has-hero {
+      margin-left: calc(50% - 50vw);
+      margin-right: calc(50% - 50vw);
+      position: relative;
+      overflow: hidden;
+      border: 0;
+      background-color: #166678;
+      background-size: cover;
+      background-repeat: no-repeat;
+      padding: clamp(70px, 14vw, 150px) 20px 22px;
+      color: #fff;
+    }
+    .header.has-hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(8, 38, 36, 0.30) 0%, rgba(8, 38, 36, 0.62) 45%, rgba(8, 38, 36, 0.86) 100%);
+    }
+    .header.has-hero > * { position: relative; }
+    .header.has-hero .diocese-label { color: #cfe8e6; }
+    .header.has-hero h1 { color: #fff; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45); }
+    .header.has-hero .meta { color: #dcecea; }
+    .header.has-hero .stale-note { color: #ffd89a; }
+    .header.has-hero .download-link-top {
+      background: #fff;
+      color: #166678;
+      padding: 8px 18px;
+      border-radius: 4px;
+    }
+    .hero-text { color: #eef8f7; font-size: 1.05rem; margin: 0 auto 10px; max-width: 40rem; }
+    .hero-credit { color: #6b7686; font-size: 0.72rem; text-align: center; max-width: 960px; margin: 8px auto 22px; padding: 0 18px; }
     .stale-note {
       color: #7a3b00;
       font-size: 1rem;
@@ -113,7 +151,7 @@
       flex: 0 0 auto;
       margin-left: 8px;
       padding: 8px 14px;
-      background: #14524f;
+      background: #166678;
       color: #fff;
       font-weight: 700;
       font-size: 0.95rem;
@@ -122,7 +160,7 @@
       border-radius: 6px;
       white-space: nowrap;
     }
-    .ocr-open-text:hover { background: #0e3b39; color: #fff; }
+    .ocr-open-text:hover { background: #11525f; color: #fff; }
     .pdf-wait-note {
       display: none;
       margin: 0 0 10px;
@@ -185,13 +223,19 @@
       justify-content: flex-start;
       gap: 8px;
       padding: 8px 10px;
-      background: #14524f;
+      background: #166678;
       color: #fff;
       flex: 0 0 auto;
     }
-    .pdf-inpage-backup { display: flex; gap: 8px; flex-wrap: wrap; }
-    .pdf-inpage-backup a { color: #fff; font-weight: 700; font-size: 0.85rem; }
-    .pdf-inpage-status { padding: 10px 12px; background: #1f3d3c; color: #d8f0ee; font-size: 0.9rem; }
+    /* Open PDF (left) / Download (right) buttons; same rules as the
+       pp-pdf-toolbar-style block that pdf-inpage-viewer.js injects. */
+    .pdf-inpage-toolbar .pdf-inpage-backup{display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:8px;width:100%}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-width:44px;min-height:44px;padding:8px 18px;background:#166678;color:#fff;border:2px solid #fff;border-radius:8px;font-weight:700;font-size:1rem;line-height:1.2;text-decoration:none;white-space:nowrap;cursor:pointer}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab:hover,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download:hover{background:#fff;color:#166678}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab:focus-visible,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download:focus-visible{outline:3px solid #ffd89a;outline-offset:2px}
+    .pdf-inpage-status { padding: 10px 12px; background: #166678; color: #fff; font-size: 0.9rem; }
+    html body .pdf-inpage-viewer .pdf-inpage-status{background:#166678;color:#fff;border-top:1px solid rgba(255,255,255,.2)}
+    html body .pdf-inpage-viewer .pdf-inpage-status.is-error{background:#ffd89a;color:#3b1f00;border-top-color:#8a5a00}
     .pdf-inpage-pages {
       box-sizing: border-box;
       flex: 0 0 auto;
@@ -336,6 +380,12 @@
       .az-expand { display: none; }
     }
 
+    html body .pdf-frame-wrap,html body .pdf-standalone-shell,html body .pdf-frame-wrap.is-native-pdf,html body .pdf-standalone-shell.is-native-pdf,html body.is-native-pdf .pdf-standalone-shell,html body .pdf-inpage-viewer,html body .pdf-mobile-fallback,html body #panel-pdf.az-expanded .pdf-inpage-viewer{height:auto!important;min-height:0!important;max-height:none!important}
+    html body .pdf-inpage-pages,html body #panel-pdf.az-expanded .pdf-inpage-pages{height:auto!important;min-height:450px!important;max-height:none!important;aspect-ratio:210/305}
+    html body #ocr-panel,html body #panel-ocr.az-expanded #ocr-panel{height:auto!important;min-height:450px!important;max-height:none!important;aspect-ratio:210/297}
+    html body .az-expand{display:none!important}
+    
+
 
     /* Search comes first in the OCR block and reads like the JUMP TO bar, so
        a reader cannot scroll past it looking for "where is the search". */
@@ -355,7 +405,7 @@
       font-weight: 700;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: #14524f;
+      color: #166678;
     }
     .search-input {
       flex: 1 1 auto;
@@ -450,7 +500,7 @@
       transform: none;
     }
     .scroll-top-btn:focus-visible {
-      outline: 3px solid #14524f;
+      outline: 3px solid #166678;
       outline-offset: 2px;
     }
     @media (prefers-reduced-motion: reduce) {
@@ -474,7 +524,7 @@
       font-weight: 700;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: #14524f;
+      color: #166678;
     }
     .az-letter {
       min-width: 30px;
@@ -521,11 +571,11 @@
       color: #5a6a68;
       font-style: italic;
     }
-    .diocese-intro .intro-count { font-weight: 600; color: #14524f; }
+    .diocese-intro .intro-count { font-weight: 600; color: #166678; }
     .diocese-intro h3 {
       margin: 14px 0 8px;
       font-size: 0.92rem;
-      color: #14524f;
+      color: #166678;
     }
     .diocese-intro .intro-stale-note { color: #5a6a68; font-size: 0.9rem; }
     .diocese-intro .intro-names {
@@ -567,7 +617,7 @@
       font-weight: 700;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: #14524f;
+      color: #166678;
     }
     .ocr-zoom-bar button {
       min-width: 34px; height: 30px; border: 1px solid #cfdedd; border-radius: 4px;
@@ -575,7 +625,7 @@
     }
     .ocr-zoom-bar button:hover { background: #1a6b6b; border-color: #1a6b6b; color: #fff; }
     .ocr-zoom-pct {
-      min-width: 3.2rem; text-align: center; font-weight: 700; font-size: 0.9rem; color: #14524f;
+      min-width: 3.2rem; text-align: center; font-weight: 700; font-size: 0.9rem; color: #166678;
     }
     .ocr-zoom-hint { display: none; font-size: 0.75rem; color: #5a6a68; }
     @media (pointer: coarse) { .ocr-zoom-hint { display: inline; margin-left: 6px; } }
@@ -598,7 +648,7 @@
       touch-action: pan-x pan-y pinch-zoom;
     }
     #ocr-panel h1, #ocr-panel h2 {
-      color: #14524f;
+      color: #166678;
       margin: 1.35em 0 0.45em;
       font-weight: 700;
       font-size: 1.22em;
@@ -663,9 +713,21 @@
     }
     #ocr-panel strong { color: #0f2b5b; }
     #ocr-panel a {
-      color: #1a6b6b;
-      font-weight: 600;
+      color: #1554b0;
+      font-weight: 700;
+      text-decoration: underline;
+      text-decoration-thickness: 0.1em;
+      text-underline-offset: 0.16em;
       overflow-wrap: anywhere;
+    }
+    #ocr-panel a:visited { color: #6535a5; }
+    #ocr-panel a:hover, #ocr-panel a:focus-visible {
+      color: #103b80;
+      text-decoration-thickness: 0.15em;
+    }
+    #ocr-panel a:focus-visible {
+      outline: 2px solid #103b80;
+      outline-offset: 2px;
     }
     #ocr-panel mark {
       background: #fef08a;
@@ -710,7 +772,7 @@
     #ocr-panel .ocr-parish-masthead {
       margin: 2.1em 0 1.15em;
       padding: 0.85em 0 0.7em;
-      border-top: 3px solid #14524f;
+      border-top: 3px solid #166678;
       border-bottom: 1px solid #c5d0c9;
     }
     #ocr-panel .ocr-parish-masthead:first-child {
@@ -722,7 +784,7 @@
       font-size: 1.45em;
       font-weight: 700;
       letter-spacing: 0.02em;
-      color: #14524f;
+      color: #166678;
       margin: 0 0 0.2em;
       line-height: 1.25;
       border: 0;
@@ -792,7 +854,7 @@
       border: 0;
     }
     .parish-section h2.section-heading {
-      color: #14524f;
+      color: #166678;
       font-size: 1.15rem;
       margin-bottom: 16px;
     }
@@ -841,22 +903,13 @@
     .parish-link:hover { text-decoration: underline; }
     .empty-state { margin: 0 0 12px; color: #6b7280; font-size: 0.95rem; text-align: center; }
 
-    footer {
-      margin-top: 40px;
-      background: #114b4b;
-      color: white;
-      padding: 16px 20px;
-    }
-    .footer-inner {
-      max-width: 960px;
-      margin: 0 auto;
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      font-size: 0.88rem;
-    }
-    .footer-inner a { color: #d8f0ee; font-weight: 600; }
+    
+    footer.pp-footer { margin-top: 40px; background: #166678; color: white; padding: 16px 20px; }
+    footer.pp-footer .footer-inner { max-width: 960px; margin: 0 auto; display: flex; justify-content: flex-start; align-items: baseline; gap: 18px; flex-wrap: wrap; font-size: 0.88rem; }
+    footer.pp-footer .footer-inner a { color: #d8f0ee; font-weight: 600; }
+    footer.pp-footer .footer-inner a.pp-credits-link { font-size: 0.7rem; font-weight: 400; color: #9cc3bf; text-decoration: none; }
+    footer.pp-footer .footer-inner a.pp-credits-link:hover { text-decoration: underline; }
+
 
     @media (max-width: 1024px) {
       /* Harvest + OCR both call this generator — keep both panels here.
@@ -935,53 +988,54 @@
       .ocr-search-bar .search-input { flex: 1 1 100%; }
     }
   </style>
-  <script src="/assets/pdf-inpage-viewer.js?v=20261018a" defer></script>
+  <script src="/assets/pdf-inpage-viewer.js?v=20261130a" defer></script>
 </head>
 <body>
   <div class="page">
-    <a class="back-link" href="../../dioceses/derry/index.html" target="_blank" rel="noopener noreferrer">← Back to Derry Diocese bulletin</a>
-    <header class="header">
+    
+    <header class="header has-hero" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/Derry_St._Eugene%27s_Cathedral_2019_09_29.jpg/1280px-Derry_St._Eugene%27s_Cathedral_2019_09_29.jpg');background-position:center;">
+      <a class="back-link" href="../../dioceses/derry/index.html">← Back to Derry newsletters</a>
       <p class="diocese-label">DERRY</p>
       <h1>Three Patrons Parish Bulletin</h1>
-      <p class="stale-note">Latest bulletin we have is not from this week</p>
+      <p class="hero-text">Mass times, notices and parish news from Three Patrons.</p>
       
-      <p class="meta">Latest bulletin we have is not from this week.</p>
-      
+      <p class="meta">This week&#x27;s bulletin for Three Patrons — 20/12/2026. Also in the Derry Diocese newsletters.</p>
+      <a class="download-link-top pdf-force-download" href="threepatrons.pdf" download="threepatrons.pdf">Download (PDF)</a>
     </header>
     
 
     <div class="mobile-jump" aria-label="Mobile bulletin shortcuts">
-      <a class="mobile-jump-btn" href="#panel-ocr">Tap to go to plain text bulletin ↓</a>
+      <a class="mobile-jump-btn" href="#panel-ocr">Tap to read the text version ↓</a>
     </div>
 
-    <h2 class="section-heading">Bulletin — Original PDF Version</h2>
+    <h2 class="section-heading">Original PDF</h2>
     <div id="panel-pdf" class="viewer-block">
       
-      <p class="pdf-wait-note">This collated bulletin is a large file. On a phone it can take a few moments to open. The box above shows how much has downloaded and says “PDF fully loaded” when it is ready.</p>
+      <p class="pdf-wait-note">This PDF is a large file. On a phone it can take a few moments to open. The box above shows how much has downloaded and says “PDF fully loaded” when it is ready.</p>
       <div class="pdf-frame-wrap" id="pdf-frame-wrap">
         <button type="button" class="fullscreen-btn" id="pdf-fullscreen-btn" aria-label="View PDF fullscreen" title="View fullscreen">⛶</button>
-        <iframe data-pdf-url="" title="Three Patrons bulletin PDF"></iframe>
+        <iframe data-pdf-url="threepatrons.pdf" title="Three Patrons bulletin PDF"></iframe>
         
-        <div class="pdf-inpage-viewer pdf-mobile-fallback" id="pdf-inpage-viewer" data-pdf-src="">
+        <div class="pdf-inpage-viewer pdf-mobile-fallback" id="pdf-inpage-viewer" data-pdf-src="threepatrons.pdf">
           <div class="pdf-inpage-toolbar">
             <div class="pdf-inpage-backup">
-              
-              
+              <a class="pdf-open-newtab" href="threepatrons.pdf" target="_blank" rel="noopener noreferrer">Open PDF</a>
+              <a class="pdf-force-download" href="threepatrons.pdf" download="threepatrons.pdf">Download</a>
             </div>
           </div>
-          <div class="pdf-inpage-status">There is no bulletin for this Sunday.</div>
+          <div class="pdf-inpage-status">Loading PDF… This file can take a few moments to open.</div>
           <div class="pdf-inpage-pages" role="document" aria-label="Bulletin PDF pages"></div>
         </div>
       </div>
     </div>
 
-    <h2 class="section-heading">Bulletin — OCR Extracted Plain Text</h2>
+    <h2 class="section-heading">Text version</h2>
     <div id="panel-ocr" class="viewer-block">
       <div class="ocr-sticky-chrome">
       <div class="ocr-search-bar">
         <label class="ocr-search-label" for="ocr-search">Search</label>
-        <input id="ocr-search" class="search-input" type="search" placeholder="Search OCR text — a parish, a name, a Mass time" aria-label="Search OCR text" />
-        <button id="clear-search" class="search-clear" type="button" aria-label="Clear OCR search" hidden>×</button>
+        <input id="ocr-search" class="search-input" type="search" placeholder="Search the text — a parish, a name, a Mass time" aria-label="Search the text" />
+        <button id="clear-search" class="search-clear" type="button" aria-label="Clear search" hidden>×</button>
       </div>
       <div class="ocr-search-tools">
         <span id="ocr-match-count" class="match-count">0 matches</span>
@@ -1002,26 +1056,220 @@
         </div>
         <a class="ocr-open-text" href="threepatrons-ocr.html" target="_blank" rel="noopener noreferrer">Open text in new tab</a>
       </div>
-      <div id="ocr-panel"><header data-issue-iso="2026-10-25" data-no-bulletin="1" class="ocr-parish-masthead" id="ocr-parish-three-patrons" data-parish-name="Three Patrons"><h2 class="ocr-parish-name">Three Patrons</h2></header>
-<p class="stale-note" data-no-bulletin="1">There is no bulletin for this Sunday.</p></div>
-      <div class="note-box">Note: The plain text OCR version is auto-generated and may contain errors so it is always best to double-check with the original PDF.</div>
+      <div id="ocr-panel"><header class="ocr-parish-masthead" id="ocr-parish-three-patrons" data-parish-name="Three Patrons"><h2 class="ocr-parish-name">Three Patrons</h2><p class="ocr-parish-date">20/12/2026</p></header>
+<p class="page-label">Page 1</p>
+<p>Fr Micheál McGavigan PP – Fr Roni Zacharias CC – Fr Stephen Ward CC</p>
+<p>Sunday 20th December 2026 – 4th Sunday of Advent – Year B</p>
+<p>As Christmas draws near, many of us are still trying to get everything ready. There are things to organise, people to visit and perhaps</p>
+<p>a few things we haven&#x27;t quite managed to sort out. But today&#x27;s Gospel reminds us that the first Christmas didn&#x27;t happen when</p>
+<p>everything was perfect. Joseph found himself facing an uncertain future. His plans had been turned upside down, and he couldn&#x27;t</p>
+<p>fully understand what was happening. Yet it was precisely into those circumstances that God came. And that is the wonderful</p>
+<p>reassurance of Christmas. God doesn&#x27;t wait until our lives are perfect before coming close to us. He comes into our ordinary lives,</p>
+<p>with all their joys, worries and difficulties. The name Emmanuel means God is with us. That is the promise we celebrate at Christmas.</p>
+<p>As Advent draws to a close, perhaps we can remember one simple thing: We don&#x27;t have to make our lives perfect to welcome Christ.</p>
+<p>We simply have to make room for him in the lives we have.</p>
+<p>As we celebrate the joys of Christmas, we, the priests of the parish, offer you and your families our heartfelt blessing. May these holy</p>
+<p>days renew your faith and strengthen your hearts, and may the light that shines from the crib, guide you safely into the New Year.</p>
+<p>Fr Micheál, Fr Roni, Fr Stephen and the Franciscan Friars of the Renewal.</p>
+<h3 class="b-head">REQUIESCANT IN PACE</h3>
+<p>We offer our sympathies to the family and friends of:</p>
+<p>John Heaney, Dunvale Park; Christy McMonagle, Oakgrove;</p>
+<p>Sean Heraghty, The Meadows.</p>
+<h3 class="b-head">ANNIVERSARIES</h3>
+<p>William O’Connell; Harry Francis; Mary Craig; Barney Doherty;</p>
+<p>Rose Doherty; Geraldine Doherty; Bridgeen Neely; Margaret</p>
+<p>Burke; Ciaran McGinty; Brian O’Reilly; Michael Quigley; Grace</p>
+<p>McBrearty; Eugene Kirby; Patrick Toye; Seamus McDaid; John</p>
+<p>Ferguson;</p>
+<p>Martin</p>
+<p>White;</p>
+<p>William</p>
+<p>McGuinness;</p>
+<p>Mary</p>
+<p>McGuinness; Hugh Bell; Mary Coyle; Frances Doherty; Eugene</p>
+<p>Kirby; Michael Gallagher; Rosaleen Chambers; Moira Wilson;</p>
+<p>Lily Mallon; Sarah Irwin; Fr Kevin Hegarty; Bernadette Doherty;</p>
+<p>Tony Byrne; Noel Green; Ellen Barr; Noreen Morrison.</p>
+<p>COME</p>
+<p>JOIN</p>
+<p>US</p>
+<p>FOR</p>
+<p>CHILDRENS’</p>
+<p>LITURGY</p>
+<p>St Brigid’s Church, Carnhill – Vigil 5pm; St Patrick’s Church,</p>
+<p>Pennyburn - 9.45am; St Joseph’s Church, Galliagh - 11am.</p>
+<p>Children in P1-4 are invited to attend, where they will take part</p>
+<p>in an activity themed on Sunday’s Gospel.</p>
+<p>CHRISTMAS MASS BOUQUETS</p>
+<p>Available in the Parish Offices and Sacristies price: £2</p>
+<p>PARISH OFFICE – CHRISTMAS HOLIDAY</p>
+<p>Office in Pennyburn will close at 1pm on 23rd December and re-</p>
+<p>open on Monday 4th January 2027. Office in Galliagh will close</p>
+<p>at 1pm on 24th December and re-open on Monday 4th Jan 2027.</p>
+<p>ADVENT HEALING SERVICE</p>
+<p>You are warmly invited to our Advent Healing Service which</p>
+<p>concludes this Sunday 20th December at 4.30pm, in St Brigid’s</p>
+<p>Church, Carnhill. Exposition of the Blessed Sacrament,</p>
+<p>reflection on the Sunday Gospel, sacred silence and Eucharistic</p>
+<p>Healing, concluding with Benediction. All very welcome.</p>
+<p>PREPARING OUR HEARTS FOR CHRISTMAS</p>
+<p>Parish Lectio Divina - As Christmas draws near, we invite you</p>
+<p>to step away from the busyness of preparations and spend</p>
+<p>some quiet time with God&#x27;s Word. Join us on Monday 21st</p>
+<p>December, following 10am Mass, as we reflect on the Gospel</p>
+<p>message of Christmas through prayer, reflection and sharing.</p>
+<p>A little time to pause, listen and prepare our hearts to welcome</p>
+<p>Christ this Christmas. Everyone is very welcome.</p>
+<p>THREE PATRONS MONTHLY DRAW WINNERS</p>
+<p>1st Prize (£2,000) 1383</p>
+<p>Ernest McFaul</p>
+<p>2nd Prize (£500) 0913 Veronica McMonagle</p>
+<p>£100 Prize 1057 Mary Gormley</p>
+<p>£100 Prize 1009 Michael Tyre</p>
+<p>£100 Prize 0839 Caroline Taggart</p>
+<p>£100 Prize 1280 Brigid Taggart</p>
+<p>£100 Prize 0396 Fr Michael McCaughey</p>
+<p>Draw held on Friday 18th Dec. Thank you for your support.</p>
+<p>CODETTA</p>
+<p>Christmas Concert in St Patrick&#x27;s Church, Pennyburn at 3pm</p>
+<p>on Sunday 20th December. All welcome.</p>
+<p>LAST WEEK’S OFFERTORY COLLECTION</p>
+<p>St Patrick’s Church: £1,632 - St Brigid’s Church: £2,240 - St Joseph’s Church: £1,370</p>
+<p>2nd Collection (Maintenance &amp; Pastoral Outreach): £1,121.</p>
+<p>Thank you for your continued generosity.</p>
+<p>BANK DETAILS FOR ONLINE DONATIONS: A/C Name: The Parish of the Three Patrons</p>
+<p>Sort Code: 95-06-79 A/CNo: 60320021</p>
+<p>Three Patrons</p>
+<hr>
+<p class="page-label">Page 2</p>
+<p>MASS TIMES FOR CHRISTMAS</p>
+<p>Monday 21st December</p>
+<p>St Brigid’s Church, Carnhill: 9.30am</p>
+<p>St Patrick’s Church, Pennyburn: 10.00am</p>
+<p>St Joseph’s Church, Galliagh: 11.00am</p>
+<p>Tuesday 22nd December</p>
+<p>St Brigid’s Church, Carnhill: 9.30am</p>
+<p>St Patrick’s Church, Pennyburn: 10.00am</p>
+<p>St Joseph’s Church, Galliagh: 11.00am</p>
+<p>St Joseph’s Church, Galliagh: 7.00pm</p>
+<p>Wednesday 23rd December</p>
+<p>St Brigid’s Church, Carnhill: 9.30am</p>
+<p>St Patrick’s Church, Pennyburn: 10.00am</p>
+<p>St Joseph’s Church, Galliagh: 11.00am</p>
+<p>St Patrick’s Church, Pennyburn: 7.00pm</p>
+<p>Thursday 24th December – Christmas Eve</p>
+<p>St Brigid’s Church, Carnhill: 9.30am</p>
+<p>St Patrick’s Church, Pennyburn: 10.00am</p>
+<p>St Joseph’s Church, Galliagh: 11.00am</p>
+<p>Vigil Masses:</p>
+<p>St Patrick’s Church, Pennyburn: 6.15pm &amp; 8pm</p>
+<p>St Brigid’s Church, Carnhill: 5.00pm &amp; 7pm</p>
+<p>St Joseph’s Church, Galliagh: 6pm</p>
+<p>Friday 25th December – Christmas Day</p>
+<p>St Patrick’s Church, Pennyburn: 9.45am, 12.15pm</p>
+<p>St Brigid’s Church, Carnhill: 10.30am &amp; 12.30pm</p>
+<p>St Joseph’s Church, Galliagh: 9.30am (Irish) &amp; 11.00am</p>
+<p>Saturday 26th December – St Stephen’s Day</p>
+<p>St Brigid’s Church, Carnhill: 11.00am</p>
+<p>Vigil Masses:</p>
+<p>St Brigid’s Church, Carnhill: 5.00pm</p>
+<p>St Patrick’s Church, Pennyburn: 6.15pm</p>
+<p>Sunday 27th December – Holy Family</p>
+<p>St Patrick’s Church, Pennyburn: 9.45am</p>
+<p>St Brigid’s Church, Carnhill: 10.30am; 12.30pm</p>
+<p>St Joseph’s Church, Galliagh: 11.00am;</p>
+<p>12.30pm (Irish), 6.30pm</p>
+<p>Monday 28th December</p>
+<p>St Patrick’s Church, Pennyburn: 10.00am</p>
+<p>St Joseph’s Church, Galliagh: 11.00am</p>
+<p>Tuesday 29th December</p>
+<p>St Patrick’s Church, Pennyburn: 10.00am</p>
+<p>St Brigid’s Church, Carnhill: 11.00am</p>
+<p>Wednesday 30th December 2025</p>
+<p>St Patrick’s Church, Pennyburn: 10.00am</p>
+<p>St Joseph’s Church, Galliagh: 11.00am</p>
+<p>Thursday 31st December 2025</p>
+<p>St Patrick’s Church, Pennyburn: 10.00am</p>
+<p>St Brigid’s Church, Carnhill: 4.30pm (Adoration to 12 midnight)</p>
+<p>Friday 1st January 2026</p>
+<p>St Patrick’s Church, Pennyburn: 10.00am</p>
+<p>St Brigid’s Church, Carnhill: 11.00am</p>
+<p>St Joseph’s Church, Galliagh: 11.00am</p>
+<p>Saturday 2nd January 2026</p>
+<p>St Brigid’s Church, Carnhill: 11.00am</p>
+<p>SEAN DAVIS CHRISTMAS FUN SOCCER ACADEMY</p>
+<p>3 day Indoor Christmas Soccer Fun in Templemore Sports Complex</p>
+<p>from Monday 28th to Wednesday 30th December 2026. For boys</p>
+<p>and girls aged 5 to 18 years. 10am to 3pm daily. For further details</p>
+<p>Tel. Sean Davis FAI, IFA, FA European A Licence Coach on</p>
+<p><a href="tel:+3537787791880" style="color:#1d4ed8;font-weight:600;">07787791880</a>.</p>
+<p>ANNUAL NOVENA TO OUR LADY OF PERPETUAL HELP</p>
+<p>The Novena continues on Tuesday at 7pm, in St Joseph’s Church,</p>
+<p>Galliagh and concludes on Tuesday 22nd December with a</p>
+<p>Penitential Service and confessions for Christmas.</p>
+<p>FAMILY PRAYER BOOK</p>
+<p>This Sunday begins psalter week 4.</p>
+<p>ROSARY ON THE COAST</p>
+<p>3pm Sunday 20th in Benone Beach</p>
+<p>THE MAGIC OF CHRISTMAS CONCERT</p>
+<p>Car parking available off Pennyburn Pass at Brunswick Moviebowl</p>
+<p>PLEASE NOTE</p>
+<p>There will be no bulletin next weekend.</p>
+<p>SAFEGUARDING</p>
+<p>If you have any concerns about the Safeguarding of Children</p>
+<p>or vulnerable</p>
+<p>adults</p>
+<p>within</p>
+<p>the</p>
+<p>Church,</p>
+<p>please</p>
+<h3 class="b-head">contact</h3>
+<p>Marie O’Kane, the Diocesan Designated Liaison Person (DLP) on</p>
+<p><a href="tel:+3537596500793" style="color:#1d4ed8;font-weight:600;">07596500793</a> or at <a href="mailto:dlp@derrydiocese.org" target="_blank" rel="noopener noreferrer">dlp@derrydiocese.org</a></p>
+<p>PARISH SCHEDULE</p>
+<p>ST PATRICK’S CHURCH, PENNYBURN</p>
+<h3 class="b-head">Sunday Mass</h3>
+<p>Vigil 6.15pm; 9.45am</p>
+<h3 class="b-head">Weekday Mass</h3>
+<p>Monday to Friday: 10am; Wednesday: 7pm</p>
+<h3 class="b-head">Confessions</h3>
+<p>Wednesday: 6.15pm – 6.45pm; Saturday: 5.15pm – 6pm</p>
+<h3 class="b-head">Eucharistic Adoration</h3>
+<p>Wednesday: 10.30am – 4pm in the Emmaus Room</p>
+<p>Baptisms:</p>
+<p>Saturday: 4.30pm; Sunday: 1.30pm</p>
+<p>ST BRIGID’S CHURCH, CARNHILL</p>
+<h3 class="b-head">Sunday Mass</h3>
+<p>Vigil 5pm; 10.30am &amp; 12.30pm</p>
+<h3 class="b-head">Weekday Mass</h3>
+<p>Monday to Friday: 9.30am; Thursday: 7pm; Saturday: 11am</p>
+<h3 class="b-head">Confessions</h3>
+<p>Thursday: 6.15pm – 6.45pm; Saturday after 11.00am Mass and 4pm - 4.45pm</p>
+<h3 class="b-head">Eucharistic Adoration</h3>
+<p>Daily: 8.00am – 8.00pm in St Carlo Acutis Chapel</p>
+<p>Baptisms:</p>
+<p>Saturday: 3.30pm</p>
+<p>ST JOSEPH’S CHURCH, GALLIAGH</p>
+<h3 class="b-head">Sunday Mass</h3>
+<p>11.00am; 12.30pm (An tAifreann Naofa); 6.30pm</p>
+<h3 class="b-head">Weekday Mass</h3>
+<p>Monday to Friday: 11am; Tuesday: 7pm</p>
+<h3 class="b-head">Confessions</h3>
+<p>Tuesday: 6.15pm – 6.45pm; Sunday: 5.30pm – 6.15pm</p>
+<h3 class="b-head">Eucharistic Adoration</h3>
+<p>Tuesday: 11.30am – 7.00pm in Our Lady’s Chapel</p>
+<p>Baptisms:</p>
+<p>Saturday: 3.30pm</p></div>
+      <div class="note-box">Note: The text version is made automatically from the PDF and may contain errors, so please check the original PDF.</div>
     </div>
 
     <section class="parish-section">
       <h2 class="section-heading">Other DERRY Parishes</h2>
       <input id="parish-filter" class="parish-filter" type="search" placeholder="Filter parishes..." aria-label="Filter parishes" />
-      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="aghyaran"><a class="parish-link" href="parishofaghyaran.html" target="_blank" rel="noopener noreferrer">Aghyaran</a></li><li class="parish-item" data-name="ardmore"><a class="parish-link" href="ardmoreparish.html" target="_blank" rel="noopener noreferrer">Ardmore</a></li><li class="parish-item" data-name="ballinascreen (&amp; desertmartin amalgamated)"><a class="parish-link" href="parishofballinascreen.html" target="_blank" rel="noopener noreferrer">Ballinascreen (&amp; Desertmartin amalgamated)</a></li><li class="parish-item" data-name="buncrana"><a class="parish-link" href="buncranaparish.html" target="_blank" rel="noopener noreferrer">Buncrana</a></li><li class="parish-item" data-name="camus"><a class="parish-link" href="camusparish.html" target="_blank" rel="noopener noreferrer">Camus</a></li><li class="parish-item" data-name="cappagh (&amp; killyclogher amalgamated)"><a class="parish-link" href="cappaghparish.html" target="_blank" rel="noopener noreferrer">Cappagh (&amp; Killyclogher amalgamated)</a></li><li class="parish-item" data-name="carndonagh"><a class="parish-link" href="carndonaghparish.html" target="_blank" rel="noopener noreferrer">Carndonagh</a></li><li class="parish-item" data-name="castlederg"><a class="parish-link" href="castledergparish.html" target="_blank" rel="noopener noreferrer">Castlederg</a></li><li class="parish-item" data-name="culdaff"><a class="parish-link" href="culdaffparish.html" target="_blank" rel="noopener noreferrer">Culdaff</a></li><li class="parish-item" data-name="culmoe"><a class="parish-link" href="culmoreparish.html" target="_blank" rel="noopener noreferrer">Culmoe</a></li><li class="parish-item" data-name="dma parish (claudy area)"><a class="parish-link" href="dmaparish.html" target="_blank" rel="noopener noreferrer">DMA Parish (Claudy area)</a></li><li class="parish-item" data-name="drumquin"><a class="parish-link" href="drumquinparish.html" target="_blank" rel="noopener noreferrer">Drumquin</a></li><li class="parish-item" data-name="drumragh"><a class="parish-link" href="drumraghparish.html" target="_blank" rel="noopener noreferrer">Drumragh</a></li><li class="parish-item" data-name="dungiven"><a class="parish-link" href="parishofdungiven.html" target="_blank" rel="noopener noreferrer">Dungiven</a></li><li class="parish-item" data-name="errigal"><a class="parish-link" href="errigalparish.html" target="_blank" rel="noopener noreferrer">Errigal</a></li><li class="parish-item" data-name="fahan"><a class="parish-link" href="fahanparish.html" target="_blank" rel="noopener noreferrer">Fahan</a></li><li class="parish-item" data-name="granaghan"><a class="parish-link" href="granaghanparish.html" target="_blank" rel="noopener noreferrer">Granaghan</a></li><li class="parish-item" data-name="greenlough"><a class="parish-link" href="greenlough.html" target="_blank" rel="noopener noreferrer">Greenlough</a></li><li class="parish-item" data-name="holy family"><a class="parish-link" href="holyfamily-parish.html" target="_blank" rel="noopener noreferrer">Holy Family</a></li><li class="parish-item" data-name="kilrea"><a class="parish-link" href="parishofkilrea.html" target="_blank" rel="noopener noreferrer">Kilrea</a></li><li class="parish-item" data-name="lavey"><a class="parish-link" href="laveyparish.html" target="_blank" rel="noopener noreferrer">Lavey</a></li><li class="parish-item" data-name="leckpatrick"><a class="parish-link" href="leckpatrickparish.html" target="_blank" rel="noopener noreferrer">Leckpatrick</a></li><li class="parish-item" data-name="limavady"><a class="parish-link" href="limavadyparish.html" target="_blank" rel="noopener noreferrer">Limavady</a></li><li class="parish-item" data-name="maghera (derry)"><a class="parish-link" href="magheraparishderry.html" target="_blank" rel="noopener noreferrer">Maghera (Derry)</a></li><li class="parish-item" data-name="moville"><a class="parish-link" href="movilleparish.html" target="_blank" rel="noopener noreferrer">Moville</a></li><li class="parish-item" data-name="st eugene&#x27;s cathedral (templemore)"><a class="parish-link" href="steugenescathedral.html" target="_blank" rel="noopener noreferrer">St Eugene&#x27;s Cathedral (Templemore)</a></li><li class="parish-item" data-name="st mary&#x27;s parish creggan"><a class="parish-link" href="stmarysparishcreggan.html" target="_blank" rel="noopener noreferrer">St Mary&#x27;s Parish Creggan</a></li><li class="parish-item" data-name="star of the sea (magilligan)"><a class="parish-link" href="staroftheseacatholic.html" target="_blank" rel="noopener noreferrer">Star of the Sea (Magilligan)</a></li><li class="parish-item" data-name="steelstown"><a class="parish-link" href="steelstownparish.html" target="_blank" rel="noopener noreferrer">Steelstown</a></li><li class="parish-item" data-name="waterside (&amp; strathfoyle amalgamated)"><a class="parish-link" href="watersideparish.html" target="_blank" rel="noopener noreferrer">Waterside (&amp; Strathfoyle amalgamated)</a></li></ul>
+      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="aghyaran"><a class="parish-link" href="parishofaghyaran.html" target="_blank" rel="noopener noreferrer">Aghyaran</a></li><li class="parish-item" data-name="ardmore"><a class="parish-link" href="ardmoreparish.html" target="_blank" rel="noopener noreferrer">Ardmore</a></li><li class="parish-item" data-name="ballinascreen (&amp; desertmartin amalgamated)"><a class="parish-link" href="parishofballinascreen.html" target="_blank" rel="noopener noreferrer">Ballinascreen (&amp; Desertmartin amalgamated)</a></li><li class="parish-item" data-name="banagher"><a class="parish-link" href="banagherparish.html" target="_blank" rel="noopener noreferrer">Banagher</a></li><li class="parish-item" data-name="bellaghy"><a class="parish-link" href="bellaghyparish.html" target="_blank" rel="noopener noreferrer">Bellaghy</a></li><li class="parish-item" data-name="buncrana"><a class="parish-link" href="buncranaparish.html" target="_blank" rel="noopener noreferrer">Buncrana</a></li><li class="parish-item" data-name="camus"><a class="parish-link" href="camusparish.html" target="_blank" rel="noopener noreferrer">Camus</a></li><li class="parish-item" data-name="cappagh (&amp; killyclogher amalgamated)"><a class="parish-link" href="cappaghparish.html" target="_blank" rel="noopener noreferrer">Cappagh (&amp; Killyclogher amalgamated)</a></li><li class="parish-item" data-name="carndonagh"><a class="parish-link" href="carndonaghparish.html" target="_blank" rel="noopener noreferrer">Carndonagh</a></li><li class="parish-item" data-name="castlederg"><a class="parish-link" href="castledergparish.html" target="_blank" rel="noopener noreferrer">Castlederg</a></li><li class="parish-item" data-name="claudy"><a class="parish-link" href="parishofclaudy.html" target="_blank" rel="noopener noreferrer">Claudy</a></li><li class="parish-item" data-name="clonleigh (strabane pastoral area)"><a class="parish-link" href="clonleighparish.html" target="_blank" rel="noopener noreferrer">Clonleigh (Strabane Pastoral Area)</a></li><li class="parish-item" data-name="clonmany"><a class="parish-link" href="clonmanyparish.html" target="_blank" rel="noopener noreferrer">Clonmany</a></li><li class="parish-item" data-name="coleraine (dunboe, macosquin, aghadowey)"><a class="parish-link" href="dmaparish.html" target="_blank" rel="noopener noreferrer">Coleraine (Dunboe, Macosquin, Aghadowey)</a></li><li class="parish-item" data-name="culdaff"><a class="parish-link" href="culdaffparish.html" target="_blank" rel="noopener noreferrer">Culdaff</a></li><li class="parish-item" data-name="culmoe"><a class="parish-link" href="culmoreparish.html" target="_blank" rel="noopener noreferrer">Culmoe</a></li><li class="parish-item" data-name="drumquin"><a class="parish-link" href="drumquinparish.html" target="_blank" rel="noopener noreferrer">Drumquin</a></li><li class="parish-item" data-name="drumragh"><a class="parish-link" href="drumraghparish.html" target="_blank" rel="noopener noreferrer">Drumragh</a></li><li class="parish-item" data-name="dungiven"><a class="parish-link" href="parishofdungiven.html" target="_blank" rel="noopener noreferrer">Dungiven</a></li><li class="parish-item" data-name="errigal"><a class="parish-link" href="errigalparish.html" target="_blank" rel="noopener noreferrer">Errigal</a></li><li class="parish-item" data-name="fahan"><a class="parish-link" href="fahanparish.html" target="_blank" rel="noopener noreferrer">Fahan</a></li><li class="parish-item" data-name="granaghan"><a class="parish-link" href="granaghanparish.html" target="_blank" rel="noopener noreferrer">Granaghan</a></li><li class="parish-item" data-name="greenlough"><a class="parish-link" href="greenlough.html" target="_blank" rel="noopener noreferrer">Greenlough</a></li><li class="parish-item" data-name="holy family"><a class="parish-link" href="holyfamily-parish.html" target="_blank" rel="noopener noreferrer">Holy Family</a></li><li class="parish-item" data-name="kilrea"><a class="parish-link" href="parishofkilrea.html" target="_blank" rel="noopener noreferrer">Kilrea</a></li><li class="parish-item" data-name="lavey"><a class="parish-link" href="laveyparish.html" target="_blank" rel="noopener noreferrer">Lavey</a></li><li class="parish-item" data-name="leckpatrick"><a class="parish-link" href="leckpatrickparish.html" target="_blank" rel="noopener noreferrer">Leckpatrick</a></li><li class="parish-item" data-name="limavady"><a class="parish-link" href="limavadyparish.html" target="_blank" rel="noopener noreferrer">Limavady</a></li><li class="parish-item" data-name="maghera (derry)"><a class="parish-link" href="magheraparishderry.html" target="_blank" rel="noopener noreferrer">Maghera (Derry)</a></li><li class="parish-item" data-name="melmount (mourne)"><a class="parish-link" href="melmountparish.html" target="_blank" rel="noopener noreferrer">Melmount (Mourne)</a></li><li class="parish-item" data-name="moville"><a class="parish-link" href="movilleparish.html" target="_blank" rel="noopener noreferrer">Moville</a></li><li class="parish-item" data-name="st eugene&#x27;s cathedral (templemore)"><a class="parish-link" href="steugenescathedral.html" target="_blank" rel="noopener noreferrer">St Eugene&#x27;s Cathedral (Templemore)</a></li><li class="parish-item" data-name="st mary&#x27;s parish creggan"><a class="parish-link" href="stmarysparishcreggan.html" target="_blank" rel="noopener noreferrer">St Mary&#x27;s Parish Creggan</a></li><li class="parish-item" data-name="steelstown"><a class="parish-link" href="steelstownparish.html" target="_blank" rel="noopener noreferrer">Steelstown</a></li><li class="parish-item" data-name="waterside (&amp; strathfoyle amalgamated)"><a class="parish-link" href="watersideparish.html" target="_blank" rel="noopener noreferrer">Waterside (&amp; Strathfoyle amalgamated)</a></li></ul>
     </section>
   </div>
-  <footer>
-    <div class="footer-inner">
-      <span>© 2026 Parish Press</span>
-      <div style="display:flex;gap:14px;flex-wrap:wrap;">
-        <a href="https://github.com/Frankytyrone/parish_harvester" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="https://buymeacoffee.com/frankytyrone" target="_blank" rel="noopener noreferrer">Donate</a>
-      </div>
-    </div>
-  </footer>
+  <footer class="pp-footer"><div class="footer-inner"><span>© 2026 Parish Press</span><a class="pp-credits-link" href="/credits/">Photo credits</a></div></footer>
 
   <script>
     // PDF fullscreen shortcut (the browser's own PDF viewer already
@@ -1062,9 +1310,9 @@
         try { standalone.removeAttribute('src'); } catch (e) {}
       }
 
-      if (!document.querySelector('script[src="/assets/pdf-inpage-viewer.js?v=20261018a"]')) {
+      if (!document.querySelector('script[src="/assets/pdf-inpage-viewer.js?v=20261130a"]')) {
         var s = document.createElement('script');
-        s.src = '/assets/pdf-inpage-viewer.js?v=20261018a';
+        s.src = '/assets/pdf-inpage-viewer.js?v=20261130a';
         s.defer = true;
         document.head.appendChild(s);
       }
@@ -1572,6 +1820,7 @@
     
   </script>
   <script type="application/json" id="parish-page-index">{}</script>
+  <p class="hero-credit">St Eugene&#x27;s Cathedral, Derry — Photo: Andreas F. Borchert / Wikimedia Commons / CC BY-SA 4.0</p>
   <button type="button" class="scroll-top-btn" id="scroll-top-btn" aria-label="Back to top">↑</button>
 </body>
 </html>

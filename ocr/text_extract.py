@@ -292,9 +292,30 @@ def prefer_pymupdf_page_lines(
             out.append(a)
         elif b_usable and (not a_usable or b_chars > a_chars):
             out.append(b)
+        elif (a or b) and not a_usable and not b_usable and _has_no_words(a or b):
+            # Only scraps: a scanner's own reading of a page lying sideways (Clonduff, Castlepollard,
+            # Ardagh-Carrickerry 20/12/2026). No words at all, so the page is read properly instead.
+            out.append([])
         else:
             out.append(a if a_chars >= b_chars else b)
     return out
+
+
+_ORDINARY_WORD_RE = re.compile(r"[A-Za-zÀ-ÿ][a-zà-ÿ'’]{3,}|[A-ZÀ-Ý]{4,}")
+
+
+def _has_no_words(lines: list[str]) -> bool:
+    """True when fewer than one piece in twenty is an ordinary word.
+
+    The three scans above have none in a hundred. A page of names and "(A)" for anniversaries has one in three
+    (Adamstown 20/12/2026), and a design set in single letters, "B R I A N , H E L E N" (Balally), is words too.
+    """
+    tokens = " ".join(lines).split()
+    if sum(len(token) == 1 for token in tokens) > 0.6 * len(tokens):
+        return False
+    words = sum(1 for token in tokens if _ORDINARY_WORD_RE.fullmatch(token.strip(".,;:!?()[]\"“”&/-–…*"))
+                and re.search(r"[aeiouyáéíóú]", token, re.I))
+    return words < 0.05 * len(tokens)
 
 
 def pick_richer_page_lines(

@@ -373,9 +373,15 @@ def test_public_gate_checks_active_services_not_held_notes(tmp_path):
     assert cc.check_file(path, site, TODAY, public_status=rows)[0] == []
 
 
-def test_stamullen_native_web_source_christmas_reader_and_broadcast(tmp_path):
+def test_stamullen_native_web_source_christmas_reader_and_broadcast(tmp_path, monkeypatch):
     from scripts.stamullen_reader import SOURCE, reader_page
 
+    # Its newsletter of 20/12/2026 took over on 23/12/2026; the rule is tested with the entry of 06/12/2026 it was made for.
+    entry = json.loads((Path(__file__).parent / "fixtures" / "christmas_entries_replaced_2026_12_23.json").read_text(encoding="utf-8"))["meath/stamullen"]
+    curated = tmp_path / "curated"
+    curated.mkdir()
+    (curated / "meath.json").write_text(json.dumps({"diocese": "meath", "edition": "2026-12-20", "parishes": {"stamullen": entry}}), encoding="utf-8")
+    monkeypatch.setattr(es, "CURATED_DIR", curated)
     site = tmp_path / "site"
     folder = site / "parishes" / "meath"
     folder.mkdir(parents=True)
