@@ -2145,7 +2145,7 @@ def _add_kept_times(site: Path, parishes: dict, curated: dict, by_diocese: dict,
             by_diocese.setdefault(diocese, []).append({
                 "key": key, "name": name, "folder": folder, "href": f"/parishes/{folder}/{key}.html",
                 "ocr_href": f"/parishes/{folder}/{key}.html", "date_uk": _curated_display_issue(kept),
-                "curated": True, "kept": True, **({"newer_note": True, "newer_here": here} if newer else {}), **parts})
+                "curated": True, "kept": True, "newer_here": here, **({"newer_note": True} if newer else {}), **parts})
 
 
 def _past_or_superseded_confession(text, reviewed, today):
