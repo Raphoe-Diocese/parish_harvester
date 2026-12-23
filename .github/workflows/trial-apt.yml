@@ -1,4 +1,4 @@
-name: Trial honest or Chrome (test copy, reads only)
+name: Trial honest browser (test copy, reads only)
 on:
   push:
     branches: [claude/trial-apt]
@@ -7,16 +7,24 @@ permissions:
 jobs:
   ask:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v5
         with:
-          ref: main
+          ref: claude/christmas-break
           persist-credentials: false
           sparse-checkout: |
             parishes
+            harvester
+            scripts
       - uses: actions/checkout@v5
         with:
           path: _t
           persist-credentials: false
-      - run: python3 _t/trial/ua.py
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: |
+          pip install -q playwright==1.49.1
+          timeout -k 10 300 python -m playwright install chromium > /dev/null
+          python _t/trial/ua2.py
