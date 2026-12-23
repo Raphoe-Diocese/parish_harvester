@@ -177,7 +177,7 @@ SHORT_AREAS = {
     "022": "cloyne cork_and_ross kerry", "024": "cloyne waterford_and_lismore", "025": "cloyne cork_and_ross limerick waterford_and_lismore",
     "026": "cork_and_ross cloyne kerry", "027": "cork_and_ross kerry", "028": "cork_and_ross", "029": "cloyne kerry limerick", "047": "clogher kilmore armagh",
     "058": "waterford_and_lismore cloyne", "062": "cashel_and_emly waterford_and_lismore limerick", "063": "cloyne limerick",
-    "067": "killaloe cashel_and_emly clonfert", "068": "kerry", "069": "limerick kerry", "093": "tuam galway clonfert", "095": "tuam galway",
+    "067": "killaloe cashel_and_emly clonfert", "068": "kerry limerick", "069": "limerick kerry", "093": "tuam galway clonfert", "095": "tuam galway",
     "096": "killala tuam", "097": "killala", "098": "tuam", "099": "galway tuam"}
 
 
@@ -1203,7 +1203,7 @@ _FOR_A_PURPOSE = re.compile(r"\bcontact (?!us|details|number|no|info)[a-z]|\bint
 def said_plainly(c: dict, name: str) -> bool:
     """True when nothing beside a number says that it is somebody else's: "Tel: 021 4778055", "31 Herbert Avenue, Dublin 4, Mobile: ..."."""
     line = re.sub(r"\S+@\S+|\[email.?protected\]|https?://\S+|www\.\S+|\binfo\(at\)\S+", " ", html.unescape(str(c.get("context") or "")))
-    if _FOR_A_PURPOSE.search(f'{c.get("label") or ""} | {line}'):
+    if _FOR_A_PURPOSE.search(f'{c.get("raw_label", c.get("label")) or ""} | {line}'):  # its label may have been made "Parish office" by now
         return False
     words = re.findall(r"[^\W\d_][\w'’\-]*", line)
     left = [w for w in words if not _PLAIN_LINE.match(w) and _norm(w) not in _norm(name)]
