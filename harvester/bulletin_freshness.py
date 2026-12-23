@@ -2817,6 +2817,22 @@ def build_mega_stitch_results(
     return ok
 
 
+def safety_net_verdict(result: FetchResult, target: date) -> FreshnessVerdict | None:
+    """What the last gate below says of one parish's paper; None when it has nothing to look at."""
+    from .keep_this_week import picture_without_a_newsletter, result_is_read_paper
+
+    has_pdf = result.file_path is not None and Path(result.file_path).exists()
+    if result.is_stale or result.status != "ok" or (not (result.url or "").strip() and not has_pdf):
+        return None
+    verdict = freshness_verdict_for_ok_result(result, target)
+    own = result.diagnosis if isinstance(result.diagnosis, dict) else {}
+    if verdict.status != "stale" and has_pdf and own.get("source") != "parish_upload" and picture_without_a_newsletter(Path(result.file_path)):
+        verdict = FreshnessVerdict(status="stale", reason="a_picture_not_a_newsletter")
+    if verdict.status == "stale" and result_is_read_paper(result, target.isoformat()):
+        return None  # a person read this very file and found it to be this week's
+    return verdict
+
+
 def apply_freshness_safety_net(
     results: list[FetchResult],
     target: date,
@@ -2837,30 +2853,15 @@ def apply_freshness_safety_net(
     No printed date is not treated as the harvest Sunday. A this-week body
     heading does not invent ``fresh`` over an unknown URL.
     """
-    from .keep_this_week import picture_without_a_newsletter, result_is_read_paper
-
     entries_by_key = entries_by_key or {}
     queue_path = retry_queue_path or _RETRY_QUEUE_PATH
     rejected: list[dict[str, object]] = []
     retry_items: list[dict[str, object]] = []
 
     for result in results:
-        if result.is_stale:
+        verdict = safety_net_verdict(result, target)
+        if verdict is None or verdict.status != "stale":
             continue
-        if result.status != "ok":
-            continue
-        has_pdf = result.file_path is not None and Path(result.file_path).exists()
-        if not (result.url or "").strip() and not has_pdf:
-            continue
-
-        verdict = freshness_verdict_for_ok_result(result, target)
-        own = result.diagnosis if isinstance(result.diagnosis, dict) else {}
-        if verdict.status != "stale" and has_pdf and own.get("source") != "parish_upload" and picture_without_a_newsletter(Path(result.file_path)):
-            verdict = FreshnessVerdict(status="stale", reason="a_picture_not_a_newsletter")
-        if verdict.status != "stale":
-            continue
-        if result_is_read_paper(result, target.isoformat()):
-            continue  # a person read this very file and found it to be this week's
 
         entry = entries_by_key.get(result.key)
         mark_result_stale(result, verdict, entry=entry)

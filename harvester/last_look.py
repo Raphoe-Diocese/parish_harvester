@@ -128,6 +128,7 @@ _NOT_NEWS = re.compile(
 _FILE = re.compile(r"\.(pdf|docx?|rtf|jpe?g|png|webp)(?:$|[?#])", re.I)
 _LINK = re.compile(r"<a\b[^>]{0,2000}?href\s*=\s*[\"']([^\"']+)[\"'][^>]*>(.{0,3000}?)</a>", re.I | re.S)
 _FRAME = re.compile(r"<(?:iframe|embed|object|img|source)\b[^>]*?(?:data-src|data-lazy-src|src|data)\s*=\s*[\"']([^\"']+)[\"'][^>]*>", re.I)
+_DOWNLOAD = re.compile(r"data-downloadurl\s*=\s*[\"']([^\"']+)[\"']", re.I)  # WordPress Download Manager: its button links to "#"
 _IN_CODE = re.compile(r"https?:(?:\\?/){2}(?:[^\s\"'<>()\\]|\\/){1,400}?\.(?:pdf|docx?|rtf)(?=[\"'\\?&<\s])", re.I)
 _DRIVE = re.compile(r"(?:drive|docs)\.google\.com/(?:file/d/|open\?id=|uc\?(?:[^\"']*&)?id=|document/d/)([\w-]{20,})")
 _CLOSED_DOOR = re.compile(r"captcha|cf-chl|verify you are human|are you a robot|access denied|just a moment", re.I)
@@ -193,6 +194,7 @@ def links_on(body: str, base: str) -> list[tuple[str, str]]:
     text = lambda t: re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", t))).strip()  # noqa: E731
     out = [(m[1], text(m[2]) or text(" ".join(re.findall(r"(?:title|aria-label|alt)\s*=\s*[\"']([^\"']+)", m[0], re.I)))) for m in _LINK.finditer(body)]
     out += [(m[1], " ".join(re.findall(r"(?:alt|title)\s*=\s*[\"']([^\"']+)", m[0], re.I))) for m in _FRAME.finditer(body)]
+    out += [(m[1], "") for m in _DOWNLOAD.finditer(body)]
     out += [(m[0].replace("\\/", "/"), "") for m in _IN_CODE.finditer(body)]
     done, whole = set(), []
     for href, words in out:
@@ -212,20 +214,42 @@ def links_on(body: str, base: str) -> list[tuple[str, str]]:
     return whole
 
 
+_SPAN = re.compile(rf"(?<!\d)(\d{{1,2}})(?:st|nd|rd|th)?\s*({_MONTH})?\s*(20\d\d)?\s*(?:to|until|-|\u2013|&)\s*(\d{{1,2}})(?:st|nd|rd|th)?\s*({_MONTH})\s*(20\d\d)?(?!\d)", re.I)
+
+
+def _spans(text: str, target: date) -> bool:
+    """"19 December 2026 to 11 January 2027": is *target* one of those days?"""
+    month = lambda word: next(n for n, name in enumerate(_LONG, 1) if name[:3] == word[:3].lower())  # noqa: E731
+    for m in _SPAN.finditer(text):
+        for year in [int(m[6])] if m[6] else [target.year, target.year + 1]:
+            try:
+                last = date(year, month(m[5]), int(m[4]))
+                first = date(year, month(m[2] or m[5]), int(m[1]))
+                first = first if first <= last else first.replace(year=year - 1)
+            except ValueError:
+                continue
+            if first <= target <= last and (last - first).days <= 35:
+                return True
+    return False
+
+
 def day_named(text: str, target: date, url: str = "") -> date | None:
     """The Sunday or other day that a link's words or name give, or None."""
     from harvester.bulletin_freshness import range_covering_target
     from harvester.keep_this_week import _dates_with_a_year
-    from harvester.liturgical import liturgical_date_from_text
+    from harvester.liturgical import church_sundays_named, is_church_sunday, liturgical_date_from_text
     from harvester.site_discovery import date_from_label
     from harvester.utils import _irish_month_date
 
-    if range_covering_target(text, target):
-        return target
     spaced = re.sub(r"[_+]|%20", " ", unquote(text))
+    if range_covering_target(text, target) or _spans(spaced, target):
+        return target
     found = date_from_label(spaced, target, url) or liturgical_date_from_text(spaced, target.year) or _irish_month_date(spaced)
     if found is None and (exact := _dates_with_a_year(spaced)):  # 27/12/2026
         found = min(exact, key=lambda day: abs((day - target).days))
+    if found is None:  # "newsletter-fourth-sunday-in-advent"
+        near = sorted((target + timedelta(days=7 * n) for n in range(-8, 9)), key=lambda day: abs((day - target).days))
+        found = next((day for named in church_sundays_named(spaced.replace("-", " ")) for day in near if is_church_sunday(named, day)), None)
     return found
 
 
@@ -235,7 +259,7 @@ def offers_on(links: list[tuple[str, str]], target: date, shapes: set[str], news
     for url, words in links:
         name = unquote(urlparse(url).path).rstrip("/").rsplit("/", 1)[-1]
         extension = _FILE.search(url)
-        kind = "file" if "google.com/" in url or (extension and extension[1].lower() in ("pdf", "doc", "docx", "rtf")) else "picture" if extension else "page"
+        kind = "file" if re.search(r"(?:drive|docs)\.google\.com/|[?&]wpdmdl=\d", url) or (extension and extension[1].lower() in ("pdf", "doc", "docx", "rtf")) else "picture" if extension else "page"
         day = day_named(words, target, url) or day_named(name, target, url)
         near = day is not None and target - timedelta(days=2) <= day <= target + timedelta(days=6)
         if day is not None and not near:
@@ -367,14 +391,14 @@ def _names(head: str, parish: str) -> bool:
 _MASS = re.compile(r"\bmass(?:es)?\b|\baif(?:reann|rinn|reannta)\b|\beucharist|\bliturg", re.I)
 
 
-def _is_a_newsletter(text: str, typed: bool) -> bool:
+def _is_a_newsletter(text: str, typed: bool, called: bool) -> bool:
     """Newsletter words enough? Of 495 typed newsletters of 20/12/2026 all but eight have five different ones and a Mass; a concert
     poster or a bishop's Christmas message with the right date on it has two or three."""
     from harvester.keep_this_week import _PAPER_WORDS_RE
 
     different = {word.lower() for word in _PAPER_WORDS_RE.findall(text)}
     irish = bool(re.search(r"\baif(?:reann|rinn|reannta)\b", text, re.I))
-    return bool(_MASS.search(text)) and len(different) >= (3 if irish else 5 if typed else 4)
+    return bool(_MASS.search(text)) and len(different) >= (3 if irish else 5 if typed and not called else 4)
 
 
 def proof(pdf: Path, url: str, target: date, last: Path | None, last_url: str, own_site: bool, said: str = "", named: bool = True, parish: str = "") -> str:
@@ -392,7 +416,7 @@ def proof(pdf: Path, url: str, target: date, last: Path | None, last_url: str, o
 
     if _is_non_bulletin_url(url) or _pdf_error_page_reason(pdf) or kw.is_archive_landing_page(pdf) or kw.picture_without_a_newsletter(pdf):
         return ""
-    if not 0 < _pages(pdf) <= 8 or kw.another_document(pdf, url, target, last, last_url):
+    if not 0 < _pages(pdf) <= 16 or kw.another_document(pdf, url, target, last, last_url):
         return ""
     words = kw._words(pdf)
     typed = len(words) >= 60
@@ -405,28 +429,32 @@ def proof(pdf: Path, url: str, target: date, last: Path | None, last_url: str, o
         ours = kw._words(last) if last is not None else set()
         if len(ours) < 60 or len(ours & words) < 0.2 * len(ours | words):
             return ""
-    if not _is_a_newsletter(text, typed):
+    name = unquote(urlparse(url).path).rstrip("/").rsplit("/", 1)[-1]
+    called = bool(_NEWS.search(f"{said} {name} {text[:600]}")) or bool(last_url) and shape(url) == shape(last_url)
+    if not _is_a_newsletter(text, typed, called):
         return ""
     start = week_window(target)[0]
-    front = kw._first_heading_dates(["\n".join(line for line in page.split("\n") if not kw._MASS_INTENTION_RE.search(line)) for page in pages], target)
-    if front and min(front) > target:
-        return ""  # next Sunday's is up already
     found, _ = saved_bulletin_issue_date(pdf, target=target)
     if found is not None and start <= found <= target:
         return "this Sunday's date is printed on it"
-    if front and max(front) < start:
+    if _pages(pdf) > 8:
         return ""
-    sundays = church_sundays_named(text)
-    if sundays and (is_church_sunday(sundays[0], target - timedelta(days=7)) or not any(is_church_sunday(sunday, target) for sunday in sundays)):
+    front = kw._first_heading_dates(["\n".join(line for line in page.split("\n") if not kw._MASS_INTENTION_RE.search(line)) for page in pages], target)
+    if front and (max(front) < start or min(front) > target):  # an old one, or next Sunday's that is up already
         return ""
-    ahead = {day for day in kw._days_with_their_weekday(text, start)[0] if target - timedelta(days=1) <= day <= target + timedelta(days=8)}
+    sundays, this = church_sundays_named(text), lambda named: is_church_sunday(named, target)
+    if sundays and any(is_church_sunday(sundays[0], target - timedelta(days=7 * n)) for n in range(1, 9)):
+        return ""  # it opens with an earlier Sunday: "Third Sunday of Advent"
+    if (head := church_sundays_named(text[:400])) and not any(map(this, head)):
+        return ""
+    week = [target + timedelta(days=n) for n in range(-1, 9)]
+    ahead = {day for day in kw._days_with_their_weekday(text, start)[0] if day in week}
     over = {day for day in kw._days_with_their_weekday(text, start - timedelta(days=21))[0] if day < start}
-    name = unquote(urlparse(url).path).rstrip("/").rsplit("/", 1)[-1]
+    also = any(day in week for page in pages for line in page.split("\n") for day in kw._line_dates(line, target)) or any(map(this, sundays))
     weekend = (target, target - timedelta(days=1))
     given = day_named(said, target, url) in weekend or (named and (day_named(name, target, url) in weekend or range_covering_target(name, target)))
-    if given and (ahead or not typed):
+    if given and (ahead or not typed or also and len(over) < 3):
         return "its address names this Sunday"
-    called = bool(_NEWS.search(f"{said} {name} {text[:600]}")) or (last_url and shape(url) == shape(last_url))
     if called and len(ahead) >= 3 and min(ahead) <= target and not over:
         return "it gives the Masses of this Sunday's week"
     return ""
@@ -573,23 +601,22 @@ def find(target: date, trail: dict[str, str], starts: list[str], dest: Path, *, 
                 posted = {row["link"]: day for row in posts if row.get("link") and (day := _day(row.get("date")))}
                 for offer in offers_on([(row["link"], _title(row)) for row in posts if row.get("link")], target, shapes, False, posted):
                     offers.setdefault(offer.url, offer)
-    # 4. The likeliest first; a web page is left for the browser.
-    pages_offered = []
+    # 4. The likeliest first. This Sunday's own page comes before a file that nobody calls this Sunday's.
     for offer in sorted(offers.values(), key=lambda o: -o.score)[:8]:
-        if offer.kind == "page":
-            pages_offered.append(offer)
-        elif take(offer.url, offer.said):
-            return look
-    for offer in pages_offered[:2]:  # the newsletter can hang on this Sunday's own page
+        if offer.kind != "page":
+            if (not look.page or offer.score >= 80) and take(offer.url, offer.said):  # 80: a newsletter that names this very Sunday
+                return look
+            continue
+        if look.page:
+            continue
         tried.discard(offer.url)
         got = fetch(offer.url)
         if got is None:
             continue
-        for inner in offers_on(links_on(got[1].decode("utf-8", "ignore"), got[2]), target, shapes, True)[:3]:
+        for inner in offers_on(links_on(got[1].decode("utf-8", "ignore"), got[2]), target, shapes, True)[:3]:  # the newsletter can hang on that page
             if inner.kind != "page" and inner.url not in tried and take(inner.url, f"{inner.said} {offer.said}"):
                 return look
-        if not look.page:
-            look.page, look.said = offer.url, "" if offer.guessed else f"{offer.said} {unquote(offer.url).rstrip('/').rsplit('/', 1)[-1]}"
+        look.page, look.said = offer.url, "" if offer.guessed else f"{offer.said} {unquote(offer.url).rstrip('/').rsplit('/', 1)[-1]}"  # or be it: for the browser to print
     if ours_there and not look.page and not any(offer.score >= 45 for offer in offers.values()):
         take(last_url)  # nothing for this Sunday on its pages, and our paper still is: keep_this_week.py weighs that in the Christmas break
     return look
@@ -627,6 +654,20 @@ def remember(status: dict, path: Path = WHERE_FOUND, weeks: int = 10) -> int:
 
 # ── All parishes of a diocese that came back empty ──────────────────────
 
+def _is_empty(result, target: date) -> bool:
+    """No paper, or one that the last gate turns away after all: Kimmage Manor's of 13/12 at its usual address, an error page."""
+    from harvester.bulletin_freshness import safety_net_verdict
+    from harvester.report import _pdf_error_page_reason
+
+    if result.status != "ok" or result.is_stale or not result.file_path or not Path(result.file_path).is_file():
+        return result.status != "html_link"
+    try:
+        verdict = safety_net_verdict(result, target)
+        return bool(verdict and verdict.status == "stale" or _pdf_error_page_reason(Path(result.file_path)))
+    except Exception:  # noqa: BLE001 - a paper that cannot be judged here is left to the gate itself
+        return False
+
+
 def last_look(results: list, entries: list, target: date, raw_dir: Path, *, print_pages=None, minutes: float = 12, get=plain_get,
               published_root: Path | None = None, status_path: Path | None = None) -> dict[str, str]:
     """Fill the empty places in *results*. Returns {parish: what shows that it is this Sunday's}. Never raises.
@@ -644,12 +685,12 @@ def last_look(results: list, entries: list, target: date, raw_dir: Path, *, prin
     shared = neighbours(known)
     for place, result in enumerate(results):
         entry, row = by_key.get(result.key), rows.get(result.key) or {}
-        if entry is None or (result.status == "ok" and not result.is_stale) or row.get("outcome") == "disabled":
+        if entry is None or row.get("outcome") == "disabled" or not _is_empty(result, target):
             continue
         recipe = _load_recipe_metadata(recipe_path_for(result.key, PARISHES_DIR)) or {}
         site = found_website_for(result.key)
         trail = {week: url for week, url in (known.get(result.key) or {}).items() if week < target.isoformat()}
-        if recipe.get("parish_scoped_only") is True or recipe.get("alias_of") or recipe.get("shared_with") or recipe.get("duplicate_of"):
+        if recipe.get("alias_of") or recipe.get("shared_with") or recipe.get("duplicate_of"):
             continue
         if not trail and not site and not recipe_allows_discovery(recipe):
             continue
@@ -659,6 +700,7 @@ def last_look(results: list, entries: list, target: date, raw_dir: Path, *, prin
         starts = own + [u for u in here if of_many(u) and _PARISH_PAGE.search(u)]
         root = next((f"{urlparse(u).scheme}://{urlparse(u).netloc}/" for u in own), "")
         others = {name for u in starts for key, name in shared.get(_host(u), {}).items() if key != result.key}
+        others |= {"?"} if recipe.get("parish_scoped_only") is True else set()  # its publisher has other parishes too
         jobs.append((place, entry, row, trail, list(dict.fromkeys([*starts, *([root] if root else [])])), bool(own), others))
     jobs.sort(key=lambda job: not job[3])  # time can run out: first those that had newsletters before
 

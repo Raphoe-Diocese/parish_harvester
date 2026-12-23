@@ -135,17 +135,20 @@ def test_only_an_empty_place_is_filled_and_ours_is_known(tmp_path, web, monkeypa
     ours = _pdf(tmp_path / "docs/x/b.pdf", "20th December 2026", "Fourth Sunday of Advent")
     status = tmp_path / "status.json"
     status.write_text(json.dumps({"parishes": {"b": {"outcome": "ok", "last_pdf_sha256": __import__("hashlib").sha256(ours.read_bytes()).hexdigest()}}}))
-    monkeypatch.setattr(last_look, "trails", lambda *a: {k: {"2026-12-20": f"https://{k}.ie/pdf/201226.pdf"} for k in "abc"})
-    for k in "ac":
+    monkeypatch.setattr(last_look, "trails", lambda *a: {k: {"2026-12-20": f"https://{k}.ie/pdf/201226.pdf"} for k in "abcd"})
+    for k in "acd":
         site[f"https://{k}.ie/pdf/271226.pdf"] = this(tmp_path)
     site["https://b.ie/"] = '<a href="/pdf/201226.pdf">Newsletter</a>'
     site["https://b.ie/pdf/201226.pdf"] = ours.read_bytes()
-    entries = [ParishEntry(key=k, display_name=k.upper(), pattern="F", content_type="pdf", example_url=f"https://{k}.ie/", bulletin_page=f"https://{k}.ie/", all_urls=[]) for k in "abc"]
+    entries = [ParishEntry(key=k, display_name=k.upper(), pattern="F", content_type="pdf", example_url=f"https://{k}.ie/", bulletin_page=f"https://{k}.ie/", all_urls=[]) for k in "abcd"]
+    good = _pdf(tmp_path / "good.pdf", "27th December 2026", "The Holy Family")
     results = [FetchResult(key="a", display_name="A", status="error", url="", error="Total timeout exceeded"), FetchResult(key="b", display_name="B", status="error", url="", error="x"),
-               FetchResult(key="c", display_name="C", status="ok", url="https://c.ie/good.pdf", file_path=ours)]
+               FetchResult(key="c", display_name="C", status="ok", url="https://c.ie/good.pdf", file_path=good),
+               FetchResult(key="d", display_name="D", status="ok", url="https://d.ie/newsletter.pdf", file_path=_pdf(tmp_path / "late.pdf", "13th December 2026", "Third Sunday of Advent"))]
     took = last_look.last_look(results, entries, T, tmp_path / "raw", get=get, published_root=tmp_path / "docs", status_path=status)
-    assert list(took) == ["a"] and results[0].status == "ok" and results[0].url == "https://a.ie/pdf/271226.pdf" and results[0].file_path.is_file()
+    assert list(took) == ["a", "d"] and results[0].status == "ok" and results[0].url == "https://a.ie/pdf/271226.pdf" and results[0].file_path.is_file()
     assert results[2].url == "https://c.ie/good.pdf"
+    assert results[3].url == "https://d.ie/pdf/271226.pdf"   # what it had would have been refused at the last gate (Kimmage Manor)
     assert results[1].status == "error" and keep_this_week._is_that_paper({}, ours, results[1].refused_path)   # still the newest there: the Christmas rule weighs it
 
 
@@ -369,3 +372,27 @@ def test_a_neighbour_that_missed_a_week_is_still_a_neighbour():
     at = "https://straide.ie/n/{}.pdf".format
     known = {"attymass": {"2026-12-13": at("Attymass-13-12-2026")}, "bonniconlon": {"2026-12-20": at("Bonniconlon-20-12-2026")}}
     assert last_look.neighbours(known) == {"straide.ie": {"attymass": "attymass#", "bonniconlon": "bonniconlon#"}}
+
+
+@pytest.mark.parametrize("words, url, day", [
+    ("19 December 2026 to 11 January 2027", "https://www.killanninparish.ie/node/134", T), ("12 to 20 December 2026", "https://www.killanninparish.ie/node/133", W),
+    ("", "https://cityquayparish.com/newsletter/newsletter-the-holy-family", T), ("", "https://cityquayparish.com/newsletter/newsletter-fourth-sunday-in-advent", W),
+    ("Sunday 27th December", "https://a.ie/x", T), ("27 Dec Fourth Sunday of Advent - 20th December 2026", "https://sjparish.ie/n", W), ("Read more", "https://a.ie/x", None)])
+def test_the_sunday_that_a_link_names(words, url, day):
+    """Links as they stood on the parishes' own pages on 23/12/2026."""
+    assert (last_look.day_named(words, T, url) or last_look.day_named(url.rsplit("/", 1)[-1], T, url)) == day
+
+
+def test_a_download_button_and_a_page_before_loose_files(tmp_path, web):
+    """St Matthew's, Ballyfermot keeps its paper behind a button of WordPress Download Manager; Assumption's own page of this Sunday stood
+    beside a "Christmas Day Message" and a "Sunday Message"."""
+    site, asked, get = web
+    site.update({"https://a.ie/": '<a href="/download/parish-notes-27th-december-26/">Icon</a>',
+                 "https://a.ie/download/parish-notes-27th-december-26/": '<a class="wpdm" href="#" data-downloadurl="https://a.ie/download/parish-notes-27th-december-26/?wpdmdl=31&amp;refresh=6b">Download</a>',
+                 "https://a.ie/download/parish-notes-27th-december-26/?wpdmdl=31&refresh=6b": this(tmp_path)})
+    look = last_look.find(T, {}, ["https://a.ie/"], tmp_path / "a.pdf", get=get)
+    assert look.file and "wpdmdl=31" in look.url
+    site.update({"https://b.ie/newsletters/": '<a href="/files/christmas-day-message.pdf">Christmas Day Message</a><a href="/newsletter/feast-of-the-holy-family-27th-december-2026/">Open this week\'s newsletter</a>',
+                 "https://b.ie/newsletter/feast-of-the-holy-family-27th-december-2026/": "<p>words</p>", "https://b.ie/files/christmas-day-message.pdf": this(tmp_path)})
+    look = last_look.find(T, {}, ["https://b.ie/newsletters/"], tmp_path / "b.pdf", get=get)
+    assert look.page.endswith("holy-family-27th-december-2026/") and "https://b.ie/files/christmas-day-message.pdf" not in asked
