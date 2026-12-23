@@ -2201,11 +2201,17 @@ def _first_seen_late_in_prior_week(
     )
 
 
+def in_the_christmas_break(sunday: date) -> bool:
+    """The Sundays from St Stephen's Day to 5 January: most parishes bring out one paper before Christmas for all of them."""
+    return (sunday.month, sunday.day) >= (12, 26) or (sunday.month, sunday.day) <= (1, 5)
+
+
 def _an_earlier_weeks_file(path: Path, url: str, previous: dict, target: date) -> bool:
     """True for a file we already had by the Wednesday before this Sunday: a new name does not make it this week's.
 
     Moville put its paper of 13/12/2026 online again as 201226.pdf, and it went up as the paper of the 20th. Only a paper
-    that is dated this Sunday on its front, or says there or in its name that it is for this Sunday too, stays.
+    that is dated this Sunday on its front, or says there or in its name that it is for this Sunday too, stays. In the
+    Christmas break the last paper is still the parish's newest when it gives this Sunday's Masses.
     """
     seen = _parse_iso_date(previous.get("last_pdf_first_seen"))
     if seen is None or seen > target - timedelta(days=4):
@@ -2216,6 +2222,8 @@ def _an_earlier_weeks_file(path: Path, url: str, previous: dict, target: date) -
         return False
     printed, way = saved_bulletin_issue_date(path, target=target)
     if printed == target and way in {"front_page", "masthead", "weighed", "liturgical", "church_name", "ocr"}:
+        return False
+    if in_the_christmas_break(target) and _issue_schedule_covers_target_sunday(path, target, target - timedelta(days=7)):
         return False
     top = _nonempty_text_lines("\n".join(read_pdf_page_texts(path, 1)))[:12]
     return not any(range_covering_target(words, target) for words in [url.rsplit("/", 1)[-1], *top])
@@ -2840,7 +2848,8 @@ def apply_freshness_safety_net(
             continue
 
         verdict = freshness_verdict_for_ok_result(result, target)
-        if verdict.status != "stale" and has_pdf and picture_without_a_newsletter(Path(result.file_path)):
+        own = result.diagnosis if isinstance(result.diagnosis, dict) else {}
+        if verdict.status != "stale" and has_pdf and own.get("source") != "parish_upload" and picture_without_a_newsletter(Path(result.file_path)):
             verdict = FreshnessVerdict(status="stale", reason="a_picture_not_a_newsletter")
         if verdict.status != "stale":
             continue

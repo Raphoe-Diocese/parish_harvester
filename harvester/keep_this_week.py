@@ -155,7 +155,8 @@ def picture_without_a_newsletter(pdf: Path) -> bool:
 
     In December 2026 Killina (three weeks running), Dromore, Greystones and Kilquade stood as newsletters. The free local
     reader finds at most 40 words on each of those, and two of a newsletter's own words; the poorest of the 50 real
-    pictures of 20/12/2026 has 85 and four. A page lying on its side is turned before it is judged.
+    pictures of 20/12/2026 has 85 and four. A page lying on its side is turned before it is judged. When nothing at
+    all can be read (the reader failed, or the page is handwriting) the paper is left alone.
     """
     if shutil.which("tesseract") is None:
         return False
@@ -171,13 +172,16 @@ def picture_without_a_newsletter(pdf: Path) -> bool:
         images = [image for i in range(count) if (image := reader.render_pdf_page_image(pdf, i, dpi=150)) is not None]
         if not images:
             return False
+        found = 0
         for turn in (0, 90, 270, 180):
             text = " ".join(reader._tesseract_image(image.rotate(turn, expand=True) if turn else image, psm=3) for image in images)
-            if len(re.findall(r"[^\W\d_]{3,}", text)) >= 60 or len({m.lower() for m in _PAPER_WORDS_RE.findall(text)}) >= 4:
+            words = len(re.findall(r"[^\W\d_]{3,}", text))
+            if words >= 60 or len({m.lower() for m in _PAPER_WORDS_RE.findall(text)}) >= 4:
                 return False
+            found += words
     except Exception:  # noqa: BLE001 - a paper that cannot be looked at is not judged here
         return False
-    return True
+    return found > 0
 
 
 NO_PROOF_ERROR = "second look: no proof this is this week's newsletter"

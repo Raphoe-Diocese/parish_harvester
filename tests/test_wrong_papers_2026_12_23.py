@@ -145,6 +145,19 @@ def test_a_new_name_does_not_make_an_old_file_new(tmp_path, monkeypatch):
     assert verdict(old).status == "fresh"
 
 
+def test_the_christmas_paper_is_still_the_newest_in_the_break(tmp_path, monkeypatch):
+    """Found in review, 23/12/2026: on the 27th the Christmas papers of the 20th would all have been turned away."""
+    paper = _pdf(tmp_path / "c.pdf", "Parish of Skerries\nMass times for Christmas\nSunday 27th December Mass 10am and 12 noon")
+    monkeypatch.setattr(freshness, "_parish_status_row", lambda key, **_: {
+        "last_pdf_week": SUNDAY, "last_pdf_sha256": hashlib.sha256(paper.read_bytes()).hexdigest(), "last_pdf_first_seen": SUNDAY})
+    result = FetchResult(key="skerriestest", display_name="S", status="ok", url="https://s.ie/latest.pdf", file_path=paper)
+    assert freshness.freshness_verdict_for_ok_result(result, date(2026, 12, 27)).status == "fresh"
+    no_mass = _pdf(tmp_path / "n.pdf", "Parish of Skerries\nMass times for Christmas\nThursday 24th December Mass 6pm")
+    assert freshness._an_earlier_weeks_file(no_mass, "https://s.ie/latest.pdf", {
+        "last_pdf_sha256": hashlib.sha256(no_mass.read_bytes()).hexdigest(), "last_pdf_first_seen": SUNDAY}, date(2026, 12, 27))
+    assert [freshness.in_the_christmas_break(date(y, m, d)) for y, m, d in ((2026, 12, 20), (2026, 12, 27), (2027, 1, 3), (2027, 1, 10))] == [False, True, True, False]
+
+
 def test_scanner_rubbish_is_no_words_but_spaced_letters_are():
     rubbish = [("th E UJ 2 = IF tn E I u)l! C o I c U(, o o i; U oC tu o ai l4J E 4 Lr OJ = q) - ii o tr gt aa g, lrlo gl &, c, "
                 "c0 () .9 Cc E o Ot !, o.) (] o aI L {a ,q ; o = .C s ,6 o E a\": CJ irl l\\, E u -o -o '- ; E E(! o Or IJ").split()]
@@ -390,7 +403,7 @@ def _reader(monkeypatch, *answers):
 
 
 @pytest.mark.parametrize("answers, looks, is_picture", [
-    ((CANDLE,), 4, True), (("",), 4, True), ((SHEET,), 1, False), (("word " * 61,), 1, False),
+    ((CANDLE,), 4, True), (("",), 4, False), ((SHEET,), 1, False), (("word " * 61,), 1, False),
     (("| i ~ l", SHEET), 2, False),  # a newsletter scanned lying on its side
 ])
 def test_a_picture_with_hardly_a_word_is_no_newsletter(tmp_path, monkeypatch, answers, looks, is_picture):
@@ -414,6 +427,8 @@ def test_a_picture_is_turned_away_by_every_check(tmp_path, monkeypatch):
     result = FetchResult(key="killinatest", display_name="K", status="ok", url=url, file_path=paper)
     payload = freshness.apply_freshness_safety_net([result], T, retry_queue_path=tmp_path / "q.json")
     assert result.is_stale and [r["reason"] for r in payload["rejected_from_mega"]] == ["a_picture_not_a_newsletter"]
+    sent = FetchResult(key="killinatest", display_name="K", status="ok", url=url, file_path=paper, diagnosis={"source": "parish_upload"})
+    assert not freshness.apply_freshness_safety_net([sent], T, retry_queue_path=tmp_path / "q.json")["rejected_from_mega"]
 
 @pytest.mark.parametrize("url", [
     "https://stcronanscluster.ie/wp-content/uploads/2026/12/Missalette-20-December.pdf",
