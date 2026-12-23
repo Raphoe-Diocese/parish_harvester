@@ -14,7 +14,8 @@ W, T = date(2026, 12, 20), date(2026, 12, 27)
 NEWS = ["Parish of Somewhere", "Parish office hours and the names of our priests", "The crib stays up until Candlemas and the choir sings again",
         "Lotto numbers drawn were four eleven nineteen twenty nobody won", "Collections last weekend came to a good sum and many thanks to all",
         "Please pray for the sick of the parish and for everybody who minds them at home", "The hall committee meets after Mass and all are welcome to come",
-        "Readers and ministers are asked to look at the new list in the sacristy"]
+        "Readers and ministers are asked to look at the new list in the sacristy",
+        "Weekday Masses as usual, Confessions after the Vigil, Rosary and Adoration on the first Friday of the month"]
 
 
 def _pdf(path, *lines):
@@ -207,7 +208,8 @@ def test_a_newsletter_in_pictures_comes_with_all_its_pages(tmp_path, web, monkey
     (("Weekday Masses", "Saturday 5th December 7pm", "Sunday 6th December 11am", "Tuesday 8th December"), "Islandeady-27-12-2026.pdf", False),    # an old paper under a new name
     (("25th October 2026", "Thirtieth Sunday in Ordinary Time"), "Weekly-27-12-2026.pdf", False),
     (("Our Masses", "Saturday 26th 7pm", "Sunday 27th 10am", "Friday 1st January 11am"), "Newsletter-27-12-2026.pdf", True),
-    (("Our Masses", "Saturday 26th 7pm", "Sunday 27th 10am", "Friday 1st January 11am"), "x7.pdf", True),                                         # its days say enough
+    (("Our Masses", "Saturday 26th 7pm", "Sunday 27th 10am", "Friday 1st January 11am"), "x7.pdf", False),                                        # is it a newsletter at all?
+    (("Our Newsletter", "Saturday 26th 7pm", "Sunday 27th 10am", "Friday 1st January 11am"), "x7.pdf", True),                                     # its days say enough
     (("Our Masses", "Sunday 20th 10am", "Friday 25th", "Saturday 26th 7pm", "Sunday 27th 10am", "Friday 1st January"), "x7.pdf", False),          # last Sunday's, that looks ahead
     (("Forbidden", "You don't have permission to access this resource"), "december-27th-2026.pdf", False)])
 def test_what_counts_as_proof(tmp_path, lines, address, taken):
@@ -318,3 +320,52 @@ def test_one_website_with_the_papers_of_several_parishes(tmp_path, web, monkeypa
     site[at("Rath", "27-12-2026")] = this(tmp_path)
     assert look("b") == at("Rath", "27-12-2026")
     assert not last_look.says_whose("newsletter#sunday#") and last_look.says_whose("wgh#")
+
+
+def test_a_diocese_website_is_not_searched(tmp_path, web):
+    """Terryglass, 23/12/2026: its own website was down, and the diocese's leaflets of 2018 were looked through instead."""
+    site, asked, get = web
+    there = "https://www.killaloediocese.ie"
+    site.update({f"{there}/parish/terryglass/": '<a href="/newsletters/">Newsletters</a><a href="/up/27-december-2026.pdf">Newsletter 27th December</a>',
+                 f"{there}/newsletters/": '<a href="/x.pdf">Newsletter</a>', f"{there}/up/27-december-2026.pdf": this(tmp_path), f"{there}/x.pdf": this(tmp_path)})
+    look = last_look.find(T, {"2026-12-20": "https://www.terryglass.com/20th-december-2026/"}, ["https://www.terryglass.com/", f"{there}/parish/terryglass/"],
+                          tmp_path / "a.pdf", parish="Terryglass", get=get)
+    assert look.file is None and not [url for url in asked if "wp-json" in url and "killaloe" in url or url.endswith(("/newsletters/", "/x.pdf"))]
+    site[f"{there}/up/27-december-2026.pdf"] = _pdf(tmp_path / "made/t.pdf", "TERRYGLASS PARISH NEWSLETTER", "27th December 2026").read_bytes()
+    assert last_look.find(T, {}, [f"{there}/parish/terryglass/"], tmp_path / "b.pdf", own=False, parish="Terryglass", get=get).file
+    page = lambda url: bool(last_look._PARISH_PAGE.search(url))  # noqa: E731
+    assert page("https://waterfordlismore.ie/parishes/?parishID=32") and page("https://www.mayo.ie/en-ie/parish-newsletters/kilvine") and not page("https://www.dioceseofmeath.ie/map-of-parishes")
+
+
+def test_a_page_cannot_hold_up_the_harvest():
+    """The referee of 23/12/2026: six background pictures in a stylesheet kept the reader of links busy for minutes."""
+    import time
+
+    nasty = "".join(f"url(https://p.ie/wp-content/uploads/2026/11/bg{n}.jpg){{x:y}}" for n in range(400)) + "https:\\/\\/a.ie\\/b" * 5000 + '<a href="x">' * 5000
+    began = time.monotonic()
+    last_look.links_on(nasty, "https://p.ie/")
+    assert time.monotonic() - began < 5
+
+
+@pytest.mark.parametrize("lines", [
+    ["Carol Concert", "Tuesday 22nd December 2026 at 8pm", "Tickets at the door and all proceeds go to the roof of the parish hall"],
+    ["A Christmas message from the Bishop", "24th December 2026", "Dear friends in Christ, at Christmas we remember all those who are far from home"],
+    ["Parish Newsletter", "3rd January 2027", "Mass Saturday 2nd January 7pm", "Mass Sunday 3rd January 11am", "Monday 4th January 10am"]])
+def test_a_poster_a_message_or_next_sundays_paper(tmp_path, lines):
+    filler = ["The choir has practised since the middle of October under the direction of our organist and visiting musicians from the college",
+              "Mulled wine and mince pies are served in the community centre afterwards thanks to local shops who gave so generously again",
+              "Parking is behind the school and stewards will show you where there is room for wheelchairs and prams near the side door"]
+    paper = _pdf(tmp_path / "p.pdf", *lines) if "2027" in lines[1] else None
+    if paper is None:
+        c = canvas.Canvas(str(paper := tmp_path / "p.pdf"))
+        for n, line in enumerate([*lines, *filler]):
+            c.drawString(20, 780 - 18 * n, line)
+        c.save()
+    assert not last_look.proof(paper, "https://a.ie/uploads/x7.pdf", T, None, "", True, "Newsletter")
+
+
+def test_a_neighbour_that_missed_a_week_is_still_a_neighbour():
+    """mayo.ie carries ten parishes, and hardly one of them every week: Bonniconlon's paper was taken for Attymass."""
+    at = "https://straide.ie/n/{}.pdf".format
+    known = {"attymass": {"2026-12-13": at("Attymass-13-12-2026")}, "bonniconlon": {"2026-12-20": at("Bonniconlon-20-12-2026")}}
+    assert last_look.neighbours(known) == {"straide.ie": {"attymass": "attymass#", "bonniconlon": "bonniconlon#"}}

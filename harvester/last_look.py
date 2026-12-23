@@ -14,6 +14,7 @@ import html
 import json
 import re
 import ssl
+import threading
 import time
 import unicodedata
 from collections import Counter
@@ -27,6 +28,7 @@ from urllib.request import Request, urlopen
 
 from harvester.config import OUR_NAME
 
+_ONE_READER = threading.Lock()  # websites are asked side by side, papers are read one by one: PyMuPDF is not made for threads
 WHERE_FOUND = Path(__file__).resolve().parent.parent / "parishes" / "where_found.json"
 
 _LONG = ("january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december")
@@ -124,9 +126,9 @@ _NOT_NEWS = re.compile(
     r"application|consent|synod|pastoral[\s_-]*plan|gift[\s_-]*aid|donat|envelope|wedding|baptism|rota|missalette|thought[\s_-]*for|"
     r"kids|children|colou?ring|logo|banner|header|icon|avatar|thumb|poster|raffle|lotto", re.I)
 _FILE = re.compile(r"\.(pdf|docx?|rtf|jpe?g|png|webp)(?:$|[?#])", re.I)
-_LINK = re.compile(r"<a\b[^>]*?href\s*=\s*[\"']([^\"']+)[\"'][^>]*>(.*?)</a>", re.I | re.S)
+_LINK = re.compile(r"<a\b[^>]{0,2000}?href\s*=\s*[\"']([^\"']+)[\"'][^>]*>(.{0,3000}?)</a>", re.I | re.S)
 _FRAME = re.compile(r"<(?:iframe|embed|object|img|source)\b[^>]*?(?:data-src|data-lazy-src|src|data)\s*=\s*[\"']([^\"']+)[\"'][^>]*>", re.I)
-_IN_CODE = re.compile(r"https?:(?:\\?/){2}[^\s\"'<>\\]+(?:\\?/[^\s\"'<>\\]+)*?\.(?:pdf|docx?|rtf)(?=[\"'\\?&<\s])", re.I)
+_IN_CODE = re.compile(r"https?:(?:\\?/){2}(?:[^\s\"'<>()\\]|\\/){1,400}?\.(?:pdf|docx?|rtf)(?=[\"'\\?&<\s])", re.I)
 _DRIVE = re.compile(r"(?:drive|docs)\.google\.com/(?:file/d/|open\?id=|uc\?(?:[^\"']*&)?id=|document/d/)([\w-]{20,})")
 _CLOSED_DOOR = re.compile(r"captcha|cf-chl|verify you are human|are you a robot|access denied|just a moment", re.I)
 
@@ -138,6 +140,11 @@ class Offer:
     kind: str       # file, picture or page
     score: int
     guessed: bool = False
+    news: bool = False  # the link, its name or the page it stands on is called newsletter
+
+    @property
+    def said(self) -> str:
+        return f"{self.words} newsletter" if self.news else self.words
 
 
 @dataclass
@@ -242,9 +249,9 @@ def offers_on(links: list[tuple[str, str]], target: date, shapes: set[str], news
         if up is not None and not fresh and not near:
             continue
         score = (60 if day == target else 45 if near else 0) + 25 * same + 20 * news + 15 * fresh + 20 * (news_page and kind != "page")
-        least = {"file": 20, "picture": 45, "page": 60}[kind]
+        least = {"file": 20, "picture": 40, "page": 60}[kind]  # 40: named as last week's was, and put up this week (Wexford's page01-2.jpg)
         if score >= least:
-            out.append(Offer(url, words, kind, score))
+            out.append(Offer(url, words, kind, score, news=news or same or news_page))
     return sorted(out, key=lambda offer: -offer.score)
 
 
@@ -254,7 +261,9 @@ def _host(url: str) -> str:
 
 # Websites that carry the newsletters of many parishes: there only a parish's own page and its next address count.
 _MANY = frozenset("""churchservices.tv churchservices.ie churchmedia.tv churchtv.ie mcnmedia.tv mcn.live ipcamlive.com webcamsireland.ie drive.google.com
-    docs.google.com sites.google.com google.com d3gxiup807zlof.cloudfront.net img1.wsimg.com filesusr.com parishpress.ie parishpress.net""".split())
+    docs.google.com sites.google.com google.com d3gxiup807zlof.cloudfront.net img1.wsimg.com filesusr.com parishpress.ie parishpress.net
+    clonfertgalway.ie downandconnor.org onefaith.ie mayo.ie""".split())
+_PARISH_PAGE = re.compile(r"/parish[\w-]*/(?:[^/?]+|\?\w)", re.I)  # /parish/moyvane/, /parishes/?parishID=32, not /map-of-parishes
 
 
 def of_many(url: str) -> bool:
@@ -275,11 +284,11 @@ def says_whose(name: str) -> bool:
 
 def neighbours(known: dict[str, dict[str, str]]) -> dict[str, dict[str, str]]:
     """{website: {parish: the name of its newest paper}} where one website carries different papers of several parishes."""
-    newest = max((max(trail) for trail in known.values() if trail), default="")
     on: dict[str, dict[str, str]] = {}
     for key, trail in known.items():
-        if newest in trail:
-            on.setdefault(_host(trail[newest]), {})[key] = trail[newest]
+        if trail:
+            newest = trail[max(trail)]
+            on.setdefault(_host(newest), {})[key] = newest
     return {host: {key: shape(url) for key, url in there.items()} for host, there in on.items() if len(set(there.values())) > 1}
 
 
@@ -355,6 +364,19 @@ def _names(head: str, parish: str) -> bool:
     return bool(wanted) and all(f" {word} " in f" {plain(head)} " for word in wanted)
 
 
+_MASS = re.compile(r"\bmass(?:es)?\b|\baif(?:reann|rinn|reannta)\b|\beucharist|\bliturg", re.I)
+
+
+def _is_a_newsletter(text: str, typed: bool) -> bool:
+    """Newsletter words enough? Of 495 typed newsletters of 20/12/2026 all but eight have five different ones and a Mass; a concert
+    poster or a bishop's Christmas message with the right date on it has two or three."""
+    from harvester.keep_this_week import _PAPER_WORDS_RE
+
+    different = {word.lower() for word in _PAPER_WORDS_RE.findall(text)}
+    irish = bool(re.search(r"\baif(?:reann|rinn|reannta)\b", text, re.I))
+    return bool(_MASS.search(text)) and len(different) >= (3 if irish else 5 if typed else 4)
+
+
 def proof(pdf: Path, url: str, target: date, last: Path | None, last_url: str, own_site: bool, said: str = "", named: bool = True, parish: str = "") -> str:
     """What shows that *pdf* is this Sunday's newsletter of this parish, or "".
 
@@ -383,11 +405,15 @@ def proof(pdf: Path, url: str, target: date, last: Path | None, last_url: str, o
         ours = kw._words(last) if last is not None else set()
         if len(ours) < 60 or len(ours & words) < 0.2 * len(ours | words):
             return ""
+    if not _is_a_newsletter(text, typed):
+        return ""
     start = week_window(target)[0]
+    front = kw._first_heading_dates(["\n".join(line for line in page.split("\n") if not kw._MASS_INTENTION_RE.search(line)) for page in pages], target)
+    if front and min(front) > target:
+        return ""  # next Sunday's is up already
     found, _ = saved_bulletin_issue_date(pdf, target=target)
     if found is not None and start <= found <= target:
         return "this Sunday's date is printed on it"
-    front = kw._first_heading_dates(["\n".join(line for line in page.split("\n") if not kw._MASS_INTENTION_RE.search(line)) for page in pages], target)
     if front and max(front) < start:
         return ""
     sundays = church_sundays_named(text)
@@ -400,7 +426,8 @@ def proof(pdf: Path, url: str, target: date, last: Path | None, last_url: str, o
     given = day_named(said, target, url) in weekend or (named and (day_named(name, target, url) in weekend or range_covering_target(name, target)))
     if given and (ahead or not typed):
         return "its address names this Sunday"
-    if len(ahead) >= 3 and not over:
+    called = bool(_NEWS.search(f"{said} {name} {text[:600]}")) or (last_url and shape(url) == shape(last_url))
+    if called and len(ahead) >= 3 and min(ahead) <= target and not over:
         return "it gives the Masses of this Sunday's week"
     return ""
 
@@ -454,7 +481,11 @@ def find(target: date, trail: dict[str, str], starts: list[str], dest: Path, *, 
             return None
         return (kind, body, final) if status == 200 and body else None
 
-    def keep(blobs: list[bytes], url: str, final: str, said: str = "", named: bool = True) -> bool:
+    def keep(*paper, **said) -> bool:
+        with _ONE_READER:
+            return judge(*paper, **said)
+
+    def judge(blobs: list[bytes], url: str, final: str, said: str = "", named: bool = True) -> bool:
         if not _as_pdf(blobs, dest):
             return False
         if is_ours(dest):
@@ -482,7 +513,7 @@ def find(target: date, trail: dict[str, str], starts: list[str], dest: Path, *, 
         got = fetch(f"{url[:start]}x7q9-{url[start:]}", 25_000_000)
         return got is not None and got[1][:4] == body[:4]
 
-    homes = {_host(url) for url in [*starts, last_url] if url}
+    homes = {_host(url) for url in [*starts, last_url] if url and not of_many(url)}
     # 1. The address it should have, and the address that never changes.
     guesses = [g for week, url in before[:3] for g in next_addresses(url, date.fromisoformat(week), target)]
     same_every_week = [url for url, n in Counter(url for _, url in before).items() if n > 1][:2]
@@ -523,14 +554,14 @@ def find(target: date, trail: dict[str, str], starts: list[str], dest: Path, *, 
         for offer in offers_on(links, target, shapes, bool(_NEWS.search(final))):
             if offer.url not in tried and offer.score > (offers[offer.url].score if offer.url in offers else 0):
                 offers[offer.url] = offer
-        if own:
+        if not of_many(final):
             for url, words in links:
                 if _host(url) == _host(final) and not _FILE.search(url) and _NEWS.search(f"{words} {urlparse(url).path}") and not _NOT_NEWS.search(words) \
                         and url not in pages and url not in tried and len(pages) < 10 and day_named(f"{words} {url}", target, url) is None:
                     pages.append(url)
     # 3. WordPress keeps a list of what was put up, the newest first.
     if own:
-        for root in list(dict.fromkeys(f"{urlparse(u).scheme}://{urlparse(u).netloc}" for u in starts if u))[:2]:
+        for root in list(dict.fromkeys(f"{urlparse(u).scheme}://{urlparse(u).netloc}" for u in starts if not of_many(u)))[:2]:
             got = fetch(f"{root}/wp-json/wp/v2/media?per_page=40&orderby=date&order=desc&_fields=source_url,title,date")
             rows = _json_rows(got)
             posted = {row["source_url"]: day for row in rows if row.get("source_url") and (day := _day(row.get("date")))}
@@ -547,7 +578,7 @@ def find(target: date, trail: dict[str, str], starts: list[str], dest: Path, *, 
     for offer in sorted(offers.values(), key=lambda o: -o.score)[:8]:
         if offer.kind == "page":
             pages_offered.append(offer)
-        elif take(offer.url, offer.words):
+        elif take(offer.url, offer.said):
             return look
     for offer in pages_offered[:2]:  # the newsletter can hang on this Sunday's own page
         tried.discard(offer.url)
@@ -555,10 +586,10 @@ def find(target: date, trail: dict[str, str], starts: list[str], dest: Path, *, 
         if got is None:
             continue
         for inner in offers_on(links_on(got[1].decode("utf-8", "ignore"), got[2]), target, shapes, True)[:3]:
-            if inner.kind != "page" and inner.url not in tried and take(inner.url, f"{inner.words} {offer.words}"):
+            if inner.kind != "page" and inner.url not in tried and take(inner.url, f"{inner.said} {offer.said}"):
                 return look
         if not look.page:
-            look.page, look.said = offer.url, "" if offer.guessed else f"{offer.words} {unquote(offer.url).rstrip('/').rsplit('/', 1)[-1]}"
+            look.page, look.said = offer.url, "" if offer.guessed else f"{offer.said} {unquote(offer.url).rstrip('/').rsplit('/', 1)[-1]}"
     if ours_there and not look.page and not any(offer.score >= 45 for offer in offers.values()):
         take(last_url)  # nothing for this Sunday on its pages, and our paper still is: keep_this_week.py weighs that in the Christmas break
     return look
@@ -625,7 +656,7 @@ def last_look(results: list, entries: list, target: date, raw_dir: Path, *, prin
         here = [u for u in dict.fromkeys([_recipe_start_url(entry, recipe, entry.bulletin_page or entry.example_url) or "", site, *(u for _, u in sorted(trail.items(), reverse=True)[:2])])
                 if u.startswith("http")]
         own = [u for u in here if not of_many(u)]
-        starts = own + [u for u in here if of_many(u) and "/parish/" in u]
+        starts = own + [u for u in here if of_many(u) and _PARISH_PAGE.search(u)]
         root = next((f"{urlparse(u).scheme}://{urlparse(u).netloc}/" for u in own), "")
         others = {name for u in starts for key, name in shared.get(_host(u), {}).items() if key != result.key}
         jobs.append((place, entry, row, trail, list(dict.fromkeys([*starts, *([root] if root else [])])), bool(own), others))

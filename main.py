@@ -353,8 +353,11 @@ def main() -> int:
                 loop.close()
 
         if entries_to_fetch and os.environ.get("HARVEST_LAST_LOOK", "1") != "0":
-            for key, why in last_look(results, entries_to_fetch, target, RAW_DIR, print_pages=print_pages).items():
-                print(f"  \U0001f50e Last look: {key}: {why}")
+            try:
+                for key, why in last_look(results, entries_to_fetch, target, RAW_DIR, print_pages=print_pages).items():
+                    print(f"  \U0001f50e Last look: {key}: {why}")
+            except Exception as exc:  # noqa: BLE001 - what the parishes' own instructions brought is never lost for it
+                print(f"  \u26a0\ufe0f  Last look gave up: {type(exc).__name__}: {exc}")
         if not target_parish_key:
             # A re-run in the same week must never drop a parish that already
             # has this week's newsletter (03/12/2026: a Thursday re-run lost 18).

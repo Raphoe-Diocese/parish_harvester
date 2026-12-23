@@ -3133,6 +3133,10 @@ async def fetch_parish(
             print(f"  ⏭️  {entry.key}: no answer in two full tries; left for the next run")
             break
 
+        if re.search(r"\bHTTP (?:401|403)\b", last_error):
+            print(f"  🚪 {entry.key}: the website refused us; not asked again")
+            break
+
         if attempt < total_attempts - 1:
             print(
                 f"  ↩️  Retrying {entry.key} "

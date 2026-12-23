@@ -260,6 +260,14 @@ def _days_with_their_weekday(text: str, start: date) -> tuple[set[date], int]:
     return right, wrong
 
 
+def _in_these_weeks(days: list[tuple[int, int, int | None]], start: date) -> set[date]:
+    """(day, month, year or None), as far as they fall in the three weeks from *start*."""
+    from datetime import timedelta
+
+    near = {start + timedelta(days=n) for n in range(21)}
+    return {day for day in near for d, m, y in days if (day.day, day.month) == (d, m) and y in (None, day.year)}
+
+
 def _old_address(url: str, target: date) -> date | None:
     """The last day that an address can be of, when all it says about its time is more than two months ago."""
     from datetime import timedelta
@@ -308,7 +316,7 @@ def another_document(pdf: Path, url: str, target: date, last: Path | None = None
     """
     from datetime import timedelta
 
-    from harvester.bulletin_freshness import read_pdf_page_texts, saved_bulletin_issue_date, week_window
+    from harvester.bulletin_freshness import _dates_on_line, _issue_schedule_covers_target_sunday, read_pdf_page_texts, saved_bulletin_issue_date, week_window
 
     start = week_window(target)[0]
     found, way = saved_bulletin_issue_date(pdf, target=target, url=url)
@@ -325,9 +333,15 @@ def another_document(pdf: Path, url: str, target: date, last: Path | None = None
     if any(start <= day <= target for day in printed):
         return ""
     right, wrong = _days_with_their_weekday(text, start)
+    heads = ["\n".join(line for line in page.split("\n") if not _MASS_INTENTION_RE.search(line)) for page in pages]
+    front = _first_heading_dates(heads, target)
     week = {((start + timedelta(days=n)).month, (start + timedelta(days=n)).day) for n in range(8)}
-    if past := [day for day in printed if (day.month, day.day) in week and day < start]:  # the days of 2020 fell as these do
-        return f"it is of another year ({max(past):%d/%m/%Y})"
+    past = {day for head in heads for day in _dates_with_a_year(re.sub(r"\s+", " ", head)) if (day.month, day.day) in week and day < start}
+    if past and all(_of_that_time(day, max(past)) for day in right):  # the days of 2020 fell as these do
+        if not front or max(front) in past:  # a date further down is somebody's anniversary
+            return f"it is of another year ({max(past):%d/%m/%Y})"
+    elif past:  # "Sunday 3rd January 2026" on the paper of 03/01/2027: the slip of every New Year
+        front = [day for day in front if day not in past]
     if not right and wrong >= 2:
         return "its days are those of another year"
     if dated:  # its address names this Sunday: Newsletter-Dec-27th.pdf. Islandeady's paper of 6 December stood there under "20-12-2026"
@@ -338,17 +352,18 @@ def another_document(pdf: Path, url: str, target: date, last: Path | None = None
         return f"its address is of {old:%m/%Y}"
     # Without a weekday or a year, two weeks ahead and no more: the 24th January of a paper of last January is not to come.
     named = {day for page in pages for line in page.split("\n") for day in _line_dates(line, target) if start <= day < start + timedelta(days=21)}
-    named |= right | {day for day in printed if start <= day <= target + timedelta(days=45)}
+    irish = {day for page in pages for line in page.split("\n") if re.search(r"nollaig|nollag|eanáir|eanair", line, re.I) for day in _in_these_weeks(_dates_on_line(line), start)}
+    named |= right | irish | {day for day in printed if start <= day <= target + timedelta(days=45)}
     if not named and (read or not words):
         months = {date(int(year), _MONTHS.split("|").index(month[:3].lower()) + 1, 28) for month, year in _MONTH_AND_YEAR_RE.findall(text)}
         past = [day for day in printed | months if day < start - timedelta(days=7)]
         if past and len(past) == len(printed | months):
             return f"its picture is dated {max(past):%m/%Y}"
         return "nothing that can be read on this picture shows which Sunday it is for"
-    heads = ["\n".join(line for line in page.split("\n") if not _MASS_INTENTION_RE.search(line)) for page in pages]
-    front = _first_heading_dates(heads, target)
     if front and max(front) < start and (len(named) < 3 or max(front) < target - timedelta(days=200)):
-        return f"its front is dated {max(front):%d/%m/%Y}"
+        # A double issue put up late: headed 20/12, with the Masses of 27/12.
+        if not (max(front) >= start - timedelta(days=7) and _issue_schedule_covers_target_sunday(pdf, target, max(front))):
+            return f"its front is dated {max(front):%d/%m/%Y}"
     if not named:
         return "it names no day from this week on"
     if last is not None and not read:
