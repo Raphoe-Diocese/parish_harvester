@@ -14,7 +14,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        diocese: [meath_diocese, galway_diocese, derry_diocese]
+        diocese: [raphoe_diocese, clogher_diocese, killala_diocese]
     steps:
       - uses: actions/checkout@v5
         with:
@@ -34,15 +34,14 @@ jobs:
       - run: |
           pip install -q -r requirements.txt
           bash scripts/set_up_runner.sh 2>&1 | tail -4
-      - name: What the harvest remembered before last Sunday
-        run: |
-          git fetch -q --depth=1 --filter=blob:none origin 599095e5c01d1918c2ca72f3a747ba2ab1a22501
-          git show FETCH_HEAD:parishes/parish_status.json > /tmp/before.json
-          mkdir -p /tmp/old
-          d=${{ matrix.diocese }}
-          git --work-tree=/tmp/old checkout FETCH_HEAD -- "docs/parishes/${d%_diocese}" || true
-          git reset -q
-      - run: timeout 6600 python _trial/trial/practice.py ${{ matrix.diocese }} 2026-12-20 /tmp/before.json
+      - run: timeout 6600 python _trial/trial/run_slice.py ${{ matrix.diocese }} 2026-12-27 1 1 2>&1 | tee trial-out-${{ matrix.diocese }}.log
+        env:
+          HARVEST_MEGA_PDF: '1'
+          HARVEST_KEEP_CURRENT_PDFS: '1'
+          HARVEST_MATRIX_SLICE: '1'
+          PYTHONUNBUFFERED: '1'
+      - run: mkdir -p trial-out && cp trial-out-*.log trial-out/
+        if: always()
       - uses: actions/upload-artifact@v4
         if: always()
         with:
