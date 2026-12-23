@@ -39,6 +39,7 @@ if ! packages 60 150; then
   packages 120 420 || { other_mirror; packages 120 420; } || true
 fi
 command -v soffice || echo "::warning::No LibreOffice: newsletters in Word will be missing"
+gs --version || echo "::warning::No ghostscript: the books will be heavier"
 command -v tesseract || echo "::warning::No tesseract: scans that do not name their Sunday will be missing"
 
 for attempt in 1 2 3; do
