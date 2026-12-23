@@ -1,10 +1,10 @@
-# Run tests — run 51315954256
+# Run tests — run 51317368448
 
-- Title: No more dead ends: the parish's own link on every page, and said at the top when there is no newsletter
-- Event: pull_request · branch claude/no-dead-ends · commit a1af30a3
-- Started: 2026-12-23T11:02:06Z · updated: 2026-12-23T11:08:48Z
+- Title: Merge pull request #856 from Raphoe-Diocese/claude/no-dead-ends
+- Event: push · branch main · commit 3b6d3f88
+- Started: 2026-12-23T11:09:22Z · updated: 2026-12-23T11:15:23Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/51315954256
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/51317368448
 
 ## Jobs
 
@@ -13,4 +13,4 @@
 ## Warnings and errors (0)
 
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/51315954256) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/51317368448) for details.
