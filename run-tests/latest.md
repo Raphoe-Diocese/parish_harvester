@@ -1,10 +1,10 @@
-# Run tests — run 51457943977
+# Run tests — run 51461172405
 
 - Title: A second way in for parishes that come back empty, and proof of whose newsletter it is
-- Event: pull_request · branch claude/last-look · commit 2b08a938
-- Started: 2026-12-23T22:54:32Z · updated: 2026-12-23T23:00:28Z
+- Event: pull_request · branch claude/last-look · commit d893581e
+- Started: 2026-12-23T23:13:35Z · updated: 2026-12-23T23:20:30Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/51457943977
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/51461172405
 
 ## Jobs
 
@@ -13,4 +13,4 @@
 ## Warnings and errors (0)
 
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/51457943977) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/51461172405) for details.
