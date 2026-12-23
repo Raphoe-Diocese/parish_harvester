@@ -137,13 +137,19 @@ def _here(keys: list[str], folder: str) -> list[str]:
     return [k for k in keys if _folder(ROWS.get(k) or {}) in ("", folder)]
 
 
+def _has_this_week(page: str) -> bool:
+    return MARK not in page and not _STALE.search(page) and "data-no-bulletin" not in page and not _REFRESH.search(page)
+
+
 def _shared(folder: str, keys: list[str], out_dir: Path, ask=parish_links.newsletter_with) -> tuple[str, str] | None:
-    """(name, page) of the parish whose newsletter of this week is this parish's too (or prints its Mass times: ask=times_with)."""
+    """(name, page) of the parish whose newsletter of this week is this parish's too (or prints its Mass times: ask=times_with).
+
+    Only when that page has a newsletter of this week now: on a Sunday when the neighbour has none either, nobody is sent there."""
     for key in keys:
         name = html.unescape((ROWS.get(key) or {}).get("display_name") or key.replace("-", " "))
         other = ask(folder, key, name, out_dir.parent)
         page = out_dir / f"{other}.html"
-        if other in OK_KEYS and page.is_file() and MARK not in page.read_text(encoding="utf-8", errors="ignore"):
+        if other in OK_KEYS and page.is_file() and _has_this_week(page.read_text(encoding="utf-8", errors="ignore")):
             return html.unescape(ROWS[other].get("display_name") or other), page.name
     return None
 
@@ -174,6 +180,7 @@ _KIND = {
     "webcam": ("Open the parish's webcam page", "The parish puts its newsletter on {a}.", "its webcam page"),
     "site": ("Open the parish website", "There may be news on {a}.", "the parish website"),
     "facebook": ("Open their Facebook page", "This parish shares its news on Facebook, so we can't collect its newsletter. See {a}.", "their Facebook page"),
+    "village": ("Open the local website", "We know of no website of its own. There may be parish news on {a}.", "the local website"),
     "diocese": ("Open {n} on the diocese website", "We know of no website of its own. See {a}.", "its page on the diocese website"),
     "front": ("Open the diocese website", "We know of no website for this parish. You could try {a}.", "the diocese website"),
 }
@@ -335,6 +342,18 @@ def _moved(name: str, to: str) -> str:
             f'</head><body><a href="{to}">{n}</a></body></html>')
 
 
+def lead_nowhere(folder: Path, key: str) -> int:
+    """The newsletter of ``key`` was taken down after the pages were made: the pages that lead to it become plain ones."""
+    done = 0
+    for page in folder.glob("*.html"):
+        text = page.read_text(encoding="utf-8", errors="ignore")
+        if MARK in text and f'data-kind="here" href="{key}.html"' in text and page.stem != key:
+            name = html.unescape(re.sub(r"<[^>]+>", "", re.search(r"<h1>(.*?)</h1>", text, re.S)[1])).strip()
+            page.write_text(holding_page(name, public_diocese_slug(folder.name), "", links=parish_links.links(folder.name, page.stem)), encoding="utf-8")
+            done += 1
+    return done
+
+
 def process_diocese(site: Path, diocese_dir: str, names: dict[str, list[str]] | None = None) -> int:
     page_path = site / "dioceses" / diocese_dir / "index.html"
     if not page_path.exists():
@@ -350,7 +369,7 @@ def process_diocese(site: Path, diocese_dir: str, names: dict[str, list[str]] | 
         href = match.group(2)
         if href.startswith("../../parishes/") or href.startswith("/parishes/"):
             return match.group(0)
-        name = html.unescape(re.sub(r"<[^>]+>", "", match.group(4))).strip()
+        name = html.unescape(html.unescape(re.sub(r"<[^>]+>", "", match.group(4)))).strip()  # "Dolphin&amp;#8217;s Barn"
         if not name or name.lower().startswith("their facebook"):
             return match.group(0)  # "their Facebook page" stays a link to Facebook
         # The parish does have a real page (Dunfanaghy = holy-cross-church, 07/12/2026):

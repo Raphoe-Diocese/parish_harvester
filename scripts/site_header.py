@@ -343,10 +343,10 @@ def add_other_names(site: Path, rows: list[list[str]], statuses: dict[str, str])
         page = f"/parishes/{folder}/{other}.html"
         if statuses.get(own) == "current":
             page = own
-        elif other and (site / page.lstrip("/")).is_file():
+        elif other and statuses.get(page) == "current":
             name = f"{name} (in the {short(other)} newsletter)"
         else:
-            page = next((p for n, p in listed.get(folder, []) if _words(name) in own_name(n)), own)
+            page = next((p for n, p in listed.get(folder, []) if _words(name) in own_name(n)), own if (site / own.lstrip("/")).is_file() else page)
             if not (site / page.lstrip("/")).is_file():
                 continue
         rows.append([name, diocese[folder], page])
@@ -376,6 +376,8 @@ def align_group_results(rows, statuses):
 PARISH_SEARCH_ALIASES = {
     "/parishes/raphoe/naomhfionan.html": "An Fál Carrach Fál Carrach Naomh Fionán",
     # https://www.logainm.ie/en/4478/ and the parish’s own bulletin heading.
+    "/parishes/raphoe/stranorlarparish.html": "Stranorlar",
+    "/parishes/derry/culmoreparish.html": "Culmore",
     "/parishes/raphoe/gort-a-choirce.html": "Gort an Choirce Gort a’ Choirce Gort a Choirce Gortachurk",
 }
 
@@ -387,6 +389,16 @@ def _town(page: str) -> str:
         return ""
     towns = json.loads((REPO / "parishes" / "parish_towns.json").read_text(encoding="utf-8"))["dioceses"]
     return (towns.get(m[1]) or {}).get(m[2], "")
+
+
+def _state(site: Path, page: str) -> str:
+    """The state of a parish page that no diocese list leads to (Long Tower in Derry), from the page itself."""
+    from scripts.diocese_links import HERE, classify
+
+    path = site / page.split("#", 1)[0].lstrip("/")
+    if not path.is_file():
+        return "unknown"
+    return "current" if classify(path, "", {}).kind in HERE else "missing"
 
 
 def write_find_list(site: Path) -> int:
@@ -409,7 +421,7 @@ def write_find_list(site: Path) -> int:
     statuses["/dioceses/raphoe/#pp-gweedore"] = "missing"
     for row in rows:
         row.append(" ".join(x for x in (PARISH_SEARCH_ALIASES.get(row[2], ""), _town(row[2])) if x))
-        row.append(statuses.get(row[2], "unknown"))
+        row.append(statuses.get(row[2]) or _state(site, row[2]))
     out = site / "assets" / "parish-find.json"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(rows, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")

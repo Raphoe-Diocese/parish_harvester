@@ -12,7 +12,7 @@ _DISPROVED_ORIGINS = {
     "latton": frozenset({"tullycorbetparish.com"}),  # Ballybay's
 }
 
-# Schools, payment pages, webcam companies and others that a diocese's parish page also links to. Until 23/12/2026 forty of them
+# Schools, payment pages, a hotel, a charity, a friary, webcam companies and others that a diocese's parish page also links to. Until 23/12/2026 forty of them
 # were kept as "the parish website": they were asked for a newsletter every Sunday, and one gave a photo of schoolchildren.
 _NOT_PARISH_SITES = frozenset("""
     ballinreens.ie broadfordns.com burgessns.weebly.com castlereacs.com clonbulloguens.weebly.com clonlarans.ie coolderryns.weebly.com
@@ -21,6 +21,7 @@ _NOT_PARISH_SITES = frozenset("""
     liosanhalla.scoilnet.ie milfordcommunitycouncil.wordpress.com mountshannonschool.net rathoens.wordpress.com shinronens.ie sjt.ie
     standrews.ie stciaransballygawley.org stmartinsps.co.uk suncroftns.ie templederryns.ie tinrylandns.ie
     prayerandspirituality.com pay-payzone.easypaymentsplus.com platform.payzone.ie
+    ballymascanlon.com mscmissions.ie theabbeymultyfarnham.ie
 """.split())
 # A webcam company's front page is nobody's; the page of one church on it can carry that parish's newsletter.
 _WEBCAM_COMPANIES = frozenset("ipcamlive.com twitch.tv churchmedia.tv churchservices.tv churchtv.ie mcn.live mcnmedia.tv".split())

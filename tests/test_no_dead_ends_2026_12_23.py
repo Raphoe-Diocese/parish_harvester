@@ -50,6 +50,14 @@ def test_a_parish_never_gets_the_website_of_its_namesake_in_another_diocese():
     assert pl.links("ossory", "johnstownossory") == [("diocese", "https://ossory.ie/parishes/johnstown/")]
 
 
+def test_a_hotel_a_charity_and_a_village_website_are_not_the_parish_website():
+    assert pl.place("armagh", "lordship", "https://www.ballymascanlon.com/") is None
+    assert pl.place("cork_and_ross", "sacredheart-cork", "https://www.mscmissions.ie/") is None
+    assert pl.place("ferns", "taghmon", "https://taghmon.ie/newsletter-friday-12th-december-2025/") == ("village", "https://taghmon.ie/")
+    assert pl.place("ossory", "aghaviller", "https://stoneyford.ie/category/parish-newsletter/")[0] == "newsletter"
+    assert pl.links("armagh", "lordship")[0][0] == "facebook"
+
+
 def test_a_webcam_page_only_where_the_parish_puts_its_newsletter():
     assert pl.links("kildare_and_leighlin", "portarlington")[0] == ("webcam", "https://mcn.live/Camera/st-michaels-church-portarlington")
     assert not any(kind == "webcam" for kind, _ in pl.links("achonry", "swinford"))  # its camera page has no newsletter
@@ -90,6 +98,23 @@ def test_a_pair_found_by_reading_counts_only_while_the_newsletter_names_the_pari
     assert pl.times_with("clonfert", "lusmagh", "Lusmagh", pages, root=tmp_path) == "loughrea"
     their.write_text("<p>Loughrea only</p>")
     assert ask() == ""
+
+
+def test_nobody_is_sent_to_a_neighbour_that_has_no_newsletter_either(tmp_path, monkeypatch):
+    """Sunday 27/12/2026: the neighbour's page still shows last week's, or its newsletter was taken down after the pages were made."""
+    pages = tmp_path / "parishes/clonfert"
+    pages.mkdir(parents=True)
+    monkeypatch.setattr(hp, "ROWS", {"loughrea": {"display_name": "Loughrea", "diocese": "Clonfert Diocese", "outcome": "ok"}})
+    monkeypatch.setattr(hp, "OK_KEYS", {"loughrea"})
+    ask = lambda *_: "loughrea"  # noqa: E731
+    (pages / "loughrea.html").write_text(page("Loughrea"))
+    assert hp._shared("clonfert", ["kilnadeema"], pages, ask) == ("Loughrea", "loughrea.html")
+    (pages / "kilnadeema.html").write_text(hp.holding_page("Kilnadeema", "clonfert", "", shared=("Loughrea", "loughrea.html")))
+    assert hp.lead_nowhere(pages, "loughrea") == 1
+    left = (pages / "kilnadeema.html").read_text()
+    assert "No newsletter here this week." in left and "loughrea.html" not in left
+    (pages / "loughrea.html").write_text(page("Loughrea", '<p class="stale-note">This is the newsletter from 20/12/2026</p>'))
+    assert hp._shared("clonfert", ["kilnadeema"], pages, ask) is None
 
 
 def test_every_pair_found_by_reading_is_between_parishes_of_one_diocese():
@@ -222,6 +247,11 @@ def test_every_parish_is_found_by_its_own_name(tmp_path, monkeypatch):
     assert len({row[0] for row in rows}) == len(rows) == 6
     assert ["Bohola (in the Fermoy newsletter)", "Cloyne", "/parishes/cloyne/fermoy.html"] in rows
     assert ["Mourne Abbey (in the Mallow newsletter)", "Cloyne", "/parishes/cloyne/mallow.html"] in rows
+    # the neighbour has none this week: the parish is found all the same, and no newsletter is promised
+    (site / "dioceses/cloyne/index.html").unlink()
+    again = [["Mallow", "Cloyne", "/parishes/cloyne/mallow.html"]]
+    sh.add_other_names(site, again, {"/parishes/cloyne/mallow.html": "missing"})
+    assert again[1:] == [["Mourne Abbey", "Cloyne", "/parishes/cloyne/mallow.html"]]
 
 
 # ── Christmas Masses on the parish's own page ───────────────────────────

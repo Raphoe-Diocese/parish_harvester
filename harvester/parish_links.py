@@ -10,6 +10,7 @@ Johnstown in Ossory got the newsletter of Johnstown in Meath, and the diocese's 
   webcam      its page at a webcam company, when that is where we take its newsletter from
   site        the parish's own website
   facebook    its Facebook page
+  village     the website of the place, when that is where the parish's news may be
   diocese     its page on the diocese's website
   front       the diocese's own website, only when we know of nothing else
 ``shared_newsletter`` gives the parish whose newsletter is this parish's too.
@@ -30,7 +31,7 @@ from .parish_aliases import ALIAS_TO_CANONICAL
 from .site_discovery import is_directory_url, is_social_url
 
 ROOT = Path(__file__).resolve().parent.parent
-KINDS = ("newsletter", "webcam", "site", "facebook", "diocese", "front")
+KINDS = ("newsletter", "webcam", "site", "facebook", "village", "diocese", "front")
 _FILE = re.compile(r"\.(?:pdf|docx?|jpe?g|png|webp|gif)(?:$|[?#])", re.I)
 _NEWSLETTER = re.compile(r"news-?letters?|bulletins?|nuachtlitir|parish-?notes|weekly-?notices", re.I)
 _ONE_ISSUE = re.compile(r"(?<!\d)20\d\d(?!\d)|(?<!\d)\d{1,2}(?:st|nd|rd|th)\b|\b(?:january|february|march|april|june|july|august|september|october|november|december)\b", re.I)
@@ -68,9 +69,9 @@ def _load(path: Path) -> dict:
 
 
 @lru_cache(maxsize=4)
-def _checked(root: Path) -> tuple[dict, dict, dict, dict]:
+def _checked(root: Path) -> tuple[dict, dict, dict, dict, frozenset]:
     data = _load(root / "parishes" / "parish_links.json")
-    return tuple(data.get(k) or {} for k in ("gone", "better", "dioceses", "no_parish_pages"))
+    return (*(data.get(k) or {} for k in ("gone", "better", "dioceses", "no_parish_pages")), frozenset(data.get("village") or ()))
 
 
 @lru_cache(maxsize=4)
@@ -102,7 +103,8 @@ def place(folder: str, key: str, url: object, *, root: Path = ROOT) -> tuple[str
     """(kind, address) for one address of a parish; None when a reader should not be sent there."""
     if not (url := _http(url)):
         return None
-    gone, better, _, empty = _checked(root)
+    gone, better, _, empty, villages = _checked(root)
+    site = "site"
     url = better.get(url) or re.sub(r"([?&])format=json(?=&|$)&?", r"\1", url).rstrip("?&")
     host, path = _host(url), unquote(urlparse(url).path)
     if folder == "raphoe" and _RAPHOE_OWN.search(url):
@@ -117,11 +119,13 @@ def place(folder: str, key: str, url: object, *, root: Path = ROOT) -> tuple[str
         return None
     if is_directory_url(url) or _DIOCESE_HOST.search(host):
         return None if host in empty or (_DIOCESE_FRONT.match(path) and not urlparse(url).query) else ("diocese", url)
+    if host in villages:
+        site = "village"
     if _FILE.search(url) or "/wp-json/" in path or (_ONE_ISSUE.search(path) and _NEWSLETTER.search(path)):
-        return None if host in _FOR_MANY else ("site", f"{urlparse(url).scheme}://{urlparse(url).netloc}/")  # one week's paper: the website it is on
+        return None if host in _FOR_MANY else (site, f"{urlparse(url).scheme}://{urlparse(url).netloc}/")  # one week's paper: the website it is on
     if _NEWSLETTER.search(path) or _NEWSLETTER.search(unquote(urlparse(url).query)):
         return "newsletter", url
-    return None if host in _FOR_MANY else ("site", url)
+    return None if host in _FOR_MANY else (site, url)
 
 
 def links(folder: str, key: str, row: dict | None = None, *, root: Path = ROOT) -> list[tuple[str, str]]:

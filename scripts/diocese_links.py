@@ -156,7 +156,7 @@ class Page:
 
 _GO = re.compile(r'<a class="pp-go" data-kind="(\w+)" href="([^"]+)"')
 _SHARES = re.compile(r'<a class="pp-go" data-kind="here" href="([^"/]+\.html)"[^>]*>Read this week\'s (.*?) newsletter</a>')
-_OUT = {"newsletter": "Newsletter page", "webcam": "Webcam page", "site": "Website", "facebook": "Facebook", "diocese": "Diocese page"}
+_OUT = {"newsletter": "Newsletter page", "webcam": "Webcam page", "site": "Website", "facebook": "Facebook", "village": "Local website", "diocese": "Diocese page"}
 
 
 HERE = ("week", "shared")  # this week's newsletter can be read here: its own, or the one it shares

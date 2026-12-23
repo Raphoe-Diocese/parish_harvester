@@ -13,7 +13,7 @@ from urllib.parse import unquote, urljoin, urlsplit
 from harvester.bulletin_freshness import future_sunday_heading
 from harvester.diocese_intro import public_diocese_slug
 from harvester import parish_links
-from scripts.add_holding_pages import holding_page
+from scripts.add_holding_pages import holding_page, lead_nowhere
 from scripts.enrich_site import _status_diocese_folder
 from scripts.offload_pdfs import _ATTR
 
@@ -87,6 +87,7 @@ def guard(site: Path, status: dict, rules=None):
                 pdf.unlink(missing_ok=True)
                 for page in set(pages) | {main}:
                     page.write_text(replacement, encoding="utf-8")
+                lead_nowhere(folder, key)
                 continue
             for page, text in pages.items():
                 absent = set(missing(site, page, text))
