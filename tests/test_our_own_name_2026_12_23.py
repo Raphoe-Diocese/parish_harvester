@@ -85,5 +85,5 @@ def test_nothing_in_the_harvest_dresses_up_as_another_browser():
         text = path.read_text(encoding="utf-8")
         for name in re.findall(r'"(Mozilla/5\.0[^"]*|curl/[^"]*)"', text):
             assert "ParishPress" in name, f"{path}: {name}"
-        assert "impersonate" not in text, path
+        assert "impersonate" not in text and "webdriver" not in text and "user_agent=" not in text, path
     assert "ParishPress" in OUR_NAME and "https://www.parishpress.ie/" in OUR_NAME

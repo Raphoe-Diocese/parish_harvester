@@ -187,7 +187,7 @@ jobs:
             fi
             args+=(--target-parish "$TARGET_PARISH")
           fi
-          xvfb-run -a python main.py "${args[@]}"
+          python main.py "${args[@]}"
         env:
           DIOCESE: ${{ github.event.inputs.diocese || 'all' }}
           TARGET_PARISH: ${{ github.event.inputs.target_parish || '' }}
@@ -648,7 +648,7 @@ jobs:
         id: harvest_run
         run: |
           set -euo pipefail
-          xvfb-run -a python main.py --diocese ${{ matrix.diocese }}
+          python main.py --diocese ${{ matrix.diocese }}
         env:
           HARVEST_MEGA_PDF: "1"
           HARVEST_KEEP_CURRENT_PDFS: "1"

@@ -52,9 +52,7 @@ from .config import (
     TOTAL_TIMEOUT_S,
 )
 from .browser_launch import (
-    headful_fallback_enabled,
     launch_harvester_browser,
-    looks_like_bot_block,
     new_harvester_context,
 )
 from .bulletin_freshness import (
@@ -724,7 +722,6 @@ def _get_host_profile(start_url: str) -> dict:
         "wait_after_load_ms": int(merged.get("wait_after_load_ms", 1500)),
         "max_retries": int(merged.get("max_retries", _MAX_ATTEMPTS - 1)),
         "retry_backoff_ms": int(merged.get("retry_backoff_ms", int(_RETRY_DELAY_S * 1000))),
-        "prefer_headful": bool(merged.get("prefer_headful", False)),
         "total_timeout_s": int(merged.get("total_timeout_s", TOTAL_TIMEOUT_S)),
         "navigation_wait_until": str(merged.get("navigation_wait_until") or "").strip().lower() or None,
         "ignore_https_errors": bool(merged.get("ignore_https_errors", False)),
@@ -785,9 +782,6 @@ def _apply_recipe_timeouts(host_profile: dict, recipe_meta: dict | None) -> dict
 
     merged["navigation_timeout_ms"] = _apply_timeout_buffer_ms(nav_ms)
     merged["total_timeout_s"] = _apply_timeout_buffer_s(total_s)
-    site = str(recipe_meta.get("site_type") or recipe_meta.get("playbook_type") or "").lower()
-    if "parish_messenger" in site:
-        merged["prefer_headful"] = True
     # Recipe-level TLS bypass (expired / wrong-host certs). host_profiles.json
     # is sparse; Newry and Clonmany set ignore_https_errors on the recipe.
     if "ignore_https_errors" in recipe_meta:
@@ -3055,62 +3049,6 @@ async def _guard_and_recover_ok_result(
     return got
 
 
-async def _retry_entry_headful(
-    entry: ParishEntry,
-    output_dir: Path,
-    target: date,
-    manual_overrides: dict[str, dict[str, str]] | None,
-) -> FetchResult:
-    """One headful-browser attempt for hosts that block headless CI."""
-    recipe_meta = _load_recipe_metadata(recipe_path_for(entry.key, PARISHES_DIR))
-    host_profile = _apply_recipe_timeouts(
-        _get_host_profile(
-            _recipe_start_url(entry, recipe_meta, entry.bulletin_page or entry.example_url)
-        ),
-        recipe_meta,
-    )
-    parish_timeout_s = max(
-        MIN_PARISH_TIMEOUT_S,
-        int(host_profile.get("total_timeout_s", TOTAL_TIMEOUT_S)),
-    )
-    async with async_playwright() as pw:
-        browser = await launch_harvester_browser(pw, headless=False)
-        try:
-            async with asyncio.timeout(parish_timeout_s):
-                result = await _fetch_entry(
-                    entry,
-                    output_dir,
-                    target,
-                    browser,
-                    manual_overrides=manual_overrides,
-                )
-            if result.status == "ok":
-                dest = output_dir / safe_filename(entry.key, ".pdf")
-                result = await _guard_and_recover_ok_result(
-                    result,
-                    entry,
-                    target,
-                    dest,
-                    browser,
-                    recipe_meta,
-                    host_profile,
-                )
-            return result
-        except TimeoutError:
-            return FetchResult(
-                key=entry.key,
-                display_name=entry.display_name,
-                status="error",
-                url=_failure_report_url(entry, recipe_meta, target),
-                error="Headful fallback timed out",
-            )
-        finally:
-            try:
-                await browser.close()
-            except Exception:
-                pass
-
-
 async def fetch_parish(
     entry: ParishEntry,
     output_dir: Path,
@@ -3202,18 +3140,6 @@ async def fetch_parish(
             )
             await asyncio.to_thread(time.sleep, retry_backoff_ms / 1000)
 
-    if headful_fallback_enabled() and (
-        host_profile.get("prefer_headful") or looks_like_bot_block(last_error)
-    ):
-        print(f"  🖥️  {entry.key}: trying headful browser fallback")
-        headful_result = await _retry_entry_headful(
-            entry, output_dir, target, manual_overrides
-        )
-        if headful_result.status == "ok":
-            return headful_result
-        if headful_result.error:
-            last_error = f"{last_error}; headful fallback: {headful_result.error}"
-
     return FetchResult(
         key=entry.key, display_name=entry.display_name,
         status="error",
@@ -3248,7 +3174,7 @@ async def fetch_all(
             )
 
     async with async_playwright() as pw:
-        browser = await launch_harvester_browser(pw, headless=True)
+        browser = await launch_harvester_browser(pw)
         tasks = [_bounded(e, browser) for e in entries]
         results = list(await asyncio.gather(*tasks, return_exceptions=True))
 
@@ -3283,7 +3209,7 @@ async def print_newsletter_pages(jobs: list[tuple[ParishEntry, str, Path]], targ
     good: set[str] = set()
     one_by_one = asyncio.Semaphore(CONCURRENCY)
     async with async_playwright() as pw:
-        browser = await launch_harvester_browser(pw, headless=True)
+        browser = await launch_harvester_browser(pw)
 
         async def one(entry: ParishEntry, url: str, dest: Path) -> None:
             async with one_by_one:

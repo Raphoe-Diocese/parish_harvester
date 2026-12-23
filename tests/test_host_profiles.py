@@ -30,7 +30,6 @@ class HostProfilesTests(unittest.TestCase):
 
         self.assertEqual(profile["navigation_timeout_ms"], 60000)
         self.assertEqual(profile["total_timeout_s"], 120)
-        self.assertTrue(profile["prefer_headful"])
 
     def test_recipe_uses_trained_click_download(self) -> None:
         recipe = {

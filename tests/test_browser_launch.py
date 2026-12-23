@@ -1,16 +1,26 @@
-from __future__ import annotations
+"""The browser says who it is, in every window that it opens (harvester/browser_launch.py has the figures)."""
+import asyncio
 
-import unittest
-
-from harvester.browser_launch import looks_like_bot_block
-
-
-class BrowserLaunchTests(unittest.TestCase):
-    def test_looks_like_bot_block_detects_aborted_and_403(self) -> None:
-        self.assertTrue(looks_like_bot_block("Page.goto: net::ERR_ABORTED"))
-        self.assertTrue(looks_like_bot_block("HTTP 403 Forbidden"))
-        self.assertFalse(looks_like_bot_block("HTTP 404 Not Found"))
+from harvester import browser_launch
+from harvester.config import OUR_NAME
 
 
-if __name__ == "__main__":
-    unittest.main()
+class _Chromium:
+    async def launch(self, **options):
+        self.options = options
+        return self
+
+    async def new_context(self, **options):
+        self.window = options
+        return self
+
+
+def test_every_window_carries_our_own_name_and_hides_nothing():
+    chromium = _Chromium()
+
+    async def go():
+        browser = await browser_launch.launch_harvester_browser(type("Playwright", (), {"chromium": chromium}))
+        await browser_launch.new_harvester_context(browser)
+    asyncio.run(go())
+    assert f"--user-agent={OUR_NAME}" in chromium.options["args"] and not any("AutomationControlled" in arg for arg in chromium.options["args"])
+    assert "user_agent" not in chromium.window
