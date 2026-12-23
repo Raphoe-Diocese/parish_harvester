@@ -14,7 +14,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: [1]
+        part: [1, 2, 3, 4, 5, 6]
     steps:
       - uses: actions/checkout@v5
         with:
@@ -27,7 +27,7 @@ jobs:
       - run: |
           pip install -q playwright pillow
           for a in 1 2 3; do python -m playwright install --with-deps chromium && break; sleep 20; done
-      - run: timeout 2100 python trial/deep.py
+      - run: timeout 2100 python trial/dio_look.py ${{ matrix.part }} 6
       - uses: actions/upload-artifact@v4
         if: always()
         with:
