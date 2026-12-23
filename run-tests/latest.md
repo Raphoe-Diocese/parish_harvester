@@ -1,10 +1,10 @@
-# Run tests — run 51242472077
+# Run tests — run 51265709726
 
-- Title: Merge pull request #852 from Raphoe-Diocese/claude/diocese-lists
-- Event: push · branch main · commit 64267b0d
-- Started: 2026-12-23T03:58:01Z · updated: 2026-12-23T04:04:17Z
+- Title: Real newsletters for 48 parishes, five wrong papers down, Christmas times for 855 parishes
+- Event: pull_request · branch claude/wrong-papers · commit f25798ce
+- Started: 2026-12-23T06:26:01Z · updated: 2026-12-23T06:32:07Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/51242472077
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/51265709726
 
 ## Jobs
 
@@ -13,4 +13,4 @@
 ## Warnings and errors (0)
 
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/51242472077) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/51265709726) for details.
