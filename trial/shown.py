@@ -3,8 +3,11 @@ import asyncio, json, re, sys
 from pathlib import Path
 from playwright.async_api import async_playwright
 OUT = Path("trial-out"); OUT.mkdir(exist_ok=True)
-URLS = ["https://ardaghdiocese.org/parishes/", "https://ardaghdiocese.org/parish-details/?parishID=4", "https://www.downandconnor.org/", "https://www.downandconnor.org/parishes-ministries/",
-        "https://www.downandconnor.org/parishes-ministries/parish-details/?parishID=22", "https://www.kilmorediocese.ie/the-parishes/", "https://www.kilmorediocese.ie/kilmore-parish-websites/"]
+URLS = ["https://www.nativityparish.com/", "https://www.nativityparish.com/news", "http://www.glanmireparish.ie/", "https://camusparish.com", "https://www.desertmartinparish.com",
+        "http://www.parishofsionmills.com", "http://www.strabaneparish.com/", "https://corkandross.org/parishes/", "https://www.mscmissions.ie/contact-us/",
+        "https://www.kandle.ie/parish/naas/", "https://www.kandle.ie/parish/sallins/", "https://www.kandle.ie/parish/kill/", "https://www.killaloediocese.ie/parish/carrigaholt/",
+        "https://www.killaloediocese.ie/parish/silvermines/", "https://www.killaloediocese.ie/parish/toomevara/", "https://www.killaloediocese.ie/parish/broadford/",
+        "https://www.killaloediocese.ie/parish/cloughjordan/", "https://www.killaloediocese.ie/parish/tulla/", "https://www.killaloediocese.ie/parish/kinnitty/"]
 JS = """() => ({text: document.body.innerText, a: [...document.querySelectorAll('a[href]')].map(a => [a.href, (a.innerText || a.title || '').trim().slice(0, 80)]),
  f: [...document.querySelectorAll('iframe')].map(i => [i.src, i.offsetWidth, i.offsetHeight]), h: document.body.scrollHeight})"""
 
@@ -17,7 +20,7 @@ async def main():
             g = await b.new_page()
             try:
                 await g.goto(u, wait_until="domcontentloaded", timeout=40000); await g.wait_for_timeout(9000)
-                d = await g.evaluate(JS); d["url"] = g.url; d["text"] = re.sub(r"\s+", " ", d["text"])[:4000]; res[u] = d
+                d = await g.evaluate(JS); d["url"] = g.url; d["text"] = re.sub(r"\s+", " ", d["text"])[:9000]; res[u] = d
             except Exception as e: res[u] = {"error": str(e)[:200]}
             await g.close()
         await b.close()
