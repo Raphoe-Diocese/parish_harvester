@@ -13,16 +13,29 @@ from harvester import keep_this_week as kw
 
 diocese, target, before = sys.argv[1], sys.argv[2], Path(sys.argv[3])
 status = Path("parishes/parish_status.json")
+from harvester import last_look as ll
+found_by_look, clock = {}, {}
+real_look = ll.last_look
+
+
+def looked(results, *a, **k):
+    t = time.time(); got = real_look(results, *a, **k); found_by_look.update(got); clock["last look"] = round(time.time() - t)
+    return got
+
+
+ll.last_look = looked
 now = json.loads(status.read_text())["parishes"]
 then = json.loads(before.read_text())["parishes"]
 shutil.copy(before, status)  # what the harvest remembered on that Sunday morning
-ours = {k: p for k, row in now.items() if row.get("outcome") == "ok" and row.get("last_pdf_week") == target and (p := kw._published_pdf(k, kw.PUBLISHED_PARISH_PDFS))}
+now_root, old_root = Path("docs/parishes").resolve(), Path("/tmp/old/docs/parishes")
+ours = {k: p for k, row in now.items() if row.get("outcome") == "ok" and row.get("last_pdf_week") == target and (p := kw._published_pdf(k, now_root))}
+kw.PUBLISHED_PARISH_PDFS = old_root  # and the papers that were up then
 want = set(ours) | {k for k, row in then.items() if row.get("outcome") == "ok"}
 out = Path("trial-out"); (out / "files").mkdir(parents=True, exist_ok=True)
 real_parse, real_fetch, real_report = harvest.parse_evidence_file, harvest.fetch_all, harvest.generate_report
 harvest.parse_evidence_file = lambda name, folder: [e for e in real_parse(name, folder) if e.key in want]
 kw.keep_this_weeks_good = lambda *a, **k: {}
-rows, clock = {}, {}
+rows = {}
 
 
 def told(r):
@@ -48,6 +61,8 @@ async def fetch(entries, folder, sunday):
 def report(results, *a, **k):
     for r in results:
         rows.setdefault(r.key, {})["last"] = told(r)
+        if r.status == "ok" and not r.is_stale and r.file_path and not rows[r.key]["last"]["same"] and Path(r.file_path).stat().st_size < 6_000_000:
+            shutil.copy(r.file_path, out / "files" / f"{r.key}.pdf")
     return real_report(results, *a, **k)
 
 
@@ -60,7 +75,7 @@ except SystemExit as exc:
     code = exc.code
 finally:
     for k in want & set(rows):
-        rows[k].update(known=k in ours, known_url=(now.get(k) or {}).get("url") or "", display=(now.get(k) or {}).get("display_name") or k)
+        rows[k].update(look=found_by_look.get(k, ""), known=k in ours, known_url=(now.get(k) or {}).get("url") or "", display=(now.get(k) or {}).get("display_name") or k)
     (out / f"{diocese}.json").write_text(json.dumps({"exit": code, **clock, "rows": rows}, indent=1, ensure_ascii=False))
 good = sum(bool(r.get("last", {}).get("same")) and r["last"]["status"] == "ok" and not r["last"]["stale"] for r in rows.values())
-print(diocese, len(rows), "asked;", sum(k in ours for k in rows), "known;", good, "found again;", clock)
+print(diocese, len(rows), "asked;", len(found_by_look), "by the last look;", sum(k in ours for k in rows), "known;", good, "found again;", clock)

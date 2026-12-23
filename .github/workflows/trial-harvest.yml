@@ -14,11 +14,11 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        diocese: [why]
+        diocese: [raphoe_diocese, achonry_diocese, ardagh_diocese, armagh_diocese, cashel_and_emly_diocese, clogher_diocese, cloyne_diocese, cork_and_ross, derry_diocese, down_and_connor, dromore_diocese, dublin_diocese, elphin_diocese, ferns_diocese, galway_diocese, kerry_diocese, kildare_and_leighlin_diocese, killala_diocese, killaloe_diocese, kilmore_diocese, limerick_diocese, clonfert_diocese, meath_diocese, ossory_diocese, tuam_diocese, waterford_and_lismore_diocese]
     steps:
       - uses: actions/checkout@v5
         with:
-          ref: claude/christmas-break
+          ref: claude/last-look
           persist-credentials: false
       - uses: actions/checkout@v5
         with:
@@ -29,7 +29,20 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
-      - run: timeout 1500 python _trial/trial/why.py
+          cache: 'pip'
+          cache-dependency-path: requirements.txt
+      - run: |
+          pip install -q -r requirements.txt
+          bash scripts/set_up_runner.sh 2>&1 | tail -4
+      - name: What the harvest remembered before last Sunday
+        run: |
+          git fetch -q --depth=1 --filter=blob:none origin 599095e5c01d1918c2ca72f3a747ba2ab1a22501
+          git show FETCH_HEAD:parishes/parish_status.json > /tmp/before.json
+          mkdir -p /tmp/old
+          d=${{ matrix.diocese }}
+          git --work-tree=/tmp/old checkout FETCH_HEAD -- "docs/parishes/${d%_diocese}" || true
+          git reset -q
+      - run: timeout 6600 python _trial/trial/practice.py ${{ matrix.diocese }} 2026-12-20 /tmp/before.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
