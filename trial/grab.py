@@ -29,6 +29,8 @@ async def main():
                     await page.mouse.wheel(0, 3000); await page.wait_for_timeout(250)
                 d = await page.evaluate("""() => ({t: document.title, x: document.body ? document.body.innerText : '', a: [...document.querySelectorAll('a[href]')].map(a => [a.href, (a.innerText||'').trim().slice(0,90)]), i: [...document.querySelectorAll('img')].map(i => [i.currentSrc||i.src, i.naturalWidth, i.naturalHeight])})""")
                 (OUT / f"{name}.json").write_text(json.dumps({"url": page.url, **d})); log[name].append(["page", page.url, len(d["x"])])
+                if name.endswith("@pdf"):
+                    await page.pdf(path=str(OUT / f"{name[:-4]}-page.pdf"), format="A4", print_background=True, margin={"top": "12mm", "bottom": "12mm", "left": "10mm", "right": "10mm"})
                 await page.screenshot(path=str(OUT / f"{name}.jpg"), full_page=False, type="jpeg", quality=60); await page.close()
             except Exception as exc:
                 log.setdefault(name, [url]).append(["page error", str(exc)[:200]])
