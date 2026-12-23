@@ -540,3 +540,25 @@ def test_where_the_parishs_page_at_the_diocese_leads_to(tmp_path, web):
     assert last_look.find(T, {}, [there], tmp_path / "a.pdf", own=False, parish="Sacred Heart", get=get).file is None      # the diocese's own paper
     site[blog] = this(tmp_path)
     assert last_look.find(T, {}, [there], tmp_path / "b.pdf", own=False, parish="Sacred Heart", get=get).url == blog
+
+
+def test_a_parish_with_a_page_at_the_diocese_and_a_blog_of_its_own(tmp_path, web, monkeypatch):
+    """Sacred Heart, Galway: the diocese's website has the papers of seventeen other parishes, its own blog has not."""
+    site, asked, get = web
+    others = {"clonfertgalway.ie": {"ballinasloe#", "eyrecourt#"}}
+    site.update({"https://sacredheart.blogspot.com/": '<a href="/27-december.pdf">Mass intentions Sunday 27th December</a>', "https://sacredheart.blogspot.com/27-december.pdf": this(tmp_path)})
+    look = last_look.find(T, {}, ["https://sacredheart.blogspot.com/", "https://clonfertgalway.ie/parish/sacred-heart/"], tmp_path / "a.pdf", others=others, parish="Sacred Heart", get=get)
+    assert look.file and look.url.endswith("27-december.pdf")
+
+
+def test_an_older_post_at_the_foot_of_the_page(tmp_path):
+    """Stamullen's page ends in "Older: Third Sunday of Advent"."""
+    paper = tmp_path / "p.pdf"
+    c = canvas.Canvas(str(paper))
+    lines = ["Christmas Liturgies", "Sunday 27th 11am", "Monday 28th 10am", *NEWS, *NEWS, "Older: Fourth Sunday of Advent"]
+    for n, line in enumerate(lines):
+        c.drawString(50, 800 - 18 * n, line)
+    c.save()
+    words = "Holy Family - 27th December 2026 newsletter"
+    assert last_look.proof(paper, "https://sjparish.ie/newsletter/holy-family/", T, None, "", True, words, named=False)
+    assert not last_look.proof(_pdf(tmp_path / "q.pdf", "Fourth Sunday of Advent", *lines[:-1]), "https://sjparish.ie/newsletter/holy-family/", T, None, "", True, words, named=False)

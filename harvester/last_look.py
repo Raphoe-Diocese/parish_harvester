@@ -474,7 +474,8 @@ def proof(pdf: Path, url: str, target: date, last: Path | None, last_url: str, o
     if front and (max(front) < start or min(front) > target):  # an old one, or next Sunday's that is up already
         return ""
     sundays, this = church_sundays_named(without_names(text, parish)), lambda named: is_church_sunday(named, target)
-    if sundays and any(is_church_sunday(sundays[0], target - timedelta(days=7 * n)) for n in range(1, 9)):
+    first = church_sundays_named(without_names(text[:max(400, len(text) * 17 // 20)], parish))[:1]  # not "Older: Third Sunday of Advent" at the foot of a web page
+    if first and any(is_church_sunday(first[0], target - timedelta(days=7 * n)) for n in range(1, 9)):
         return ""  # it opens with an earlier Sunday: "Third Sunday of Advent"
     if (head := church_sundays_named(without_names(text[:400], parish))) and not any(map(this, head)):
         return ""
@@ -510,15 +511,15 @@ def _reads_like_one(body: str, target: date) -> bool:
     return _is_a_newsletter(text, True, True) and (len(days) >= 2 or len(text) > 2500)
 
 
-def find(target: date, trail: dict[str, str], starts: list[str], dest: Path, *, own: bool = True, last: Path | None = None, parish: str = "", others=frozenset(), elsewhere=frozenset(),
+def find(target: date, trail: dict[str, str], starts: list[str], dest: Path, *, own: bool = True, last: Path | None = None, parish: str = "", others=None, elsewhere=frozenset(),
          is_ours=lambda file: False, get=plain_get, seconds: float = 100, pause: float | None = None, look: Look | None = None) -> Look:
     """This Sunday's newsletter of one parish. *trail*: {Sunday: address} of earlier ones; *starts*: pages of its website.
 
     *own*: the website is not a diocese's or a webcam company's; there only the parish's own page and its next address count.
-    *others*: the names of other parishes' papers on the same website (Clonfert's twelve, West Cork's five).
+    *others*: {website: the names of other parishes' papers on it} (Clonfert's twelve, West Cork's five).
     *elsewhere*: the websites of other parishes. A file kept anywhere else (Google Drive, Squarespace) is this parish's when its own page links to it.
     """
-    look = look or Look()
+    look, others = look or Look(), others or {}
     end = time.monotonic() + seconds
     pause = (1.0 if get is plain_get else 0.0) if pause is None else pause
     shut: set[str] = set()
@@ -566,7 +567,7 @@ def find(target: date, trail: dict[str, str], starts: list[str], dest: Path, *, 
                 look.met_ours = dest.rename(dest.with_suffix(".ours.pdf"))
             return False
         name = shape(url)
-        its_own = trusted(final, ours) or name in shapes and name not in others and says_whose(name)
+        its_own = trusted(final, ours) or name in shapes and name not in others.get(_host(final), ()) and says_whose(name)
         look.why = proof(dest, url, target, last, last_url, its_own, said, named, parish)
         if look.why:
             look.url, look.file = url, dest
@@ -576,7 +577,7 @@ def find(target: date, trail: dict[str, str], starts: list[str], dest: Path, *, 
         return False
 
     def mine(address: str) -> bool:
-        return own and not others and _host(address) in homes
+        return own and _host(address) in homes and not others.get(_host(address))
 
     def trusted(address: str, ours: bool) -> bool:
         """On its own website, or in a file store or a blog that its own page leads to. "Our neighbours: Bunbeg Parish Newsletter" leads elsewhere."""
@@ -769,9 +770,9 @@ def last_look(results: list, entries: list, target: date, raw_dir: Path, *, prin
         own = [u for u in here if not of_many(u)]
         starts = own + [u for u in here if of_many(u) and _PARISH_PAGE.search(u)]
         root = next((f"{urlparse(u).scheme}://{urlparse(u).netloc}/" for u in own), "")
-        others = {name for u in starts for key, name in shared.get(_host(u), {}).items() if key != result.key}
+        others = {_host(u): {name for key, name in shared.get(_host(u), {}).items() if key != result.key} for u in [*starts, *trail.values()]}
         if recipe.get("parish_scoped_only") is True and any(_starts_at(path, {_host(u) for u in own}) for path in Path(PARISHES_DIR).glob("recipes/*/*.json") if path.stem != result.key):
-            others |= {"?"}  # its publisher has other parishes too
+            others |= {_host(u): {"?"} for u in own}  # its publisher has other parishes too
         elsewhere = {host for host, key in everywhere if key != result.key} - _MANY - {_host(u) for u in own}
         jobs.append((place, entry, row, trail, list(dict.fromkeys([*starts, *([root] if root else [])])), bool(own), others, elsewhere))
     jobs.sort(key=lambda job: not job[3])  # time can run out: first those that had newsletters before
