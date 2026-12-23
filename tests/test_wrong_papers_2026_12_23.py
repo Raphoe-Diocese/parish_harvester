@@ -116,9 +116,33 @@ def test_last_weeks_fairview_is_not_this_weeks(tmp_path):
     assert freshness.issue_date_from_pages([words], T) == (None, "front_outside") and freshness.front_page_issue_date(words, T) is None
     assert keep_this_week._first_heading_dates([words], T) == [date(2026, 12, 13)]
     assert freshness.pdf_body_heading_verdict(paper, T).extracted_date == date(2026, 12, 13)
+    # It also lists this Sunday's Masses, as many papers do: that does not make it this week's.
+    both = _pdf(tmp_path / "both.pdf", words.replace("Mass times", "Sunday 20th December\nMass 9.30am and 11.30am"))
+    for name in ("Sunday-13th-December-2026-Parish-Newsletter", "newsletter"):
+        result = FetchResult(key="fairviewtest", display_name="F", status="ok", url=f"https://f.ie/{name}.pdf", file_path=both)
+        assert freshness.freshness_verdict_for_ok_result(result, T).status != "fresh"
     assert proven_current(paper, "https://fairviewparish.ie/Sunday-13th-December-2026-Parish-Newsletter.pdf", T)[0] is False
     assert proven_current(paper, "https://fairviewparish.ie/newsletter.pdf", T)[0] is False
     assert proven_current(_pdf(tmp_path / "t.pdf", "Trim\nParish Newsletter 20th - 26th December 2026\nMass times"), "https://t.ie/n.pdf", T)[0]
+
+
+def test_a_new_name_does_not_make_an_old_file_new(tmp_path, monkeypatch):
+    """Moville put its paper of 13/12/2026 online again as 201226.pdf."""
+    words = "Parish of Moville\nCalendar for the week ahead\nSunday 13th Today is Gaudete Sunday\nSunday 20th 11.30am Mass"
+    old = _pdf(tmp_path / "old.pdf", words)
+    row = {"last_pdf_week": SUNDAY, "last_pdf_sha256": hashlib.sha256(old.read_bytes()).hexdigest(), "last_pdf_first_seen": "2026-12-13"}
+    monkeypatch.setattr(freshness, "_parish_status_row", lambda key, **_: row)
+    verdict = lambda file, name="201226": freshness.freshness_verdict_for_ok_result(
+        FetchResult(key="movilleparish", display_name="M", status="ok", url=f"https://movilleparish.com/pdf/{name}.pdf", file_path=file), T)
+    assert (verdict(old).status, verdict(old).reason) == ("stale", "same_file_as_an_earlier_week")
+    assert verdict(_pdf(tmp_path / "new.pdf", "Parish of Moville\nSunday 20th December 2026\nMass 10am")).status == "fresh"
+    assert verdict(old, "13-20-december-2026").status == "fresh"  # a paper for two weeks says so itself
+    both = _pdf(tmp_path / "both.pdf", "Parish Newsletter\n13th & 20th December 2026\nMass 10am")
+    row["last_pdf_sha256"] = hashlib.sha256(both.read_bytes()).hexdigest()
+    assert verdict(both).status == "fresh"
+    row["last_pdf_sha256"] = hashlib.sha256(old.read_bytes()).hexdigest()
+    row["last_pdf_first_seen"] = "2026-12-18"  # put up on the Friday, for this Sunday
+    assert verdict(old).status == "fresh"
 
 
 def test_scanner_rubbish_is_no_words_but_spaced_letters_are():
@@ -218,6 +242,17 @@ def test_one_diocese_run_again_does_not_bring_it_back_either(tmp_path, monkeypat
     digest = hashlib.sha256(published.read_bytes()).hexdigest()
     monkeypatch.setattr(down, "REVIEWED", (down.Incident("dublin", {"greenhills": "Greenhills"}, digest, lambda _: False, {}, kind="reviewed"),))
     assert keep_this_weeks_downloads(failed(), report, T, current) == []
+
+
+def test_a_paper_that_is_up_can_be_noted_as_read(tmp_path):
+    """Nine papers of 20/12/2026 that a second harvest would have lost: their first dated line is a collection or a notice."""
+    status = tmp_path / "parish_status.json"
+    row = {"outcome": "ok", "last_pdf_week": SUNDAY, "last_pdf_sha256": "a" * 64}
+    status.write_text(json.dumps({"target_date": SUNDAY, "parishes": {"e": row, "old": {**row, "last_pdf_week": "2026-12-13"}}}))
+    tool.seen("e", "headed 20th December 2026", status)
+    assert read_papers(SUNDAY, status) == {"e": "headed 20th December 2026"}
+    with pytest.raises(ValueError):
+        tool.seen("old", "last week's", status)
 
 
 def test_the_note_is_for_one_paper_and_one_week(tmp_path):
@@ -326,6 +361,59 @@ def test_a_lighter_copy_must_look_the_same(tmp_path):
 
 
 # --- wrong papers
+
+CANDLE = "Tomorrow is the 4th Sunday of Advent where we light the Candle of Love"
+SHEET = "Parish Newsletter Sunday 20th December. Masses Saturday vigil 7pm, Monday 10am. Anniversaries, collection, confessions. "
+
+
+def _picture(path: Path) -> Path:
+    import io
+
+    import pymupdf
+    from PIL import Image
+
+    stream = io.BytesIO()
+    Image.new("RGB", (400, 500), (40, 40, 180)).save(stream, "PNG")
+    with pymupdf.open() as doc:
+        doc.new_page().insert_image(pymupdf.Rect(60, 60, 460, 560), stream=stream.getvalue())
+        doc.save(path)
+    return path
+
+
+def _reader(monkeypatch, *answers):
+    from ocr import sparse_page_ocr
+
+    seen = []
+    monkeypatch.setattr(keep_this_week.shutil, "which", lambda name: "/usr/bin/tesseract")
+    monkeypatch.setattr(sparse_page_ocr, "_tesseract_image", lambda image, psm=3: seen.append(image.size) or answers[min(len(seen), len(answers)) - 1])
+    return seen
+
+
+@pytest.mark.parametrize("answers, looks, is_picture", [
+    ((CANDLE,), 4, True), (("",), 4, True), ((SHEET,), 1, False), (("word " * 61,), 1, False),
+    (("| i ~ l", SHEET), 2, False),  # a newsletter scanned lying on its side
+])
+def test_a_picture_with_hardly_a_word_is_no_newsletter(tmp_path, monkeypatch, answers, looks, is_picture):
+    """Killina's Advent candle, Dromore's jubilee poster, Greystones' blurred thumbnail (December 2026)."""
+    seen = _reader(monkeypatch, *answers)
+    assert keep_this_week.picture_without_a_newsletter(_picture(tmp_path / "p.pdf")) is is_picture and len(seen) == looks
+
+
+def test_only_a_picture_is_looked_at_and_only_with_the_reader_there(tmp_path, monkeypatch):
+    seen = _reader(monkeypatch, "")
+    typed = _pdf(tmp_path / "t.pdf", "\n".join(["Mass times this week in the parish church"] * 9))
+    assert not keep_this_week.picture_without_a_newsletter(typed) and not seen
+    monkeypatch.setattr(keep_this_week.shutil, "which", lambda name: None)
+    assert not keep_this_week.picture_without_a_newsletter(_picture(tmp_path / "p.pdf"))
+
+
+def test_a_picture_is_turned_away_by_every_check(tmp_path, monkeypatch):
+    _reader(monkeypatch, CANDLE)
+    paper, url = _picture(tmp_path / "p.pdf"), "https://rahanparish.ie/20-december-2026.jpeg"
+    assert proven_current(paper, url, T) == (False, "a picture, not a newsletter")
+    result = FetchResult(key="killinatest", display_name="K", status="ok", url=url, file_path=paper)
+    payload = freshness.apply_freshness_safety_net([result], T, retry_queue_path=tmp_path / "q.json")
+    assert result.is_stale and [r["reason"] for r in payload["rejected_from_mega"]] == ["a_picture_not_a_newsletter"]
 
 @pytest.mark.parametrize("url", [
     "https://stcronanscluster.ie/wp-content/uploads/2026/12/Missalette-20-December.pdf",

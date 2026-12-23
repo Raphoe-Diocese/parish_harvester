@@ -11,6 +11,9 @@ run report. Refuses a paper that does not prove it is this week's.
 
 python -m scripts.put_in_parish_paper words raphoe drive-1jmslbrliw words.txt
                 only the words of a paper that is already up (its own were missing or rubbish)
+
+python -m scripts.put_in_parish_paper seen enniskillen "headed 20th December 2026"
+                a paper that is already up, read by a person: a later harvest in the same week keeps it
 No paid reading. First used for Raphoe, 22/12/2026 (Frank yes).
 """
 from __future__ import annotations
@@ -153,13 +156,23 @@ def write_report_row(report_path: Path, key: str, row: dict) -> None:
                            encoding="utf-8")
 
 
-def note_read(target: date, key: str, paper: Path, why: str, path: Path) -> None:
-    """Write down which paper a person read, and what they saw. Only the week in hand is kept."""
+def note_read(target: date, key: str, paper: Path | str, why: str, path: Path) -> None:
+    """Write down which paper a person read (the file, or its fingerprint), and what they saw. Only the week in hand is kept."""
     held = json.loads(path.read_text(encoding="utf-8")) if path.is_file() else {}
     week = held.get(target.isoformat(), {})
-    week[key] = {"sha256": pdf_sha256(paper), "why": why}
+    week[key] = {"sha256": paper if isinstance(paper, str) else pdf_sha256(paper), "why": why}
     path.write_text(json.dumps({"about": READ_ABOUT, target.isoformat(): dict(sorted(week.items()))},
                                ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+
+
+def seen(key: str, why: str, status_path: Path = PARISH_STATUS_PATH) -> None:
+    """A paper that is already up and that a person read: a later harvest in the same week keeps it, whatever its lines look like."""
+    status = json.loads(status_path.read_text(encoding="utf-8"))
+    row, week = status["parishes"][key], status["target_date"]
+    if row.get("outcome") != "ok" or row.get("last_pdf_week") != week or not row.get("last_pdf_sha256"):
+        raise ValueError(f"{key}: no paper of {week} is up")
+    note_read(date.fromisoformat(week), key, row["last_pdf_sha256"], why, person_read_json(status_path))
+    print(f"{key}: read by a person")
 
 
 def put_words(diocese: str, key: str, words: Path, docs: Path = Path("docs"), status_path: Path = PARISH_STATUS_PATH) -> None:
@@ -309,6 +322,9 @@ if __name__ == "__main__":
 
     if sys.argv[1:2] == ["words"]:
         put_words(sys.argv[2], sys.argv[3], Path(sys.argv[4]))
+        raise SystemExit
+    if sys.argv[1:2] == ["seen"]:
+        seen(sys.argv[2], sys.argv[3])
         raise SystemExit
     ask = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     for name in ("diocese", "key", "paper", "url", "website"):

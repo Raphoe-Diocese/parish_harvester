@@ -143,6 +143,43 @@ def is_archive_landing_page(pdf: Path) -> bool:
     return len(set(m.group(0).lower() for m in _DATE_TITLE_RE.finditer(text))) >= 3
 
 
+_PAPER_WORDS_RE = re.compile(
+    r"\b(?:mass(?:es)?|aifreann|aifrinn|newsletter|bulletin|nuachtlitir|anniversar\w*|intentions?|collections?|offertory|"
+    r"lotto|confessions?|sunday|domhnach|vigil|deceased|baptism|rosary|adoration|christmas|nollaig|easter|envelopes?|"
+    r"monday|tuesday|wednesday|thursday|friday|saturday)\b", re.I
+)
+
+
+def picture_without_a_newsletter(pdf: Path) -> bool:
+    """True for a paper that is only a picture with hardly a word on it: a prayer, a poster, a blurred thumbnail.
+
+    In December 2026 Killina (three weeks running), Dromore, Greystones and Kilquade stood as newsletters. The free local
+    reader finds at most 40 words on each of those, and two of a newsletter's own words; the poorest of the 50 real
+    pictures of 20/12/2026 has 85 and four. A page lying on its side is turned before it is judged.
+    """
+    if shutil.which("tesseract") is None:
+        return False
+    try:
+        import pymupdf
+
+        from ocr import sparse_page_ocr as reader
+
+        with pymupdf.open(pdf) as paper:
+            if sum(len(page.get_text().split()) for page in paper) >= 60 or not any(page.get_images() for page in paper):
+                return False
+            count = min(paper.page_count, 2)
+        images = [image for i in range(count) if (image := reader.render_pdf_page_image(pdf, i, dpi=150)) is not None]
+        if not images:
+            return False
+        for turn in (0, 90, 270, 180):
+            text = " ".join(reader._tesseract_image(image.rotate(turn, expand=True) if turn else image, psm=3) for image in images)
+            if len(re.findall(r"[^\W\d_]{3,}", text)) >= 60 or len({m.lower() for m in _PAPER_WORDS_RE.findall(text)}) >= 4:
+                return False
+    except Exception:  # noqa: BLE001 - a paper that cannot be looked at is not judged here
+        return False
+    return True
+
+
 NO_PROOF_ERROR = "second look: no proof this is this week's newsletter"
 _SAFEGUARDING_TITLE_RE = re.compile(r"safeguarding\s+(?:children\s+)?(?:newsletter|news\b)", re.I)
 
@@ -272,6 +309,8 @@ def proven_current(pdf: Path | None, url: str, target: date) -> tuple[bool, str]
         return False, "safeguarding paper"
     if is_archive_landing_page(pdf):
         return False, "printed web page listing many issues"
+    if picture_without_a_newsletter(pdf):
+        return False, "a picture, not a newsletter"
     refusal = church_calendar_refusal(pdf, target)
     if refusal:
         return False, f"printed date: {refusal}"
@@ -308,7 +347,7 @@ def proven_current(pdf: Path | None, url: str, target: date) -> tuple[bool, str]
 
 # Reasons from proven_current that show a file is some other paper.
 _OTHER_PAPER = (
-    "printed date", "heading date", "front page", "web error", "safeguarding", "printed web page",
+    "printed date", "heading date", "front page", "web error", "safeguarding", "printed web page", "a picture",
 )
 
 

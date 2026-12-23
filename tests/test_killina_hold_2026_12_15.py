@@ -80,8 +80,20 @@ def test_exact_file_is_held_and_any_other_file_is_not(tmp_path):
         assert (row["outcome"] == "failed") == held
 
 
+def _kept_entry():
+    """The entry as it stood until Killina's own newsletter of 20/12/2026 was put in (23/12/2026)."""
+    held = json.loads((ROOT / "tests/fixtures/christmas_entries_replaced_2026_12_23.json").read_text(encoding="utf-8"))
+    return held["meath/killina"]
+
+
+def _kept_file(folder):
+    path = folder / "meath.json"
+    path.write_text(json.dumps({"diocese": "meath", "parishes": {"killina": _kept_entry()}}), encoding="utf-8")
+    return path
+
+
 def test_christmas_times_from_the_06_12_issue_are_kept_while_the_picture_is_held(tmp_path):
-    cur = json.loads((ROOT / "parishes" / "christmas_2026" / "meath.json").read_text(encoding="utf-8"))["parishes"]["killina"]
+    cur = _kept_entry()
     assert cur["keep_until_newer"] is True and cur["newsletter_date"] == "2026-12-06"
     assert cur["evidence"]["source_pdf_sha256"] == ISSUE_SHA
     assert cc.retained_evidence_errors(cur, ROOT / "docs", "meath", "killina", "killina") == []
@@ -102,7 +114,7 @@ def test_christmas_times_from_the_06_12_issue_are_kept_while_the_picture_is_held
     (out / "killina-ocr.html").write_text('<div data-no-bulletin="1">Help us find this newsletter</div>')
     curdir = tmp_path / "cur"
     curdir.mkdir()
-    shutil.copy(ROOT / "parishes" / "christmas_2026" / "meath.json", curdir / "meath.json")
+    _kept_file(curdir)
     row = {"outcome": "failed", "display_name": "Killina", "diocese": "Meath Diocese", "bulletin_date_uk": None}
     data = es.christmas_entries(site, {"parishes": {"killina": row}}, TODAY, link=False, curated_dir=curdir)
     (e,) = [x for x in data["by_diocese"]["Meath"] if x["key"] == "killina"]
@@ -117,7 +129,7 @@ def test_deploy_check_skips_a_kept_parish_the_renderer_would_not_select(tmp_path
     (es._add_kept_times needs a status row in the same diocese and the parish page)."""
     site = tmp_path / "site"
     (site / "parishes" / "meath").mkdir(parents=True)
-    path = ROOT / "parishes" / "christmas_2026" / "meath.json"
+    path = _kept_file(tmp_path)
     row = {"outcome": "failed", "diocese": "Meath Diocese"}
     only = {"killina": {"diocese": "Meath Diocese"}}
     kw = dict(public_status={"stamullen": row})

@@ -338,6 +338,11 @@ REVIEWED = (
              "fe6abeb843da43515950f81eae9703dbba83813a15c391ae14999560e1977d93",
              lambda _: False, {"fairview": "https://fairviewparish.ie/news-events/"},
              kind="reviewed", issue="2026-12-20"),
+    # Moville: the parish put last week's paper online under this week's name (201226.pdf and 131226.pdf are the same file).
+    Incident("derry", {"movilleparish": "Moville"},
+             "2bb792984d565a415761bdf61fcb7ecb55b700eaa22579ccc12709280307f5ab",
+             lambda _: False, {"movilleparish": "https://www.movilleparish.com/"},
+             kind="reviewed", issue="2026-12-20"),
     # St Gerard's: the "Sunday Message" Mass leaflet, not the parish's newsletter.
     Incident("down_and_connor", {"stgerardsparish": "St Gerards"},
              "2c33da6ffd8db302cbc684a7ac819287f83632d5efd20e39b7b2121ae8159ce1",
