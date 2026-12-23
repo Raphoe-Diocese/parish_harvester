@@ -330,8 +330,9 @@ def another_document(pdf: Path, url: str, target: date, last: Path | None = None
         return f"it is of another year ({max(past):%d/%m/%Y})"
     if not right and wrong >= 2:
         return "its days are those of another year"
-    if dated:
-        return ""  # its address names this Sunday: Newsletter-Dec-27th.pdf
+    if dated:  # its address names this Sunday: Newsletter-Dec-27th.pdf. Islandeady's paper of 6 December stood there under "20-12-2026"
+        before = {day for day in _days_with_their_weekday(text, start - timedelta(days=21))[0] if day < start}
+        return "its days are before this week" if len(before) >= 3 and not right else ""
     old = _old_address(url, target)  # many parishes put every new paper at one old address
     if old and old != _old_address(last_url, target) and not (right and not any(_of_that_time(day, old) for day in right)):
         return f"its address is of {old:%m/%Y}"

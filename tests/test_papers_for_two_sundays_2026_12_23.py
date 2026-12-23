@@ -419,6 +419,8 @@ def test_a_file_named_for_this_sunday_is_enough_when_its_words_are_rubbish(tmp_p
     assert another_document(paper, "https://a.ie/uploads/2026/12/newsletter.pdf", T) == "it names no day from this week on"
     for name in ("Sunday-27th-December-2026.pdf", "Newsletter-Dec-27th-2.pdf", "271226.pdf", "27122026-Notices-4.pdf"):
         assert another_document(paper, f"https://a.ie/uploads/2026/12/{name}", T) == "", name
+    earlier = _pdf(tmp_path / "e.pdf", "Weekday Masses\nSaturday 5th December 7pm\nSunday 6th December 11am\nTuesday 8th December 7pm\n" + NEWS)
+    assert another_document(earlier, "https://www.mayo.ie/getmedia/x/Islandeady-Glenisland-27-12-2026.pdf", T) == "its days are before this week"
 
 
 def _scan(path, typed=""):
