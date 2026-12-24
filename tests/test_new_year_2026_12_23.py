@@ -41,7 +41,44 @@ def test_the_diocese_page_and_the_page_for_all_of_ireland():
     assert '<section data-until="2026-12-27"><h2>Between' in out                                                                                  # St Stephen's Day and the Sunday are over then
     everywhere = page.new_year_ireland_page([("Kerry", "kerry", []), ("Meath", "meath", entries)], today=TODAY, year=2026)
     assert "from 1 parishes" not in everywhere and "from 1 parish " in everywhere and "none yet" in everywhere and '<a href="/new-year/meath/">Meath <small>1 parish</small>' in everywhere
-    assert '<p class="lead" data-from="2026-12-26" hidden><a href="/new-year/meath/">' in page.diocese_page("Meath", "meath", entries, [], today=TODAY, year=2026, radio=False)
+    assert '<p class="lead" data-from="2026-12-26" data-until="2027-01-06" hidden><a href="/new-year/meath/">' in page.diocese_page("Meath", "meath", entries, [], today=TODAY, year=2026, radio=False)
+
+
+def test_a_holy_hour_is_not_a_new_year_mass():
+    """Dalkey's only New Year line is a holy hour: it is shown, but the parish does not count as one with New Year Masses."""
+    dalkey = [entry("dalkey", "Dalkey", items=[("cservice", "Thu 31 Dec: Service, 5–6pm (Holy Hour)"), ("cservice", "Sun 27 Dec: Mass, 11am")])]
+    rivermount = [entry("rivermount", "Rivermount", items=[("cservice", "Thu 31 Dec: Service, 4pm (sundown service)")])]
+    both = [entry("palmerstown", "Palmerstown", items=[("cservice", "Thu 31 Dec: Service, 5pm (sunset service)"), ("cservice", "Thu 31 Dec: Mass, 10am")])]
+    assert [page.has_new_year(g, TODAY, 2026) for g in (dalkey, rivermount, both)] == [False, False, True]
+    titles = [re.search(r"<h2>([^<]+)</h2>", page.later_on_parish_page(g, today=TODAY, year=2026, name="Dublin", slug="dublin"))[1] for g in (dalkey, rivermount, both)]
+    assert titles == ["Masses after Christmas", "After Christmas", "New Year and Epiphany Masses"]
+    assert "1 parish with times so far" in page.new_year_diocese_page("Dublin", "dublin", [*dalkey, *rivermount, *both], today=TODAY, year=2026)
+
+
+def test_a_morning_mass_on_5_january_is_no_vigil():
+    def heading(*items):
+        return re.search(r'<h4 class="day">([^<]+)', page.card([entry("navan", "Navan", items=[("cmass", x) for x in items])], today=TODAY, year=2026, later=True))[1].strip()
+    assert heading("Tue 5 Jan: Mass, 7pm") == "Epiphany vigil" and heading("Tue 5 Jan: Mass, 10am") == heading("Tue 5 Jan: Mass, 10am", "Tue 5 Jan: Vigil Mass, 7pm") == "Tuesday 5 January"
+
+
+def test_joined_parishes_say_one_mass_once():
+    """Camus, Clonleigh and Leckpatrick print one timetable; one of them gives the church's road as well."""
+    times = (["Sacred Heart Church: Mass, 5pm", "St Mary's Church: Mass, 6pm"], ["Sacred Heart Church: Mass, 10am"])
+    camus = entry("camus", "Camus", *times, items=[("cservice", "Fri 1 Jan: Sacred Heart Church: Mass, 10am"), ("cservice", "Wed 6 Jan: St Mary's Church: Mass, 10am")])
+    clonleigh = entry("clonleigh", "Clonleigh", *times, items=[("cservice", "Fri 1 Jan: Sacred Heart Church, Derry Rd: Mass, 10am"), ("cservice", "Wed 6 Jan: Sacred Heart Church: Mass, 10am")])
+    (group,) = page.parishes([camus, clonleigh])
+    out = page.card(group, today=TODAY, year=2026, later=True)
+    first, last = out.split("Epiphany")
+    assert first.count("10am") == 1 and last.count("10am") == 2
+
+
+def test_the_new_year_pages_say_so_when_it_is_over(tmp_path):
+    entries = [entry("navan", "Navan", items=BOTH)]
+    for out in (page.new_year_diocese_page("Meath", "meath", entries, today=TODAY, year=2026), page.new_year_ireland_page([("Meath", "meath", entries)], today=TODAY, year=2026)):
+        inside, after = out.split('<p class="lead" data-from="2027-01-07" hidden>')
+        assert "New Year and the Epiphany are over" in after and "times so far" not in after and "across Ireland so far" not in after and '<div data-until="2027-01-06"><p class="lead">' in inside
+        assert out.count("<div") == out.count("</div>")
+        assert "2027-01-06" in shown(out, date(2027, 1, 6), tmp_path) and not [x for x in shown(out, date(2027, 1, 7), tmp_path) if x]
 
 
 HOME = '<html><head></head><body><div class="topbar"><div>x</div></div><main>m</main></body></html>'
@@ -83,9 +120,10 @@ console.log(JSON.stringify(boxes.filter(b => !b.hidden).map(b => b.r.href || b.r
 
 def test_the_switch_on_st_stephens_day(site, tmp_path):
     home, parish = (site / "index.html").read_text(), (site / "parishes/meath/navan.html").read_text()
-    christmas, new_year = date(2026, 12, 25), date(2026, 12, 26)
-    assert shown(home, christmas, tmp_path) == ["/christmas/"] and shown(home, new_year, tmp_path) == ["/new-year/"] and shown(home, date(2027, 1, 7), tmp_path) == []
-    assert shown((site / "dioceses/meath/index.html").read_text(), new_year, tmp_path) == ["/new-year/meath/"]
+    christmas, new_year, over = date(2026, 12, 25), date(2026, 12, 26), date(2027, 1, 7)
+    assert shown(home, christmas, tmp_path) == ["christmas-banner", "/christmas/"] and shown(home, new_year, tmp_path) == ["christmas-banner", "/new-year/"]
+    diocese = (site / "dioceses/meath/index.html").read_text()
+    assert shown(diocese, new_year, tmp_path) == ["christmas-banner", "/new-year/meath/"] and shown(home, over, tmp_path) == shown(diocese, over, tmp_path) == []   # no empty red bar
     assert "New Year and Epiphany Masses: 1 parish →" in home
     before, after = shown(parish, christmas, tmp_path), shown(parish, new_year, tmp_path)
     assert "pp-christmas" in before and "pp-new-year" not in before and "pp-new-year" in after and "pp-christmas" not in after
@@ -102,6 +140,8 @@ def test_after_the_epiphany_nothing_is_built(tmp_path):
 @pytest.mark.parametrize("meta, today, says", [
     ("The newsletter of 20/12/2026 for Coolaney. We found no newer one, and it covers this Sunday too, 27/12/2026.", "2026-12-30", ""),        # nine days after 20/12, but it is for 27/12 as well
     ("The newsletter of 20/12/2026 for Coolaney. We found no newer one, and it covers this Sunday too, 27/12/2026.", "2027-01-05", "9 days old"),
+    ("Latest bulletin we have for Navan: 13/12/2026 (not this Sunday 27/12/2026). Also in the Meath newsletters.", "2026-12-28", "15 days old"),      # it is not for the 27th
+    ("Latest bulletin we have for Navan: 20/12/2026 (not this Sunday 27/12/2026). Also in the Meath newsletters.", "2026-12-28", ""),
     ("This week's newsletter for Navan — 20/12/2026.", "2026-12-28", ""), ("This week's newsletter for Navan — 20/12/2026.", "2026-12-29", "9 days old"), ("Generated 2026-12-20", "2027-01-01", "12 days old"), ("No date", "2027-01-01", "")])
 def test_a_newsletter_for_two_sundays_is_not_called_old(meta, today, says):
     """From 29/12/2026 a red box would have said so on the pages of some 300 newsletters that cover 27/12 too."""
@@ -117,3 +157,53 @@ const Real = Date; globalThis.Date = class extends Real {{ constructor(...a) {{ 
 console.log(put.join(""));"""
     out = subprocess.run(["node", "-e", run], capture_output=True, text=True, check=True).stdout
     assert (says in out and "check with the parish" in out) if says else not out.strip()
+
+
+def newer(*lines):
+    return '<div class="ocr">' + "".join(f'<p id="s{i}" class="ocr-line">{line}</p>' for i, line in enumerate(lines)) + "</div>"
+
+
+OLD = ["Thu 31 Dec: Mass, 7pm", "Fri 1 Jan: Mass, 11am", "Tue 5 Jan: Vigil Mass, 7pm", "Wed 6 Jan: St Mary's: Mass, 10am", "Wed 6 Jan: St Mary's: Mass, 7pm"]
+
+
+def left(*lines):
+    parts = {"times": {}, "items": [("cservice", x) for x in OLD], "item_urls": list("abcde"), "extra": [("", x, u) for x, u in zip(OLD, "abcde")]}
+    out = enrich_site._changed_days_out(parts, newer(*lines), 2026)
+    assert [x[1] for x in out["items"]] == [x[1] for x in out["extra"]] == [OLD["abcde".index(u)] for u in out["item_urls"]]
+    return "".join(out["item_urls"])
+
+
+def test_an_older_time_goes_when_the_newer_newsletter_names_the_day(monkeypatch):
+    """Between the harvest of 27/12 and the reading of those newsletters nobody has looked at them yet: a changed or cancelled Mass may not stay."""
+    monkeypatch.setattr(enrich_site, "_paragraphs", lambda page_html, fix=True: re.findall(r"<p[^>]*>(.*?)</p>", page_html))
+    assert left("Christmas greetings to all") == left() == "abcde"                                                   # it does not name the days: all stay, and the card says a newer one is out
+    assert left("Tue 5 Jan: NO VIGIL MASS. Wed 6 Jan: 7pm") == "abe"                                                 # the vigil is off, and the Epiphany has the evening Mass only
+    assert left("Tuesday 5th January at 7pm &", "Wednesday the Feast of the Epiphany at 10am and 7pm") == "abcde"
+    assert left("New Year's Eve and New Year's Day", "Mass at 11am") == "bcde"
+    assert left("There will be Mass at 12 noon on New Year's Day") == "acde"
+    assert left("Mass on New Year's Day at 11.00 a.m.") == "abcde"
+    assert left("The parish office opens again on Wednesday 6th January at 9.30am") == "abcde"                        # that is no Mass time
+    assert left("Friday 1st January", "12 noon", "People of the parish") == "acde"
+    assert left("Vigil Mass of the Epiphany: 6.30pm", "Epiphany (Holy Day): 10am") == "abd"
+
+
+@pytest.mark.parametrize("flagged", [False, True])
+def test_the_newer_newsletter_is_asked_wherever_older_times_are_kept(tmp_path, flagged):
+    """Both ways an older reading stays on the site: carried over by itself, and marked to be kept until a newer one has times."""
+    import json
+    folder = tmp_path / "docs/parishes/achonry"
+    folder.mkdir(parents=True)
+    (folder / "ballyroan.html").write_text("<html><head></head><body></body></html>")
+    (folder / "ballyroan-ocr.html").write_text("<p>The Holy Family</p><p>Tuesday 5th January: no vigil Mass.</p><p>Wednesday 6th January: 7pm</p>")
+
+    def service(day, time, clock):
+        return {"day": "other", "date": day, "time": time, "time_24": clock, "church": "St Mary's Church", "kind": "Mass", "note": "", "source": f"{day} {time}"}
+    read = {"newsletter_date": "2026-12-20", "status": "partial", "confessions": [], "held": [],
+            "services": [service("2027-01-01", "11am", "11:00"), service("2027-01-05", "7pm", "19:00"), service("2027-01-06", "10am", "10:00"), service("2027-01-06", "7pm", "19:00")]}
+    if flagged:
+        read |= {"keep_until_newer": True, "evidence": {"issue": "2026-12-20"}}
+    (tmp_path / "read").mkdir()
+    (tmp_path / "read/achonry.json").write_text(json.dumps({"diocese": "achonry", "edition": "2026-12-20", "parishes": {"ballyroan": read}}))
+    status = {"parishes": {"ballyroan": {"outcome": "ok", "display_name": "Ballyroan", "diocese": "Achonry Diocese", "bulletin_date_uk": "27/12/2026"}}}
+    (e,) = enrich_site.christmas_entries(tmp_path / "docs", status, date(2026, 12, 28), link=False, curated_dir=tmp_path / "read")["by_diocese"]["Achonry"]
+    assert [x[1].split(" (from")[0] for x in e["items"]] == ["Fri 1 Jan: St Mary's Church: Mass, 11am", "Wed 6 Jan: St Mary's Church: Mass, 7pm"] and e["newer_note"] and len(e["item_urls"]) == len(e["extra"]) == 2

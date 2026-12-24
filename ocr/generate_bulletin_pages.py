@@ -2968,8 +2968,9 @@ def render_bulletin_viewer_shell(
     (function() {{
       var generated = document.querySelector('.meta');
       if (!generated) return;
-      var text = generated.textContent || '';
-      // The latest date counts: "The newsletter of 20/12/2026 ... covers this Sunday too, 27/12/2026".
+      // The latest date counts: "The bulletin of 20/12/2026 ... covers this Sunday too, 27/12/2026". Not the one in
+      // "Latest bulletin we have: 13/12/2026 (not this Sunday 27/12/2026)".
+      var text = (generated.textContent || '').replace(/\\(not [^)]*\\)/g, '');
       var dates = (text.match(/\\d{{4}}-\\d{{2}}-\\d{{2}}/g) || []).concat((text.match(/\\d{{2}}[/]\\d{{2}}[/]\\d{{4}}/g) || []).map(function(d) {{ return d.split('/').reverse().join('-'); }}));
       if (!dates.length) return;
       var daysSince = Math.floor((new Date() - new Date(dates.sort().pop())) / 86400000);
