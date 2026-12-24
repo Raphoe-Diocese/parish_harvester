@@ -349,9 +349,13 @@ def _joined(groups: list[list[dict]]) -> list[list[dict]]:
         items, urls = [*(host.get("items") or [])], [*(host.get("item_urls") or [])]
         urls += [""] * (len(items) - len(urls))
         for n, item in enumerate(first.get("items") or []):
-            if not any(item == x or _same_dated(item[1], x[1]) for x in items):
+            url = (first.get("item_urls") or [])[n] if n < len(first.get("item_urls") or []) else ""
+            twin = next((i for i, x in enumerate(items) if item == x or _same_dated(item[1], x[1])), None)
+            if twin is None:
                 items.append(item)
-                urls.append((first.get("item_urls") or [])[n] if n < len(first.get("item_urls") or []) else "")
+                urls.append(url)
+            elif len(item[1]) > len(items[twin][1]):  # the fuller name of the church stays
+                items[twin], urls[twin] = item, url
         own = [*(host.get("own") or []), *(first.get("own") or [])] if host.get("own") and first.get("own") else []
         guests = [x for x in dict.fromkeys([*(host.get("guests") or []), *(first.get("guests") or [])])]
         out[at[same]][0] = {**host, "with": [*host.get("with", []), first], "items": items, "item_urls": urls, "own": own, "guests": guests}

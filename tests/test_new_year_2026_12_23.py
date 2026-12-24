@@ -69,7 +69,7 @@ def test_joined_parishes_say_one_mass_once():
     (group,) = page.parishes([camus, clonleigh])
     out = page.card(group, today=TODAY, year=2026, later=True)
     first, last = out.split("Epiphany")
-    assert first.count("10am") == 1 and last.count("10am") == 2
+    assert first.count("10am") == 1 and "Derry Rd" in first and last.count("10am") == 2                                                             # the fuller name stays; two churches are two Masses
 
 
 def test_the_new_year_pages_say_so_when_it_is_over(tmp_path):
