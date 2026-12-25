@@ -431,14 +431,28 @@ def headed_for_another(head: str, parish: str) -> bool:
     return bool(first) and says_another(first[1] or first[2], parish)
 
 
+# "Parishes of Ardclough and Johnstown", "Straide & Bohola Newsletter": names joined by "and", with nothing else between them.
+_NO_PLACE = (r"(?:news|newsletter|bulletin|parish(?:es)?|from|see|in|at|on|for|by|to|with|of|the|our|welcome|mass(?:es)?|holy|days?|sunday|website|webcam|phone|office"
+             r"|church|priests?|fr|rev|credit|union|club|school|gaa|hall|centre|collection|draw|lotto|and|agus)")
+_PLACE_WORD = rf"(?!{_NO_PLACE}\b)[a-z']++"
+_PLACE_NAME = rf"{_PLACE_WORD}(?: {_PLACE_WORD}){{0,2}}"
+_JOINED_NAMES = rf"{_PLACE_NAME}(?:(?: ?[&,/+-]++ ?| and | agus ){_PLACE_NAME})"
+_JOINT_HEADING = re.compile(rf"\bparish(?:es)? of (?:the )?({_JOINED_NAMES}*)|\b({_JOINED_NAMES}+) (?:(?:catholic|pastoral|weekly) )?(?:parish(?:es)?|newsletter|bulletin|area)\b")
+
+
+def _joinable(head: str) -> str:
+    """The head of a paper in small letters, with the signs that join two names and the stops that part them."""
+    small = re.sub("[\u2013\u2014]", "-", re.sub("[\u2019\u2018]", "'", head.lower()))
+    return " ".join(re.sub(r"[^a-z&,/+.:;|()'-]+", " ", unicodedata.normalize("NFKD", small).encode("ascii", "ignore").decode()).split())
+
+
 def headed(head: str, parish: str, together: bool = False) -> bool:
     """Is the paper headed as this parish's? "MOYVANE PARISH NEWSLETTER", "Parish of Downpatrick", "Newsletter Sneem". The name further on is
     no heading: "Mass in Falcarragh 7pm". *together*: one of its places beside another parish will do, "Parishes of Ardara and Glencolmcille"."""
     said, places = re.sub(r"[^a-z]+", " ", _plain(head)), _places(parish)
     if together:
-        name = r"(?:(?!(?:mass|masses|holy|days?|at|in|on|for|from|sunday|newsletter|bulletin|phone|church|office|priest) )[a-z]+ )"
         return names_parish(head, parish, part=True) and any(
-            re.search(rf"\bparish(?:es)? of {name}{{0,5}}{word}\b|\b{word} {name}{{0,4}}(?:parish(?:es)?|newsletter|bulletin)\b", said) for word in places)
+            set(places) & set(re.findall(r"[a-z]+", found[1] or found[2])) for found in _JOINT_HEADING.finditer(_joinable(head)))
     if not places or not names_parish(head, parish) or headed_for_another(head, parish):
         return False
     small = rf"(?:(?:of|the|for|na|an|and|in|st|saint|our|weekly|sunday|{'|'.join(_plain(parish).split())}) )"

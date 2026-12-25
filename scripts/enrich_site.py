@@ -32,8 +32,9 @@ except ModuleNotFoundError:  # direct script invocation
     from christmas_publisher_schedules import archive_path, publisher_schedules, review_text, reviewed_listing_identity, reviewed_venue
 
 try:
-    from scripts import mass_times_page
+    from scripts import changed_days, mass_times_page
 except ModuleNotFoundError:  # direct script invocation
+    import changed_days
     import mass_times_page
 
 try:
@@ -2125,6 +2126,11 @@ def _add_kept_times(site: Path, parishes: dict, curated: dict, by_diocese: dict,
                 archive_url=drive_archive_url(folder, key))
             for day in newer_days:
                 parts["times"][day], parts["time_urls"][day], parts["time_sources"][day] = [], [], []
+            published = newsletter_date(row)
+            newer = automatic or bool(published and published > issue and row.get("outcome") == "ok"
+                                      and not newsletter_problem(row, today))
+            if newer and ocr_page.is_file():
+                parts = changed_days.without_changed_days(parts, _paragraphs(ocr_page.read_text(encoding="utf-8", errors="replace")), year, published)
             if not (any(parts["times"].values()) or parts["items"]):
                 continue
             for d, e in existing:  # an even earlier issue gives way; newer notices-only entries stay beside the kept times
@@ -2138,9 +2144,6 @@ def _add_kept_times(site: Path, parishes: dict, curated: dict, by_diocese: dict,
             slug_for[diocese] = FOLDER_TO_DIOCESE_SLUG.get(folder, folder.replace("_", "-"))
             if key not in counted:
                 current_by_diocese[diocese] = current_by_diocese.get(diocese, 0) + 1
-            published = newsletter_date(row)
-            newer = automatic or bool(published and published > issue and row.get("outcome") == "ok"
-                                      and not newsletter_problem(row, today))
             here = row.get("outcome") == "ok" and not (published and published <= issue)
             by_diocese.setdefault(diocese, []).append({
                 "key": key, "name": name, "folder": folder, "href": f"/parishes/{folder}/{key}.html",
@@ -2499,6 +2502,7 @@ def christmas_entries(site: Path, status: dict, today: date, *, link: bool = Tru
                 archive_url=drive_archive_url(folder, key) if carried else "")
             own_days: set[str] = set()
             if carried:
+                parts = changed_days.without_changed_days(parts, _paragraphs(page_html), year, newsletter_date(row))
                 # Frank: an older review's Mass lines go ONLY when the newer bulletin has its own read
                 # Mass times for the SAME day. Those days fall through to the normal path below.
                 own, _, _ = vet_times(page_html, christmas_mass_times(page_html, limit=RAW_LINE_LIMIT), year)
@@ -2894,10 +2898,11 @@ def build_christmas(site: Path, status: dict, today: date) -> int:
     (site / "christmas").mkdir(parents=True, exist_ok=True)
     (site / "christmas" / "index.html").write_text(_mass_page(title, desc, f"{BASE}/christmas/", body), encoding="utf-8")
     on_pages = add_christmas_to_parish_pages(site, [(d, slug_for[d], by_diocese[d]) for d in order], today=today, year=year)
+    late = build_new_year(site, [(d, slug_for[d], sorted(by_diocese[d], key=lambda e: e["name"].lower())) for d in order], today=today, year=year)
     counts = {d: len({(e.get("folder"), e["key"]) for e in by_diocese[d]}) for d in order}
     total = sum(counts.values())
-    _add_home_banner(site, year, total)
-    _add_diocese_banners(site, year, {slug_for[d]: (d, counts[d]) for d in order})
+    _add_home_banner(site, year, total, sum(late.values()))
+    _add_diocese_banners(site, year, {slug_for[d]: (d, counts[d]) for d in order}, late)
     print(f"Christmas pages: {total} parishes in {len(order)} dioceses; Mass times: {timed} parishes, {beside} of them from a neighbour's newsletter, {listed} from a diocese's list, the parish's website or its webcam timetable; shown on {on_pages} parish pages too.")
     return total
 
@@ -2906,29 +2911,70 @@ def build_christmas(site: Path, status: dict, today: date) -> int:
 _FIRST_SECTION = re.compile(r'<h2 class="section-heading">|<div id="panel-(?:pdf|ocr)"|<main class="holding">')
 
 
-def add_christmas_to_parish_pages(site: Path, dioceses: list[tuple[str, str, list[dict]]], *, today: date, year: int) -> int:
-    """dioceses: (name, slug, entries). Every parish with Christmas Masses has them near the top of its own page as well (Frank, 23/12/2026)."""
-    if today > date(year, 12, 26):
-        return 0
+def build_new_year(site: Path, dioceses: list[tuple[str, str, list[dict]]], *, today: date, year: int) -> dict[str, int]:
+    """/new-year/ and a page for each diocese, from the same checked times: the days after Christmas, up to the Epiphany.
+
+    They are there before Christmas, and nothing leads to them until St Stephen's Day (docs/assets/season.js). Returns how many
+    parishes of each diocese have a Mass for New Year or the Epiphany.
+    """
+    if today > date(year + 1, 1, 6):
+        return {}
+    counts = {}
+    for name, slug, entries in dioceses:
+        counts[slug] = mass_times_page.how_many(mass_times_page._later_groups(entries, today, year)[0])
+        out = site / "new-year" / slug / "index.html"
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(_mass_page(f"New Year and Epiphany Masses {year + 1} – {name} parishes | Parish Press",
+                                  f"Mass times for New Year's Eve, New Year's Day and the Epiphany {year + 1} in the diocese of {name}, from parish newsletters, parish websites and diocese lists.",
+                                  f"{BASE}/new-year/{slug}/", mass_times_page.new_year_diocese_page(name, slug, entries, today=today, year=year)), encoding="utf-8")
+    (site / "new-year").mkdir(parents=True, exist_ok=True)
+    (site / "new-year" / "index.html").write_text(
+        _mass_page(f"New Year and Epiphany Masses {year + 1} – Irish parishes | Parish Press",
+                   f"Find Mass times for New Year's Eve, New Year's Day and the Epiphany {year + 1} in parishes across Ireland.",
+                   f"{BASE}/new-year/", mass_times_page.new_year_ireland_page(dioceses, today=today, year=year)), encoding="utf-8")
+    on_pages = _put_on_parish_pages(site, dioceses, "pp-new-year", lambda group, name, slug: mass_times_page.later_on_parish_page(group, today=today, year=year, name=name, slug=slug))
+    print(f"New Year pages: {sum(counts.values())} parishes with a Mass for New Year or the Epiphany; the days after Christmas on {on_pages} parish pages")
+    return counts
+
+
+def _put_on_parish_pages(site: Path, dioceses: list[tuple[str, str, list[dict]]], box_id: str, make) -> int:
     done = 0
     for name, slug, entries in dioceses:
         for group in mass_times_page.parishes(entries):
-            box = mass_times_page.on_parish_page(group, today=today, year=year, name=name, slug=slug)
+            box = make(group, name, slug)
             for e in (group[0], *group[0].get("with", [])) if box else ():
                 page = site / "parishes" / str(e.get("folder") or "") / f"{e['key']}.html"
                 if not page.is_file():
                     continue
                 text = page.read_text(encoding="utf-8", errors="surrogateescape")
                 at = _FIRST_SECTION.search(text)
-                if not at or 'id="pp-christmas"' in text or "<head>" not in text:
+                if not at or f'id="{box_id}"' in text or "<head>" not in text:
                     continue
-                text = (text[:at.start()] + box + "\n" + text[at.start():]).replace("<head>", "<head>\n" + mass_times_page.CSS_LINK, 1)
+                text = text[:at.start()] + box + "\n" + text[at.start():]
+                if mass_times_page.CSS_LINK not in text:
+                    text = text.replace("<head>", "<head>\n" + mass_times_page.CSS_LINK, 1)
                 page.write_text(text, encoding="utf-8", errors="surrogateescape")
                 done += 1
     return done
 
 
-def _add_home_banner(site: Path, year: int, total: int) -> None:
+def add_christmas_to_parish_pages(site: Path, dioceses: list[tuple[str, str, list[dict]]], *, today: date, year: int) -> int:
+    """dioceses: (name, slug, entries). Every parish with Christmas Masses has them near the top of its own page as well (Frank, 23/12/2026)."""
+    if today > date(year, 12, 25):
+        return 0
+    return _put_on_parish_pages(site, dioceses, "pp-christmas", lambda group, name, slug: mass_times_page.on_parish_page(group, today=today, year=year, name=name, slug=slug))
+
+
+def _banner_links(year: int, slug: str, long: str, short: str, late: int) -> str:
+    """The Christmas link, and the New Year one that takes its place on St Stephen's Day (docs/assets/season.js)."""
+    where, how_many = f"{slug}/" if slug else "", f": {late} {'parish' if late == 1 else 'parishes'}" if late else ""
+    style = 'style="color:#fff;font-weight:700;"'
+    return (f'<a href="/christmas/{where}" {style} data-until="{year}-12-25"><span class="pp-long">{long}</span><span class="pp-short">{short}</span></a>'
+            f'<a href="/new-year/{where if late else ""}" {style} data-from="{year}-12-26" data-until="{year + 1}-01-06" hidden>'
+            f'<span class="pp-long">New Year and Epiphany Masses{how_many} →</span><span class="pp-short">New Year and Epiphany Masses →</span></a>')
+
+
+def _add_home_banner(site: Path, year: int, total: int, late: int = 0) -> None:
     home = site / "index.html"
     if not home.exists():
         return
@@ -2936,9 +2982,8 @@ def _add_home_banner(site: Path, year: int, total: int) -> None:
     if 'id="christmas-banner"' in text:
         return
     banner = (
-        '<div id="christmas-banner" style="background:#7a1f1f;color:#fff;padding:10px 18px;text-align:center;">'
-        f'<a href="/christmas/" style="color:#fff;font-weight:700;">Christmas {year}: Mass times &amp; '
-        f"events from {total} parishes →</a></div>"
+        f'<div id="christmas-banner" data-until="{year + 1}-01-06" style="background:#7a1f1f;color:#fff;padding:10px 18px;text-align:center;">'
+        + _banner_links(year, "", f"Christmas {year}: Mass times &amp; events from {total} parishes →", f"Christmas {year} times &amp; events: {total} parishes →", late) + "</div>"
     )
     text = re.sub(r'(<div class="topbar">.*?</div>\s*</div>)', lambda m: m.group(1) + "\n  " + banner, text, count=1, flags=re.S)
     home.write_text(text, encoding="utf-8")
@@ -3012,7 +3057,7 @@ def _put_in_hero(text: str, block: str, *, top: bool) -> str | None:
     return _add_hero_css(text)
 
 
-def _add_diocese_banners(site: Path, year: int, dioceses: dict[str, tuple[str, int]]) -> int:
+def _add_diocese_banners(site: Path, year: int, dioceses: dict[str, tuple[str, int]], late: dict[str, int] | None = None) -> int:
     """The home page's Christmas line on each diocese page, linking to that diocese's
     Christmas page (Frank, 07/12/2026). Only dioceses with Christmas notices this week."""
     added = 0
@@ -3024,15 +3069,11 @@ def _add_diocese_banners(site: Path, year: int, dioceses: dict[str, tuple[str, i
         if 'id="christmas-banner"' in text:
             continue
         parishes = "parish" if count == 1 else "parishes"
-        link = (
-            f'<a href="/christmas/{slug}/" style="color:#fff;font-weight:700;">'
-            f'<span class="pp-long">Christmas {year} in the diocese: Mass times &amp; events from {count} {parishes} →</span>'
-            f'<span class="pp-short">Christmas {year}: Mass times &amp; events from {count} {parishes} →</span></a></div>'
-
-        )
-        new = _put_in_hero(text, f'<div id="christmas-banner" class="hero-line">{link}', top=True)
+        link = _banner_links(year, slug, f"Christmas {year} in the diocese: Mass times &amp; events from {count} {parishes} →",
+                             f"Christmas {year}: Mass times &amp; events from {count} {parishes} →", (late or {}).get(slug, 0)) + "</div>"
+        new = _put_in_hero(text, f'<div id="christmas-banner" data-until="{year + 1}-01-06" class="hero-line">{link}', top=True)
         if new is None:
-            new = _insert_below_hero(text, f'<div id="christmas-banner" style="background:#7a1f1f;{_BELOW_HERO_STYLE}">{link}')
+            new = _insert_below_hero(text, f'<div id="christmas-banner" data-until="{year + 1}-01-06" style="background:#7a1f1f;{_BELOW_HERO_STYLE}">{link}')
         if new != text:
             page.write_text(new, encoding="utf-8")
             added += 1

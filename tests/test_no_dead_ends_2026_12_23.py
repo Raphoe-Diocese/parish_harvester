@@ -372,7 +372,8 @@ def _entry(**more):
             "times": {"eve": ["St Mary's, 7pm"], "day": ["St Mary's, 11am"]}, "time_urls": {}, "items": [], **more}
 
 
-def test_christmas_masses_stand_near_the_top_until_st_stephens_day(tmp_path):
+def test_christmas_masses_stand_near_the_top_until_christmas_day(tmp_path):
+    """From St Stephen's Day the box with the days after Christmas stands there (tests/test_new_year_2026_12_23.py)."""
     folder = tmp_path / "parishes/cloyne"
     folder.mkdir(parents=True)
     (folder / "here.html").write_text(page("Here"))
@@ -380,7 +381,7 @@ def test_christmas_masses_stand_near_the_top_until_st_stephens_day(tmp_path):
     assert enrich_site.add_christmas_to_parish_pages(tmp_path, *args, today=date(2026, 12, 27), year=2026) == 0
     assert enrich_site.add_christmas_to_parish_pages(tmp_path, *args, today=date(2026, 12, 23), year=2026) == 1
     out = (folder / "here.html").read_text()
-    assert out.index("</header>") < out.index('id="pp-christmas" data-until="2026-12-26"') < out.index("Original PDF")
+    assert out.index("</header>") < out.index('id="pp-christmas" data-until="2026-12-25"') < out.index("Original PDF")
     assert "7pm" in out and "11am" in out and mass_times_page.CARE_TEXT in out and "/assets/pp.css" in out
     assert enrich_site.add_christmas_to_parish_pages(tmp_path, *args, today=date(2026, 12, 23), year=2026) == 0  # once only
 
