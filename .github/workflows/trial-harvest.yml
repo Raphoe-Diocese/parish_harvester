@@ -10,22 +10,14 @@ concurrency:
 jobs:
   look:
     runs-on: ubuntu-latest
-    timeout-minutes: 100
+    timeout-minutes: 200
     strategy:
       fail-fast: false
       max-parallel: 13
       matrix:
-        diocese: [raphoe_diocese, achonry_diocese, ardagh_diocese, armagh_diocese, cashel_and_emly_diocese, clogher_diocese, cloyne_diocese, cork_and_ross, derry_diocese, down_and_connor, dromore_diocese, dublin_diocese, elphin_diocese, ferns_diocese, galway_diocese, kerry_diocese, kildare_and_leighlin_diocese, killala_diocese, killaloe_diocese, kilmore_diocese, limerick_diocese, clonfert_diocese, meath_diocese, ossory_diocese, tuam_diocese, waterford_and_lismore_diocese]
+        diocese: [achonry_diocese, armagh_diocese, cloyne_diocese, cork_and_ross, down_and_connor, dromore_diocese, dublin_diocese, kerry_diocese, killaloe_diocese, kilmore_diocese, limerick_diocese]
     steps:
       - uses: actions/checkout@v5
-        id: checkout
-        timeout-minutes: 5
-        continue-on-error: true
-        with:
-          ref: claude/sunday-ready
-          persist-credentials: false
-      - uses: actions/checkout@v5
-        if: steps.checkout.outcome != 'success'
         timeout-minutes: 5
         with:
           ref: claude/sunday-ready
@@ -45,7 +37,7 @@ jobs:
       - run: |
           pip install -q -r requirements.txt
           bash scripts/set_up_runner.sh 2>&1 | tail -4
-      - run: timeout 11400 python _trial/trial/run_all.py ${{ matrix.diocese }} 2026-12-27 2>&1 | tee trial-out-${{ matrix.diocese }}.log
+      - run: timeout 3000 python _trial/trial/door_run.py ${{ matrix.diocese }} 2026-12-27 2>&1 | tee trial-out-${{ matrix.diocese }}.log
         env:
           HARVEST_MEGA_PDF: '1'
           HARVEST_KEEP_CURRENT_PDFS: '1'
