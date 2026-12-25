@@ -195,6 +195,35 @@ def test_an_hour_in_a_sentence_that_takes_it_away_is_no_hour(words):
     assert left("Friday 1st January: Mass at 11am in St Mary's", words, old=["Wed 6 Jan: Mass, 11am"]) == "a"         # it says nothing of the Epiphany
 
 
+MARY, TEN, EVE, VIGIL = ["Fri 1 Jan: St Mary's: Mass, 10am"], ["Fri 1 Jan: Mass, 10am"], ["Thu 31 Dec: Mass, 7pm", "Fri 1 Jan: Mass, 10am"], ["Tue 5 Jan: Vigil Mass, 7pm", "Wed 6 Jan: Mass, 10am"]
+
+
+@pytest.mark.parametrize("old, stays, page_lines", [
+    # days that are joined share their "No Mass"
+    (EVE, "", "No Mass on 31st December and 1st January."), (EVE, "", "There will be no Mass on 31st December or 1st January."), (EVE, "", "No Masses on Thursday 31st December, Friday 1st January."),
+    (EVE, "ab", "Mass Times: Thurs 31st Dec 7pm, Fri 1st Jan 10am, Sat 2nd Jan 6pm"), (EVE, "a", "Masses on New Year's Eve 7pm and New Year's Day 12 noon"),
+    # each hour goes with its own church, whichever of the two is printed first
+    (MARY, "", "New Year's Day: St Brigid's 10am, St Mary's 12 noon."), (MARY, "", "Friday 1st January: St Mary's 12 noon, St Brigid's 10am"), (MARY, "", "Fri 1st Jan: St Brigid's 10am St Mary's 12noon"),
+    (MARY, "a", "New Year's Day: St Mary's 10am, St Brigid's 12 noon."), (MARY, "a", "Friday 1st January: St Brigid's 12 noon, St Mary's 10am"), (MARY, "a", "Friday 1st January: 10am St Mary's, 12 noon St Brigid's"),
+    (MARY, "", "Friday 1st January: 10am St Brigid's, 12 noon St Mary's"), (MARY, "", "Friday 1st January: 10am in St Brigid's and 12 noon in St Mary's"), (MARY, "", "Friday 1st January/12 noon/St Brigid's, 10am"),
+    (MARY, "a", "Friday 1st January/St Mary's/10am/St Brigid's/12 noon"), (MARY, "", "Friday 1st January/St Mary's/12 noon/St Brigid's/10am"),
+    (MARY, "a", "Friday 1st January/10am/St Mary's/12 noon/St Brigid's"), (MARY, "", "Friday 1st January/10am/St Brigid's/12 noon/St Mary's"),
+    (MARY, "a", "St Mary's/Friday 1st January 10am/St Brigid's/Friday 1st January 12 noon"), (MARY, "", "St Mary's/Friday 1st January 12 noon/St Brigid's/Friday 1st January 12.30pm"),
+    (["Tue 5 Jan: St. Senan's: Vigil Mass, 7pm"], "a", "Tuesday 5th of January Vigil Mass St./Senan's 7pm, Marshalstown 7:30pm"), (["Thu 31 Dec: Louth: Mass, 7.30pm"], "a", "Thurs 31st (New Year's Eve) Kilkerley. 10am & Louth 7.30pm (Adoration at 7pm)"),
+    # an hour that is taken away, and one that is not
+    (TEN, "", "Fri 1 Jan: Mass 12 noon (not 10am)"), (TEN, "", "Fri 1 Jan: 12 noon instead of 10am"), (TEN, "", "Mass on New Year's Day is changed from 10am to 12 noon"), (TEN, "", "Friday 1st January: Mass 12 noon. No 10am."),
+    (TEN, "", "Friday 1st January: No 10am; Mass at 12 noon"), (TEN, "", "No Mass on Friday 1st January at 10am"), (TEN, "", "There will not be a 10am Mass on New Year's Day"), (TEN, "", "Friday 1st January: no morning Mass, Mass at 7pm"),
+    (TEN, "a", "Friday 1st January 10am Mass, no evening Mass"), (TEN, "a", "Friday 1st January: Mass 10am, no 7.30pm Mass"), (MARY, "a", "Friday 1st January: St Mary's 10am, no Mass in St Brigid's"),
+    # the hours of another day are not this day's, nor is "Friday 1pm" the first
+    (TEN, "", "Friday 1st January 12 noon/Saturday 10am"), (TEN, "", "Fri 1st Jan: 12 noon, Sat 2nd Jan: 10am"), (TEN, "a", "Lunch club every Friday 1 pm"), (MARY, "a", "Friday 1st January/10am Mary Murphy (Anniv.)/Saturday 2nd January/6pm John Ryan"),
+    (VIGIL, "", "Epiphany: Vigil 6pm, 11am"), (VIGIL, "ab", "Feast of the Epiphany: Vigil 7pm, 10am"), (VIGIL, "ab", "Wednesday 6th January, Feast of the Epiphany:/Tuesday Vigil: 7.00 pm; Wednesday: 10.00 am"),
+    (VIGIL, "b", "No Vigil Mass for the Epiphany. Mass on the day 10am"), (["Fri 1 Jan: Mass, 12 noon"], "a", "Aifreann Lá Caille, 1ú Eanáir: 10am"), (TEN, "a", ""),
+])
+def test_which_older_times_stay(old, stays, page_lines):
+    """Two reviews' examples. "/" parts the lines of the newer newsletter."""
+    assert left(*page_lines.split("/"), old=old) == stays
+
+
 def test_the_same_hour_in_another_church_is_another_mass():
     old = ["Fri 1 Jan: St Mary's: Mass, 10am", "Fri 1 Jan: St Brigid's, Kilgarvan: Mass, 12 noon", "Fri 1 Jan: Mass, 10am"]
     assert left("Friday 1st January", "St Mary's 12 noon", "St Brigid's 10am", old=old) == "c"
