@@ -575,7 +575,7 @@ jobs:
   diocese:
     if: ${{ github.event_name == 'schedule' || github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && (github.event.inputs.target_parish || '') == '' && (github.event.inputs.diocese || 'all') == 'all') }}
     runs-on: ubuntu-latest
-    timeout-minutes: 200  # more than its steps together
+    timeout-minutes: 220  # more than its steps together
     strategy:
       fail-fast: false
       max-parallel: 8
@@ -619,11 +619,15 @@ jobs:
         continue-on-error: true
         timeout-minutes: 5
         uses: actions/checkout@v5
+        with:
+          ref: ${{ github.event_name == 'schedule' && 'main' || github.sha }}
 
       - name: Checkout repository, second try
         if: steps.checkout.outcome != 'success'
         timeout-minutes: 5
         uses: actions/checkout@v5
+        with:
+          ref: ${{ github.event_name == 'schedule' && 'main' || github.sha }}
 
       - name: Set up Python 3.12
         timeout-minutes: 10
@@ -670,7 +674,6 @@ jobs:
       - name: Fetch what the first run of the day brought
         if: ${{ github.event.schedule == '0 16 * * 0' || contains(github.event.head_commit.message, '[second-run]') }}
         timeout-minutes: 10
-        continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
           PART: harvest-slice-${{ matrix.diocese }}
@@ -736,6 +739,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v5
+        with:
+          ref: ${{ github.event_name == 'schedule' && 'main' || github.sha }}
 
       - name: Set up Python 3.12
         uses: actions/setup-python@v6
@@ -759,6 +764,15 @@ jobs:
           pattern: harvest-slice-*
           path: _slices
           merge-multiple: false
+
+      # Sunday's second run: a diocese that broke keeps what the first run brought. If that cannot be fetched,
+      # this job fails and the site stays as the first run left it.
+      - name: Put back what the first run brought for a diocese that broke
+        if: ${{ github.event.schedule == '0 16 * * 0' || contains(github.event.head_commit.message, '[second-run]') }}
+        timeout-minutes: 15
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash scripts/restore_first_parts.sh _slices
 
       - name: Report diocese slice coverage
         run: |

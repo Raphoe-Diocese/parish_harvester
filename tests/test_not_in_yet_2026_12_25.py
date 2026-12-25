@@ -19,10 +19,14 @@ def _shown(page: str, moment: str) -> str:
     script = """
 const fs = require("fs"), vm = require("vm"); const [page, moment] = JSON.parse(fs.readFileSync(0));
 const box = {}; vm.runInNewContext(fs.readFileSync("docs/assets/season.js", "utf8"), {globalThis: box, Date, Math});
-const out = page.replace(/<(\\w+)([^>]*data-from[^>]*)>([^<]*)<\\/\\1>(<span class="pp-dl-later">([^<]*)<\\/span>)?/g, (whole, tag, attrs, yet, _, later) => {
-  const el = {hidden: / hidden/.test(attrs), getAttribute: n => (attrs.match(new RegExp(n + '="([^"]*)"')) || [])[1] || null};
-  box.ppSeason.endOld({querySelectorAll: () => [el]}, new Date(moment));
-  return el.hidden ? later || "" : yet;
+// Any box of a group on show hides the later sentence (the site's CSS).
+const out = page.replace(/((?:<(\\w+)[^>]*data-from[^>]*>[^<]*<\\/\\2>)+)(<span class="pp-dl-later">([^<]*)<\\/span>)?/g, (whole, boxes, tag, _, later) => {
+  for (const [, attrs, yet] of boxes.matchAll(/<\\w+([^>]*)>([^<]*)<\\/\\w+>/g)) {
+    const el = {hidden: / hidden/.test(attrs), getAttribute: n => (attrs.match(new RegExp(n + '="([^"]*)"')) || [])[1] || null};
+    box.ppSeason.endOld({querySelectorAll: () => [el]}, new Date(moment));
+    if (!el.hidden) return yet;
+  }
+  return later || "";
 });
 console.log(out);"""
     done = subprocess.run(["node", "-e", script], input=json.dumps([page, moment]), capture_output=True, text=True, cwd=ROOT, check=True)
@@ -37,6 +41,7 @@ def test_not_in_yet_until_six_and_then_we_could_not_find_it(monkeypatch):
     for moment in ("2026-12-27T18:00:00Z", "2026-12-28T09:00:00Z", "2026-12-26T12:00:00Z"):
         said = _shown(top, moment)
         assert "We couldn't find this week's newsletter." in said and "Not in yet" not in said, moment
+    assert "Not in yet" in _shown(top, "2027-01-03T10:00:00Z"), "next Sunday morning, before that day's harvest is on the site"
     assert "Not in yet" in _shown(top, "2026-12-27T12:59:00-05:00"), "a reader in New York sees what a reader in Dublin sees"
     assert not re.search(r"<span[^>]*pp-dl-yet[^>]*(?<!hidden)>", top), "without the script the later sentence stands"
     assert "no newsletter" not in page.lower(), "it could be online"

@@ -148,7 +148,7 @@ JS = r"""
  function norm(s){s=String(s).toLowerCase();try{s=s.normalize('NFD').replace(/[\u0300-\u036f]/g,'');}catch(x){}return s.replace(/[^a-z0-9 ]+/g,' ').replace(/\s+/g,' ').trim();}
  function load(cb){if(list)return cb();waiting.push(cb);if(loading)return;loading=true;
   fetch('/assets/parish-find.json', {cache:'no-cache'}).then(function(r){return r.json();}).then(function(j){list=j.map(function(r){return{n:r[0],d:r[1],u:r[2],status:r[4],k:norm(r[0]+" "+(r[3]||""))};});waiting.forEach(function(f){f();});waiting=[];}).catch(function(){loading=false;waiting=[];});}
- function yet(){var t=(root.getAttribute('data-yet')||'').split('/'),n=new Date();return t.length===2&&n>=new Date(t[0])&&n<new Date(t[1]);}
+ function yet(){var n=new Date();return ['data-yet','data-yet-next'].some(function(a){var t=(root.getAttribute(a)||'').split('/');return t.length===2&&n>=new Date(t[0])&&n<new Date(t[1]);});}
  function show(){var q=norm(inp.value);res.textContent='';if(q.length<2){res.hidden=true;return;}
   var a=[],b=[];list.forEach(function(p){var i=p.k.indexOf(q);if(i===0)a.push(p);else if(i>0)b.push(p);});
   var hits=a.concat(b).slice(0,8);res.hidden=false;
@@ -181,15 +181,15 @@ def diocese_for(rel: str, text: str) -> str:
 
 
 @lru_cache(maxsize=1)
-def _until_six() -> str:
+def _until_six(weeks_on: int = 0) -> str:
     """The Sunday of the last harvest until six, for the find box: "Not in yet" (scripts/not_in_yet.py)."""
-    from scripts.not_in_yet import until_six
+    from scripts.not_in_yet import next_week, until_six
 
     try:
         week = json.loads((REPO / "parishes" / "parish_status.json").read_text(encoding="utf-8")).get("target_date")
     except (OSError, ValueError):
         return ""
-    return "/".join(until_six(week) or ())
+    return "/".join(until_six(next_week(week) if weeks_on else week) or ())
 
 
 def header_html(slug: str) -> str:
@@ -206,7 +206,7 @@ def header_html(slug: str) -> str:
     else:
         mail = '<a href="/email/">Weekly email</a>'
     return (
-        f'<div id="{ID}" role="banner" data-yet="{_until_six()}">\n<style>{CSS}</style>\n'
+        f'<div id="{ID}" role="banner" data-yet="{_until_six()}" data-yet-next="{_until_six(1)}">\n<style>{CSS}</style>\n'
         '<div class="pp-bar"><div class="pp-in">'
         '<a class="pp-brand" href="/"><img src="/assets/logo-mark.png" width="29" height="34" alt="">'
         '<span class="pp-word">Parish Press</span></a>'

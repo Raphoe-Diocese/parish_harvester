@@ -12,7 +12,7 @@ from __future__ import annotations
 
 import json
 import re
-from datetime import date, datetime, time, timezone
+from datetime import date, datetime, time, timedelta, timezone
 from functools import lru_cache
 from pathlib import Path
 from urllib.parse import urlparse
@@ -23,7 +23,7 @@ SIX = 18
 YET = "Not in yet. Please check again after six."
 NOT_FOUND = "We couldn't find this week's newsletter."
 NEVER = "We haven't found this parish's newsletter online."
-CSS = ".pp-dl-yet:not([hidden])+.pp-dl-later{display:none}"
+CSS = ".pp-dl-yet:not([hidden])~.pp-dl-later{display:none}"
 
 _DOCUMENT = re.compile(r"\.(?:pdf|docx?|jpe?g|png|webp)(?:$|[?#])", re.I)
 _OF_AN_EARLIER_YEAR = re.compile(r"/(?:19\d\d|20[01]\d|202[0-5])/")
@@ -39,11 +39,21 @@ def until_six(week: str) -> tuple[str, str] | None:
     return tuple(datetime.combine(day, time(hour), dublin).astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%MZ") for hour in (0, SIX))
 
 
+def next_week(week: str) -> str:
+    """The Sunday after *week*: a page built this week still stands there on that Sunday's morning."""
+    try:
+        return (date.fromisoformat(str(week)[:10]) + timedelta(days=7)).isoformat()
+    except ValueError:
+        return ""
+
+
 def by_the_clock(week: str, yet: str = YET, later: str = NOT_FOUND) -> str:
-    """Both sentences, as HTML: *yet* on the Sunday *week* until six, *later* at any other time."""
+    """Both sentences, as HTML: *yet* until six on the Sunday *week* and on the next one, *later* at any other time."""
     if not (when := until_six(week)):
         return later
-    return f'<span class="pp-dl-yet" data-from="{when[0]}" data-until="{when[1]}" hidden>{yet}</span><span class="pp-dl-later">{later}</span>'
+    boxes = "".join(f'<span class="pp-dl-yet" data-from="{start}" data-until="{end}" hidden>{yet}</span>'
+                    for start, end in (when, until_six(next_week(week))))
+    return f'{boxes}<span class="pp-dl-later">{later}</span>'
 
 
 @lru_cache(maxsize=1)
