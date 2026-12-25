@@ -24,6 +24,24 @@ def wrap(name, says):
             seen.append({"t": round(time.time() - t0, 1), "what": name, "arg": what[:700].decode("utf-8", "replace") if isinstance(what, bytes) else str(what)[:300], "size": len(what) if isinstance(what, bytes) else None, "who": who()})
         return r
     setattr(hc, name, new)
+import shutil
+import harvester.fetcher as fe, harvester.replay as rp
+real_cap = fe.classify_page_capped_pdf
+def cap(dest, **k):
+    r = real_cap(dest, **k)
+    if r is not None and Path(dest).is_file() and Path(dest).stat().st_size < 9_000_000:
+        shutil.copy(dest, out / "files" / f"{k['key']}-capped-{r.status}.pdf")
+    return r
+fe.classify_page_capped_pdf = cap
+real_verify = rp._verify_bulletin_pdf
+def verify(dest, *a, **k):
+    try:
+        return real_verify(dest, *a, **k)
+    except Exception as exc:
+        if "Too many" in str(exc) and Path(dest).is_file() and Path(dest).stat().st_size < 9_000_000:
+            shutil.copy(dest, out / "files" / f"{Path(dest).stem}-toomany.pdf")
+        raise
+rp._verify_bulletin_pdf = verify
 t0 = time.time()
 wrap("shown", bool); wrap("leave_alone", lambda r: True); wrap("left_alone", bool)
 is_it = hc.is_its_address
@@ -48,6 +66,7 @@ for bucket in ("downloaded", "html_links", "skipped", "failed", "stale_rejected"
         if bucket == "downloaded":
             pdf = Path("Bulletins/current") / (item.get("file") or f"{key}.pdf")
             try:
+                if pdf.stat().st_size < 6_000_000: shutil.copy(pdf, out / "files" / f"{key}.pdf")
                 d = pymupdf.open(pdf); row["pages"] = d.page_count; text = " ".join(bf.read_pdf_page_texts(pdf)); row["typed"] = len(re.findall(r"[^\W\d_]{3,}", text)); row["whose"] = pm.whose(text, key); row["text"] = re.sub(r"\s+", " ", text)[:1500]
             except Exception as exc:
                 row["problem"] = f"{type(exc).__name__}: {exc}"

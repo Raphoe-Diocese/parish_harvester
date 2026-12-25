@@ -15,11 +15,11 @@ jobs:
       fail-fast: false
       max-parallel: 13
       matrix:
-        diocese: [achonry_diocese, ardagh_diocese, armagh_diocese, cashel_and_emly_diocese, clogher_diocese, derry_diocese, down_and_connor, dublin_diocese, ferns_diocese, galway_diocese, kildare_and_leighlin_diocese, kilmore_diocese, limerick_diocese, meath_diocese, ossory_diocese]
+        diocese: [achonry_diocese, ardagh_diocese, armagh_diocese, cashel_and_emly_diocese, clogher_diocese, cloyne_diocese, cork_and_ross, derry_diocese, down_and_connor, dublin_diocese, ferns_diocese, galway_diocese, kildare_and_leighlin_diocese, kilmore_diocese, limerick_diocese, meath_diocese, ossory_diocese, tuam_diocese]
     steps:
       - uses: actions/checkout@v5
         with:
-          ref: main
+          ref: claude/sunday-ready
           persist-credentials: false
       - uses: actions/checkout@v5
         with:
