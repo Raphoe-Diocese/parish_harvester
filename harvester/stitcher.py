@@ -383,7 +383,7 @@ def stitch_mega_pdf(
                     from .paper_marks import is_its_newsletter
 
                     fresh_heading = _fresh_five_page_heading_date(pdf_path, target)
-                    if fresh_heading is None and not is_its_newsletter(pdf_path, parish_key):
+                    if fresh_heading is None and not is_its_newsletter(pdf_path, parish_key, target):
                         print(
                             f"    ⚠️  Skipping {parish_key}: {page_count} pages exceeds "
                             f"the {page_limit}-page bulletin limit (likely a full document)"

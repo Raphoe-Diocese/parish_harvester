@@ -133,14 +133,16 @@ def next_addresses(url: str, week: date, target: date) -> list[str]:
     return out
 
 
-def own_names(website: str, target: date, path: Path | None = None) -> list[str]:
-    """This Sunday's address on *website*, going by the names of the newsletters that stood there on the last Sundays.
+def own_names(parish: str, website: str, target: date, path: Path | None = None) -> list[str]:
+    """This Sunday's address on *website*, going by the names that the newsletters of this parish had there on the last Sundays.
+    Only of this parish: 42 websites carry the papers of several (mayo.ie, dioceseofkerry.ie, churchtv.ie).
 
     Until 25/12/2026 the harvest tried a dozen names of other websites on each one instead ("Newsletter-27th-December-2026-The-Holy-Family.pdf").
     None was there in 69 tries, and the doorkeepers of the websites took us for a burglar: Inistioge, Horeswood and Cavan shut the door.
     """
     host = _host(f"https://{website}")
-    last = sorted(((week, url) for trail in trails(path or WHERE_FOUND).values() for week, url in trail.items() if _host(url) == host), reverse=True)
+    trail = trails(path or WHERE_FOUND).get(parish) or {}
+    last = sorted(((week, url) for week, url in trail.items() if _host(url) == host), reverse=True)
     return list(dict.fromkeys(new for week, url in last[:4] for new in next_addresses(url, date.fromisoformat(week), target)))
 
 
@@ -161,6 +163,11 @@ def always_dated(parish: str) -> bool:
 
 # Wix answers a question for a WordPress address with "Checking your request", and the whole website is shut to us from then on (Cooley, 25/12/2026).
 WORDPRESS = re.compile(r"/wp-(?:content|includes|json)/", re.I)
+
+
+def on_wordpress(website: str) -> bool:
+    """Did a newsletter ever stand on this website as WordPress keeps its files?"""
+    return any(_host(url) == _host(website) and WORDPRESS.search(url) for trail in trails(WHERE_FOUND).values() for url in trail.values())
 
 # ── What a parish's website offers ──────────────────────────────────────
 

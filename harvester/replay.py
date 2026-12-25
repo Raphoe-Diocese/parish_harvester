@@ -1531,7 +1531,8 @@ async def _try_sunday_upload_pdf(
         f"{target_date.month:02d}/"
     )
     proved = [folder + name for name in extra_sunday_names(parsed.netloc, target_date)]
-    own = [url for url in own_names(parsed.netloc, target_date) if urlparse(url).path.lower().endswith(".pdf")]
+    # The file is called after its parish.
+    own = [url for url in own_names(dest.stem, parsed.netloc, target_date) if urlparse(url).path.lower().endswith(".pdf")]
     if browser is not None and proved:
         try:
             body = await asyncio.wait_for(_browser_pdf_bytes(browser, proved[0]), 25)
@@ -2698,10 +2699,29 @@ def _score_http_scrape_pdf_hrefs(
         if found and found <= ahead:
             scored.append((found, href))
     # Sutton (25/12/2026): "Christmas-Timetable-2026_V1.pdf" stood in for the 27th and beat "Newsletter-50-26th-December.pdf",
-    # the newsletter itself, for a day. A paper that names this weekend goes before every one that names no day.
-    if any(target_date - timedelta(days=2) <= found <= target_date for found, href in scored if href not in stand_ins):
+    # the newsletter itself, for a day. A newsletter that names this weekend goes before every file that names no day. Only a newsletter:
+    # beside "Christmas-Mass-Times-26th-December.pdf" the file without a day may well be it.
+    if any(
+        target_date - timedelta(days=2) <= found <= target_date and _called_as_the_newsletter(href, (labels or {}).get(href, ""), previous_url)
+        for found, href in scored if href not in stand_ins
+    ):
         scored = [(found, href) for found, href in scored if href not in stand_ins]
     return scored
+
+
+def _called_as_the_newsletter(href: str, label: str, previous_url: str | None) -> bool:
+    """Is a file called a newsletter, or as the last newsletter of the parish was but for the date ("13Dec26.pdf", "27Dec26.pdf")?"""
+    from .last_look import _NEWS
+
+    def without_date(url: str) -> str:
+        name = re.sub(r"\.\w{3,4}$", "", unquote(urlparse(url).path).rsplit("/", 1)[-1])
+        name = re.sub(r"(?i)(?<![a-z])(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]{0,6}(?![a-z])|(?<=\d)(?:st|nd|rd|th)(?![a-z])|\d", " ", name)
+        return " ".join(re.findall(r"[a-z]{2,}", name.lower()))
+
+    if _NEWS.search(re.sub(r"[-_.+]", " ", f"{unquote(urlparse(href).path.rsplit('/', 1)[-1])} {label}")):
+        return True
+    words = without_date(href)
+    return not words or bool(previous_url) and words == without_date(previous_url)
 
 
 def _newest_dated_post_url_from_listing(
@@ -2949,8 +2969,8 @@ async def _print_brain_html(
         await context.close()
 
 
-def _brain_candidates(html: str, page_url: str, target: date) -> list:
-    """What the page offers, and this Sunday's file by the names that the newsletters of this website had.
+def _brain_candidates(html: str, page_url: str, target: date, parish: str) -> list:
+    """What the page offers, and this Sunday's file by the names that the newsletters of this parish had there.
 
     Names of other websites are not tried here: none was ever there, and a row of missing files closes the door (last_look.own_names).
     """
@@ -2960,7 +2980,7 @@ def _brain_candidates(html: str, page_url: str, target: date) -> list:
     found = [item for item in invent_candidates(html, page_url, target) if item.strategy_id != "predicted_dated_pdf"]
     known = {item.url for item in found}
     return found + [Candidate(strategy_id="predicted_dated_pdf", url=url, kind="invented", why="the name of its last newsletters, with this Sunday's date")
-                    for url in own_names(urlparse(page_url).netloc, target) if url not in known]
+                    for url in own_names(parish, urlparse(page_url).netloc, target) if url not in known]
 
 
 async def _try_newsletter_brain(
@@ -2984,7 +3004,7 @@ async def _try_newsletter_brain(
 
     async def _save_first_weekend_file(page_html: str, page_url: str):
         for item in weekend_files(
-            _brain_candidates(page_html, page_url, target_date),
+            _brain_candidates(page_html, page_url, target_date, dest.stem),
             target_date,
         )[:8]:
             saved = await _save_brain_file(item.url, dest)
@@ -2999,7 +3019,7 @@ async def _try_newsletter_brain(
         saved = await _save_first_weekend_file(html or "", listing_url)
         if saved:
             return saved
-        picked = choose(_brain_candidates(html, listing_url, target_date), target_date)
+        picked = choose(_brain_candidates(html, listing_url, target_date, dest.stem), target_date)
         verdict = candidate_verdict(picked, target_date) if picked is not None else None
         if picked is None or not _brain_this_weekend(verdict, target_date):
             for section in section_links(html, listing_url)[:2]:
@@ -3007,7 +3027,7 @@ async def _try_newsletter_brain(
                 if not section_html:
                     continue
                 inner = choose(
-                    _brain_candidates(section_html, section, target_date), target_date
+                    _brain_candidates(section_html, section, target_date, dest.stem), target_date
                 )
                 if inner is None or _brain_url_kind(inner.url) == "html":
                     continue
@@ -3022,7 +3042,7 @@ async def _try_newsletter_brain(
         if picked.strategy_id == "dated_bulletin_post" or _brain_url_kind(url) == "html":
             post_html = await _brain_fetch_html(url)
             if post_html:
-                inner = choose(_brain_candidates(post_html, url, target_date), target_date)
+                inner = choose(_brain_candidates(post_html, url, target_date, dest.stem), target_date)
                 if inner is not None and _brain_url_kind(inner.url) != "html":
                     inner_verdict = candidate_verdict(inner, target_date)
                     if _brain_this_weekend(inner_verdict, target_date):
@@ -5504,7 +5524,7 @@ def _verify_bulletin_pdf(
                 return
         from .paper_marks import is_its_newsletter
 
-        if is_its_newsletter(dest, dest.stem):  # the file is called after its parish
+        if is_its_newsletter(dest, dest.stem, target):  # the file is called after its parish
             return
         dest.unlink(missing_ok=True)
         raise ValueError(
