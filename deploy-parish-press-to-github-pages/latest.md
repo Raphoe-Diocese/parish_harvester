@@ -1,10 +1,10 @@
-# Deploy Parish Press to GitHub Pages — run 51773724534
+# Deploy Parish Press to GitHub Pages — run 51802684048
 
-- Title: Merge pull request #860 from Raphoe-Diocese/claude/new-year
-- Event: push · branch main · commit b0bd6c9b
-- Started: 2026-12-25T10:54:38Z · updated: 2026-12-25T11:00:49Z
+- Title: Merge pull request #861 from Raphoe-Diocese/claude/sunday-ready
+- Event: push · branch main · commit 08672372
+- Started: 2026-12-25T14:52:31Z · updated: 2026-12-25T14:59:48Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/51773724534
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/51802684048
 
 ## Jobs
 
@@ -15,4 +15,4 @@
 
 - warning: 1
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/51773724534) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/51802684048) for details.
