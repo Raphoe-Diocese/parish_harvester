@@ -227,9 +227,15 @@
       color: #fff;
       flex: 0 0 auto;
     }
-    .pdf-inpage-backup { display: flex; gap: 8px; flex-wrap: wrap; }
-    .pdf-inpage-backup a { color: #fff; font-weight: 700; font-size: 0.85rem; }
-    .pdf-inpage-status { padding: 10px 12px; background: #1f3d3c; color: #d8f0ee; font-size: 0.9rem; }
+    /* Open PDF (left) / Download (right) buttons; same rules as the
+       pp-pdf-toolbar-style block that pdf-inpage-viewer.js injects. */
+    .pdf-inpage-toolbar .pdf-inpage-backup{display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:8px;width:100%}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-width:44px;min-height:44px;padding:8px 18px;background:#166678;color:#fff;border:2px solid #fff;border-radius:8px;font-weight:700;font-size:1rem;line-height:1.2;text-decoration:none;white-space:nowrap;cursor:pointer}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab:hover,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download:hover{background:#fff;color:#166678}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab:focus-visible,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download:focus-visible{outline:3px solid #ffd89a;outline-offset:2px}
+    .pdf-inpage-status { padding: 10px 12px; background: #166678; color: #fff; font-size: 0.9rem; }
+    html body .pdf-inpage-viewer .pdf-inpage-status{background:#166678;color:#fff;border-top:1px solid rgba(255,255,255,.2)}
+    html body .pdf-inpage-viewer .pdf-inpage-status.is-error{background:#ffd89a;color:#3b1f00;border-top-color:#8a5a00}
     .pdf-inpage-pages {
       box-sizing: border-box;
       flex: 0 0 auto;
@@ -988,13 +994,12 @@
   <div class="page">
     
     <header class="header has-hero" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/b/b5/Ennis_-_Ennis_Cathedral_-_20180705195117.jpg/1280px-Ennis_-_Ennis_Cathedral_-_20180705195117.jpg');background-position:center 35%;">
-      <a class="back-link" href="../../dioceses/killaloe/index.html" target="_blank" rel="noopener noreferrer">← Back to Killaloe newsletters</a>
+      <a class="back-link" href="../../dioceses/killaloe/index.html">← Back to Killaloe newsletters</a>
       <p class="diocese-label">KILLALOE</p>
       <h1>Newmarket-on-Fergus (includes Shannon &amp; Sixmilebridge) Parish Bulletin</h1>
-      <p class="stale-note">This is the newsletter from 13/12/2026 — this week&#x27;s isn&#x27;t online yet</p>
       <p class="hero-text">Mass times, notices and parish news from Newmarket-on-Fergus (includes Shannon &amp; Sixmilebridge).</p>
       
-      <p class="meta">This is the newsletter from 13/12/2026 — this week&#x27;s isn&#x27;t online yet.</p>
+      <p class="meta">Bulletin for Newmarket-on-Fergus (includes Shannon &amp; Sixmilebridge). Also in the Killaloe Diocese newsletters.</p>
       <a class="download-link-top pdf-force-download" href="newmarketonfergus.pdf" download="newmarketonfergus.pdf">Download (PDF)</a>
     </header>
     
@@ -1054,7 +1059,7 @@
       <div id="ocr-panel"><header class="ocr-parish-masthead" id="ocr-parish-newmarket-on-fergus-includes-shannon-sixmilebridge" data-parish-name="Newmarket-on-Fergus (includes Shannon &amp; Sixmilebridge)"><h2 class="ocr-parish-name">Newmarket-on-Fergus (includes Shannon &amp; Sixmilebridge)</h2></header>
 <p class="page-label">Page 1</p>
 <p>Tradaree Pastoral Area Newsletter</p>
-<p>3rd Sunday of Advent December 12th &amp; 13th</p>
+<p>4th Sunday of Advent 20th December 2026</p>
 <p>Parishes of Newmarket on Fergus, Shannon &amp; Sixmilebridge</p>
 <p>Tradaree Ministry Team: Priests: Fr. Albert McDonnell P.P, <a href="tel:+353857811823" style="color:#1d4ed8;font-weight:600;">085 7811823</a>, <a href="mailto:a.mcdonnell@killaloediocese.ie" target="_blank" rel="noopener noreferrer">a.mcdonnell@killaloediocese.ie</a></p>
 <p>Fr. Michael Geragthy Co. P.P. <a href="tel:+353879926519" style="color:#1d4ed8;font-weight:600;">087 9926519</a>, Fr. Tom Whelan Co. P.P. <a href="tel:+353872730299" style="color:#1d4ed8;font-weight:600;">087 2730299</a>, Fr. Damien Nolan Co. P.P. <a href="tel:+353868396636" style="color:#1d4ed8;font-weight:600;">086 8396636</a></p>
@@ -1064,13 +1069,14 @@
 <p>Newmarket Church: Tue - Fri 9.30am. Sat 6pm.</p>
 <p>Carrigerry Church: Sun 9am. Wells Church Sun 10.30am</p>
 <p>Shannon Parish</p>
-<p>Mary Immaculate: Mon - Communion Liturgy 10am. Tue - Fri 10am.</p>
-<p>Sat 11am. Sun 10.30am</p>
-<p>Ss. John &amp; Paul Church: Mon &amp; Fri 7pm. Sat 6.30pm. Sun 12 noon.</p>
+<p>Mary Immaculate: Mon - Communion Liturgy 10am.</p>
+<p>Tue - Fri 10am. Sat 11am. Sun 10.30am</p>
+<p>Ss. John &amp; Paul Church: Mon &amp; Fri 7pm. Sat 6.30pm.</p>
+<p>Sun 12 noon.</p>
 <p>Sixmilebridge</p>
-<p>Sixmilebridge Church: Mon, Wed to Fri 9.30am. Tue - Communion Liturgy</p>
-<p>9.30am. Sat 7.30pm. Sun 12 noon.</p>
-<p>Kilmurry Church: Sun 9am</p>
+<p>Sixmilebridge Church: Mon, Wed to Fri 9.30am.</p>
+<p>Tue - Communion Liturgy 9.30am. Sat 7.30pm.</p>
+<p>Sun 12 noon. Kilmurry Church: Sun 9am</p>
 <p>Tradaree Parish Offices</p>
 <p>Newmarket-on-Fergus - Mary <a href="tel:+35361368127" style="color:#1d4ed8;font-weight:600;">061-368127</a></p>
 <h4 class="b-sub">Email</h4>
@@ -1089,215 +1095,157 @@
 <p>Open Tue - Fri 10am to 12 noon</p>
 <p>Newsletter Deadline: Please note that the deadline for items to be included in the newsletter is</p>
 <p>Wed 12 noon</p>
-<p>Restructuring of Dioceses: Ireland</p>
-<p>currently has 26 Catholic dioceses.</p>
-<p>Reflecting the ongoing changes in</p>
-<p>Irish society and faith communities,</p>
-<p>a process is currently underway to</p>
-<p>reduce the number of our dioceses.</p>
-<p>Bishop Monahan is inviting the</p>
-<p>people of Killaloe diocese to</p>
-<p>express their views regarding</p>
-<p>which other diocese(s) Killaloe</p>
-<p>should amalgamate with. You will</p>
-<p>find a link to this survey using this</p>
-<p>QR code.</p>
-<p>Shannon</p>
-<p>Christmas Mass Schedule</p>
-<p>Christmas Eve:</p>
-<p>4pm Mary Immaculate Church</p>
-<p>6pm SS John and Paul Church</p>
-<p>8pm Mary Immaculate Church</p>
-<p>Midnight SS John and Paul Church</p>
-<p>Christmas Day:</p>
-<p>10am Carrigoran House</p>
-<p>10am SS John and Paul Church</p>
-<p>11am Mary Immaculate Church</p>
-<p>12 noon SS John and Paul Church</p>
-<p>St. Stephen’s Day:</p>
-<p>11am Mary Immaculate Church</p>
-<p>Vigil Mass:</p>
-<p>6.30pm SS John and Paul Church</p>
-<p>Sunday 27th Dec.</p>
-<p>10.30am Mary Immaculate Church</p>
-<p>12 noon SS John and Paul Church</p>
-<p>Christmas week Tues 29th Dec–Fri 1st Jan:</p>
-<p>11am Mary Immaculate Church</p>
-<p>No evening Mass in SS John and Paul Church Christmas</p>
-<p>week.</p>
-<p>Mercy on the Mall: The sacrament of reconciliation in</p>
-<p>preparation for Christmas will be available at Shannon Town</p>
-<p>Centre on Tuesday, 15 December from 12noon until 5pm.</p>
-<p>Several priests from our pastoral area and beyond will be</p>
-<p>available. All welcome.</p>
-<p>Tradaree Pastoral Area Reconciliation Service in Ss John</p>
-<p>&amp; Paul’s Church Tuesday 22nd December at 7pm. All</p>
-<p>welcome.</p>
-<p>Advent Guided Prayer: The Visitation, Sharing</p>
-<p>God’s Joy The last advent prayer evening will take place on</p>
-<p>Thur 17th Dec at 7.30pm in Our Lady of the Rosary Church,</p>
-<p>Newmarket on Fergus. Join us in the spirit of Advent for a</p>
-<p>peaceful, guided prayer experience to prepare your heart for the</p>
-<p>coming season.</p>
-<p>Our Lady of the Rosary Church Choir</p>
-<p>It is great to see some new singers the last few weeks.</p>
-<p>Claire O’Dea has been working with the choir and</p>
-<p>preparing for Christmas. We are still hoping one or more</p>
-<p>musicians will join so the choir can continue in the new</p>
-<p>year.</p>
-<p>Carrigerry Church Christmas Choir: A call out also</p>
-<p>to the congregation, musicians &amp; singers in Carrigerry</p>
-<p>Church to join the Christmas Choir.</p>
-<p>The Feast of St</p>
-<p>Flannan, the patronal</p>
-<p>feast of our diocese,</p>
-<p>will be celebrated on</p>
-<p>Friday, 18 December.</p>
-<p>Diocesan Pastoral Council update: The DPC made up on representatives</p>
-<p>from the pastoral areas met on Wednesday 9th of December. The synodal</p>
-<p>pathway, ministry, safeguarding, catechesis, communications, pastoral</p>
-<p>planning, youth ministry, Migrants, Refugees, Justice and Peace were on the</p>
-<p>agenda and there was also discussion on the proposed amalgamation of</p>
-<p>dioceses. Next meeting is in February 2027</p>
-<p>Flag Day</p>
-<p>Shannon St. Vincent de Paul will hold a fundraising flag day in Skycourt</p>
-<p>Shopping Centre on Friday, 18th December from 9am to 5pm. They look</p>
-<p>forward to the usual super support from the community.</p>
-<p>Newmarket-on-Fergus (Shannon, Sixmilebridge)</p>
+<p>Blood Donations West County Hotel Tuesday</p>
+<p>29th &amp; Wednesday 30th December 3:50pm –</p>
+<p>7:10pm. Please phone 1800 222 111 for</p>
+<p>appointment.</p>
+<p>Tradaree Parish Offices Christmas Break.</p>
+<p>The offices will be closed from December</p>
+<p>24th until January 5th. (Newmarket office will</p>
+<p>not reopen until Wed 6th)</p>
+<p>Any items for inclusion in the December 26th</p>
+<p>&amp; 27th plus January 2nd &amp; 3rd newsletters</p>
+<p>please submit by this Tuesday 22nd.</p>
+<p>We would like to wish all our parishioners a</p>
+<p>blessed Christmas.</p>
+<p>Pastoral Area Church Collections</p>
+<p>12th /13th Dec</p>
+<p>As ever, we are grateful for your continued</p>
+<p>support and great generosity.</p>
+<p>Newmarket: €1775.28</p>
+<p>Sixmilebridge: €1,109.78.</p>
+<p>Shannon along with the Feast of the Immaculate</p>
+<p>Conception collection was €2,900.</p>
+<p>The Priests’ Collection will be taken up on</p>
+<p>Christmas Day and over the Christmas period</p>
+<p>Newmarket-on-Fergus (includes Shannon &amp; Sixmilebridge)</p>
 <hr>
 <p class="page-label">Page 2</p>
 <h3 class="b-head">Mass Intentions</h3>
 <p>Parish Notes</p>
-<p>M</p>
-<p>I</p>
 <p>i</p>
 <p>Newmarket-on-Fergus</p>
-<p>Sat 12th Dec 6pm Newmarket: Paddy and Ellen Lynch.</p>
-<p>Patrick and Donal McCormack. Betty Murphy. McNamara</p>
-<p>Family Ballygireen. Pakie Joe Kennelly. Pat McCoy. Noirín</p>
-<p>Brennan. Karen Brennan</p>
-<p>Sun 13th Dec 10.30am Wells: Tom Ryan. Michael and Marie</p>
-<p>Crowe and deceased members of the Crowe family.</p>
-<p>Maureen and Bob O’Donnell. Michael and Dan Meskell.</p>
-<p>Sat 19th Dec Newmarket: Mary Maxwell. Maria Piech. Michael and</p>
-<p>Maureen McMahon. Elsie and Ned Whitney. Mary Shanagher.</p>
-<p>Deceased members of the Flannery Family, Mause.</p>
-<p>Sun 20th Dec Carrigerry: John McBride. (1st A)</p>
-<p>Sun 20th Dec Wells: Bridie Hickey.</p>
+<p>Sat 19th Dec 6pm Newmarket:</p>
+<p>Mary Maxwell. Maria Piech. Michael and Maureen McMahon.</p>
+<p>Elsie and Ned Whitney. Mary Shanagher. Deceased</p>
+<p>members of the Flannery Family, Mause.</p>
+<p>Sun 20th Dec 9am Carrigerry: John McBride. (1st A)</p>
+<p>Sun 20th Dec 10.30am Wells: Bridie Hickey.</p>
+<p>Thur 24th Dec 6pm Newmarket Chris Bannon</p>
+<p>Thur 24th Dec 8pm Wells Margaret Egan. Peig and Donal</p>
+<p>Dinan</p>
+<p>Sun 27th Dec 10.30am Wells Dr Pamela Conroy</p>
+<h3 class="b-head">Recent Deaths</h3>
+<p>Pray for the happy repose of the souls of</p>
+<p>Seán Considine brother of Mary Enright, Drumline and Phyllis</p>
+<p>Griffin, Cluain Dara. May they rest in peace.</p>
 <p>Sixmilebridge</p>
-<p>Sat. 12th Dec. 7.30 Michael Keogh</p>
-<p>Sun. 13th Dec.12 Noon: Peter, Betty, James &amp; Catherine</p>
-<p>McNamara.</p>
+<p>Sat. 19th Dec. 7.30 p.m. Mick &amp; Ann O’Shea</p>
 <p>Sun. 20th Dec. 9 a.m. KM. Tom Frost (Months Mind). Mary</p>
 <p>O’Connell. Joan + Peter Meehan.</p>
-<p>Sun. 20th Dec. 12 Noon: Tom Liddy. Liam Kiely. Maurice O’Kee</p>
-<p>We extend our prayers and sympathies to the Carroll Family, Cappa</p>
-<p>Lodge, on the death of Joe Carroll R.I.P. during the week. To the</p>
-<p>Chaplin Family, Newpark, on the death of Shane Chaplin R.I.P.</p>
-<p>during the week. To Marie Donnellan Ardane, on the death of her</p>
-<p>mother Maureen O’Halloran R.I.P. in Galway recently.</p>
+<p>Sun. 20th Dec. 12 Noon: Tom Liddy. Liam Kiely. Maurice</p>
+<p>O’Keeffe.</p>
+<p>Sat. 26th Dec. 7.30 p.m: Martin &amp; Johnny Cooney</p>
+<p>Sun. 27th Dec.12 Noon: Christy Moloney. Moloney Family.</p>
 <p>Shannon</p>
-<p>Fri. 11th Dec. 7pm J&amp;P: Jack and Mai Manley.</p>
-<p>Sat. 12th Dec. 11am M.I: Paddy Harte. Mary Power.</p>
-<p>Sat. 12th Dec. 6.30pm SSJ&amp;P: Eddie Winters Gemma</p>
-<p>Sheehan (1st Emma Carroll. Margaret Greaney. Sarah Lynch.</p>
-<p>Kay Madden. Stephen, Albert and Alan Dowie. James, Mary and</p>
-<p>Kevin Shiels. Maura and Joe Quinn. Pauline and Sharon Hickey.</p>
-<p>Sun. 13th Dec. 10.30am Dermot Murphy Christy</p>
-<p>and Gretta McDonagh.</p>
-<p>Sun. 13th Dec. 12 noon SSJ&amp;P: Kathleen O’Shea (1st A)</p>
-<p>remembering her husband, Ray O’Shea. Martin Abbott. Milcie</p>
-<p>Duff. Danny Dunne. Donal Magee. Mary O’Callaghan. Jimmy</p>
-<p>Wall.</p>
-<p>Mon. 14th Dec. 7pm SSJ&amp;P: Clare Monaghan Tony and</p>
-<p>Marie Alford. Michael Hickey. Gerry Nihill. Madge and Dick</p>
-<p>Power.</p>
-<p>Fri. 18th Dec. 10am Tommy Kirby (1st A)</p>
-<p>Fri. 18th Dec. 7pm SSJ&amp;P: Dr. Tom O’Dea and Nellie O’Dea.</p>
-<p>Sat. 19th Dec. 11am M.I: Mike Kelly (1st Susan O’Flaherty</p>
-<p>also remembering John, Agnes and Una McMahon. P.J. Corry.</p>
-<p>Sean McMahon. Tom Mannix.</p>
-<p>Sat. 19th Dec. 6.30pm SSJ&amp;P: Lourda Collopy (1st Charles</p>
-<p>Connolly. Michael Campion. Michael Moloney. Aoife Johnston</p>
-<p>and Nuala McCoy. James and Susan O’Shea.</p>
-<p>Sun. 20th Dec. 10.30am Audrey and John Carrig. Brian</p>
-<p>Collins. Martin Fitzgerald. Mary Ellen Hampton. Stephen Moran.</p>
-<p>Paddy McAllen.</p>
-<p>Sun. 20th Dec. 12 noon SSJ&amp;P: Tony English (1st Geraldine</p>
-<p>Griffin, Jim and Nono O’Brien. Pat Mellet. Peter and Mary</p>
-<p>Mundy, Martin and Bella Doyle, Hillary Doyle and Baby Alex</p>
-<p>Regan. Pat O’Callaghan.</p>
-<p>Mon. 21st Dec. 7pm SSJ&amp;P: Paul Cusack. Martin, Kathleen and</p>
-<p>Baby Martin John Clair.</p>
+<p>Sat. 19th Dec. 11am M.I: Mike Kelly (1st Susan</p>
+<p>O’Flaherty also remembering John, Agnes and Una</p>
+<p>McMahon. Sean McMahon. Tom Mannix.</p>
+<p>Sat. 19th Dec. 6.30pm SSJ&amp;P: Lourda Collopy (1st</p>
+<p>Charles Connolly. Michael Campion. Leanne Delaney.</p>
+<p>Michael Moloney. Aoife Johnston and Nuala McCoy.</p>
+<p>James and Susan O’Shea.</p>
+<p>Sun. 20th Dec. 10.30am Audrey and John Carrig.</p>
+<p>Brian Collins. Martin Fitzgerald. Mary Ellen Hanton.</p>
+<p>Stephen Moran. Paddy McAllen.</p>
+<p>Sun. 20th Dec. 12 noon SSJ&amp;P: Tony English (1st</p>
+<p>Geraldine Griffin, Jim and Nono O’Brien. Pat Mellett. Peter</p>
+<p>and Mary Mundy, Martin and Bella Doyle, Baby Alex Regan</p>
+<p>and Hillary Doyle. Pat O’Callaghan.</p>
+<p>Mon. 21st Dec. 7pm SSJ&amp;P: Paul Cusack. Martin,</p>
+<p>Kathleen</p>
+<p>and</p>
+<p>Baby</p>
+<p>Martin</p>
+<p>John</p>
+<p>Clair.</p>
+<p>George</p>
+<p>O’Shaughnessy,</p>
+<p>remembering</p>
+<p>Patsy</p>
+<p>and</p>
+<p>Tom</p>
+<p>O’Shaughnessy. Hannah McMahon. Gerard (Gerdy)</p>
+<p>McGettigan. Kathleen Logan. Baby Majella McMullan and</p>
+<p>deceased McMullan family. Nuala Cantillon (Birthday</p>
+<p>Remembrance).</p>
+<p>Sat. 26th Dec. 11am M.I: Mortimer and Kathleen Duggan.</p>
+<p>Sat. 26th Dec. 6.30pm SSJ&amp;P: Bernie O’Byrne. Maureen</p>
+<p>Kirby.</p>
+<p>Sun. 27th Dec. 10.30am John Farrell</p>
+<p>Sun. 27th Dec. 12 noon SSJ&amp;P: Josephine Molloy.</p>
+<p>Mon. 28th Dec. 7pm SSJ&amp;P: Kay (Kathleen) Doherty (1st</p>
+<p>Also Remembering: David Tyler. Dermot and Jean Maguire.</p>
+<p>Mary O’Halloran.</p>
+<p>We extend our prayers and sympathies to the family and friends</p>
+<p>of: Kathleen Hamilton, Cronan Park, Shannon. Michael Higgins,</p>
+<p>London, brother of Jarlath Higgins, Cul na Greine, Shannon. May</p>
+<p>they Rest in Peace.</p>
 <p>Newmarket-on-Fergus</p>
-<p>Church Collection: €1448, Thank you for your continued support.</p>
-<p>Parish Envelopes: The 2027 parish envelope boxes are ready for</p>
-<p>distribution. Sincere thanks to all our volunteer distributors, who give their</p>
-<p>time each year to deliver them to our parishioners</p>
-<p>Christmas schedule</p>
-<p>Christmas Eve – 24th December</p>
-<p>4pm – Carrigerry / 6pm – Newmarket on Fergus / 8pm – Wells</p>
-<p>Christmas Day - 25th December</p>
-<p>9am – Carrigerry / 10.30am – Wells / 12noon – Newmarket</p>
-<p>December 26th &amp; 27th: Weekend Mass times as usual</p>
-<p>Last Sunset of 2026: Mass as the sun sets for the final time on 2026 will</p>
-<p>be celebrated in The Church of Our Lady of the Rosary, Newmarket on</p>
-<p>Fergus at 4.30pm on Thursday, 31 December. All are welcome to gather in</p>
-<p>prayer as we thank the Lord for blessings received during 2026 and ask His</p>
-<p>protection in 2027 as a new year begins.</p>
-<p>The Epiphany of the Lord.</p>
-<p>10.30am – Newmarket on Fergus</p>
+<p>The Honk Bar Annual Charity Christmas quiz will take place on</p>
+<p>Tuesday 22nd December, teams of 4, €40, starting time 9pm. Quiz</p>
+<p>master Tom O’Dea, this year we are donating all funds raised to</p>
+<p>Obair Meals on Wheels and Shannon Senior Citizens, great spot</p>
+<p>prizes and great crack on the night. All are very welcome, and</p>
+<p>thanks to everyone who supports such great causes.</p>
+<p>Parking on Christmas Eve at the Wells Church: The Co-op shop,</p>
+<p>Clonmoney have kindly agreed to allow the use of their carpark on</p>
+<p>Christmas Eve for the Mass in Our Lady of the Wells Church. The</p>
+<p>carpark will be open from 6.45pm. We would be very grateful if</p>
+<p>some volunteers would help with the parking on the night.</p>
+<p>Newmarket Celtic has 16 fantastic prizes, with tickets €10 each</p>
+<p>or 3 for €25. All proceeds go towards our much-needed new</p>
+<p>clubhouse and community facility. To purchase tickets, simply</p>
+<p>scan the QR code on the attached poster or use the following link:</p>
+<p>Physical tickets available from local businesses or contact Colette</p>
+<p><a href="tel:+353868163243" style="color:#1d4ed8;font-weight:600;">0868163243</a></p>
 <p>Sixmilebridge</p>
-<p>Eucharistic Ministers next week – Team D</p>
-<p>Last week’s Collection was €1,408.55 Thank you for your continued</p>
-<p>support to our Parish.</p>
-<p>A selection of Parish Christmas Mass Bouquet Cards which include</p>
-<p>Novena of Masses are available (€5) in the Parish OAice.</p>
-<p>Remembrance Tree - we invite you to remember all those who cannot be</p>
-<p>here with us at Christmas by placing a card on our tree in Sixmilebridge</p>
-<p>Church.</p>
-<p>Co#ee Morning Friday December 18th at 11:30am in Sixmilebridge Library.</p>
-<p>4th class from Sixmilebridge NS will be singing some festive songs as well.</p>
-<p>All are Welcome.</p>
-<p>Christmas Schedule</p>
-<p>Christmas Eve: 7 pm Sixmilebridge and 9pm Kilmurry.</p>
-<p>Christmas Day: 9 am Kilmurry and 11am Sixmilebridge.</p>
-<p>Sixmilebridge G.A.A. Lotto: 13 15 21 32 Jackpot: €8,100</p>
-<p>Sixmilebridge N.S. is now accepting applications for admission to the</p>
-<p>school next year 2027/ 28 school year). The closing date is 17th</p>
-<p>February 2027. Visit the Admissions page on the website</p>
-<p>(<a href="https://www.sixmilebridgens.ie" target="_blank" rel="noopener noreferrer">www.sixmilebridgens.ie</a>) for application forms and further information.</p>
-<p>Kilmurry N.S. is now accepting applications for enrolment for the 2027/28</p>
-<p>school year. You can contact us for an application form at <a href="tel:+35361367623" style="color:#1d4ed8;font-weight:600;">061 367623</a> or</p>
-<p><a href="mailto:secretary@kilmurryns.com" target="_blank" rel="noopener noreferrer">secretary@kilmurryns.com</a> or download the form online from our webpage</p>
-<p>at <a href="https://www.kilmurry-ns.ie/enrolmentCompletedapplicationforms" target="_blank" rel="noopener noreferrer">https://www.kilmurry-ns.ie/enrolmentCompletedapplicationforms</a> can</p>
-<p>be posted to Kilmurry Sixmilebridge, Co Clare, V95 NX71 or emailed to</p>
-<p><a href="mailto:secretary@kilmurryns.com" target="_blank" rel="noopener noreferrer">secretary@kilmurryns.com</a> before 30th January 2027 please.</p>
+<p>Eucharistic Ministers next week – Team A</p>
+<p>A selection of Parish Christmas Mass Bouquet Cards which</p>
+<p>include Novena of Masses are available (€5) in the Parish Office.</p>
+<p>Remembrance Tree - we invite you to remember all those who</p>
+<p>cannot be here with us at Christmas by placing a card on our tree</p>
+<p>in Sixmilebridge Church.</p>
+<p>Boxes of Weekly Collection Envelopes for 2027 will be</p>
+<p>distributed over the next few weeks. Please keep an eye out for</p>
+<p>them particularly in bad weather as they do not fit into a lot of post</p>
+<p>boxes and may be left on top of the post box. We are so grateful for</p>
+<p>your support all year as it keeps the doors open and the heat on in</p>
+<p>our parish churches. If you do not receive a box of envelopes and</p>
+<p>would like to or if you would prefer to donate via online, please</p>
+<p>contact the Parish Office.</p>
+<p>Coffee Morning Friday December 18th at 11:30am in</p>
+<p>Sixmilebridge Library. 4th class from Sixmilebridge NS will be</p>
+<p>singing some festive songs as well. All are Welcome.</p>
+<p>Sixmilebridge G.A.A. Lotto: 11 18 21 34 Jackpot: €8,400</p>
+<p>Sixmilebridge &amp; Kilmurry N.S. are accepting applications for</p>
+<p>admission to the school next year. <a href="https://www.sixmilebridgens.ie" target="_blank" rel="noopener noreferrer">www.sixmilebridgens.ie</a> &amp;</p>
+<p><a href="mailto:secretary@kilmurryns.com" target="_blank" rel="noopener noreferrer">secretary@kilmurryns.com</a> for further information</p>
 <p>Shannon</p>
-<p>We extend our prayers and sympathies to the family and</p>
-<p>friends of: John Doyle, Tradaree Court, Shannon and late of Dun</p>
-<p>Laoghaire, Dublin. Catherine Kennedy Noonan, Limerick and</p>
-<p>formerly of Shannon. Mary Kelleher, Corofin, mother of Deirbhile</p>
-<p>Kelleher, teaching staff in St. Conaire’s school. May they Rest in</p>
-<p>Peace.</p>
-<p>Sanctuary Lamps: Donors intentions this week are for Teresa and</p>
-<p>Michael McAllen.</p>
-<p>Lions Club: Shannon Lions Club will be doing their annual visit to</p>
-<p>Carrigoran nursing home on Sunday 20th Dec. at 2pm. There will</p>
-<p>be Musicians, Singers and refreshments on the day. All are</p>
-<p>welcome.</p>
-<p>Last Sunday’s collection was €2079. As ever, we are grateful for your</p>
-<p>continued support and great generosity.</p>
-<h3 class="b-head">Parish Office</h3>
-<p>closed this</p>
-<p>Tuesday 15th December</p></div>
+<p>The Adoration Chapel will be closed from Wednesday, 23rd of</p>
+<p>December and will reopen on Monday, 4th of January. Adoration on</p>
+<p>Sunday in SS John and Paul Church will continue as normal.</p>
+<p>Goradiche gift cards are available in the Sacristy and Parish Office.</p>
+<p>They are priced at €10 each and all funds raised go to Goradiche</p>
+<p>Orphanage, Belarus. Thank you for contributions made to</p>
+<p>Goradiche of €120 this week.</p></div>
       <div class="note-box">Note: The text version is made automatically from the PDF and may contain errors, so please check the original PDF.</div>
     </div>
 
     <section class="parish-section">
       <h2 class="section-heading">Other KILLALOE Parishes</h2>
       <input id="parish-filter" class="parish-filter" type="search" placeholder="Filter parishes..." aria-label="Filter parishes" />
-      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="birr"><a class="parish-link" href="birr.html" target="_blank" rel="noopener noreferrer">Birr</a></li><li class="parish-item" data-name="bodyke (kilnoe and tuamgraney)"><a class="parish-link" href="bodyke.html" target="_blank" rel="noopener noreferrer">Bodyke (Kilnoe and Tuamgraney)</a></li><li class="parish-item" data-name="borrisokane"><a class="parish-link" href="borrisokane.html" target="_blank" rel="noopener noreferrer">Borrisokane</a></li><li class="parish-item" data-name="castleconnell and ahane"><a class="parish-link" href="castleconnell.html" target="_blank" rel="noopener noreferrer">Castleconnell and Ahane</a></li><li class="parish-item" data-name="clarecastle – ballyea (clare abbey)"><a class="parish-link" href="clarecastle.html" target="_blank" rel="noopener noreferrer">Clarecastle – Ballyea (Clare Abbey)</a></li><li class="parish-item" data-name="corofin (kilnaboy &amp; rath, includes crusheen, ruan &amp; dysart, tubber)"><a class="parish-link" href="corofin.html" target="_blank" rel="noopener noreferrer">Corofin (Kilnaboy &amp; Rath, includes Crusheen, Ruan &amp; Dysart, Tubber)</a></li><li class="parish-item" data-name="doonbeg (killard)"><a class="parish-link" href="doonbeg.html" target="_blank" rel="noopener noreferrer">Doonbeg (Killard)</a></li><li class="parish-item" data-name="doora-barefield (doora and kilraghtis)"><a class="parish-link" href="doorabarefield.html" target="_blank" rel="noopener noreferrer">Doora-Barefield (Doora and Kilraghtis)</a></li><li class="parish-item" data-name="ennis"><a class="parish-link" href="ennis.html" target="_blank" rel="noopener noreferrer">Ennis</a></li><li class="parish-item" data-name="inagh and kilnamona"><a class="parish-link" href="inaghkilnamona.html" target="_blank" rel="noopener noreferrer">Inagh and Kilnamona</a></li><li class="parish-item" data-name="kilkee (kilfearagh)"><a class="parish-link" href="kilkee.html" target="_blank" rel="noopener noreferrer">Kilkee (Kilfearagh)</a></li><li class="parish-item" data-name="killimer and knockerra"><a class="parish-link" href="killimer.html" target="_blank" rel="noopener noreferrer">Killimer and Knockerra</a></li><li class="parish-item" data-name="kilmaley inch &amp; connolly"><a class="parish-link" href="kilmaley.html" target="_blank" rel="noopener noreferrer">Kilmaley Inch &amp; Connolly</a></li><li class="parish-item" data-name="kilrush"><a class="parish-link" href="kilrushparish.html" target="_blank" rel="noopener noreferrer">Kilrush</a></li><li class="parish-item" data-name="lorrha and dorrha"><a class="parish-link" href="lorrha.html" target="_blank" rel="noopener noreferrer">Lorrha and Dorrha</a></li><li class="parish-item" data-name="miltown malbay (kilfarboy)"><a class="parish-link" href="miltownmalbay.html" target="_blank" rel="noopener noreferrer">Miltown Malbay (Kilfarboy)</a></li><li class="parish-item" data-name="mullagh (kilmurry-ibrickane)"><a class="parish-link" href="mullagh.html" target="_blank" rel="noopener noreferrer">Mullagh (Kilmurry-Ibrickane)</a></li><li class="parish-item" data-name="nenagh"><a class="parish-link" href="nenagh.html" target="_blank" rel="noopener noreferrer">Nenagh</a></li><li class="parish-item" data-name="ogonnelloe"><a class="parish-link" href="ogonnelloe.html" target="_blank" rel="noopener noreferrer">Ogonnelloe</a></li><li class="parish-item" data-name="roscrea (includes bournea and kyle &amp; knock)"><a class="parish-link" href="roscrea.html" target="_blank" rel="noopener noreferrer">Roscrea (includes Bournea and Kyle &amp; Knock)</a></li><li class="parish-item" data-name="scariff and moynoe"><a class="parish-link" href="scariff.html" target="_blank" rel="noopener noreferrer">Scariff and Moynoe</a></li></ul>
+      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="birr"><a class="parish-link" href="birr.html" target="_blank" rel="noopener noreferrer">Birr</a></li><li class="parish-item" data-name="bodyke (kilnoe and tuamgraney)"><a class="parish-link" href="bodyke.html" target="_blank" rel="noopener noreferrer">Bodyke (Kilnoe and Tuamgraney)</a></li><li class="parish-item" data-name="borrisokane"><a class="parish-link" href="borrisokane.html" target="_blank" rel="noopener noreferrer">Borrisokane</a></li><li class="parish-item" data-name="castleconnell and ahane"><a class="parish-link" href="castleconnell.html" target="_blank" rel="noopener noreferrer">Castleconnell and Ahane</a></li><li class="parish-item" data-name="clarecastle – ballyea (clare abbey)"><a class="parish-link" href="clarecastle.html" target="_blank" rel="noopener noreferrer">Clarecastle – Ballyea (Clare Abbey)</a></li><li class="parish-item" data-name="cloughjordan"><a class="parish-link" href="cloughjordan.html" target="_blank" rel="noopener noreferrer">Cloughjordan</a></li><li class="parish-item" data-name="corofin (kilnaboy &amp; rath, includes crusheen, ruan &amp; dysart, tubber)"><a class="parish-link" href="corofin.html" target="_blank" rel="noopener noreferrer">Corofin (Kilnaboy &amp; Rath, includes Crusheen, Ruan &amp; Dysart, Tubber)</a></li><li class="parish-item" data-name="doonbeg (killard)"><a class="parish-link" href="doonbeg.html" target="_blank" rel="noopener noreferrer">Doonbeg (Killard)</a></li><li class="parish-item" data-name="doora-barefield (doora and kilraghtis)"><a class="parish-link" href="doorabarefield.html" target="_blank" rel="noopener noreferrer">Doora-Barefield (Doora and Kilraghtis)</a></li><li class="parish-item" data-name="ennis"><a class="parish-link" href="ennis.html" target="_blank" rel="noopener noreferrer">Ennis</a></li><li class="parish-item" data-name="inagh and kilnamona"><a class="parish-link" href="inaghkilnamona.html" target="_blank" rel="noopener noreferrer">Inagh and Kilnamona</a></li><li class="parish-item" data-name="kilkee (kilfearagh)"><a class="parish-link" href="kilkee.html" target="_blank" rel="noopener noreferrer">Kilkee (Kilfearagh)</a></li><li class="parish-item" data-name="killimer and knockerra"><a class="parish-link" href="killimer.html" target="_blank" rel="noopener noreferrer">Killimer and Knockerra</a></li><li class="parish-item" data-name="kilmaley inch &amp; connolly"><a class="parish-link" href="kilmaley.html" target="_blank" rel="noopener noreferrer">Kilmaley Inch &amp; Connolly</a></li><li class="parish-item" data-name="kilrush"><a class="parish-link" href="kilrushparish.html" target="_blank" rel="noopener noreferrer">Kilrush</a></li><li class="parish-item" data-name="lorrha and dorrha"><a class="parish-link" href="lorrha.html" target="_blank" rel="noopener noreferrer">Lorrha and Dorrha</a></li><li class="parish-item" data-name="miltown malbay (kilfarboy)"><a class="parish-link" href="miltownmalbay.html" target="_blank" rel="noopener noreferrer">Miltown Malbay (Kilfarboy)</a></li><li class="parish-item" data-name="mullagh (kilmurry-ibrickane)"><a class="parish-link" href="mullagh.html" target="_blank" rel="noopener noreferrer">Mullagh (Kilmurry-Ibrickane)</a></li><li class="parish-item" data-name="nenagh"><a class="parish-link" href="nenagh.html" target="_blank" rel="noopener noreferrer">Nenagh</a></li><li class="parish-item" data-name="ogonnelloe"><a class="parish-link" href="ogonnelloe.html" target="_blank" rel="noopener noreferrer">Ogonnelloe</a></li><li class="parish-item" data-name="quin &amp; clooney"><a class="parish-link" href="quin.html" target="_blank" rel="noopener noreferrer">Quin &amp; Clooney</a></li><li class="parish-item" data-name="roscrea (includes bournea and kyle &amp; knock)"><a class="parish-link" href="roscrea.html" target="_blank" rel="noopener noreferrer">Roscrea (includes Bournea and Kyle &amp; Knock)</a></li><li class="parish-item" data-name="scariff and moynoe"><a class="parish-link" href="scariff.html" target="_blank" rel="noopener noreferrer">Scariff and Moynoe</a></li><li class="parish-item" data-name="terryglass and kilbarron"><a class="parish-link" href="terryglass.html" target="_blank" rel="noopener noreferrer">Terryglass and Kilbarron</a></li></ul>
     </section>
   </div>
   <footer class="pp-footer"><div class="footer-inner"><span>© 2026 Parish Press</span><a class="pp-credits-link" href="/credits/">Photo credits</a></div></footer>
@@ -1564,20 +1512,16 @@
     (function() {
       var generated = document.querySelector('.meta');
       if (!generated) return;
-      var text = generated.textContent || '';
-      var match = text.match(/(\d{4})-(\d{2})-(\d{2})/);
-      if (!match) {
-        match = text.match(/(\d{2})[/](\d{2})[/](\d{4})/);
-        if (match) match = [null, match[3], match[2], match[1]];
-      }
-      if (!match) return;
-      var bulletinDate = new Date(match[1] + '-' + match[2] + '-' + match[3]);
-      var now = new Date();
-      var daysSince = Math.floor((now - bulletinDate) / 86400000);
+      // The latest date counts: "The bulletin of 20/12/2026 ... covers this Sunday too, 27/12/2026". Not the one in
+      // "Latest bulletin we have: 13/12/2026 (not this Sunday 27/12/2026)".
+      var text = (generated.textContent || '').replace(/\(not [^)]*\)/g, '');
+      var dates = (text.match(/\d{4}-\d{2}-\d{2}/g) || []).concat((text.match(/\d{2}[/]\d{2}[/]\d{4}/g) || []).map(function(d) { return d.split('/').reverse().join('-'); }));
+      if (!dates.length) return;
+      var daysSince = Math.floor((new Date() - new Date(dates.sort().pop())) / 86400000);
       if (daysSince > 8) {
         var banner = document.createElement('div');
         banner.style.cssText = 'max-width:1100px;margin:12px auto;padding:0 16px;';
-        banner.innerHTML = '<div style="background:#fef2f2;border:1px solid #fca5a5;border-radius:10px;padding:12px 16px;color:#991b1b;font-weight:600;text-align:center;">⚠️ This bulletin is ' + daysSince + ' days old. A newer version may be available — check back after Sunday\'s harvest run.</div>';
+        banner.innerHTML = '<div style="background:#fef2f2;border:1px solid #fca5a5;border-radius:10px;padding:12px 16px;color:#991b1b;font-weight:600;text-align:center;">⚠️ This newsletter is ' + daysSince + ' days old. There may be a newer one: please check with the parish.</div>';
         var page = document.querySelector('.page');
         if (page) page.insertBefore(banner, page.firstChild);
       }
