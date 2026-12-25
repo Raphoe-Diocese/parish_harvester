@@ -214,7 +214,7 @@ def test_every_parish_gets_basic_contacts_and_a_short_source(tmp_path):
     assert 'href="tel:+35361317327"' in kill                                 # SVP Mid West regional office
     tipp = page[page.index("<h2>Tipperary</h2>"):]
     tipp = tipp[:tipp.index("</section>")]
-    assert "No newsletter here this week — basic contacts only." in tipp
+    assert "We couldn’t find this week’s newsletter — basic contacts only." in tipp
     assert 'href="tel:+353625111111"' in tipp
     assert "Now Button" not in tipp
     assert 'href="https://cashel-emly.ie/parish/tipperary/" target="_blank" rel="noopener">diocese website</a>' in tipp
@@ -241,7 +241,7 @@ def test_a_card_promises_this_weeks_newsletter_only_where_there_is_one(tmp_path)
     (folder / "newry.pdf").write_bytes(b"%PDF")
     (folder / "saval.html").write_text('<meta name="pp-holding-page"><a class="pp-go" data-kind="here" href="newry.html" style="x">'
                                        "Read this week's Newry newsletter</a>", encoding="utf-8")
-    (folder / "dromara.html").write_text('<meta name="pp-holding-page"><h2>No newsletter here this week.</h2>', encoding="utf-8")
+    (folder / "dromara.html").write_text('<meta name="pp-holding-page"><h2>We couldn’t find this week’s newsletter.</h2>', encoding="utf-8")
     here = lambda key: cd.newsletter_here(tmp_path, f"/parishes/dromore/{key}.html")  # noqa: E731
     assert here("newry") == ("This week’s newsletter", "/parishes/dromore/newry.html")
     assert here("saval") == ("This week’s newsletter (with Newry)", "/parishes/dromore/newry.html")
@@ -254,7 +254,7 @@ def test_a_card_promises_this_weeks_newsletter_only_where_there_is_one(tmp_path)
     card = lambda name: page[page.index(f"<h2>{name}</h2>"):].split("</section>")[0]  # noqa: E731
     assert "This week’s newsletter" not in card("Dromara") and "dromara.html" not in card("Dromara")
     assert "Source: newsletter · last printed 06/12/2026" in card("Dromara")       # still said where it came from
-    assert ">This week’s newsletter (with Newry)</a>" in card("Saval") and "No newsletter here this week" not in card("Saval")
+    assert ">This week’s newsletter (with Newry)</a>" in card("Saval") and "We couldn’t find" not in card("Saval")
 
 
 def test_five_digit_local_numbers_and_office_names():

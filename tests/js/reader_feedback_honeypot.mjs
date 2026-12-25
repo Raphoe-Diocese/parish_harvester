@@ -42,7 +42,7 @@ function run({ uuid }) {
   const body = el("body");
   const doc = {
     createElement: t => (t === "dialog" ? dialog : el(t)),
-    getElementById: () => ({ dataset: { context: JSON.stringify({ names: { a: "A" }, endpoint: "https://x/exec", ranges: {} }) } }),
+    getElementById: (id) => id !== "pp-feedback" ? null : ({ dataset: { context: JSON.stringify({ names: { a: "A" }, endpoint: "https://x/exec", ranges: {} }) } }),
     querySelector: () => null, body,
   };
   const sandbox = {
@@ -79,7 +79,7 @@ function run({ uuid }) {
 }
 
 // 4. Wording, dialog title and trigger placement (parish pages get a second button above the PDF box).
-function placement({ mega = false, missing = false, withWrap = true }) {
+function placement({ spots = {}, mega = false, missing = false, withWrap = true }) {
   const events = [];
   const mk = (id, cls) => ({
     id, style: {}, dataset: {}, children: [], classList: cls,
@@ -102,7 +102,7 @@ function placement({ mega = false, missing = false, withWrap = true }) {
   const sb = {
     document: {
       createElement: t => (t === "dialog" ? dialogEl : { style: {}, dataset: {}, tag: t }),
-      getElementById: () => ({ dataset: { context: JSON.stringify(ctxData) } }),
+      getElementById: (id) => id === "pp-feedback" ? { dataset: { context: JSON.stringify(ctxData) } } : (spots[id] || null),
       querySelector: sel => (/panel-pdf/.test(sel) ? panel : null), body: { append() {}, style: {} },
     },
     Option: class {}, sessionStorage: { getItem() { return null; }, setItem() {} },
@@ -124,5 +124,18 @@ function placement({ mega = false, missing = false, withWrap = true }) {
   const missing = placement({ missing: true });
   assert.equal(missing.title, "Help us find this newsletter");
   assert.ok(missing.events.every(e => e[2] === "Help us find this newsletter"));
+}
+{
+  // The page of a parish whose newsletter we never had has a place of its own for the button, in the middle of its words.
+  const said = [];
+  const spot = {
+    after(el) { this.nextElementSibling = el; said.push("after"); },
+    remove() { said.push("gone"); },
+  };
+  const r = placement({ missing: true, spots: { "pp-tell-us": spot } });
+  assert.deepEqual(r.events, []);
+  assert.deepEqual(said, ["after", "gone"]);
+  assert.equal(spot.nextElementSibling.textContent, "Tell us where it is");
+  assert.equal(typeof spot.nextElementSibling.onclick, "function");
 }
 console.log("reader feedback honeypot tests passed");

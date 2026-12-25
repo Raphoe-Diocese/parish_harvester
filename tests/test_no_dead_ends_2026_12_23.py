@@ -112,7 +112,7 @@ def test_nobody_is_sent_to_a_neighbour_that_has_no_newsletter_either(tmp_path, m
     (pages / "kilnadeema.html").write_text(hp.holding_page("Kilnadeema", "clonfert", "", shared=("Loughrea", "loughrea.html")))
     assert hp.lead_nowhere(pages, "loughrea") == 1
     left = (pages / "kilnadeema.html").read_text()
-    assert "No newsletter here this week." in left and "loughrea.html" not in left
+    assert "We couldn't find this week's newsletter." in left and "loughrea.html" not in left
     (pages / "loughrea.html").write_text(page("Loughrea", '<p class="stale-note">This is the newsletter from 20/12/2026</p>'))
     assert hp._shared("clonfert", ["kilnadeema"], pages, ask) is None
 
@@ -121,7 +121,7 @@ def test_a_newsletter_taken_down_is_not_named_for_its_mass_times_either(tmp_path
     page_ = tmp_path / "portroe.html"
     page_.write_text(hp.holding_page("Portroe", "killaloe", "", links=[], times=("Nenagh", "nenagh.html")))
     assert hp.lead_nowhere(tmp_path, "nenagh") == 1
-    assert "nenagh.html" not in page_.read_text() and "No newsletter here this week." in page_.read_text()
+    assert "nenagh.html" not in page_.read_text() and "We couldn't find this week's newsletter." in page_.read_text()
 
 
 def test_the_full_newsletter_of_a_diocese_leads_where_the_diocese_page_leads(tmp_path, monkeypatch):
@@ -241,7 +241,7 @@ def test_every_pair_found_by_reading_is_between_parishes_of_one_diocese():
 def test_it_says_so_at_the_top_with_one_clear_button():
     out = hp.holding_page("Saval", "dromore", "", links=[("site", "https://www.savalparish.com/"), ("facebook", "https://facebook.com/saval")])
     top = out[out.index("<header"):out.index("</header>")]
-    assert "No newsletter here this week." in top
+    assert "We couldn't find this week's newsletter." in top
     assert re.search(r'<a class="pp-go" data-kind="site" href="https://www.savalparish.com/"[^>]*>Open the parish website</a>', top)
     assert "their Facebook page" in out and "their Facebook page" not in top
     assert "We know of no website for this parish." in hp.holding_page("X", "ferns", "", links=[])
@@ -291,7 +291,7 @@ def test_one_page_for_a_parish_whatever_the_diocese_calls_it(tmp_path, monkeypat
     (dio / "index.html").write_text('<a class="parish-link" href="https://ossory.ie/parishes/johnstown/">Johnstown</a>')
     hp.process_diocese(tmp_path, "ossory", names)
     made = (tmp_path / "parishes/ossory/johnstownossory.html").read_text()
-    assert "No newsletter here this week." in made and "https://ossory.ie/parishes/johnstown/" in made
+    assert "We haven't found this parish's newsletter online." in made and "https://ossory.ie/parishes/johnstown/" in made
     assert "url=johnstownossory.html" in (tmp_path / "parishes/ossory/johnstown.html").read_text()  # the old address leads there
     derry = tmp_path / "dioceses/derry"
     derry.mkdir(parents=True)
@@ -306,7 +306,7 @@ def test_one_page_for_a_parish_whatever_the_diocese_calls_it(tmp_path, monkeypat
 
 def test_it_says_where_its_mass_times_may_be_and_never_calls_that_its_newsletter():
     out = hp.holding_page("Portroe", "killaloe", "", links=[], times=("Nenagh", "nenagh.html"))
-    assert 'You may find its Mass times in the <a href="nenagh.html">Nenagh newsletter</a>.' in out and "No newsletter here this week." in out
+    assert 'You may find its Mass times in the <a href="nenagh.html">Nenagh newsletter</a>.' in out and "We couldn't find this week's newsletter." in out
 
 
 def test_the_sign_up_and_the_notice_come_after_where_to_look():

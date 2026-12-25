@@ -75,15 +75,15 @@
     '<path fill="#c9a227" d="M12 1.5l2.6 7.1h7.4l-6 4.5 2.3 7.2L12 15.9l-6.3 4.4L8 13.1 2 8.6h7.4z"/></svg>';
 
   /* A box marked data-until="2026-12-25" is gone the day after, and one marked data-from="2026-12-26" (and hidden) comes that
-     day, without a site rebuild. */
+     day, without a site rebuild. A moment, data-until="2026-12-27T18:00Z", counts to the minute wherever the reader is. */
   function endOld(doc, now) {
     var two = function (n) { return (n < 10 ? "0" : "") + n; };
     var today = now.getFullYear() + "-" + two(now.getMonth() + 1) + "-" + two(now.getDate());
     var all = doc.querySelectorAll ? doc.querySelectorAll("[data-from],[data-until]") : [];
     for (var i = 0; i < all.length; i++) {
       var from = all[i].getAttribute("data-from"), until = all[i].getAttribute("data-until");
-      if (until && today > until) all[i].hidden = true;
-      else if (from && today >= from) all[i].hidden = false;
+      if (until && (until.length > 10 ? now >= new Date(until) : today > until)) all[i].hidden = true;
+      else if (from && (from.length > 10 ? now >= new Date(from) : today >= from)) all[i].hidden = false;
     }
   }
 

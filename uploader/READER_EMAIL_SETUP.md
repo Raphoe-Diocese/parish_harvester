@@ -8,7 +8,7 @@ readers (private)" in Frank's Drive, never in this repository.
 
 ## What it does
 
-- **Sunday 17:00–21:00 (Irish time)**: each hour it checks whether the diocese
+- **Sunday 18:00–21:00 (Irish time)**: each hour it checks whether the diocese
   page shows this Sunday's date; the first time it does, it sends the short
   weekly email to every *active* reader of that diocese, once.
 - **Every reader email** has the reader's own one-tap Unsubscribe link
@@ -30,7 +30,7 @@ readers (private)" in Frank's Drive, never in this repository.
     <Parish> — DD/MM/YYYY" with this week's Sunday (the same line the site writes;
     a stale page says "This is the newsletter from … — this week's isn't online yet").
     The page is fetched, nothing new is stored in the repo.
-  - *This week* runs from Sunday 17:00 (Irish time) to the next Sunday 17:00.
+  - *This week* runs from Sunday 18:00 (Irish time) to the next Sunday 18:00 (Frank, 25/12/2026: the emails go after both harvests of the day).
     The 15-minute `readerMailJob` checks every active parish reader: if the page shows
     this week's newsletter and the reader has not been sent one this week, it sends
     it. So it goes out on Sunday evening if the page is ready, otherwise the first run
