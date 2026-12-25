@@ -13,14 +13,14 @@ jobs:
     timeout-minutes: 200
     strategy:
       fail-fast: false
-      max-parallel: 13
+      max-parallel: 20
       matrix:
-        diocese: [achonry_diocese, armagh_diocese, cloyne_diocese, cork_and_ross, down_and_connor, dromore_diocese, dublin_diocese, kerry_diocese, killaloe_diocese, kilmore_diocese, limerick_diocese]
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
     steps:
       - uses: actions/checkout@v5
         timeout-minutes: 5
         with:
-          ref: claude/sunday-ready
+          ref: main
           persist-credentials: false
       - uses: actions/checkout@v5
         timeout-minutes: 5
@@ -37,18 +37,15 @@ jobs:
       - run: |
           pip install -q -r requirements.txt
           bash scripts/set_up_runner.sh 2>&1 | tail -4
-      - run: timeout 3000 python _trial/trial/door_run.py ${{ matrix.diocese }} 2026-12-27 2>&1 | tee trial-out-${{ matrix.diocese }}.log
+      - run: timeout 5400 python _trial/trial/person_look.py ${{ matrix.shard }} 20 _trial/trial/missing_with_site.json 2>&1 | tee look-${{ matrix.shard }}.log
         env:
-          HARVEST_MEGA_PDF: '1'
-          HARVEST_KEEP_CURRENT_PDFS: '1'
-          HARVEST_MATRIX_SLICE: '1'
           PYTHONUNBUFFERED: '1'
-      - run: mkdir -p trial-out && cp trial-out-*.log trial-out/
+      - run: mkdir -p trial-out && cp look-*.log trial-out/
         if: always()
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: trial-look-${{ matrix.diocese }}
+          name: trial-look-${{ matrix.shard }}
           path: trial-out
           if-no-files-found: ignore
           retention-days: 7
