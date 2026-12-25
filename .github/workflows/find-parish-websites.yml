@@ -2,11 +2,11 @@ name: Find parish websites
 
 # GAMEPLAN F1: ~470 unfound parishes are known only by their diocese card.
 # Read each card (and, if empty, a free web search) for the parish's own site,
-# save parishes/found_websites.json, then start the batch scanner so it looks
-# for this Sunday's newsletter on every new site.
+# save parishes/found_websites.json. The batch scanner reads the new sites in its
+# one run on Sunday; it is not started from here (Frank, 25/12/2026).
 on:
   schedule:
-    - cron: '40 4 * * 3,6'   # Wednesday and Saturday, before the scanner runs
+    - cron: '40 4 * * 3,6'   # Wednesday and Saturday
   push:
     branches: [main]
     paths:
@@ -19,7 +19,6 @@ on:
 
 permissions:
   contents: write
-  actions: write
 
 concurrency:
   group: find-parish-websites
@@ -68,11 +67,6 @@ jobs:
             sleep $((attempt * 10))
           done
           exit 1
-
-      - name: Start the batch scanner on the new sites
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: gh api -X POST "repos/${GITHUB_REPOSITORY}/actions/workflows/batch-bulletin-discovery.yml/dispatches" -f ref=main
 
       - name: Summary
         if: always()
