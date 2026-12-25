@@ -32,6 +32,7 @@ from harvester.hero_images import diocese_hero  # noqa: E402
 from harvester.diocese_intro import public_diocese_slug  # noqa: E402
 from harvester.hero_slides import HERO_SLIDES  # noqa: E402
 from harvester import parish_links  # noqa: E402
+from scripts import not_in_yet  # noqa: E402
 
 EMAIL = "bulletins@parishpress.ie"
 MARK = 'name="pp-holding-page"'
@@ -68,7 +69,7 @@ h1{font-family:Georgia,"Times New Roman",serif;font-weight:normal;font-size:clam
 .meta{color:#fff;font-size:1.15rem;margin:0 auto 12px;max-width:40rem}
 .office{background:#eef4f3;border-left:4px solid #1a6b6b;padding:14px 16px;border-radius:4px;margin:18px 0 0}
 .hero-credit{color:#6b7686;font-size:.72rem;text-align:center;margin:8px auto 22px}
-</style>"""
+""" + not_in_yet.CSS + "\n</style>"
 
 
 def _norm(name: str) -> str:
@@ -251,7 +252,7 @@ def _found_there(row: dict | None, week: str = "") -> str:
 
 def _holding_body(n: str, d: str, back: str, external_url: str, in_collated: bool,
                   links: list[tuple[str, str]] | None = None, shared: tuple[str, str] | None = None,
-                  last: tuple[str, str] | None = None, times: tuple[str, str] | None = None, found: str = "") -> str:
+                  last: tuple[str, str] | None = None, times: tuple[str, str] | None = None, found: str = "", never: bool = False) -> str:
     where = _where_they_post(external_url) if links is None else _ways(links)
     if times:
         where += f'\n<p>You may find its Mass times in the <a href="{html.escape(times[1], quote=True)}">{html.escape(_short(times[0]), quote=False)} newsletter</a>.</p>'
@@ -271,6 +272,8 @@ def _holding_body(n: str, d: str, back: str, external_url: str, in_collated: boo
             f'<p>This week\'s {n} newsletter is in <a href="{back}">the {d} newsletters for this Sunday</a>.</p>\n'
             f"{where}"
         )
+    if never:
+        return f"{TELL_US}\n<h2>Where to look instead</h2>\n{where}"
     return (
         "<h2>Where to look instead</h2>\n"
         f"{where}\n"
@@ -278,15 +281,35 @@ def _holding_body(n: str, d: str, back: str, external_url: str, in_collated: boo
     )
 
 
-NONE_HERE = "No newsletter here this week."
+# Frank, 25/12/2026: no false hope for a parish that we never had, and a way to help. The button opens the form of docs/assets/reader-feedback.js.
+TELL_US = (
+    "<h2>Do you know where it is?</h2>\n"
+    "<p>If you know where this parish's newsletter is online, please tell us, and we will look there every Sunday.</p>\n"
+    f'<p id="pp-tell-us"><a href="mailto:{EMAIL}">Email us at {EMAIL}</a></p>'
+)
+_KNOWN_PLACE = {"facebook": "This parish shares its news on Facebook.", "newsletter": "We don't have this parish's newsletter here.",
+                "webcam": "We don't have this parish's newsletter here."}
+
+
+def _says_first(week: str, never: bool, links: list[tuple[str, str]]) -> str:
+    """The sentence at the top of the page of a parish whose newsletter is not here (scripts/not_in_yet.py)."""
+    if not never:
+        return not_in_yet.by_the_clock(week)
+    return _KNOWN_PLACE.get(links[0][0] if links else "", not_in_yet.NEVER)
+
+
+def _never_here(folder: str, keys: list[str], name: str, pages: Path) -> bool:
+    """No newsletter of this parish, or of the one whose newsletter is its own too, has ever been here."""
+    all_keys = [*keys, *(parish_links.newsletter_with(folder, key, name, pages) for key in keys)]
+    return not any(not_in_yet.was_ever_here(key, ROWS.get(key)) for key in all_keys if key)
 
 
 def holding_page(name: str, diocese_dir: str, external_url: str, in_collated: bool = False, *,
                  links: list[tuple[str, str]] | None = None, shared: tuple[str, str] | None = None,
-                 last: tuple[str, str] | None = None, times: tuple[str, str] | None = None, found: str = "") -> str:
+                 last: tuple[str, str] | None = None, times: tuple[str, str] | None = None, found: str = "", never: bool = False) -> str:
     """The page of a parish whose newsletter of this week is not here. shared: (name, page) of the neighbour whose newsletter it shares;
     times: of the one that prints its Mass times; last: (date, page) of its own last newsletter; found: the date of an older one
-    the harvest found and turned away."""
+    the harvest found and turned away; never: no newsletter of this parish has ever been here."""
     diocese = _diocese_name(diocese_dir)
     hero = diocese_hero(diocese_dir)
     n = html.escape(name)
@@ -303,7 +326,7 @@ def holding_page(name: str, diocese_dir: str, external_url: str, in_collated: bo
     elif in_collated:
         said, button = "This week's newsletter is with the others in the diocese.", GO.format(kind="here", href=back, blank="", label=f"This week's {d} newsletters")
     else:
-        said, button = NONE_HERE, _button(name, known)
+        said, button = _says_first(WEEK[0], never, known), _button(name, known)
     if hero:
         style = (
             f' style="background-image:url(&quot;{html.escape(hero.image, quote=True)}&quot;);'
@@ -330,8 +353,8 @@ def holding_page(name: str, diocese_dir: str, external_url: str, in_collated: bo
 <p class="meta"><strong>{said}</strong></p>
 {button}
 </header>
-<main class="holding">
-{_holding_body(n, d, back, external_url, in_collated, links, shared, last, times, found)}
+<main class="holding"{' data-never="1"' if never and not (shared or in_collated) else ""}>
+{_holding_body(n, d, back, external_url, in_collated, links, shared, last, times, found, never)}
 <p><a href="{back}">See this week's newsletters from the other parishes in {d}</a></p>
 <div class="office"><strong>Parish office?</strong> Email your weekly newsletter to
 <a href="mailto:{EMAIL}">{EMAIL}</a> and it will appear on this page when we find it, free of charge.</div>
