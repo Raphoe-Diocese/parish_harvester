@@ -16,7 +16,7 @@ import time
 from datetime import date, datetime, timedelta
 from http.client import HTTPConnection, HTTPSConnection
 from pathlib import Path
-from urllib.error import HTTPError
+from urllib.error import HTTPError, URLError
 from html import unescape
 from urllib.parse import parse_qs, unquote, urljoin, urlparse
 from http.cookiejar import CookieJar
@@ -68,7 +68,7 @@ from .cloud_urls import (
     normalize_document_url,
     unwrap_docs_viewer_url,
 )
-from . import human_check
+from . import human_check, not_there
 from .config import MAX_BULLETIN_PAGES, OUR_NAME, PAGE_LOAD_TIMEOUT_MS, PARISHES_DIR
 from .liturgical import liturgical_date_from_text, year_hint_from_upload_url
 from .utils import (
@@ -1304,8 +1304,19 @@ def _urlopen_ipv4(request, timeout=None, context=None, cookie_jar=None):
         handlers.extend((_IPv4HTTPHandler, _IPv4HTTPSHandler()))
     else:
         handlers.extend((_IPv4HTTPHandler, _IPv4HTTPSHandler(context=context)))
-    opener = build_opener(*handlers)
-    return opener.open(request, timeout=timeout)
+    url = request if isinstance(request, str) else request.full_url
+    if not_there.silent(url):
+        raise URLError("this website gave no answer several times in a row")
+    try:
+        response = build_opener(*handlers).open(request, timeout=timeout)
+    except Exception as exc:
+        if isinstance(exc, HTTPError) or isinstance(getattr(exc, "reason", exc), ssl.SSLError):
+            not_there.answered(url)  # it did, though not as we would like
+        elif isinstance(exc, OSError):
+            not_there.no_answer(url)
+        raise
+    not_there.answered(url)
+    return response
 
 
 def _ok_http_body(response) -> tuple[bytes, dict[str, str]] | None:
@@ -1320,7 +1331,7 @@ def _ok_http_body(response) -> tuple[bytes, dict[str, str]] | None:
 
 def _fetch_pdf_plain(url: str, timeout_s: float) -> tuple[int | None, bytes]:
     """(status, body) of one plain request for a file."""
-    if human_check.left_alone(url):
+    if human_check.left_alone(url) or not_there.gone(url):
         return None, b""
     request = Request(quote_http_url(url), headers={"User-Agent": OUR_NAME, "Accept": "*/*"})
     try:
@@ -1329,6 +1340,8 @@ def _fetch_pdf_plain(url: str, timeout_s: float) -> tuple[int | None, bytes]:
             status = getattr(response, "status", None)
             return status, body or b""
     except HTTPError as exc:
+        if exc.code in {404, 410}:
+            not_there.note(url)
         return exc.code, b""
     except Exception:
         return None, b""
@@ -1512,51 +1525,38 @@ async def _try_sunday_upload_pdf(
     target_date: date,
     browser: Browser | None = None,
 ) -> tuple[str, str] | None:
-    """This Sunday's uploads file, before the media library.
+    """This Sunday's file by its name, before the media library.
 
-    The browser's own network stack is asked first. urllib's long token
-    gets a 403 page from this site. A 404 is a miss.
+    Only names that this website uses: those proved by hand, which the
+    browser asks for first (urllib's long token got a 403 page there), and
+    those of its last newsletters with the new date in them. A 404 is a miss.
     """
-    from .newsletter_brain import extra_sunday_names, filename_shapes
+    from .last_look import own_names
+    from .newsletter_brain import extra_sunday_names
 
     parsed = urlparse(start_url)
     if not parsed.scheme or not parsed.netloc:
         return None
-    origin = f"{parsed.scheme}://{parsed.netloc}"
     folder = (
-        f"{origin}/wp-content/uploads/{target_date.year}/"
+        f"{parsed.scheme}://{parsed.netloc}/wp-content/uploads/{target_date.year}/"
         f"{target_date.month:02d}/"
     )
-    host_names = extra_sunday_names(parsed.netloc, target_date)
-    names = host_names + [
-        name for name in filename_shapes(target_date) if name.lower().endswith(".pdf")
-    ]
-    names.sort(
-        key=lambda name: (
-            0 if name in host_names else 1,
-            0 if name.lower().startswith("newsletter-") else 1,
-            name,
-        )
-    )
-    if browser is not None and names:
-        first = host_names[0] if host_names else next(
-            (name for name in names if name.lower().startswith("newsletter-")),
-            names[0],
-        )
-        url = folder + first
+    proved = [folder + name for name in extra_sunday_names(parsed.netloc, target_date)]
+    # The file is called after its parish.
+    own = [url for url in own_names(dest.stem, parsed.netloc, target_date) if urlparse(url).path.lower().endswith(".pdf")]
+    if browser is not None and proved:
         try:
-            body = await asyncio.wait_for(_browser_pdf_bytes(browser, url), 25)
+            body = await asyncio.wait_for(_browser_pdf_bytes(browser, proved[0]), 25)
         except Exception:
             body = None
         print(
-            f"  sunday browser {first}: {'pdf' if body else 'miss'}",
+            f"  sunday browser {proved[0].rsplit('/', 1)[-1]}: {'pdf' if body else 'miss'}",
             flush=True,
         )
         if body and body[:5] == b"%PDF-":
             dest.write_bytes(body)
-            return url, "pdf"
-    for name in names[:3]:
-        url = folder + name
+            return proved[0], "pdf"
+    for url in list(dict.fromkeys(proved + own))[:3]:
         body = await asyncio.to_thread(_fetch_sunday_pdf_bytes, url)
         if body and body[:5] == b"%PDF-":
             dest.write_bytes(body)
@@ -1586,7 +1586,7 @@ def _fetch_bytes_with_retries(
     started = time.monotonic()
     cookie_jar = CookieJar()
     url = quote_http_url(url)
-    if not url or human_check.left_alone(url):
+    if not url or human_check.left_alone(url) or not_there.gone(url):
         return None
     context: ssl.SSLContext | None = None
     attempts = 0
@@ -1607,6 +1607,8 @@ def _fetch_bytes_with_retries(
             if human_check.shown(exc.read(20_000)):  # "Just a moment..." comes with a 403 or a 503
                 human_check.leave_alone(url)
                 return None
+            if exc.code in {404, 410}:
+                not_there.note(url)
             if exc.code in {401, 403, 404, 410}:
                 return None
         except Exception as exc:
@@ -2622,6 +2624,7 @@ def _score_http_scrape_pdf_hrefs(
     target_date: date,
     labels: dict[str, str] | None = None,
     previous_url: str | None = None,
+    always_dated: bool = False,
 ) -> list[tuple[date, str]]:
     """Rank listing-page PDF hrefs by extracted bulletin date.
 
@@ -2632,10 +2635,13 @@ def _score_http_scrape_pdf_hrefs(
     score the listing link text if one was passed.
     An undated href whose URL changed vs last harvest is scored as the
     harvest Sunday for ranking only — that does not stamp bulletin_date.
+    Not so where the parish's newsletters are *always_dated* (last_look):
+    there the second way in looks at such a file and asks it for proof.
     """
     from .bulletin_freshness import range_covering_target
 
     scored: list[tuple[date, str]] = []
+    stand_ins: list[str] = []
     ahead = target_date + timedelta(days=_HTTP_SCRAPE_AHEAD_DAYS)
     for href in hrefs:
         if _is_non_bulletin_url(href):
@@ -2696,12 +2702,37 @@ def _score_http_scrape_pdf_hrefs(
             not found
             and not _is_site_furniture(href)
             and not path.endswith((".jpg", ".jpeg", ".png", ".webp"))
+            and not always_dated
             and bulletin_url_changed(previous_url, href)
         ):
             found = target_date
+            stand_ins.append(href)
         if found and found <= ahead:
             scored.append((found, href))
+    # Sutton (25/12/2026): "Christmas-Timetable-2026_V1.pdf" stood in for the 27th and beat "Newsletter-50-26th-December.pdf",
+    # the newsletter itself, for a day. A newsletter that names this weekend goes before every file that names no day. Only a newsletter:
+    # beside "Christmas-Mass-Times-26th-December.pdf" the file without a day may well be it.
+    if any(
+        target_date - timedelta(days=2) <= found <= target_date and _called_as_the_newsletter(href, (labels or {}).get(href, ""), previous_url)
+        for found, href in scored if href not in stand_ins
+    ):
+        scored = [(found, href) for found, href in scored if href not in stand_ins]
     return scored
+
+
+def _called_as_the_newsletter(href: str, label: str, previous_url: str | None) -> bool:
+    """Is a file called a newsletter, or as the last newsletter of the parish was but for the date ("13Dec26.pdf", "27Dec26.pdf")?"""
+    from .last_look import _NEWS
+
+    def without_date(url: str) -> str:
+        name = re.sub(r"\.\w{3,4}$", "", unquote(urlparse(url).path).rsplit("/", 1)[-1])
+        name = re.sub(r"(?i)(?<![a-z])(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]{0,6}(?![a-z])|(?<=\d)(?:st|nd|rd|th)(?![a-z])|\d", " ", name)
+        return " ".join(re.findall(r"[a-z]{2,}", name.lower()))
+
+    if _NEWS.search(re.sub(r"[-_.+]", " ", f"{unquote(urlparse(href).path.rsplit('/', 1)[-1])} {label}")):
+        return True
+    words = without_date(href)
+    return not words or bool(previous_url) and words == without_date(previous_url)
 
 
 def _newest_dated_post_url_from_listing(
@@ -2949,6 +2980,20 @@ async def _print_brain_html(
         await context.close()
 
 
+def _brain_candidates(html: str, page_url: str, target: date, parish: str) -> list:
+    """What the page offers, and this Sunday's file by the names that the newsletters of this parish had there.
+
+    Names of other websites are not tried here: none was ever there, and a row of missing files closes the door (last_look.own_names).
+    """
+    from .last_look import own_names
+    from .newsletter_brain import Candidate, invent_candidates
+
+    found = [item for item in invent_candidates(html, page_url, target) if item.strategy_id != "predicted_dated_pdf"]
+    known = {item.url for item in found}
+    return found + [Candidate(strategy_id="predicted_dated_pdf", url=url, kind="invented", why="the name of its last newsletters, with this Sunday's date")
+                    for url in own_names(parish, urlparse(page_url).netloc, target) if url not in known]
+
+
 async def _try_newsletter_brain(
     listing_url: str,
     dest: Path,
@@ -2964,14 +3009,13 @@ async def _try_newsletter_brain(
     from .newsletter_brain import (
         candidate_verdict,
         choose,
-        invent_candidates,
         section_links,
         weekend_files,
     )
 
     async def _save_first_weekend_file(page_html: str, page_url: str):
         for item in weekend_files(
-            invent_candidates(page_html, page_url, target_date),
+            _brain_candidates(page_html, page_url, target_date, dest.stem),
             target_date,
         )[:8]:
             saved = await _save_brain_file(item.url, dest)
@@ -2981,12 +3025,12 @@ async def _try_newsletter_brain(
 
     try:
         html = await _brain_fetch_html(listing_url)
-        # A challenge page, or no page at all, must not stop the Sunday
-        # filename guesses. Cloyne's PDF is not linked on the homepage.
+        # No page at all must not stop the look at this Sunday's own name:
+        # Cloyne's PDF is not linked on the homepage.
         saved = await _save_first_weekend_file(html or "", listing_url)
         if saved:
             return saved
-        picked = choose(invent_candidates(html, listing_url, target_date), target_date)
+        picked = choose(_brain_candidates(html, listing_url, target_date, dest.stem), target_date)
         verdict = candidate_verdict(picked, target_date) if picked is not None else None
         if picked is None or not _brain_this_weekend(verdict, target_date):
             for section in section_links(html, listing_url)[:2]:
@@ -2994,7 +3038,7 @@ async def _try_newsletter_brain(
                 if not section_html:
                     continue
                 inner = choose(
-                    invent_candidates(section_html, section, target_date), target_date
+                    _brain_candidates(section_html, section, target_date, dest.stem), target_date
                 )
                 if inner is None or _brain_url_kind(inner.url) == "html":
                     continue
@@ -3009,7 +3053,7 @@ async def _try_newsletter_brain(
         if picked.strategy_id == "dated_bulletin_post" or _brain_url_kind(url) == "html":
             post_html = await _brain_fetch_html(url)
             if post_html:
-                inner = choose(invent_candidates(post_html, url, target_date), target_date)
+                inner = choose(_brain_candidates(post_html, url, target_date, dest.stem), target_date)
                 if inner is not None and _brain_url_kind(inner.url) != "html":
                     inner_verdict = candidate_verdict(inner, target_date)
                     if _brain_this_weekend(inner_verdict, target_date):
@@ -3190,6 +3234,7 @@ async def _try_http_scrape_newest_pdf(
     href_patterns: list[str],
     target_date: date,
     post_slug_patterns: list[str] | None = None,
+    href_skip_patterns: list[str] | None = None,
 ) -> tuple[str, str] | None:
     """Fetch a listing page via plain HTTP and download the newest matching PDF.
 
@@ -3201,7 +3246,15 @@ async def _try_http_scrape_newest_pdf(
     If the listing has no matching PDF hrefs and *post_slug_patterns* is set
     (Castleblayney / Muckno), follow the newest dated post and scrape that
     page for the PDF instead of pinning a filename.
+
+    *href_skip_patterns*: words of files that are not wanted. Until 25/12/2026
+    thirty parishes had them written down and nobody read them: a policy on
+    social media (Loughlinstown) and a Lenten programme (Laragh) were published
+    three times each.
     """
+    def wanted(pairs: list[tuple[str, str]]) -> list[tuple[str, str]]:
+        return [pair for pair in pairs if not any(word in unquote(pair[0]).lower() or word in pair[0].lower() for word in href_skip_patterns or [])]
+
     listing_html = ""
     listing_fetched_from = listing_url
     for candidate in _mdocs_listing_url_candidates(listing_url):
@@ -3222,14 +3275,17 @@ async def _try_http_scrape_newest_pdf(
         break
     if not listing_html:
         return None
+    from .last_look import always_dated
+
     previous_url = previous_harvest_url(dest.stem)
-    listing_pairs = _extract_matching_href_texts(
+    dated = always_dated(dest.stem)  # the file is called after its parish
+    listing_pairs = wanted(_extract_matching_href_texts(
         listing_html, listing_fetched_from, href_patterns
-    )
+    ))
     hrefs = [href for href, _text in listing_pairs]
     labels = {href: text for href, text in listing_pairs if text}
     scored = _score_http_scrape_pdf_hrefs(
-        hrefs, target_date, labels=labels, previous_url=previous_url
+        hrefs, target_date, labels=labels, previous_url=previous_url, always_dated=dated
     )
     if not scored:
         post_url = _newest_dated_post_url_from_listing(
@@ -3260,13 +3316,13 @@ async def _try_http_scrape_newest_pdf(
             break
         if not post_html:
             return None
-        post_pairs = _extract_matching_href_texts(
+        post_pairs = wanted(_extract_matching_href_texts(
             post_html, post_fetched_from, href_patterns
-        )
+        ))
         hrefs = [href for href, _text in post_pairs]
         labels = {href: text for href, text in post_pairs if text}
         scored = _score_http_scrape_pdf_hrefs(
-            hrefs, target_date, labels=labels, previous_url=previous_url
+            hrefs, target_date, labels=labels, previous_url=previous_url, always_dated=dated
         )
     if not scored:
         return None
@@ -3704,17 +3760,20 @@ async def _try_predicted_dated_pdf(
     (newtownkilleaparish.ie). *weeks_ahead* (recipe key ``weeks_ahead``)
     tries next Sunday first when this week's file is already the next one.
     """
-    current = predicted_dated_upload_urls(
-        example_url, target_date, weeks_back=0, weeks_ahead=weeks_ahead,
-        rewrite_yyyymmdd_prefix=rewrite_yyyymmdd_prefix,
-    )
-    candidates = predicted_dated_upload_urls(
-        example_url, target_date, weeks_back=weeks_back, weeks_ahead=weeks_ahead,
-        rewrite_yyyymmdd_prefix=rewrite_yyyymmdd_prefix,
-    )
+    pictures = (".jpg", ".jpeg", ".png")
+    is_picture = urlparse(example_url).path.lower().endswith(pictures)
+
+    def names(weeks: int) -> list[str]:
+        # A picture is only taken when the parish's own example is one (below): it is not asked for otherwise.
+        return [url for url in predicted_dated_upload_urls(
+            example_url, target_date, weeks_back=weeks, weeks_ahead=weeks_ahead,
+            rewrite_yyyymmdd_prefix=rewrite_yyyymmdd_prefix,
+        ) if is_picture or not urlparse(url).path.lower().endswith(pictures)]
+
+    current = names(0)
     tried = {quote_http_url(u) for u in current}
     # Test this week's filename variations before stepping back to old issues.
-    for url in [*current, None, *candidates[len(current):]]:
+    for url in [*current, None, *(u for u in names(weeks_back) if u not in current)]:
         if url is None:
             if nearby := await _try_nearby_pdf_filename(example_url, dest, target_date, parish_name, tried):
                 return nearby
@@ -3878,7 +3937,7 @@ async def _try_http_recipe_document_fallbacks(
     if target_date is not None:
         example_url = _recipe_example_document_url(recipe)
         if example_url:
-            weeks_back, weeks_ahead = _recipe_week_span(recipe)
+            weeks_back, weeks_ahead = _recipe_week_span(recipe, back_default=0)  # an old paper is no use here
             predicted = await _try_predicted_dated_pdf(
                 example_url,
                 dest,
@@ -5483,6 +5542,10 @@ def _verify_bulletin_pdf(
 
             if _fresh_five_page_heading_date(dest, target) is not None:
                 return
+        from .paper_marks import is_its_newsletter
+
+        if is_its_newsletter(dest, dest.stem, target):  # the file is called after its parish
+            return
         dest.unlink(missing_ok=True)
         raise ValueError(
             f"❌ Too many pages: {page_count} pages (max {limit})"
@@ -6560,6 +6623,7 @@ async def replay_recipe(
             href_patterns=href_patterns,
             target_date=target_date,
             post_slug_patterns=post_slug_patterns or None,
+            href_skip_patterns=_normalized_href_patterns(recipe.get("href_skip_patterns")),
         )
         if found:
             return dest, found[1], found[0]
@@ -6659,7 +6723,7 @@ async def replay_recipe(
         and target_date is not None
     ):
         example_url = _recipe_example_document_url(recipe) or start_url
-        weeks_back, weeks_ahead = _recipe_week_span(recipe)
+        weeks_back, weeks_ahead = _recipe_week_span(recipe, back_default=2)
         found = await _try_predicted_dated_pdf(
             example_url,
             dest,
@@ -6758,7 +6822,7 @@ async def replay_recipe(
             return dest, found[1], found[0]
         example_url = _recipe_example_document_url(recipe)
         if example_url:
-            weeks_back, weeks_ahead = _recipe_week_span(recipe)
+            weeks_back, weeks_ahead = _recipe_week_span(recipe, back_default=0)  # an old paper is no use here
             predicted = await _try_predicted_dated_pdf(
                 example_url,
                 dest,

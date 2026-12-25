@@ -19,6 +19,7 @@ import json
 import re
 import unicodedata
 from collections import Counter
+from datetime import date, timedelta
 from functools import lru_cache
 from pathlib import Path
 
@@ -110,6 +111,35 @@ def whose(text: str, key: str, path: Path | None = None) -> str:
     if len(ours) >= 4 and key not in file["first"]:
         return STRANGE
     return OURS if office(key) & found else UNKNOWN
+
+
+LONGEST = 16  # pages (Frank, December 2026: "bulletins up to 16 pages allowed")
+_A_BOOK = re.compile(
+    r"annual report|(?:financial|annual) (?:report|statements?|accounts|review)|(?:report|accounts) (?:for|and accounts)|handbook|guidelines|constitution|"
+    r"safeguarding (?:policy|statement)|pastoral plan|missalette|order of (?:mass|service)", re.I)
+
+
+def is_its_newsletter(pdf: Path, key: str, target: date | None = None) -> bool:
+    """Is this file, which is longer or smaller than most, the parish's newsletter of these days all the same (Balbriggan's Christmas number has
+    five pages)? It carries the marks of every week, it has a Mass and the words of a newsletter, and it names a day from this week on with its
+    weekday or its year. A parish's annual report has the marks as well, but not the rest. Of 491 newsletters of 20/12/2026 with their marks 483 pass."""
+    if len(known().get(key, ())) < 4:
+        return False
+    from harvester.bulletin_freshness import read_pdf_page_texts, week_window
+    from harvester.config import target_sunday
+    from harvester.keep_this_week import _dates_with_a_year, _days_with_their_weekday, _PAPER_WORDS_RE
+
+    try:
+        pages = read_pdf_page_texts(Path(pdf), max_pages=LONGEST + 1)
+    except Exception:  # noqa: BLE001 - a file that cannot be read shows nothing
+        return False
+    text = re.sub(r"\s+", " ", " ".join(pages))
+    if not 0 < len(pages) <= LONGEST or _A_BOOK.search(text[:300]) or whose(text, key) != OURS:
+        return False
+    if len({word.lower() for word in _PAPER_WORDS_RE.findall(text)}) < 4 or not re.search(r"\bmass(?:es)?\b|\baif(?:reann|rinn|reannta)\b", text, re.I):
+        return False
+    start = week_window(target or target_sunday())[0]
+    return bool(_days_with_their_weekday(text, start)[0] or any(start <= day < start + timedelta(days=28) for day in _dates_with_a_year(text)))
 
 
 def learn(papers: dict[str, str], week: str, path: Path | None = None, *, old: frozenset[str] = frozenset(), fewest: int = 200, checked: bool = False) -> int:

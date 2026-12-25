@@ -54,6 +54,10 @@ cathedral church parish town new old upper lower north south east west mount bri
 saint abbey union chapel central main street road college school
 """.split())
 
+# A parish's name that is a feast or a title as well. Every newsletter of the diocese has it at its head once a year: "The Nativity of the
+# Lord" on 25 December, "Corpus Christi" in June, "Our Lady of Lourdes" in February. It never says that a paper is that parish's.
+FEASTS = frozenset({"nativity", "corpus christi", "our lady of lourdes", "our lady of knock", "star of the sea", "st michael the archangel"})
+
 HOST_GENERIC = frozenset("""
 www com org net ie co uk eu info parish parishes church churches catholic diocese dioceseof
 mcn live churchtv dioceseofkerry drive google docs facebook wixsite wordpress wix weebly
@@ -311,7 +315,7 @@ def other_parish_names(key: str, diocese_name: str, own_all: set[str]) -> dict[s
             continue
         names = name_variants(str(row.get("display_name") or "")) | _alias_names(k)
         for n in names:
-            if n in own_all or not is_distinctive(n) or len(n) < 5:
+            if n in own_all or not is_distinctive(n) or len(n) < 5 or n in FEASTS:
                 continue
             if all(t in own_tokens for t in n.split()):
                 continue
@@ -405,6 +409,7 @@ def guard_results(results, target=None) -> tuple[dict[str, str], dict[str, str]]
     """
     import logging
 
+    from . import paper_marks
     from .shared_bulletins import is_declared_shared
 
     log = logging.getLogger(__name__)
@@ -437,7 +442,9 @@ def guard_results(results, target=None) -> tuple[dict[str, str], dict[str, str]]
             log.debug("identity guard skipped %s: %s", getattr(r, "key", "?"), exc)
             continue
         other = ev.get("other_in_masthead") or {}
-        if verdict == "refuse" and not any(is_declared_shared(r.key, k) for k in other.get("parishes", [])):
+        if verdict == "refuse" and paper_marks.whose(" ".join(pages), r.key) == paper_marks.OURS:
+            log.info("%s: another name at its head, but the marks of its own newsletter", r.key)
+        elif verdict == "refuse" and not any(is_declared_shared(r.key, k) for k in other.get("parishes", [])):
             refusals[r.key] = (
                 f"wrong-parish newsletter refused: masthead names {other.get('term')!r} "
                 f"({', '.join(other.get('parishes', []))}) and this parish's own name is not in the text"

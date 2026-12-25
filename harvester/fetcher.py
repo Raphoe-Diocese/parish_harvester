@@ -89,7 +89,7 @@ from .replay import (
     replay_recipe,
 )
 from .pattern_detector import detect_pattern, save_pattern_change
-from . import human_check
+from . import human_check, paper_marks
 from . import site_discovery as _site_discovery
 from .utils import (
     extract_date_from_slug,
@@ -447,7 +447,7 @@ def _is_real_pdf(
         size = path.stat().st_size
     except OSError:
         return False
-    if size < min_bytes:
+    if size < min_bytes and not paper_marks.is_its_newsletter(path, tag):
         print(
             f"  🗑️  Discarding tiny PDF{(' for ' + tag) if tag else ''}: "
             f"{size:,} bytes < {min_bytes // 1000} KB"
@@ -458,7 +458,7 @@ def _is_real_pdf(
         page_count = len(PdfReader(str(path)).pages)
     except Exception:
         page_count = None  # unreadable page structure — leave to other checks
-    if page_count is not None and page_count > page_limit:
+    if page_count is not None and page_count > page_limit and not paper_marks.is_its_newsletter(path, tag):
         print(
             f"  🗑️  Discarding oversized PDF{(' for ' + tag) if tag else ''}: "
             f"{page_count} pages > {page_limit} "
@@ -3146,7 +3146,7 @@ async def fetch_parish(
             break
         if met_a_door:
             last_error = human_check.SAYS
-            print(f"  🚪 {entry.key}: {last_error}; left alone")
+            print(f"  🚪 {entry.key}: {last_error}; left alone ({met_a_door[0][:160]})")
             break
 
         if attempt < total_attempts - 1:

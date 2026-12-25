@@ -41,6 +41,7 @@ from urllib.parse import parse_qs, urljoin, urlparse
 from .config import OUR_NAME
 from .utils import extract_date_from_string, quote_http_url
 from .discovery_identity import disproved_parish_origin
+from .last_look import WORDPRESS, on_wordpress
 
 MAX_FOLLOW_PAGES = 6
 MAX_DOCUMENT_PROBES = 8
@@ -524,15 +525,15 @@ def discover_this_week_file(
             body = got[2].decode("utf-8", errors="ignore")
             add(document_candidates(body, got[3] or remembered_page, target), "remembered_page", remembered_page)
 
-    for word in ("newsletter", "bulletin"):
-        got = _safe_fetch(fetch, wordpress_media_url(start_url, word), 400_000)
-        if got and got[0] == 200 and "json" in got[1].lower():
-            add(wordpress_candidates(got[2], target), "wordpress_media", wordpress_media_url(start_url, word))
-
     got = _safe_fetch(fetch, start_url, 2_000_000)
     pages: list[str] = []
-    if got and got[0] == 200:
-        body = got[2].decode("utf-8", errors="ignore")
+    body = got[2].decode("utf-8", errors="ignore") if got and got[0] == 200 else ""
+    # Only a WordPress website is asked for WordPress's list of files (last_look.WORDPRESS). One whose start page is too slow, by what we know of it.
+    for word in ("newsletter", "bulletin") if WORDPRESS.search(body) or (not body and on_wordpress(start_url)) else ():
+        listed = _safe_fetch(fetch, wordpress_media_url(start_url, word), 400_000)
+        if listed and listed[0] == 200 and "json" in listed[1].lower():
+            add(wordpress_candidates(listed[2], target), "wordpress_media", wordpress_media_url(start_url, word))
+    if body:
         page_url = got[3] or start_url
         add(document_candidates(body, page_url, target), "start_page", page_url)
         pages = bulletin_page_links(body, page_url)

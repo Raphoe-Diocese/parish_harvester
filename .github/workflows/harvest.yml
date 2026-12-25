@@ -571,7 +571,7 @@ jobs:
   diocese:
     if: ${{ github.event_name == 'schedule' || github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && (github.event.inputs.target_parish || '') == '' && (github.event.inputs.diocese || 'all') == 'all') }}
     runs-on: ubuntu-latest
-    timeout-minutes: 180
+    timeout-minutes: 200  # more than its steps together
     strategy:
       fail-fast: false
       max-parallel: 8
@@ -580,6 +580,8 @@ jobs:
           # The home diocese is first so urgent Raphoe coverage checks do not
           # wait behind most of the 25-diocese matrix.
           - raphoe_diocese
+          # Dublin takes twice as long as any other (37 minutes on 25/12/2026): last to finish, so among the first to start.
+          - dublin_diocese
           - achonry_diocese
           - ardagh_diocese
           - armagh_diocese
@@ -590,7 +592,6 @@ jobs:
           - derry_diocese
           - down_and_connor
           - dromore_diocese
-          - dublin_diocese
           - elphin_diocese
           - ferns_diocese
           - galway_diocese
@@ -605,11 +606,23 @@ jobs:
           - ossory_diocese
           - tuam_diocese
           - waterford_and_lismore_diocese
+    # Every step has its own time limit, below the job's. A step that hangs then fails, and the rest of the
+    # country goes out without that diocese. A job that hangs is "cancelled" after three hours, and nothing at all
+    # goes out: stitch does not start. In the practice of 25/12/2026 Killala's checkout hung for 46 minutes.
     steps:
       - name: Checkout repository
+        id: checkout
+        continue-on-error: true
+        timeout-minutes: 5
+        uses: actions/checkout@v5
+
+      - name: Checkout repository, second try
+        if: steps.checkout.outcome != 'success'
+        timeout-minutes: 5
         uses: actions/checkout@v5
 
       - name: Set up Python 3.12
+        timeout-minutes: 10
         uses: actions/setup-python@v6
         with:
           python-version: '3.12'
@@ -617,17 +630,20 @@ jobs:
           cache-dependency-path: requirements.txt
 
       - name: Install Python dependencies
+        timeout-minutes: 10
         run: |
           set -euo pipefail
           pip install -r requirements.txt
 
       - name: Cache Playwright browsers
+        timeout-minutes: 10
         uses: actions/cache@v4
         with:
           path: ~/.cache/ms-playwright
           key: playwright-chromium-${{ runner.os }}-py312
 
       - name: Set up this computer (browser, LibreOffice for Word files, reader of scans)
+        timeout-minutes: 15
         run: bash scripts/set_up_runner.sh
 
       # Newsletters parishes uploaded themselves (GAMEPLAN G1): main.py uses
@@ -636,15 +652,18 @@ jobs:
       # published. A newsletter dated for the coming Sunday must wait for Sunday's
       # full harvest, so it is rejected as ahead (harvester/bulletin_freshness.py).
       - name: Midweek rule (Mon-Wed Irish time)
+        timeout-minutes: 2
         run: |
           if [ "$(TZ=Europe/Dublin date +%u)" -le 3 ]; then echo "PP_MIDWEEK_PICKUP=1" >> "$GITHUB_ENV"; fi
       - name: Fetch parish uploads from Drive
+        timeout-minutes: 10
         env:
           GDRIVE_SERVICE_ACCOUNT_JSON: ${{ secrets.GDRIVE_SERVICE_ACCOUNT_JSON }}
           GDRIVE_ARCHIVE_DRIVE_ID: ${{ secrets.GDRIVE_ARCHIVE_DRIVE_ID }}
         run: bash scripts/fetch_parish_uploads.sh
 
       - name: Harvest one diocese
+        timeout-minutes: 110
         id: harvest_run
         run: |
           set -euo pipefail
@@ -661,6 +680,7 @@ jobs:
 
       # After PDFs and report.json exist. Image PDFs stay blank: no tesseract.
       - name: Date blank ok bulletins from saved PDFs
+        timeout-minutes: 10
         if: steps.harvest_run.outcome == 'success'
         env:
           PYTHONPATH: ${{ github.workspace }}
@@ -672,6 +692,7 @@ jobs:
       # Full-harvest slices stay private to the run until the combined
       # coverage check passes. Manual single-diocese runs use the harvest job.
       - name: Upload diocese slice
+        timeout-minutes: 10
         if: steps.harvest_run.outcome == 'success'
         uses: actions/upload-artifact@v4
         with:

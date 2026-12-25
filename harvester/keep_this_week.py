@@ -409,6 +409,7 @@ def not_this_parishs(pdf: Path, key: str, parish: str) -> str:
 def refuse_other_documents(results: list, target: date, published_root: Path = PUBLISHED_PARISH_PDFS, status_path: Path = PARISH_STATUS_JSON) -> dict[str, str]:
     """Turn away what the harvest took for this Sunday's newsletter and is not. Returns {parish: why}."""
     from harvester.bulletin_freshness import FreshnessVerdict, mark_result_stale
+    from harvester.last_look import a_neighbours
 
     refused, rows = {}, _status_rows(status_path)
     for result in results:
@@ -418,9 +419,12 @@ def refuse_other_documents(results: list, target: date, published_root: Path = P
             continue
         if result_is_read_paper(result, target.isoformat()):
             continue  # a person read this very file and found it to be this week's
+        url, last_url = str(result.url or ""), str((rows.get(result.key) or {}).get("url") or "")
         try:
-            why = another_document(file, str(result.url or ""), target, _published_pdf(result.key, published_root), str((rows.get(result.key) or {}).get("url") or "")) \
+            why = another_document(file, url, target, _published_pdf(result.key, published_root), last_url) \
                 or not_this_parishs(file, result.key, str(getattr(result, "display_name", "") or ""))
+            if not why and (theirs := a_neighbours(result.key, url, last_url, rows)):
+                why = f"it is called after {theirs}, a parish on the same website"
         except Exception as exc:  # noqa: BLE001 - a paper that cannot be looked at is not judged here
             print(f"  ⚠️  {result.key}: could not be judged: {type(exc).__name__}: {exc}")
             continue
