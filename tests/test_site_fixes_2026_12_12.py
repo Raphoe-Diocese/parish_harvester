@@ -96,9 +96,12 @@ def test_fossa_and_laragh_repaired_with_dated_names_only():
     assert "lent" in laragh["href_skip_patterns"]
 
 
-def test_wrong_documents_held_before_the_13_12_harvest():
+def test_the_eight_that_were_held_on_13_12_are_asked_again():
+    """They brought home a Holy Week sheet, a Novena flyer, a "Blank Document". Such papers are refused now, and the eight were in the practice of 25/12/2026."""
     for path in ("cloyne/ballyhea", "clogher/enniskillen", "kerry/eyeries", "kerry/killarney",
                  "ardagh/kilenummerykillery", "down_and_connor/st-colmcilles",
-                 "down_and_connor/glenariffeparish", "tuam/congcrosstheneale", "achonry/curry"):
+                 "down_and_connor/glenariffeparish", "tuam/congcrosstheneale"):
         data = json.loads((Path("parishes/recipes") / f"{path}.json").read_text(encoding="utf-8-sig"))
-        assert data.get("skip") is True and _recipe_is_inactive(data), path
+        assert not data.get("skip") and "13/12/2026" in " ".join(data["operator_notes"]), path
+    curry = json.loads(Path("parishes/recipes/achonry/curry.json").read_text(encoding="utf-8-sig"))
+    assert curry["skip"] is True and _recipe_is_inactive(curry)  # no newsletter online
