@@ -8,6 +8,23 @@ from harvester import bulletin_freshness as bf, keep_this_week as kw, paper_mark
 import pymupdf
 
 diocese, target = sys.argv[1], sys.argv[2]
+import collections, urllib.request
+from urllib.parse import urlparse
+from harvester import human_check as hc
+ASKED = collections.Counter(); ANSWER = collections.Counter(); DOORS = []
+_open = urllib.request.OpenerDirector.open
+def counted(self, req, *a, **k):
+    url = req if isinstance(req, str) else req.full_url
+    host = urlparse(url).hostname or ""
+    ASKED[host] += 1
+    try:
+        r = _open(self, req, *a, **k); ANSWER[f"{host} {getattr(r, 'status', '')}"] += 1; return r
+    except Exception as exc:
+        ANSWER[f"{host} {getattr(exc, 'code', type(exc).__name__)}"] += 1; raise
+urllib.request.OpenerDirector.open = counted
+_leave = hc.leave_alone
+def leave(url): DOORS.append(url[:300]); return _leave(url)
+hc.leave_alone = leave
 out = Path("trial-out"); (out / "pics").mkdir(parents=True, exist_ok=True)
 sys.argv = ["main.py", "--diocese", diocese, "--target-date", target]
 t = time.time()
@@ -27,6 +44,8 @@ for bucket in ("downloaded", "html_links", "skipped", "failed", "stale_rejected"
             continue
         pdf = Path("Bulletins/current") / (item.get("file") or f"{key}.pdf")
         try:
+            if pdf.stat().st_size < 1_500_000 and not item.get("bulletin_date"):
+                (out / "files").mkdir(exist_ok=True); __import__("shutil").copy(pdf, out / "files" / f"{key}.pdf")
             d = pymupdf.open(pdf); p = d[0]; z = 430 / p.rect.width
             p.get_pixmap(matrix=pymupdf.Matrix(z, z)).save(str(out / "pics" / f"{key}.jpg"), jpg_quality=45)
             row["pages"] = d.page_count
@@ -38,5 +57,5 @@ for bucket in ("downloaded", "html_links", "skipped", "failed", "stale_rejected"
         except Exception as exc:
             row["problem"] = f"{type(exc).__name__}: {exc}"
 extra = {n: json.loads(Path("Bulletins", n).read_text()) for n in ("where_found.json",) if Path("Bulletins", n).is_file()}
-(out / f"{diocese}.json").write_text(json.dumps({"exit": code, "seconds": round(time.time() - t), "rows": rows, "extra": extra}, indent=0, ensure_ascii=False))
+(out / f"{diocese}.json").write_text(json.dumps({"exit": code, "seconds": round(time.time() - t), "rows": rows, "extra": extra, "asked": dict(ASKED), "answers": dict(ANSWER), "doors": DOORS}, indent=0, ensure_ascii=False))
 print("TRIAL", diocese, "exit", code, round(time.time() - t), "s", {b: sum(r["bucket"] == b for r in rows.values()) for b in ("downloaded", "html_links", "skipped", "failed", "stale_rejected")})
