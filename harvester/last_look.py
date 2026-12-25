@@ -144,6 +144,21 @@ def own_names(website: str, target: date, path: Path | None = None) -> list[str]
     return list(dict.fromkeys(new for week, url in last[:4] for new in next_addresses(url, date.fromisoformat(week), target)))
 
 
+def always_dated(parish: str) -> bool:
+    """Do this parish's newsletters carry their Sunday in their names, on most of the last ten Sundays?
+
+    Then a file without a date is something else until it proves the contrary. Taken for this Sunday's only because they were new on the page
+    were "Holy-Week.pdf" (three weeks), "ParishMassTimes.pdf", "Newsletter-St.-Patricks-Day.pdf" in December and "05.23.21.pdf".
+    """
+    trail = trails().get(parish) or {}
+    dated = 0
+    for week, url in trail.items():
+        sunday = date.fromisoformat(week)
+        name = unquote(urlparse(url).path).rstrip("/").rsplit("/", 1)[-1]
+        dated += bool(next_addresses(url, sunday, sunday + timedelta(days=7)) or day_named(name, sunday, url) is not None)
+    return len(trail) >= 5 and dated >= 0.6 * len(trail)
+
+
 # Wix answers a question for a WordPress address with "Checking your request", and the whole website is shut to us from then on (Cooley, 25/12/2026).
 WORDPRESS = re.compile(r"/wp-(?:content|includes|json)/", re.I)
 

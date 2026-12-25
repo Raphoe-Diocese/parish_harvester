@@ -2612,6 +2612,7 @@ def _score_http_scrape_pdf_hrefs(
     target_date: date,
     labels: dict[str, str] | None = None,
     previous_url: str | None = None,
+    always_dated: bool = False,
 ) -> list[tuple[date, str]]:
     """Rank listing-page PDF hrefs by extracted bulletin date.
 
@@ -2622,6 +2623,8 @@ def _score_http_scrape_pdf_hrefs(
     score the listing link text if one was passed.
     An undated href whose URL changed vs last harvest is scored as the
     harvest Sunday for ranking only — that does not stamp bulletin_date.
+    Not so where the parish's newsletters are *always_dated* (last_look):
+    there the second way in looks at such a file and asks it for proof.
     """
     from .bulletin_freshness import range_covering_target
 
@@ -2687,6 +2690,7 @@ def _score_http_scrape_pdf_hrefs(
             not found
             and not _is_site_furniture(href)
             and not path.endswith((".jpg", ".jpeg", ".png", ".webp"))
+            and not always_dated
             and bulletin_url_changed(previous_url, href)
         ):
             found = target_date
@@ -3231,14 +3235,17 @@ async def _try_http_scrape_newest_pdf(
         break
     if not listing_html:
         return None
+    from .last_look import always_dated
+
     previous_url = previous_harvest_url(dest.stem)
+    dated = always_dated(dest.stem)  # the file is called after its parish
     listing_pairs = _extract_matching_href_texts(
         listing_html, listing_fetched_from, href_patterns
     )
     hrefs = [href for href, _text in listing_pairs]
     labels = {href: text for href, text in listing_pairs if text}
     scored = _score_http_scrape_pdf_hrefs(
-        hrefs, target_date, labels=labels, previous_url=previous_url
+        hrefs, target_date, labels=labels, previous_url=previous_url, always_dated=dated
     )
     if not scored:
         post_url = _newest_dated_post_url_from_listing(
@@ -3275,7 +3282,7 @@ async def _try_http_scrape_newest_pdf(
         hrefs = [href for href, _text in post_pairs]
         labels = {href: text for href, text in post_pairs if text}
         scored = _score_http_scrape_pdf_hrefs(
-            hrefs, target_date, labels=labels, previous_url=previous_url
+            hrefs, target_date, labels=labels, previous_url=previous_url, always_dated=dated
         )
     if not scored:
         return None

@@ -129,3 +129,17 @@ def test_a_missing_file_is_asked_for_once(tmp_path, monkeypatch):
     not_there.forget()
     asyncio.run(replay._try_predicted_dated_pdf("https://d.ie/scan/20-December-2026.jpg", tmp_path / "d.pdf", T, weeks_back=0))
     assert "https://d.ie/scan/27-December-2026.jpg" in asked
+
+
+def test_a_file_without_a_date_is_no_stand_in_where_the_newsletters_are_dated(tmp_path, monkeypatch):
+    """Enniskillen's sheet of Mass times, St Colmcille's "Holy-Week.pdf" in November and a St Patrick's Day newsletter in December were published because they were new on the page."""
+    file = tmp_path / "where_found.json"
+    trail = {day: f"https://m.com/pdf/{day[8:]}{day[5:7]}{day[2:4]}.pdf" for day in ("2026-11-08", "2026-11-15", "2026-11-22", "2026-11-29", "2026-12-13", "2026-12-20")}
+    file.write_text(json.dumps({"parishes": {"enniskillen": trail | {"2026-12-06": "https://m.com/pdf/ParishMassTimes.pdf"}, "scans": {day: f"https://s.ie/{n}.pdf" for n, day in enumerate(trail)},
+                                             "new": dict(list(trail.items())[:3])}}))
+    monkeypatch.setattr(last_look, "WHERE_FOUND", file)
+    monkeypatch.setattr(last_look, "trails", lambda path=file: json.loads(file.read_text())["parishes"])
+    assert [last_look.always_dated(key) for key in ("enniskillen", "scans", "new", "nobody")] == [True, False, False, False]
+    sheet, last = "https://m.com/pdf/ParishMassTimes.pdf", "https://m.com/pdf/201226.pdf"
+    assert replay._score_http_scrape_pdf_hrefs([sheet, last], T, previous_url=last, always_dated=True) == [(date(2026, 12, 20), last)]
+    assert (T, sheet) in replay._score_http_scrape_pdf_hrefs([sheet, last], T, previous_url=last)                                   # a parish that calls its scans anything: as before
