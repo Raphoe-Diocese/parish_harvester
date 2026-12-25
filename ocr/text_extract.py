@@ -12,6 +12,7 @@ from pathlib import Path
 from pypdf import PdfReader
 
 from harvester.pdf_text_repair import restore_verified_fadas
+from ocr import mass_tables
 
 _URL_RE = re.compile(r"(?:https?://|www\.)\S+", re.IGNORECASE)
 
@@ -265,7 +266,6 @@ def _page_lines_with_headings(page) -> list[str]:
                     sizes.extend([round(float(span.get("size") or 0), 1)] * len(stripped))
     median = statistics.median(sizes) if sizes else 0.0
     printed: list[list[dict]] = []
-    blocks: list[list[dict]] = []
     for block in data.get("blocks", []):
         rows: list[dict] = []
         for line in block.get("lines", []) or []:
@@ -294,13 +294,43 @@ def _page_lines_with_headings(page) -> list[str]:
                 heading = biggest >= 1.2 * median or (bold and capitals and len(words) <= 6)
             rows.append(_row(text, heading, visible, line))
         printed.append(rows)
-    for rows in _times_with_their_names([_whole_rows(rows) for rows in _week_tables(printed)]):
+    lines, faults = _in_reading_order(printed)
+    try:
+        return _tables_by_row(page, printed, lines, faults)
+    except Exception as exc:  # noqa: BLE001 - a strange table never costs the page its words
+        print(f"  A table was left as it stands in the PDF ({type(exc).__name__}: {exc}).")
+        return lines
+
+
+def _tables_by_row(page, printed: list[list[dict]], lines: list[str], faults: int) -> list[str]:
+    """*lines*, or the same with the tables of Masses read row by row where that leaves fewer *faults*: hours without a name (ocr/mass_tables.py)."""
+    if faults or mass_tables.worth_a_look(printed, lines):
+        tables = mass_tables.printed_tables(page)
+        moved = mass_tables.at_their_place(printed, tables, page.rect.height)
+        if moved is not printed:
+            printed, (lines, faults) = moved, _in_reading_order(moved)
+        rows, churches = mass_tables.in_rows(tables, printed)
+        better, left = _in_reading_order(rows)
+        if left < faults or left == faults and (churches or mass_tables.lists(better) < mass_tables.lists(lines)):
+            printed, lines, faults = rows, better, left
+        if faults:
+            better, left = _in_reading_order(mass_tables.in_columns(printed))
+            if left < faults:
+                lines = better
+    return lines
+
+
+def _in_reading_order(printed: list[list[dict]]) -> tuple[list[str], int]:
+    """The page's lines, and how many of them are hours and days in a pile, with nobody beside them."""
+    blocks: list[list[dict]] = []
+    for rows in _times_with_their_names([_whole_rows(rows) for rows in mass_tables.headings_to_their_text(_week_tables(printed))]):
         if blocks and _runs_on(blocks[-1], rows):
             blocks[-1] = _whole_rows(blocks[-1] + rows)
         else:
             blocks.append(rows)
     lefts = [(min(r["x0"] for r in rows), max(r["x1"] - r["x0"] for r in rows), len(rows)) for rows in blocks if rows]
-    return [f"## {row['text']}" if row["heading"] else row["text"] for rows in blocks for row in _whole_sentences(rows, lefts)]
+    lines = [f"## {row['text']}" if row["heading"] else row["text"] for rows in blocks for row in _whole_sentences(rows, lefts)]
+    return lines, mass_tables.piles(lines)
 
 
 # ── Lines that belong together ──────────────────────────────────────────
@@ -331,8 +361,10 @@ def _row(text: str, heading: bool, spans: list[dict], line: dict) -> dict:
             break
         word.append(char)
     boxes = [c["bbox"] for c in chars if not c["c"].isspace()] or [line["bbox"]]
-    return {"text": text, "heading": heading, "x0": min(b[0] for b in boxes), "x1": max(b[2] for b in boxes), "y0": line["bbox"][1], "y1": line["bbox"][3],
-            "size": max((float(s.get("size") or 0) for s in spans), default=0.0) or 1.0, "level": line.get("dir") == (1.0, 0.0), "cells": 1,
+    size = max((float(s.get("size") or 0) for s in spans), default=0.0) or 1.0
+    return {"chars": [(c["c"], c["bbox"][0], c["bbox"][2]) for c in chars],  # a table's cells can be one printed line (ocr/mass_tables.py)
+            "text": text, "heading": heading, "x0": min(b[0] for b in boxes), "x1": max(b[2] for b in boxes), "y0": line["bbox"][1], "y1": line["bbox"][3],
+            "size": size, "level": line.get("dir") == (1.0, 0.0), "cells": 1,
             "word": word[-1]["bbox"][2] - word[0]["bbox"][0] if word else 0.0}
 
 
@@ -353,6 +385,9 @@ def _week_tables(blocks: list[list[dict]]) -> list[list[dict]]:
         head = [row for row in days if abs(row["y0"] + row["y1"] - first["y0"] - first["y1"]) < 0.7 * (first["y1"] - first["y0"])]
         if len(head) < 4 or head[0] is not first or id(first) in gone:
             continue
+        numbers = [int(row["text"][:2].rstrip("stndrh")) for row in head if row["text"][:1].isdigit()]
+        if numbers and any(b != a + 1 for a, b in zip(numbers, numbers[1:])):
+            continue  # "35th | 15th | 28th": anniversaries
         middle = [(row["x0"] + row["x1"]) / 2 for row in head]
         pitch = min(b - a for a, b in zip(middle, middle[1:]))
         said: list[list[dict]] = [[] for _ in head]
@@ -377,15 +412,28 @@ def _week_tables(blocks: list[list[dict]]) -> list[list[dict]]:
                 text += (", " if text and re.match(r"\d", row["text"]) and re.search(r"[a-z]$", text) and re.search(r"\d", text) else " " if text else "") + row["text"]
             if text:
                 lines.append({**day, "text": f"{day['text']}: {text}", "heading": False, "level": False})  # not level: nothing is joined to it
+        if lines:
+            lines[0]["area"] = (head[0]["x0"], first["y0"], head[-1]["x1"], bottom)
         put[id(first)] = lines
         gone |= {id(row) for row in [*head, *(row for own in said for row in own)]}
     if not put:
         return blocks
     out = []
     for rows in blocks:
-        out.append([row for row in rows if id(row) not in gone])
-        out += [put[id(row)] for row in rows if id(row) in put]
-    return [rows for rows in out if rows]
+        rest: list[dict] = []
+        for row in rows:
+            if id(row) in put:
+                out += [rest, put[id(row)]]
+                rest = []
+            elif id(row) not in gone:
+                rest.append(row)
+        out.append(rest)
+    out = [rows for rows in out if rows]
+    for lines in put.values():
+        at = next((n for n, rows in enumerate(out) if rows is lines), None)
+        if at is not None:
+            out = mass_tables.below_its_heading(out, [at], lines[0]["area"])
+    return out
 
 
 _A_TIME_CELL_RE = re.compile(r"\b\d{1,2}(?:[.:]\d{2})?\s*(?:am|pm|a\.m|p\.m|noon)\b|\b\d{1,2}[.:]\d{2}\b|^(?:mon|tue|wed|thu|fri|sat|sun)", re.I)
@@ -394,7 +442,8 @@ _A_TIME_CELL_RE = re.compile(r"\b\d{1,2}(?:[.:]\d{2})?\s*(?:am|pm|a\.m|p\.m|noon
 def _times_with_their_names(blocks: list[list[dict]]) -> list[list[dict]]:
     """"Sat 6pm", "Sun 10am" in one column and the names they are said for in the next: one row each (Beaumont, Loughrea, Sallynoggin 20/12/2026)."""
     out = [list(rows) for rows in blocks]
-    for a, times in enumerate(blocks):
+    for a, printed in enumerate(blocks):
+        times = mass_tables.day_over_hour(printed)
         if len(times) < 3 or not all(row["level"] for row in times) or sum(
                 len(row["text"]) < 26 and bool(_A_TIME_CELL_RE.search(row["text"])) for row in times) < 0.7 * len(times):
             continue

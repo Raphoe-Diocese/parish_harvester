@@ -25,6 +25,13 @@ clean = cb.clean_ocr_line
 # ── Words, numbers and names that had gone ──────────────────────────────
 
 @pytest.mark.parametrize("line", [
+    "10:00 St. Stephen’s Day",
+    "29 St. Mary’s Villas",
+    "Love always, Amy x x",
+    "cuori e pensieri",
+    "ChildLine 0800 1111 and LifeLine 0808 808 8000",
+    "THE PARISH OFFICE The Parish Office will close on Wednesday",
+    "No Mass No Mass",
     "Childline 1800 66 66 66, Pieta House 1800 247 247, Samaritans 1850 60 90 90, drugs helpline 1800 459 459",
     "John McGlynn (M.M.), Dymphna Kelly (1st Anniv.) and all age groups",
     "O come let us adore Him, say yes to Him",

@@ -109,6 +109,10 @@ def record(diocese: str, week: str, pdf_path: str | Path) -> None:
         return
     data = _load()
     rows = data.setdefault("dioceses", {})
+    if waits_for_a_reader(diocese, week):
+        rows.pop(diocese, None)  # the next run reads what this one had no reader or no time for
+        _save(data)
+        return
     rows[diocese] = {
         "week": week,
         "fingerprint": fingerprint,
@@ -116,10 +120,26 @@ def record(diocese: str, week: str, pdf_path: str | Path) -> None:
         "run_id": os.environ.get("GITHUB_RUN_ID", ""),
     }
     data["dioceses"] = dict(sorted(rows.items()))
+    _save(data)
+
+
+def _save(data: dict) -> None:
     RECORD_PATH.parent.mkdir(parents=True, exist_ok=True)
     tmp = RECORD_PATH.with_suffix(".tmp")
     tmp.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
     os.replace(tmp, RECORD_PATH)
+
+
+def waits_for_a_reader(diocese: str, week: str) -> bool:
+    """Does the diocese's text say of a picture that it was not read?"""
+    from ocr.picture_words import NOT_READ
+    from ocr.sparse_page_ocr import PART_NOTE, UNREAD_NOTE
+
+    try:
+        text = (VIEWER_DIR / f"{diocese}-{week}-ocr.html").read_text(encoding="utf-8")
+    except OSError:
+        return False
+    return any(note in text for note in (NOT_READ, PART_NOTE, UNREAD_NOTE))
 
 
 def main(argv: list[str]) -> int:

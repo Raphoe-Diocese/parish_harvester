@@ -222,14 +222,16 @@ def _wrongly_joined(parts: list[str], at_the_start: bool = False) -> bool:
         return False
     if _letters(words[0]) in ("Mc", "MC", "Mac"):  # "Mc Aviney" is McAviney. "Mac Donnacha" is written so in Irish.
         return _letters(words[0]) == "Mac"
+    if _letters(words[-1]) in ("e", "i", "o", "u", "w", "y", "z", "x"):
+        return True  # "cuori e pensieri", "Zdrowia i radości", "Amy x x": a word of its own in other languages, or a kiss
     lone = sum(len(_letters(part)) == 1 and not is_word(part) for part in words)
     return not (lone >= 2 or lone and not any(is_word(part) for part in words))
 
 
 def _wrongly_split(token: str, parts: list[str]) -> bool:
     """"SuperValu", "iPads", "SVdP" and addresses are one. "ChristmasRetreat", "Bridge.The" and "25thDecember" are two."""
-    if _is_address(token):
-        return True
+    if _is_address(token) or re.search(r"[a-z][A-Z]", token) and _often(_letters(token).lower()) >= 2.0:
+        return True  # "LifeLine"
     if re.search(r"\d", token):
         return False
     if re.search(r"[.,;:!?)][A-Za-zÀ-ÿ]", token):

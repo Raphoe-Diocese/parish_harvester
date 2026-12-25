@@ -59,6 +59,11 @@ def sure_words(text: str, shortest: int = 5) -> list[str]:
     return [word for word in words if len(word) >= shortest and word.isalpha() and zipf_frequency(word, "en") >= 3.0]
 
 
+def full_of_words(text: str) -> bool:
+    """In any language: an Irish or a Polish page has hardly a word of the English dictionary."""
+    return len(re.findall(r"[A-Za-zÀ-ÿ]{4,}", text)) >= 30
+
+
 def most_missing(words: list[str], lines: list[str] | None) -> int:
     """How many of *words* are missing from *lines* where most are missing in a row (four of five). A leaflet's small print does not count."""
     here = bare("".join(lines or []))

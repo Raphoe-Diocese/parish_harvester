@@ -184,7 +184,11 @@ def test_the_parish_page_and_the_book_keep_the_words_of_a_poster(tmp_path):
         book = cb.build_html_content([["Another parish"] * 20, page])
         kept = spo.prefer_embedded_pages_in_ocr_html(cb.build_html_content([page]), paper)
         own = pw.carry_over(cb.build_html_content([TYPED]), spo.join_ocr_html_pages(spo.split_ocr_html_pages(book)[1:]))
-        for html in (kept, own):
+        from ocr.parish_splitter import split_ocr_html_by_page_ranges
+
+        mine = split_ocr_html_by_page_ranges(book, {"a": (1, 1), "b": (2, 2)})["b"].html  # as the pages of a parish are made
+        cut = pw.carry_over(cb.build_html_content([TYPED]), mine, 2)
+        for html in (kept, own, cut):
             assert html.count(pw.HEAD if pw.HEAD in book else pw.NOT_READ) == 1 and html.count("Farnivane") == 1
             assert ("Penitential Service: 12noon" in html) == (pw.HEAD in book)
     assert pw.carry_over("<p>typed</p>", "") == "<p>typed</p>"

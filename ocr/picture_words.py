@@ -19,7 +19,8 @@ NOT_READ = "There is also a picture with words on this page, and they are not wr
 # A picture is worth reading from this many words of its own, or from the smaller number when a time stands in it.
 OWN_WORDS, OWN_WORDS_WITH_A_TIME = 8, 5
 _TIME = re.compile(r"\b\d{1,2}(?:[.:]\d\d)?\s?(?:[ap]\.?\s?m\b|noon)|\b\d{1,2}[.:]\d\d\b", re.IGNORECASE)
-_LINE_IN_HTML = re.compile(rf"<(h[1-6]|p)\b[^>]*>\s*(?:{re.escape(HEAD)}|{re.escape(NOT_READ)})", re.IGNORECASE)
+# With its own tag, or after a line break: the book is cut into parishes by code that makes one paragraph of what stands together.
+_LINE_IN_HTML = re.compile(rf"(?:<(?:h[1-6]|p)\b[^>]*>|<br\s*/?>)\s*(?:{re.escape(HEAD)}|{re.escape(NOT_READ)})", re.IGNORECASE)
 
 
 class Picture(NamedTuple):
@@ -177,16 +178,24 @@ def add(pages: list[list[str]], pictures: list[Picture], read: list[list[str] | 
 def below(page_html: str) -> str:
     """The part of a page's HTML that ``add`` put below its typed words, "" when there is none."""
     mark = _LINE_IN_HTML.search(page_html or "")
-    return page_html[mark.start() :] if mark else ""
+    if not mark:
+        return ""
+    part = page_html[mark.start() :]
+    return part if not part.lower().startswith("<br") else "<p>" + re.sub(r"^<br\s*/?>\s*", "", part, flags=re.IGNORECASE)
 
 
-def carry_over(typed_html: str, book_html: str) -> str:
-    """A parish's page is made from its own PDF once more, typed words only. What stood below them in the diocese's book comes with it."""
+def carry_over(typed_html: str, book_html: str, first_page: int | None = None) -> str:
+    """A parish's page is made from its own PDF once more, typed words only. What stood below them in the diocese's book comes with it.
+    *first_page*: the book's page where the parish begins; without it the pages are matched one by one."""
     from ocr.sparse_page_ocr import join_ocr_html_pages, split_ocr_html_pages
 
     if not below(book_html):
         return typed_html
     mine, book = split_ocr_html_pages(typed_html), split_ocr_html_pages(book_html)
-    if len(mine) != len(book):
+    if first_page:
+        there = {number - first_page + 1: below(body) for number, body in book}
+    elif len(mine) == len(book):
+        there = {number: below(body) for (number, _), (_, body) in zip(mine, book)}
+    else:
         return typed_html
-    return join_ocr_html_pages([(number, body + "\n" + below(other) if below(other) else body) for (number, body), (_, other) in zip(mine, book)])
+    return join_ocr_html_pages([(number, body + "\n" + there[number] if there.get(number) else body) for number, body in mine])
