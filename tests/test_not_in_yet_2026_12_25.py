@@ -118,3 +118,16 @@ def test_the_search_box_knows_all_three(tmp_path, monkeypatch):
     assert [site_header._never_here(site, f"/parishes/raphoe/{key}.html") for key in ("annagry", "glenfin", "killymard")] == [False, False, True]
     assert re.search(r'id="pp-site-header" role="banner" data-yet="20\d\d-\d\d-\d\dT\d\d:00Z/20\d\d-\d\d-\d\dT\d\d:00Z"', site_header.header_html("raphoe"))
     assert "'Not in yet':'Not found this week'" in site_header.JS and "'Not here yet'" in site_header.JS
+
+
+def test_the_folded_list_of_a_diocese_page_says_not_in_yet_too():
+    from scripts.site_polish import compact_directory
+
+    top = '<!--pp-dl:top--><section class="pp-dl-wk"><ul class="pp-dl-list"><li><a class="pp-dl-pdf">PDF</a></li></ul></section><!--/pp-dl:top-->'
+    bottom = ('<!--pp-dl:bottom--><section class="pp-dl-none" id="pp-no-newsletter" aria-labelledby="pp-none-h"><h2 id="pp-none-h">'
+              + not_in_yet.by_the_clock("2026-12-27", "Not in yet", "Newsletters we couldn&#39;t find") + '</h2></section><!--/pp-dl:bottom-->')
+    page = compact_directory(top + bottom)
+    heading = page[page.index("<summary>", page.index('id="pp-no-newsletter"')):]
+    heading = heading[:heading.index("</summary>")]
+    assert "Not in yet" in _shown(heading, "2026-12-27T17:00:00Z")
+    assert "Not available this week" in _shown(heading, "2026-12-27T19:00:00Z")

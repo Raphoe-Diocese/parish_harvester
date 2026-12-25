@@ -235,7 +235,12 @@ def compact_directory(text: str) -> str:
     card = re.sub(r'<p class="pp-dl-more">.*?</p>', '', card, flags=re.S)
     bottom = re.search(r'<!--pp-dl:bottom-->.*?<!--/pp-dl:bottom-->', text, re.S)
     extra = ''
+    heading = 'Not available this week'
     if bottom:
+        # On the Sunday until six it says "Not in yet" (scripts/not_in_yet.py); the boxes come from the list's own heading.
+        yet = re.search(r'<h2 id="pp-none-h">((?:<span class="pp-dl-yet"[^>]*>[^<]*</span>)+)', bottom[0])
+        if yet:
+            heading = f'{yet[1]}<span class="pp-dl-later">{heading}</span>'
         extra = re.sub(r'<(?:h2|p)\b[^>]*>.*?</(?:h2|p)>', '', bottom[0], flags=re.S)
         extra = extra.replace(' aria-labelledby="pp-none-h"', ' aria-label="Not available this week"')
         extra = extra.replace('id="pp-no-newsletter"', 'id="pp-missing-list"')
@@ -257,7 +262,7 @@ def compact_directory(text: str) -> str:
     actions = '<div class="pp-read-links">' + ''.join(links) + '</div>' if links else ''
     if extra:
         actions = ('<details class="pp-fold" id="pp-no-newsletter">'
-                   '<summary>Not available this week</summary>' + extra + '</details>' + actions)
+                   f'<summary>{heading}</summary>' + extra + '</details>' + actions)
     card = card.replace('</section>', actions + '</section>', 1)
     text = text.replace(top[0], card, 1)
     text = re.sub(r'<div class="mobile-jump"[^>]*>.*?</div>', '', text, count=1, flags=re.S)
