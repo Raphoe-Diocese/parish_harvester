@@ -1,18 +1,16 @@
-# Run tests — run 51800821042
+# Run tests — run 51801990639
 
 - Title: Sunday 27/12: ask less, look twice, and never a neighbour's newsletter
-- Event: pull_request · branch claude/sunday-ready · commit c566e9d6
-- Started: 2026-12-25T14:37:08Z · updated: 2026-12-25T14:44:13Z
-- Result: **failure**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/51800821042
+- Event: pull_request · branch claude/sunday-ready · commit aaf80fa5
+- Started: 2026-12-25T14:46:46Z · updated: 2026-12-25T14:52:06Z
+- Result: **success**
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/51801990639
 
 ## Jobs
 
-- test: failure
-    - step 'Run tests': failure
+- test: success
 
-## Warnings and errors (1)
+## Warnings and errors (0)
 
-- failure: 1
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/51800821042) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/51801990639) for details.
