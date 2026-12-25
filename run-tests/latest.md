@@ -1,10 +1,10 @@
-# Run tests — run 51848722294
+# Run tests — run 51851832435
 
-- Title: Merge pull request #862 from Raphoe-Diocese/claude/two-runs
-- Event: push · branch main · commit 4ded9e02
-- Started: 2026-12-25T21:12:25Z · updated: 2026-12-25T21:18:53Z
+- Title: Parishes we never had keep their Christmas and New Year Mass times
+- Event: pull_request · branch claude/two-runs-fix · commit fe28a777
+- Started: 2026-12-25T21:38:58Z · updated: 2026-12-25T21:45:33Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/51848722294
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/51851832435
 
 ## Jobs
 
@@ -13,4 +13,4 @@
 ## Warnings and errors (0)
 
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/51848722294) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/51851832435) for details.
