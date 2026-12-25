@@ -1,10 +1,10 @@
-# Run tests — run 51771681791
+# Run tests — run 51772991363
 
 - Title: New Year and Epiphany Masses take over from Christmas on St Stephen's Day
-- Event: pull_request · branch claude/new-year · commit bccbfeff
-- Started: 2026-12-25T10:37:32Z · updated: 2026-12-25T10:44:56Z
+- Event: pull_request · branch claude/new-year · commit bf81c6f3
+- Started: 2026-12-25T10:48:25Z · updated: 2026-12-25T10:54:10Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/51771681791
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/51772991363
 
 ## Jobs
 
@@ -13,4 +13,4 @@
 ## Warnings and errors (0)
 
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/51771681791) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/51772991363) for details.
