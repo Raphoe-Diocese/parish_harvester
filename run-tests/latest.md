@@ -1,16 +1,18 @@
-# Run tests — run 51773724541
+# Run tests — run 51800789112
 
-- Title: Merge pull request #860 from Raphoe-Diocese/claude/new-year
-- Event: push · branch main · commit b0bd6c9b
-- Started: 2026-12-25T10:54:38Z · updated: 2026-12-25T11:01:28Z
-- Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/51773724541
+- Title: Sunday 27/12: ask less, look twice, and never a neighbour's newsletter
+- Event: pull_request · branch claude/sunday-ready · commit b41106ac
+- Started: 2026-12-25T14:36:52Z · updated: 2026-12-25T14:37:11Z
+- Result: **cancelled**
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/51800789112
 
 ## Jobs
 
-- test: success
+- test: cancelled
+    - step 'Run actions/checkout@v5': cancelled
 
-## Warnings and errors (0)
+## Warnings and errors (2)
 
+- failure: 2
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/51773724541) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/51800789112) for details.
