@@ -273,7 +273,8 @@ def _holding_body(n: str, d: str, back: str, external_url: str, in_collated: boo
             f"{where}"
         )
     if never:
-        return f"{TELL_US}\n<h2>Where to look instead</h2>\n{where}"
+        known = _at(external_url) if links is None else links
+        return ("" if known and known[0][0] in _KNOWN_PLACE else TELL_US + "\n") + f"<h2>Where to look instead</h2>\n{where}"
     return (
         "<h2>Where to look instead</h2>\n"
         f"{where}\n"
@@ -298,9 +299,9 @@ def _says_first(week: str, never: bool, links: list[tuple[str, str]]) -> str:
     return _KNOWN_PLACE.get(links[0][0] if links else "", not_in_yet.NEVER)
 
 
-def _never_here(folder: str, keys: list[str], name: str, pages: Path) -> bool:
+def _never_here(folder: str, keys: list[str]) -> bool:
     """No newsletter of this parish, or of the one whose newsletter is its own too, has ever been here."""
-    all_keys = [*keys, *(parish_links.newsletter_with(folder, key, name, pages) for key in keys)]
+    all_keys = [*keys, *(parish_links.shares_with(folder, key) for key in keys)]
     return not any(not_in_yet.was_ever_here(key, ROWS.get(key)) for key in all_keys if key)
 
 
@@ -439,7 +440,8 @@ def lead_nowhere(folder: Path, key: str) -> int:
             done += 1
         if MARK in text and f'data-kind="here" href="{key}.html"' in text and page.stem != key:
             name = html.unescape(re.sub(r"<[^>]+>", "", re.search(r"<h1>(.*?)</h1>", text, re.S)[1])).strip()
-            page.write_text(holding_page(name, public_diocese_slug(folder.name), "", links=parish_links.links(folder.name, page.stem)), encoding="utf-8")
+            page.write_text(holding_page(name, public_diocese_slug(folder.name), "", links=parish_links.links(folder.name, page.stem),
+                                         never=_never_here(folder.name, [page.stem])), encoding="utf-8")
             done += 1
     return done
 
@@ -481,7 +483,8 @@ def process_diocese(site: Path, diocese_dir: str, names: dict[str, list[str]] | 
         out_dir.mkdir(parents=True, exist_ok=True)
         who = keys or [_slug(name)]
         target.write_text(holding_page(name, diocese_dir, href, in_collated, links=_links(parish_dir, keys, href), shared=_shared(parish_dir, who, out_dir),
-                                       times=_shared(parish_dir, who, out_dir, parish_links.times_with), found=_found_there(ROWS.get(who[0]))), encoding="utf-8")
+                                       times=_shared(parish_dir, who, out_dir, parish_links.times_with), found=_found_there(ROWS.get(who[0])),
+                                       never=_never_here(parish_dir, who)), encoding="utf-8")
         made += 1
         _lead_on(out_dir, name, target.name, named)
         new_href = f"../../parishes/{parish_dir}/{target.name}"
@@ -517,8 +520,9 @@ def _repair_dromore_links(page: str, out_dir: Path, diocese_dir: str) -> str:
         # the direct source on a holding page; leave a harvested PDF/OCR intact.
         if canonical.is_file():
             body = canonical.read_text(encoding="utf-8")
-            if MARK in body and NONE_HERE in body:
-                body = body.replace(NONE_HERE, "Read the latest newsletter on the parish website.", 1).replace(
+            said = f"<strong>{_says_first(WEEK[0], False, [])}</strong>"
+            if MARK in body and said in body:
+                body = body.replace(said, "<strong>Read the latest newsletter on the parish website.</strong>", 1).replace(
                     "<h2>Where to look instead</h2>\n",
                     "<h2>Read the latest newsletter on the parish website</h2>\n"
                     "<p>Parish Press has not yet added this issue to the searchable edition. "
@@ -617,7 +621,8 @@ def add_missing_parishes(site: Path, missing_path: Path = MISSING_PATH) -> int:
         if target.exists() and MARK not in target.read_text(encoding="utf-8", errors="ignore"):
             continue
         target.parent.mkdir(parents=True, exist_ok=True)
-        target.write_text(holding_page(name, diocese_dir, "", links=parish_links.links(parish_dir, key, ROWS.get(key)), found=_found_there(ROWS.get(key))), encoding="utf-8")
+        target.write_text(holding_page(name, diocese_dir, "", links=parish_links.links(parish_dir, key, ROWS.get(key)), found=_found_there(ROWS.get(key)),
+                                       never=_never_here(parish_dir, [key])), encoding="utf-8")
         made += 1
         href = f"../../parishes/{parish_dir}/{key}.html"
         if href in page:
@@ -689,7 +694,8 @@ def add_original_links(site: Path, week: str = "") -> tuple[int, int, int]:
             shared = _shared(folder, [key], path.parent)
             last = _last_one(path, _STALE.search(page)[0] if _STALE.search(page) else "", week)
             path.write_text(holding_page(name, public_diocese_slug(folder), "", links=links, shared=shared, last=None if shared else last,
-                                         times=_shared(folder, [key], path.parent, parish_links.times_with), found=_found_there(row, week)), encoding="utf-8")
+                                         times=_shared(folder, [key], path.parent, parish_links.times_with), found=_found_there(row, week),
+                                         never=_never_here(folder, [key])), encoding="utf-8")
             led += bool(shared)
             older += not shared
             continue

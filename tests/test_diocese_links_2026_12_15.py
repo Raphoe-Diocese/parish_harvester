@@ -56,7 +56,7 @@ def _site(tmp_path, extra_week=0):
             (d / f"{k}.pdf").write_bytes(b"%PDF-1.4 old")
         else:
             (d / f"{k}.html").write_text(
-                _page('<meta name="pp-holding-page"><main class="holding"><h2>No newsletter here this week</h2></main>'),
+                _page('<meta name="pp-holding-page"><main class="holding"><h2>Where to look instead</h2></main>'),
                 encoding="utf-8")
     (d / "annagry-ocr.html").write_text("<p>OCR text</p>", encoding="utf-8")
     index = site / "dioceses" / "raphoe"
@@ -86,7 +86,7 @@ def test_top_list_links_each_week_parish_and_pdf_above_signup(tmp_path):
         assert f'href="../../parishes/raphoe/{key}.pdf"' in top
     for key in ("glenfin", "killymard", "fb"):
         assert f"/{key}." not in top
-    assert "No newsletter this week" not in top
+    assert "couldn't find" in top and "No newsletter" not in page
 
 
 def test_bottom_list_and_az_marks(tmp_path):
@@ -94,12 +94,12 @@ def test_bottom_list_and_az_marks(tmp_path):
     dl.main(str(site))
     page = (site / "dioceses/raphoe/index.html").read_text(encoding="utf-8")
     bottom = re.search(r'<section class="pp-dl-none".*?</section>', page, re.S).group(0)
-    assert "<h2 id=\"pp-none-h\">No newsletter this week</h2>" in bottom
+    assert '<span class="pp-dl-later">Newsletters we couldn&#39;t find</span></h2>' in bottom
     assert "older issue, 06/12/2026" in bottom and "newsletter on Facebook only" in bottom
     assert "annagry" not in bottom
     assert page.index('id="pp-no-newsletter"') > page.index('id="parish-grid"')
     grid = re.search(r'<ul id="parish-grid".*?</ul>', page, re.S).group(0)
-    assert re.search(r'killymard\.html"[^>]*>Killymard</a> <small class="pp-dl-tag">no newsletter this week', grid)
+    assert re.search(r'killymard\.html"[^>]*>Killymard</a> <small class="pp-dl-tag"><span [^>]*hidden>not in yet</span><span class="pp-dl-later">not found this week', grid)
     assert re.search(r'glenfin\.html"[^>]*>Glenfin</a> <small class="pp-dl-tag">older issue, 06/12/2026', grid)
     assert "pp-dl-tag" not in re.search(r'<li[^>]*"annagry".*?</li>', grid, re.S).group(0)
 
@@ -131,7 +131,7 @@ def test_holding_pages_get_other_newsletters_full_pages_keep_their_own_list(tmp_
         assert _block(page) is None
         assert page.count('id="parish-grid"') == 1
     page = (site / "parishes/raphoe/annagry.html").read_text(encoding="utf-8")
-    assert 'killymard.html">Killymard</a> <small class="pp-dl-tag">no newsletter this week' in page
+    assert re.search(r'killymard\.html">Killymard</a> <small class="pp-dl-tag">.*?not found this week', page)
     holding = (site / "parishes/raphoe/killymard.html").read_text(encoding="utf-8")
     block = _block(holding)
     assert "Other newsletters in Raphoe this week" in block
@@ -147,7 +147,7 @@ def test_nearest_alphabetical_neighbours_first_when_many(tmp_path):
     d = site / "parishes/raphoe"
     (d / "extra10.pdf").unlink()
     (d / "extra10.html").write_text(
-        _page('<meta name="pp-holding-page"><main class="holding"><h2>No newsletter here this week</h2></main>'),
+        _page('<meta name="pp-holding-page"><main class="holding"><h2>Where to look instead</h2></main>'),
         encoding="utf-8")
     dl.main(str(site))
     block = _block((d / "extra10.html").read_text(encoding="utf-8"))

@@ -7,12 +7,14 @@ Diocese page (docs/dioceses/<slug>/index.html):
   * TOP: "This week's newsletters": every parish with this week's newsletter,
     a link to its own page and one to its own PDF. Sits above the sign-up box.
   * A-Z (ul#parish-grid): a parish without this week's newsletter is greyed and
-    tagged "no newsletter this week"; one with only an older issue is tagged
+    tagged "not in yet" on the Sunday until six and "not found this week" after that
+    (scripts/not_in_yet.py); one with only an older issue is tagged
     "older issue, DD/MM/YYYY". The link and its class="parish-link" stay as they
     were (other scripts and the scoreboard read them).
-  * BOTTOM: "No newsletter this week": the parishes that have none, so readers
+  * BOTTOM: "Not in yet", after six "Newsletters we couldn't find", so readers
     do not open a parish page only to find nothing. Beside each name a button goes
-    straight to where the parish itself puts its news (Frank, 22/12/2026).
+    straight to where the parish itself puts its news (Frank, 22/12/2026). The parishes
+    whose newsletter was never here stand apart, below them.
 
 Parish page (docs/parishes/<dir>/<key>.html, holding pages too):
   * "Other newsletters in <Diocese> this week": a compact list of parishes in the
@@ -45,6 +47,7 @@ sys.path.insert(0, str(ROOT))
 
 from harvester import parish_links  # noqa: E402
 from harvester.diocese_intro import public_diocese_slug  # noqa: E402
+from scripts import not_in_yet  # noqa: E402
 
 NEAR = 10  # neighbours shown on a parish page when the diocese has many newsletters
 SHOW_ALL_UP_TO = 12
@@ -87,7 +90,7 @@ CSS = (
     "ul.parish-grid .parish-item::before{top:50%!important;transform:translateY(-50%)}"
     ".pp-dl-st{display:flex;flex-wrap:wrap;align-items:center}"
     ".pp-dl-st a.parish-link{padding:10px 0!important}}"
-    "</style>"
+    + not_in_yet.CSS + "</style>"
 )
 
 _GRID = re.compile(r'(<ul id="parish-grid" class="parish-grid">)(.*?)(</ul>)', re.S)
@@ -95,7 +98,7 @@ _ITEM = re.compile(
     r'<li class="parish-item" data-name="([^"]*)">'
     r'(?:<span class="pp-dl-st[^"]*">)?'
     r'(<a class="parish-link" href="([^"]*)"([^>]*)>(.*?)</a>)'
-    r'(?: <small class="pp-dl-tag">[^<]*</small>)?(?:</span>)?</li>',
+    r'(?: <small class="pp-dl-tag">(?:[^<]|<span[^>]*>[^<]*</span>)*</small>)?(?:</span>)?</li>',
     re.S,
 )
 _BLOCK = re.compile(r"<!--pp-dl:(\w+)-->.*?<!--/pp-dl:\1-->\n?", re.S)
@@ -148,10 +151,10 @@ class Page:
     """What a reader finds on one parish page: this week / older / none / shared (its news is in a neighbour's newsletter;
     out is then the neighbour's name and page file)."""
 
-    __slots__ = ("kind", "date", "pdf", "out")
+    __slots__ = ("kind", "date", "pdf", "out", "never")
 
-    def __init__(self, kind: str, date: str = "", pdf: str = "", out: tuple[str, str] | None = None):
-        self.kind, self.date, self.pdf, self.out = kind, date, pdf, out
+    def __init__(self, kind: str, date: str = "", pdf: str = "", out: tuple[str, str] | None = None, never: bool = False):
+        self.kind, self.date, self.pdf, self.out, self.never = kind, date, pdf, out, never  # never: its newsletter has never been here
 
 
 _GO = re.compile(r'<a class="pp-go" data-kind="(\w+)" href="([^"]+)"')
@@ -178,7 +181,7 @@ def classify(path: Path, week_iso: str, status_rows: dict) -> Page:
         m = _SHARES.search(text)
         if m and path.with_name(html.unescape(m[1])).is_file():
             return Page("shared", out=(html.unescape(m[2]), html.unescape(m[1])))
-        return Page("none", out=_outside(text))
+        return Page("none", out=_outside(text), never=' data-never="1"' in text)
     pdf = path.with_suffix(".pdf")
     has_pdf = pdf.is_file()
     stale = re.search(
@@ -359,7 +362,7 @@ def _not_named(index: Path, site: Path, items: list[Item], rows: dict, cache: di
     return out
 
 
-def _top_html(index: Path, items: list[Item], week: str, also: list[Item] = ()) -> str:
+def _top_html(index: Path, items: list[Item], week: str, also: list[Item] = (), iso: str = "") -> str:
     wk = [i for i in _unique(items) if i.page.kind in HERE]
     if also:
         wk = sorted([*wk, *also], key=lambda i: _fold(i.name))
@@ -394,7 +397,8 @@ def _top_html(index: Path, items: list[Item], week: str, also: list[Item] = ()) 
             )
         parts.append(f'<ul class="pp-dl-list">{"".join(lis)}</ul>')
     if any(i.page.kind not in HERE for i in _unique(items)):
-        parts.append('<p class="pp-dl-more"><a href="#pp-no-newsletter">Parishes with no newsletter this week &darr;</a></p>')
+        words = not_in_yet.by_the_clock(iso, "Not in yet", "Newsletters we couldn't find")
+        parts.append(f'<p class="pp-dl-more"><a href="#pp-no-newsletter">{words} &darr;</a></p>')
     parts.append("</section>")
     parts.append("<!--/pp-dl:top-->")
     return "\n".join(parts) + "\n"
@@ -406,33 +410,43 @@ def _note(i: Item) -> str:
     return "newsletter on Facebook only" if i.facebook and not i.page.out else ""  # the button beside it says so already
 
 
-def _bottom_html(index: Path, items: list[Item]) -> str:
+def _bottom_html(index: Path, items: list[Item], iso: str = "") -> str:
     rest = [i for i in _unique(items) if i.page.kind not in HERE]
     if not rest:
         return ""
-    lis = []
-    for i in rest:
-        note = _note(i)
-        tail = f'<span class="pp-dl-note">{_esc(note)}</span>' if note else ""
-        if i.page.out:
-            kind, url = i.page.out
-            tail += (f'<a class="pp-dl-out" href="{_esc(url)}" target="_blank" rel="noopener noreferrer" '
-                     f'aria-label="{_esc(i.name)}: {_OUT[kind].lower()}, opens outside Parish Press">{_OUT[kind]}</a>')
-        li = '<li class="pp-dl-two">' if note else "<li>"  # the note stands under the name
-        if i.file is None:
-            lis.append(f'{li}<span class="pp-dl-n">{i.name_html}</span>{tail}</li>')
-        else:
-            lis.append(f'{li}<a class="pp-dl-n" href="{_esc(_rel(index, i.file))}">{i.name_html}</a>{tail}</li>')
-    return (
-        "<!--pp-dl:bottom-->\n"
-        '<section class="pp-dl-none" id="pp-no-newsletter" aria-labelledby="pp-none-h">\n'
-        '<h2 id="pp-none-h">No newsletter this week</h2>\n'
-        '<p class="pp-dl-sub">These parishes have no newsletter here this week, so there is nothing new to read yet.</p>\n'
-        f'<ul class="pp-dl-list">{"".join(lis)}</ul>\n'
-        '<p class="pp-dl-more"><a href="#pp-this-week">&uarr; This week\'s newsletters</a></p>\n'
-        "</section>\n"
-        "<!--/pp-dl:bottom-->\n"
-    )
+
+    def listed(some: list[Item]) -> str:
+        lis = []
+        for i in some:
+            note = _note(i)
+            tail = f'<span class="pp-dl-note">{_esc(note)}</span>' if note else ""
+            if i.page.out:
+                kind, url = i.page.out
+                tail += (f'<a class="pp-dl-out" href="{_esc(url)}" target="_blank" rel="noopener noreferrer" '
+                         f'aria-label="{_esc(i.name)}: {_OUT[kind].lower()}, opens outside Parish Press">{_OUT[kind]}</a>')
+            li = '<li class="pp-dl-two">' if note else "<li>"  # the note stands under the name
+            if i.file is None:
+                lis.append(f'{li}<span class="pp-dl-n">{i.name_html}</span>{tail}</li>')
+            else:
+                lis.append(f'{li}<a class="pp-dl-n" href="{_esc(_rel(index, i.file))}">{i.name_html}</a>{tail}</li>')
+        return f'<ul class="pp-dl-list">{"".join(lis)}</ul>\n'
+
+    late, never = [i for i in rest if not i.page.never], [i for i in rest if i.page.never]
+    out = '<!--pp-dl:bottom-->\n<section class="pp-dl-none" id="pp-no-newsletter" aria-labelledby="pp-none-h">\n'
+    if late:
+        out += (
+            f'<h2 id="pp-none-h">{not_in_yet.by_the_clock(iso, "Not in yet", "Newsletters we couldn&#39;t find")}</h2>\n'
+            + '<p class="pp-dl-sub">' + not_in_yet.by_the_clock(
+                iso, "These parishes&#39; newsletters are not in yet. Please check again after six.",
+                "We couldn&#39;t find this week&#39;s newsletter for these parishes. The button beside a name goes to the parish&#39;s own page.") + "</p>\n"
+            + listed(late))
+    if never:
+        out += (
+            f'<h2{"" if late else " id=" + chr(34) + "pp-none-h" + chr(34)}{" style=" + chr(34) + "margin-top:20px" + chr(34) if late else ""}>Not on Parish Press yet</h2>\n'
+            '<p class="pp-dl-sub">We haven&#39;t been able to find or collect these parishes&#39; newsletters. The button beside a name goes to where the parish puts its news. '
+            'If you know where a newsletter is online, please tap the parish and tell us.</p>\n'
+            + listed(never))
+    return out + '<p class="pp-dl-more"><a href="#pp-this-week">&uarr; This week\'s newsletters</a></p>\n</section>\n<!--/pp-dl:bottom-->\n'
 
 
 def mark_grid(grid_html: str, page_file: Path, site: Path, cache: dict, week_iso: str, rows: dict) -> str:
@@ -452,11 +466,14 @@ def mark_grid(grid_html: str, page_file: Path, site: Path, cache: dict, week_iso
             cls, tag = "pp-dl-st", f"in the {cache[file].out[0]} newsletter"
         elif kind == "older":
             cls, tag = "pp-dl-st pp-dl-st-old", f"older issue, {date}" if date else "older issue"
+        elif file is not None and cache[file].never:
+            cls, tag = "pp-dl-st pp-dl-st-no", "not here yet"
         else:
-            cls, tag = "pp-dl-st pp-dl-st-no", "no newsletter this week"
+            cls, tag = "pp-dl-st pp-dl-st-no", ""
+        words = _esc(tag) if tag else not_in_yet.by_the_clock(week_iso, "not in yet", "not found this week")
         return (
             f'<li class="parish-item" data-name="{m.group(1)}"><span class="{cls}">{m.group(2)} '
-            f'<small class="pp-dl-tag">{_esc(tag)}</small></span></li>'
+            f'<small class="pp-dl-tag">{words}</small></span></li>'
         )
 
     return _ITEM.sub(one, grid_html)
@@ -530,8 +547,8 @@ def process_diocese(site: Path, index: Path, rows: dict, status_week: str, cache
     marked = mark_grid(grid.group(2), index, site, cache, status_week, rows)
     page = page[: grid.start(2)] + marked + page[grid.end(2) :]
     grid_end = _GRID.search(page).end()
-    page = _insert_bottom(page, _bottom_html(index, items), grid_end)
-    page = _insert_top(page, _top_html(index, items, week, _not_named(index, site, items, rows, cache, status_week)))
+    page = _insert_bottom(page, _bottom_html(index, items, status_week), grid_end)
+    page = _insert_top(page, _top_html(index, items, week, _not_named(index, site, items, rows, cache, status_week), status_week))
     _write(index, _put_css(page))
     return items, _diocese_name(page, index.parent.name)
 

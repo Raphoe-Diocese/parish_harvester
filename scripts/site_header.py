@@ -18,6 +18,7 @@ import html
 import json
 import re
 import sys
+from functools import lru_cache
 from pathlib import Path
 from urllib.parse import urljoin
 
@@ -147,6 +148,7 @@ JS = r"""
  function norm(s){s=String(s).toLowerCase();try{s=s.normalize('NFD').replace(/[\u0300-\u036f]/g,'');}catch(x){}return s.replace(/[^a-z0-9 ]+/g,' ').replace(/\s+/g,' ').trim();}
  function load(cb){if(list)return cb();waiting.push(cb);if(loading)return;loading=true;
   fetch('/assets/parish-find.json', {cache:'no-cache'}).then(function(r){return r.json();}).then(function(j){list=j.map(function(r){return{n:r[0],d:r[1],u:r[2],status:r[4],k:norm(r[0]+" "+(r[3]||""))};});waiting.forEach(function(f){f();});waiting=[];}).catch(function(){loading=false;waiting=[];});}
+ function yet(){var t=(root.getAttribute('data-yet')||'').split('/'),n=new Date();return t.length===2&&n>=new Date(t[0])&&n<new Date(t[1]);}
  function show(){var q=norm(inp.value);res.textContent='';if(q.length<2){res.hidden=true;return;}
   var a=[],b=[];list.forEach(function(p){var i=p.k.indexOf(q);if(i===0)a.push(p);else if(i>0)b.push(p);});
   var hits=a.concat(b).slice(0,8);res.hidden=false;
@@ -154,7 +156,7 @@ JS = r"""
   hits.forEach(function(p){var li=document.createElement('li'),x=document.createElement('a'),s=document.createElement('small');
    x.href=p.u;x.textContent=p.n;s.textContent=p.d;
    var note=document.createElement('span');note.className='pp-availability';
-   note.textContent=p.status==='current'?'Available this week':p.status==='missing'?'Not available here this week':'Availability unconfirmed';
+   note.textContent=p.status==='current'?'Available this week':p.status==='missing'?(yet()?'Not in yet':'Not found this week'):p.status==='never'?'Not here yet':'Availability unconfirmed';
    if(p.status==='current')note.classList.add('pp-current');
    s.appendChild(note);x.appendChild(s);li.appendChild(x);res.appendChild(li);});}
  inp.addEventListener('input',function(){load(show);});
@@ -178,6 +180,18 @@ def diocese_for(rel: str, text: str) -> str:
     return ""
 
 
+@lru_cache(maxsize=1)
+def _until_six() -> str:
+    """The Sunday of the last harvest until six, for the find box: "Not in yet" (scripts/not_in_yet.py)."""
+    from scripts.not_in_yet import until_six
+
+    try:
+        week = json.loads((REPO / "parishes" / "parish_status.json").read_text(encoding="utf-8")).get("target_date")
+    except (OSError, ValueError):
+        return ""
+    return "/".join(until_six(week) or ())
+
+
 def header_html(slug: str) -> str:
     esc = html.escape
     groups = []
@@ -192,7 +206,7 @@ def header_html(slug: str) -> str:
     else:
         mail = '<a href="/email/">Weekly email</a>'
     return (
-        f'<div id="{ID}" role="banner">\n<style>{CSS}</style>\n'
+        f'<div id="{ID}" role="banner" data-yet="{_until_six()}">\n<style>{CSS}</style>\n'
         '<div class="pp-bar"><div class="pp-in">'
         '<a class="pp-brand" href="/"><img src="/assets/logo-mark.png" width="29" height="34" alt="">'
         '<span class="pp-word">Parish Press</span></a>'
@@ -402,6 +416,11 @@ def _state(site: Path, page: str) -> str:
     return "current" if classify(path, "", {}).kind in HERE else "missing"
 
 
+def _never_here(site: Path, page: str) -> bool:
+    path = site / page.split("#", 1)[0].lstrip("/")
+    return path.is_file() and ' data-never="1"' in path.read_text(encoding="utf-8", errors="ignore")
+
+
 def write_find_list(site: Path) -> int:
     from build_upload_parish_list import build  # type: ignore
 
@@ -422,7 +441,8 @@ def write_find_list(site: Path) -> int:
     statuses["/dioceses/raphoe/#pp-gweedore"] = "missing"
     for row in rows:
         row.append(" ".join(x for x in (PARISH_SEARCH_ALIASES.get(row[2], ""), _town(row[2])) if x))
-        row.append(statuses.get(row[2]) or _state(site, row[2]))
+        state = statuses.get(row[2]) or _state(site, row[2])
+        row.append("never" if state == "missing" and _never_here(site, row[2]) else state)
     out = site / "assets" / "parish-find.json"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(rows, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")

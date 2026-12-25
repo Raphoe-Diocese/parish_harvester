@@ -23,7 +23,7 @@ SIX = 18
 YET = "Not in yet. Please check again after six."
 NOT_FOUND = "We couldn't find this week's newsletter."
 NEVER = "We haven't found this parish's newsletter online."
-CSS = ".pp-yet:not([hidden])+.pp-later{display:none}"
+CSS = ".pp-dl-yet:not([hidden])+.pp-dl-later{display:none}"
 
 _DOCUMENT = re.compile(r"\.(?:pdf|docx?|jpe?g|png|webp)(?:$|[?#])", re.I)
 _OF_AN_EARLIER_YEAR = re.compile(r"/(?:19\d\d|20[01]\d|202[0-5])/")
@@ -43,7 +43,7 @@ def by_the_clock(week: str, yet: str = YET, later: str = NOT_FOUND) -> str:
     """Both sentences, as HTML: *yet* on the Sunday *week* until six, *later* at any other time."""
     if not (when := until_six(week)):
         return later
-    return f'<span class="pp-yet" data-from="{when[0]}" data-until="{when[1]}" hidden>{yet}</span><span class="pp-later">{later}</span>'
+    return f'<span class="pp-dl-yet" data-from="{when[0]}" data-until="{when[1]}" hidden>{yet}</span><span class="pp-dl-later">{later}</span>'
 
 
 @lru_cache(maxsize=1)
