@@ -264,6 +264,7 @@ def _page_lines_with_headings(page) -> list[str]:
                 if stripped:
                     sizes.extend([round(float(span.get("size") or 0), 1)] * len(stripped))
     median = statistics.median(sizes) if sizes else 0.0
+    printed: list[list[dict]] = []
     blocks: list[list[dict]] = []
     for block in data.get("blocks", []):
         rows: list[dict] = []
@@ -292,10 +293,12 @@ def _page_lines_with_headings(page) -> list[str]:
                 bold = all(_span_is_bold(s) for s in visible)
                 heading = biggest >= 1.2 * median or (bold and capitals and len(words) <= 6)
             rows.append(_row(text, heading, visible, line))
+        printed.append(rows)
+    for rows in _times_with_their_names([_whole_rows(rows) for rows in _week_tables(printed)]):
         if blocks and _runs_on(blocks[-1], rows):
             blocks[-1] = _whole_rows(blocks[-1] + rows)
         else:
-            blocks.append(_whole_rows(rows))
+            blocks.append(rows)
     lefts = [(min(r["x0"] for r in rows), max(r["x1"] - r["x0"] for r in rows), len(rows)) for rows in blocks if rows]
     return [f"## {row['text']}" if row["heading"] else row["text"] for rows in blocks for row in _whole_sentences(rows, lefts)]
 
@@ -333,34 +336,162 @@ def _row(text: str, heading: bool, spans: list[dict], line: dict) -> dict:
             "word": word[-1]["bbox"][2] - word[0]["bbox"][0] if word else 0.0}
 
 
+_A_DAY_RE = re.compile(
+    r"(?:(?:mon|tues?|wed(?:nes)?|thu(?:rs?)?|fri|sat(?:ur)?|sun)(?:day)?\.?,?(?:\s*\d{1,2}(?:st|nd|rd|th)?)?(?:\s+[a-z]{3,9}\.?)?|\d{1,2}(?:st|nd|rd|th)(?:\s+[a-z]{3,9}\.?)?)", re.I)
+
+
+def _week_tables(blocks: list[list[dict]]) -> list[list[dict]]:
+    """A table with the days across its top, "Sun | Sun | Mon | Tue" over "Farran 9:30am | Ovens 11am | | Farran 9:30am", is read down each column.
+
+    Read across, Monday had the Mass of Tuesday, for Monday has none (Ovens & Farran, 20/12/2026).
+    """
+    cells = [row for rows in blocks for row in rows if row["level"]]
+    days = sorted((row for row in cells if _A_DAY_RE.fullmatch(row["text"])), key=lambda row: row["x0"])
+    gone: set[int] = set()
+    put: dict[int, list[dict]] = {}
+    for first in days:
+        head = [row for row in days if abs(row["y0"] + row["y1"] - first["y0"] - first["y1"]) < 0.7 * (first["y1"] - first["y0"])]
+        if len(head) < 4 or head[0] is not first or id(first) in gone:
+            continue
+        middle = [(row["x0"] + row["x1"]) / 2 for row in head]
+        pitch = min(b - a for a, b in zip(middle, middle[1:]))
+        said: list[list[dict]] = [[] for _ in head]
+        bottom, high = max(row["y1"] for row in head), first["y1"] - first["y0"]
+        below = sorted((row for row in cells if row["y0"] > bottom - 0.4 * high and middle[0] - pitch < (row["x0"] + row["x1"]) / 2 < middle[-1] + pitch / 2),
+                       key=lambda row: row["y0"])
+        for row in below:
+            at = min(range(len(head)), key=lambda n: abs((row["x0"] + row["x1"]) / 2 - middle[n]))
+            if (
+                row["y0"] > bottom + 0.9 * high or abs((row["x0"] + row["x1"]) / 2 - middle[at]) > 0.3 * pitch
+                or at and row["x0"] < middle[at - 1] or at + 1 < len(head) and row["x1"] > middle[at + 1]
+            ):
+                break
+            said[at].append(row)
+            bottom = max(bottom, row["y1"])
+        if sum(map(bool, said)) < 0.6 * len(head):
+            continue
+        lines = []
+        for day, own in zip(head, said):
+            text = ""
+            for row in own:
+                text += (", " if text and re.match(r"\d", row["text"]) and re.search(r"[a-z]$", text) and re.search(r"\d", text) else " " if text else "") + row["text"]
+            if text:
+                lines.append({**day, "text": f"{day['text']}: {text}", "heading": False, "level": False})  # not level: nothing is joined to it
+        put[id(first)] = lines
+        gone |= {id(row) for row in [*head, *(row for own in said for row in own)]}
+    if not put:
+        return blocks
+    out = []
+    for rows in blocks:
+        out.append([row for row in rows if id(row) not in gone])
+        out += [put[id(row)] for row in rows if id(row) in put]
+    return [rows for rows in out if rows]
+
+
+_A_TIME_CELL_RE = re.compile(r"\b\d{1,2}(?:[.:]\d{2})?\s*(?:am|pm|a\.m|p\.m|noon)\b|\b\d{1,2}[.:]\d{2}\b|^(?:mon|tue|wed|thu|fri|sat|sun)", re.I)
+
+
+def _times_with_their_names(blocks: list[list[dict]]) -> list[list[dict]]:
+    """"Sat 6pm", "Sun 10am" in one column and the names they are said for in the next: one row each (Beaumont, Loughrea, Sallynoggin 20/12/2026)."""
+    out = [list(rows) for rows in blocks]
+    for a, times in enumerate(blocks):
+        if len(times) < 3 or not all(row["level"] for row in times) or sum(
+                len(row["text"]) < 26 and bool(_A_TIME_CELL_RE.search(row["text"])) for row in times) < 0.7 * len(times):
+            continue
+        right = max(row["x1"] for row in times)
+        for c, names in enumerate(out):
+            if c == a or len(names) < len(times) or not all(row["level"] for row in names):
+                continue
+            pairs: dict[int, dict] = {}
+            for row in times:
+                own = [n for n, other in enumerate(names) if other["x0"] >= right - 1 and abs(row["y0"] + row["y1"] - other["y0"] - other["y1"]) < 0.7 * min(
+                    row["y1"] - row["y0"], other["y1"] - other["y0"])]
+                if len(own) == 1 and own[0] not in pairs:
+                    pairs[own[0]] = row
+            if len(pairs) < len(times):
+                continue
+            beside = [names[n] for n in pairs]
+            if (
+                min(row["x0"] for row in beside) - right > 1.6 * max(row["size"] for row in times)
+                or max(row["x0"] for row in beside) - min(row["x0"] for row in beside) > times[0]["size"]
+                or sum(bool(re.match(r"(?:mon|tue|wed|thu|fri|sat|sun)", row["text"], re.I)) for row in beside) > 0.3 * len(beside)
+                or sum(row["text"][:1].islower() or row["text"].endswith((",", "-", "&")) for row in beside) > 0.1 * len(beside)  # running text beside a list
+            ):
+                continue
+            out[a] = []
+            out[c] = [{**row, "text": f"{pairs[n]['text']} {row['text']}", "x0": pairs[n]["x0"], "cells": 2, "heading": False} if n in pairs else row
+                      for n, row in enumerate(names)]
+            break
+    return [rows for rows in out if rows]
+
+
 def _runs_on(above: list[dict], rows: list[dict]) -> bool:
     """Some papers (Melmount, Adamstown) give every printed line as a block of its own. One line right below the other, in one column, is one text."""
     if not above or not rows or min(len(above), len(rows)) != 1:
         return False
     last, first = above[-1], rows[0]
+    if _on_one_height(last, first) and first["x0"] - last["x1"] <= 0.6 * max(first["size"], last["size"]):
+        return True
     high = last["y1"] - last["y0"]
+    left, middle = min(row["x0"] for row in above), (last["x0"] + last["x1"]) / 2
     return (
         last["level"] and first["level"] and not last["heading"] and not first["heading"]
         and abs(first["size"] - last["size"]) <= 0.1 * last["size"]
-        and abs(first["x0"] - min(row["x0"] for row in above)) <= 0.5 * last["size"]
+        and (abs(first["x0"] - left) <= 0.5 * last["size"] or abs((first["x0"] + first["x1"]) / 2 - middle) <= 0.4 * last["size"])  # or centred
         and -0.35 * high <= first["y0"] - last["y1"] <= 0.5 * high
     )
 
 
 def _whole_rows(rows: list[dict]) -> list[dict]:
     """"Sunday" and "10.00 am" on one height are one row. Two long texts side by side are two columns, and stay apart."""
+    by_the_word = _by_the_word(rows)
+    if by_the_word:
+        few = sum(not _on_one_height(a, b) for a, b in zip(rows, rows[1:])) < 3 and sum(row["heading"] for row in rows) >= 0.6 * len(rows)
+        rows = [{**row, "heading": few} for row in rows]
     out: list[dict] = []
     for row in rows:
         last = out[-1] if out else None
-        if (
-            last and row["level"] and last["level"] and not row["heading"] and not last["heading"]
-            and abs((row["y0"] + row["y1"]) - (last["y0"] + last["y1"])) < 0.7 * min(row["y1"] - row["y0"], last["y1"] - last["y0"])
-            and row["x0"] >= last["x1"] - 1 and min(len(row["text"]), len(last["text"])) < 28
-        ):
-            out[-1] = {**last, "text": f"{last['text']} {row['text']}", "x1": row["x1"], "y1": max(last["y1"], row["y1"]), "cells": last["cells"] + 1}
-        else:
-            out.append(row)
+        if last and _on_one_height(last, row):
+            gap = (row["x0"] - last["x1"]) / max(row["size"], last["size"])
+            near = gap <= (3 if by_the_word else 0.6)  # the next word of the line
+            if near and (by_the_word or row["heading"] == last["heading"]) or (
+                    not near and not row["heading"] and not last["heading"] and min(len(row["text"]), len(last["text"])) < 28):
+                out[-1] = {**last, "text": f"{last['text']}{'' if gap <= 0.08 else ' '}{row['text']}", "x1": row["x1"], "y1": max(last["y1"], row["y1"]),
+                           "cells": last["cells"] + (0 if near else 1)}
+                continue
+        out.append(row)
     return out
+
+
+def _by_the_word(rows: list[dict]) -> bool:
+    """Newry's and Lisburn's scanner gave every word or two by itself (20/12/2026), and each was a paragraph on the reader's page.
+
+    The words of a sentence stand close together, and not below each other as the columns of a table do.
+    """
+    beside = [(a, b) for a, b in zip(rows, rows[1:]) if _on_one_height(a, b)]
+    if len(rows) < 4 or len(beside) < 0.6 * len(rows):
+        return False
+    gaps = sorted((b["x0"] - a["x1"]) / max(a["size"], b["size"]) for a, b in beside)
+    if gaps[len(gaps) // 2] > 1.7:
+        return False
+    lines: list[list[dict]] = [[rows[0]]]
+    for a, b in zip(rows, rows[1:]):
+        if _on_one_height(a, b):
+            lines[-1].append(b)
+        else:
+            lines.append([b])
+    under = 0
+    for n, line in enumerate(lines):
+        near = [other for m in (n - 1, n + 1) if 0 <= m < len(lines) for other in lines[m]]
+        under += sum(any(abs(w["x0"] - o["x0"]) <= 1 or abs(w["x0"] + w["x1"] - o["x0"] - o["x1"]) <= 2 for o in near) for w in line[1:])
+    return under < 0.5 * len(beside)
+
+
+def _on_one_height(last: dict, row: dict) -> bool:
+    return (
+        row["level"] and last["level"] and row["x0"] >= last["x1"] - 1
+        and abs((row["y0"] + row["y1"]) - (last["y0"] + last["y1"])) < 0.7 * min(row["y1"] - row["y0"], last["y1"] - last["y0"])
+    )
 
 
 def _whole_sentences(rows: list[dict], lefts: list[tuple[float, float, int]]) -> list[dict]:
@@ -389,7 +520,7 @@ def _whole_sentences(rows: list[dict], lefts: list[tuple[float, float, int]]) ->
             joined = not last.endswith((".", "!", "?")) or not a_list
         elif _CLOSED_END_RE.search(last) or _spaced_out(last) or _spaced_out(text):
             joined = False
-        elif _OPEN_END_RE.search(last):
+        elif _OPEN_END_RE.search(last) and not (last.endswith(",") and text[:1].isupper()):  # a verse has its commas at the end of the line
             joined = True
         elif a_list or _ITEM_RE.match(text) or row["cells"] > 1 or last.endswith((".", "!", "?")) and not (even and len(rows) >= 3):
             joined = False
@@ -549,7 +680,7 @@ def extract_all_page_lines(pdf_path: str | Path) -> list[list[str]] | None:
         return None
     from ocr.ocr_cache import cached_pdf_result
 
-    return cached_pdf_result("page-lines-4", path, "", lambda: _extract_all_page_lines_uncached(path))
+    return cached_pdf_result("page-lines-14", path, "", lambda: _extract_all_page_lines_uncached(path))
 
 
 def _extract_all_page_lines_uncached(path: Path) -> list[list[str]] | None:

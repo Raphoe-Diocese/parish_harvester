@@ -51,6 +51,30 @@ def plain_math(text: str) -> str:
     return re.sub(r"[ \t]{2,}", " ", out)
 
 
+_DOTTED = re.compile(r"(?<![\w@./·])[A-Za-zÀ-ÿ’']*·[A-Za-zÀ-ÿ’']+(?![\w@/·])")
+
+
+def mend_middle_dots(text: str) -> str:
+    """A scanner that has no sign for "’", "fi" and "fl" writes a dot: "didn·t", "O·Hare", "signi·cant", "O·ce" (Lisburn and Newry, every week)."""
+    if "·" not in text:
+        return text
+    day = r"(?:mon|tues?|wed(?:nes)?|thu(?:rs?)?|fri|sat(?:ur)?|sun)(?:day)?s?"
+    text = re.sub(rf"\b({day}) · (?={day}\b)", r"\1 – ", text, flags=re.I)  # "Monday · Friday 10.00am" is not Monday and Friday
+    text = re.sub(r"(?<=\S) · (?=\S)", " • ", text)
+
+    def one(match: re.Match) -> str:
+        word = re.sub(r"(?<=n)·(?=t$)|(?<=[A-Za-z])·(?=(?:s|re|ve|ll|d|m)$)|(?<=\bO)·(?=[A-Z])", "’", match[0])
+        if word.count("·") != 1:
+            return word
+        found = [(_often(_letters(word.replace("·", sign)).lower()), word.replace("·", sign)) for sign in ("fi", "fl", "ff", "ffi", "ffl")]
+        best = max(found)
+        if best[0] < 2.5:
+            return word
+        return best[1][:1].upper() + best[1][1:] if word[:1].isupper() else best[1]
+
+    return _DOTTED.sub(one, text)
+
+
 # ── What counts as a word ───────────────────────────────────────────────
 
 _SHORT = frozenset("""a i o am an as at be by do go he if in is it me my no of on or so to up us we ad ah al de du la le un el oh ok tv

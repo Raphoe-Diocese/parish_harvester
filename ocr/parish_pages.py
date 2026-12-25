@@ -33,7 +33,7 @@ from pathlib import Path
 
 from pypdf import PdfReader, PdfWriter
 
-from ocr.text_extract import all_pages_have_embedded_text, extract_all_page_lines
+from ocr.text_extract import all_pages_have_embedded_text, extract_all_page_lines, pictures_below_a_heading
 
 from ocr.parish_splitter import (
     split_ocr_by_parish,
@@ -249,8 +249,8 @@ def _write_text(path: Path, text: str) -> None:
 def ocr_html_from_embedded_pdf(pdf_path: Path | str) -> str | None:
     """Build OCR HTML from the PDF text layer when every page is born-digital."""
     pages = extract_all_page_lines(pdf_path)
-    if not all_pages_have_embedded_text(pages):
-        return None
+    if not all_pages_have_embedded_text(pages) or pictures_below_a_heading(pdf_path, pages):
+        return None  # St Pappin's: a typed heading, and the newsletter itself a photo below it
     from ocr.convert_bulletin import build_html_content
 
     return build_html_content(pages)

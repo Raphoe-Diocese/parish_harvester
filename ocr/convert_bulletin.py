@@ -12,7 +12,7 @@ import tempfile
 from pathlib import Path
 
 from ocr.bulletin_layout import split_heading_prefix
-from ocr.keep_words import keep_words, mend_small_capitals, plain_math
+from ocr.keep_words import keep_words, mend_middle_dots, mend_small_capitals, plain_math
 from ocr.sparse_page_ocr import choose_vision_page_indexes, merge_vision_into_pages
 from ocr.readable_pass import known_misreadings, readable_pass
 from ocr.text_extract import (
@@ -341,6 +341,7 @@ def ocr_selected_images_with_fallbacks(images):
     """
     from ocr import vision_cache
     from ocr.quota_log import repo_root
+    from ocr.sparse_page_ocr import CUT_NOTE
 
     chain = (
         ("gemini", "Gemini", "GEMINI_API_KEY", ocr_images_with_gemini),
@@ -387,7 +388,7 @@ def ocr_selected_images_with_fallbacks(images):
             changed = True
         elif hit:
             print(f"  Page {number}/{len(images)}: saved read from {hit['reader']}")
-            pages.append(list(hit["lines"]))
+            pages.append(list(hit["lines"]) + ([CUT_NOTE] if vision_cache.cut_off(hit) else []))
             readers.append(f"Saved read ({hit['reader']})")
         else:
             pages.append([])
@@ -1930,7 +1931,7 @@ def _letters_put_right(text: str) -> str:
 # was ~45% of page-building time (02/12/2026 profile), so remember results.
 @functools.lru_cache(maxsize=200_000)
 def _collapse_ocr_spacing_cached(text: str) -> str:
-    text = mend_small_capitals(plain_math(text))
+    text = mend_small_capitals(mend_middle_dots(plain_math(text)))
     return keep_words(text, _mend_torn_words(text), _letters_put_right)
 
 
@@ -2393,6 +2394,7 @@ def main():
     vision_indexes = None
     beside_typed = []  # pages with a few typed words above a picture that holds the newsletter
     sparse_reader = None  # who read the sparse pages (GAMEPLAN 14g count)
+    pages_read = set()  # the pages one of the readers answered for
 
     try:
         from ocr.sparse_page_ocr import vision_page_cap
@@ -2447,7 +2449,7 @@ def main():
         vision_pages = None
         sparse_provider = None
         from ocr.sparse_page_ocr import (
-            MAX_VISION_PAGES_PER_PDF,
+            MAX_PICTURE_PAGES_PER_PDF,
             mark_mistral_unusable,
             mistral_usable,
         )
@@ -2459,9 +2461,8 @@ def main():
                 print(f"::warning::Mistral OCR failed ({type(e).__name__}: {e}). Mistral is off for the rest of this run.")
                 mark_mistral_unusable(f"{type(e).__name__}: {e}")
                 vision_pages = None
-        if not vision_pages and len(vision_indexes) > MAX_VISION_PAGES_PER_PDF:
-            # Free fallbacks (Gemini, GitHub Models) keep the 10-page cap.
-            vision_indexes = vision_indexes[:MAX_VISION_PAGES_PER_PDF]
+        if not vision_pages and len(vision_indexes) > MAX_PICTURE_PAGES_PER_PDF:
+            vision_indexes = vision_indexes[:MAX_PICTURE_PAGES_PER_PDF]  # the free readers have a daily allowance
         page_readers = [sparse_provider] * len(vision_pages or []) if vision_pages else []
         if not vision_pages:
             try:
@@ -2486,6 +2487,7 @@ def main():
                 pages_text[idx] = typed + [line for line in pages_text[idx] if line.strip("#* ") not in {one.strip("#* ") for one in typed}]
             provider_used = f"Tier0+{sparse_provider}"
             sparse_reader = page_readers
+            pages_read = {idx for idx, lines in read if sum(len(line.strip()) for line in lines or []) >= 30}
     elif pages_text is None and native_all:
         print(f"{len(native_all)} sparse pages sent to vision")
 
@@ -2599,13 +2601,15 @@ def main():
     except Exception as exc:  # noqa: BLE001
         print(f"  Reader count skipped ({type(exc).__name__}: {exc}).")
 
-    from ocr.sparse_page_ocr import fill_sparse_ocr_pages, repair_image_page_ocr
+    from ocr.sparse_page_ocr import fill_sparse_ocr_pages, leave_unread_pictures_blank, repair_image_page_ocr
 
     print("Filling sparse / banner-only mega pages from page images ...")
     pages_text = fill_sparse_ocr_pages(pdf_file, pages_text)
     pages_text = prefer_embedded_page_text(pdf_file, pages_text)
     print("Repairing smashed image-only pages with column OCR ...")
     pages_text = repair_image_page_ocr(pdf_file, pages_text)
+    if provider_used and provider_used.startswith("Tier0"):  # otherwise one reader read the whole book
+        pages_text = leave_unread_pictures_blank(pages_text, native_all, pages_read)
 
     print("Building HTML ...")
     content = build_html_content(pages_text)

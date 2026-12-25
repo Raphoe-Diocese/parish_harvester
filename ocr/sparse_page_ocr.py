@@ -190,6 +190,27 @@ def replacement_is_better(
     return column_smash_score(replacement) < column_smash_score(current) - 0.05
 
 
+# What stands on a page that no reader could read. Tesseract's own try stays off the page: it had "RATHOWEN 1AM" for 10am, "ipm" for 1pm and a
+# telephone number with a wrong digit, and readers believe what stands there (Frank, 25/12/2026: "if the OCR is not right, then nothing's right").
+UNREAD_NOTE = "This page is a photo, and we could not read it well enough to give its words here. Please open the newsletter itself to read it."
+CUT_NOTE = "The rest of this page could not be read. Please open the newsletter itself to read it."
+
+
+def leave_unread_pictures_blank(
+    pages_text: list[list[str]], native: list[list[str]] | None, read: set[int]
+) -> list[list[str]]:
+    """A picture page that none of the readers read (*read*: those they did, from 0) says so. A photo without words stays as it is."""
+    out = [list(lines or []) for lines in pages_text]
+    for idx, own in enumerate(native or []):
+        if idx >= len(out) or idx in read:
+            continue
+        rubbish = bool(own) and page_text_is_garbage(own)  # a scanner's own reading of a page lying sideways
+        if rubbish or page_is_sparse(own) and page_text_char_count(out[idx]) > page_text_char_count(own):
+            out[idx] = [*([] if rubbish else own), UNREAD_NOTE]
+            print(f"  Page {idx + 1} is a picture that no reader could read: the page says so.")
+    return out
+
+
 def page_ocr_needs_image_repair(
     vision_lines: list[str] | None,
     embedded_lines: list[str] | None,
@@ -199,15 +220,17 @@ def page_ocr_needs_image_repair(
     Dunfanaghy-style image PDFs often embed *lots* of junk characters, so they
     are not ``page_is_sparse`` — still send them for vision/column repair.
     """
+    if any(UNREAD_NOTE in line or CUT_NOTE in line for line in vision_lines or []):
+        return False
     if embedded_lines and page_text_is_garbage(embedded_lines):
-        return True
-    if embedded_lines and ocr_lines_look_smashed(embedded_lines):
+        return not _reads_like_typing(vision_lines)
+    if embedded_lines and ocr_lines_look_smashed(embedded_lines) and not _reads_like_typing(embedded_lines):
         return True
     if embedded_lines and not page_is_sparse(embedded_lines):
         return False
     if page_is_sparse(vision_lines):
         return True
-    return ocr_lines_look_smashed(vision_lines)
+    return ocr_lines_look_smashed(vision_lines) and not _reads_like_typing(vision_lines)
 
 
 def split_ocr_html_pages(fragment: str) -> list[tuple[int, str]]:
@@ -691,6 +714,15 @@ def fill_sparse_pages_in_ocr_html(
     return join_ocr_html_pages(out)
 
 
+def _has_more_than(body: str, typed: list[str]) -> bool:
+    """Does the page hold its few typed words and at least as much again from its picture?"""
+    if page_text_char_count(typed) >= 400:
+        return False
+    here = re.sub(r"[\W_]+", "", _plain(body)).lower()
+    words = re.findall(r"\w{4,}", " ".join(typed).lower())
+    return len(here) >= 2 * len(re.sub(r"[\W_]+", "", "".join(typed))) + 200 and sum(word in here for word in words) >= 0.7 * len(words)
+
+
 def prefer_embedded_pages_in_ocr_html(fragment: str, pdf_path: str | Path) -> str:
     """Replace OCR HTML page bodies with native PDF text when it is not sparse.
 
@@ -708,6 +740,9 @@ def prefer_embedded_pages_in_ocr_html(fragment: str, pdf_path: str | Path) -> st
     for num, body in pages:
         idx = num - 1
         native_lines = native[idx] if 0 <= idx < len(native) else None
+        if native_lines and _has_more_than(body, native_lines):
+            out.append((num, body))  # its few typed words, and below them those of the picture (St Pappin's)
+            continue
         # Do not prefer column-smashed native text (Dunfanaghy image PDFs).
         if (
             native_lines
@@ -801,6 +836,9 @@ def polish_ocr_html_from_pdf(fragment: str, pdf_path: str | Path) -> str:
 # Cap vision calls per mega PDF — Gemini free tier is tiny (Frank 26/09/2026 OCR
 # burned quota on Cork's false-positive smash hits and Dunfanaghy never got a pass).
 MAX_VISION_PAGES_PER_PDF = 10
+# Pages that are pictures and nothing else have no such limit. On 20/12/2026 four dioceses had 11 to 25 of them; the ones after the tenth went to
+# Tesseract, and St Teresa's Christmas Masses stood on the site as "LIMe CSTOF lviasses at CNTISt". All 26 dioceses had 126, Gemini reads 500 a day free.
+MAX_PICTURE_PAGES_PER_PDF = 60
 # Mistral OCR is a paid document model (~$1 per 1,000 pages) that reads
 # columns properly. With a key set there is no reason to leave scanned
 # parish pages as a banner line, so the cap is much higher.
@@ -837,6 +875,13 @@ def vision_page_cap() -> int:
     return MAX_VISION_PAGES_PER_PDF
 
 
+def _reads_like_typing(lines: list[str] | None) -> bool:
+    """Three quotations on a page passed for a garbled one, and 60 typed pages a week were sent to the readers for nothing."""
+    text = "\n".join(lines or [])
+    quality = text_word_quality(lines)
+    return len(text) >= 200 and quality is not None and (quality >= 0.86 or len(_FADA_RE.findall(text)) >= 8)
+
+
 def choose_vision_page_indexes(
     native_pages: list[list[str]] | None,
     max_pages: int | None = None,
@@ -860,7 +905,7 @@ def choose_vision_page_indexes(
     smashed = [
         i
         for i, lines in enumerate(pages)
-        if i not in sparse and i not in set(garbage) and ocr_lines_look_smashed(lines)
+        if i not in sparse and i not in set(garbage) and ocr_lines_look_smashed(lines) and not _reads_like_typing(lines)
     ]
     smashed.sort(key=lambda i: column_smash_score(pages[i]), reverse=True)
     need = sparse + garbage + smashed
@@ -869,13 +914,14 @@ def choose_vision_page_indexes(
     cap = MAX_VISION_PAGES_PER_PDF if max_pages is None else max(1, int(max_pages))
     if len(need) == len(pages) and len(pages) <= cap:
         return None
-    if len(need) > cap:
-        need = need[:cap]
+    pictures = sparse[: max(cap, MAX_PICTURE_PAGES_PER_PDF)]
+    chosen = pictures + (garbage + smashed)[: max(0, cap - len(pictures))]
+    if len(chosen) < len(need):
         print(
-            f"  Vision page cap: sending {len(need)}/{len(sparse) + len(garbage) + len(smashed)} "
+            f"  Vision page cap: sending {len(chosen)}/{len(need)} "
             f"worst pages (sparse first, then photo junk, then smash score)."
         )
-    return need
+    return chosen
 
 
 def merge_vision_into_pages(
