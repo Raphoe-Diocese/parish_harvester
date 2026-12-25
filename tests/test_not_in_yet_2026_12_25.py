@@ -131,3 +131,11 @@ def test_the_folded_list_of_a_diocese_page_says_not_in_yet_too():
     heading = heading[:heading.index("</summary>")]
     assert "Not in yet" in _shown(heading, "2026-12-27T17:00:00Z")
     assert "Not available this week" in _shown(heading, "2026-12-27T19:00:00Z")
+
+
+def test_the_mark_of_a_parish_we_never_had_leaves_the_page_open_to_christmas_and_new_year(monkeypatch):
+    from scripts.enrich_site import _FIRST_SECTION
+
+    monkeypatch.setattr(hp, "WEEK", ["2026-12-27"])
+    page = hp.holding_page("Eglish", "armagh", "", links=[("site", "https://eglish.ie/")], never=True)
+    assert ' data-never="1"' in page and _FIRST_SECTION.search(page), "their Mass times are put in at this place"

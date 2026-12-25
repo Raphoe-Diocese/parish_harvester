@@ -354,7 +354,7 @@ def holding_page(name: str, diocese_dir: str, external_url: str, in_collated: bo
 <p class="meta"><strong>{said}</strong></p>
 {button}
 </header>
-<main class="holding"{' data-never="1"' if never and not (shared or in_collated) else ""}>
+<main class="holding">{'<span data-never="1" hidden></span>' if never and not (shared or in_collated) else ""}
 {_holding_body(n, d, back, external_url, in_collated, links, shared, last, times, found, never)}
 <p><a href="{back}">See this week's newsletters from the other parishes in {d}</a></p>
 <div class="office"><strong>Parish office?</strong> Email your weekly newsletter to
