@@ -1,16 +1,18 @@
-# Run tests — run 51852615222
+# Run tests — run 51856311465
 
-- Title: Merge pull request #863 from Raphoe-Diocese/claude/two-runs-fix
-- Event: push · branch main · commit 52141bf8
-- Started: 2026-12-25T21:45:47Z · updated: 2026-12-25T21:52:31Z
-- Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/51852615222
+- Title: Old search job asks parish websites once a week, not 33 times
+- Event: pull_request · branch claude/search-once · commit f609c11b
+- Started: 2026-12-25T22:17:50Z · updated: 2026-12-25T22:19:12Z
+- Result: **cancelled**
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/51856311465
 
 ## Jobs
 
-- test: success
+- test: cancelled
+    - step 'Run actions/checkout@v5': cancelled
 
-## Warnings and errors (0)
+## Warnings and errors (2)
 
+- failure: 2
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/51852615222) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/51856311465) for details.
