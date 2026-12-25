@@ -232,7 +232,8 @@ def leave_unread_pictures_blank(
         more = idx in (to_see or set()) or page_text_char_count(out[idx]) > page_text_char_count(own)
         if rubbish or page_is_sparse(own) and more:
             typed = [] if rubbish else list(own)
-            out[idx] = [*typed, "", PART_NOTE] if page_text_char_count(typed) >= 40 else [*typed, UNREAD_NOTE]
+            own_words = sum(len(line) for line in typed if "://" not in line and "www." not in line.lower())  # not the book's own line above it
+            out[idx] = [*typed, "", PART_NOTE] if own_words >= 40 else [*typed, UNREAD_NOTE]
             print(f"  Page {idx + 1} is a picture that no reader could read: the page says so.")
     return out
 
