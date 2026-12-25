@@ -1,0 +1,59 @@
+name: Practice of the text step (test copy, publishes nothing)
+on:
+  push:
+    branches: [claude/trial-text]
+permissions:
+  contents: write
+  models: read
+concurrency:
+  group: trial-text
+  cancel-in-progress: true
+jobs:
+  read:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v5
+        timeout-minutes: 5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+          cache-dependency-path: |
+            requirements.txt
+            requirements-ocr.txt
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq poppler-utils tesseract-ocr tesseract-ocr-eng tesseract-ocr-gle >/dev/null
+          pip install -q -r requirements.txt -r requirements-ocr.txt
+          pip list 2>/dev/null | grep -i "pymupdf\|pdf2image\|pillow"
+      - name: Read the pictures of last Sunday's newsletters with the free readers
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY || secrets.GROQNOV2026 }}
+          OCR_SPACE_API_KEY: ${{ secrets.OCR_SPACE_API_KEY }}
+          GITHUB_TOKEN: ${{ github.token }}
+          PYTHONPATH: ${{ github.workspace }}
+          OCR_PAGE_CACHE_DIR: ${{ runner.temp }}/ocr-page-cache
+          OCR_TESSERACT_WORKERS: '4'
+          OMP_THREAD_LIMIT: '1'
+          PYTHONUNBUFFERED: '1'
+        run: |
+          mkdir -p /tmp/got/log /tmp/got/work
+          for diocese in $(python -c "import json;print(' '.join(d['key'] for d in json.load(open('parishes/dioceses.json'))['dioceses']))"); do
+            pdf="$PWD/docs/mega_pdf/${diocese}_mega_bulletin.pdf"; [ -f "$pdf" ] || continue
+            start=$(date +%s); mkdir -p "/tmp/w/$diocese"
+            (cd "/tmp/w/$diocese" && timeout 2400 python "$GITHUB_WORKSPACE/ocr/convert_bulletin.py" "$pdf" 2026-12-20) > "/tmp/got/log/$diocese.txt" 2>&1 || echo "failed: $diocese"
+            cp "/tmp/w/$diocese/bulletin-2026-12-20.html" "/tmp/got/work/$diocese.html" || true
+            echo "$diocese $(( $(date +%s) - start )) s; $(grep -h 'Pictures with\|sparse pages sent' /tmp/got/log/$diocese.txt | tr '\n' ' ')"
+            cp Bulletins/ocr_vision_cache.json /tmp/got/
+          done 2>&1 | tee /tmp/got/times.txt
+      - name: Save the results on a results-only branch
+        if: always()
+        run: |
+          cd /tmp/got && git init -q
+          git config user.name trial; git config user.email trial@users.noreply.github.com
+          git add . && git commit -qm "Text practice ${{ github.run_id }}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" HEAD:refs/heads/claude/trial-text-results
