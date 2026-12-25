@@ -364,12 +364,18 @@ def _two_ways(grid: list[list[tuple[list[dict], float]]]) -> bool:
 
 
 def printed_tables(page) -> list:
-    """The tables whose lines are printed on the page (0.3 to 1.8 seconds)."""
+    """The tables whose lines are printed on the page (0.3 to 1.8 seconds).
+
+    Never the ones that PyMuPDF guesses from the layout when its extra package is there: those borders are not on the page, and for Whitehall
+    they lay one line too high, so that every hour got the names of the Mass before it."""
     import contextlib
     import io
 
     with contextlib.redirect_stdout(io.StringIO()):
-        return page.find_tables().tables
+        try:
+            return page.find_tables(use_layout=False).tables
+        except TypeError:  # a version without that guess
+            return page.find_tables().tables
 
 
 def at_their_place(blocks: list[list[dict]], tables: list, high: float) -> list[list[dict]]:
@@ -386,7 +392,7 @@ def at_their_place(blocks: list[list[dict]], tables: list, high: float) -> list[
 
 
 def _side(rows: list[dict]) -> tuple[float, float]:
-    return min(row["x0"] for row in rows), max(row["x1"] for row in rows)
+    return (rows[0]["area"][0], rows[0]["area"][2]) if "area" in rows[0] else (min(row["x0"] for row in rows), max(row["x1"] for row in rows))
 
 
 def _in_one_column(a: tuple[float, float], b: tuple[float, float]) -> bool:
@@ -394,7 +400,7 @@ def _in_one_column(a: tuple[float, float], b: tuple[float, float]) -> bool:
 
 
 def _top(rows: list[dict]) -> float:
-    return min(row["y0"] for row in rows)
+    return rows[0]["area"][1] if "area" in rows[0] else min(row["y0"] for row in rows)
 
 
 def _bottom(rows: list[dict]) -> float:
@@ -427,7 +433,8 @@ def headings_to_their_text(blocks: list[list[dict]]) -> list[list[dict]]:
     """A heading in a box of its own goes to the list of hours printed below it when the PDF goes on elsewhere, and the headings above it go
     with it: "Ballinora Parish", "Fr. John Collins", "Mass Times", "Mon: 10am ..."."""
     lists = [rows for rows in blocks if _whole(rows) and ("area" in rows[0] or sum(kind(row["text"]) in "TBD" for row in rows) >= max(2, 0.6 * len(rows)))]
-    lone = [rows for rows in blocks if _whole(rows) and len(rows) <= 3 and all(row["heading"] for row in rows)]
+    lone = [rows for rows in blocks if _whole(rows) and len(rows) <= 3 and "area" not in rows[0]
+            and all(row["heading"] or row["text"].isupper() and not re.search(r"\d", row["text"]) for row in rows)]
     for head in sorted(lone, key=_bottom, reverse=True):
         at = next(n for n, rows in enumerate(blocks) if rows is head)
         side, bottom, size = _side(head), _bottom(head), head[-1]["size"]
@@ -495,6 +502,9 @@ def in_rows(tables: list, blocks: list[list[dict]]) -> tuple[list[list[dict]], b
 
 def _put(blocks: list[list[dict]], gone: dict[int, int], put: dict[int, list[dict]]) -> list[list[dict]]:
     """The new lines of each table where its first printed line stood."""
+    printed: dict[int, list[dict]] = {}
+    for row in (row for rows in blocks for row in rows if id(row) in gone):
+        printed.setdefault(gone[id(row)], []).append(row)
     out: list[list[dict]] = []
     done: set[int] = set()
     for rows in blocks:
@@ -505,7 +515,9 @@ def _put(blocks: list[list[dict]], gone: dict[int, int], put: dict[int, list[dic
                 rest.append(row)
             elif number not in done:
                 done.add(number)
-                out += [rest, put[number]]
+                own = printed[number]
+                area = (*_side(own), _top(own), max(one["y1"] for one in own))
+                out += [rest, [{**line, "area": (area[0], area[2], area[1], area[3])} if n == 0 else line for n, line in enumerate(put[number])]]
                 rest = []
         out.append(rest)
     return [rows for rows in out if rows]
@@ -524,62 +536,83 @@ def in_columns(blocks: list[list[dict]]) -> list[list[dict]]:
         band = _one_list(sorted(band, key=_middle), first)
         if sum(kind(row["text"]) in "TB" for row in band) < 4:
             continue
-        if any(_OPEN.search(other["text"]) and -1 < row["y0"] - other["y1"] < 0.4 * row["size"] and other["x0"] < row["x1"] and other["x1"] > row["x0"]
-               for row in band if kind(row["text"]) == "T" for other in rows):
-            continue  # "Children's Mass at" over "6.00pm": the hour is the end of a line, not an entry of a list (Portstewart)
-        x0, x1, top = min(row["x0"] for row in band), max(row["x1"] for row in band), band[0]["y0"]
-        size = first["size"]
-        bottom = band[-1]["y1"] + 0.2 * size
-        free = [row for row in rows if id(row) not in gone]
-        left = [row for row in free if row["x1"] < x0 + 1 and x0 - row["x0"] < 18 * size and top - 3 * size < _middle(row) < bottom]
-        dated = [row for row in left if kind(row["text"]) == "D"]
-        if dated and x0 - max(row["x1"] for row in dated) > 5 * size:
-            dated = []
-        side = (min(row["x0"] for row in dated) - 0.6 * size, max(row["x1"] for row in dated) + 0.6 * size) if dated else (0.0, 0.0)
-        days = sorted((row for row in left if side[0] <= row["x0"] and row["x1"] <= side[1]
-                       and (kind(row["text"]) == "D" or any(_beside(row, one) for one in band))), key=_middle)
-        top = min(top, *(row["y0"] for row in days)) if days else top
-        # "10.30 - 12 noon: Exposition of the Blessed Sacrament" begins in the column of hours and says all in one line.
-        band = sorted([*band, *(row for row in free if row not in band and x0 - 1 <= row["x0"] < x1 and top < _middle(row) < bottom and _TIME.match(row["text"]))], key=_middle)
-        cells = [(days, float("inf"))] if days else []
-        cells.append((band, float("inf")))
-        right = x1
-        while len(cells) - bool(days) < 3:  # a church, then the names
-            start = min((row["x0"] for row in free if row["x0"] > right - 1 and top - size < _middle(row) < bottom
-                         and any(_beside(row, one) for one in band)), default=None)
-            if start is None or start - right > 5 * size:
-                break
-            aligned = sorted((row for row in free if abs(row["x0"] - start) < 0.6 * size and _middle(row) > top - 0.6 * size), key=_middle)
-            column = [row for row in aligned if _middle(row) < bottom]
-            for row in aligned[len(column) :]:  # the last Mass has more names than one
-                if row["y0"] - column[-1]["y1"] > 0.5 * size:
-                    break
-                column.append(row)
-            timed = [one for one in band if kind(one["text"]) in "TB"]
-            level = [row for row in column if any(_beside(row, one) for one in band)]
-            if sum(kind(row["text"]) == "T" for row in level) > 0.4 * len(level):
-                cells = []  # "Ayrfield 6.30 pm 10.30 am": hours for two days side by side
-                break
-            there = sum(any(_beside(row, one) for row in column) for one in timed)
-            if (
-                there < 0.6 * len(timed) or sum(kind(row["text"]) in "TBD" for row in level) > 0.2 * len(level)  # the next church's days
-                or sum(row["text"][:1].islower() for row in level) > 0.1 * len(level)  # running text beside the list
-            ):
-                break
-            right = max(row["x1"] for row in column)
-            cells.append((column, float("inf")))  # no border tells whether a line was broken for want of room
-            if len(level) < 0.8 * len(column) or right - start > 14 * size:
-                break
-        if len(cells) < 2 or len(cells) == 2 and days and len(days) < 0.9 * len(band):
-            continue
-        read = _read_row(cells, many=True)
-        own = [row for column, _ in cells for row in column]
-        if read is None or Counter(_text(read).split()) != Counter(_text(own).split()) or len({id(row) for row in own}) != len(own):
-            continue
-        for row in own:
-            gone[id(row)] = id(first)
-        put[id(first)] = read
+        for part in _at_headings(band, rows):
+            if sum(kind(row["text"]) in "TB" for row in part) < 2:
+                continue
+            found = _beside_the_hours(part, [row for row in rows if id(row) not in gone], first["size"])
+            if found:
+                own, read = found
+                for row in own:
+                    gone[id(row)] = id(part[0])
+                put[id(part[0])] = read
     return _put(blocks, gone, put)
+
+
+def _at_headings(band: list[dict], rows: list[dict]) -> list[list[dict]]:
+    """A column of hours, cut where a heading or a line of text runs across it: the hours below it are another church's (Whitehall's chapel)."""
+    x0, x1, size = min(row["x0"] for row in band), max(row["x1"] for row in band), band[0]["size"]
+    across = [row for row in rows if row not in band and row["x0"] < x1 and (row["heading"] and row["x1"] > x0 or row["x0"] < x0 + 2 * size and row["x1"] > x1 + 2 * size)
+              and not any(_beside(row, hour) for hour in band)]
+    out = [[band[0]]]
+    for last, row in zip(band, band[1:]):
+        if any(_middle(last) < _middle(one) < _middle(row) for one in across):
+            out.append([])
+        out[-1].append(row)
+    return out
+
+
+def _beside_the_hours(band: list[dict], rows: list[dict], size: float) -> tuple[list[dict], list[dict]] | None:
+    """The printed lines of the list whose hours are *band*, and the same read row by row. None: it cannot be told, or it is no list."""
+    if any(_OPEN.search(other["text"]) and -1 < row["y0"] - other["y1"] < 0.4 * row["size"] and other["x0"] < row["x1"] and other["x1"] > row["x0"]
+           for row in band if kind(row["text"]) == "T" for other in rows):
+        return None  # "Children's Mass at" over "6.00pm": the hour is the end of a line, not an entry of a list (Portstewart)
+    x0, x1, top = min(row["x0"] for row in band), max(row["x1"] for row in band), band[0]["y0"]
+    bottom = band[-1]["y1"] + 0.2 * size
+    left = [row for row in rows if row["x1"] < x0 + 1 and x0 - row["x0"] < 18 * size and top - 3 * size < _middle(row) < bottom]
+    dated = [row for row in left if kind(row["text"]) == "D"]
+    if dated and x0 - max(row["x1"] for row in dated) > 5 * size:
+        dated = []
+    side = (min(row["x0"] for row in dated) - 0.6 * size, max(row["x1"] for row in dated) + 0.6 * size) if dated else (0.0, 0.0)
+    days = sorted((row for row in left if side[0] <= row["x0"] and row["x1"] <= side[1]
+                   and (kind(row["text"]) == "D" or any(_beside(row, one) for one in band))), key=_middle)
+    top = min(top, *(row["y0"] for row in days)) if days else top
+    # "10.30 - 12 noon: Exposition of the Blessed Sacrament" begins in the column of hours and says all in one line.
+    band = sorted([*band, *(row for row in rows if row not in band and x0 - 1 <= row["x0"] < x1 and top < _middle(row) < bottom and _TIME.match(row["text"]))], key=_middle)
+    cells = [(days, float("inf"))] if days else []
+    cells.append((band, float("inf")))
+    right = x1
+    while len(cells) - bool(days) < 3:  # a church, then the names
+        start = min((row["x0"] for row in rows if row["x0"] > right - 1 and top - size < _middle(row) < bottom
+                     and any(_beside(row, one) for one in band)), default=None)
+        if start is None or start - right > 5 * size:
+            break
+        aligned = sorted((row for row in rows if abs(row["x0"] - start) < 0.6 * size and _middle(row) > top - 0.6 * size), key=_middle)
+        column = [row for row in aligned if _middle(row) < bottom]
+        for row in aligned[len(column) :]:  # the last Mass has more names than one
+            if row["y0"] - column[-1]["y1"] > 0.5 * size:
+                break
+            column.append(row)
+        timed = [one for one in band if kind(one["text"]) in "TB"]
+        level = [row for row in column if any(_beside(row, one) for one in band)]
+        if sum(kind(row["text"]) == "T" for row in level) > 0.4 * len(level):
+            return None  # "Ayrfield 6.30 pm 10.30 am": hours for two days side by side
+        there = sum(any(_beside(row, one) for row in column) for one in timed)
+        if (
+            there < 0.6 * len(timed) or sum(kind(row["text"]) in "TBD" for row in level) > 0.2 * len(level)  # the next church's days
+            or sum(row["text"][:1].islower() for row in level) > 0.1 * len(level)  # running text beside the list
+        ):
+            break
+        right = max(row["x1"] for row in column)
+        cells.append((column, float("inf")))  # no border tells whether a line was broken for want of room
+        if len(level) < 0.8 * len(column) or right - start > 14 * size:
+            break
+    if len(cells) < 2 or len(cells) == 2 and days and len(days) < 0.9 * len(band):
+        return None
+    read = _read_row(cells, many=True)
+    own = [row for column, _ in cells for row in column]
+    if read is None or Counter(_text(read).split()) != Counter(_text(own).split()) or len({id(row) for row in own}) != len(own):
+        return None
+    return own, read
 
 
 def _one_list(rows: list[dict], first: dict, most: float = 14.0) -> list[dict]:

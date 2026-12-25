@@ -300,6 +300,7 @@ def _is_out_for_the_run(exc) -> bool:
             "billing",
             "no gemini model in the list answered",
             "answered with text, not json",
+            "model_not_found",  # Groq's second model, when the first one's day is over: 62 seconds of waiting for each page to hear it again
         )
     )
 
@@ -453,7 +454,8 @@ def ocr_selected_images_with_fallbacks(images, share_of_time: float = 1.0):
             early = first.get(place) if name == "gemini" else None
             if isinstance(early, Exception):
                 continue
-            if early is None and (not os.environ.get(env_key) or provider_switched_off(service) or name in asked or not reading_time_left(share_of_time)):
+            if early is None and (not os.environ.get(env_key) or provider_switched_off(service) or provider_switched_off(name) or name in asked
+                                  or not reading_time_left(share_of_time)):
                 continue
             if name == "ocrspace" and (hit or got):
                 break  # a saved plain read: keep OCR.space's allowance too
@@ -470,8 +472,8 @@ def ocr_selected_images_with_fallbacks(images, share_of_time: float = 1.0):
                 except Exception as e:  # noqa: BLE001
                     _reading_seconds(time.monotonic() - began)
                     print(f"::warning::{label} OCR failed ({type(e).__name__}: {str(e)[:300]}).")
-                    if _is_out_for_the_run(e):
-                        _switch_off_for_run(service, e)
+                    if _is_out_for_the_run(e):  # Gemini's other model is gone (404)? Then only that one: on 25/12/2026 it took Gemini with it
+                        _switch_off_for_run(name, e)
                     continue
                 broke_off = service == "gemini" and getattr(_GEMINIS_LAST, "broke_off", False)
             asked.add(name)
@@ -753,10 +755,16 @@ def ocr_images_with_geminis_other_model(images):
     """A second look by the last model of the list that has not read these pictures: each has an allowance of its own."""
     from harvester.gemini_models import gemini_models
 
+    from harvester.gemini_models import is_model_missing_error
+
     others = [name for name in gemini_models() if name not in _GEMINI_SPENT_MODELS and name != _GEMINI_WORKING_MODEL]
-    if not others:
-        raise RuntimeError("Gemini has no other model left.")
-    return ocr_images_with_gemini(images, only=others[-1])
+    for name in reversed(others):
+        try:
+            return ocr_images_with_gemini(images, only=name)
+        except RuntimeError as exc:
+            if not is_model_missing_error(exc):
+                raise
+    raise RuntimeError("No Gemini model in the list answered: there is no other one left.")
 
 
 def ocr_images_with_gemini(images, only: str | None = None):

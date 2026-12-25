@@ -313,9 +313,9 @@ def _tables_by_row(page, printed: list[list[dict]], lines: list[str], faults: in
         better, left = _in_reading_order(rows)
         if left < faults or left == faults and (churches or mass_tables.lists(better) < mass_tables.lists(lines)):
             printed, lines, faults = rows, better, left
-        if faults:
+        if faults or mass_tables.lists(lines):
             better, left = _in_reading_order(mass_tables.in_columns(printed))
-            if left < faults:
+            if left < faults or left == faults and mass_tables.lists(better) < mass_tables.lists(lines):
                 lines = better
     return lines
 

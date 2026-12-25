@@ -150,6 +150,29 @@ def test_when_geminis_day_is_used_up_the_rest_go_to_the_next_reader(monkeypatch,
     assert pages == [WHOLE] * 4 and reader == "groq" and asked == ["gemini", *["groq"] * 4]
 
 
+def test_a_reader_that_is_gone_takes_nobody_with_it(monkeypatch, tmp_path):
+    """25/12/2026: Gemini's oldest model answered 404, and Gemini read nothing more that day; Groq's second one made every page wait a minute."""
+    asked = _readers(monkeypatch, gemini=HALF, other=None, groq=None)
+    off = set()
+    monkeypatch.setattr(cb, "provider_switched_off", lambda name: name in off)
+    monkeypatch.setattr(cb, "_switch_off_for_run", lambda name, exc: off.add(name))
+
+    def gone(images):
+        asked.append("other")
+        raise RuntimeError("No Gemini model in the list answered (last: 404 Not Found)")
+
+    def not_there(images):
+        asked.append("groq")
+        raise RuntimeError("Error code: 404 - model_not_found")
+
+    monkeypatch.setattr(cb, "ocr_images_with_geminis_other_model", gone)
+    monkeypatch.setattr(cb, "ocr_images_with_groq", not_there)
+    cb.ocr_selected_images_with_fallbacks([PAGE])
+    assert off == {"gemini-other", "groq"} and asked == ["gemini", "other", "groq"]
+    cb.ocr_selected_images_with_fallbacks(_pictures(1))
+    assert asked == ["gemini", "other", "groq", "gemini"], "Gemini goes on, the others are not asked again"
+
+
 def test_the_time_for_reading_ends_and_the_pages_left_wait_for_the_next_run(monkeypatch, tmp_path):
     asked = _readers(monkeypatch, gemini=WHOLE)
     monkeypatch.setattr(cb, "_PROVIDER_OFF_DIR", tmp_path)
