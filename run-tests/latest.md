@@ -1,10 +1,10 @@
-# Run tests — run 51847609300
+# Run tests — run 51848722294
 
-- Title: Two harvest runs on Sunday (13:00 and 16:00); 'Not in yet' until six
-- Event: pull_request · branch claude/two-runs · commit 662b8e18
-- Started: 2026-12-25T21:03:02Z · updated: 2026-12-25T21:09:21Z
+- Title: Merge pull request #862 from Raphoe-Diocese/claude/two-runs
+- Event: push · branch main · commit 4ded9e02
+- Started: 2026-12-25T21:12:25Z · updated: 2026-12-25T21:18:53Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/51847609300
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/51848722294
 
 ## Jobs
 
@@ -13,4 +13,4 @@
 ## Warnings and errors (0)
 
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/51847609300) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/51848722294) for details.
