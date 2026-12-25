@@ -10,7 +10,12 @@ concurrency:
 jobs:
   look:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 200
+    strategy:
+      fail-fast: false
+      max-parallel: 13
+      matrix:
+        diocese: [achonry_diocese, ardagh_diocese, armagh_diocese, cashel_and_emly_diocese, clogher_diocese, derry_diocese, down_and_connor, dublin_diocese, ferns_diocese, galway_diocese, kildare_and_leighlin_diocese, kilmore_diocese, limerick_diocese, meath_diocese, ossory_diocese]
     steps:
       - uses: actions/checkout@v5
         with:
@@ -27,13 +32,23 @@ jobs:
           python-version: '3.12'
           cache: 'pip'
           cache-dependency-path: requirements.txt
-      - run: pip install -q -r requirements.txt
-      - run: mkdir -p trial-out && python _trial/trial/doors.py 2>&1 | tee trial-out/doors.log
+      - run: |
+          pip install -q -r requirements.txt
+          bash scripts/set_up_runner.sh 2>&1 | tail -4
+      - run: timeout 3000 python _trial/trial/door_run.py ${{ matrix.diocese }} 2026-12-27 2>&1 | tee trial-out-${{ matrix.diocese }}.log
+        env:
+          HARVEST_MEGA_PDF: '1'
+          HARVEST_KEEP_CURRENT_PDFS: '1'
+          HARVEST_MATRIX_SLICE: '1'
+          PYTHONUNBUFFERED: '1'
+      - run: mkdir -p trial-out && cp trial-out-*.log trial-out/
+        if: always()
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: trial-look
+          name: trial-look-${{ matrix.diocese }}
           path: trial-out
+          if-no-files-found: ignore
           retention-days: 7
   collect:
     needs: look
