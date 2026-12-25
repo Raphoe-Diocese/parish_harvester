@@ -1,10 +1,10 @@
-# Run tests — run 51857359434
+# Run tests — run 51861628327
 
-- Title: Merge pull request #864 from Raphoe-Diocese/claude/search-once
-- Event: push · branch main · commit 6b831c3d
-- Started: 2026-12-25T22:27:02Z · updated: 2026-12-25T22:32:29Z
+- Title: Six current newsletters we were missing
+- Event: pull_request · branch claude/missing-papers · commit 2aff4de2
+- Started: 2026-12-25T23:04:57Z · updated: 2026-12-25T23:10:49Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/51857359434
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/51861628327
 
 ## Jobs
 
@@ -13,4 +13,4 @@
 ## Warnings and errors (0)
 
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/51857359434) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/51861628327) for details.
