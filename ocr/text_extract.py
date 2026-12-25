@@ -121,6 +121,69 @@ def _join_line_spans(spans: list[dict]) -> str:
     return re.sub(r"[ \t]+", " ", "".join(parts)).strip()
 
 
+_LETTERS_APART_RE = re.compile(r"(?:(?<!\S)\S\s+){3}\S(?!\S)")
+
+
+def _letters_closed_up(spans: list[dict]) -> str | None:
+    """"F l a n M c C a r t h y ( 2 n d A n n i v e r s a r y": a line set with a gap after every letter. The wider gaps stand between words.
+
+    Balally's whole Mass list is set so (20/12/2026), and its names had run together on the reader's page. None when the line is an ordinary one.
+    """
+    line = "".join(str(span.get("text") or "") for span in spans)
+    chars = [(char, float(span.get("size") or 0) or 1.0) for span in spans for char in span.get("chars", [])]
+    if not _LETTERS_APART_RE.search(line) or line != "".join(char["c"] for char, _ in chars):
+        return None
+    tokens: list[tuple[str, float, float, float]] = []  # text, left, right, size
+    fresh = True
+    for char, size in chars:
+        if char["c"].isspace():
+            fresh = True
+        elif fresh:
+            tokens.append((char["c"], char["bbox"][0], char["bbox"][2], size))
+            fresh = False
+        else:
+            text, left, _, big = tokens[-1]
+            tokens[-1] = (text + char["c"], left, char["bbox"][2], max(big, size))
+    out: list[str] = []
+    changed = False
+    i = 0
+    while i < len(tokens):
+        j = i
+        while j < len(tokens) and len(tokens[j][0]) <= 2:
+            j += 1
+        run = tokens[i:j]
+        if len(run) < 4 or sum(len(token[0]) == 1 for token in run) < 0.75 * len(run):
+            out += [token[0] for token in tokens[i : max(j, i + 1)]]
+            i = max(j, i + 1)
+            continue
+        gaps = [(b[1] - a[2]) / max(a[3], b[3]) for a, b in zip(run, run[1:])]
+        usual = sorted(gaps)[len(gaps) // 2]
+        words = [run[0][0]]
+        for gap, token in zip(gaps, run[1:]):
+            if gap > 1.6 * usual + 0.05:
+                words.append(token[0])
+            else:
+                words[-1] += token[0]
+        if len(words) == 1 and len(run) >= 10:
+            words = _words_in(words[0])
+        out += words
+        changed = True
+        i = j
+    return " ".join(out) if changed else None
+
+
+def _words_in(letters: str) -> list[str]:
+    """"CONTRIBUTIONTOTHECOLLECTION", where every gap was the same: the dictionary's words."""
+    from ocr.convert_bulletin import _segment_letters
+
+    parts = re.findall(r"\d+(?:st|nd|rd|th)(?=[^a-z]|$)|\d+(?:ST|ND|RD|TH)|[€£]?\d[\d.,:]*|[A-Za-zÀ-ÿ]+(?:['’][A-Za-zÀ-ÿ]+)*[.,;:!?)]*|\S", letters)
+    words: list[str] = []
+    for part in parts:
+        found = re.fullmatch(r"([A-Za-zÀ-ÿ]+)([.,;:!?)]*)", part)
+        words += (_segment_letters(found[1]) + found[2] if found else part).split()
+    return words
+
+
 _ORDINAL_DAY_RE = re.compile(r"(?<![\w./:-])(?:[1-9]|[12]\d|3[01])(?![\w./:-])")
 _ORDINAL_SUFFIXES = {1: "st", 2: "nd", 3: "rd"}
 
@@ -161,7 +224,7 @@ def _reattach_raised_ordinals(data: dict) -> None:
             size = span["size"]
             if (
                 token == expected
-                and 0.35 * size <= suffix["size"] <= 0.8 * size
+                and 0.35 * size <= suffix["size"] <= 1.05 * size  # Adamstown's are as big as the day, only raised
                 and 0.15 * size <= baseline - y <= 0.65 * size
                 and abs(x - end_x) <= 0.13 * size
             ):
@@ -206,7 +269,7 @@ def _page_lines_with_headings(page) -> list[str]:
         rows: list[dict] = []
         for line in block.get("lines", []) or []:
             spans = [s for s in (line.get("spans") or []) if str(s.get("text") or "")]
-            text = _join_line_spans(spans)
+            text = _letters_closed_up(spans) or _join_line_spans(spans)
             if not text:
                 continue
             visible = [s for s in spans if str(s.get("text") or "").strip()]
@@ -229,7 +292,10 @@ def _page_lines_with_headings(page) -> list[str]:
                 bold = all(_span_is_bold(s) for s in visible)
                 heading = biggest >= 1.2 * median or (bold and capitals and len(words) <= 6)
             rows.append(_row(text, heading, visible, line))
-        blocks.append(_whole_rows(rows))
+        if blocks and _runs_on(blocks[-1], rows):
+            blocks[-1] = _whole_rows(blocks[-1] + rows)
+        else:
+            blocks.append(_whole_rows(rows))
     lefts = [(min(r["x0"] for r in rows), max(r["x1"] - r["x0"] for r in rows), len(rows)) for rows in blocks if rows]
     return [f"## {row['text']}" if row["heading"] else row["text"] for rows in blocks for row in _whole_sentences(rows, lefts)]
 
@@ -265,6 +331,20 @@ def _row(text: str, heading: bool, spans: list[dict], line: dict) -> dict:
     return {"text": text, "heading": heading, "x0": min(b[0] for b in boxes), "x1": max(b[2] for b in boxes), "y0": line["bbox"][1], "y1": line["bbox"][3],
             "size": max((float(s.get("size") or 0) for s in spans), default=0.0) or 1.0, "level": line.get("dir") == (1.0, 0.0), "cells": 1,
             "word": word[-1]["bbox"][2] - word[0]["bbox"][0] if word else 0.0}
+
+
+def _runs_on(above: list[dict], rows: list[dict]) -> bool:
+    """Some papers (Melmount, Adamstown) give every printed line as a block of its own. One line right below the other, in one column, is one text."""
+    if not above or not rows or min(len(above), len(rows)) != 1:
+        return False
+    last, first = above[-1], rows[0]
+    high = last["y1"] - last["y0"]
+    return (
+        last["level"] and first["level"] and not last["heading"] and not first["heading"]
+        and abs(first["size"] - last["size"]) <= 0.1 * last["size"]
+        and abs(first["x0"] - min(row["x0"] for row in above)) <= 0.5 * last["size"]
+        and -0.35 * high <= first["y0"] - last["y1"] <= 0.5 * high
+    )
 
 
 def _whole_rows(rows: list[dict]) -> list[dict]:
@@ -469,7 +549,7 @@ def extract_all_page_lines(pdf_path: str | Path) -> list[list[str]] | None:
         return None
     from ocr.ocr_cache import cached_pdf_result
 
-    return cached_pdf_result("page-lines-2", path, "", lambda: _extract_all_page_lines_uncached(path))
+    return cached_pdf_result("page-lines-4", path, "", lambda: _extract_all_page_lines_uncached(path))
 
 
 def _extract_all_page_lines_uncached(path: Path) -> list[list[str]] | None:
@@ -612,7 +692,7 @@ _BAD_BIGRAM = re.compile(
     re.I,
 )
 # ala, ece: a scrap shaped like a vowel, a consonant, the same vowel.
-_ABA_SCRAP = re.compile(r"^[aeiou][bcdfghjklmnpqrstvwxyz][aeiou]$", re.I)
+_ABA_SCRAP = re.compile(r"^([aeiou])[bcdfghjklmnpqrstvwxyz]\1$", re.I)
 
 
 def _junk_kind(token: str) -> str:
@@ -633,7 +713,8 @@ def _junk_kind(token: str) -> str:
     if re.search(r"\d", token or ""):
         return ""
     letters = _letters_of(token)
-    if not letters:
+    # Initials ("T & B Marron", "P J Rooney"), "2 x €10", and a word cut at the end of the line ("Au-") are no scraps (Loughguile, Letterkenny 20/12/2026).
+    if not letters or len(letters) == 1 and (letters.isupper() or letters == "x") or re.search(r"[A-Za-zÀ-ÿ][-–]$", token):
         return ""
     low = letters.lower()
     if low in _KEEP_WORDS or low in _ABBREV_OK or low in _SHORT_OK:
@@ -658,6 +739,10 @@ def _junk_kind(token: str) -> str:
     return ""
 
 
+def _is_address_like(token: str) -> bool:
+    return bool(re.search(r"@|://|^www\.|\w\.(?:ie|com|org|net|uk|eu)\b", token, re.I))
+
+
 def _cluster_transparent(token: str) -> bool:
     """A single digit, a mark, or a two-letter capital between scraps.
 
@@ -679,9 +764,15 @@ def drop_photo_junk_tokens(text: str) -> str:
     Phones, emails and capital names stay.
     """
     tokens = (text or "").split()
-    if len(tokens) < 4:
-        return text or ""
+    if len(tokens) < 4 or not any(
+        re.search(r"[{}\\^<>]|\w\||\|\w", token) or _BAD_BIGRAM.search(_letters_of(token)) and not _is_address_like(token) or _ABA_SCRAP.fullmatch(_letters_of(token))
+        for token in tokens
+    ):
+        return text or ""  # Typed, with nothing in it that only a photo leaves: "Maire Uí", "po polsku", "These ae now available" stay.
     kinds = [_junk_kind(tok) for tok in tokens]
+    for i, token in enumerate(tokens[:-1]):  # "Pa Jo Linnane"
+        if kinds[i] and re.fullmatch(r"[A-Z][a-z]", token) and re.match(r"[A-Z][a-z]", tokens[i + 1]):
+            kinds[i] = ""
     drop = [False] * len(tokens)
     i = 0
     while i < len(tokens):

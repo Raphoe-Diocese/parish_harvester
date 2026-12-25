@@ -172,13 +172,20 @@ _HYPHEN = re.compile(r"[a-zà-ÿ]-(?:first|second|third|fourth|fifth|sixth|seven
                      r"made|style|free|friendly|long|wide|going|like|old|end|week|year|side|led|raising|raiser|operation|ordinate|ordinator)s?\W*$", re.I)
 
 
-def _wrongly_joined(parts: list[str]) -> bool:
+def _wrongly_joined(parts: list[str], at_the_start: bool = False) -> bool:
     """"say yes" gives no word. "w ill" and "C lonmany" do, and "10:00 am" is an hour."""
     if any(re.search(r"\d", part) for part in parts):
         return False
     words = [part for part in parts if _letters(part)]
     if len(words) < 2:
         return False
+    first, second = _letters(words[0]).lower(), _letters(words[1]).lower()
+    if (first, second) == ("v", "de"):
+        return True  # St V de Paul
+    if len(words) == 2 and len(first) == 1 and not at_the_start and second in _SHORT and _often(second) > _often(first + second) + 1.5:
+        return True  # "St. V de P in our own church" is not about a pin. "T he" is "The".
+    if any(_FADA.search(part) for part in words) and not any(re.fullmatch(r"[^aeiouáéíóú]", _letters(part), re.I) for part in words):
+        return True  # "mé os", "ba é ab": Irish is written in short words. Only a lone consonant belongs to its neighbour.
     whole = "".join(_letters(part) for part in words).lower()
     from ocr.convert_bulletin import _local_place_words
 
@@ -242,7 +249,7 @@ def keep_words(before: str, after: str, light) -> str:
     for place, word in enumerate(here):
         if word and word not in whole and (found := _windows(known, word, max(used, default=-1) + 1)):
             used.update(range(*found))
-            if _wrongly_joined(old[found[0]:found[1]]) and not _HYPHEN.search(new[place]):
+            if _wrongly_joined(old[found[0]:found[1]], at_the_start=found[0] == 0) and not _HYPHEN.search(new[place]):
                 new[place], changed = " ".join(old[found[0]:found[1]]), True
     if changed:
         new = " ".join(new).split()

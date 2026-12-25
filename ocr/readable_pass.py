@@ -21,6 +21,12 @@ _MASHED_MARK = re.compile(r"[A-Za-z][)\"]+[A-Za-z]")
 _STUTTER = re.compile(r"^([A-Za-z])\1{3,}[A-Za-z]?$")
 
 
+def _is_word(token: str) -> bool:
+    from ocr.keep_words import is_word
+
+    return is_word(token)
+
+
 def _drop_token(token: str) -> bool:
     if "@" in token or "http" in token.lower() or token.lower().startswith("www"):
         return False
@@ -45,8 +51,9 @@ def _drop_token(token: str) -> bool:
 def known_misreadings(text: str) -> str:
     """Letters that were read wrong and seen on the live pages, each put right as the paper has it."""
     cleaned = text
-    # PPTel → PP Tel. Does not split MACKEY or a phone.
-    cleaned = re.sub(r"\b([A-Z]{2,})([A-Z][a-z]{2,})\b", r"\1 \2", cleaned)
+    # PPTel → PP Tel. Does not split MACKEY, a phone or BUMBLEance, whose second half is no word.
+    cleaned = re.sub(r"\b([A-Z]{2,})([A-Z][a-z]{2,})\b", lambda m: f"{m[1]} {m[2]}" if _is_word(m[2]) else m[0], cleaned)
+    cleaned = re.sub(r"(?<!\S)F r\.(?=\s*[A-Z])", "Fr.", cleaned)  # Watergrasshill, on every page
     cleaned = re.sub(r"\bKILL\s+ARNEY\b", "KILLARNEY", cleaned)
     cleaned = re.sub(r"\bNEW\s+SLETT\s+ER\b", "NEWSLETTER", cleaned)
     cleaned = re.sub(r"\bWebsi\s+te\b", "Website", cleaned, flags=re.I)

@@ -1527,7 +1527,9 @@ def _join_letter_spaced_runs(words: list[str]) -> list[str]:
             j += 1
         run = words[i:j]
         if _run_is_letter_spaced(run):
-            out.append("".join(run))
+            word = "".join(run)
+            # "C H R I S T M A S M E S S A G E" is two words.
+            out.append(_segment_letters(word) if len(run) >= 12 and word.isalpha() else word)
             i = j
             continue
         # "aw ay" is a split word. "of the" is not.
@@ -1682,7 +1684,8 @@ def _segment_letters(letters: str) -> str:
     except Exception:  # pragma: no cover - optional dependency
         return letters
     low = letters.lower()
-    if len(low) < 6 or zipf_frequency(low, "en") >= 2.5:
+    places = _local_place_words()
+    if len(low) < 6 or zipf_frequency(low, "en") >= 2.5 or low in places:
         return letters
     n = len(low)
     best: list[tuple[float, list[int]] | None] = [None] * (n + 1)
@@ -1694,6 +1697,8 @@ def _segment_letters(letters: str) -> str:
                 continue
             word = low[start:end]
             freq = zipf_frequency(word, "en")
+            if word in places:  # KILRUSHPARISHNEWSLETTER
+                freq = max(freq, 4.0)
             if freq < (3.0 if len(word) > 2 else 4.5):
                 continue
             score = prev[0] + (8.0 - freq)
@@ -1929,6 +1934,22 @@ def _collapse_ocr_spacing_cached(text: str) -> str:
     return keep_words(text, _mend_torn_words(text), _letters_put_right)
 
 
+_BROKEN_CLOCK_RE = re.compile(r"\b(\d{1,2})(\s*):(\s*)([0-5]\d)(?:(\s*)([ap]\.?m\b\.?)|\b)(?![.:]\d)", re.I)
+_NUMBERED_THING_RE = re.compile(
+    r"(?:\b(?:session|week|reading|line|day|night|year|round|group|class|option|phase|part|step|room|table|stage|section|page|item|"
+    r"unit|lesson|number|no|jan|feb|mar|apr|may|june?|july?|aug|sept?|oct|nov|dec|january|february|march|april|august|september|"
+    r"october|november|december)\.?|\bof)\s*$", re.I)
+
+
+def _mend_clock(m: re.Match) -> str:
+    """"7: 00 pm" is a clock time with a gap in it. "Session 2: 11.30am" and "Week 2: 11am" are not: they had become "2:11.30am"
+    and "2:11am" (Newbridge, 20/12/2026)."""
+    hour, before, after, minutes, gap, half = m.groups()
+    if after and (minutes not in {"00", "15", "30", "45"} or int(hour) > (12 if half else 23) or _NUMBERED_THING_RE.search(m.string[: m.start()])):
+        return m[0]
+    return f"{hour}:{minutes}{half or ''}"
+
+
 def _mend_torn_words(text: str) -> str:
     """Every pass that was written for a torn text layer. What it does to a line is checked by ocr/keep_words.py."""
     cleaned = _pull_spaced_urls(text)
@@ -1977,8 +1998,7 @@ def _mend_torn_words(text: str) -> str:
     cleaned = re.sub(r"\bM\s+c\s+", "Mc", cleaned, flags=re.I)
     cleaned = re.sub(r"\bMc\s+([A-ZÀ-Ÿ][a-zà-ÿ]*)", r"Mc\1", cleaned)
     # Spaced clock times: 7: 00 pm / 10: 30 am
-    cleaned = re.sub(r"\b(\d{1,2})\s*:\s*(\d{2})\s*([ap]\.?m\.?)\b", r"\1:\2\3", cleaned, flags=re.I)
-    cleaned = re.sub(r"\b(\d{1,2})\s*:\s*(\d{2})\b", r"\1:\2", cleaned)
+    cleaned = _BROKEN_CLOCK_RE.sub(_mend_clock, cleaned)
     # 7 th → ordinal
     cleaned = re.sub(r"\b(\d{1,2})\s+(st|nd|rd|th)\b", r"\1\2", cleaned, flags=re.I)
 

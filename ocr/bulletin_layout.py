@@ -1014,7 +1014,15 @@ def _is_url_only_line(plain: str) -> bool:
     # Spacing cleanup may leave "parish. website" — glue dotted TLDs for the check.
     text = re.sub(r"\.\s+([A-Za-z]{2,})\b", r".\1", text)
     if text.lower().startswith(("http://", "https://", "www.")):
-        text = re.sub(r"\s+", "", text)
+        # An address with gaps in it ("www. parish. ie") is one word. "www.killavullenparish.ie Fr. Gerard Condon PP. Tel.: 022-46578"
+        # is not: until 25/12/2026 it went as an address, and the priest's number with it.
+        first, *more = text.split()
+        for word in more:
+            joined = first[-1] in ".-_=?&" or word[0] in "./-_=?&" or (first[-1] == "/" and re.search(r"[./_=?&%\d-]", word))
+            if re.search(r"[A-Z]", word) or not joined:
+                return False
+            first += word
+        text = first
     if _URL_ONLY.match(text):
         return True
     compact = text.lower().replace("https://", "").replace("http://", "").rstrip(".")
