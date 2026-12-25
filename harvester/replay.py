@@ -1512,51 +1512,37 @@ async def _try_sunday_upload_pdf(
     target_date: date,
     browser: Browser | None = None,
 ) -> tuple[str, str] | None:
-    """This Sunday's uploads file, before the media library.
+    """This Sunday's file by its name, before the media library.
 
-    The browser's own network stack is asked first. urllib's long token
-    gets a 403 page from this site. A 404 is a miss.
+    Only names that this website uses: those proved by hand, which the
+    browser asks for first (urllib's long token got a 403 page there), and
+    those of its last newsletters with the new date in them. A 404 is a miss.
     """
-    from .newsletter_brain import extra_sunday_names, filename_shapes
+    from .last_look import own_names
+    from .newsletter_brain import extra_sunday_names
 
     parsed = urlparse(start_url)
     if not parsed.scheme or not parsed.netloc:
         return None
-    origin = f"{parsed.scheme}://{parsed.netloc}"
     folder = (
-        f"{origin}/wp-content/uploads/{target_date.year}/"
+        f"{parsed.scheme}://{parsed.netloc}/wp-content/uploads/{target_date.year}/"
         f"{target_date.month:02d}/"
     )
-    host_names = extra_sunday_names(parsed.netloc, target_date)
-    names = host_names + [
-        name for name in filename_shapes(target_date) if name.lower().endswith(".pdf")
-    ]
-    names.sort(
-        key=lambda name: (
-            0 if name in host_names else 1,
-            0 if name.lower().startswith("newsletter-") else 1,
-            name,
-        )
-    )
-    if browser is not None and names:
-        first = host_names[0] if host_names else next(
-            (name for name in names if name.lower().startswith("newsletter-")),
-            names[0],
-        )
-        url = folder + first
+    proved = [folder + name for name in extra_sunday_names(parsed.netloc, target_date)]
+    own = [url for url in own_names(parsed.netloc, target_date) if urlparse(url).path.lower().endswith(".pdf")]
+    if browser is not None and proved:
         try:
-            body = await asyncio.wait_for(_browser_pdf_bytes(browser, url), 25)
+            body = await asyncio.wait_for(_browser_pdf_bytes(browser, proved[0]), 25)
         except Exception:
             body = None
         print(
-            f"  sunday browser {first}: {'pdf' if body else 'miss'}",
+            f"  sunday browser {proved[0].rsplit('/', 1)[-1]}: {'pdf' if body else 'miss'}",
             flush=True,
         )
         if body and body[:5] == b"%PDF-":
             dest.write_bytes(body)
-            return url, "pdf"
-    for name in names[:3]:
-        url = folder + name
+            return proved[0], "pdf"
+    for url in list(dict.fromkeys(proved + own))[:3]:
         body = await asyncio.to_thread(_fetch_sunday_pdf_bytes, url)
         if body and body[:5] == b"%PDF-":
             dest.write_bytes(body)
@@ -2949,6 +2935,20 @@ async def _print_brain_html(
         await context.close()
 
 
+def _brain_candidates(html: str, page_url: str, target: date) -> list:
+    """What the page offers, and this Sunday's file by the names that the newsletters of this website had.
+
+    Names of other websites are not tried here: none was ever there, and a row of missing files closes the door (last_look.own_names).
+    """
+    from .last_look import own_names
+    from .newsletter_brain import Candidate, invent_candidates
+
+    found = [item for item in invent_candidates(html, page_url, target) if item.strategy_id != "predicted_dated_pdf"]
+    known = {item.url for item in found}
+    return found + [Candidate(strategy_id="predicted_dated_pdf", url=url, kind="invented", why="the name of its last newsletters, with this Sunday's date")
+                    for url in own_names(urlparse(page_url).netloc, target) if url not in known]
+
+
 async def _try_newsletter_brain(
     listing_url: str,
     dest: Path,
@@ -2964,14 +2964,13 @@ async def _try_newsletter_brain(
     from .newsletter_brain import (
         candidate_verdict,
         choose,
-        invent_candidates,
         section_links,
         weekend_files,
     )
 
     async def _save_first_weekend_file(page_html: str, page_url: str):
         for item in weekend_files(
-            invent_candidates(page_html, page_url, target_date),
+            _brain_candidates(page_html, page_url, target_date),
             target_date,
         )[:8]:
             saved = await _save_brain_file(item.url, dest)
@@ -2981,12 +2980,12 @@ async def _try_newsletter_brain(
 
     try:
         html = await _brain_fetch_html(listing_url)
-        # A challenge page, or no page at all, must not stop the Sunday
-        # filename guesses. Cloyne's PDF is not linked on the homepage.
+        # No page at all must not stop the look at this Sunday's own name:
+        # Cloyne's PDF is not linked on the homepage.
         saved = await _save_first_weekend_file(html or "", listing_url)
         if saved:
             return saved
-        picked = choose(invent_candidates(html, listing_url, target_date), target_date)
+        picked = choose(_brain_candidates(html, listing_url, target_date), target_date)
         verdict = candidate_verdict(picked, target_date) if picked is not None else None
         if picked is None or not _brain_this_weekend(verdict, target_date):
             for section in section_links(html, listing_url)[:2]:
@@ -2994,7 +2993,7 @@ async def _try_newsletter_brain(
                 if not section_html:
                     continue
                 inner = choose(
-                    invent_candidates(section_html, section, target_date), target_date
+                    _brain_candidates(section_html, section, target_date), target_date
                 )
                 if inner is None or _brain_url_kind(inner.url) == "html":
                     continue
@@ -3009,7 +3008,7 @@ async def _try_newsletter_brain(
         if picked.strategy_id == "dated_bulletin_post" or _brain_url_kind(url) == "html":
             post_html = await _brain_fetch_html(url)
             if post_html:
-                inner = choose(invent_candidates(post_html, url, target_date), target_date)
+                inner = choose(_brain_candidates(post_html, url, target_date), target_date)
                 if inner is not None and _brain_url_kind(inner.url) != "html":
                     inner_verdict = candidate_verdict(inner, target_date)
                     if _brain_this_weekend(inner_verdict, target_date):

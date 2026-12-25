@@ -28,6 +28,7 @@ from urllib.request import Request, urlopen
 
 from harvester import human_check, paper_marks
 from harvester.config import OUR_NAME
+from harvester.liturgical import get_liturgical_name
 
 _ONE_READER = threading.Lock()  # websites are asked side by side, papers are read one by one: PyMuPDF is not made for threads
 WHERE_FOUND = Path(__file__).resolve().parent.parent / "parishes" / "where_found.json"
@@ -86,6 +87,18 @@ def _moved(match: re.Match, week: date, target: date) -> str | None:
     return out
 
 
+_SUNDAYS_NAME = re.compile(r"(?:sunday|week)[\s_.-]*(?:of|in)?[\s_.-]*(?:the[\s_.-]*)?(?:advent|lent|easter|christmas|ordinary)|ordinary[\s_.-]*time", re.I)
+
+
+def _moved_name(path: str, week: date, target: date) -> str:
+    """"...-20th-December-2026-4th-Sunday-of-Advent.pdf" of Cloyne: the Sunday's own name goes on too. "" when it is written another way
+    ("03.-Fourth-Sunday-of-Advent"): what the next one is called there, nobody can tell."""
+    was, now = get_liturgical_name(week), get_liturgical_name(target)
+    if was and now and (found := re.search(was.replace("_", r"([\s_-])"), path, re.I)):
+        return path[:found.start()] + now.replace("_", found[1]) + path[found.end():]
+    return "" if _SUNDAYS_NAME.search(path) else path
+
+
 def next_addresses(url: str, week: date, target: date) -> list[str]:
     """The addresses that this Sunday's paper would have, going by where the one of *week* stood."""
     address = unquote(url.split("?bulletin_date=")[0].split("&bulletin_date=")[0])
@@ -98,7 +111,8 @@ def next_addresses(url: str, week: date, target: date) -> list[str]:
         kept.append(match[0])
         return "/\x00/"
     path = folder.sub(hide, path)
-    changed = path
+    if not (changed := _moved_name(path, week, target)):
+        return []
     for form in _FORMS:  # one name can hold it twice: "Bulletin_20th_December_2026[2026-12-20].pdf"
         changed = form.sub(lambda m: _moved(m, week, target) or m[0], changed)
     if changed == path:
@@ -118,6 +132,20 @@ def next_addresses(url: str, week: date, target: date) -> list[str]:
                 out.append(whole)
     return out
 
+
+def own_names(website: str, target: date, path: Path | None = None) -> list[str]:
+    """This Sunday's address on *website*, going by the names of the newsletters that stood there on the last Sundays.
+
+    Until 25/12/2026 the harvest tried a dozen names of other websites on each one instead ("Newsletter-27th-December-2026-The-Holy-Family.pdf").
+    None was there in 69 tries, and the doorkeepers of the websites took us for a burglar: Inistioge, Horeswood and Cavan shut the door.
+    """
+    host = _host(f"https://{website}")
+    last = sorted(((week, url) for trail in trails(path or WHERE_FOUND).values() for week, url in trail.items() if _host(url) == host), reverse=True)
+    return list(dict.fromkeys(new for week, url in last[:4] for new in next_addresses(url, date.fromisoformat(week), target)))
+
+
+# Wix answers a question for a WordPress address with "Checking your request", and the whole website is shut to us from then on (Cooley, 25/12/2026).
+WORDPRESS = re.compile(r"/wp-(?:content|includes|json)/", re.I)
 
 # ── What a parish's website offers ──────────────────────────────────────
 
@@ -585,6 +613,7 @@ def find(target: date, trail: dict[str, str], starts: list[str], dest: Path, *, 
     tried: set[str] = set()
     offers: dict[str, Offer] = {}
     quiet: dict[str, float] = {}
+    wordpress = {_host(url) for _, url in before if WORDPRESS.search(url)}
 
     def fetch(url: str, cap: int = 2_000_000):
         host = urlparse(url).netloc
@@ -682,7 +711,10 @@ def find(target: date, trail: dict[str, str], starts: list[str], dest: Path, *, 
             continue
         if "html" not in kind and b"<" not in body[:200]:
             continue
-        links = links_on(body.decode("utf-8", "ignore"), final)
+        words = body.decode("utf-8", "ignore")
+        if WORDPRESS.search(words):
+            wordpress |= {_host(page), _host(final)}
+        links = links_on(words, final)
         ours_there = ours_there or any(unquote(url) == unquote(last_url) for url, _ in links)
         for offer in offers_on(links, target, shapes, bool(_NEWS.search(final)), parish=parish):
             if offer.url not in tried and offer.score > (offers[offer.url].score if offer.url in offers else 0):
@@ -694,7 +726,7 @@ def find(target: date, trail: dict[str, str], starts: list[str], dest: Path, *, 
                     pages.append(url)
     # 3. WordPress keeps a list of what was put up, the newest first.
     if own:
-        for root in list(dict.fromkeys(f"{urlparse(u).scheme}://{urlparse(u).netloc}" for u in starts if not of_many(u)))[:2]:
+        for root in [r for r in dict.fromkeys(f"{urlparse(u).scheme}://{urlparse(u).netloc}" for u in starts if not of_many(u)) if _host(r) in wordpress][:2]:
             got = fetch(f"{root}/wp-json/wp/v2/media?per_page=40&orderby=date&order=desc&_fields=source_url,title,date")
             rows = _json_rows(got)
             posted = {row["source_url"]: day for row in rows if row.get("source_url") and (day := _day(row.get("date")))}

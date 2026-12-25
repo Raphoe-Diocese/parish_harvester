@@ -3146,7 +3146,7 @@ async def fetch_parish(
             break
         if met_a_door:
             last_error = human_check.SAYS
-            print(f"  🚪 {entry.key}: {last_error}; left alone")
+            print(f"  🚪 {entry.key}: {last_error}; left alone ({met_a_door[0][:160]})")
             break
 
         if attempt < total_attempts - 1:

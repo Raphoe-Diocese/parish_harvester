@@ -96,13 +96,16 @@ def test_its_own_pages_are_read(tmp_path, web, page):
 
 def test_wordpress_tells_what_was_put_up(tmp_path, web):
     site, asked, get = web
-    site["https://a.ie/"] = "<html>Welcome</html>"
+    site["https://a.ie/"] = '<html><link href="/wp-content/themes/a.css">Welcome</html>'
     site["https://a.ie/wp-json/wp/v2/media?per_page=40&orderby=date&order=desc&_fields=source_url,title,date"] = json.dumps([
         {"source_url": "https://a.ie/u/Bunch-of-flowers.jpg", "title": {"rendered": "flowers"}, "date": "2026-12-26T10:00:00"},
         {"source_url": "https://a.ie/u/notes-b.pdf", "title": {"rendered": "notes b"}, "date": "2026-12-26T10:00:00"}])
     site["https://a.ie/u/notes-b.pdf"] = this(tmp_path)
     look = last_look.find(T, {"2026-12-20": "https://a.ie/u/notes-7.pdf"}, ["https://a.ie/"], tmp_path / "a.pdf", get=get)
     assert look.url == "https://a.ie/u/notes-b.pdf" and "https://a.ie/u/Bunch-of-flowers.jpg" not in asked
+    asked.clear()
+    site["https://a.ie/"] = "<html>Welcome to our Wix website</html>"  # it is no WordPress website: that question shuts the door of Wix (Cooley, 25/12/2026)
+    assert not last_look.find(T, {"2026-12-20": "https://a.ie/u/notes-7.pdf"}, ["https://a.ie/"], tmp_path / "b.pdf", get=get).url and not any("wp-json" in url for url in asked)
 
 
 def test_a_paper_without_proof_is_not_taken(tmp_path, web):
