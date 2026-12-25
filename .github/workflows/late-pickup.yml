@@ -1,8 +1,8 @@
 name: Late pickup of scanner-found bulletins
 
-# The batch scanner keeps finding this Sunday's bulletins all Sunday evening,
-# after the 14:00 harvest has finished. On 29/11/2026 it had masthead-proved
-# files for 22 parishes the harvest had marked stale/failed. This re-harvests
+# Uses what the batch scanner found in its Sunday 10:15 run (it no longer runs
+# in the evening, 25/12/2026) for parishes the harvest marked stale/failed.
+# This re-harvests
 # only the dioceses that have such a parish (same safety rule as the harvest:
 # masthead-proved PDF, https, on the parish's own site). Each one-diocese run
 # then rebuilds that diocese's mega PDF; OCR starts once all have pushed.
