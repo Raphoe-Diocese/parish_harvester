@@ -31,10 +31,12 @@ def _keep_retry_queue_out_of_the_repo(tmp_path, monkeypatch):
 
 @pytest.fixture(autouse=True)
 def _no_website_is_left_alone_yet(monkeypatch):
-    """A website that asks for proof of a human is left alone for the rest of a run (harvester/human_check.py): each test is a run."""
-    from harvester import human_check
+    """A website that asks for proof of a human is left alone for the rest of a run (harvester/human_check.py), and a missing file is asked for
+    once (harvester/not_there.py): each test is a run."""
+    from harvester import human_check, not_there
 
     monkeypatch.setattr(human_check, "_left", set())
+    monkeypatch.setattr(not_there, "_gone", set())
     yield
 
 

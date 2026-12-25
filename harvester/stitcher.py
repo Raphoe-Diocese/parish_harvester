@@ -380,9 +380,10 @@ def stitch_mega_pdf(
                     # Local import: fetcher imports nothing from stitcher, but
                     # keep the date rule in one place.
                     from .fetcher import _fresh_five_page_heading_date
+                    from .paper_marks import is_its_newsletter
 
                     fresh_heading = _fresh_five_page_heading_date(pdf_path, target)
-                    if fresh_heading is None:
+                    if fresh_heading is None and not is_its_newsletter(pdf_path, parish_key):
                         print(
                             f"    ⚠️  Skipping {parish_key}: {page_count} pages exceeds "
                             f"the {page_limit}-page bulletin limit (likely a full document)"
@@ -390,8 +391,8 @@ def stitch_mega_pdf(
                         missing_entries.append((display_name, parish_url, website))
                         continue
                     print(
-                        f"    ✓ {parish_key}: {page_count} pages, heading date "
-                        f"{fresh_heading.isoformat()} is this week's bulletin"
+                        f"    ✓ {parish_key}: {page_count} pages, "
+                        + (f"heading date {fresh_heading.isoformat()} is this week's bulletin" if fresh_heading else "its own newsletter")
                     )
                 start_page = len(merger.pages) + 1
                 # Tidy the file: re-draw pages the in-browser viewer cannot

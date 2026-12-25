@@ -112,6 +112,23 @@ def whose(text: str, key: str, path: Path | None = None) -> str:
     return OURS if office(key) & found else UNKNOWN
 
 
+LONGEST = 16  # pages (Frank, December 2026: "bulletins up to 16 pages allowed")
+
+
+def is_its_newsletter(pdf: Path, key: str) -> bool:
+    """Has this file the marks that the parish's newsletter carries every week? Then it is one, be it longer (Balbriggan's Christmas number has
+    five pages) or smaller than most. A magazine, an annual report or a rule book has not. Whether it is this Sunday's is asked elsewhere."""
+    if len(known().get(key, ())) < 4:
+        return False
+    from harvester.bulletin_freshness import read_pdf_page_texts
+
+    try:
+        pages = read_pdf_page_texts(Path(pdf), max_pages=LONGEST + 1)
+        return 0 < len(pages) <= LONGEST and whose(" ".join(pages), key) == OURS
+    except Exception:  # noqa: BLE001 - a file that cannot be read shows nothing
+        return False
+
+
 def learn(papers: dict[str, str], week: str, path: Path | None = None, *, old: frozenset[str] = frozenset(), fewest: int = 200, checked: bool = False) -> int:
     """Note what the newsletters of this Sunday ({parish: text}) have that hardly any other has. Returns how many parishes were noted.
 

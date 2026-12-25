@@ -26,7 +26,7 @@ from urllib.error import HTTPError, URLError
 from urllib.parse import quote, unquote, urljoin, urlparse
 from urllib.request import Request, urlopen
 
-from harvester import human_check, paper_marks
+from harvester import human_check, not_there, paper_marks
 from harvester.config import OUR_NAME
 from harvester.liturgical import get_liturgical_name
 
@@ -631,6 +631,8 @@ def find(target: date, trail: dict[str, str], starts: list[str], dest: Path, *, 
                 if again or time.monotonic() > end:
                     return None
         look.asked.append(f"{status} {url}"[:200])
+        if status in (404, 410):
+            not_there.note(url)
         if human_check.shown(body):
             human_check.leave_alone(url)
         if status in (401, 403, 429) or human_check.left_alone(url):
@@ -678,7 +680,7 @@ def find(target: date, trail: dict[str, str], starts: list[str], dest: Path, *, 
     loose: set[str] = set()  # websites that take any name: guessing there brings nothing new
     read: dict[str, tuple] = {}  # pages that were opened here and are gone through below
     for url in dict.fromkeys([*guesses[:14], *same_every_week]):
-        if (guess := url not in same_every_week) and _host(url) in loose:
+        if (guess := url not in same_every_week) and (_host(url) in loose or not_there.gone(url)):
             continue
         got = fetch(url, 25_000_000)
         if got is None:

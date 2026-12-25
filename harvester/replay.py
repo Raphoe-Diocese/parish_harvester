@@ -68,7 +68,7 @@ from .cloud_urls import (
     normalize_document_url,
     unwrap_docs_viewer_url,
 )
-from . import human_check
+from . import human_check, not_there
 from .config import MAX_BULLETIN_PAGES, OUR_NAME, PAGE_LOAD_TIMEOUT_MS, PARISHES_DIR
 from .liturgical import liturgical_date_from_text, year_hint_from_upload_url
 from .utils import (
@@ -1320,7 +1320,7 @@ def _ok_http_body(response) -> tuple[bytes, dict[str, str]] | None:
 
 def _fetch_pdf_plain(url: str, timeout_s: float) -> tuple[int | None, bytes]:
     """(status, body) of one plain request for a file."""
-    if human_check.left_alone(url):
+    if human_check.left_alone(url) or not_there.gone(url):
         return None, b""
     request = Request(quote_http_url(url), headers={"User-Agent": OUR_NAME, "Accept": "*/*"})
     try:
@@ -1329,6 +1329,8 @@ def _fetch_pdf_plain(url: str, timeout_s: float) -> tuple[int | None, bytes]:
             status = getattr(response, "status", None)
             return status, body or b""
     except HTTPError as exc:
+        if exc.code in {404, 410}:
+            not_there.note(url)
         return exc.code, b""
     except Exception:
         return None, b""
@@ -1572,7 +1574,7 @@ def _fetch_bytes_with_retries(
     started = time.monotonic()
     cookie_jar = CookieJar()
     url = quote_http_url(url)
-    if not url or human_check.left_alone(url):
+    if not url or human_check.left_alone(url) or not_there.gone(url):
         return None
     context: ssl.SSLContext | None = None
     attempts = 0
@@ -1593,6 +1595,8 @@ def _fetch_bytes_with_retries(
             if human_check.shown(exc.read(20_000)):  # "Just a moment..." comes with a 403 or a 503
                 human_check.leave_alone(url)
                 return None
+            if exc.code in {404, 410}:
+                not_there.note(url)
             if exc.code in {401, 403, 404, 410}:
                 return None
         except Exception as exc:
@@ -2622,6 +2626,7 @@ def _score_http_scrape_pdf_hrefs(
     from .bulletin_freshness import range_covering_target
 
     scored: list[tuple[date, str]] = []
+    stand_ins: list[str] = []
     ahead = target_date + timedelta(days=_HTTP_SCRAPE_AHEAD_DAYS)
     for href in hrefs:
         if _is_non_bulletin_url(href):
@@ -2685,8 +2690,13 @@ def _score_http_scrape_pdf_hrefs(
             and bulletin_url_changed(previous_url, href)
         ):
             found = target_date
+            stand_ins.append(href)
         if found and found <= ahead:
             scored.append((found, href))
+    # Sutton (25/12/2026): "Christmas-Timetable-2026_V1.pdf" stood in for the 27th and beat "Newsletter-50-26th-December.pdf",
+    # the newsletter itself, for a day. A paper that names this weekend goes before every one that names no day.
+    if any(target_date - timedelta(days=2) <= found <= target_date for found, href in scored if href not in stand_ins):
+        scored = [(found, href) for found, href in scored if href not in stand_ins]
     return scored
 
 
@@ -3703,17 +3713,20 @@ async def _try_predicted_dated_pdf(
     (newtownkilleaparish.ie). *weeks_ahead* (recipe key ``weeks_ahead``)
     tries next Sunday first when this week's file is already the next one.
     """
-    current = predicted_dated_upload_urls(
-        example_url, target_date, weeks_back=0, weeks_ahead=weeks_ahead,
-        rewrite_yyyymmdd_prefix=rewrite_yyyymmdd_prefix,
-    )
-    candidates = predicted_dated_upload_urls(
-        example_url, target_date, weeks_back=weeks_back, weeks_ahead=weeks_ahead,
-        rewrite_yyyymmdd_prefix=rewrite_yyyymmdd_prefix,
-    )
+    pictures = (".jpg", ".jpeg", ".png")
+    is_picture = urlparse(example_url).path.lower().endswith(pictures)
+
+    def names(weeks: int) -> list[str]:
+        # A picture is only taken when the parish's own example is one (below): it is not asked for otherwise.
+        return [url for url in predicted_dated_upload_urls(
+            example_url, target_date, weeks_back=weeks, weeks_ahead=weeks_ahead,
+            rewrite_yyyymmdd_prefix=rewrite_yyyymmdd_prefix,
+        ) if is_picture or not urlparse(url).path.lower().endswith(pictures)]
+
+    current = names(0)
     tried = {quote_http_url(u) for u in current}
     # Test this week's filename variations before stepping back to old issues.
-    for url in [*current, None, *candidates[len(current):]]:
+    for url in [*current, None, *(u for u in names(weeks_back) if u not in current)]:
         if url is None:
             if nearby := await _try_nearby_pdf_filename(example_url, dest, target_date, parish_name, tried):
                 return nearby
@@ -3877,7 +3890,7 @@ async def _try_http_recipe_document_fallbacks(
     if target_date is not None:
         example_url = _recipe_example_document_url(recipe)
         if example_url:
-            weeks_back, weeks_ahead = _recipe_week_span(recipe)
+            weeks_back, weeks_ahead = _recipe_week_span(recipe, back_default=0)  # an old paper is no use here
             predicted = await _try_predicted_dated_pdf(
                 example_url,
                 dest,
@@ -5482,6 +5495,10 @@ def _verify_bulletin_pdf(
 
             if _fresh_five_page_heading_date(dest, target) is not None:
                 return
+        from .paper_marks import is_its_newsletter
+
+        if is_its_newsletter(dest, dest.stem):  # the file is called after its parish
+            return
         dest.unlink(missing_ok=True)
         raise ValueError(
             f"❌ Too many pages: {page_count} pages (max {limit})"
@@ -6658,7 +6675,7 @@ async def replay_recipe(
         and target_date is not None
     ):
         example_url = _recipe_example_document_url(recipe) or start_url
-        weeks_back, weeks_ahead = _recipe_week_span(recipe)
+        weeks_back, weeks_ahead = _recipe_week_span(recipe, back_default=2)
         found = await _try_predicted_dated_pdf(
             example_url,
             dest,
@@ -6757,7 +6774,7 @@ async def replay_recipe(
             return dest, found[1], found[0]
         example_url = _recipe_example_document_url(recipe)
         if example_url:
-            weeks_back, weeks_ahead = _recipe_week_span(recipe)
+            weeks_back, weeks_ahead = _recipe_week_span(recipe, back_default=0)  # an old paper is no use here
             predicted = await _try_predicted_dated_pdf(
                 example_url,
                 dest,

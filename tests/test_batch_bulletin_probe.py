@@ -441,8 +441,8 @@ class OneFindingEngineTests(TestCase):
 
     def _fake_fetch(self, url, limit, timeout=12):
         import json as _json
-        if url == HOME:
-            return b"<html><p>Welcome</p></html>", "text/html", HOME
+        if url == HOME:  # a WordPress website shows that it is one; no other is asked for WordPress's list (25/12/2026)
+            return b'<html><link rel="stylesheet" href="/wp-content/themes/p/style.css"><p>Welcome</p></html>', "text/html", HOME
         if "/wp-json/wp/v2/media" in url:
             payload = [{"source_url": self.UNDATED, "date": "2026-11-13T10:00:00",
                         "title": {"rendered": "Advent and Christmas newsletter"}}]
