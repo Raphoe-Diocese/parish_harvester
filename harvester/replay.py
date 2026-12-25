@@ -16,7 +16,7 @@ import time
 from datetime import date, datetime, timedelta
 from http.client import HTTPConnection, HTTPSConnection
 from pathlib import Path
-from urllib.error import HTTPError
+from urllib.error import HTTPError, URLError
 from html import unescape
 from urllib.parse import parse_qs, unquote, urljoin, urlparse
 from http.cookiejar import CookieJar
@@ -1304,8 +1304,19 @@ def _urlopen_ipv4(request, timeout=None, context=None, cookie_jar=None):
         handlers.extend((_IPv4HTTPHandler, _IPv4HTTPSHandler()))
     else:
         handlers.extend((_IPv4HTTPHandler, _IPv4HTTPSHandler(context=context)))
-    opener = build_opener(*handlers)
-    return opener.open(request, timeout=timeout)
+    url = request if isinstance(request, str) else request.full_url
+    if not_there.silent(url):
+        raise URLError("this website gave no answer several times in a row")
+    try:
+        response = build_opener(*handlers).open(request, timeout=timeout)
+    except Exception as exc:
+        if isinstance(exc, HTTPError) or isinstance(getattr(exc, "reason", exc), ssl.SSLError):
+            not_there.answered(url)  # it did, though not as we would like
+        elif isinstance(exc, OSError):
+            not_there.no_answer(url)
+        raise
+    not_there.answered(url)
+    return response
 
 
 def _ok_http_body(response) -> tuple[bytes, dict[str, str]] | None:

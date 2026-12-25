@@ -182,3 +182,121 @@ def test_a_file_without_a_date_is_no_stand_in_where_the_newsletters_are_dated(tm
     sheet, last = "https://m.com/pdf/ParishMassTimes.pdf", "https://m.com/pdf/201226.pdf"
     assert replay._score_http_scrape_pdf_hrefs([sheet, last], T, previous_url=last, always_dated=True) == [(date(2026, 12, 20), last)]
     assert (T, sheet) in replay._score_http_scrape_pdf_hrefs([sheet, last], T, previous_url=last)                                   # a parish that calls its scans anything: as before
+
+
+def _one_parish(tmp_path, monkeypatch, note: dict, page: str, brought: bytes, key="fossa", trail="https://f.ie/files/Fourth-Sunday-of-Advent-20-Dec.pdf", other_rows=None):
+    """A harvest of one parish whose own instructions brought *brought*, the paper that we have; its page is *page*. What stands there after the second look."""
+    from harvester import keep_this_week
+    from harvester.bulletin_freshness import pdf_sha256
+    from harvester.fetcher import FetchResult, ParishEntry
+
+    monkeypatch.setattr(paper_marks, "whose", lambda *a, **k: paper_marks.OURS)
+    where = tmp_path / "where_found.json"
+    where.write_text(json.dumps({"parishes": {key: {"2026-12-20": trail}} | {k: {"2026-12-20": trail} for k in other_rows or ()}}))
+    monkeypatch.setattr(last_look, "WHERE_FOUND", where)
+    monkeypatch.setattr(last_look, "trails", lambda path=where: json.loads(where.read_text())["parishes"])
+    file = tmp_path / "raw" / f"{key}.pdf"
+    file.parent.mkdir()
+    file.write_bytes(brought)
+    status = tmp_path / "parish_status.json"
+    status.write_text(json.dumps({"parishes": {key: {"outcome": "ok", "display_name": "Fossa", "url": trail, "last_pdf_week": "2026-12-20", "last_pdf_sha256": pdf_sha256(file)}} | (other_rows or {})}))
+    keep_this_week.later_sundays_json(status).write_text(json.dumps({"2026-12-27": {key: {"sha256": pdf_sha256(file), "printed": "2026-12-20", "why": "Masses of Sunday 27/12/2026"} | note}}))
+    monkeypatch.setattr(last_look, "_is_empty", lambda result, target: result.status != "ok")  # the last gate knows the paper of two Sundays by the real list
+    asked = []
+
+    def get(url, cap=0):
+        asked.append(url)
+        found = {"https://f.ie/": page.encode(), trail: brought}.get(url) or (NEW(tmp_path) if url.endswith("-26.27-Dec.-2026.pdf") else None)
+        return (404, "", b"", url) if found is None else (200, "application/pdf" if found[:4] == b"%PDF" else "text/html", found, url)
+    entry = ParishEntry(key=key, display_name="Fossa", pattern="F", content_type="pdf", bulletin_page="https://f.ie/", example_url="https://f.ie/")
+    results = [FetchResult(key=key, display_name="Fossa", status="ok", url=trail, file_path=file, file_type="pdf")]
+    took = last_look.last_look(results, [entry], T, tmp_path / "raw", get=get, published_root=tmp_path / "none", status_path=status)
+    return took, results[0], asked
+
+
+def _newsletter(path, *lines):
+    from reportlab.pdfgen import canvas
+    c = canvas.Canvas(str(path))
+    for n, line in enumerate([*lines, "Parish office hours and the names of our priests", "The crib stays up until Candlemas and the choir sings again", "Lotto numbers drawn were four eleven nineteen twenty",
+                              "Collections last weekend came to a good sum and many thanks", "Please pray for the sick of the parish and for everybody who minds them at home", "Readers and ministers are asked to look at the list",
+                              "Weekday Masses as usual, Confessions after the Vigil, Rosary and Adoration on the first Friday of the month", "The hall committee meets after Mass and all are welcome to come along"]):
+        c.drawString(50, 780 - 18 * n, line)
+    c.save()
+    return path.read_bytes()
+
+
+def NEW(tmp_path):  # noqa: N802
+    return _newsletter(tmp_path / "new.pdf", "27th December 2026", "The Holy Family of Jesus, Mary and Joseph")
+
+
+@pytest.mark.parametrize("note, there, newer", [({}, True, True), ({}, False, False), ({"no_other": "Newsletter 20th & 27th December 2026"}, True, False)])
+def test_last_sundays_paper_once_more_is_not_always_the_newest(tmp_path, monkeypatch, note, there, newer):
+    """Fossa's own instructions look for "Sunday-of-" and brought the paper of the 20th once more, which gives the Masses of the 27th too: "it is still the newest one
+    there". Beside it stood "The-Holy-Family-of-Jesus-Mary-and-Joseph-26.27-Dec.-2026.pdf"."""
+    old = _newsletter(tmp_path / "old.pdf", "20th December 2026", "Fourth Sunday of Advent")
+    page = '<a href="/files/Fourth-Sunday-of-Advent-20-Dec.pdf">Fourth Sunday</a>' + ('<a href="/files/The-Holy-Family-of-Jesus-Mary-and-Joseph-26.27-Dec.-2026.pdf">Holy Family</a>' if there else "")
+    took, result, asked = _one_parish(tmp_path, monkeypatch, note, page, old)
+    assert bool(took) is newer and result.status == "ok" and bool(asked) is not bool(note)
+    assert result.url.endswith("The-Holy-Family-of-Jesus-Mary-and-Joseph-26.27-Dec.-2026.pdf" if newer else "Fourth-Sunday-of-Advent-20-Dec.pdf")
+    assert result.file_path.read_bytes() == (tmp_path / ("new.pdf" if newer else "old.pdf")).read_bytes() and getattr(result, "refused_path", None) is None
+
+
+def test_the_paper_of_the_other_church_on_the_website(tmp_path, monkeypatch):
+    """St Peter's in Lurgan was given "27th-December-2026_St.Paul_.pdf", the newest on the list of both churches; ten parishes of Kerry had Ardfert's on 1 November."""
+    file = tmp_path / "where_found.json"
+    file.write_text(json.dumps({"parishes": {key: {"2026-12-20": f"https://lurganparish.com/n/{name}_Bulletin-20th-December-2026.pdf"} for key, name in (("peters", "St.Peter"), ("pauls", "St.Paul"))}}))
+    monkeypatch.setattr(last_look, "WHERE_FOUND", file)
+    rows = {"peters": {"display_name": "St Peter's Lurgan (Shankill)"}, "pauls": {"display_name": "St Paul\u2019s Lurgan (Shankill)"}, "far": {"display_name": "St Colman's"}}
+    site, last = "https://www.lurganparish.com/n/", "https://lurganparish.com/n/St.Peter_Bulletin-20th-December-2026.pdf"
+    for name, whose in (("27th-December-2026_St.Paul_.pdf", "St Paul\u2019s Lurgan (Shankill)"), ("27th-December-2026_St.Peter_.pdf", ""), ("BULLETIN-27-December-2026-one.pdf", ""),
+                        ("Lurgan-27-December-2026.pdf", ""), ("St.Peter-and-St.Paul-27-December.pdf", ""), ("St.Colman-27-December.pdf", ""), ("27.pdf?bulletin_date=2026-12-27", "")):
+        assert last_look.a_neighbours("peters", site + name, last, rows) == whose, name
+    paul = site + "27th-December-2026_St.Paul_.pdf"
+    assert last_look.a_neighbours("peters", paul, site + "2026.11.29-Bulletin-St.-Pauls.pdf", rows) == ""      # they had one paper together last time
+    assert last_look.a_neighbours("peters", paul, "https://elsewhere.ie/a.pdf", rows) == last_look.a_neighbours("peters", paul, "", rows) == ""
+
+    from harvester import keep_this_week
+    from harvester.fetcher import FetchResult
+    status = tmp_path / "parish_status.json"
+    status.write_text(json.dumps({"parishes": rows | {"peters": rows["peters"] | {"url": last}}}))
+    monkeypatch.setattr(paper_marks, "whose", lambda *a, **k: paper_marks.OURS)
+    (tmp_path / "p.pdf").write_bytes(NEW(tmp_path))
+    result = FetchResult(key="peters", display_name="St Peter's Lurgan (Shankill)", status="ok", url=paul, file_path=tmp_path / "p.pdf", file_type="pdf")
+    refused = keep_this_week.refuse_other_documents([result], T, tmp_path / "none", status)
+    assert result.is_stale and refused == {"peters": "it is called after St Paul\u2019s Lurgan (Shankill), a parish on the same website"}
+
+
+def test_a_website_that_does_not_answer_gets_a_rest(monkeypatch):
+    """Edgeworthstown's and Mohill's websites were down, and were asked 281 times all the same: Ardagh took 26 minutes instead of eight."""
+    import ssl
+    from urllib.error import HTTPError, URLError
+    from urllib.request import Request
+
+    from harvester import not_there
+    asked, says, clock = [], {"is": URLError(TimeoutError("timed out"))}, {"now": 1000.0}
+
+    class Opener:
+        def open(self, request, timeout=None):
+            asked.append(request.full_url)
+            if isinstance(says["is"], Exception):
+                raise says["is"]
+            return says["is"]
+    monkeypatch.setattr(replay, "build_opener", lambda *a: Opener())
+    monkeypatch.setattr(not_there.time, "monotonic", lambda: clock["now"])
+
+    def ask(times, site="https://www.edgeworthstownparish.ie/"):
+        for n in range(times):
+            try:
+                replay._urlopen_ipv4(Request(f"{site}{n}.pdf"), timeout=1)
+            except URLError:
+                pass
+        return len(asked)
+    assert ask(40) == not_there.PATIENCE                                    # six times, and then a rest
+    assert ask(1, "https://longfordparish.com/") == not_there.PATIENCE + 1  # the others are asked
+    clock["now"] += not_there.REST + 1
+    says["is"] = "the page"
+    before = len(asked)
+    assert ask(9) == before + 9                                             # it is back
+    for refusal in (HTTPError("u", 404, "Not Found", {}, None), URLError(ssl.SSLError("certificate has expired"))):
+        says["is"], before = refusal, len(asked)
+        assert ask(9) == before + 9                                         # a refusal is an answer

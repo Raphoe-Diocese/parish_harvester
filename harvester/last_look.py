@@ -21,6 +21,7 @@ from collections import Counter
 from concurrent.futures import ThreadPoolExecutor, wait
 from dataclasses import dataclass, field
 from datetime import date, timedelta
+from functools import lru_cache
 from pathlib import Path
 from urllib.error import HTTPError, URLError
 from urllib.parse import quote, unquote, urljoin, urlparse
@@ -159,6 +160,48 @@ def always_dated(parish: str) -> bool:
         name = unquote(urlparse(url).path).rstrip("/").rsplit("/", 1)[-1]
         dated += bool(next_addresses(url, sunday, sunday + timedelta(days=7)) or day_named(name, sunday, url) is not None)
     return len(trail) >= 5 and dated >= 0.6 * len(trail)
+
+
+# These stand in the names of many parishes, and in those of newsletters: they say nothing of whose a file is.
+_NO_NAME = frozenset("""saint parish parishes church catholic bulletin newsletter news week weekly sunday saturday vigil lady holy family county north south east west christ
+    king mary sacred heart immaculate conception assumption cathedral island bridge cross diocese upper lower great little town city street road mount castle abbey advent
+    lent easter christmas ordinary time year trinity good shepherd blessed sacrament cluster group grouping union pastoral area january february march april june july
+    august september october november december first second third fourth fifth sixth""".split())
+
+
+@lru_cache(maxsize=2)
+def _who_is_where(path: str, written: float) -> dict[str, frozenset[str]]:
+    """{website: the parishes whose newsletters stood there}"""
+    there: dict[str, set[str]] = {}
+    for parish, trail in trails(Path(path)).items():
+        for url in trail.values():
+            there.setdefault(_host(url), set()).add(parish)
+    return {host: frozenset(parishes) for host, parishes in there.items()}
+
+
+def a_neighbours(parish: str, url: str, last_url: str, rows: dict[str, dict]) -> str:
+    """The name of the parish that this file is called after, when that one has its newsletters on the same website, or "".
+
+    On a website of several parishes the newest paper is not always ours: Ardfert's went to ten parishes of Kerry on 01/11/2026, and in the
+    practice for 27/12/2026 St Peter's in Lurgan was given "27th-December-2026_St.Paul_.pdf". Not when the file bears our name as well, or when
+    our last newsletter there bore theirs too. Of 4,098 newsletters of ten Sundays it finds 14: all of them were another parish's.
+    *rows*: parish_status.json, for the names.
+    """
+    host = _host(url)
+    if not host or host != _host(last_url):
+        return ""
+
+    def bears(address: str, key: str) -> set[str]:
+        file = unquote(urlparse(re.split(r"[?&]bulletin_date=", address)[0]).path).lower().rsplit("/", 1)[-1]
+        name = re.sub(r"[\u2019']s\b", "", str((rows.get(key) or {}).get("display_name") or "").lower())
+        return {word for word in re.findall(r"[a-z]{4,}", name) if word not in _NO_NAME and re.search(rf"(?<![a-z]){word}", file)}
+    if bears(url, parish):
+        return ""
+    where = WHERE_FOUND
+    for other in sorted(_who_is_where(str(where), where.stat().st_mtime).get(host, ()) if where.is_file() else ()):
+        if other != parish and bears(url, other) and not bears(last_url, other):
+            return str(rows[other]["display_name"])
+    return ""
 
 
 # Wix answers a question for a WordPress address with "Checking your request", and the whole website is shut to us from then on (Cooley, 25/12/2026).
@@ -620,10 +663,11 @@ def _reads_like_one(body: str, target: date) -> bool:
 
 
 def find(target: date, trail: dict[str, str], starts: list[str], dest: Path, *, own: bool = True, last: Path | None = None, parish: str = "", key: str = "",
-         is_ours=lambda file: False, get=plain_get, seconds: float = 100, pause: float | None = None, look: Look | None = None) -> Look:
+         on_file: dict[str, dict] | None = None, is_ours=lambda file: False, get=plain_get, seconds: float = 100, pause: float | None = None, look: Look | None = None) -> Look:
     """This Sunday's newsletter of one parish. *trail*: {Sunday: address} of earlier ones; *starts*: pages of its website.
 
     *own*: the website is not a diocese's or a webcam company's; there only the parish's own page and its next address count.
+    *on_file*: parish_status.json, for the names of the parishes on the same website.
     """
     look = look or Look()
     end = time.monotonic() + seconds
@@ -639,7 +683,7 @@ def find(target: date, trail: dict[str, str], starts: list[str], dest: Path, *, 
 
     def fetch(url: str, cap: int = 2_000_000):
         host = urlparse(url).netloc
-        if url in tried or host in shut or human_check.left_alone(url) or time.monotonic() > end:
+        if url in tried or host in shut or human_check.left_alone(url) or not_there.silent(url) or time.monotonic() > end:
             return None
         tried.add(url)
         for again in (False, True):
@@ -650,6 +694,7 @@ def find(target: date, trail: dict[str, str], starts: list[str], dest: Path, *, 
                 break
             except Exception as exc:  # noqa: BLE001 - it hung up on us, or did not answer
                 look.asked.append(f"{type(exc).__name__} {url}"[:200])
+                not_there.no_answer(url)
                 if again or time.monotonic() > end:
                     return None
         look.asked.append(f"{status} {url}"[:200])
@@ -677,7 +722,7 @@ def find(target: date, trail: dict[str, str], starts: list[str], dest: Path, *, 
             if look.met_ours is None:
                 look.met_ours = dest.rename(dest.with_suffix(".ours.pdf"))
             return False
-        look.why = proof(dest, url, target, last, last_url, said, named, parish, key)
+        look.why = "" if a_neighbours(key, url, last_url, on_file or {}) else proof(dest, url, target, last, last_url, said, named, parish, key)
         if look.why:
             look.url, look.file = url, dest
             return True
@@ -836,7 +881,8 @@ def _is_empty(result, target: date) -> bool:
 
 def last_look(results: list, entries: list, target: date, raw_dir: Path, *, print_pages=None, minutes: float = 12, get=plain_get,
               published_root: Path | None = None, status_path: Path | None = None) -> dict[str, str]:
-    """Fill the empty places in *results*. Returns {parish: what shows that it is this Sunday's}. Never raises.
+    """Fill the empty places in *results*, and those that hold last Sunday's paper once more. Returns {parish: what shows that it is this Sunday's}.
+    Never raises. What the harvest brought stays when nothing newer is found.
 
     *print_pages([(entry, address, file), ...])* prints newsletters that are web pages and returns the parishes it could print.
     """
@@ -847,12 +893,21 @@ def last_look(results: list, entries: list, target: date, raw_dir: Path, *, prin
     from harvester.site_discovery import found_website_for, recipe_allows_discovery
     from harvester.utils import url_with_stated_issue_date
 
-    published_root, rows = published_root or kw.PUBLISHED_PARISH_PDFS, kw._status_rows(status_path or kw.PARISH_STATUS_JSON)
+    status_path = status_path or kw.PARISH_STATUS_JSON
+    published_root, rows = published_root or kw.PUBLISHED_PARISH_PDFS, kw._status_rows(status_path)
     by_key, known, jobs = {entry.key: entry for entry in entries}, trails(), []
+    for_two_sundays, again = kw._notes_for_this_sunday_too(target.isoformat(), status_path), set()
     for place, result in enumerate(results):
         entry, row = by_key.get(result.key), rows.get(result.key) or {}
-        if entry is None or row.get("outcome") == "disabled" or not _is_empty(result, target):
+        if entry is None or row.get("outcome") == "disabled":
             continue
+        if not _is_empty(result, target):
+            # The parish's own instructions brought last Sunday's paper once more, which gives this Sunday's Masses too. Is it the newest? Fossa's
+            # look for "Sunday-of-" and did not see "The-Holy-Family-of-Jesus-Mary-and-Joseph-26.27-Dec.-2026.pdf" beside it (25/12/2026).
+            note = for_two_sundays.get(result.key)
+            if not note or note.get("no_other") or result.status != "ok" or not kw._is_that_paper(row, kw._published_pdf(result.key, published_root), result.file_path):
+                continue
+            again.add(result.key)
         recipe = _load_recipe_metadata(recipe_path_for(result.key, PARISHES_DIR)) or {}
         site = found_website_for(result.key)
         trail = {week: url for week, url in (known.get(result.key) or {}).items() if week < target.isoformat()}
@@ -866,7 +921,7 @@ def last_look(results: list, entries: list, target: date, raw_dir: Path, *, prin
         starts = own + [u for u in here if of_many(u) and _PARISH_PAGE.search(u)]
         root = next((f"{urlparse(u).scheme}://{urlparse(u).netloc}/" for u in own), "")
         jobs.append((place, entry, row, trail, list(dict.fromkeys([*starts, *([root] if root else [])])), bool(own)))
-    jobs.sort(key=lambda job: not job[3])  # time can run out: first those that had newsletters before
+    jobs.sort(key=lambda job: (job[1].key in again, not job[3]))  # time can run out: first those with nothing, that had newsletters before
 
     def visit(job):
         _, entry, row, trail, starts, own = job
@@ -874,7 +929,7 @@ def last_look(results: list, entries: list, target: date, raw_dir: Path, *, prin
         look = Look()
         dest = Path(raw_dir) / "last_look" / f"{entry.key}.pdf"
         try:
-            return find(target, trail, starts, dest, own=own, last=ours, parish=entry.display_name, key=entry.key, is_ours=lambda file: kw._is_that_paper(row, ours, file), get=get, look=look)
+            return find(target, trail, starts, dest, own=own, last=ours, parish=entry.display_name, key=entry.key, on_file=rows, is_ours=lambda file: kw._is_that_paper(row, ours, file), get=get, look=look)
         except Exception as exc:  # noqa: BLE001 - a second look must never cost a diocese its harvest
             look.asked.append(f"{type(exc).__name__}: {exc}"[:200])
             return look
@@ -912,10 +967,10 @@ def last_look(results: list, entries: list, target: date, raw_dir: Path, *, prin
             else:
                 results[place] = found
                 took[entry.key] = f"{look.why}: {look.url}"
-        elif look.met_ours is not None and getattr(results[place], "refused_path", None) is None:
+        elif entry.key not in again and look.met_ours is not None and getattr(results[place], "refused_path", None) is None:
             results[place].refused_path = look.met_ours  # the paper we have is still the one there: keep_this_week.py weighs that
         if entry.key not in took:
-            print(f"  \U0001f50e Last look: {entry.key}: {look.story()}"[:420])
+            print(f"  \U0001f50e Last look: {entry.key}: {'nothing newer than the paper we have; ' if entry.key in again else ''}{look.story()}"[:420])
     return took
 
 

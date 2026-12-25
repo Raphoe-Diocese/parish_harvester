@@ -37,6 +37,7 @@ def _no_website_is_left_alone_yet(monkeypatch):
 
     monkeypatch.setattr(human_check, "_left", set())
     monkeypatch.setattr(not_there, "_gone", set())
+    monkeypatch.setattr(not_there, "_silent", {})
     yield
 
 
