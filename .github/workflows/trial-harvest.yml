@@ -3,69 +3,34 @@ on:
   push:
     branches: [claude/trial-harvest]
 permissions:
-  contents: read
+  contents: write
 concurrency:
   group: trial-look
   cancel-in-progress: true
 jobs:
   look:
     runs-on: ubuntu-latest
-    timeout-minutes: 200
-    strategy:
-      fail-fast: false
-      max-parallel: 20
-      matrix:
-        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v5
-        timeout-minutes: 5
         with:
           ref: main
           persist-credentials: false
       - uses: actions/checkout@v5
-        timeout-minutes: 5
         with:
           path: _trial
           persist-credentials: false
-          sparse-checkout: |
-            trial
+          sparse-checkout: trial
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
           cache: 'pip'
-          cache-dependency-path: requirements.txt
-      - run: |
-          pip install -q -r requirements.txt
-          bash scripts/set_up_runner.sh 2>&1 | tail -4
-      - run: timeout 5400 python _trial/trial/person_look.py ${{ matrix.shard }} 20 _trial/trial/missing_with_site.json 2>&1 | tee look-${{ matrix.shard }}.log
-        env:
-          PYTHONUNBUFFERED: '1'
-      - run: mkdir -p trial-out && cp look-*.log trial-out/
-        if: always()
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: trial-look-${{ matrix.shard }}
-          path: trial-out
-          if-no-files-found: ignore
-          retention-days: 7
-  collect:
-    needs: look
-    if: always()
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-      actions: read
-    steps:
-      - uses: actions/download-artifact@v4
-        with:
-          pattern: trial-*
-          path: got
-          merge-multiple: true
-      - name: Save the results on a results-only branch
+      - run: pip install -q -r requirements.txt
+      - run: python _trial/trial/fetch_want.py
+      - name: Save the files on a results-only branch
         run: |
           set -euo pipefail
-          mkdir /tmp/r && cp -r got /tmp/r/ && cd /tmp/r && git init -q
+          mkdir -p /tmp/r && cp -r trial-out /tmp/r/files && cd /tmp/r && git init -q
           git config user.name trial; git config user.email trial@users.noreply.github.com
-          git add got && git commit -qm "Look results ${{ github.run_id }}"
-          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" HEAD:refs/heads/claude/trial-results
+          git add files && git commit -qm "Fetched papers ${{ github.run_id }}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" HEAD:refs/heads/claude/trial-results-papers
