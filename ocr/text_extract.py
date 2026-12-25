@@ -505,6 +505,8 @@ def _whole_sentences(rows: list[dict], lefts: list[tuple[float, float, int]]) ->
         room = max([own, *(width for x, width, _ in lefts if abs(x - left) <= 8 and width <= 1.6 * own)])
     # A list of Masses or of names: each line is complete, however long.
     a_list = sum(bool(_HOUR_OR_DAY_RE.search(r["text"])) for r in rows) >= 0.5 * len(rows) or sum(_mostly_names(r["text"]) for r in rows) >= 0.6 * len(rows)
+    verse = len(rows) >= 3 and all(re.match(r"\W*[A-ZÀ-Þ]", r["text"]) for r in rows) and sum(r["text"].endswith((",", ".", ";", "!", "?")) for r in rows) >= 0.6 * len(rows)
+    a_list = a_list or verse
     out = [dict(rows[0])]
     end = rows[0]  # the last printed line of what is being put together
     for row in rows[1:]:
@@ -680,7 +682,7 @@ def extract_all_page_lines(pdf_path: str | Path) -> list[list[str]] | None:
         return None
     from ocr.ocr_cache import cached_pdf_result
 
-    return cached_pdf_result("page-lines-14", path, "", lambda: _extract_all_page_lines_uncached(path))
+    return cached_pdf_result("page-lines-15", path, "", lambda: _extract_all_page_lines_uncached(path))
 
 
 def _extract_all_page_lines_uncached(path: Path) -> list[list[str]] | None:

@@ -329,7 +329,9 @@ def _split_long_piece(text: str) -> list[str]:
         head = match.group(0).strip()
         before = text[: match.start()].rstrip()
         after_stop = bool(before) and before[-1] in ".!?:;"
-        if (_SHORT_EMBEDDED_TITLE.match(head) or len(head) < 18) and not after_stop:
+        # "Christmas Mass times in St John’s will be 4.30pm" is a sentence (St John's, Falls Road 20/12/2026). A title in the middle of a line that no
+        # stop ends is printed in capitals.
+        if not after_stop and (_SHORT_EMBEDDED_TITLE.match(head) or len(head) < 18 or not head.isupper()):
             prev_end = match.end()
             continue
         gap = text[prev_end:match.start()]
@@ -345,13 +347,33 @@ def _split_long_piece(text: str) -> list[str]:
         chunk = text[start:end].strip(" \t-–—")
         if not chunk:
             continue
-        bits = [bit.strip() for bit in _WEEKDAY_LINE.split(chunk) if bit.strip()]
-        for bit in bits or [chunk]:
+        for bit in _lines_of_a_schedule(chunk) or [chunk]:
             if len(bit) > 90:
                 pieces.extend(split_sentences(bit) or [bit])
             else:
                 pieces.append(bit)
     return pieces or [text]
+
+
+# "after Mass on Sunday 20th December", "from Wednesday 23rd", "Fri 25th & Sat 26th": the day belongs to the words before it.
+_DAY_IN_A_SENTENCE = re.compile(
+    r"(?:\b(?:on|from|until|till|to|and|or|of|for|by|before|after|since|between|this|next|last|every|each|the|our|is|a|at|in|with|tonight|today|tomorrow|evening|morning|"
+    r"commencing|beginning|starting|weekend|no\s+mass)|[,&/(–—-])$", re.I)
+
+
+def _lines_of_a_schedule(chunk: str) -> list[str]:
+    """A Mass list that came as one line gets a line for each day. A sentence that names a day stays whole.
+
+    Until 25/12/2026 every long line was cut before "Sunday 20th", and 1,000 sentences of 360 newsletters were in two halves.
+    """
+    marks = list(_WEEKDAY_LINE.finditer(chunk))
+    cuts = [m for m in marks if not _DAY_IN_A_SENTENCE.search(chunk[: m.start()]) and (len(marks) >= 3 or chunk[: m.start()][-1:] in ".!?:;")]
+    pieces, start = [], 0
+    for m in cuts:
+        pieces.append(chunk[start : m.start()].strip())
+        start = m.end()
+    pieces.append(chunk[start:].strip())
+    return [piece for piece in pieces if piece]
 
 
 def classify_heading_line(plain: str) -> str | None:

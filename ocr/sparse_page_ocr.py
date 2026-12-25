@@ -18,6 +18,7 @@ import tempfile
 import threading
 from pathlib import Path
 
+from ocr import picture_words
 from ocr.text_extract import (
     extract_all_page_lines,
     page_is_sparse,
@@ -193,20 +194,45 @@ def replacement_is_better(
 # What stands on a page that no reader could read. Tesseract's own try stays off the page: it had "RATHOWEN 1AM" for 10am, "ipm" for 1pm and a
 # telephone number with a wrong digit, and readers believe what stands there (Frank, 25/12/2026: "if the OCR is not right, then nothing's right").
 UNREAD_NOTE = "This page is a photo, and we could not read it well enough to give its words here. Please open the newsletter itself to read it."
-CUT_NOTE = "The rest of this page could not be read. Please open the newsletter itself to read it."
+PART_NOTE = "The rest of this page is a picture, and we could not read it well enough to give its words here. Please open the newsletter itself to see it."
+CUT_NOTE = "Part of this page could not be read. Please open the newsletter itself to see all of it."
+
+
+def pages_to_see(pdf_path: str | Path, native: list[list[str]] | None) -> set[int]:
+    """Which of the pages with few typed words or none (from 0) show something: a picture, or letters drawn as shapes. The others are blank."""
+    few = [n for n, lines in enumerate(native or []) if page_is_sparse(lines) or page_text_is_garbage(lines)]
+    out: set[int] = set()
+    try:
+        import pymupdf
+
+        with pymupdf.open(str(pdf_path)) as doc:
+            for n in few:
+                page = doc[n]
+                boxes = [pymupdf.Rect(info["bbox"]) * page.rotation_matrix & page.rect for info in page.get_image_info()]
+                if any(box.width * box.height >= 0.1 * page.rect.width * page.rect.height for box in boxes if not box.is_empty):
+                    out.add(n)
+                    continue
+                grey = page.get_pixmap(dpi=30, colorspace=pymupdf.csGRAY, alpha=False).samples
+                if page_text_char_count(native[n]) < 40 and sum(dot < 200 for dot in grey) > 0.01 * len(grey):
+                    out.add(n)
+    except Exception as exc:  # noqa: BLE001 - then only what the plain reader found tells
+        print(f"  Could not look for pictures ({type(exc).__name__}: {exc}).")
+    return out
 
 
 def leave_unread_pictures_blank(
-    pages_text: list[list[str]], native: list[list[str]] | None, read: set[int]
+    pages_text: list[list[str]], native: list[list[str]] | None, read: set[int], to_see: set[int] | None = None
 ) -> list[list[str]]:
-    """A picture page that none of the readers read (*read*: those they did, from 0) says so. A photo without words stays as it is."""
+    """A picture page that none of the readers read (*read*: those they did, from 0) says so. *to_see*: the pages that show something."""
     out = [list(lines or []) for lines in pages_text]
     for idx, own in enumerate(native or []):
         if idx >= len(out) or idx in read:
             continue
         rubbish = bool(own) and page_text_is_garbage(own)  # a scanner's own reading of a page lying sideways
-        if rubbish or page_is_sparse(own) and page_text_char_count(out[idx]) > page_text_char_count(own):
-            out[idx] = [*([] if rubbish else own), UNREAD_NOTE]
+        more = idx in (to_see or set()) or page_text_char_count(out[idx]) > page_text_char_count(own)
+        if rubbish or page_is_sparse(own) and more:
+            typed = [] if rubbish else list(own)
+            out[idx] = [*typed, "", PART_NOTE] if page_text_char_count(typed) >= 40 else [*typed, UNREAD_NOTE]
             print(f"  Page {idx + 1} is a picture that no reader could read: the page says so.")
     return out
 
@@ -220,7 +246,7 @@ def page_ocr_needs_image_repair(
     Dunfanaghy-style image PDFs often embed *lots* of junk characters, so they
     are not ``page_is_sparse`` — still send them for vision/column repair.
     """
-    if any(UNREAD_NOTE in line or CUT_NOTE in line for line in vision_lines or []):
+    if any(mark in line for line in vision_lines or [] for mark in (UNREAD_NOTE, PART_NOTE, CUT_NOTE, picture_words.HEAD, picture_words.NOT_READ)):
         return False
     if embedded_lines and page_text_is_garbage(embedded_lines):
         return not _reads_like_typing(vision_lines)
@@ -740,7 +766,7 @@ def prefer_embedded_pages_in_ocr_html(fragment: str, pdf_path: str | Path) -> st
     for num, body in pages:
         idx = num - 1
         native_lines = native[idx] if 0 <= idx < len(native) else None
-        if native_lines and _has_more_than(body, native_lines):
+        if native_lines and (picture_words.below(body) or _has_more_than(body, native_lines)):
             out.append((num, body))  # its few typed words, and below them those of the picture (St Pappin's)
             continue
         # Do not prefer column-smashed native text (Dunfanaghy image PDFs).

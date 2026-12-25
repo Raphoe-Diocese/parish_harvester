@@ -33,6 +33,7 @@ from pathlib import Path
 
 from pypdf import PdfReader, PdfWriter
 
+from ocr.picture_words import carry_over
 from ocr.text_extract import all_pages_have_embedded_text, extract_all_page_lines, pictures_below_a_heading
 
 from ocr.parish_splitter import (
@@ -675,7 +676,9 @@ def write_parish_pages_for_diocese(
             slice_pdf = out_root / f"{parish.key}.pdf"
             embedded_html = None
             if slice_pdf.exists() and not fail_reason:
-                embedded_html = (given_words or {}).get(parish.key) or ocr_html_from_embedded_pdf(slice_pdf)
+                embedded_html = (given_words or {}).get(parish.key)
+                if not embedded_html and (embedded_html := ocr_html_from_embedded_pdf(slice_pdf)):
+                    embedded_html = carry_over(embedded_html, chunk.html if chunk else "")
 
             if embedded_html:
                 # Sponsor/advert pages stay in the PDF but not in the text.

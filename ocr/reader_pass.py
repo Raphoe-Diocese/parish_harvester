@@ -50,12 +50,16 @@ _PHONE_NEXT = re.compile(
 )
 
 
-def _split_at(pattern: re.Pattern[str], text: str) -> list[str]:
+# "on 02879628248 or Email: office@parish.com" is one sentence.
+_GOES_ON = re.compile(r"(?:\b(?:or|and|by|via|to|at|on|our|the|your|please)|[&/(])\s*$", re.IGNORECASE)
+
+
+def _split_at(pattern: re.Pattern[str], text: str, unless: re.Pattern[str] | None = None) -> list[str]:
     """Split before each match. The match stays with the text that follows it."""
     parts: list[str] = []
     start = 0
     for match in pattern.finditer(text):
-        if match.start() < start:
+        if match.start() < start or unless and unless.search(text[start : match.start()]):
             continue
         left = text[start : match.start()].strip(" \t")
         if left:
@@ -87,7 +91,7 @@ def split_reader_blocks(text: str) -> list[str]:
     if not raw:
         return []
     blocks: list[str] = []
-    for part in _split_at(_COLON_LABEL, raw):
+    for part in _split_at(_COLON_LABEL, raw, unless=_GOES_ON):
         for bit in _split_at(_BARE_LABEL, part):
             blocks.extend(_split_at_phone(bit))
     return blocks or [raw]
