@@ -230,8 +230,8 @@ def _wrongly_joined(parts: list[str], at_the_start: bool = False) -> bool:
 
 def _wrongly_split(token: str, parts: list[str]) -> bool:
     """"SuperValu", "iPads", "SVdP" and addresses are one. "ChristmasRetreat", "Bridge.The" and "25thDecember" are two."""
-    if _is_address(token) or re.search(r"[a-z][A-Z]", token) and _often(_letters(token).lower()) >= 2.0:
-        return True  # "LifeLine"
+    if _is_address(token):
+        return True
     if re.search(r"\d", token):
         return False
     if re.search(r"[.,;:!?)][A-Za-zÀ-ÿ]", token):

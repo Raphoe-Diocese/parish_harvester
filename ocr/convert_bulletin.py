@@ -9,6 +9,7 @@ import time
 import html as html_utils
 import sys
 import tempfile
+import threading
 from pathlib import Path
 
 from ocr.bulletin_layout import split_heading_prefix
@@ -326,14 +327,15 @@ def _reading_seconds(more: float = 0.0) -> float:
     return so_far + more
 
 
-def reading_time_left(share: float = 1.0) -> bool:
+def reading_time_left(share: float = 1.0, more: float = 0.0) -> bool:
     """The newsletters go live after this step. With OCR_READING_MINUTES set nobody is asked after that many minutes: the pages left say so,
-    their dioceses get no receipt (ocr/ocr_done.py), and the next run reads them. *share*: the part of the time that posters may have."""
+    their dioceses get no receipt (ocr/ocr_done.py), and the next run reads them. *share*: the part of the time that posters may have.
+    *more*: seconds of this call that are not in the count yet."""
     try:
         limit = float(os.environ.get("OCR_READING_MINUTES") or 0)
     except ValueError:
         limit = 0.0
-    return not limit or _reading_seconds() < 60 * limit * share
+    return not limit or _reading_seconds() + more < 60 * limit * share
 
 
 # Who read each sparse page of the last call (GAMEPLAN 14g count), and how many words the plain reader saw on it (None: it did not look).
@@ -342,15 +344,50 @@ LAST_WORDS_SEEN: list[int | None] = []
 _LAST_CALL_AT: dict[str, float] = {}
 
 
+_PACE_LOCK = threading.Lock()
+
+
 def _pace(name: str) -> None:
-    """Keep a reader's per-minute limit now that pages go one at a time."""
+    """Keep a reader's per-minute limit: its requests start this far apart, whether the one before has been answered or not."""
     gap = {"gemini": GEMINI_SECONDS_BETWEEN_PAGES, "groq": GROQ_SECONDS_BETWEEN_PAGES}.get(name, 0)
-    last = _LAST_CALL_AT.get(name)
-    if gap and last is not None:
-        wait = gap - (time.monotonic() - last)
-        if wait > 0:
-            time.sleep(wait)
-    _LAST_CALL_AT[name] = time.monotonic()
+    with _PACE_LOCK:
+        now = time.monotonic()
+        last = _LAST_CALL_AT.get(name)
+        start = now if not gap or last is None else max(now, last + gap)
+        _LAST_CALL_AT[name] = start
+    if start > now:
+        time.sleep(start - now)
+
+
+GEMINI_AT_ONCE = 6
+
+
+def _geminis_first_look(images, places: list[int], share_of_time: float) -> dict[int, tuple | Exception]:
+    """Gemini on the pictures at *places*, several in the air at once: a full page takes it half a minute, and one after the other a Sunday's
+    300 pictures took two hours. {place: (lines, reader, stopped before the end?) or the error}; a place that was not asked is left out."""
+    from concurrent.futures import ThreadPoolExecutor
+
+    began = time.monotonic()
+
+    def ask(place: int):
+        if provider_switched_off("gemini") or not reading_time_left(share_of_time, time.monotonic() - began):
+            return None
+        _pace("gemini")
+        if provider_switched_off("gemini"):
+            return None
+        try:
+            lines_list, reader = ocr_images_with_gemini([images[place]])
+        except Exception as exc:  # noqa: BLE001
+            print(f"::warning::Gemini OCR failed ({type(exc).__name__}: {str(exc)[:300]}).")
+            if _is_out_for_the_run(exc):
+                _switch_off_for_run("gemini", exc)
+            return exc
+        return list((lines_list or [[]])[0] or []), reader, getattr(_GEMINIS_LAST, "broke_off", False)
+
+    with ThreadPoolExecutor(max_workers=GEMINI_AT_ONCE) as pool:
+        answers = dict(zip(places, pool.map(ask, places)))
+    _reading_seconds(time.monotonic() - began)
+    return {place: answer for place, answer in answers.items() if answer is not None}
 
 
 def ocr_selected_images_with_fallbacks(images, share_of_time: float = 1.0):
@@ -392,11 +429,16 @@ def ocr_selected_images_with_fallbacks(images, share_of_time: float = 1.0):
     pages: list[list[str]] = []
     readers: list[str | None] = []
     changed = False
+    for place, words in seen.items():
+        if hit := saved.get(keys[place]):
+            hit["missing"], changed = second_look.most_missing(words, hit["lines"]), True
+    first = {}
+    if os.environ.get("GEMINI_API_KEY"):
+        unread = [place for place, key in enumerate(keys) if key not in keys[:place] and (not (hit := saved.get(key)) or vision_cache.is_weak(hit) and "gemini" not in (hit.get("asked") or []))]
+        first = _geminis_first_look(images, unread, share_of_time) if len(unread) > 1 else {}
     for place, image in enumerate(images):
         number, key, words = place + 1, keys[place], seen.get(place)
         hit = saved.get(key)
-        if hit and words is not None:
-            hit["missing"], changed = second_look.most_missing(words, hit["lines"]), True
         if hit and not vision_cache.is_weak(hit):
             print(f"  Page {number}/{len(images)}: saved read from {hit['reader']} (no request sent)")
             pages.append(list(hit["lines"]))
@@ -408,29 +450,36 @@ def ocr_selected_images_with_fallbacks(images, share_of_time: float = 1.0):
         for name, label, env_key, fn in chain:
             service = name.partition("-other")[0]
             again = got is not None or bool(hit) and not plain_only  # an AI reader has read it, but not all of it
-            if not os.environ.get(env_key) or provider_switched_off(service) or name in asked or not reading_time_left(share_of_time):
+            early = first.get(place) if name == "gemini" else None
+            if isinstance(early, Exception):
+                continue
+            if early is None and (not os.environ.get(env_key) or provider_switched_off(service) or name in asked or not reading_time_left(share_of_time)):
                 continue
             if name == "ocrspace" and (hit or got):
                 break  # a saved plain read: keep OCR.space's allowance too
             if name == "gemini-other" and not again or name == "openai" and again:
                 continue  # a second look costs nothing
-            began = time.monotonic()
-            _pace(service)
-            try:
-                lines_list, provider = fn([image])
-                _reading_seconds(time.monotonic() - began)
-            except Exception as e:  # noqa: BLE001
-                _reading_seconds(time.monotonic() - began)
-                print(f"::warning::{label} OCR failed ({type(e).__name__}: {str(e)[:300]}).")
-                if _is_out_for_the_run(e):
-                    _switch_off_for_run(service, e)
-                continue
+            if early:
+                lines_list, provider, broke_off = [early[0]], early[1], early[2]
+            else:
+                began = time.monotonic()
+                _pace(service)
+                try:
+                    lines_list, provider = fn([image])
+                    _reading_seconds(time.monotonic() - began)
+                except Exception as e:  # noqa: BLE001
+                    _reading_seconds(time.monotonic() - began)
+                    print(f"::warning::{label} OCR failed ({type(e).__name__}: {str(e)[:300]}).")
+                    if _is_out_for_the_run(e):
+                        _switch_off_for_run(service, e)
+                    continue
+                broke_off = service == "gemini" and getattr(_GEMINIS_LAST, "broke_off", False)
             asked.add(name)
             lines = list((lines_list or [[]])[0] or [])
             if words is None:
                 words = second_look.sure_words(second_look.plain_text(image))
             missing = second_look.most_missing(words, lines)
-            if service == "gemini" and _GEMINI_BROKE_OFF:
+            if broke_off:
                 missing = max(missing, second_look.MISSING_IN_A_ROW)
             if got is None or missing < got[0]:
                 got = (missing, lines, provider)
@@ -600,7 +649,7 @@ def _image_to_base64_png(image):
 
 
 _GEMINI_WORKING_MODEL: str | None = None
-_GEMINI_BROKE_OFF = False  # did its last answer end before the page did?
+_GEMINIS_LAST = threading.local()  # .broke_off: did its last answer end before the page did?
 # Free Flash-Lite allows about 15 requests a minute. 01/12/2026: OCR sent
 # pages back-to-back, hit 429 after 14 pages, and the run switched Gemini
 # off for good — 128-150 pages per diocese then went to OCR.space instead.
@@ -719,7 +768,7 @@ def ocr_images_with_gemini(images, only: str | None = None):
     PER-DAY quota is used up the next model is tried (03/12/2026) before
     Gemini is switched off for the run.
     """
-    global _GEMINI_WORKING_MODEL, _GEMINI_BROKE_OFF
+    global _GEMINI_WORKING_MODEL
     api_key = os.environ.get("GEMINI_API_KEY")
     if not api_key:
         raise RuntimeError("GEMINI_API_KEY is not set.")
@@ -767,8 +816,8 @@ def ocr_images_with_gemini(images, only: str | None = None):
             # Blocked or empty answer (no valid Part): keep the page empty
             # rather than losing every page after it.
             text = ""
-        _GEMINI_BROKE_OFF = bool(getattr(response, "broke_off", ""))
-        if _GEMINI_BROKE_OFF:
+        _GEMINIS_LAST.broke_off = bool(getattr(response, "broke_off", ""))
+        if _GEMINIS_LAST.broke_off:
             print(f"    Gemini stopped before the end of the page ({response.broke_off}).")
         lines = [
             line for line in text.splitlines()
@@ -1684,7 +1733,7 @@ _KEEP_CAMEL = frozenset({
     "gofundme", "linkedin", "tiktok", "facebook", "ebay", "powerpoint",
     "mailchimp", "zoom", "eircode", "covid", "macbook", "wifi", "gaa",
     "churchservices", "churchmedia", "mcn", "ourparish", "dropbox",
-    "onedrive", "googledrive", "jpeg", "pdf", "fm", "nowtv", "rté", "seniorline", "southdoc", "childline", "lifeline",
+    "onedrive", "googledrive", "jpeg", "pdf", "fm", "nowtv", "rté", "seniorline", "southdoc", "childline", "lifeline", "justgiving", "employability",
 })
 _CAMEL_BOUNDARY_RE = re.compile(r"(?<=[a-zà-ÿ])(?=[A-Z])")
 

@@ -96,6 +96,71 @@ def test_an_empty_answer_counts_only_for_a_photo_without_words(monkeypatch):
     assert cb.ocr_selected_images_with_fallbacks([PAGE])[0] == [[]] and cb.LAST_WORDS_SEEN == [0]
 
 
+def _pictures(n):
+    from PIL import Image
+
+    return [Image.new("RGB", (40 + k, 40), "white") for k in range(n)]
+
+
+def test_gemini_is_asked_for_several_pictures_at_once_and_each_page_keeps_its_place(monkeypatch):
+    import threading
+    import time
+
+    monkeypatch.setenv("GEMINI_API_KEY", "x")
+    monkeypatch.setattr(cb, "GEMINI_SECONDS_BETWEEN_PAGES", 0.02)
+    monkeypatch.setattr(cb, "_LAST_CALL_AT", {})
+    monkeypatch.setattr(cb, "provider_switched_off", lambda name: False)
+    monkeypatch.setattr(second_look, "plain_text", lambda image: "")
+    starts, in_the_air, most = [], set(), []
+
+    def slow(images):
+        width = images[0].size[0]
+        starts.append(time.monotonic())
+        in_the_air.add(width)
+        most.append(len(in_the_air))
+        time.sleep(0.4 if width == 40 else 0.15)  # the first answer comes last
+        in_the_air.discard(width)
+        cb._GEMINIS_LAST.broke_off = width == 42
+        return [[f"Mass in church {width}"]], f"Gemini fallback ({threading.get_ident()})"
+
+    monkeypatch.setattr(cb, "ocr_images_with_gemini", slow)
+    monkeypatch.setattr(cb, "ocr_images_with_geminis_other_model", lambda images: (_ for _ in ()).throw(RuntimeError("no other model")))
+    pictures = _pictures(5)
+    pages, _ = cb.ocr_selected_images_with_fallbacks([*pictures, pictures[1]])
+    assert [page[0] for page in pages] == [f"Mass in church {n}" for n in (40, 41, 42, 43, 44, 41)]
+    assert [len(page) for page in pages] == [1, 1, 2, 1, 1, 1] and pages[2][1] == spo.CUT_NOTE, "each answer knows for itself whether it was cut"
+    assert len(starts) == 5, "the same picture is not sent twice"
+    assert 1 < max(most) <= cb.GEMINI_AT_ONCE
+    assert all(later - sooner >= 0.015 for sooner, later in zip(sorted(starts), sorted(starts)[1:])), "the limit per minute holds"
+
+
+def test_when_geminis_day_is_used_up_the_rest_go_to_the_next_reader(monkeypatch, tmp_path):
+    asked = _readers(monkeypatch, gemini=None, groq=WHOLE)
+    off = set()
+    monkeypatch.setattr(cb, "provider_switched_off", lambda name: name in off)
+    monkeypatch.setattr(cb, "_switch_off_for_run", lambda name, exc: off.add(name))
+    monkeypatch.setattr(cb, "GEMINI_AT_ONCE", 1)
+
+    def used_up(images):
+        asked.append("gemini")
+        raise RuntimeError("Gemini daily quota used up (PerDay)")
+
+    monkeypatch.setattr(cb, "ocr_images_with_gemini", used_up)
+    pages, reader = cb.ocr_selected_images_with_fallbacks(_pictures(4))
+    assert pages == [WHOLE] * 4 and reader == "groq" and asked == ["gemini", *["groq"] * 4]
+
+
+def test_the_time_for_reading_ends_and_the_pages_left_wait_for_the_next_run(monkeypatch, tmp_path):
+    asked = _readers(monkeypatch, gemini=WHOLE)
+    monkeypatch.setattr(cb, "_PROVIDER_OFF_DIR", tmp_path)
+    monkeypatch.setenv("OCR_READING_MINUTES", "10")
+    (tmp_path / "parishpress-reading-seconds").write_text("400")
+    assert cb.ocr_selected_images_with_fallbacks(_pictures(3), share_of_time=0.5) == (None, None) and not asked, "posters have half of it"
+    assert cb.ocr_selected_images_with_fallbacks(_pictures(3))[0] == [WHOLE] * 3
+    (tmp_path / "parishpress-reading-seconds").write_text("601")
+    assert cb.ocr_selected_images_with_fallbacks([PAGE]) == (None, None)
+
+
 def test_gemini_says_when_it_stopped_early(monkeypatch):
     class Answer(io.BytesIO):
         def __enter__(self):
