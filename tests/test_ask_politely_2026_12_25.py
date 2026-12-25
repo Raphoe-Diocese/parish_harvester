@@ -1,6 +1,7 @@
 """The practice for 27/12/2026 lost newsletters for no good reason: the harvest asked each website for files that only other websites have, and the
 doorkeepers took it for a burglar; a feast at the head of a newsletter made it "another parish's"; a timetable without a date beat the newsletter itself."""
 import json
+import os
 from datetime import date, timedelta
 from types import SimpleNamespace
 
@@ -254,6 +255,17 @@ def test_the_paper_of_the_other_church_on_the_website(tmp_path, monkeypatch):
     paul = site + "27th-December-2026_St.Paul_.pdf"
     assert last_look.a_neighbours("peters", paul, site + "2026.11.29-Bulletin-St.-Pauls.pdf", rows) == ""      # they had one paper together last time
     assert last_look.a_neighbours("peters", paul, "https://elsewhere.ie/a.pdf", rows) == last_look.a_neighbours("peters", paul, "", rows) == ""
+    # Two parishes that had one newsletter last Sunday may have one again, called after either of them.
+    both = {"beaumont": {"display_name": "Beaumont"}, "larkhill": {"display_name": "Larkhill"}}
+    trail = {key: {"2026-12-20": "https://b.ie/n/20th-December.pdf"} for key in both}
+    file.write_text(json.dumps({"parishes": trail}))
+    os.utime(file, (1, 1))
+    assert last_look.a_neighbours("larkhill", "https://b.ie/n/Beaumont-27th-December.pdf", "https://b.ie/n/20th-December.pdf", both) == ""
+    file.write_text(json.dumps({"parishes": trail | {"beaumont": {"2026-12-20": "https://b.ie/n/Our-20th-December.pdf"}}}))
+    os.utime(file, (2, 2))
+    assert last_look.a_neighbours("larkhill", "https://b.ie/n/Beaumont-27th-December.pdf", "https://b.ie/n/20th-December.pdf", both) == "Beaumont"
+    file.write_text(json.dumps({"parishes": {key: {"2026-12-20": f"https://lurganparish.com/n/{name}_Bulletin-20th-December-2026.pdf"} for key, name in (("peters", "St.Peter"), ("pauls", "St.Paul"))}}))
+    os.utime(file, (3, 3))
 
     from harvester import keep_this_week
     from harvester.fetcher import FetchResult
@@ -300,3 +312,33 @@ def test_a_website_that_does_not_answer_gets_a_rest(monkeypatch):
     for refusal in (HTTPError("u", 404, "Not Found", {}, None), URLError(ssl.SSLError("certificate has expired"))):
         says["is"], before = refusal, len(asked)
         assert ask(9) == before + 9                                         # a refusal is an answer
+
+
+def test_a_slow_website_is_not_a_silent_one(tmp_path):
+    """The rest is for websites that never answer. mayo.ie, slow for one page in five, was given it too, and its next parishes were not asked at all (found by the reviewer)."""
+    from harvester import not_there
+    asked = []
+
+    def get(url, cap=0):
+        asked.append(url)
+        if len(asked) % 3 == 0:
+            raise TimeoutError(url)
+        return 200, "text/html", b"<html><body>" + b"".join(b'<a href="/newsletter-%d-%d">newsletter</a>' % (len(asked), n) for n in range(4)) + b"</body></html>", url
+    for n in range(30):
+        last_look.find(T, {}, [f"https://www.mayo.ie/parish/{n}/"], tmp_path / f"{n}.pdf", get=get, pause=0)
+    assert len(asked) // 3 > not_there.PATIENCE and {f"https://www.mayo.ie/parish/{n}/" for n in range(30)} <= set(asked)
+    before = len(asked)
+    last_look.find(T, {}, [f"https://dead.ie/{n}" for n in range(9)], tmp_path / "d.pdf", get=lambda url, cap=0: (_ for _ in ()).throw(TimeoutError(url)), pause=0)
+    assert not_there.silent("https://dead.ie/") and len(asked) == before
+
+
+def test_the_words_of_files_that_are_not_wanted_count(tmp_path, monkeypatch):
+    """Some thirty parishes had them in their instructions, and nobody read them here: Loughlinstown's policy on social media and Laragh's Lenten programme were published three times each."""
+    import asyncio
+    page = b'<a href="/f/27th-December-2026_St.Paul_.pdf">St Paul</a><a href="/f/27th-December-2026_St.Peter_.pdf">St Peter</a><a href="/f/Newsletter-20th-December-2026.pdf">last</a>'
+    monkeypatch.setattr(replay, "previous_harvest_url", lambda key: None)
+    monkeypatch.setattr(replay, "_fetch_bytes_with_retries", lambda url, **k: (b"%PDF-1.4 " + url.encode() + b" " * 60_000, {"content-type": "application/pdf"}) if url.endswith(".pdf") else (page, {"content-type": "text/html"}))
+    took = lambda *skip: asyncio.run(replay._try_http_scrape_newest_pdf("https://l.ie/newsletter/", tmp_path / "p.pdf", href_patterns=[".pdf"], target_date=T, href_skip_patterns=list(skip)))[0]  # noqa: E731
+    assert took("paul").endswith("St.Peter_.pdf") and took("peter").endswith("St.Paul_.pdf")
+    recipe = json.loads((replay.PARISHES_DIR / "recipes/dromore/lurganstpeters.json").read_text())
+    assert recipe["site_type"] == "http_scrape_newest_pdf" and took(*recipe["href_skip_patterns"]).endswith("St.Peter_.pdf")

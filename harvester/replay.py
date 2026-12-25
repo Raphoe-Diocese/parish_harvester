@@ -3234,6 +3234,7 @@ async def _try_http_scrape_newest_pdf(
     href_patterns: list[str],
     target_date: date,
     post_slug_patterns: list[str] | None = None,
+    href_skip_patterns: list[str] | None = None,
 ) -> tuple[str, str] | None:
     """Fetch a listing page via plain HTTP and download the newest matching PDF.
 
@@ -3245,7 +3246,15 @@ async def _try_http_scrape_newest_pdf(
     If the listing has no matching PDF hrefs and *post_slug_patterns* is set
     (Castleblayney / Muckno), follow the newest dated post and scrape that
     page for the PDF instead of pinning a filename.
+
+    *href_skip_patterns*: words of files that are not wanted. Until 25/12/2026
+    thirty parishes had them written down and nobody read them: a policy on
+    social media (Loughlinstown) and a Lenten programme (Laragh) were published
+    three times each.
     """
+    def wanted(pairs: list[tuple[str, str]]) -> list[tuple[str, str]]:
+        return [pair for pair in pairs if not any(word in unquote(pair[0]).lower() or word in pair[0].lower() for word in href_skip_patterns or [])]
+
     listing_html = ""
     listing_fetched_from = listing_url
     for candidate in _mdocs_listing_url_candidates(listing_url):
@@ -3270,9 +3279,9 @@ async def _try_http_scrape_newest_pdf(
 
     previous_url = previous_harvest_url(dest.stem)
     dated = always_dated(dest.stem)  # the file is called after its parish
-    listing_pairs = _extract_matching_href_texts(
+    listing_pairs = wanted(_extract_matching_href_texts(
         listing_html, listing_fetched_from, href_patterns
-    )
+    ))
     hrefs = [href for href, _text in listing_pairs]
     labels = {href: text for href, text in listing_pairs if text}
     scored = _score_http_scrape_pdf_hrefs(
@@ -3307,9 +3316,9 @@ async def _try_http_scrape_newest_pdf(
             break
         if not post_html:
             return None
-        post_pairs = _extract_matching_href_texts(
+        post_pairs = wanted(_extract_matching_href_texts(
             post_html, post_fetched_from, href_patterns
-        )
+        ))
         hrefs = [href for href, _text in post_pairs]
         labels = {href: text for href, text in post_pairs if text}
         scored = _score_http_scrape_pdf_hrefs(
@@ -6614,6 +6623,7 @@ async def replay_recipe(
             href_patterns=href_patterns,
             target_date=target_date,
             post_slug_patterns=post_slug_patterns or None,
+            href_skip_patterns=_normalized_href_patterns(recipe.get("href_skip_patterns")),
         )
         if found:
             return dest, found[1], found[0]

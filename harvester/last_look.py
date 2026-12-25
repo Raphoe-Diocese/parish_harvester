@@ -170,36 +170,37 @@ _NO_NAME = frozenset("""saint parish parishes church catholic bulletin newslette
 
 
 @lru_cache(maxsize=2)
-def _who_is_where(path: str, written: float) -> dict[str, frozenset[str]]:
-    """{website: the parishes whose newsletters stood there}"""
-    there: dict[str, set[str]] = {}
+def _who_is_where(path: str, written: float) -> dict[str, dict[str, str]]:
+    """{website: {parish: where its last newsletter stood there}}"""
+    there: dict[str, dict[str, str]] = {}
     for parish, trail in trails(Path(path)).items():
-        for url in trail.values():
-            there.setdefault(_host(url), set()).add(parish)
-    return {host: frozenset(parishes) for host, parishes in there.items()}
+        for _, url in sorted(trail.items()):
+            there.setdefault(_host(url), {})[parish] = url
+    return there
 
 
 def a_neighbours(parish: str, url: str, last_url: str, rows: dict[str, dict]) -> str:
     """The name of the parish that this file is called after, when that one has its newsletters on the same website, or "".
 
     On a website of several parishes the newest paper is not always ours: Ardfert's went to ten parishes of Kerry on 01/11/2026, and in the
-    practice for 27/12/2026 St Peter's in Lurgan was given "27th-December-2026_St.Paul_.pdf". Not when the file bears our name as well, or when
-    our last newsletter there bore theirs too. Of 4,098 newsletters of ten Sundays it finds 14: all of them were another parish's.
+    practice for 27/12/2026 St Peter's in Lurgan was given "27th-December-2026_St.Paul_.pdf". Not when the file bears our name as well, nor when
+    our last newsletter there bore theirs too or was the same as theirs. Of 4,098 newsletters of ten Sundays it finds 14: all were another parish's.
     *rows*: parish_status.json, for the names.
     """
     host = _host(url)
     if not host or host != _host(last_url):
         return ""
 
+    def file(address: str) -> str:
+        return unquote(urlparse(re.split(r"[?&]bulletin_date=", address)[0]).path).lower().rsplit("/", 1)[-1]
+
     def bears(address: str, key: str) -> set[str]:
-        file = unquote(urlparse(re.split(r"[?&]bulletin_date=", address)[0]).path).lower().rsplit("/", 1)[-1]
         name = re.sub(r"[\u2019']s\b", "", str((rows.get(key) or {}).get("display_name") or "").lower())
-        return {word for word in re.findall(r"[a-z]{4,}", name) if word not in _NO_NAME and re.search(rf"(?<![a-z]){word}", file)}
-    if bears(url, parish):
+        return {word for word in re.findall(r"[a-z]{4,}", name) if word not in _NO_NAME and re.search(rf"(?<![a-z]){word}", file(address))}
+    if bears(url, parish) or not WHERE_FOUND.is_file():
         return ""
-    where = WHERE_FOUND
-    for other in sorted(_who_is_where(str(where), where.stat().st_mtime).get(host, ()) if where.is_file() else ()):
-        if other != parish and bears(url, other) and not bears(last_url, other):
+    for other, theirs in sorted(_who_is_where(str(WHERE_FOUND), WHERE_FOUND.stat().st_mtime).get(host, {}).items()):
+        if other != parish and bears(url, other) and not bears(last_url, other) and file(theirs) != file(last_url):
             return str(rows[other]["display_name"])
     return ""
 
@@ -691,6 +692,7 @@ def find(target: date, trail: dict[str, str], starts: list[str], dest: Path, *, 
             quiet[host] = time.monotonic() + (pause if not again else 3 * pause)
             try:
                 status, kind, body, final = get(url, cap)
+                not_there.answered(url)
                 break
             except Exception as exc:  # noqa: BLE001 - it hung up on us, or did not answer
                 look.asked.append(f"{type(exc).__name__} {url}"[:200])
