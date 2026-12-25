@@ -50,7 +50,13 @@ def save(root: Path, data: dict, today: date | None = None) -> None:
 
 
 def is_weak(entry: dict) -> bool:
-    return any(name in str(entry.get("reader", "")) for name in WEAK_READERS)
+    return any(name in str(entry.get("reader", "")) for name in WEAK_READERS) or _cut_off(entry)
+
+
+def _cut_off(entry: dict) -> bool:
+    """Groq answers with 950 tokens at most, and nobody asked it until 25/12/2026 whether that was the end of the page. A long answer of its
+    is taken for half a page: another reader is asked, and it only stands when there is none."""
+    return "Groq" in str(entry.get("reader", "")) and sum(len(line) for line in entry.get("lines") or []) >= 2400
 
 
 def remember(data: dict, key: str, lines: list[str], reader: str, today: date | None = None) -> None:

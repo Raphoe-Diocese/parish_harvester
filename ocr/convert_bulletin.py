@@ -12,12 +12,14 @@ import tempfile
 from pathlib import Path
 
 from ocr.bulletin_layout import split_heading_prefix
+from ocr.keep_words import keep_words, mend_small_capitals, plain_math
 from ocr.sparse_page_ocr import choose_vision_page_indexes, merge_vision_into_pages
-from ocr.readable_pass import readable_pass
+from ocr.readable_pass import known_misreadings, readable_pass
 from ocr.text_extract import (
     drop_photo_junk_tokens,
     extract_all_page_lines,
     extract_text_pages,
+    pictures_below_a_heading,
     prefer_embedded_page_text,
 )
 
@@ -712,6 +714,10 @@ GROQ_MAX_IMAGE_SIDE = 1600
 _THINK_BLOCK_RE = re.compile(r"<think>.*?</think>", re.S | re.I)
 
 
+class PageCutOff(RuntimeError):
+    """The reader stopped in the middle of a page. Clonmel's newsletter of 20/12/2026 stood on the site without its Christmas Masses for it."""
+
+
 def _groq_models() -> list[str]:
     raw = (os.environ.get("GROQ_VISION_MODELS") or "").strip()
     if raw:
@@ -781,6 +787,10 @@ def ocr_images_with_groq(images):
                     }],
                 )
                 text = response.choices[0].message.content or ""
+                if getattr(response.choices[0], "finish_reason", None) == "length":
+                    raise PageCutOff(f"Groq stopped after {GROQ_MAX_OUTPUT_TOKENS} tokens, in the middle of the page")
+            except PageCutOff:
+                raise
             except Exception as exc:
                 if _model_unavailable(exc) and model_index + 1 < len(models):
                     model_index += 1
@@ -1590,7 +1600,7 @@ _KEEP_CAMEL = frozenset({
     "gofundme", "linkedin", "tiktok", "facebook", "ebay", "powerpoint",
     "mailchimp", "zoom", "eircode", "covid", "macbook", "wifi", "gaa",
     "churchservices", "churchmedia", "mcn", "ourparish", "dropbox",
-    "onedrive", "googledrive", "jpeg", "pdf", "fm", "nowtv", "rté",
+    "onedrive", "googledrive", "jpeg", "pdf", "fm", "nowtv", "rté", "seniorline", "southdoc",
 })
 _CAMEL_BOUNDARY_RE = re.compile(r"(?<=[a-zà-ÿ])(?=[A-Z])")
 
@@ -1600,7 +1610,7 @@ def _split_glued_camel_token(token: str) -> str:
     core = re.sub(r"^[^A-Za-zÀ-ÿ]+|[^A-Za-zÀ-ÿ]+$", "", token)
     if not core or not _CAMEL_BOUNDARY_RE.search(core):
         return token
-    if core.lower() in _KEEP_CAMEL:
+    if re.sub(r"[’']s$", "", core.lower()) in _KEEP_CAMEL or core.startswith("Fitz"):
         return token
     if _IRISH_MUTATION_RE.match(core):
         return token
@@ -1899,11 +1909,28 @@ def collapse_ocr_spacing(text: str) -> str:
     return _collapse_ocr_spacing_cached(str(text))
 
 
+def _letters_put_right(text: str) -> str:
+    """The least that a line needs: its ligatures and spaces. Nothing is dropped, joined or broken."""
+    cleaned = re.sub(r"(?<=\d)['\"Q]\s*(?=(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\b)", " ", text, flags=re.I)
+    cleaned = re.sub(r"\bZInthe\b", "In the", known_misreadings(cleaned))
+    cleaned = re.sub(r"\b(\d{1,2})tl\b", r"\1th", cleaned)
+    cleaned = re.sub(r"\bTIME ala,? racy['’]?\s*", "", cleaned)  # Kilbarron's photo
+    cleaned = repair_broken_superscripts(_normalize_ocr_glyphs(cleaned))
+    cleaned = re.sub(r"\b(\d{1,2})\s+(st|nd|rd|th)\b", r"\1\2", cleaned, flags=re.I)
+    return re.sub(r"\s+", " ", cleaned).strip()
+
+
 # The same line is cleaned 4–6 times per diocese (convert, viewer polish,
 # tighten, structure, parish pages). This is a pure function of its text and
 # was ~45% of page-building time (02/12/2026 profile), so remember results.
 @functools.lru_cache(maxsize=200_000)
 def _collapse_ocr_spacing_cached(text: str) -> str:
+    text = mend_small_capitals(plain_math(text))
+    return keep_words(text, _mend_torn_words(text), _letters_put_right)
+
+
+def _mend_torn_words(text: str) -> str:
+    """Every pass that was written for a torn text layer. What it does to a line is checked by ocr/keep_words.py."""
     cleaned = _pull_spaced_urls(text)
     cleaned, parked_urls = _park_urls(cleaned)
     cleaned = join_letter_spaced_chunks(cleaned)
@@ -2026,6 +2053,11 @@ def clean_ocr_line(text: str) -> str:
     return _clean_ocr_line_cached(str(text))
 
 
+def _once(match: re.Match) -> str:
+    """Printed twice for its shadow, or said twice? "1800 66 66 66" is Childline's number, "10am 10am" are two Masses."""
+    return match[0] if re.search(r"\d", match[0]) or not (match[1].isupper() or match[0] == match.string.strip()) else match[1]
+
+
 @functools.lru_cache(maxsize=200_000)
 def _clean_ocr_line_cached(text: str) -> str:
     cleaned = collapse_ocr_spacing(text)
@@ -2035,12 +2067,13 @@ def _clean_ocr_line_cached(text: str) -> str:
     cleaned = _SPACE_ORDINAL_RE.sub(r"\1\2\3", cleaned)
     # SUNDAYth SUNDAY → SUNDAY
     cleaned = _WORD_TH_DUP_RE.sub(r"\1", cleaned)
-    # word word / short phrase phrase
+    # A heading printed twice, one on the other: "SUNDAY SUNDAY". Until 25/12/2026 every repeated word went, and with it half of the
+    # telephone numbers of Childline (1800 66 66 66), Pieta House (1800 247 247) and the Samaritans.
     prev = None
     while prev != cleaned:
         prev = cleaned
-        cleaned = _WORD_DUP_RE.sub(r"\1", cleaned)
-        cleaned = _PHRASE_DUP_RE.sub(r"\1", cleaned)
+        cleaned = _WORD_DUP_RE.sub(_once, cleaned)
+        cleaned = _PHRASE_DUP_RE.sub(_once, cleaned)
     # Glued duplicates per whitespace token
     cleaned = " ".join(collapse_glued_duplicate_token(tok) for tok in cleaned.split(" "))
     # Also collapse whole-line glued duplicates with no spaces
@@ -2049,8 +2082,9 @@ def _clean_ocr_line_cached(text: str) -> str:
     prev = None
     while prev != cleaned:
         prev = cleaned
-        cleaned = re.sub(r"([A-Z][A-Z0-9'’ ]{4,60}?)\1", r"\1", cleaned)
-    cleaned = _PUNCT_DUP_RE.sub(r"\1", cleaned)
+        cleaned = re.sub(r"([A-Z][A-Z'’ ]{4,60}?)\1", r"\1", cleaned)
+    cleaned = re.sub(r"([,;:])\1+", r"\1", cleaned)
+    cleaned = re.sub(r"(?<!\.)\.\.(?!\.)", ".", re.sub(r"\.{4,}", "…", cleaned))
     # ORDINARY TIME.ORDINARY TIME. → ORDINARY TIME.
     cleaned = re.sub(r"\b([A-Z][A-Z ]{2,40})\.\1\b", r"\1", cleaned)
     cleaned = re.sub(r"[ \t]{2,}", " ", cleaned).strip()
@@ -2169,6 +2203,14 @@ def _render_inline(text):
     return linkify(text)
 
 
+_BR = re.compile(r"\s*<\s*br\s*/?\s*>\s*", re.I)
+
+
+def _render_lines(text: str) -> str:
+    """"9:00 am Mass<br>11:30 pm Vigil Mass" in one box of a table are two lines. They had become "9:00am Vigil Mass"."""
+    return "<br>".join(_render_inline(part) for part in _BR.split(text) if part.strip())
+
+
 def _is_table_row(line):
     s = line.strip()
     return s.startswith("|") and s.endswith("|") and s.count("|") >= 2
@@ -2198,7 +2240,7 @@ def _render_table(rows):
     for idx, row in enumerate(body):
         tag = "th" if has_header and idx == 0 else "td"
         cells = _table_cells(row)
-        out.append("<tr>" + "".join(f"<{tag}>{_render_inline(c)}</{tag}>" for c in cells) + "</tr>")
+        out.append("<tr>" + "".join(f"<{tag}>{_render_lines(c)}</{tag}>" for c in cells) + "</tr>")
     out.append("</table>")
     return "\n".join(out)
 
@@ -2209,6 +2251,7 @@ def render_markdown_lines(lines: list[str]) -> list[str]:
     Consecutive body lines become one ``<p>`` joined with ``<br>`` so the
     reader is not full of empty gaps (one paragraph tag per OCR line).
     """
+    lines = [part for line in lines for part in ([line] if _is_table_row(line) else _BR.split(line))]
     parts: list[str] = []
     body_buf: list[str] = []
     i = 0
@@ -2328,6 +2371,7 @@ def main():
     images = None
     native_all = None
     vision_indexes = None
+    beside_typed = []  # pages with a few typed words above a picture that holds the newsletter
     sparse_reader = None  # who read the sparse pages (GAMEPLAN 14g count)
 
     try:
@@ -2335,6 +2379,9 @@ def main():
 
         native_all = extract_all_page_lines(pdf_file)
         vision_indexes = choose_vision_page_indexes(native_all, max_pages=vision_page_cap())
+        if vision_indexes is not None:
+            beside_typed = [n for n in pictures_below_a_heading(pdf_file, native_all) if n not in vision_indexes]
+            vision_indexes = vision_indexes + beside_typed
         if vision_indexes == []:
             pages_text = native_all
             provider_used = "Tier0-text"
@@ -2414,6 +2461,9 @@ def main():
             pages_text = merge_vision_into_pages(
                 pages_text, [idx for idx, _ in read], [lines for _, lines in read]
             )
+            for idx in {idx for idx, _ in read} & set(beside_typed):
+                typed = list(native_all[idx])
+                pages_text[idx] = typed + [line for line in pages_text[idx] if line.strip("#* ") not in {one.strip("#* ") for one in typed}]
             provider_used = f"Tier0+{sparse_provider}"
             sparse_reader = page_readers
     elif pages_text is None and native_all:

@@ -201,8 +201,9 @@ def _page_lines_with_headings(page) -> list[str]:
                 if stripped:
                     sizes.extend([round(float(span.get("size") or 0), 1)] * len(stripped))
     median = statistics.median(sizes) if sizes else 0.0
-    out: list[str] = []
+    blocks: list[list[dict]] = []
     for block in data.get("blocks", []):
+        rows: list[dict] = []
         for line in block.get("lines", []) or []:
             spans = [s for s in (line.get("spans") or []) if str(s.get("text") or "")]
             text = _join_line_spans(spans)
@@ -227,8 +228,119 @@ def _page_lines_with_headings(page) -> list[str]:
                 )
                 bold = all(_span_is_bold(s) for s in visible)
                 heading = biggest >= 1.2 * median or (bold and capitals and len(words) <= 6)
-            out.append(f"## {text}" if heading else text)
+            rows.append(_row(text, heading, visible, line))
+        blocks.append(_whole_rows(rows))
+    lefts = [(min(r["x0"] for r in rows), max(r["x1"] - r["x0"] for r in rows), len(rows)) for rows in blocks if rows]
+    return [f"## {row['text']}" if row["heading"] else row["text"] for rows in blocks for row in _whole_sentences(rows, lefts)]
+
+
+# ── Lines that belong together ──────────────────────────────────────────
+#
+# A newsletter breaks a sentence where the column ends. Until 25/12/2026 every printed line was a paragraph of its own on the reader's page:
+# 13,900 sentences of the newsletters of 20/12 were cut, "Sunday" stood apart from its "10.00 am", and nobody could tell which hour was whose.
+
+_ITEM_RE = re.compile(
+    r"^(?:[•●▪◦■□➢➤✓✔*\uf0b7\uf0a7]|[-–—]\s|\(?(?:\d{1,2}|[a-z]|[ivx]{1,4})[).]\s|\d{1,2}(?:[.:]\d{2})?\s*(?:am|pm|a\.m|p\.m|noon|r\.n|i\.n)\b|"
+    r"(?:mon|tues?|wed(?:nes)?|thu(?:rs?)?|fri|sat(?:ur)?|sun)(?:day)?s?\b|(?:Dé|An)\s+[A-ZÁÉÍÓÚ]|\d{1,2}(?:st|nd|rd|th)\b|[A-Za-zÀ-ÿ’' -]{1,24}:\s?\S)", re.I)
+# A line that is complete: an hour, a year, "(1st Anniv)", a telephone number, an address.
+_CLOSED_END_RE = re.compile(
+    r"(?:\d\s*(?:am|pm|a\.m\.?|p\.m\.?|noon|r\.n\.?|i\.n\.?)|\b\d{1,2}[.:]\d{2}|\)|_{4,}|\S@\S+|www\.\S+|\.(?:ie|com|org|net|uk|info|eu)|\d[\d ]{5,}\d|\b20\d\d)\W*$", re.I)
+_HOUR_OR_DAY_RE = re.compile(
+    r"\b\d{1,2}(?:[.:]\d{2})?\s*(?:am|pm|a\.m|p\.m|noon)\b|\b\d{1,2}[.:]\d{2}\b|\b(?:mon|tue|wed|thu|fri|sat|sun)[a-z]*\b\.?\s*\d{1,2}|\((?:R\.?I\.?P|A|MM|M\.M|\d{1,2}(?:st|nd|rd|th))\b", re.I)
+_OPEN_END_RE = re.compile(
+    r"(?:\b(?:the|a|an|of|to|and|or|for|in|on|at|with|by|from|our|your|their|his|her|its|is|are|was|were|will|be|been|has|have|that|which|who|this|these|as|if|than|"
+    r"until|between|please|contact|all|no|not|can|would|may|fr|st|sr|rev|mr|mrs|dr|agus|na|an|ar|ag|le|go|do|i)\.?|[,&(–—-])$", re.I)
+
+
+def _row(text: str, heading: bool, spans: list[dict], line: dict) -> dict:
+    chars = [c for span in spans for c in span.get("chars", [])]
+    while chars and chars[0]["c"].isspace():
+        chars.pop(0)
+    word = []
+    for char in chars:
+        if char["c"].isspace():
+            break
+        word.append(char)
+    boxes = [c["bbox"] for c in chars if not c["c"].isspace()] or [line["bbox"]]
+    return {"text": text, "heading": heading, "x0": min(b[0] for b in boxes), "x1": max(b[2] for b in boxes), "y0": line["bbox"][1], "y1": line["bbox"][3],
+            "size": max((float(s.get("size") or 0) for s in spans), default=0.0) or 1.0, "level": line.get("dir") == (1.0, 0.0), "cells": 1,
+            "word": word[-1]["bbox"][2] - word[0]["bbox"][0] if word else 0.0}
+
+
+def _whole_rows(rows: list[dict]) -> list[dict]:
+    """"Sunday" and "10.00 am" on one height are one row. Two long texts side by side are two columns, and stay apart."""
+    out: list[dict] = []
+    for row in rows:
+        last = out[-1] if out else None
+        if (
+            last and row["level"] and last["level"] and not row["heading"] and not last["heading"]
+            and abs((row["y0"] + row["y1"]) - (last["y0"] + last["y1"])) < 0.7 * min(row["y1"] - row["y0"], last["y1"] - last["y0"])
+            and row["x0"] >= last["x1"] - 1 and min(len(row["text"]), len(last["text"])) < 28
+        ):
+            out[-1] = {**last, "text": f"{last['text']} {row['text']}", "x1": row["x1"], "y1": max(last["y1"], row["y1"]), "cells": last["cells"] + 1}
+        else:
+            out.append(row)
     return out
+
+
+def _whole_sentences(rows: list[dict], lefts: list[tuple[float, float, int]]) -> list[dict]:
+    """Join a line to the next one when the paper broke it only for want of room: its next word would not have fitted."""
+    if len(rows) < 2:
+        return rows
+    left, own = min(r["x0"] for r in rows), max(r["x1"] - r["x0"] for r in rows)
+    even = sum(r["x1"] - r["x0"] >= 0.85 * own for r in rows[:-1]) >= 0.6 * (len(rows) - 1)
+    room = own
+    if len(rows) < 3 or not even:
+        room = max([own, *(width for x, width, _ in lefts if abs(x - left) <= 8 and width <= 1.6 * own)])
+    # A list of Masses or of names: each line is complete, however long.
+    a_list = sum(bool(_HOUR_OR_DAY_RE.search(r["text"])) for r in rows) >= 0.5 * len(rows) or sum(_mostly_names(r["text"]) for r in rows) >= 0.6 * len(rows)
+    out = [dict(rows[0])]
+    end = rows[0]  # the last printed line of what is being put together
+    for row in rows[1:]:
+        text, last = row["text"], out[-1]["text"]
+        beside = row["y0"] < end["y1"] - 0.5 * (end["y1"] - end["y0"])
+        apart = row["y0"] - end["y1"] > 0.9 * (end["y1"] - end["y0"])
+        if (
+            row["heading"] or end["heading"] or beside or apart or not (row["level"] and end["level"]) or end["cells"] > 1 or last.endswith(":")
+            or abs(row["size"] - end["size"]) > 0.15 * end["size"]
+        ):
+            joined = False
+        elif text[:1].islower() and not re.match(r"(?:www\.|\S+@)", text):
+            joined = not last.endswith((".", "!", "?")) or not a_list
+        elif _CLOSED_END_RE.search(last) or _spaced_out(last) or _spaced_out(text):
+            joined = False
+        elif _OPEN_END_RE.search(last):
+            joined = True
+        elif a_list or _ITEM_RE.match(text) or row["cells"] > 1 or last.endswith((".", "!", "?")) and not (even and len(rows) >= 3):
+            joined = False
+        else:
+            joined = end["x1"] - end["x0"] + 0.25 * end["size"] + row["word"] > 0.985 * room
+        if joined:
+            out[-1]["text"] = last[:-1] + text if last.endswith("-") and last[-2:-1].isalpha() and text[:1].islower() and _one_word(last, text) else f"{last} {text}"
+        else:
+            out.append(dict(row))
+        end = row
+    return out
+
+
+def _mostly_names(text: str) -> bool:
+    words = [w for w in re.findall(r"[A-Za-zÀ-ÿ’']{3,}", text) if w.lower() not in ("and", "the", "agus")]
+    return len(text) < 70 and bool(words) and sum(w[:1].isupper() for w in words) >= 0.7 * len(words)
+
+
+def _spaced_out(text: str) -> bool:
+    """"M O N K S T O W N"."""
+    return len(re.findall(r"(?<!\S)\w(?!\S)", text)) >= 4
+
+
+def _one_word(line: str, following: str) -> bool:
+    """"Satur-" and "day" are one word, "prize-" and "winning" keep their hyphen."""
+    try:
+        from wordfreq import zipf_frequency
+    except Exception:  # pragma: no cover - optional dependency
+        return False
+    head, tail = re.search(r"([A-Za-zÀ-ÿ]+)-$", line), re.match(r"[A-Za-zÀ-ÿ]+", following)
+    return bool(head and tail) and zipf_frequency(head[1] + tail[0], "en") >= 2.0
 
 
 def _extract_pymupdf_pages(pdf_path: str | Path) -> list[list[str]] | None:
@@ -357,7 +469,7 @@ def extract_all_page_lines(pdf_path: str | Path) -> list[list[str]] | None:
         return None
     from ocr.ocr_cache import cached_pdf_result
 
-    return cached_pdf_result("page-lines", path, "", lambda: _extract_all_page_lines_uncached(path))
+    return cached_pdf_result("page-lines-2", path, "", lambda: _extract_all_page_lines_uncached(path))
 
 
 def _extract_all_page_lines_uncached(path: Path) -> list[list[str]] | None:
@@ -634,6 +746,30 @@ def page_text_is_garbage(lines: list[str] | None) -> bool:
     return scraps / len(tokens) >= 0.18
 
 
+def pictures_below_a_heading(pdf_path: str | Path, pages: list[list[str]] | None) -> list[int]:
+    """The pages (from 0) where a picture holds the newsletter and only a few words beside it are typed.
+
+    St Pappin's of 20/12/2026 is the parish's web page with the newsletter as a photo on it. Its 227 typed letters, "Parish Newsletter New Roof on
+    Holy Spirit Church", made it a typed page, and nobody read the photo: no Christmas Mass of that parish stood in the text.
+    """
+    few = [n for n, lines in enumerate(pages or []) if not page_is_sparse(lines) and page_text_char_count(lines) < 400]
+    if not few:
+        return []
+    found = []
+    try:
+        import pymupdf
+
+        with pymupdf.open(str(pdf_path)) as doc:
+            for n in few:
+                page = doc[n]
+                boxes = [pymupdf.Rect(image["bbox"]) & page.rect for image in page.get_image_info()]
+                if max((box.width * box.height for box in boxes if not box.is_empty), default=0) >= 0.4 * page.rect.width * page.rect.height:
+                    found.append(n)
+    except Exception as exc:  # noqa: BLE001 - then these pages are typed ones, as before
+        print(f"  Pictures below a heading could not be looked for ({type(exc).__name__}: {exc}).")
+    return found
+
+
 def prefer_embedded_page_text(
     pdf_path: str | Path,
     pages_text: list[list[str]] | None,
@@ -646,7 +782,9 @@ def prefer_embedded_page_text(
     for i in range(n):
         nat = native[i] if i < len(native) else []
         vis = vision[i] if i < len(vision) else []
-        if nat and not page_is_sparse(nat) and not page_text_is_garbage(nat):
+        if nat and vis[: len(nat)] == nat:
+            out.append(vis)  # its typed words, and below them those of the picture
+        elif nat and not page_is_sparse(nat) and not page_text_is_garbage(nat):
             out.append(nat)
         elif vis:
             out.append(vis)

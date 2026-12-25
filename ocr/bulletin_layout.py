@@ -1023,6 +1023,12 @@ def _is_url_only_line(plain: str) -> bool:
     return bool(_BARE_DOMAIN.match(compact))
 
 
+def _only_the_head_so_far(out: list[str]) -> bool:
+    """Does the last thing written belong to the head of a parish's newsletter: its name, or "Page 1"?"""
+    last = next((part for part in reversed(out) if part.strip()), "")
+    return not last or "ocr-parish-masthead" in last or 'class="page-label"' in last
+
+
 def _emit_paragraph(lines: list[str]) -> str:
     kept = [ln for ln in lines if ln.strip()]
     if not kept:
@@ -1200,8 +1206,9 @@ def structure_ocr_html(
                     flush()
                     add_masthead(hit[1], hit[0], source_line=plain)
                     continue
-            if allow_parish and _is_url_only_line(plain) and seen_parish:
-                # Stitcher banner URL already shown as the parish header / grid.
+            if allow_parish and _is_url_only_line(plain) and seen_parish and not body and _only_the_head_so_far(out):
+                # Stitcher banner URL already shown as the parish header / grid. Further down it is the parish's own:
+                # "on the parish webcam at" had nothing after it in 359 newsletters of 20/12/2026.
                 continue
             head, rest = split_heading_prefix(plain)
             if head and not rest:

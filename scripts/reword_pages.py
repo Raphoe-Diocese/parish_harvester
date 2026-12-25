@@ -68,11 +68,20 @@ def _newsletter(match: re.Match) -> str:
     return ("N" if match.group(1) == "B" else "n") + "ewsletter" + match.group(2)
 
 
+_NEWSLETTER = re.compile(r'<div\b[^>]*class="(?:[^"]*\s)?ocr-body(?:\s[^"]*)?"', re.I)
+_DIV = re.compile(r"<(/?)div\b", re.I)
+
+
 def _fix_words(text: str) -> str:
     out = []
+    inside = 0  # what stands in the newsletter is the parish's own wording, and stays: "the bulletin will be back on 3 January"
     for tok in _TOKENS.split(text):
         low = tok[:7].lower()
-        if low.startswith(("<script", "<style")):
+        if inside or _NEWSLETTER.match(tok):
+            if div := _DIV.match(tok):
+                inside += -1 if div.group(1) else 1
+            out.append(tok)
+        elif low.startswith(("<script", "<style")):
             out.append(tok)
         elif tok.startswith("<"):
             def attr(m: re.Match) -> str:
