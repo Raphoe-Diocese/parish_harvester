@@ -32,8 +32,9 @@ except ModuleNotFoundError:  # direct script invocation
     from christmas_publisher_schedules import archive_path, publisher_schedules, review_text, reviewed_listing_identity, reviewed_venue
 
 try:
-    from scripts import mass_times_page
+    from scripts import changed_days, mass_times_page
 except ModuleNotFoundError:  # direct script invocation
+    import changed_days
     import mass_times_page
 
 try:
@@ -2009,80 +2010,6 @@ def _curated_carryover(cur: dict, row: dict, today: date, year: int) -> dict | N
     return out
 
 
-# ── The days after Christmas, when a newer newsletter is here that nobody has read yet ──
-_FEAST_DAYS = {
-    (12, 26): r"stephen['’]?s?['’]?\s+day|f[hé]+ile\s+stiof[aá]in",
-    (12, 31): r"new\s+year['’]?s?['’]?\s+eve",
-    (1, 1): r"new\s+year['’]?s?['’]?\s+day|mary,?\s+(?:the\s+)?(?:holy\s+)?mother\s+of\s+god",
-    (1, 5): r"(?:vigil|eve)\s+(?:mass(?:es)?\s+)?(?:of|for)\s+(?:the\s+)?(?:feast\s+of\s+(?:the\s+)?)?epiphany|epiphany\s+(?:vigil|eve)",
-    (1, 6): r"epiphany",
-}
-_MASS_SAID = re.compile(r"\b(?:mass|masses|vigil|aifreann|aifrinn)\b", re.I)
-_OTHER_BUSINESS = re.compile(r"\b(?:office|clos(?:e|es|ed|ing)|re-?open\w*|open|bingo|lotto|draw|meeting|class(?:es)?|concert|rosary|adoration"
-                             r"|confessions?|walk|swim|shop|party|bookings?|deadline)\b", re.I)
-
-
-def _days_named(line: str, year: int) -> list[tuple[int, int, date]]:
-    """Where a line names one of the days from St Stephen's Day to the Epiphany: (start, end, day), in order."""
-    found: list[tuple[int, int, date]] = []
-    for n in range(12):
-        d = date(year, 12, 26) + timedelta(days=n)
-        said = (rf"\b{d:%a}[a-z]*\.?,?\s+(?:the\s+)?{d.day}(?:st|nd|rd|th)?\b(?![.:]\d)(?:\s+(?:of\s+)?{d:%b}[a-z]*)?|\b{d.day}(?:st|nd|rd|th)?\s+(?:of\s+)?{d:%b}[a-z]*"
-                rf"|\b{d:%b}[a-z]*\.?\s+{d.day}(?:st|nd|rd|th)?\b(?![.:]\d)")
-        feast = _FEAST_DAYS.get((d.month, d.day))
-        found += [(m.start(), m.end(), d) for m in re.finditer(said + (f"|{feast}" if feast else ""), line, re.I)]
-    # "the vigil of the Epiphany" is 5 January, although the feast's own name stands in it
-    return sorted(x for x in found if not any(y is not x and y[0] <= x[0] and x[1] <= y[1] and y[1] - y[0] > x[1] - x[0] for y in found))
-
-
-def _said_of_the_day(lines: list[str], day: date, year: int) -> tuple[set[int], bool]:
-    """(the clocks a newsletter prints for *day*, whether it speaks of Mass that day at all). A line that says there is no Mass
-    speaks of it and has no clock."""
-    clocks: set[int] = set()
-    speaks = False
-    named = [_days_named(line, year) for line in lines]
-    for n, line in enumerate(lines):
-        for i, (start, end, d) in enumerate(named[n]):
-            if d != day:
-                continue
-            before = line[named[n][i - 1][1] if i else 0:start]
-            later = [x for x in named[n][i + 1:] if x[2] != day and not re.fullmatch(r"[\s,&/–-]*(?:and|agus|to)?[\s,]*", line[end:x[0]])]
-            after = line[end:later[0][0] if later else len(line)]
-            if not later:
-                for m in range(n + 1, min(n + 3, len(lines))):
-                    if named[m]:
-                        break
-                    after += " " + lines[m]
-            part = after if mass_times_page._CLOCK.search(after) or _OWN_NEGATED.search(after) else before
-            if not _MASS_SAID.search(before + " " + after) and _OTHER_BUSINESS.search(line):
-                continue  # "The office opens again on Wednesday 6 January at 9.30am"
-            here = {mass_times_page._minutes(c.group(0)) % 720 for c in mass_times_page._CLOCK.finditer(part)}
-            clocks |= here
-            speaks = speaks or bool(here) or bool(_OWN_NEGATED.search(part))
-    return clocks, speaks
-
-
-def _changed_days_out(parts: dict, newer_page: str, year: int) -> dict:
-    """An older newsletter's checked times for the days after Christmas, less those that the newer one changes.
-
-    The newer one gives the day another time, or says there is no Mass: the older line goes. It prints the same time, or does
-    not name the day: the line stays, and the card says that a newer newsletter is out.
-    """
-    lines = _paragraphs(newer_page)
-    said: dict[date, tuple[set[int], bool]] = {}
-    keep = []
-    for n, item in enumerate(parts["items"]):
-        dated = mass_times_page.other_days({"items": [item]}, year)[0]
-        day = dated[0][0] if dated else None
-        if day is not None and day > date(year, 12, 25):
-            clocks, speaks = said.setdefault(day, _said_of_the_day(lines, day, year))
-            mine = {row["sort"] % 720 for row in mass_times_page.split_line(dated[0][2])}
-            if speaks and not mine & clocks:
-                continue
-        keep.append(n)
-    return {**parts, **{name: [parts[name][n] for n in keep] for name in ("items", "item_urls", "extra")}}
-
-
 def _curated_display_issue(cur: dict) -> str:
     """The date next to the link must identify the original it opens."""
     items = [*(cur.get("services") or []), *(cur.get("confessions") or [])]
@@ -2203,7 +2130,7 @@ def _add_kept_times(site: Path, parishes: dict, curated: dict, by_diocese: dict,
             newer = automatic or bool(published and published > issue and row.get("outcome") == "ok"
                                       and not newsletter_problem(row, today))
             if newer and ocr_page.is_file():
-                parts = _changed_days_out(parts, ocr_page.read_text(encoding="utf-8", errors="replace"), year)
+                parts = changed_days.without_changed_days(parts, _paragraphs(ocr_page.read_text(encoding="utf-8", errors="replace")), year, published)
             if not (any(parts["times"].values()) or parts["items"]):
                 continue
             for d, e in existing:  # an even earlier issue gives way; newer notices-only entries stay beside the kept times
@@ -2575,7 +2502,7 @@ def christmas_entries(site: Path, status: dict, today: date, *, link: bool = Tru
                 archive_url=drive_archive_url(folder, key) if carried else "")
             own_days: set[str] = set()
             if carried:
-                parts = _changed_days_out(parts, page_html, year)
+                parts = changed_days.without_changed_days(parts, _paragraphs(page_html), year, newsletter_date(row))
                 # Frank: an older review's Mass lines go ONLY when the newer bulletin has its own read
                 # Mass times for the SAME day. Those days fall through to the normal path below.
                 own, _, _ = vet_times(page_html, christmas_mass_times(page_html, limit=RAW_LINE_LIMIT), year)

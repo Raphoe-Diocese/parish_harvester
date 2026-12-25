@@ -6,7 +6,7 @@ from pathlib import Path
 
 import pytest
 
-from scripts import enrich_site, mass_times_page as page, site_header
+from scripts import changed_days, enrich_site, mass_times_page as page, site_header
 from tests.test_mass_times_page_2026_12_22 import entry
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -159,32 +159,46 @@ console.log(put.join(""));"""
     assert (says in out and "check with the parish" in out) if says else not out.strip()
 
 
-def newer(*lines):
-    return '<div class="ocr">' + "".join(f'<p id="s{i}" class="ocr-line">{line}</p>' for i, line in enumerate(lines)) + "</div>"
-
-
 OLD = ["Thu 31 Dec: Mass, 7pm", "Fri 1 Jan: Mass, 11am", "Tue 5 Jan: Vigil Mass, 7pm", "Wed 6 Jan: St Mary's: Mass, 10am", "Wed 6 Jan: St Mary's: Mass, 7pm"]
 
 
-def left(*lines):
-    parts = {"times": {}, "items": [("cservice", x) for x in OLD], "item_urls": list("abcde"), "extra": [("", x, u) for x, u in zip(OLD, "abcde")]}
-    out = enrich_site._changed_days_out(parts, newer(*lines), 2026)
-    assert [x[1] for x in out["items"]] == [x[1] for x in out["extra"]] == [OLD["abcde".index(u)] for u in out["item_urls"]]
+def left(*lines, old=OLD, sunday=date(2026, 12, 27)):
+    """Which of the older newsletter's lines (a, b, c ...) stay on the site beside a newer newsletter that prints *lines*."""
+    letters = "abcdefgh"[:len(old)]
+    parts = {"times": {}, "items": [("cservice", x) for x in old], "item_urls": list(letters), "extra": [("", x, u) for x, u in zip(old, letters)]}
+    out = changed_days.without_changed_days(parts, list(lines), 2026, sunday)
+    assert [x[1] for x in out["items"]] == [x[1] for x in out["extra"]] == [old[letters.index(u)] for u in out["item_urls"]]
     return "".join(out["item_urls"])
 
 
-def test_an_older_time_goes_when_the_newer_newsletter_names_the_day(monkeypatch):
+def test_an_older_time_goes_when_the_newer_newsletter_names_the_day():
     """Between the harvest of 27/12 and the reading of those newsletters nobody has looked at them yet: a changed or cancelled Mass may not stay."""
-    monkeypatch.setattr(enrich_site, "_paragraphs", lambda page_html, fix=True: re.findall(r"<p[^>]*>(.*?)</p>", page_html))
     assert left("Christmas greetings to all") == left() == "abcde"                                                   # it does not name the days: all stay, and the card says a newer one is out
     assert left("Tue 5 Jan: NO VIGIL MASS. Wed 6 Jan: 7pm") == "abe"                                                 # the vigil is off, and the Epiphany has the evening Mass only
     assert left("Tuesday 5th January at 7pm &", "Wednesday the Feast of the Epiphany at 10am and 7pm") == "abcde"
     assert left("New Year's Eve and New Year's Day", "Mass at 11am") == "bcde"
     assert left("There will be Mass at 12 noon on New Year's Day") == "acde"
-    assert left("Mass on New Year's Day at 11.00 a.m.") == "abcde"
+    assert left("Mass on New Year's Day at 11.00 a.m.") == left("Mass at 11.00 a.m. on New Year's Day. The office opens on Monday at 10am") == "abcde"
     assert left("The parish office opens again on Wednesday 6th January at 9.30am") == "abcde"                        # that is no Mass time
-    assert left("Friday 1st January", "12 noon", "People of the parish") == "acde"
+    assert left("Friday 1st January", "12 noon", "People of the parish") == left("1/1/2027 Mass 12 noon") == "acde"
     assert left("Vigil Mass of the Epiphany: 6.30pm", "Epiphany (Holy Day): 10am") == "abd"
+    assert left("Epiphany - Holy Day of Obligation", "Vigil: 7pm. 7.30am; 10am") == "abcd"                            # "Vigil" under the Epiphany is the evening before
+
+
+@pytest.mark.parametrize("words", [
+    "Friday 1st January: No 11am Mass today.", "Friday 1st January: No 11am Mass. Mass at 12 noon.", "Friday 1st January: Mass at 11.00am is cancelled.",
+    "New Year's Day: there is no 11.00am Mass in St Mary's.", "Mon 28th December to Saturday 2nd January: Mass at 12 noon daily", "There will be no Mass on Friday.",
+])
+def test_an_hour_in_a_sentence_that_takes_it_away_is_no_hour(words):
+    """Found by the reviewer: "No 11am Mass today" kept the 11am Mass, because the hour is printed there."""
+    assert left(words, old=["Fri 1 Jan: St Mary's: Mass, 11am"]) == ""
+    assert left("Friday 1st January: Mass at 11am in St Mary's", words, old=["Wed 6 Jan: Mass, 11am"]) == "a"         # it says nothing of the Epiphany
+
+
+def test_the_same_hour_in_another_church_is_another_mass():
+    old = ["Fri 1 Jan: St Mary's: Mass, 10am", "Fri 1 Jan: St Brigid's, Kilgarvan: Mass, 12 noon", "Fri 1 Jan: Mass, 10am"]
+    assert left("Friday 1st January", "St Mary's 12 noon", "St Brigid's 10am", old=old) == "c"
+    assert left("Friday 1st January", "St Mary's 10am", "Kilgarvan 12 noon", old=old) == left("New Year's Day: 10am and 12 noon", old=old) == "abc"
 
 
 @pytest.mark.parametrize("flagged", [False, True])
