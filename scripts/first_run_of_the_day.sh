@@ -6,7 +6,8 @@ set -euo pipefail
 part="$1"; folder="$2"
 today="$(TZ=Europe/Dublin date +%F)"
 api="repos/${GITHUB_REPOSITORY}/actions"
-retry() { local n; for n in 1 2 3; do if "$@"; then return 0; fi; sleep "${RETRY_WAIT:-20}"; done; return 1; }
+# Only the answer of the try that worked is printed: GitHub's error text of a failed one is not part of it.
+retry() { local n out; for n in 1 2 3; do if out="$("$@")"; then printf '%s\n' "${out}"; return 0; fi; sleep "${RETRY_WAIT:-20}"; done; return 1; }
 download() { rm -rf "${folder}.part" && gh run download "$1" --repo "${GITHUB_REPOSITORY}" --name "${part}" --dir "${folder}.part"; }
 runs="$(retry gh api "${api}/workflows/harvest.yml/runs?branch=main&status=completed&created=%3E%3D${today}&per_page=20" --jq '.workflow_runs[] | .id')"
 for run in ${runs}; do

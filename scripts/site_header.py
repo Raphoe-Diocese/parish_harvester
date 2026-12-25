@@ -180,7 +180,7 @@ def diocese_for(rel: str, text: str) -> str:
     return ""
 
 
-@lru_cache(maxsize=1)
+@lru_cache(maxsize=2)
 def _until_six(weeks_on: int = 0) -> str:
     """The Sunday of the last harvest until six, for the find box: "Not in yet" (scripts/not_in_yet.py)."""
     from scripts.not_in_yet import next_week, until_six
