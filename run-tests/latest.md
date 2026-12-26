@@ -1,10 +1,10 @@
-# Run tests — run 51956363996
+# Run tests — run 51963306837
 
-- Title: Put the text pages back as they were before today's remake (parish pa…
-- Event: push · branch main · commit 904f9b46
-- Started: 2026-12-26T13:45:40Z · updated: 2026-12-26T13:51:35Z
+- Title: No 'not in yet'; no menu links as parish websites
+- Event: pull_request · branch claude/honest-labels · commit ae166634
+- Started: 2026-12-26T14:46:28Z · updated: 2026-12-26T14:53:16Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/51956363996
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/51963306837
 
 ## Jobs
 
@@ -13,4 +13,4 @@
 ## Warnings and errors (0)
 
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/51956363996) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/51963306837) for details.
