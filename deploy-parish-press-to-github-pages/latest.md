@@ -1,10 +1,10 @@
-# Deploy Parish Press to GitHub Pages — run 51933352821
+# Deploy Parish Press to GitHub Pages — run 51951935920
 
-- Title: Website search: camera companies' front pages are not parish websites…
-- Event: push · branch main · commit 060a120c
-- Started: 2026-12-26T10:15:45Z · updated: 2026-12-26T10:22:46Z
+- Title: Text version: names and Mass times kept right (#867)
+- Event: push · branch main · commit 65ad6afc
+- Started: 2026-12-26T13:06:19Z · updated: 2026-12-26T13:12:36Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/51933352821
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/51951935920
 
 ## Jobs
 
@@ -15,4 +15,4 @@
 
 - warning: 1
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/51933352821) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/51951935920) for details.
