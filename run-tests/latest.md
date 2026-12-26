@@ -1,18 +1,16 @@
-# Run tests — run 51989046048
+# Run tests — run 51989160978
 
 - Title: STATUS: Saturday check 26/12/2026 (notes only)
-- Event: pull_request · branch claude/status-2612 · commit 9ff0062c
-- Started: 2026-12-26T18:21:17Z · updated: 2026-12-26T18:22:17Z
-- Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/51989046048
+- Event: pull_request · branch claude/status-2612 · commit 3ad8fb03
+- Started: 2026-12-26T18:22:13Z · updated: 2026-12-26T18:29:06Z
+- Result: **success**
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/51989160978
 
 ## Jobs
 
-- test: cancelled
-    - step 'Run actions/checkout@v5': cancelled
+- test: success
 
-## Warnings and errors (2)
+## Warnings and errors (0)
 
-- failure: 2
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/51989046048) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/51989160978) for details.
