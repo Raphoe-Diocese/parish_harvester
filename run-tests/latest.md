@@ -1,10 +1,10 @@
-# Run tests — run 51951935845
+# Run tests — run 51955418592
 
-- Title: Text version: names and Mass times kept right (#867)
-- Event: push · branch main · commit 65ad6afc
-- Started: 2026-12-26T13:06:19Z · updated: 2026-12-26T13:14:02Z
+- Title: Restore the text pages from before the 26/12 remake
+- Event: pull_request · branch claude/restore-text · commit 04360485
+- Started: 2026-12-26T13:37:08Z · updated: 2026-12-26T13:43:44Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/51951935845
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/51955418592
 
 ## Jobs
 
@@ -13,4 +13,4 @@
 ## Warnings and errors (0)
 
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/51951935845) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/51955418592) for details.
