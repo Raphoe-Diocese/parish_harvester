@@ -1,10 +1,10 @@
-# Run tests — run 51862380314
+# Run tests — run 51875169283
 
-- Title: Merge pull request #865 from Raphoe-Diocese/claude/missing-papers
-- Event: push · branch main · commit 73f788ea
-- Started: 2026-12-25T23:11:26Z · updated: 2026-12-25T23:17:28Z
+- Title: Teach Sunday's second look to find the newsletters we missed
+- Event: pull_request · branch claude/teach-last-look · commit 63fe4f2e
+- Started: 2026-12-26T01:06:39Z · updated: 2026-12-26T01:13:24Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/51862380314
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/51875169283
 
 ## Jobs
 
@@ -13,4 +13,4 @@
 ## Warnings and errors (0)
 
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/51862380314) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/51875169283) for details.
