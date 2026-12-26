@@ -908,6 +908,8 @@ async def _navigate_page(
     wait_until: str = "domcontentloaded",
 ) -> None:
     """Navigate with recipe/host wait policy — commit avoids hung domcontentloaded."""
+    if human_check.left_alone(url):
+        raise RecipeReplayError(human_check.SAYS)
     mode = wait_until if wait_until in _VALID_NAV_WAIT_UNTIL else "domcontentloaded"
     if mode == "commit":
         response = await page.goto(url, timeout=timeout_ms, wait_until="commit")
@@ -919,9 +921,24 @@ async def _navigate_page(
             )
         except PlaywrightTimeoutError:
             pass
+        await _raise_if_human_check(response, url)
         return
     response = await page.goto(url, timeout=timeout_ms, wait_until=mode)
     _raise_if_blocked_response(response, url)
+    await _raise_if_human_check(response, url)
+
+
+async def _raise_if_human_check(response, url: str) -> None:
+    """A "prove you are human" page can come with any status: the first one is the website's last word."""
+    try:
+        if "html" not in (response.headers.get("content-type") or "").lower():
+            return
+        body = await asyncio.wait_for(response.body(), 15)
+    except Exception:  # noqa: BLE001 - no answer to read
+        return
+    if human_check.shown(body):
+        human_check.leave_alone(response.url or url)
+        raise RecipeReplayError(human_check.SAYS)
 
 
 def recipe_path_for(parish_key: str, parishes_dir: Path = PARISHES_DIR) -> Path:
