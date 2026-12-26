@@ -1,10 +1,10 @@
-# Deploy Parish Press to GitHub Pages — run 51964147365
+# Deploy Parish Press to GitHub Pages — run 51975970599
 
-- Title: No false hope: no 'not in yet'; a diocese menu link is not a parish w…
-- Event: push · branch main · commit 25a27aad
-- Started: 2026-12-26T14:53:53Z · updated: 2026-12-26T15:00:58Z
+- Title: Facebook buttons from the diocese cards we already read (#871)
+- Event: push · branch main · commit 81a85432
+- Started: 2026-12-26T16:33:08Z · updated: 2026-12-26T16:38:44Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/51964147365
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/51975970599
 
 ## Jobs
 
@@ -15,4 +15,4 @@
 
 - warning: 1
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/51964147365) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/51975970599) for details.
