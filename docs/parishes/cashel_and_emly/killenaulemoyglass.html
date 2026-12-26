@@ -1116,8 +1116,7 @@
 <p>- Jim and Margaret Cooney - Killeens, Tim Cooney - Clonmel.</p>
 <p>- Tommy and Mary Maher - Knockavadagh.</p>
 <p>Folk Choir</p>
-<p>Practice this</p>
-<p>Monday 21st December at 7:00 p.m. in the Sacristy to sing on Christmas Eve. We welcome new members to join us.</p>
+<p>Practice this Monday 21st December at 7:00 p.m. in the Sacristy to sing on Christmas Eve. We welcome new members to join us.</p>
 <p>Moyglass Anniversaries</p>
 <p>Sunday 20th December 10:00 a.m.</p>
 <p>Jack and Mary O&#x27;Meara - Balloughboy and deceased members of the O&#x27;Meara and Thompson families.</p>
@@ -1145,6 +1144,7 @@
 <p>The Parish Office will be closed over the Christmas and New Year Period.</p>
 <p>Parish Lotto</p>
 <p>Congratulations to Brigid McCormack our latest Weekly Winner of €50. The Jackpot was not won and currently stands at €3,900.</p>
+<p><a href="https://www.ourfundraiser.ie/org/killenaulemoyglass" target="_blank" rel="noopener noreferrer">www.ourfundraiser.ie/org/killenaulemoyglass</a></p>
 <p>€2 for one Line or three lines for €5.</p>
 <p>17th December - Special Christmas Draw.</p>
 <p>- 2 x Garth Brooks Tickets - June 2027, Cork.</p>
@@ -1154,7 +1154,7 @@
 <p>Parish Live Streams</p>
 <p>- churchcamlive.ie/killenaule-parish-live-stream/</p>
 <p>- churchcamlive.ie/moyglass-parish-live-stream/</p>
-<p>Parish Radio - 106.7 MHZFM for Killenaule and 106.6 MHZFM for Moyglass.</p>
+<p>Parish Radio - 106.7 MHZ FM for Killenaule and 106.6 MHZ FM for Moyglass.</p>
 <hr></div>
       <div class="note-box">Note: The text version is made automatically from the PDF and may contain errors, so please check the original PDF.</div>
     </div>
@@ -1162,7 +1162,7 @@
     <section class="parish-section">
       <h2 class="section-heading">Other CASHEL AND EMLY Parishes</h2>
       <input id="parish-filter" class="parish-filter" type="search" placeholder="Filter parishes..." aria-label="Filter parishes" />
-      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="caherconlish &amp; inch st. lawrence"><a class="parish-link" href="caherconlishinchstlawrence.html" target="_blank" rel="noopener noreferrer">Caherconlish &amp; Inch St. Lawrence</a></li><li class="parish-item" data-name="doon"><a class="parish-link" href="doon.html" target="_blank" rel="noopener noreferrer">Doon</a></li><li class="parish-item" data-name="emly"><a class="parish-link" href="emly.html" target="_blank" rel="noopener noreferrer">Emly</a></li><li class="parish-item" data-name="holycross &amp; ballycahill"><a class="parish-link" href="holycrossballycahill.html" target="_blank" rel="noopener noreferrer">Holycross &amp; Ballycahill</a></li><li class="parish-item" data-name="thurles"><a class="parish-link" href="thurles.html" target="_blank" rel="noopener noreferrer">Thurles</a></li></ul>
+      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="caherconlish &amp; inch st. lawrence"><a class="parish-link" href="caherconlishinchstlawrence.html" target="_blank" rel="noopener noreferrer">Caherconlish &amp; Inch St. Lawrence</a></li><li class="parish-item" data-name="doon"><a class="parish-link" href="doon.html" target="_blank" rel="noopener noreferrer">Doon</a></li><li class="parish-item" data-name="emly"><a class="parish-link" href="emly.html" target="_blank" rel="noopener noreferrer">Emly</a></li><li class="parish-item" data-name="gortnahoe &amp; glengoole"><a class="parish-link" href="gortnahoeglengoole.html" target="_blank" rel="noopener noreferrer">Gortnahoe &amp; Glengoole</a></li><li class="parish-item" data-name="holycross &amp; ballycahill"><a class="parish-link" href="holycrossballycahill.html" target="_blank" rel="noopener noreferrer">Holycross &amp; Ballycahill</a></li><li class="parish-item" data-name="moycarkey, littleton &amp; two-mile-borris"><a class="parish-link" href="moycarkeylittletontwomileborris.html" target="_blank" rel="noopener noreferrer">Moycarkey, Littleton &amp; Two-Mile-Borris</a></li><li class="parish-item" data-name="thurles"><a class="parish-link" href="thurles.html" target="_blank" rel="noopener noreferrer">Thurles</a></li></ul>
     </section>
   </div>
   <footer class="pp-footer"><div class="footer-inner"><span>© 2026 Parish Press</span><a class="pp-credits-link" href="/credits/">Photo credits</a></div></footer>
@@ -1429,20 +1429,16 @@
     (function() {
       var generated = document.querySelector('.meta');
       if (!generated) return;
-      var text = generated.textContent || '';
-      var match = text.match(/(\d{4})-(\d{2})-(\d{2})/);
-      if (!match) {
-        match = text.match(/(\d{2})[/](\d{2})[/](\d{4})/);
-        if (match) match = [null, match[3], match[2], match[1]];
-      }
-      if (!match) return;
-      var bulletinDate = new Date(match[1] + '-' + match[2] + '-' + match[3]);
-      var now = new Date();
-      var daysSince = Math.floor((now - bulletinDate) / 86400000);
+      // The latest date counts: "The bulletin of 20/12/2026 ... covers this Sunday too, 27/12/2026". Not the one in
+      // "Latest bulletin we have: 13/12/2026 (not this Sunday 27/12/2026)".
+      var text = (generated.textContent || '').replace(/\(not [^)]*\)/g, '');
+      var dates = (text.match(/\d{4}-\d{2}-\d{2}/g) || []).concat((text.match(/\d{2}[/]\d{2}[/]\d{4}/g) || []).map(function(d) { return d.split('/').reverse().join('-'); }));
+      if (!dates.length) return;
+      var daysSince = Math.floor((new Date() - new Date(dates.sort().pop())) / 86400000);
       if (daysSince > 8) {
         var banner = document.createElement('div');
         banner.style.cssText = 'max-width:1100px;margin:12px auto;padding:0 16px;';
-        banner.innerHTML = '<div style="background:#fef2f2;border:1px solid #fca5a5;border-radius:10px;padding:12px 16px;color:#991b1b;font-weight:600;text-align:center;">⚠️ This bulletin is ' + daysSince + ' days old. A newer version may be available — check back after Sunday\'s harvest run.</div>';
+        banner.innerHTML = '<div style="background:#fef2f2;border:1px solid #fca5a5;border-radius:10px;padding:12px 16px;color:#991b1b;font-weight:600;text-align:center;">⚠️ This newsletter is ' + daysSince + ' days old. There may be a newer one: please check with the parish.</div>';
         var page = document.querySelector('.page');
         if (page) page.insertBefore(banner, page.firstChild);
       }

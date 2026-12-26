@@ -1065,6 +1065,7 @@
 <p>Clonard Parish Office, Clonard, Wexford.</p>
 <h4 class="b-sub">Tel</h4>
 <p>053/9123672</p>
+<p><a href="https://www.clonardparish.ie" target="_blank" rel="noopener noreferrer">www.clonardparish.ie</a></p>
 <h4 class="b-sub">E-mail</h4>
 <p><a href="mailto:clonardparishoffice@gmail.com" target="_blank" rel="noopener noreferrer">clonardparishoffice@gmail.com</a></p>
 <h4 class="b-sub">Facebook</h4>
@@ -1072,7 +1073,7 @@
 <p>As Christmas nears, this Sunday asks whether we&#x27;re still trying to manage God&#x27;s plans and whether we&#x27;re ready to make room?</p>
 <p>Collaboration with God usually looks quieter than grand monuments: listening honestly, staying steady when the timeline isn&#x27;t ours, and letting grace show up in ordinary lives.</p>
 <p>Mary&#x27;s resounding YES to Gabriel undoubtedly disrupted her timeline, just as it did for Joseph.</p>
-<p>However, both found a space for God and a moment to sayyes.</p>
+<p>However, both found a space for God and a moment to say yes.</p>
 <p>Similarly, we are being asked to create a home for God in our lives, to open our hearts to the Christ Child and embrace peace, hope, love, and faith.</p>
 <p>Pastoral Area Reconciliation Service</p>
 <p>Monday the 21st of December at 7pm</p>
@@ -1206,7 +1207,7 @@
     <section class="parish-section">
       <h2 class="section-heading">Other FERNS Parishes</h2>
       <input id="parish-filter" class="parish-filter" type="search" placeholder="Filter parishes..." aria-label="Filter parishes" />
-      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="adamstown"><a class="parish-link" href="adamstown.html" target="_blank" rel="noopener noreferrer">Adamstown</a></li><li class="parish-item" data-name="bree"><a class="parish-link" href="bree.html" target="_blank" rel="noopener noreferrer">Bree</a></li><li class="parish-item" data-name="bunclody"><a class="parish-link" href="bunclody.html" target="_blank" rel="noopener noreferrer">Bunclody</a></li><li class="parish-item" data-name="enniscorthy st aidans"><a class="parish-link" href="enniscorthystaidans.html" target="_blank" rel="noopener noreferrer">Enniscorthy St Aidans</a></li><li class="parish-item" data-name="enniscorthy st senan&#x27;s"><a class="parish-link" href="enniscorthystsenans.html" target="_blank" rel="noopener noreferrer">Enniscorthy St Senan&#x27;s</a></li><li class="parish-item" data-name="ferns"><a class="parish-link" href="fernsparish.html" target="_blank" rel="noopener noreferrer">Ferns</a></li><li class="parish-item" data-name="horeswood"><a class="parish-link" href="horeswood.html" target="_blank" rel="noopener noreferrer">Horeswood</a></li><li class="parish-item" data-name="kilmore"><a class="parish-link" href="kilmoreferns.html" target="_blank" rel="noopener noreferrer">Kilmore</a></li><li class="parish-item" data-name="wexford"><a class="parish-link" href="wexford.html" target="_blank" rel="noopener noreferrer">Wexford</a></li></ul>
+      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="adamstown"><a class="parish-link" href="adamstown.html" target="_blank" rel="noopener noreferrer">Adamstown</a></li><li class="parish-item" data-name="bree"><a class="parish-link" href="bree.html" target="_blank" rel="noopener noreferrer">Bree</a></li><li class="parish-item" data-name="bunclody"><a class="parish-link" href="bunclody.html" target="_blank" rel="noopener noreferrer">Bunclody</a></li><li class="parish-item" data-name="enniscorthy st aidans"><a class="parish-link" href="enniscorthystaidans.html" target="_blank" rel="noopener noreferrer">Enniscorthy St Aidans</a></li><li class="parish-item" data-name="enniscorthy st senan&#x27;s"><a class="parish-link" href="enniscorthystsenans.html" target="_blank" rel="noopener noreferrer">Enniscorthy St Senan&#x27;s</a></li><li class="parish-item" data-name="ferns"><a class="parish-link" href="fernsparish.html" target="_blank" rel="noopener noreferrer">Ferns</a></li><li class="parish-item" data-name="horeswood"><a class="parish-link" href="horeswood.html" target="_blank" rel="noopener noreferrer">Horeswood</a></li><li class="parish-item" data-name="kilmore"><a class="parish-link" href="kilmoreferns.html" target="_blank" rel="noopener noreferrer">Kilmore</a></li><li class="parish-item" data-name="new ross"><a class="parish-link" href="newross.html" target="_blank" rel="noopener noreferrer">New Ross</a></li><li class="parish-item" data-name="wexford"><a class="parish-link" href="wexford.html" target="_blank" rel="noopener noreferrer">Wexford</a></li></ul>
     </section>
   </div>
   <footer class="pp-footer"><div class="footer-inner"><span>© 2026 Parish Press</span><a class="pp-credits-link" href="/credits/">Photo credits</a></div></footer>
@@ -1473,20 +1474,16 @@
     (function() {
       var generated = document.querySelector('.meta');
       if (!generated) return;
-      var text = generated.textContent || '';
-      var match = text.match(/(\d{4})-(\d{2})-(\d{2})/);
-      if (!match) {
-        match = text.match(/(\d{2})[/](\d{2})[/](\d{4})/);
-        if (match) match = [null, match[3], match[2], match[1]];
-      }
-      if (!match) return;
-      var bulletinDate = new Date(match[1] + '-' + match[2] + '-' + match[3]);
-      var now = new Date();
-      var daysSince = Math.floor((now - bulletinDate) / 86400000);
+      // The latest date counts: "The bulletin of 20/12/2026 ... covers this Sunday too, 27/12/2026". Not the one in
+      // "Latest bulletin we have: 13/12/2026 (not this Sunday 27/12/2026)".
+      var text = (generated.textContent || '').replace(/\(not [^)]*\)/g, '');
+      var dates = (text.match(/\d{4}-\d{2}-\d{2}/g) || []).concat((text.match(/\d{2}[/]\d{2}[/]\d{4}/g) || []).map(function(d) { return d.split('/').reverse().join('-'); }));
+      if (!dates.length) return;
+      var daysSince = Math.floor((new Date() - new Date(dates.sort().pop())) / 86400000);
       if (daysSince > 8) {
         var banner = document.createElement('div');
         banner.style.cssText = 'max-width:1100px;margin:12px auto;padding:0 16px;';
-        banner.innerHTML = '<div style="background:#fef2f2;border:1px solid #fca5a5;border-radius:10px;padding:12px 16px;color:#991b1b;font-weight:600;text-align:center;">⚠️ This bulletin is ' + daysSince + ' days old. A newer version may be available — check back after Sunday\'s harvest run.</div>';
+        banner.innerHTML = '<div style="background:#fef2f2;border:1px solid #fca5a5;border-radius:10px;padding:12px 16px;color:#991b1b;font-weight:600;text-align:center;">⚠️ This newsletter is ' + daysSince + ' days old. There may be a newer one: please check with the parish.</div>';
         var page = document.querySelector('.page');
         if (page) page.insertBefore(banner, page.firstChild);
       }
