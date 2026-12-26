@@ -25,7 +25,8 @@
     "21/11/2026: /news/ contains several complete issues on one page. Fetch HTML and print only between successive dated Sunday headings.",
     "01/10/2026 hunt: official directory had no website — live host is kiltubridparish.com.",
     "Weekly bulletin is overwritten HTML on /news/ — top heading Sunday, 27th September 2026 with Mass Times & Intentions (Rantogue / Drumcong) through 4th October.",
-    "print_to_pdf + skip_listing_nav (same Mohill/Culmaine pattern). Page keeps older Sundays below — do not invent a PDF."
+    "print_to_pdf + skip_listing_nav (same Mohill/Culmaine pattern). Page keeps older Sundays below — do not invent a PDF.",
+    "25/12/2026: the newest issue now opens with a line \"Kiltubrid Parish · 20th December 2026\" instead of the heading \"Sunday, 13th December 2026\"; both are read (weekly_html_archive.issue_start)."
   ],
   "do_not": [
     "Do not pin a dated slug — there is only /news/.",
@@ -34,5 +35,7 @@
     "Do not remove skip_listing_nav."
   ],
   "http_first": true,
-  "weekly_html_archive": "dated_sunday_h1"
+  "weekly_html_archive": {
+    "issue_start": "(?:Kiltubrid\\s+Parish\\s*·\\s*|(?<=<h1>)\\s*Sunday,?\\s+)(?P<day>\\d{1,2})(?:st|nd|rd|th)?\\s+(?P<month>[A-Za-z]+)\\s+(?P<year>20\\d\\d)"
+  }
 }

@@ -1,19 +1,36 @@
 {
+  "version": 2,
   "parish_key": "lisdoonvarna",
   "display_name": "Lisdoonvarna / Kilshanny",
   "diocese": "galway",
-  "recorded_date": "2026-10-02",
-  "start_url": "https://www.lisdoonvarnaparish.ie/",
-  "site_type": "link_only",
-  "playbook_type": "link_only",
-  "status": "inactive",
-  "skip": true,
-  "reason": "No this-week bulletin file proved yet on 02/10/2026 \u2014 Galway kitchen-sink still open. Do not invent Facebook PDFs.",
+  "start_url": "https://www.lisdoonvarnaparish.ie/newsletter/",
+  "site_type": "html_text_bulletin",
+  "playbook_type": "html_text_bulletin",
+  "timeout_ms": 60000,
+  "total_timeout_s": 180,
+  "max_bulletin_pages": 8,
+  "recorded_date": "2026-12-25",
+  "example_url": "https://www.lisdoonvarnaparish.ie/newsletter/",
   "steps": [
     {
       "action": "goto",
-      "url": "https://www.lisdoonvarnaparish.ie/"
+      "url": "https://www.lisdoonvarnaparish.ie/newsletter/"
+    },
+    {
+      "action": "print_to_pdf",
+      "skip_listing_nav": true
     }
   ],
-  "version": 1
+  "http_first": true,
+  "weekly_html_archive": {
+    "issue_start": "PARISH OF LISDOONVARNA(?:[^<>0-9]|<[^>]*>){5,120}?(?:(?P<month>[A-Za-z]+)\\s+\\d{1,2}(?:st|nd|rd|th)?\\s*(?:/|and|&amp;)\\s*(?:(?P<month2>[A-Za-z]+)\\s+)?(?P<day>\\d{1,2})(?:st|nd|rd|th)?,*\\s*(?P<year>20\\d\\d))"
+  },
+  "operator_notes": [
+    "25/12/2026: /newsletter/ is one page with every weekend's newsletter typed on it, the newest first, each opening with \"PARISH OF LISDOONVARNA, KILSHANNY, TOOVAHERA, DOOLIN.\" and the weekend (\"December 19/20, 2026\"). A plain request gets it. Only this Sunday's part is printed."
+  ],
+  "do_not": [
+    "Do not print the whole page: it goes back to 2024.",
+    "Do not harvest Facebook.",
+    "Do not use the diocese card (clonfertgalway.ie) as start_url."
+  ]
 }

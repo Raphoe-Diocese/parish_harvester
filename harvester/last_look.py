@@ -11,6 +11,7 @@ website that refuses it is left alone.
 from __future__ import annotations
 
 import html
+import http.client
 import json
 import re
 import ssl
@@ -25,7 +26,7 @@ from functools import lru_cache
 from pathlib import Path
 from urllib.error import HTTPError, URLError
 from urllib.parse import quote, unquote, urljoin, urlparse
-from urllib.request import Request, urlopen
+from urllib.request import HTTPHandler, HTTPSHandler, Request, build_opener
 
 from harvester import human_check, not_there, paper_marks
 from harvester.config import OUR_NAME
@@ -223,6 +224,9 @@ _NOT_NEWS = re.compile(
 _FILE = re.compile(r"\.(pdf|docx?|rtf|jpe?g|png|webp)(?:$|[?#])", re.I)
 _LINK = re.compile(r"<a\b[^>]{0,2000}?href\s*=\s*[\"']([^\"']+)[\"'][^>]*>(.{0,3000}?)</a>", re.I | re.S)
 _FRAME = re.compile(r"<(?:iframe|embed|object|img|source)\b[^>]*?(?:data-src|data-lazy-src|src|data)\s*=\s*[\"']([^\"']+)[\"'][^>]*>", re.I)
+_IFRAME = re.compile(r"<i?frame\b[^>]*?(?:data-src|data-lazy-src|src)\s*=\s*[\"']([^\"']+)[\"']", re.I)
+_NO_PAPER_IN_IT = re.compile(r"youtu|vimeo|facebook|twitter|instagram|/maps|calendar|captcha|stripe|paypal|donat|webcam|mcnmedia|mcn\.live|churchservices|churchtv|ipcam|"
+                             r"widgets\.wp\.com|weather|spotify|soundcloud|generateMap|addtoany|googletagmanager|about:", re.I)
 _DOWNLOAD = re.compile(r"data-downloadurl\s*=\s*[\"']([^\"']+)[\"']", re.I)  # WordPress Download Manager: its button links to "#"
 _IN_CODE = re.compile(r"https?:(?:\\?/){2}(?:[^\s\"'<>()\\]|\\/){1,400}?\.(?:pdf|docx?|rtf)(?=[\"'\\?&<\s])", re.I)
 _DRIVE = re.compile(r"(?:drive|docs)\.google\.com/(?:file/d/|open\?id=|uc\?(?:[^\"']*&)?id=|document/d/)([\w-]{20,})")
@@ -262,12 +266,39 @@ class Look:
         return f"nothing for this Sunday ({said})" + (f"; not proved: {' '.join(self.turned_down[:3])}" if self.turned_down else "")
 
 
+TO_THE_DOOR, AT_THE_DOOR = 30, 240  # seconds: to reach a website, and for it to think. Some old parish websites need three or four minutes for a page (Frank, 25/12/2026)
+
+
+def _patient(kind: type) -> type:
+    """A website that is there but slow is waited for; one that is not there is not."""
+    class Patient(kind):
+        def connect(self):
+            patience, self.timeout = self.timeout, TO_THE_DOOR
+            super().connect()
+            self.sock.settimeout(patience)
+    return Patient
+
+
+class _Http(HTTPHandler):
+    def http_open(self, req):
+        return self.do_open(_patient(http.client.HTTPConnection), req)
+
+
+class _Https(HTTPSHandler):
+    def https_open(self, req):
+        return self.do_open(_patient(http.client.HTTPSConnection), req, context=self._context)
+
+
+def urlopen(request: Request, timeout: float, context=None):
+    return build_opener(_Http, _Https(context=context)).open(request, timeout=timeout)
+
+
 def plain_get(url: str, cap: int = 2_000_000) -> tuple[int, str, bytes, str]:
     """(status, type, body, final address) for a plain, honest request; a broken certificate is read past, as the harvest does."""
     request = Request(quote(url, safe=":/?&=#%+~,;@!$'()*[]"), headers={"User-Agent": OUR_NAME, "Accept": "*/*"})
     for context in (None, ssl._create_unverified_context()):
         try:
-            with urlopen(request, timeout=25, context=context) as r:
+            with urlopen(request, timeout=AT_THE_DOOR, context=context) as r:
                 return r.status, r.headers.get("Content-Type", ""), r.read(cap), r.geturl()
         except HTTPError as exc:
             body = exc.read(20_000)  # "Just a moment..." comes with a 403 or a 503
@@ -276,6 +307,9 @@ def plain_get(url: str, cap: int = 2_000_000) -> tuple[int, str, bytes, str]:
             if context is not None or not isinstance(exc.reason, ssl.SSLError):
                 raise
     return 0, "", b"", url
+
+
+_WAITED_FOR: set[str] = set()  # websites that this run asked with patience
 
 
 def shape(url: str) -> str:
@@ -292,6 +326,11 @@ def links_on(body: str, base: str) -> list[tuple[str, str]]:
     out += [(m[1], " ".join(re.findall(r"(?:alt|title)\s*=\s*[\"']([^\"']+)", m[0], re.I))) for m in _FRAME.finditer(body)]
     out += [(m[1], "") for m in _DOWNLOAD.finditer(body)]
     out += [(m[0].replace("\\/", "/"), "") for m in _IN_CODE.finditer(body)]
+    for m in re.finditer(r"pdfemb-data=([\w%+/=-]+)", body):  # WordPress's PDF Embedder hides the file's address in its own (Holywood)
+        from harvester.replay import _decode_pdfemb_data_url
+
+        if hidden := _decode_pdfemb_data_url(m[1]):
+            out.append((hidden, ""))
     if m := re.search(r"<base\b[^>]{0,300}?href\s*=\s*[\"']([^\"']+)", body, re.I):  # Malahide: every link is meant from there
         base = urljoin(base, html.unescape(m[1]))
     done, whole = set(), []
@@ -359,6 +398,12 @@ def day_named(text: str, target: date, url: str = "", parish: str = "") -> date 
     found = date_from_label(spaced, target, url) or liturgical_date_from_text(sundays, target.year) or _irish_month_date(spaced)
     if found is None and (exact := _dates_with_a_year(spaced)):  # 27/12/2026
         found = min(exact, key=lambda day: abs((day - target).days))
+    if (found is None or abs((found - target).days) > 180) and (m := re.search(r"(?<!\d)(\d\d)(0[1-9]|1[0-2])([0-3]\d)(?!\d)", spaced)):
+        try:  # "Glengoole_261227_001.jpg", the year first: it was read as 26/12/2027
+            first = date(2000 + int(m[1]), int(m[2]), int(m[3]))
+            found = first if abs((first - target).days) <= 70 else found
+        except ValueError:
+            pass
     if found is None:  # "newsletter-fourth-sunday-in-advent"
         near = sorted((target + timedelta(days=7 * n) for n in range(-8, 9)), key=lambda day: abs((day - target).days))
         found = next((day for named in church_sundays_named(sundays) for day in near if is_church_sunday(named, day)), None)
@@ -493,6 +538,130 @@ def page_series(url: str, offered) -> list[str]:
     return [url]
 
 
+# ── Pictures that nobody dated ──────────────────────────────────────────
+# "scann1.jpg" and "scann2.jpg" on the bulletin page of St Patrick's, Dundalk; "20th-1_orig.jpg" of Inniscarra; Kinnegad's have no name at all. The page
+# is the newsletter page, so they are fetched and read, and proof() decides by what is printed on them.
+
+_PICTURE = re.compile(r"\.(?:jpe?g|png|webp)(?:$|[?#/])|//lh\d[\w-]*\.googleusercontent\.com/sitesv", re.I)
+_JUST_NEWS = re.compile(r"/(?:latest|parish|current|weekly)?[-_]?news(?:\.\w{3,4})?/?$", re.I)  # glengoole.net/pages/news.html, inniscarraparish.com/news.html
+_SIDE_DOOR = re.compile(r"[?&](?:share|replytocom|ical|print|like_comment)=|/i?cal/?$|/feed/?$", re.I)  # "?share=twitter" shut ballymoreanddrumraneyparishes.ie to us
+_LOOSE = 6  # pictures fetched for one parish
+
+
+def _whole_picture(url: str) -> str:
+    """The picture as it was put up, not the small copy on the page: the small one is hard to read, for the reader too."""
+    if m := re.match(r"(https?://static\.wixstatic\.com/media/[^/?]+)/v1/", url):
+        return m[1]
+    return re.sub(r"\?(?:(?:w|h|fit|resize|ssl|quality)=[^&]*&?)+$", "", url) if "/wp-content/uploads/" in url else url
+
+
+def _folder(url: str) -> str:
+    return "/".join(urlparse(url).path.lower().split("/")[-3:-1])
+
+
+def loose_pictures(links: list[tuple[str, str]], target: date, news_page: bool, before: set[str], parish: str = "") -> list[tuple[str, str]]:
+    """(address, name) of the pictures on a page that can be an undated newsletter, in the order of the page. *before*: the folders where
+    this parish's newsletters stood as pictures; from there one is taken off any page (Ardboe's website has only one)."""
+    out: list[tuple[str, str]] = []
+    for url, words in links:
+        name = unquote(urlparse(url).path).rstrip("/").rsplit("/", 1)[-1]
+        if not _PICTURE.search(url) or not (news_page or _folder(url) in before) or any(whole == _whole_picture(url) for whole, _ in out):
+            continue
+        said = f"{words} {name}"
+        if _NOT_NEWS.search(said) and not _NEWS.search(said) or day_named(words, target, url, parish) or day_named(name, target, url, parish):
+            continue  # one that names its day is on offer already, or it is of another week
+        if re.search(r"-(?:\d{2}|[12]\d\d)x\d{2,3}\.\w+$|/themes/|/plugins/", url) or (m := re.search(r"/w_(\d+),h_(\d+)", url)) and min(int(m[1]), int(m[2])) < 90:
+            continue
+        if (m := re.search(r"/(20\d\d)/(0[1-9]|1[0-2])/", url)) and date(int(m[1]), int(m[2]), 1) < (target - timedelta(days=10)).replace(day=1):
+            continue
+        out.append((_whole_picture(url), name))
+    return out
+
+
+def next_page(name: str, other: str) -> bool:
+    """Are these two pictures pages of one newsletter: "scann1" and "scann2", "20th-1_orig" and "20th-2_orig", "image2-6" and "image1-14"?"""
+    bare = [re.sub(r"\.\w{3,4}$", "", unquote(n).lower()) for n in (name, other)]
+    bare = [re.sub(r"(?<=\d)-\d{1,2}$", "", n) for n in bare] if re.sub(r"\d+", "#", bare[0]) == re.sub(r"\d+", "#", bare[1]) and all(re.search(r"[a-z]\d-\d{1,2}$", n) for n in bare) else bare
+    if re.sub(r"\d+", "#", bare[0]) != re.sub(r"\d+", "#", bare[1]):
+        return False
+    apart = [(int(a), int(b)) for a, b in zip(re.findall(r"\d+", bare[0]), re.findall(r"\d+", bare[1])) if a != b]
+    return len(apart) == 1 and abs(apart[0][0] - apart[0][1]) == 1 and max(apart[0]) <= 8
+
+
+def _clear(blob: bytes) -> bytes | None:
+    """The picture without the black bars of a phone's screenshot, twice as big when it is small, so that it can be read. None: it is clear as it is."""
+    import io
+
+    from PIL import Image, ImageOps
+
+    try:
+        with Image.open(io.BytesIO(blob)) as opened:
+            image = ImageOps.exif_transpose(opened).convert("L" if opened.mode == "L" else "RGB")
+        grey = image.convert("L").resize((100, 200))
+        rows = [y for y in range(200) if sum(grey.crop((0, y, 100, y + 1)).tobytes()) > 6000]
+        cols = [x for x in range(100) if sum(grey.crop((x, 0, x + 1, 200)).tobytes()) > 8000]
+        if not rows or not cols:
+            return None
+        box = (cols[0] * image.width // 100, rows[0] * image.height // 200, (cols[-1] + 1) * image.width // 100, (rows[-1] + 1) * image.height // 200)
+        cut = image.crop(box) if box[3] - box[1] < 0.9 * image.height or box[2] - box[0] < 0.9 * image.width else image
+        if cut is image and max(image.size) >= 1700:
+            return None
+        if max(cut.size) < 1700:
+            times = min(3, -(-1700 // max(cut.size)))
+            cut = cut.resize((cut.width * times, cut.height * times), Image.LANCZOS)
+        cut.save(out := io.BytesIO(), "JPEG", quality=88)
+        return out.getvalue()
+    except Exception:  # noqa: BLE001 - no picture that we can open
+        return None
+
+
+def _like_a_page(blob: bytes) -> bool:
+    """Paper is light and as big as a page: no logo, no photograph in the dark. It spares the slow reader a look."""
+    import io
+
+    from PIL import Image
+
+    try:
+        with Image.open(io.BytesIO(blob)) as image:
+            if min(image.size) < 500 or max(image.size) > 2.4 * min(image.size):
+                return False
+            grey = image.convert("L").resize((60, 60)).tobytes()
+    except Exception:  # noqa: BLE001 - no picture that we can open
+        return False
+    return sum(shade > 130 for shade in grey) > 0.5 * len(grey)
+
+
+def _says_enough(blob: bytes) -> bool:
+    """One quick reading: a page of words with a Mass among them? Only then is it worth the slow proof."""
+    import io
+
+    from PIL import Image
+
+    from ocr import sparse_page_ocr as reader
+
+    try:
+        with Image.open(io.BytesIO(blob)) as image:
+            image.thumbnail((1700, 1700))
+            text = reader._tesseract_image(image.convert("L"), psm=3)
+    except Exception:  # noqa: BLE001 - what cannot be read shows nothing
+        return False
+    return len(re.findall(r"[^\W\d_]{3,}", text)) >= 60 and bool(_MASS.search(text) or re.search(r"\banniversar|\bintentions\b", text, re.I))
+
+
+def _of_an_earlier_week(pdf: Path, target: date, parish: str) -> bool:
+    """Does this page say itself that it is of an earlier Sunday?"""
+    from harvester import keep_this_week as kw
+    from harvester.bulletin_freshness import saved_bulletin_issue_date
+    from harvester.liturgical import church_sundays_named, is_church_sunday
+
+    text = kw._read_picture(pdf)
+    found, _ = saved_bulletin_issue_date(pdf, target=target)
+    sundays = church_sundays_named(withoutnames_parish(text[:400], parish))
+    dates = kw._first_heading_dates([text], target)
+    first = target - timedelta(days=1)
+    return found is not None and found < first or bool(dates) and max(dates) < first or bool(sundays) and not any(is_church_sunday(named, target) for named in sundays)
+
+
 _NOT_THE_NAME = frozenset("parish parishes saint church cathedral upper lower includes including with and the for of st our lady".split())
 _SAINTS = frozenset("""patricks patrick marys mary josephs joseph brigids brigid johns john michaels michael peters peter pauls paul annes anne teresas columbas columba columbans columban finbarrs colmcilles colmans
     kevins laurences pius bernadettes vincents francis agnes oliver plunkett plunketts malachys gerards holy family sacred heart christ king cross rosary spirit assumption immaculate conception queen
@@ -617,6 +786,10 @@ def proof(pdf: Path, url: str, target: date, last: Path | None, last_url: str, s
     if not _is_a_newsletter(text, typed, called) or _NOT_NEWS.search(name) and not _NEWS.search(name) and not as_before:
         return ""
     start = week_window(target)[0]
+    if not typed and (heads := kw._first_heading_dates([seen], target)) and max(heads) < start and max(heads).weekday() >= 5:
+        return ""  # the same picture: its first date is of last weekend, wherever the reader found the title
+    if not typed and (sundays := church_sundays_named(withoutnames_parish(text[:400], parish))) and not any(is_church_sunday(named, target) for named in sundays):
+        return ""  # Kinnegad's picture of 20/12 prints "26/27 Dec." as well, but it is headed "Fourth Sunday of Advent"
     found, _ = saved_bulletin_issue_date(pdf, target=target)
     if found in (target, target - timedelta(days=1)):  # so on all but two of the 416 newsletters of 20/12 that print one
         return "this Sunday's date is printed on it"
@@ -654,6 +827,15 @@ def _pages(pdf: Path) -> int:
         return 0
 
 
+def _read_for(key: str, pdf: Path, target: date) -> bool:
+    """Is this the file that a person read for this very Sunday? Ballyboden's of 27/12/2026 was put up here on the 25th: on the Sunday it is no old paper."""
+    from harvester import keep_this_week as kw
+    from harvester.bulletin_freshness import pdf_sha256
+
+    note = kw._noted(kw.person_read_json(), target.isoformat()).get(key) if key else None
+    return isinstance(note, dict) and note.get("sha256") == pdf_sha256(pdf)
+
+
 def _reads_like_one(body: str, target: date) -> bool:
     """Is the newsletter itself on this web page, or does it only say "will be here shortly"?"""
     from harvester import keep_this_week as kw
@@ -664,11 +846,13 @@ def _reads_like_one(body: str, target: date) -> bool:
 
 
 def find(target: date, trail: dict[str, str], starts: list[str], dest: Path, *, own: bool = True, last: Path | None = None, parish: str = "", key: str = "",
-         on_file: dict[str, dict] | None = None, is_ours=lambda file: False, get=plain_get, seconds: float = 100, pause: float | None = None, look: Look | None = None) -> Look:
+         on_file: dict[str, dict] | None = None, is_ours=lambda file: False, get=plain_get, seconds: float = 100, pause: float | None = None, look: Look | None = None,
+         no_reading_after: float | None = None) -> Look:
     """This Sunday's newsletter of one parish. *trail*: {Sunday: address} of earlier ones; *starts*: pages of its website.
 
     *own*: the website is not a diocese's or a webcam company's; there only the parish's own page and its next address count.
-    *on_file*: parish_status.json, for the names of the parishes on the same website.
+    *on_file*: parish_status.json, for the names of the parishes on the same website. *no_reading_after*: undated pictures are slow to read; the
+    clock (time.monotonic) after which there is no time for them.
     """
     look = look or Look()
     end = time.monotonic() + seconds
@@ -681,22 +865,35 @@ def find(target: date, trail: dict[str, str], starts: list[str], dest: Path, *, 
     offers: dict[str, Offer] = {}
     quiet: dict[str, float] = {}
     wordpress = {_host(url) for _, url in before if WORDPRESS.search(url)}
+    loose: dict[str, str] = {}  # pictures without a date on its newsletter page: {address: name}, in the order of the page
+    stood = {_folder(url) for _, url in before if _PICTURE.search(url) and not re.search(r"\d", _folder(url))}
+
+    waited = 0.0
 
     def fetch(url: str, cap: int = 2_000_000):
+        nonlocal end, waited
         host = urlparse(url).netloc
-        if url in tried or host in shut or human_check.left_alone(url) or not_there.silent(url) or time.monotonic() > end:
-            return None
+        if url in tried or host in shut or human_check.left_alone(url) or time.monotonic() > end or not_there.silent(url) and host in _WAITED_FOR:
+            return None  # one that gave the harvest's hasty tries no answer gets one patient visit in a run
+        _WAITED_FOR.add(host)
         tried.add(url)
         for again in (False, True):
             time.sleep(max(0.0, quiet.get(host, 0.0) - time.monotonic()))  # one question a second for a volunteer's website
             quiet[host] = time.monotonic() + (pause if not again else 3 * pause)
+            began = time.monotonic()
             try:
                 status, kind, body, final = get(url, cap)
                 not_there.answered(url)
+                more = min(max(0.0, time.monotonic() - began - 5), 240 - waited)  # a slow website keeps its time for the newsletter itself
+                end, waited = end + more, waited + more
                 break
             except Exception as exc:  # noqa: BLE001 - it hung up on us, or did not answer
                 look.asked.append(f"{type(exc).__name__} {url}"[:200])
-                not_there.no_answer(url)
+                late = isinstance(exc, TimeoutError) or "timed out" in str(exc)
+                not_there.no_answer(url, waited=late)
+                if late:
+                    shut.add(host)  # it was waited for long enough: asking again does not make it faster
+                    return None
                 if again or time.monotonic() > end:
                     return None
         look.asked.append(f"{status} {url}"[:200])
@@ -718,16 +915,21 @@ def find(target: date, trail: dict[str, str], starts: list[str], dest: Path, *, 
         return good
 
     def judge(blobs: list[bytes], url: str, said: str = "", named: bool = True) -> bool:
-        if not _as_pdf(blobs, dest):
-            return False
-        if is_ours(dest):
-            if look.met_ours is None:
-                look.met_ours = dest.rename(dest.with_suffix(".ours.pdf"))
-            return False
-        look.why = "" if a_neighbours(key, url, last_url, on_file or {}) else proof(dest, url, target, last, last_url, said, named, parish, key)
-        if look.why:
-            look.url, look.file = url, dest
-            return True
+        clear = [_clear(blob) if blob[:5] != b"%PDF-" else None for blob in blobs]
+        for version in [blobs, [better or blob for better, blob in zip(clear, blobs)]] if any(clear) else [blobs]:
+            if not _as_pdf(version, dest):
+                continue
+            if is_ours(dest):
+                if _read_for(key, dest, target):
+                    look.url, look.file, look.why = url, dest, "a person read this very file and found it to be this Sunday's"
+                    return True
+                if look.met_ours is None:
+                    look.met_ours = dest.rename(dest.with_suffix(".ours.pdf"))
+                return False
+            look.why = "" if a_neighbours(key, url, last_url, on_file or {}) else proof(dest, url, target, last, last_url, said, named, parish, key)
+            if look.why:
+                look.url, look.file = url, dest
+                return True
         look.turned_down.append(url[-110:])
         dest.unlink(missing_ok=True)
         return False
@@ -746,10 +948,10 @@ def find(target: date, trail: dict[str, str], starts: list[str], dest: Path, *, 
     # 1. The address it should have, and the address that never changes.
     guesses = [g for week, url in before[:3] for g in next_addresses(url, date.fromisoformat(week), target)]
     same_every_week = [url for url, n in Counter(url for _, url in before).items() if n > 1][:2]
-    loose: set[str] = set()  # websites that take any name: guessing there brings nothing new
+    any_name: set[str] = set()  # websites that take any name: guessing there brings nothing new
     read: dict[str, tuple] = {}  # pages that were opened here and are gone through below
     for url in dict.fromkeys([*guesses[:14], *same_every_week]):
-        if (guess := url not in same_every_week) and (_host(url) in loose or not_there.gone(url)):
+        if (guess := url not in same_every_week) and (_host(url) in any_name or not_there.gone(url)):
             continue
         got = fetch(url, 25_000_000)
         if got is None:
@@ -761,7 +963,7 @@ def find(target: date, trail: dict[str, str], starts: list[str], dest: Path, *, 
             return look
         if guess and "html" not in got[0]:  # the paper does not say it: is the name in the address worth something here?
             if takes_any_name(url, got[1]):
-                loose.add(_host(url))
+                any_name.add(_host(url))
             elif keep([got[1]], url):
                 return look
         if "html" in got[0] and not _FILE.search(url) and urlparse(got[2]).path.strip("/") == urlparse(url).path.strip("/") and day_named(url.rstrip("/").rsplit("/", 1)[-1], target, url) == target:
@@ -769,6 +971,7 @@ def find(target: date, trail: dict[str, str], starts: list[str], dest: Path, *, 
     # 2. Its pages: the newsletter page first, then the front page, then what they call the newsletter.
     pages = [url for url in dict.fromkeys([*read, *starts]) if url and not _FILE.search(url)]
     opened, ours_there = 0, False
+    framed: set[str] = set()  # pages in the frames of the newsletter page, frames in frames too
     while pages and opened < 8:
         page = pages.pop(0)
         got = read.pop(page, None) or fetch(page)
@@ -786,13 +989,25 @@ def find(target: date, trail: dict[str, str], starts: list[str], dest: Path, *, 
         if WORDPRESS.search(words):
             wordpress |= {_host(page), _host(final)}
         links = links_on(words, final)
+        news = bool(_NEWS.search(final)) or page in framed
+        if news or _JUST_NEWS.search(urlparse(final).path):
+            for src in _IFRAME.findall(words):
+                inside = urljoin(final, html.unescape(src.strip())).split("#")[0]
+                if inside.startswith("http") and not _FILE.search(unquote(inside)) and not _DRIVE.search(inside) and "pdfemb-data=" not in inside \
+                        and not _NO_PAPER_IN_IT.search(inside) and inside not in tried and inside not in framed and len(framed) < 4:
+                    framed.add(inside)
+                    pages.insert(0, inside)
+        if not of_many(final):
+            for url, name in loose_pictures(links, target, bool(news or _JUST_NEWS.search(urlparse(final).path)), stood, parish):
+                loose.setdefault(url, name)
         ours_there = ours_there or any(unquote(url) == unquote(last_url) for url, _ in links)
-        for offer in offers_on(links, target, shapes, bool(_NEWS.search(final)), parish=parish):
+        for offer in offers_on(links, target, shapes, news, parish=parish):
             if offer.url not in tried and offer.score > (offers[offer.url].score if offer.url in offers else 0):
                 offers[offer.url] = offer
         if not of_many(final):
             for url, words in links:
-                if _host(url) == _host(final) and not _FILE.search(url) and _NEWS.search(f"{words} {urlparse(url).path}") and not _NOT_NEWS.search(words) \
+                if _host(url) == _host(final) and not _FILE.search(url) and not _SIDE_DOOR.search(url) \
+                        and (_NEWS.search(f"{words} {urlparse(url).path}") or _JUST_NEWS.search(urlparse(url).path)) and not _NOT_NEWS.search(words) \
                         and url not in pages and url not in tried and len(pages) < 10 and day_named(f"{words} {url}", target, url) is None:
                     pages.append(url)
     # 3. WordPress keeps a list of what was put up, the newest first.
@@ -827,6 +1042,38 @@ def find(target: date, trail: dict[str, str], starts: list[str], dest: Path, *, 
                 return look
         look.page, look.said = offer.url, "" if offer.guessed else f"{offer.said} {unquote(offer.url).rstrip('/').rsplit('/', 1)[-1]}"  # or be it: for the browser to print
         whole = _reads_like_one(got[1].decode("utf-8", "ignore"), target)
+    # 5. The pictures without a date: the first on the page that proves itself, with the pages beside it.
+    def in_time() -> bool:
+        return no_reading_after is None or time.monotonic() < no_reading_after
+
+    if not look.page and loose and in_time():
+        shown = [(url, name, _clear(got[1]) or got[1]) for url, name in list(loose.items())[:_LOOSE] if (got := fetch(url, 25_000_000)) is not None and _like_a_page(got[1])]
+        judged = 0
+        for n, (url, name, blob) in enumerate(shown):
+            with _ONE_READER:
+                if not in_time() or judged == 3:
+                    break
+                worth = _says_enough(blob)
+            if not worth:
+                continue
+            judged += 1
+            if not keep([blob], url, "newsletter"):
+                continue
+            leaves = [(url, name, blob)]
+            for step in (-1, 1):
+                m = n + step
+                while 0 <= m < len(shown) and next_page(leaves[0 if step < 0 else -1][1], shown[m][1]):
+                    page = dest.with_suffix(".page.pdf")
+                    with _ONE_READER:
+                        good = _as_pdf([shown[m][2]], page) and not _of_an_earlier_week(page, target, parish)
+                        page.unlink(missing_ok=True)
+                    if not good:
+                        break
+                    leaves.insert(0, shown[m]) if step < 0 else leaves.append(shown[m])
+                    m += step
+            if len(leaves) > 1 and not keep([leaf[2] for leaf in leaves], leaves[0][0], "newsletter"):
+                keep([blob], url, "newsletter")
+            return look
     if ours_there and not look.page and not any(offer.score >= 45 for offer in offers.values()):
         take(last_url)  # nothing for this Sunday on its pages, and our paper still is: keep_this_week.py weighs that in the Christmas break
     return look
@@ -925,13 +1172,15 @@ def last_look(results: list, entries: list, target: date, raw_dir: Path, *, prin
         jobs.append((place, entry, row, trail, list(dict.fromkeys([*starts, *([root] if root else [])])), bool(own)))
     jobs.sort(key=lambda job: (job[1].key in again, not job[3]))  # time can run out: first those with nothing, that had newsletters before
 
+    no_reading_after = time.monotonic() + 0.4 * minutes * 60  # reading a picture takes 10 seconds, and all wait for one reader
+
     def visit(job):
         _, entry, row, trail, starts, own = job
         ours = kw._published_pdf(entry.key, published_root)
         look = Look()
         dest = Path(raw_dir) / "last_look" / f"{entry.key}.pdf"
         try:
-            return find(target, trail, starts, dest, own=own, last=ours, parish=entry.display_name, key=entry.key, on_file=rows, is_ours=lambda file: kw._is_that_paper(row, ours, file), get=get, look=look)
+            return find(target, trail, starts, dest, own=own, last=ours, parish=entry.display_name, key=entry.key, on_file=rows, is_ours=lambda file: kw._is_that_paper(row, ours, file), get=get, look=look, no_reading_after=no_reading_after)
         except Exception as exc:  # noqa: BLE001 - a second look must never cost a diocese its harvest
             look.asked.append(f"{type(exc).__name__}: {exc}"[:200])
             return look
