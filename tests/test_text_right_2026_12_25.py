@@ -263,3 +263,13 @@ def test_a_name_with_a_sign_against_it_stays(line):
     names = re.findall(r"[^\W\d_]{4,}", line)
     said = cb.clean_ocr_line(line)
     assert all(name in said for name in names), said
+
+
+def test_a_websites_menu_is_no_part_of_the_newsletter():
+    """Achonry-Mullinabreena. What a parish itself writes stays, also when it says "Contact Us" or "News"."""
+    menu = ["Home", "News", "Diary", "Church", "Gallery", "Community", "Message Board", "Our Mission", "Contact Us"]
+    foot = ["Home | News | Diary | Gallery | Message board | Contact us", "© Copyright 2009 Achonry Mullinabreena. All rights reserved. Admin | Terms and Conditions | Privacy Policy | Design by: X"]
+    paper = ["Sundays of December 10am: Nonie Marren", "Thank you. Happy Christmas everyone."]
+    assert te.without_the_sites_menu([paper[0], *menu, paper[1], *foot]) == paper
+    own = ["Contact Us", "Tel: 042 9740027", "News", "Home", "Mary Kelly, late of Home Farm", "Church | Hall | John Home | Mary Gallery", "Texts © Liturgy Commission. All rights reserved."]
+    assert te.without_the_sites_menu(own) == own

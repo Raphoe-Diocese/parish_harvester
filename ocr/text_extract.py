@@ -296,10 +296,40 @@ def _page_lines_with_headings(page) -> list[str]:
         printed.append(rows)
     lines, faults = _in_reading_order(printed)
     try:
-        return _tables_by_row(page, printed, lines, faults)
+        lines = _tables_by_row(page, printed, lines, faults)
     except Exception as exc:  # noqa: BLE001 - a strange table never costs the page its words
         print(f"  A table was left as it stands in the PDF ({type(exc).__name__}: {exc}).")
-        return lines
+    return without_the_sites_menu(lines)
+
+
+_MENU_WORDS = frozenset(
+    "home|news|diary|church|churches|gallery|photo gallery|community|message board|our mission|contact us|contact|about us|about|history|links|events|calendar|newsletter|"
+    "newsletters|parish newsletter|bulletin|mass times|sacraments|safeguarding|privacy policy|cookies policy|cookie policy|terms and conditions|sitemap|site map|admin|search|"
+    "login|log in|donate|webcam|schools|location|services|resources".split("|"))
+
+
+def without_the_sites_menu(lines: list[str]) -> list[str]:
+    """A newsletter that is a page of the parish's website is printed with the site's menu and its last line (Achonry-Mullinabreena). Out goes only
+    what is nothing else: five or more of a menu's words, one below the other from "Home" on or in one line with bars between them, and a
+    line of copyright with the site's rules or its maker."""
+    word = lambda line: re.sub(r"\s+", " ", line.lstrip("#").strip()).lower()  # noqa: E731
+    out: list[str] = []
+    n = 0
+    while n < len(lines):
+        end = n
+        while end < len(lines) and word(lines[end]) in _MENU_WORDS:
+            end += 1
+        if word(lines[n]) == "home" and end - n >= 5:
+            n = end
+            continue
+        parts = [part for part in (word(part) for part in re.split(r"[|•·]", lines[n])) if part]
+        menu = len(parts) >= 4 and "home" in parts and all(part in _MENU_WORDS for part in parts)
+        rights = re.search(r"copyright|©", lines[n], re.I) and re.search(r"all rights reserved", lines[n], re.I) and re.search(
+            r"privacy policy|terms and conditions|design(?:ed)? by", lines[n], re.I) and len(lines[n]) < 220
+        if not menu and not rights:
+            out.append(lines[n])
+        n += 1
+    return out
 
 
 def _tables_by_row(page, printed: list[list[dict]], lines: list[str], faults: int) -> list[str]:
