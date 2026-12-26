@@ -1126,11 +1126,14 @@
 <p>25/12 As arranged</p>
 <p>27/12 As arranged</p>
 <p>St Mary&#x27;s Primary School wishes the whole Parish Community a Merry Christmas.</p>
-<p>We invite applications for entry to P1 September 27. The EA admissions online Portal will be open for applications between 6th and 20th January.</p>
+<p>We invite applications for entry to P1 September 27. The admissions online Portal will be open for applications between 6th and 20th January.</p>
 <p>Further information including prospectus and admission criteria are available on the school website <a href="https://www.stmarysps.com" target="_blank" rel="noopener noreferrer">www.stmarysps.com</a>.</p>
 <p>Prospective parents who were unable to attend our open afternoon, are welcome to contact the school if they wish to arrange a visit.</p>
-<p>Clogher don Óige invites young people (16-18) from across the Diocese of Clogher to join the diocesan pilgrimage to Lourdes from Friday 2 to Wednesday 7 July 2027. Young pilgrims will help care for others, take part in prayer and liturgies, and make friends with young people from neighbouring parishes.</p>
-<p>To find out more and complete the expression of interest form, please visit <a href="https://www.clogherdonoige.org/lourdes" target="_blank" rel="noopener noreferrer">www.clogherdonoige.org/lourdes</a> by Wednesday 23 December 2026. Families and parishioners are warmly encouraged to pass this invitation on to a young person who might like to take part.</p>
+<p>Clogher don Óige invites young people (16-18) from across the Diocese of Clogher to join the diocesan pilgrimage to Lourdes from</p>
+<p>Friday 2 to</p>
+<p>Wednesday 7 July 2027. Young pilgrims will help care for others, take part in prayer and liturgies, and make friends with young people from neighbouring parishes.</p>
+<p>To find out more and complete the expression of interest form, please visit <a href="https://www.clogherdonoige.org/lourdes" target="_blank" rel="noopener noreferrer">www.clogherdonoige.org/lourdes</a> by</p>
+<p>Wednesday 23 December 2026. Families and parishioners are warmly encouraged to pass this invitation on to a young person who might like to take part.</p>
 <h3 class="b-head">RECENTLY DECEASED</h3>
 <p>We pray for all our recently deceased. May they rest in peace.</p>
 <p>Parish Contributions: (Previous Weekend)</p>
@@ -1459,16 +1462,20 @@
     (function() {
       var generated = document.querySelector('.meta');
       if (!generated) return;
-      // The latest date counts: "The bulletin of 20/12/2026 ... covers this Sunday too, 27/12/2026". Not the one in
-      // "Latest bulletin we have: 13/12/2026 (not this Sunday 27/12/2026)".
-      var text = (generated.textContent || '').replace(/\(not [^)]*\)/g, '');
-      var dates = (text.match(/\d{4}-\d{2}-\d{2}/g) || []).concat((text.match(/\d{2}[/]\d{2}[/]\d{4}/g) || []).map(function(d) { return d.split('/').reverse().join('-'); }));
-      if (!dates.length) return;
-      var daysSince = Math.floor((new Date() - new Date(dates.sort().pop())) / 86400000);
+      var text = generated.textContent || '';
+      var match = text.match(/(\d{4})-(\d{2})-(\d{2})/);
+      if (!match) {
+        match = text.match(/(\d{2})[/](\d{2})[/](\d{4})/);
+        if (match) match = [null, match[3], match[2], match[1]];
+      }
+      if (!match) return;
+      var bulletinDate = new Date(match[1] + '-' + match[2] + '-' + match[3]);
+      var now = new Date();
+      var daysSince = Math.floor((now - bulletinDate) / 86400000);
       if (daysSince > 8) {
         var banner = document.createElement('div');
         banner.style.cssText = 'max-width:1100px;margin:12px auto;padding:0 16px;';
-        banner.innerHTML = '<div style="background:#fef2f2;border:1px solid #fca5a5;border-radius:10px;padding:12px 16px;color:#991b1b;font-weight:600;text-align:center;">⚠️ This newsletter is ' + daysSince + ' days old. There may be a newer one: please check with the parish.</div>';
+        banner.innerHTML = '<div style="background:#fef2f2;border:1px solid #fca5a5;border-radius:10px;padding:12px 16px;color:#991b1b;font-weight:600;text-align:center;">⚠️ This bulletin is ' + daysSince + ' days old. A newer version may be available — check back after Sunday\'s harvest run.</div>';
         var page = document.querySelector('.page');
         if (page) page.insertBefore(banner, page.firstChild);
       }

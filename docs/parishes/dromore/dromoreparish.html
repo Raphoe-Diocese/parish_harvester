@@ -1095,29 +1095,45 @@
 <p>Seamus Lavery, Castlevennon rd.</p>
 <p>The Lourdes committee</p>
 <p>Christmas Bingo</p>
-<p>On Sunday 20th December 3pm in Annaclone hall We will also be raffling a Christmas hamper and handmaid crib, tickets are available from any committee member and will be raffled on the day.</p>
+<p>On Sunday 20th December 3pm in Annaclone hall</p>
+<p>We will also be raffling a Christmas hamper and</p>
+<p>handmaid crib, tickets are available from any</p>
+<p>committee member and will be raffled on the day.</p>
 <p>Christmas Whist</p>
 <p>Many Thanks to all who donated to our Christmas</p>
 <p>Whist: John Gamble (Funeral Director), Hannon’s</p>
 <p>Lurgan, R&amp;B Heslip, Lurgan Veterinary Clinic,</p>
-<p>R &amp; J Lyness, Nearby, John Rooney Meats, Supervalu</p>
+<p>&amp; Lyness, Nearby, John Rooney Meats, Supervalu</p>
 <p>Dromore, The Market Bar &amp; The Halfway House,</p>
 <p>Ballela G.A.C</p>
 <p>“Light Up Ballela Vehicle Run”</p>
-<p>Sun 27th Dec Registration 2pm at Ballela school, Run starts 4pm. Children’s Mini-tractor run in school playground, activities, Burgers and raffle.</p>
-<p>Trophies for best tractor and selection boxes for best kid’s tractor.</p>
+<p>Sun 27th Dec Registration 2pm at Ballela school, Run</p>
+<p>starts 4pm. Children’s Mini-tractor run in school</p>
+<p>playground, activities, Burgers and raffle. Trophies</p>
+<p>for best tractor and selection boxes for best kid’s</p>
+<p>tractor.</p>
 <p>Blood donation session</p>
 <p>1st Presbyterian Church Hall, Diamond Rd, Dromore.</p>
 <p>Thursday 24th December from 10am to 3pm.</p>
-<p>Please see poster in church porch to book an appoint or scan PR code.</p>
+<p>Please see poster in church porch to book an</p>
+<p>appoint or scan PR code.</p>
 <p>Newry Cathedral Shop</p>
-<p>We are encouraging all parishioners to support the Cathedral Shop on the Mall as that is of benefit to the parish.</p>
-<p>There is a wide selection of religious goods, Christmas Mass Bouquets, Christmas Cards, and gifts.</p>
-<p>Every pound you spend in the Cathedral Shop is of benefit to the parish.</p>
+<p>We are encouraging all parishioners to support the</p>
+<p>Cathedral Shop on the Mall as that is of benefit to</p>
+<p>the parish. There is a wide selection of religious</p>
+<p>goods, Christmas Mass Bouquets, Christmas Cards,</p>
+<p>and gifts. Every pound you spend in the Cathedral</p>
+<p>Shop is of benefit to the parish.</p>
 <p>SVDP Christmas Door Collection</p>
-<p>Sunday 20th of December in both churches, many thanks for your continuing support to help families in need.</p>
+<p>Sunday 20th of December in both churches, many</p>
+<p>thanks for your continuing support to help families</p>
+<p>in need.</p>
 <p>Assumption Grammar School</p>
-<p>Assumption Grammar School’s Open Day will take place on Saturday 9th January 2027 from 10:00am to 1:00pm. Principal’s Address: 10:00am &amp; 11:30am. We look forward to meeting prospective P6 &amp; P7 pupils, and those wishing to transfer into Sixth Form.</p>
+<p>Assumption Grammar School’s Open Day will take place</p>
+<p>on Saturday 9th January 2027 from 10:00am to</p>
+<p>1:00pm. Principal’s Address: 10:00am &amp; 11:30am. We</p>
+<p>look forward to meeting prospective P6 &amp; P7 pupils, and</p>
+<p>those wishing to transfer into Sixth Form.</p>
 <p>Christmas Mass Times</p>
 <p>Christmas Eve (Thurs 24th Dec)</p>
 <p>St Colman’s, Dromore – 6pm</p>
@@ -1130,7 +1146,7 @@
 <p>Feast of the Holy Family (Sunday 27th Dec)</p>
 <p>All Saints, Ballela – 9.45am</p>
 <p>St Colman’s, Dromore – 11am</p>
-<p>Dromore <a href="http://www.stcolmans.org" target="_blank" rel="noopener noreferrer">http://www.stcolmans.org</a></p></div>
+<p>Dromore</p></div>
       <div class="note-box">Note: The text version is made automatically from the PDF and may contain errors, so please check the original PDF.</div>
     </div>
 
@@ -1404,16 +1420,20 @@
     (function() {
       var generated = document.querySelector('.meta');
       if (!generated) return;
-      // The latest date counts: "The bulletin of 20/12/2026 ... covers this Sunday too, 27/12/2026". Not the one in
-      // "Latest bulletin we have: 13/12/2026 (not this Sunday 27/12/2026)".
-      var text = (generated.textContent || '').replace(/\(not [^)]*\)/g, '');
-      var dates = (text.match(/\d{4}-\d{2}-\d{2}/g) || []).concat((text.match(/\d{2}[/]\d{2}[/]\d{4}/g) || []).map(function(d) { return d.split('/').reverse().join('-'); }));
-      if (!dates.length) return;
-      var daysSince = Math.floor((new Date() - new Date(dates.sort().pop())) / 86400000);
+      var text = generated.textContent || '';
+      var match = text.match(/(\d{4})-(\d{2})-(\d{2})/);
+      if (!match) {
+        match = text.match(/(\d{2})[/](\d{2})[/](\d{4})/);
+        if (match) match = [null, match[3], match[2], match[1]];
+      }
+      if (!match) return;
+      var bulletinDate = new Date(match[1] + '-' + match[2] + '-' + match[3]);
+      var now = new Date();
+      var daysSince = Math.floor((now - bulletinDate) / 86400000);
       if (daysSince > 8) {
         var banner = document.createElement('div');
         banner.style.cssText = 'max-width:1100px;margin:12px auto;padding:0 16px;';
-        banner.innerHTML = '<div style="background:#fef2f2;border:1px solid #fca5a5;border-radius:10px;padding:12px 16px;color:#991b1b;font-weight:600;text-align:center;">⚠️ This newsletter is ' + daysSince + ' days old. There may be a newer one: please check with the parish.</div>';
+        banner.innerHTML = '<div style="background:#fef2f2;border:1px solid #fca5a5;border-radius:10px;padding:12px 16px;color:#991b1b;font-weight:600;text-align:center;">⚠️ This bulletin is ' + daysSince + ' days old. A newer version may be available — check back after Sunday\'s harvest run.</div>';
         var page = document.querySelector('.page');
         if (page) page.insertBefore(banner, page.firstChild);
       }
