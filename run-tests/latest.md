@@ -1,10 +1,10 @@
-# Run tests — run 51955418592
+# Run tests — run 51956363996
 
-- Title: Restore the text pages from before the 26/12 remake
-- Event: pull_request · branch claude/restore-text · commit 04360485
-- Started: 2026-12-26T13:37:08Z · updated: 2026-12-26T13:43:44Z
+- Title: Put the text pages back as they were before today's remake (parish pa…
+- Event: push · branch main · commit 904f9b46
+- Started: 2026-12-26T13:45:40Z · updated: 2026-12-26T13:51:35Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/51955418592
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/51956363996
 
 ## Jobs
 
@@ -13,4 +13,4 @@
 ## Warnings and errors (0)
 
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/51955418592) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/51956363996) for details.
