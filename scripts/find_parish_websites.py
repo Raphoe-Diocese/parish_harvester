@@ -154,19 +154,21 @@ def facebook_links(page_html: str, card_url: str) -> list[str]:
     return out
 
 
-def pick_card_facebook(links: list[str], name: str, furniture: set[str], shared: bool = False) -> str:
+def pick_card_facebook(links: list[str], name: str, furniture: set[str], diocese: str = "") -> str:
     """The parish's Facebook page on its card: only one whose address carries the parish's name, and only when there is no doubt."""
     def path(url: str) -> str:
         return re.sub(r"[^a-z]", "", urlparse(url).path.lower())
 
-    named = {u.rstrip("/").lower(): u for u in links
-             if u.rstrip("/").lower() not in furniture and any(w in path(u) for w in name_words(name))}
-    found = list(named.values())
-    # "Clonmel South" on a list of every parish must not take Clonmel's page: there every word of the name counts.
-    every = [w for w in re.findall(r"[a-z]+", name.lower()) if len(w) >= 4 and w not in ("parish", "saint")]
-    if shared or len(found) > 1:
-        found = [u for u in found if all(w in path(u) for w in every)]
-    return found[0] if len(found) == 1 else ""
+    def words(text: str) -> list[str]:
+        return [w for w in re.findall(r"[a-z]+", text.lower().replace("'", "").replace("’", "")) if len(w) >= 4 and w not in ("parish", "saint")]
+
+    theirs = words(diocese.replace("_", " "))  # facebook.com/CashelAndEmly is the diocese's, not Cashel parish's
+    # Every word of the name must be there: "Clonmel South" must not take Clonmel's page.
+    every = words(name)
+    found = {u.rstrip("/").lower(): u for u in links
+             if u.rstrip("/").lower() not in furniture and name_words(name) and all(w in path(u) for w in every)
+             and not (theirs and all(w in path(u) for w in theirs) and not set(theirs) <= set(every))}
+    return next(iter(found.values())) if len(found) == 1 else ""
 
 
 def pick_card_site(links: list[tuple[str, str]], name: str, furniture: set[str], shared: bool = False) -> str:
@@ -435,7 +437,7 @@ def main(argv: list[str] | None = None) -> int:
         furniture = {u for u, n in shown.get(item["diocese"], Counter()).items() if n >= 3}
         if item["card"] not in facebooks:
             continue  # not read this time: keep what we had
-        if page := pick_card_facebook(facebooks[item["card"]], item["name"], furniture, item["shared"]):
+        if page := pick_card_facebook(facebooks[item["card"]], item["name"], furniture, item["diocese"]):
             pages_of[item["key"]] = {"facebook": page, "card": item["card"], "checked": today}
         else:
             pages_of.pop(item["key"], None)

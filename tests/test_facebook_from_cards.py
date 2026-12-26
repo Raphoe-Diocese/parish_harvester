@@ -23,9 +23,14 @@ def test_a_page_that_does_not_name_the_parish_is_never_taken():
 
 def test_a_neighbour_is_never_taken():
     one, south = "https://www.facebook.com/ClonmelParish", "https://www.facebook.com/ClonmelSouthParish"
-    assert pick_card_facebook([one, south], "Clonmel South", set(), shared=True) == south
-    assert pick_card_facebook([one], "Clonmel South", set(), shared=True) == ""
-    assert pick_card_facebook([one, south], "Clonmel", set(), shared=True) == ""
+    assert pick_card_facebook([one, south], "Clonmel South", set()) == south
+    assert pick_card_facebook([one], "Clonmel South", set()) == ""
+    assert pick_card_facebook([one, south], "Clonmel", set()) == ""
+
+
+def test_neither_the_diocese_nor_the_parish_next_door():
+    assert pick_card_facebook(["https://www.facebook.com/CashelAndEmly"], "Cashel", set(), "cashel_and_emly") == ""
+    assert pick_card_facebook(["https://www.facebook.com/ClonmelParish"], "Clonmel South", set()) == ""
 
 
 def test_the_button_appears(tmp_path):
