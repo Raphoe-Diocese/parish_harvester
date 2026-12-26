@@ -998,9 +998,9 @@
       <p class="diocese-label">GALWAY</p>
       <h1>Sacred Heart Parish Bulletin</h1>
       <p class="hero-text">Mass times, notices and parish news from Sacred Heart.</p>
-      <p class="stale-note">We couldn&#x27;t show this week&#x27;s newsletter for Sacred Heart here. The parish may have updated it since we last checked. <a href="https://clonfertgalway.ie/parish/sacred-heart/" target="_blank" rel="noopener noreferrer">View the newsletter on the parish website &rarr;</a></p>
-      <p class="meta">This week&#x27;s bulletin for Sacred Heart — 20/12/2026. Also in the Galway Diocese newsletters. We couldn&#x27;t show this week&#x27;s newsletter for Sacred Heart here. The parish may have updated it since we last checked.</p>
       
+      <p class="meta">This week&#x27;s bulletin for Sacred Heart — 20/12/2026. Also in the Galway Diocese newsletters.</p>
+      <a class="download-link-top pdf-force-download" href="sacredheartgalway.pdf" download="sacredheartgalway.pdf">Download (PDF)</a>
     </header>
     
 
@@ -1014,11 +1014,14 @@
       <p class="pdf-wait-note">This PDF is a large file. On a phone it can take a few moments to open. The box above shows how much has downloaded and says “PDF fully loaded” when it is ready.</p>
       <div class="pdf-frame-wrap" id="pdf-frame-wrap">
         <button type="button" class="fullscreen-btn" id="pdf-fullscreen-btn" aria-label="View PDF fullscreen" title="View fullscreen">⛶</button>
-        <iframe data-pdf-url="" title="Sacred Heart bulletin PDF"></iframe>
+        <iframe data-pdf-url="sacredheartgalway.pdf" title="Sacred Heart bulletin PDF"></iframe>
         
-        <div class="pdf-inpage-viewer pdf-mobile-fallback" id="pdf-inpage-viewer" data-pdf-src="">
+        <div class="pdf-inpage-viewer pdf-mobile-fallback" id="pdf-inpage-viewer" data-pdf-src="sacredheartgalway.pdf">
           <div class="pdf-inpage-toolbar">
-            
+            <div class="pdf-inpage-backup">
+              <a class="pdf-open-newtab" href="sacredheartgalway.pdf" target="_blank" rel="noopener noreferrer">Open PDF</a>
+              <a class="pdf-force-download" href="sacredheartgalway.pdf" download="sacredheartgalway.pdf">Download</a>
+            </div>
           </div>
           <div class="pdf-inpage-status">Loading PDF… This file can take a few moments to open.</div>
           <div class="pdf-inpage-pages" role="document" aria-label="Bulletin PDF pages"></div>
@@ -1054,7 +1057,38 @@
         <a class="ocr-open-text" href="sacredheartgalway-ocr.html" target="_blank" rel="noopener noreferrer">Open text in new tab</a>
       </div>
       <div id="ocr-panel"><header class="ocr-parish-masthead" id="ocr-parish-sacred-heart" data-parish-name="Sacred Heart" data-seen-for="2026-12-20"><h2 class="ocr-parish-name">Sacred Heart</h2><p class="ocr-parish-date">20/12/2026</p></header>
-<div class="ocr-failed-banner" role="status">ℹ️ We couldn&#x27;t show this week&#x27;s newsletter for Sacred Heart here. The parish may have updated it since we last checked. <a href="https://clonfertgalway.ie/parish/sacred-heart/" target="_blank" rel="noopener noreferrer">View the newsletter on the parish website &rarr;</a></div></div>
+<p class="page-label">Page 1</p>
+<p>Church of the Sacred Heart, Galway City</p>
+<p>Mass intentions for the week ahead 20th December 2026</p>
+<p>Sacred Heart Church, Séamus Quirke Road, Galway. Fr. Kevin Keenan PP. <a href="tel:+35391524751" style="color:#1d4ed8;font-weight:600;">091 524751</a>. Mrs Bernie Scally,</p>
+<p>Parish Secretary, <a href="tel:+35391524305" style="color:#1d4ed8;font-weight:600;">091 524305</a>. Office hours: Monday, Wednesday and Friday mornings 10.00 to 1.00 pm.</p>
+<p>Saturday, 19th December</p>
+<p>Vigil Mass: 5.30 pm: 1. Annie Kate McDonagh (Months Mind Mass)</p>
+<p>2. Cait and Bernard Ward. 3. Marie Moloney. 4. Breege Lee.</p>
+<p>5. Nonie Creighton. 6. Martin, Mary and Roisin Sharry. 7. Desmond Donovan.</p>
+<p>Sunday 20th December 4th Sunday of Advent</p>
+<p>10.00 am 1. Mary and Dolly Gavin.</p>
+<p>2. Kathleen Casserly.</p>
+<p>11.30am 1. Gerard Monaghan. 2. Deceased members of Colohan family.</p>
+<p>3. Martin, Bridget and Willie Corcoran and Stephen Quinlan. Tom and Bridget McDonagh</p>
+<p>and Pat and Ann Corcoran.</p>
+<p>Monday, 21st December</p>
+<p>10am Daniel and Tayna Collins (1st Anv) 2. Michael Mongan (birthday)</p>
+<p>Tuesday, 22nd December</p>
+<p>10am 1. Sick 2. Mary Rabbitte.</p>
+<p>3. John Mongan and deceased members of Mongan/Ward families.</p>
+<p>Wednesday, 23rd December 10 am Derek and Mike Lee.</p>
+<p>Thursday, 24th December Christmas Eve</p>
+<p>Vigil Christmas Eve Mass:</p>
+<p>5.30pm: For all the people for all the Sacred Heart Church.</p>
+<p>Friday, 25th December Christmas Day</p>
+<p>10 am and 11.30 am Mass for all the people of the Sacred Heart Parish.</p>
+<p>Saturday, 26th December St. Stephens Day</p>
+<p>Vigil Mass: 5.30 pm: Mary Maughan.</p>
+<p>Sunday 27th December The Holy Family of Jesus, Mary and Joseph.</p>
+<p>10.00 am</p>
+<p>11.30am 1. Stephen and Barbara McDonagh. 2. Sean Jordan.</p>
+<p>Sacred Heart</p></div>
       <div class="note-box">Note: The text version is made automatically from the PDF and may contain errors, so please check the original PDF.</div>
     </div>
 
@@ -1328,16 +1362,20 @@
     (function() {
       var generated = document.querySelector('.meta');
       if (!generated) return;
-      // The latest date counts: "The bulletin of 20/12/2026 ... covers this Sunday too, 27/12/2026". Not the one in
-      // "Latest bulletin we have: 13/12/2026 (not this Sunday 27/12/2026)".
-      var text = (generated.textContent || '').replace(/\(not [^)]*\)/g, '');
-      var dates = (text.match(/\d{4}-\d{2}-\d{2}/g) || []).concat((text.match(/\d{2}[/]\d{2}[/]\d{4}/g) || []).map(function(d) { return d.split('/').reverse().join('-'); }));
-      if (!dates.length) return;
-      var daysSince = Math.floor((new Date() - new Date(dates.sort().pop())) / 86400000);
+      var text = generated.textContent || '';
+      var match = text.match(/(\d{4})-(\d{2})-(\d{2})/);
+      if (!match) {
+        match = text.match(/(\d{2})[/](\d{2})[/](\d{4})/);
+        if (match) match = [null, match[3], match[2], match[1]];
+      }
+      if (!match) return;
+      var bulletinDate = new Date(match[1] + '-' + match[2] + '-' + match[3]);
+      var now = new Date();
+      var daysSince = Math.floor((now - bulletinDate) / 86400000);
       if (daysSince > 8) {
         var banner = document.createElement('div');
         banner.style.cssText = 'max-width:1100px;margin:12px auto;padding:0 16px;';
-        banner.innerHTML = '<div style="background:#fef2f2;border:1px solid #fca5a5;border-radius:10px;padding:12px 16px;color:#991b1b;font-weight:600;text-align:center;">⚠️ This newsletter is ' + daysSince + ' days old. There may be a newer one: please check with the parish.</div>';
+        banner.innerHTML = '<div style="background:#fef2f2;border:1px solid #fca5a5;border-radius:10px;padding:12px 16px;color:#991b1b;font-weight:600;text-align:center;">⚠️ This bulletin is ' + daysSince + ' days old. A newer version may be available — check back after Sunday\'s harvest run.</div>';
         var page = document.querySelector('.page');
         if (page) page.insertBefore(banner, page.firstChild);
       }

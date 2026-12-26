@@ -1394,16 +1394,20 @@
     (function() {
       var generated = document.querySelector('.meta');
       if (!generated) return;
-      // The latest date counts: "The bulletin of 20/12/2026 ... covers this Sunday too, 27/12/2026". Not the one in
-      // "Latest bulletin we have: 13/12/2026 (not this Sunday 27/12/2026)".
-      var text = (generated.textContent || '').replace(/\(not [^)]*\)/g, '');
-      var dates = (text.match(/\d{4}-\d{2}-\d{2}/g) || []).concat((text.match(/\d{2}[/]\d{2}[/]\d{4}/g) || []).map(function(d) { return d.split('/').reverse().join('-'); }));
-      if (!dates.length) return;
-      var daysSince = Math.floor((new Date() - new Date(dates.sort().pop())) / 86400000);
+      var text = generated.textContent || '';
+      var match = text.match(/(\d{4})-(\d{2})-(\d{2})/);
+      if (!match) {
+        match = text.match(/(\d{2})[/](\d{2})[/](\d{4})/);
+        if (match) match = [null, match[3], match[2], match[1]];
+      }
+      if (!match) return;
+      var bulletinDate = new Date(match[1] + '-' + match[2] + '-' + match[3]);
+      var now = new Date();
+      var daysSince = Math.floor((now - bulletinDate) / 86400000);
       if (daysSince > 8) {
         var banner = document.createElement('div');
         banner.style.cssText = 'max-width:1100px;margin:12px auto;padding:0 16px;';
-        banner.innerHTML = '<div style="background:#fef2f2;border:1px solid #fca5a5;border-radius:10px;padding:12px 16px;color:#991b1b;font-weight:600;text-align:center;">⚠️ This newsletter is ' + daysSince + ' days old. There may be a newer one: please check with the parish.</div>';
+        banner.innerHTML = '<div style="background:#fef2f2;border:1px solid #fca5a5;border-radius:10px;padding:12px 16px;color:#991b1b;font-weight:600;text-align:center;">⚠️ This bulletin is ' + daysSince + ' days old. A newer version may be available — check back after Sunday\'s harvest run.</div>';
         var page = document.querySelector('.page');
         if (page) page.insertBefore(banner, page.firstChild);
       }

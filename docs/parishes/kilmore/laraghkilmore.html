@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5" />
-  <title>Laragh (Stradone) Bulletin — 20/12/2026</title>
+  <title>Laragh (Stradone) Bulletin</title>
   <link rel="icon" type="image/png" href="/favicon.png" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   
@@ -999,7 +999,7 @@
       <h1>Laragh (Stradone) Parish Bulletin</h1>
       <p class="hero-text">Mass times, notices and parish news from Laragh (Stradone).</p>
       
-      <p class="meta">This week&#x27;s bulletin for Laragh (Stradone) — 20/12/2026. Also in the Kilmore Diocese newsletters.</p>
+      <p class="meta">Bulletin for Laragh (Stradone). Also in the Kilmore Diocese newsletters.</p>
       <a class="download-link-top pdf-force-download" href="laraghkilmore.pdf" download="laraghkilmore.pdf">Download (PDF)</a>
     </header>
     
@@ -1056,7 +1056,7 @@
         </div>
         <a class="ocr-open-text" href="laraghkilmore-ocr.html" target="_blank" rel="noopener noreferrer">Open text in new tab</a>
       </div>
-      <div id="ocr-panel"><header class="ocr-parish-masthead" id="ocr-parish-laragh-stradone" data-parish-name="Laragh (Stradone)"><h2 class="ocr-parish-name">Laragh (Stradone)</h2><p class="ocr-parish-date">20/12/2026</p></header>
+      <div id="ocr-panel"><header class="ocr-parish-masthead" id="ocr-parish-laragh-stradone" data-parish-name="Laragh (Stradone)"><h2 class="ocr-parish-name">Laragh (Stradone)</h2></header>
 <p class="page-label">Page 1</p>
 <p>St. Brigid’s Parish, Laragh</p>
 <p>Fr Martin – Mobile: <a href="tel:+353831131944" style="color:#1d4ed8;font-weight:600;">083 113 1944</a> – Landline: <a href="tel:+353494330142" style="color:#1d4ed8;font-weight:600;">049 43 30142</a></p>
@@ -1087,7 +1087,9 @@
 <p>Nervousness, OCD, Anger or Insomnia? For Better-Mental-Health, the Recovery Self</p>
 <p>Help Method offers a pathway to a better tomorrow. Come to our weekly, Monday</p>
 <p>evening, meetings which are held from 7.30pm to 9.00pm in the Pastoral Centre.</p>
-<p>Phone/text (086) 827 9374, or email: <a href="mailto:info@recoveryireland.ie" target="_blank" rel="noopener noreferrer">info@recoveryireland.ie</a></p>
+<p>Phone/text (086) 827 9374, or</p>
+<h4 class="b-sub">email</h4>
+<p><a href="mailto:info@recoveryireland.ie" target="_blank" rel="noopener noreferrer">info@recoveryireland.ie</a></p>
 <p>8. Cuan Cancer Fundraising Committee: wish to express their sincere thanks to everyone</p>
 <p>who donated to their Church gate collection across the diocese which raised €15,440.</p>
 <p>9. Social Dancing: in Stradone Community Centre on Saturday 26th December from 9pm –</p>
@@ -1161,7 +1163,7 @@
 <p>the past year. May the Holy Spirit guide us on our journey of</p>
 <p>life in the New Year.</p>
 <p>Fr Martin Gilcreest &amp; Fr. Bijo Chacko</p>
-<p>Laragh (Stradone) <a href="http://laraghparish.com/wp/newsletter/" target="_blank" rel="noopener noreferrer">http://laraghparish.com/wp/newsletter/</a></p></div>
+<p>Laragh (Stradone)</p></div>
       <div class="note-box">Note: The text version is made automatically from the PDF and may contain errors, so please check the original PDF.</div>
     </div>
 
@@ -1435,16 +1437,20 @@
     (function() {
       var generated = document.querySelector('.meta');
       if (!generated) return;
-      // The latest date counts: "The bulletin of 20/12/2026 ... covers this Sunday too, 27/12/2026". Not the one in
-      // "Latest bulletin we have: 13/12/2026 (not this Sunday 27/12/2026)".
-      var text = (generated.textContent || '').replace(/\(not [^)]*\)/g, '');
-      var dates = (text.match(/\d{4}-\d{2}-\d{2}/g) || []).concat((text.match(/\d{2}[/]\d{2}[/]\d{4}/g) || []).map(function(d) { return d.split('/').reverse().join('-'); }));
-      if (!dates.length) return;
-      var daysSince = Math.floor((new Date() - new Date(dates.sort().pop())) / 86400000);
+      var text = generated.textContent || '';
+      var match = text.match(/(\d{4})-(\d{2})-(\d{2})/);
+      if (!match) {
+        match = text.match(/(\d{2})[/](\d{2})[/](\d{4})/);
+        if (match) match = [null, match[3], match[2], match[1]];
+      }
+      if (!match) return;
+      var bulletinDate = new Date(match[1] + '-' + match[2] + '-' + match[3]);
+      var now = new Date();
+      var daysSince = Math.floor((now - bulletinDate) / 86400000);
       if (daysSince > 8) {
         var banner = document.createElement('div');
         banner.style.cssText = 'max-width:1100px;margin:12px auto;padding:0 16px;';
-        banner.innerHTML = '<div style="background:#fef2f2;border:1px solid #fca5a5;border-radius:10px;padding:12px 16px;color:#991b1b;font-weight:600;text-align:center;">⚠️ This newsletter is ' + daysSince + ' days old. There may be a newer one: please check with the parish.</div>';
+        banner.innerHTML = '<div style="background:#fef2f2;border:1px solid #fca5a5;border-radius:10px;padding:12px 16px;color:#991b1b;font-weight:600;text-align:center;">⚠️ This bulletin is ' + daysSince + ' days old. A newer version may be available — check back after Sunday\'s harvest run.</div>';
         var page = document.querySelector('.page');
         if (page) page.insertBefore(banner, page.firstChild);
       }

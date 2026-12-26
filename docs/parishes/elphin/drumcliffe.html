@@ -1093,19 +1093,21 @@
 <p>Everyone is welcome, whether you&#x27;re taking the plunge or cheering from the shore!</p>
 <p>See you at Roughly!</p>
 <p>Hope in the Waiting</p>
-<p>Advent - Hope in the Waiting, a series of evenings for young adults, concludes this Tuesday 22nd December at St. Joseph&#x27;s Young Adult Community, Temple St, Sligo.</p>
+<p>Advent - Hope in the Waiting, a series of evenings for young adults, concludes this Tuesday December at St. Joseph&#x27;s Young Adult Community, Temple St, Sligo.</p>
 <p>The evening commences at 7pm and is led by Fr. Michael Dunleavy, OP. All welcome.</p>
 <p>To register: <a href="mailto:youth@achonryelphin.ie" target="_blank" rel="noopener noreferrer">youth@achonryelphin.ie</a></p>
 <p>World Day of Peace</p>
-<p>The 60th World Day of Peace will be celebrated on January 1st - the Feast of Mary, Mother of God.</p>
+<p>The World Day of Peace will be celebrated on January - the Feast of Mary, Mother of God.</p>
 <p>The theme this year, set by Pope Leo XIV, is &quot;Disarming Technology, Serving Peace: Politics as Preventive Responsibility&quot;. This resonates very much with his pontificate and also flows from his first encyclical letter, Magnifica Humanitas, on safeguarding the human person in the time of artificial intelligence.</p>
 <p>Read Pope Leo&#x27;s full message on <a href="https://www.achonryelphin.ie" target="_blank" rel="noopener noreferrer">www.achonryelphin.ie</a> The World Day for Peace offers each of us an opportunity to pray for peace throughout the world, to reflect on our shared responsibility to be peacemakers and to renew our commitment to building communities rooted in peace, justice, solidarity and reconciliation</p>
 <p>Eight-Night Bible Course:</p>
 <p>A guided journey through the Bible for anyone who would like to become more confident in reading, understanding, and praying with the Bible, delivered by Deacon Frank McGuinness.</p>
-<p>Takes place in Summerhill College, Sligo on Tues evenings from 7:30pm - 9:30pm, beginning on 26th Jan and continuing until 16th March 2027. Cost €100 includes free Bible and course notes.</p>
+<p>Takes place in Summerhill College, Sligo on Tues evenings from 7:30pm - 9:30pm, beginning on Jan and continuing March 2027. Cost €100 includes free Bible and course notes.</p>
 <p>Booking essential. Please contact Frank on <a href="tel:+353879880690" style="color:#1d4ed8;font-weight:600;">087 9880690</a> / <a href="mailto:frankmcguinness@hotmail.com" target="_blank" rel="noopener noreferrer">frankmcguinness@hotmail.com</a> or visit <a href="https://www.rediscoverthebible.ie" target="_blank" rel="noopener noreferrer">www.rediscoverthebible.ie</a> Absolute beginners are most welcome!</p>
 <p>Save the Date: Catholic Marriage Encounter Weekend</p>
-<p>Takes place at St. Mary&#x27;s, Knock, Co. Mayo from Friday 9th to Sunday 11th April 2027. This residential weekend starts at 7.30pm on Friday and finishes at 4.30pm on Sunday and is open to all married couples.</p>
+<p>Takes place at St. Mary&#x27;s, Knock, Co. Mayo from</p>
+<p>Friday 9th to</p>
+<p>Sunday 11th April 2027. This residential weekend starts at 7.30pm on Friday and finishes at 4.30pm on Sunday and is open to all married couples.</p>
 <p>Online booking only at <a href="https://www.marriageencounter.ie" target="_blank" rel="noopener noreferrer">www.marriageencounter.ie</a></p>
 <p>Mary&#x27;s Meals</p>
 <p>Mary&#x27;s Meals provides school meals to more than 3 million children living in some of the world&#x27;s poorest communities.</p>
@@ -1387,16 +1389,20 @@
     (function() {
       var generated = document.querySelector('.meta');
       if (!generated) return;
-      // The latest date counts: "The bulletin of 20/12/2026 ... covers this Sunday too, 27/12/2026". Not the one in
-      // "Latest bulletin we have: 13/12/2026 (not this Sunday 27/12/2026)".
-      var text = (generated.textContent || '').replace(/\(not [^)]*\)/g, '');
-      var dates = (text.match(/\d{4}-\d{2}-\d{2}/g) || []).concat((text.match(/\d{2}[/]\d{2}[/]\d{4}/g) || []).map(function(d) { return d.split('/').reverse().join('-'); }));
-      if (!dates.length) return;
-      var daysSince = Math.floor((new Date() - new Date(dates.sort().pop())) / 86400000);
+      var text = generated.textContent || '';
+      var match = text.match(/(\d{4})-(\d{2})-(\d{2})/);
+      if (!match) {
+        match = text.match(/(\d{2})[/](\d{2})[/](\d{4})/);
+        if (match) match = [null, match[3], match[2], match[1]];
+      }
+      if (!match) return;
+      var bulletinDate = new Date(match[1] + '-' + match[2] + '-' + match[3]);
+      var now = new Date();
+      var daysSince = Math.floor((now - bulletinDate) / 86400000);
       if (daysSince > 8) {
         var banner = document.createElement('div');
         banner.style.cssText = 'max-width:1100px;margin:12px auto;padding:0 16px;';
-        banner.innerHTML = '<div style="background:#fef2f2;border:1px solid #fca5a5;border-radius:10px;padding:12px 16px;color:#991b1b;font-weight:600;text-align:center;">⚠️ This newsletter is ' + daysSince + ' days old. There may be a newer one: please check with the parish.</div>';
+        banner.innerHTML = '<div style="background:#fef2f2;border:1px solid #fca5a5;border-radius:10px;padding:12px 16px;color:#991b1b;font-weight:600;text-align:center;">⚠️ This bulletin is ' + daysSince + ' days old. A newer version may be available — check back after Sunday\'s harvest run.</div>';
         var page = document.querySelector('.page');
         if (page) page.insertBefore(banner, page.firstChild);
       }
