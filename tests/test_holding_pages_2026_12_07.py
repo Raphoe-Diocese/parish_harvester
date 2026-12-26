@@ -86,7 +86,7 @@ def test_dromore_links_repair_wrong_diocese_and_keep_status(tmp_path):
     assert "<li>Unknown</li>" in before
     assert 'class="parish-link" href="../../parishes/dromore/dromoreparish.html"' in before
     assert "Open the latest Dromore newsletter (original PDF)" in (pages / "dromoreparish.html").read_text()
-    assert "No newsletter here this week" not in (pages / "dromoreparish.html").read_text()
+    assert "We couldn't find this week's newsletter" not in (pages / "dromoreparish.html").read_text()
     assert 'href="http://www.stcolmans.org/"' in (pages / "dromoreparish.html").read_text()
     assert 'url=dromoreparish.html' in (pages / "dromore.html").read_text()
     assert (clogher / "dromore.html").read_text() == wrong

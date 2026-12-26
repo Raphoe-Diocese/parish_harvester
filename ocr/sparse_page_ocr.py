@@ -9,6 +9,7 @@ those sparse pages from the rendered mega-PDF image and reuse that HTML
 everywhere (diocese viewer + parish slice).
 """
 
+import hashlib
 import os
 import re
 import shutil
@@ -395,6 +396,10 @@ def render_pdf_page_image(pdf_path: str | Path, page_index: int, dpi: int = 200)
     return None
 
 
+_JUST_READ: dict[tuple[bytes, int], str] = {}  # the last pages that were read
+_READ_LOCK = threading.Lock()
+
+
 def _tesseract_image(image, psm: int = 6) -> str:
     if image is None or not shutil.which("tesseract"):
         return ""
@@ -406,6 +411,10 @@ def _tesseract_image(image, psm: int = 6) -> str:
         img_path = Path(tmp) / "page.png"
         # Lossless either way; level 1 is several times faster to write.
         image.save(img_path, compress_level=1)
+        # One paper is asked for its date, its parish and its words: the same page is not read three times over.
+        read = (hashlib.blake2b(img_path.read_bytes(), digest_size=16).digest(), psm)
+        if (known := _JUST_READ.get(read)) is not None:
+            return known
         out_base = Path(tmp) / "out"
         try:
             subprocess.run(
@@ -441,7 +450,12 @@ def _tesseract_image(image, psm: int = 6) -> str:
         txt = Path(str(out_base) + ".txt")
         if not txt.exists():
             return ""
-        return txt.read_text(encoding="utf-8", errors="replace")
+        text = txt.read_text(encoding="utf-8", errors="replace")
+        with _READ_LOCK:
+            while len(_JUST_READ) >= 6:
+                _JUST_READ.pop(next(iter(_JUST_READ)))
+            _JUST_READ[read] = text
+        return text
 
 
 def _dark_mask(gray, y0: int):

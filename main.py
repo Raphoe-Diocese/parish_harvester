@@ -302,6 +302,18 @@ def main() -> int:
             target_parish_key = matched[0].key
             entries = matched
 
+        # Sunday's second run (harvester/second_run.py): what the first one brought is not asked for again.
+        first_part = os.environ.get("HARVEST_FIRST_PART", "").strip()
+        if first_part and not target_parish_key:
+            from harvester.parish_uploads import scan_uploads, upload_for_week
+            from harvester.second_run import still_missing
+
+            missing = still_missing(Path(first_part), target)
+            if missing is not None:
+                uploads = scan_uploads()
+                entries = [entry for entry in entries if entry.key in missing or upload_for_week(uploads, entry.key, target)]
+                print(f"🔁 Second run    : {len(entries)} parishes are still without this Sunday's newsletter, only they are asked")
+
         entries = _prioritise_entries(entries)
         for entry in entries:
             all_entries_by_key[entry.key] = entry

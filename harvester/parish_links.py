@@ -203,6 +203,12 @@ def newsletter_with(folder: str, key: str, name: str, pages: Path, *, root: Path
     return shared_newsletter(folder, key, root=root) or _read_pair(folder, key, name, pages, "joint", root)
 
 
+def shares_with(folder: str, key: str, *, root: Path = ROOT) -> str:
+    """The same, whether that newsletter is on the site this week or not."""
+    row = _neighbours(root).get(f"{folder}/{key}") or {}
+    return shared_newsletter(folder, key, root=root) or (str(row.get("in") or "") if row.get("how") == "joint" else "")
+
+
 def times_with(folder: str, key: str, name: str, pages: Path, *, root: Path = ROOT) -> str:
     """The key of the neighbour whose newsletter prints this parish's Mass times beside its own; '' when there is none."""
     return _read_pair(folder, key, name, pages, "times", root)

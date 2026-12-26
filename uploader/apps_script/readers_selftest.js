@@ -237,8 +237,8 @@ assert.strictEqual(ctx.readerSignup_({ email: 'nobody@example.ie', diocese: 'rap
   ctx.PropertiesService = { getScriptProperties: () => ({ getProperty: (k) => store[k] || null, setProperty: (k, v) => { store[k] = v; }, deleteProperty: (k) => { delete store[k]; } }) };
   assert.strictEqual(ctx.parishWeekSunday_(new RealDate(Date.UTC(2026, 11, 20, 18, 0))), '20/12/2026', 'Sunday evening: this Sunday');
   assert.strictEqual(ctx.parishWeekSunday_(new RealDate(Date.UTC(2026, 11, 22, 9, 0))), '20/12/2026', 'Tuesday: last Sunday');
-  assert.strictEqual(ctx.parishWeekSunday_(new RealDate(Date.UTC(2026, 11, 27, 16, 59))), '20/12/2026', 'next Sunday before 17:00 is still the old week');
-  assert.strictEqual(ctx.parishWeekSunday_(new RealDate(Date.UTC(2026, 11, 27, 17, 0))), '27/12/2026');
+  assert.strictEqual(ctx.parishWeekSunday_(new RealDate(Date.UTC(2026, 11, 27, 17, 59))), '20/12/2026', 'next Sunday before 18:00 is still the old week');
+  assert.strictEqual(ctx.parishWeekSunday_(new RealDate(Date.UTC(2026, 11, 27, 18, 0))), '27/12/2026');
 
   // the site's own "this week" line, pure test of the page
   const pageHtml = (date, pdf) => '<p class="meta">This week&#x27;s bulletin for Annagry — ' + date + '. Also in the Raphoe Diocese newsletters.</p>' + (pdf ? '<a href="annagryparish.pdf">Download (PDF)</a>' : '');
@@ -305,7 +305,7 @@ assert.strictEqual(ctx.readerSignup_({ email: 'nobody@example.ie', diocese: 'rap
   assert.deepStrictEqual(sentMail.slice(1).map((m) => m.to), ['par@x.ie', 'got@x.ie'], 'once each in the new week (got@ had its 20/12 email already, so skipped then)'); assert.strictEqual(sentMail[1].subject, 'Annagry parish newsletter \u2013 27/12/2026');
   // available on Sunday evening: sent straight away
   cacheStore = {}; const f2 = mkRows(); sentMail.length = 0; shows = '20/12/2026';
-  ctx.sendParishNewsletters_(f2.book, at(2026, 12, 20, 17, 0));
+  ctx.sendParishNewsletters_(f2.book, at(2026, 12, 20, 18, 0));
   assert.deepStrictEqual(sentMail.map((m) => m.to), ['par@x.ie'], 'Sunday evening, available: sent; pending, bad page, diocese-only and already-sent readers are not');
   // sending switched off: nothing
   cacheStore = {}; const f3 = mkRows(); sentMail.length = 0; delete store.READER_SENDING;
