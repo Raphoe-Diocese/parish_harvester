@@ -1,10 +1,10 @@
-# Run tests — run 51950779078
+# Run tests — run 51951935845
 
-- Title: Text version: names and Mass times kept right
-- Event: pull_request · branch claude/text-right · commit 35d90162
-- Started: 2026-12-26T12:55:58Z · updated: 2026-12-26T13:04:04Z
+- Title: Text version: names and Mass times kept right (#867)
+- Event: push · branch main · commit 65ad6afc
+- Started: 2026-12-26T13:06:19Z · updated: 2026-12-26T13:14:02Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/51950779078
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/51951935845
 
 ## Jobs
 
@@ -13,4 +13,4 @@
 ## Warnings and errors (0)
 
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/51950779078) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/51951935845) for details.
