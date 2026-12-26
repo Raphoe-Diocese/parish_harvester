@@ -33,6 +33,7 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 RECORD_PATH = REPO_ROOT / "Bulletins" / "ocr_done.json"
 VIEWER_DIR = REPO_ROOT / "docs" / "bulletins"
 FINGERPRINT_VERSION = "1"
+MOST_TRIES = 3
 
 
 def mega_fingerprint(pdf_path: str | Path) -> str | None:
@@ -107,8 +108,18 @@ def record(diocese: str, week: str, pdf_path: str | Path) -> None:
     fingerprint = mega_fingerprint(pdf_path)
     if not fingerprint:
         return
+    # A picture that nobody can read says so on its page. After this many runs with the same newsletters the diocese is not read again for it.
     data = _load()
     rows = data.setdefault("dioceses", {})
+    waiting = data.setdefault("waiting", {})
+    before = waiting.get(diocese) or {}
+    tries = 1 + (int(before.get("tries") or 0) if (before.get("week"), before.get("fingerprint")) == (week, fingerprint) else 0)
+    waiting.pop(diocese, None)
+    if waits_for_a_reader(diocese, week) and tries < MOST_TRIES:
+        rows.pop(diocese, None)  # the next run reads what this one had no reader or no time for
+        waiting[diocese] = {"week": week, "fingerprint": fingerprint, "tries": tries}
+        _save(data)
+        return
     rows[diocese] = {
         "week": week,
         "fingerprint": fingerprint,
@@ -116,10 +127,26 @@ def record(diocese: str, week: str, pdf_path: str | Path) -> None:
         "run_id": os.environ.get("GITHUB_RUN_ID", ""),
     }
     data["dioceses"] = dict(sorted(rows.items()))
+    _save(data)
+
+
+def _save(data: dict) -> None:
     RECORD_PATH.parent.mkdir(parents=True, exist_ok=True)
     tmp = RECORD_PATH.with_suffix(".tmp")
     tmp.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
     os.replace(tmp, RECORD_PATH)
+
+
+def waits_for_a_reader(diocese: str, week: str) -> bool:
+    """Does the diocese's text say of a picture that it was not read, or not all of it?"""
+    from ocr.picture_words import NOT_READ
+    from ocr.sparse_page_ocr import CUT_NOTE, PART_NOTE, UNREAD_NOTE
+
+    try:
+        text = (VIEWER_DIR / f"{diocese}-{week}-ocr.html").read_text(encoding="utf-8")
+    except OSError:
+        return False
+    return any(note in text for note in (NOT_READ, PART_NOTE, UNREAD_NOTE, CUT_NOTE))
 
 
 def main(argv: list[str]) -> int:

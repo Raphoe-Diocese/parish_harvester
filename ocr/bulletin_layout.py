@@ -329,7 +329,9 @@ def _split_long_piece(text: str) -> list[str]:
         head = match.group(0).strip()
         before = text[: match.start()].rstrip()
         after_stop = bool(before) and before[-1] in ".!?:;"
-        if (_SHORT_EMBEDDED_TITLE.match(head) or len(head) < 18) and not after_stop:
+        # "Christmas Mass times in St John’s will be 4.30pm" is a sentence (St John's, Falls Road 20/12/2026). A title in the middle of a line that no
+        # stop ends is printed in capitals.
+        if not after_stop and (_SHORT_EMBEDDED_TITLE.match(head) or len(head) < 18 or not head.isupper()):
             prev_end = match.end()
             continue
         gap = text[prev_end:match.start()]
@@ -345,13 +347,33 @@ def _split_long_piece(text: str) -> list[str]:
         chunk = text[start:end].strip(" \t-–—")
         if not chunk:
             continue
-        bits = [bit.strip() for bit in _WEEKDAY_LINE.split(chunk) if bit.strip()]
-        for bit in bits or [chunk]:
+        for bit in _lines_of_a_schedule(chunk) or [chunk]:
             if len(bit) > 90:
                 pieces.extend(split_sentences(bit) or [bit])
             else:
                 pieces.append(bit)
     return pieces or [text]
+
+
+# "after Mass on Sunday 20th December", "from Wednesday 23rd", "Fri 25th & Sat 26th": the day belongs to the words before it.
+_DAY_IN_A_SENTENCE = re.compile(
+    r"(?:\b(?:on|from|until|till|to|and|or|of|for|by|before|after|since|between|this|next|last|every|each|the|our|is|a|at|in|with|tonight|today|tomorrow|evening|morning|"
+    r"commencing|beginning|starting|weekend|no\s+mass)|[,&/(–—-])$", re.I)
+
+
+def _lines_of_a_schedule(chunk: str) -> list[str]:
+    """A Mass list that came as one line gets a line for each day. A sentence that names a day stays whole.
+
+    Until 25/12/2026 every long line was cut before "Sunday 20th", and 1,000 sentences of 360 newsletters were in two halves.
+    """
+    marks = list(_WEEKDAY_LINE.finditer(chunk))
+    cuts = [m for m in marks if not _DAY_IN_A_SENTENCE.search(chunk[: m.start()]) and (len(marks) >= 3 or chunk[: m.start()][-1:] in ".!?:;")]
+    pieces, start = [], 0
+    for m in cuts:
+        pieces.append(chunk[start : m.start()].strip())
+        start = m.end()
+    pieces.append(chunk[start:].strip())
+    return [piece for piece in pieces if piece]
 
 
 def classify_heading_line(plain: str) -> str | None:
@@ -1014,13 +1036,27 @@ def _is_url_only_line(plain: str) -> bool:
     # Spacing cleanup may leave "parish. website" — glue dotted TLDs for the check.
     text = re.sub(r"\.\s+([A-Za-z]{2,})\b", r".\1", text)
     if text.lower().startswith(("http://", "https://", "www.")):
-        text = re.sub(r"\s+", "", text)
+        # An address with gaps in it ("www. parish. ie") is one word. "www.killavullenparish.ie Fr. Gerard Condon PP. Tel.: 022-46578"
+        # is not: until 25/12/2026 it went as an address, and the priest's number with it.
+        first, *more = text.split()
+        for word in more:
+            joined = first[-1] in ".-_=?&" or word[0] in "./-_=?&" or (first[-1] == "/" and re.search(r"[./_=?&%\d-]", word))
+            if re.search(r"[A-Z]", word) or not joined:
+                return False
+            first += word
+        text = first
     if _URL_ONLY.match(text):
         return True
     compact = text.lower().replace("https://", "").replace("http://", "").rstrip(".")
     if not compact or " " in compact or len(compact) >= 80:
         return False
     return bool(_BARE_DOMAIN.match(compact))
+
+
+def _only_the_head_so_far(out: list[str]) -> bool:
+    """Does the last thing written belong to the head of a parish's newsletter: its name, or "Page 1"?"""
+    last = next((part for part in reversed(out) if part.strip()), "")
+    return not last or "ocr-parish-masthead" in last or 'class="page-label"' in last
 
 
 def _emit_paragraph(lines: list[str]) -> str:
@@ -1200,8 +1236,9 @@ def structure_ocr_html(
                     flush()
                     add_masthead(hit[1], hit[0], source_line=plain)
                     continue
-            if allow_parish and _is_url_only_line(plain) and seen_parish:
-                # Stitcher banner URL already shown as the parish header / grid.
+            if allow_parish and _is_url_only_line(plain) and seen_parish and not body and _only_the_head_so_far(out):
+                # Stitcher banner URL already shown as the parish header / grid. Further down it is the parish's own:
+                # "on the parish webcam at" had nothing after it in 359 newsletters of 20/12/2026.
                 continue
             head, rest = split_heading_prefix(plain)
             if head and not rest:

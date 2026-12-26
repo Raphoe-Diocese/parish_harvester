@@ -21,6 +21,12 @@ _MASHED_MARK = re.compile(r"[A-Za-z][)\"]+[A-Za-z]")
 _STUTTER = re.compile(r"^([A-Za-z])\1{3,}[A-Za-z]?$")
 
 
+def _is_word(token: str) -> bool:
+    from ocr.keep_words import is_word
+
+    return is_word(token)
+
+
 def _drop_token(token: str) -> bool:
     if "@" in token or "http" in token.lower() or token.lower().startswith("www"):
         return False
@@ -42,22 +48,12 @@ def _drop_token(token: str) -> bool:
     return bool(_CONSONANT_MASH.search(letters))
 
 
-def readable_pass(text: str) -> str:
-    """Space glued words and drop proved scraps. Leave a normal sentence."""
-    if not text:
-        return text or ""
+def known_misreadings(text: str) -> str:
+    """Letters that were read wrong and seen on the live pages, each put right as the paper has it."""
     cleaned = text
-    # "(Peggy)Connolly" is a nickname then a surname, not a scrap: give it
-    # its space before the scrap check drops the whole token (gold set
-    # GAMEPLAN 13, 02/12/2026).
-    cleaned = re.sub(r"(\([A-Za-zÀ-ÿ'’. -]{1,30}\))(?=[A-Za-zÀ-ÿ])", r"\1 ", cleaned)
-    cleaned = re.sub(
-        r"\b(\d{1,2})_([A-Za-z]{3,})_(\d{4})\b",
-        r"\1 \2 \3",
-        cleaned,
-    )
-    # PPTel → PP Tel. Does not split MACKEY or a phone.
-    cleaned = re.sub(r"\b([A-Z]{2,})([A-Z][a-z]{2,})\b", r"\1 \2", cleaned)
+    # PPTel → PP Tel. Does not split MACKEY, a phone or BUMBLEance, whose second half is no word.
+    cleaned = re.sub(r"\b([A-Z]{2,})([A-Z][a-z]{2,})\b", lambda m: f"{m[1]} {m[2]}" if _is_word(m[2]) else m[0], cleaned)
+    cleaned = re.sub(r"(?<!\S)F r\.(?=\s*[A-Z])", "Fr.", cleaned)  # Watergrasshill, on every page
     cleaned = re.sub(r"\bKILL\s+ARNEY\b", "KILLARNEY", cleaned)
     cleaned = re.sub(r"\bNEW\s+SLETT\s+ER\b", "NEWSLETTER", cleaned)
     cleaned = re.sub(r"\bWebsi\s+te\b", "Website", cleaned, flags=re.I)
@@ -99,6 +95,24 @@ def readable_pass(text: str) -> str:
     )
     cleaned = re.sub(r"\brecentlyrecently\b", "recently", cleaned, flags=re.I)
     cleaned = re.sub(r"\s+!\s+", " ", cleaned)
+    return cleaned
+
+
+def readable_pass(text: str) -> str:
+    """Space glued words and drop proved scraps. Leave a normal sentence."""
+    if not text:
+        return text or ""
+    cleaned = text
+    # "(Peggy)Connolly" is a nickname then a surname, not a scrap: give it
+    # its space before the scrap check drops the whole token (gold set
+    # GAMEPLAN 13, 02/12/2026).
+    cleaned = re.sub(r"(\([A-Za-zÀ-ÿ'’. -]{1,30}\))(?=[A-Za-zÀ-ÿ])", r"\1 ", cleaned)
+    cleaned = re.sub(
+        r"\b(\d{1,2})_([A-Za-z]{3,})_(\d{4})\b",
+        r"\1 \2 \3",
+        cleaned,
+    )
+    cleaned = known_misreadings(cleaned)
     kept = [tok for tok in cleaned.split() if not _drop_token(tok)]
     cleaned = " ".join(kept)
     return re.sub(r"[ \t]{2,}", " ", cleaned).strip()

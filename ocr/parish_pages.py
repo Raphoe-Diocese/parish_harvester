@@ -33,7 +33,8 @@ from pathlib import Path
 
 from pypdf import PdfReader, PdfWriter
 
-from ocr.text_extract import all_pages_have_embedded_text, extract_all_page_lines
+from ocr.picture_words import carry_over
+from ocr.text_extract import all_pages_have_embedded_text, extract_all_page_lines, pictures_below_a_heading
 
 from ocr.parish_splitter import (
     split_ocr_by_parish,
@@ -249,8 +250,8 @@ def _write_text(path: Path, text: str) -> None:
 def ocr_html_from_embedded_pdf(pdf_path: Path | str) -> str | None:
     """Build OCR HTML from the PDF text layer when every page is born-digital."""
     pages = extract_all_page_lines(pdf_path)
-    if not all_pages_have_embedded_text(pages):
-        return None
+    if not all_pages_have_embedded_text(pages) or pictures_below_a_heading(pdf_path, pages):
+        return None  # St Pappin's: a typed heading, and the newsletter itself a photo below it
     from ocr.convert_bulletin import build_html_content
 
     return build_html_content(pages)
@@ -675,7 +676,9 @@ def write_parish_pages_for_diocese(
             slice_pdf = out_root / f"{parish.key}.pdf"
             embedded_html = None
             if slice_pdf.exists() and not fail_reason:
-                embedded_html = (given_words or {}).get(parish.key) or ocr_html_from_embedded_pdf(slice_pdf)
+                embedded_html = (given_words or {}).get(parish.key)
+                if not embedded_html and (embedded_html := ocr_html_from_embedded_pdf(slice_pdf)):
+                    embedded_html = carry_over(embedded_html, chunk.html if chunk else "", start_page)
 
             if embedded_html:
                 # Sponsor/advert pages stay in the PDF but not in the text.
