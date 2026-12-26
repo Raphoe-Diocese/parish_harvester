@@ -42,6 +42,7 @@ sys.path.insert(0, str(ROOT))
 from harvester.discovery_identity import disproved_parish_origin, not_a_parish_site  # noqa: E402
 
 OUTPUT = ROOT / "parishes" / "found_websites.json"
+FACEBOOK = ROOT / "parishes" / "found_facebook.json"
 STATUS = ROOT / "parishes" / "parish_status.json"
 USER_AGENT = "Mozilla/5.0 (compatible; ParishPress-WebsiteFinder/1.0; +https://www.parishpress.ie/)"
 
@@ -135,6 +136,31 @@ def outside_links(page_html: str, card_url: str) -> list[tuple[str, str]]:
             continue
         out.append((href, text))
     return out
+
+
+def facebook_links(page_html: str, card_url: str) -> list[str]:
+    """Addresses of Facebook pages a diocese card links to (not share buttons or single posts)."""
+    out = []
+    for href, _text in page_links(page_html, card_url):
+        parsed = urlparse(href)
+        name = host(href).removeprefix("m.").removeprefix("web.")
+        first = parsed.path.strip("/").split("/")[0].lower()
+        if name != "facebook.com" or first in ("", "sharer", "sharer.php", "share", "share.php", "dialog", "plugins", "tr", "login", "watch", "events"):
+            continue
+        if re.search(r"diocese|catholicbishops", href, re.I) or "/posts/" in parsed.path or "/videos/" in parsed.path:
+            continue
+        if href not in out:
+            out.append(href)
+    return out
+
+
+def pick_card_facebook(links: list[str], name: str, furniture: set[str], shared: bool = False) -> str:
+    """The parish's Facebook page on its card, or "" when there is none or it cannot be told which is its own."""
+    mine = [u for u in links if u.rstrip("/").lower() not in furniture]
+    named = [u for u in mine if any(w in re.sub(r"[^a-z]", "", urlparse(u).path.lower()) for w in name_words(name))]
+    if named:
+        return named[0]
+    return mine[0] if len(mine) == 1 and not shared else ""
 
 
 def pick_card_site(links: list[tuple[str, str]], name: str, furniture: set[str], shared: bool = False) -> str:
@@ -358,9 +384,13 @@ def main(argv: list[str] | None = None) -> int:
     # 1. Read every card first (in parallel), so links shared by many cards can be dropped.
     import concurrent.futures
 
+    facebooks: dict[str, list[str]] = {}
+
     def read_card(card: str) -> tuple[str, list[tuple[str, str]] | None]:
         try:
-            return card, outside_links(fetch(card, timeout=12), card)
+            body = fetch(card, timeout=12)
+            facebooks[card] = facebook_links(body, card)  # the same visit: no extra request
+            return card, outside_links(body, card)
         except Exception as exc:
             print(f"  card unreadable: {card} ({type(exc).__name__})", flush=True)
             return card, None
@@ -386,6 +416,22 @@ def main(argv: list[str] | None = None) -> int:
                      "The batch scanner looks for this Sunday's newsletter on each.",
             "updated": today, "parishes": dict(sorted(found.items())),
         }, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
+    shown: dict[str, Counter] = {}
+    for item in todo:
+        if not item["shared"]:
+            shown.setdefault(item["diocese"], Counter()).update({u.rstrip("/").lower() for u in facebooks.get(item["card"], [])})
+    try:
+        pages_of = json.loads(FACEBOOK.read_text(encoding="utf-8")).get("parishes", {})
+    except (OSError, ValueError):
+        pages_of = {}
+    for item in todo:
+        furniture = {u for u, n in shown.get(item["diocese"], Counter()).items() if n >= 3}
+        if page := pick_card_facebook(facebooks.get(item["card"], []), item["name"], furniture, item["shared"]):
+            pages_of[item["key"]] = {"facebook": page, "card": item["card"], "checked": today}
+    FACEBOOK.write_text(json.dumps({"about": "Facebook pages linked from diocese cards (scripts/find_parish_websites.py).",
+                                    "updated": today, "parishes": dict(sorted(pages_of.items()))}, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    print(f"{len(pages_of)} Facebook pages on record from diocese cards.", flush=True)
 
     deadline = time.time() + args.search_minutes * 60
     from_card = from_search = 0

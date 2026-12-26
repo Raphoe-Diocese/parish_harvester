@@ -78,6 +78,11 @@ def _checked(root: Path) -> tuple[dict, dict, dict, dict, frozenset]:
 
 
 @lru_cache(maxsize=4)
+def _facebooks(root: Path) -> dict:
+    return _load(root / "parishes" / "found_facebook.json").get("parishes") or {}
+
+
+@lru_cache(maxsize=4)
 def _found(root: Path) -> dict:
     return _load(root / "parishes" / "found_websites.json").get("parishes") or {}
 
@@ -150,7 +155,7 @@ def links(folder: str, key: str, row: dict | None = None, *, root: Path = ROOT) 
         key, row = mine, None
     recipe, contact = _recipe(root, folder, key), _contacts(root, folder).get(key) or {}
     said = [recipe.get("start_url"), recipe.get("website"), (_found(root).get(key) or {}).get("website"), contact.get("website"), (row or {}).get("url"),
-            *(step.get("url") for step in recipe.get("steps") or [] if isinstance(step, dict)), recipe.get("facebook"), contact.get("facebook")]
+            *(step.get("url") for step in recipe.get("steps") or [] if isinstance(step, dict)), recipe.get("facebook"), contact.get("facebook"), (_facebooks(root).get(key) or {}).get("facebook")]
     out: dict[str, str] = {}
     for n, url in enumerate(said):
         kind, at = place(folder, key, url, root=root) or ("", "")
