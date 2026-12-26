@@ -64,6 +64,19 @@ def full_of_words(text: str) -> bool:
     return len(re.findall(r"[A-Za-zÀ-ÿ]{4,}", text)) >= 30
 
 
+def half_is_missing(text: str, lines: list[str] | None) -> bool:
+    """Is the answer less than half as long as what the plain reader saw, on a page that is not in English (*text*: its words)? There
+    ``most_missing`` has no words to count: half of an Irish or a Polish page could be gone and nobody noticed."""
+    long_words = lambda words: len(re.findall(r"[^\W\d_]{4,}", words))  # noqa: E731
+    seen = long_words(text)
+    return seen >= 60 and len(sure_words(text, shortest=4)) < 0.4 * seen and long_words(" ".join(lines or [])) < 0.5 * seen
+
+
+def left_out(text: str, lines: list[str] | None) -> int:
+    """How many words in a row the answer *lines* lacks of what the plain reader saw (*text*), in any language."""
+    return max(most_missing(sure_words(text), lines), MISSING_IN_A_ROW if half_is_missing(text, lines) else 0)
+
+
 def most_missing(words: list[str], lines: list[str] | None) -> int:
     """How many of *words* are missing from *lines* where most are missing in a row (four of five). A leaflet's small print does not count."""
     here = bare("".join(lines or []))

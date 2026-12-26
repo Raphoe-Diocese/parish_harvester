@@ -422,17 +422,17 @@ def ocr_selected_images_with_fallbacks(images, share_of_time: float = 1.0):
     saved = vision_cache.load(root)
     keys = [vision_cache.image_key(image) for image in images]
     looked_over = [k for k, key in enumerate(keys) if "missing" not in (saved.get(key) or {})]
-    seen, full = {}, set()  # the English words the plain reader is sure of; the pictures full of words in any language
+    seen, full = {}, set()  # what the plain reader makes of each; the pictures full of words in any language
     for k, text in zip(looked_over, second_look.go_over([images[k] for k in looked_over])):
-        seen[k] = second_look.sure_words(text)
+        seen[k] = text
         if second_look.full_of_words(text):
             full.add(k)
     pages: list[list[str]] = []
     readers: list[str | None] = []
     changed = False
-    for place, words in seen.items():
+    for place, text in seen.items():
         if hit := saved.get(keys[place]):
-            hit["missing"], changed = second_look.most_missing(words, hit["lines"]), True
+            hit["missing"], changed = second_look.left_out(text, hit["lines"]), True
     first = {}
     if os.environ.get("GEMINI_API_KEY"):
         unread = [place for place, key in enumerate(keys) if key not in keys[:place] and (not (hit := saved.get(key)) or vision_cache.is_weak(hit) and "gemini" not in (hit.get("asked") or []))]
@@ -479,8 +479,8 @@ def ocr_selected_images_with_fallbacks(images, share_of_time: float = 1.0):
             asked.add(name)
             lines = list((lines_list or [[]])[0] or [])
             if words is None:
-                words = second_look.sure_words(second_look.plain_text(image))
-            missing = second_look.most_missing(words, lines)
+                words = second_look.plain_text(image)
+            missing = second_look.left_out(words, lines)
             if broke_off:
                 missing = max(missing, second_look.MISSING_IN_A_ROW)
             if got is None or missing < got[0]:
@@ -513,7 +513,7 @@ def ocr_selected_images_with_fallbacks(images, share_of_time: float = 1.0):
         except OSError as exc:
             print(f"  Vision read cache not saved ({exc}).")
     LAST_SPARSE_READERS[:] = readers
-    LAST_WORDS_SEEN[:] = [max(len(seen[place]), 8 * (place in full)) if place in seen else None for place in range(len(images))]
+    LAST_WORDS_SEEN[:] = [max(len(second_look.sure_words(seen[place])), 8 * (place in full)) if place in seen else None for place in range(len(images))]
     named = [r for r in readers if r]
     if not named:
         return None, None
@@ -2514,6 +2514,14 @@ def write_stub_and_fail(date: str, reason: str) -> None:
     sys.exit(1)
 
 
+def _to_be_believed(readers: list[str | None]) -> list[str | None]:
+    """The readers whose words may stand on a page. OCR.space is plain OCR like Tesseract: a letter wrong in the name of a dead parishioner, or a
+    digit in an hour of Mass. What only that one read counts as not read: the page sends people to the newsletter, and the next run asks again."""
+    from ocr.vision_cache import WEAK_READERS
+
+    return [None if who and any(name in who for name in WEAK_READERS) else who for who in readers]
+
+
 def words_of_pictures(pdf_path, pages_text, leave_out):
     """The words of the posters on typed pages, below those of the page (ocr/picture_words.py). *leave_out*: pages that were read as a whole."""
     from ocr import picture_words
@@ -2523,7 +2531,7 @@ def words_of_pictures(pdf_path, pages_text, leave_out):
         if not found:
             return pages_text
         read, _ = ocr_selected_images_with_fallbacks(picture_words.draw(pdf_path, found), share_of_time=0.5)
-        lines = [part if who else None for part, who in zip(read, LAST_SPARSE_READERS)] if read else [None] * len(found)
+        lines = [part if who else None for part, who in zip(read, _to_be_believed(LAST_SPARSE_READERS))] if read else [None] * len(found)
         print(f"  Pictures with words on typed pages: {sum(part is not None for part in lines)} of {len(found)} read.")
         return picture_words.add(pages_text, found, lines)
     except Exception as exc:  # noqa: BLE001 - the typed words are worth more than a picture's
@@ -2621,11 +2629,12 @@ def main():
         if not vision_pages and len(vision_indexes) > MAX_PICTURE_PAGES_PER_PDF:
             vision_indexes = vision_indexes[:MAX_PICTURE_PAGES_PER_PDF]  # the free readers have a daily allowance
         page_readers = [sparse_provider] * len(vision_pages or []) if vision_pages else []
+        asked_readers: list[str | None] = []
         if not vision_pages:
             try:
                 sparse_images = pdf_images_for_pages(pdf_file, vision_indexes)
                 vision_pages, sparse_provider = ocr_selected_images_with_fallbacks(sparse_images)
-                page_readers = list(LAST_SPARSE_READERS)
+                page_readers, asked_readers = _to_be_believed(LAST_SPARSE_READERS), list(LAST_SPARSE_READERS)
             except Exception as e:
                 print(f"  Sparse-page vision failed ({type(e).__name__}: {e}).")
                 vision_pages = None
@@ -2643,7 +2652,7 @@ def main():
                 typed = list(native_all[idx])
                 pages_text[idx] = typed + [line for line in pages_text[idx] if line.strip("#* ") not in {one.strip("#* ") for one in typed}]
             provider_used = f"Tier0+{sparse_provider}"
-            sparse_reader = page_readers
+            sparse_reader = asked_readers or page_readers  # the count names every one of them
             few = {idx for idx, words in zip(vision_indexes, LAST_WORDS_SEEN) if words is not None and words < 8}  # a photo of the crib
             pages_read = {idx for idx, lines in read if idx in few or sum(len(line.strip()) for line in lines or []) >= 30}
     elif pages_text is None and native_all:

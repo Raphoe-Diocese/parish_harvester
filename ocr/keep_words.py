@@ -115,6 +115,7 @@ def is_word(token: str) -> bool:
 
 
 _NAME = re.compile(r"[A-ZÁÉÍÓÚ][a-zà-ÿ]{3,}|[A-ZÁÉÍÓÚ]{4,}")
+_ONE_NAME = re.compile(r"[^\w\s]?(?:Mc|Mac|O[’'])?[A-ZÁÉÍÓÚ][a-zà-ÿ]{2,}[^\w\s]?")
 _SCRAP = re.compile(r"([A-Za-z])\1{3,}|^(?:([A-Za-z])\2){3,}$|[bcdfghjklmnpqrstvwxz]{7}", re.I)
 _KNOWN_SCRAPS = frozenset({"scedi", "yii", "iito", "darkne"})  # of photos, seen on the live pages
 
@@ -136,7 +137,12 @@ def _matters(token: str) -> bool:
         return letters in "AIO" and not letters == token or bool(re.search(r"[.:()\[\]\"“”‘’']", token)) and letters.isupper()
     if letters.lower() in _SHORT or len(letters) <= 6 and re.search(r"[./()\[\]]", token) and (letters[:1].isupper() or re.search(r"[(\[]", token)):
         return True
-    for part in re.split(r"[-–—/&+.,;:!?*_()\[\]\"“”‘’']+", token):
+    if re.fullmatch(r"[^\W\d_]{3,}(?:\|[^\W\d_]{3,})+", token):
+        return any(_matters(part) or bool(_ONE_NAME.fullmatch(part)) for part in token.split("|"))
+    if _ONE_NAME.fullmatch(token) and re.search(r"[aeiouyáéíóú]", token, re.I) and not _SCRAP.search(token):
+        return True  # a name with one sign against it: "Bru|", "~Clynch"
+    # At every sign, not only at a comma: "McClorey|", "†Gormley" and "=Mulgrew" are names (Newry's list has a line between its names).
+    for part in re.split(r"[^A-Za-zÀ-ÿ{}<>\\^~]+", token):
         if not part or _SCRAP.search(part):
             continue
         if is_word(part) or _NAME.fullmatch(part) and re.search(r"[aeiouyáéíóú]", part, re.I):

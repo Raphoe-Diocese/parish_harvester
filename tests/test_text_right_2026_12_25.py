@@ -6,6 +6,7 @@ Sunday were compared with their PDFs, word by word.
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import patch
@@ -249,3 +250,16 @@ def test_the_parishs_own_bulletin_stays_a_bulletin():
 
     page = '<p>Read this bulletin</p><div class="ocr-body" id="ocr-text"><p>Please take this bulletin home</p></div>'
     assert "Please take this bulletin home" in reword(page, False, True)
+
+
+@pytest.mark.parametrize("line", [
+    "11.00am Marie McClorey| Deceased members of the McGreevy & Flanagan Families | Liam McMahon | Deceased",
+    "10.00am †Gormley †Mulgrew †McAviney, Ballybay",
+    "9.00am Mary ~McGlynn and Seán Bruen|Clynch",
+    "7.30pm Bríd Uí Ghallchóir| Packie McElhinney• Dympna Quigg=",
+])
+def test_a_name_with_a_sign_against_it_stays(line):
+    """Newry, 20/12/2026: "Marie McClorey|" had become "Marie". A name of the dead is never dropped."""
+    names = re.findall(r"[^\W\d_]{4,}", line)
+    said = cb.clean_ocr_line(line)
+    assert all(name in said for name in names), said

@@ -295,3 +295,49 @@ def test_a_page_says_what_was_not_read_and_a_blank_one_says_nothing(tmp_path):
     assert spo.pages_to_see(paper, [verse]) == {0}
     out = spo.leave_unread_pictures_blank([verse, [], [], []], [verse, [], [], []], {3}, {0, 1, 3})
     assert out == [[*verse, "", spo.PART_NOTE], [spo.UNREAD_NOTE], [], []]
+
+
+# ── 26/12/2026: what was left ───────────────────────────────────────────
+
+IRISH = [f"Aifreann éigin ar maidin inniu sa tséipéal beag seo cois farraige arís{n}" for n in range(12)]
+
+
+def test_half_of_an_irish_page_is_noticed(monkeypatch):
+    seen = "\n".join(IRISH)
+    assert second_look.half_is_missing(seen, IRISH[:4]) and not second_look.half_is_missing(seen, IRISH[:9])
+    assert not second_look.half_is_missing("\n".join(WHOLE * 3), HALF), "an English page is counted by its words"
+    asked = _readers(monkeypatch, gemini=IRISH[:4], groq=IRISH)
+    monkeypatch.setattr(second_look, "plain_text", lambda image: seen)
+    assert cb.ocr_selected_images_with_fallbacks([PAGE])[0] == [IRISH] and asked == ["gemini", "groq"]
+
+
+def test_what_only_plain_ocr_read_does_not_stand_on_a_page():
+    """"RATHOWEN 1AM" was 10am, and a name with a letter wrong is another person's."""
+    assert cb._to_be_believed(["Gemini fallback (x)", "OCR.space", "Saved read (OCR.space engine 2)", None, "Groq y"]) == ["Gemini fallback (x)", None, None, None, "Groq y"]
+    pages = spo.leave_unread_pictures_blank([["RATHOWEN 1AM", "Mary Bume RIP"]], [[]], set(), {0})
+    assert pages == [[spo.UNREAD_NOTE]]
+
+
+@pytest.mark.parametrize("note", [spo.CUT_NOTE, spo.UNREAD_NOTE, pw.NOT_READ])
+def test_a_picture_that_nobody_can_read_does_not_keep_its_diocese_waiting_for_ever(monkeypatch, tmp_path, note):
+    from ocr import ocr_done
+
+    monkeypatch.setattr(ocr_done, "RECORD_PATH", tmp_path / "ocr_done.json")
+    monkeypatch.setattr(ocr_done, "VIEWER_DIR", tmp_path)
+    prints = ["one"]
+    monkeypatch.setattr(ocr_done, "mega_fingerprint", lambda pdf: prints[0])
+    page = tmp_path / "raphoe-2026-12-27-ocr.html"
+    page.write_text(f"<p>{note}</p>", encoding="utf-8")
+    state = lambda: json.loads((tmp_path / "ocr_done.json").read_text(encoding="utf-8"))  # noqa: E731
+
+    for run in (1, 2):
+        ocr_done.record("raphoe", "2026-12-27", "x.pdf")
+        assert "raphoe" not in state()["dioceses"] and state()["waiting"]["raphoe"]["tries"] == run
+    ocr_done.record("raphoe", "2026-12-27", "x.pdf")
+    assert state()["dioceses"]["raphoe"]["fingerprint"] == "one" and not state()["waiting"]
+    prints[0] = "two"  # another newsletter came in: it starts again
+    ocr_done.record("raphoe", "2026-12-27", "x.pdf")
+    assert "raphoe" not in state()["dioceses"] and state()["waiting"]["raphoe"]["tries"] == 1
+    page.write_text("<p>All of it.</p>", encoding="utf-8")
+    ocr_done.record("raphoe", "2026-12-27", "x.pdf")
+    assert state()["dioceses"]["raphoe"]["week"] == "2026-12-27" and not state()["waiting"]
