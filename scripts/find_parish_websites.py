@@ -155,12 +155,18 @@ def facebook_links(page_html: str, card_url: str) -> list[str]:
 
 
 def pick_card_facebook(links: list[str], name: str, furniture: set[str], shared: bool = False) -> str:
-    """The parish's Facebook page on its card, or "" when there is none or it cannot be told which is its own."""
-    mine = [u for u in links if u.rstrip("/").lower() not in furniture]
-    named = [u for u in mine if any(w in re.sub(r"[^a-z]", "", urlparse(u).path.lower()) for w in name_words(name))]
-    if named:
-        return named[0]
-    return mine[0] if len(mine) == 1 and not shared else ""
+    """The parish's Facebook page on its card: only one whose address carries the parish's name, and only when there is no doubt."""
+    def path(url: str) -> str:
+        return re.sub(r"[^a-z]", "", urlparse(url).path.lower())
+
+    named = {u.rstrip("/").lower(): u for u in links
+             if u.rstrip("/").lower() not in furniture and any(w in path(u) for w in name_words(name))}
+    found = list(named.values())
+    # "Clonmel South" on a list of every parish must not take Clonmel's page: there every word of the name counts.
+    every = [w for w in re.findall(r"[a-z]+", name.lower()) if len(w) >= 4 and w not in ("parish", "saint")]
+    if shared or len(found) > 1:
+        found = [u for u in found if all(w in path(u) for w in every)]
+    return found[0] if len(found) == 1 else ""
 
 
 def pick_card_site(links: list[tuple[str, str]], name: str, furniture: set[str], shared: bool = False) -> str:
@@ -427,8 +433,12 @@ def main(argv: list[str] | None = None) -> int:
         pages_of = {}
     for item in todo:
         furniture = {u for u, n in shown.get(item["diocese"], Counter()).items() if n >= 3}
-        if page := pick_card_facebook(facebooks.get(item["card"], []), item["name"], furniture, item["shared"]):
+        if item["card"] not in facebooks:
+            continue  # not read this time: keep what we had
+        if page := pick_card_facebook(facebooks[item["card"]], item["name"], furniture, item["shared"]):
             pages_of[item["key"]] = {"facebook": page, "card": item["card"], "checked": today}
+        else:
+            pages_of.pop(item["key"], None)
     FACEBOOK.write_text(json.dumps({"about": "Facebook pages linked from diocese cards (scripts/find_parish_websites.py).",
                                     "updated": today, "parishes": dict(sorted(pages_of.items()))}, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"{len(pages_of)} Facebook pages on record from diocese cards.", flush=True)

@@ -15,11 +15,17 @@ def test_only_the_parish_page_is_taken():
     assert pick_card_facebook(links, "Ballingarry", set()) == links[0]
 
 
-def test_menu_links_and_doubtful_ones_are_left():
-    menu = "https://www.facebook.com/SomeGroup"
-    assert pick_card_facebook([menu], "Ballingarry", {menu.lower()}) == ""
-    assert pick_card_facebook([menu, menu + "Two"], "Ballingarry", set()) == ""
-    assert pick_card_facebook([menu], "Ballingarry", set(), shared=True) == ""
+def test_a_page_that_does_not_name_the_parish_is_never_taken():
+    assert pick_card_facebook(["https://www.facebook.com/CashelAndEmly"], "Ballingarry", set()) == ""
+    page = "https://www.facebook.com/BallingarryParish"
+    assert pick_card_facebook([page], "Ballingarry", {page.lower()}) == ""
+
+
+def test_a_neighbour_is_never_taken():
+    one, south = "https://www.facebook.com/ClonmelParish", "https://www.facebook.com/ClonmelSouthParish"
+    assert pick_card_facebook([one, south], "Clonmel South", set(), shared=True) == south
+    assert pick_card_facebook([one], "Clonmel South", set(), shared=True) == ""
+    assert pick_card_facebook([one, south], "Clonmel", set(), shared=True) == ""
 
 
 def test_the_button_appears(tmp_path):
