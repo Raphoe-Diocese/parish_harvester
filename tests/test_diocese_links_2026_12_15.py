@@ -94,12 +94,12 @@ def test_bottom_list_and_az_marks(tmp_path):
     dl.main(str(site))
     page = (site / "dioceses/raphoe/index.html").read_text(encoding="utf-8")
     bottom = re.search(r'<section class="pp-dl-none".*?</section>', page, re.S).group(0)
-    assert '<span class="pp-dl-later">Newsletters we couldn&#39;t find</span></h2>' in bottom
+    assert '>Newsletters we couldn&#39;t find</h2>' in bottom
     assert "older issue, 06/12/2026" in bottom and "newsletter on Facebook only" in bottom
     assert "annagry" not in bottom
     assert page.index('id="pp-no-newsletter"') > page.index('id="parish-grid"')
     grid = re.search(r'<ul id="parish-grid".*?</ul>', page, re.S).group(0)
-    assert re.search(r'killymard\.html"[^>]*>Killymard</a> <small class="pp-dl-tag">(?:<span [^>]*hidden>not in yet</span>){2}<span class="pp-dl-later">not found this week', grid)
+    assert re.search(r'killymard\.html"[^>]*>Killymard</a> <small class="pp-dl-tag">not found this week', grid)
     assert re.search(r'glenfin\.html"[^>]*>Glenfin</a> <small class="pp-dl-tag">older issue, 06/12/2026', grid)
     assert "pp-dl-tag" not in re.search(r'<li[^>]*"annagry".*?</li>', grid, re.S).group(0)
 

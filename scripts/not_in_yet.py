@@ -48,12 +48,8 @@ def next_week(week: str) -> str:
 
 
 def by_the_clock(week: str, yet: str = YET, later: str = NOT_FOUND) -> str:
-    """Both sentences, as HTML: *yet* until six on the Sunday *week* and on the next one, *later* at any other time."""
-    if not (when := until_six(week)):
-        return later
-    boxes = "".join(f'<span class="pp-dl-yet" data-from="{start}" data-until="{end}" hidden>{yet}</span>'
-                    for start, end in (when, until_six(next_week(week))))
-    return f'{boxes}<span class="pp-dl-later">{later}</span>'
+    """Always the plain sentence. Frank, 26/12/2026: "Stop giving readers false hope with messages like 'Not In yet'"."""
+    return later
 
 
 @lru_cache(maxsize=1)

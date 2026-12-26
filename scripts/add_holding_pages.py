@@ -277,8 +277,7 @@ def _holding_body(n: str, d: str, back: str, external_url: str, in_collated: boo
         return ("" if known and known[0][0] in _KNOWN_PLACE else TELL_US + "\n") + f"<h2>Where to look instead</h2>\n{where}"
     return (
         "<h2>Where to look instead</h2>\n"
-        f"{where}\n"
-        "<p>If this Sunday's newsletter goes online, it will appear here once we find it.</p>"
+        f"{where}"
     )
 
 

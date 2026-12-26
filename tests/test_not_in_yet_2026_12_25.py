@@ -33,17 +33,14 @@ console.log(out);"""
     return re.sub(r"<[^>]+>", "", done.stdout)
 
 
-def test_not_in_yet_until_six_and_then_we_could_not_find_it(monkeypatch):
+def test_no_promise_at_any_hour(monkeypatch):
+    """Frank, 26/12/2026: "Stop giving readers false hope"."""
     monkeypatch.setattr(hp, "WEEK", ["2026-12-27"])
     page = hp.holding_page("Saval", "dromore", "", links=SITE)
     top = page[page.index("<header"):page.index("</header>")]
-    assert "Not in yet. Please check again after six." in _shown(top, "2026-12-27T17:59:00Z")
-    for moment in ("2026-12-27T18:00:00Z", "2026-12-28T09:00:00Z", "2026-12-26T12:00:00Z"):
-        said = _shown(top, moment)
-        assert "We couldn't find this week's newsletter." in said and "Not in yet" not in said, moment
-    assert "Not in yet" in _shown(top, "2027-01-03T10:00:00Z"), "next Sunday morning, before that day's harvest is on the site"
-    assert "Not in yet" in _shown(top, "2026-12-27T12:59:00-05:00"), "a reader in New York sees what a reader in Dublin sees"
-    assert not re.search(r"<span[^>]*pp-dl-yet[^>]*(?<!hidden)>", top), "without the script the later sentence stands"
+    for moment in ("2026-12-27T17:59:00Z", "2026-12-27T18:00:00Z", "2027-01-03T10:00:00Z"):
+        assert "We couldn't find this week's newsletter." in _shown(top, moment)
+    assert "Not in yet" not in page and "after six" not in page and "it will appear here" not in page
     assert "no newsletter" not in page.lower(), "it could be online"
 
 
@@ -104,11 +101,11 @@ def _diocese(tmp_path, monkeypatch):
 def test_the_diocese_list_says_the_same(tmp_path, monkeypatch):
     site, page = _diocese(tmp_path, monkeypatch)
     before, after = _shown(page, "2026-12-27T16:00:00Z"), _shown(page, "2026-12-27T20:00:00Z")
-    assert "These parishes&#39; newsletters are not in yet. Please check again after six." in before and "couldn" not in before
+    assert "not in yet" not in before.lower() and "after six" not in before
     assert "We couldn&#39;t find this week&#39;s newsletter for these parishes." in after and "ot in yet" not in after
-    apart = page[page.index("Not on Parish Press yet"):]
+    apart = page[page.index("Newsletters we don&#39;t have"):]
     assert "killymard.html" in apart and "glenfin.html" not in apart[: apart.index("</section>")]
-    assert "Glenfin not in yet" in before and "Glenfin not found this week" in after and "Killymard not here yet" in before
+    assert "Glenfin not found this week" in before and "Glenfin not found this week" in after and "Killymard no newsletter here" in before
     dl.main(str(site), str(tmp_path / "status.json"))
     assert (site / "dioceses/raphoe/index.html").read_text(encoding="utf-8") == page, "safe to run again"
 
@@ -117,20 +114,8 @@ def test_the_search_box_knows_all_three(tmp_path, monkeypatch):
     site, _ = _diocese(tmp_path, monkeypatch)
     assert [site_header._never_here(site, f"/parishes/raphoe/{key}.html") for key in ("annagry", "glenfin", "killymard")] == [False, False, True]
     assert re.search(r'id="pp-site-header" role="banner" data-yet="20\d\d-\d\d-\d\dT\d\d:00Z/20\d\d-\d\d-\d\dT\d\d:00Z"', site_header.header_html("raphoe"))
-    assert "'Not in yet':'Not found this week'" in site_header.JS and "'Not here yet'" in site_header.JS
-
-
-def test_the_folded_list_of_a_diocese_page_says_not_in_yet_too():
-    from scripts.site_polish import compact_directory
-
-    top = '<!--pp-dl:top--><section class="pp-dl-wk"><ul class="pp-dl-list"><li><a class="pp-dl-pdf">PDF</a></li></ul></section><!--/pp-dl:top-->'
-    bottom = ('<!--pp-dl:bottom--><section class="pp-dl-none" id="pp-no-newsletter" aria-labelledby="pp-none-h"><h2 id="pp-none-h">'
-              + not_in_yet.by_the_clock("2026-12-27", "Not in yet", "Newsletters we couldn&#39;t find") + '</h2></section><!--/pp-dl:bottom-->')
-    page = compact_directory(top + bottom)
-    heading = page[page.index("<summary>", page.index('id="pp-no-newsletter"')):]
-    heading = heading[:heading.index("</summary>")]
-    assert "Not in yet" in _shown(heading, "2026-12-27T17:00:00Z")
-    assert "Not available this week" in _shown(heading, "2026-12-27T19:00:00Z")
+    assert "'Not found this week':p.status==='never'?'No newsletter here'" in site_header.JS
+    assert "Not in yet" not in site_header.JS and "Not here yet" not in site_header.JS
 
 
 def test_the_mark_of_a_parish_we_never_had_leaves_the_page_open_to_christmas_and_new_year(monkeypatch):

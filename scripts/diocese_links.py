@@ -442,7 +442,7 @@ def _bottom_html(index: Path, items: list[Item], iso: str = "") -> str:
             + listed(late))
     if never:
         out += (
-            f'<h2{"" if late else " id=" + chr(34) + "pp-none-h" + chr(34)}{" style=" + chr(34) + "margin-top:20px" + chr(34) if late else ""}>Not on Parish Press yet</h2>\n'
+            f'<h2{"" if late else " id=" + chr(34) + "pp-none-h" + chr(34)}{" style=" + chr(34) + "margin-top:20px" + chr(34) if late else ""}>Newsletters we don&#39;t have</h2>\n'
             '<p class="pp-dl-sub">We haven&#39;t been able to find or collect these parishes&#39; newsletters. The button beside a name goes to where the parish puts its news. '
             'If you know where a newsletter is online, please tap the parish and tell us.</p>\n'
             + listed(never))
@@ -467,7 +467,7 @@ def mark_grid(grid_html: str, page_file: Path, site: Path, cache: dict, week_iso
         elif kind == "older":
             cls, tag = "pp-dl-st pp-dl-st-old", f"older issue, {date}" if date else "older issue"
         elif file is not None and cache[file].never:
-            cls, tag = "pp-dl-st pp-dl-st-no", "not here yet"
+            cls, tag = "pp-dl-st pp-dl-st-no", "no newsletter here"
         else:
             cls, tag = "pp-dl-st pp-dl-st-no", ""
         words = _esc(tag) if tag else not_in_yet.by_the_clock(week_iso, "not in yet", "not found this week")
