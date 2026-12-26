@@ -6,6 +6,7 @@ Sunday were compared with their PDFs, word by word.
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import patch
@@ -25,6 +26,13 @@ clean = cb.clean_ocr_line
 # ── Words, numbers and names that had gone ──────────────────────────────
 
 @pytest.mark.parametrize("line", [
+    "10:00 St. Stephen’s Day",
+    "29 St. Mary’s Villas",
+    "Love always, Amy x x",
+    "cuori e pensieri",
+    "ChildLine 0800 1111 and LifeLine 0808 808 8000",
+    "THE PARISH OFFICE The Parish Office will close on Wednesday",
+    "No Mass No Mass",
     "Childline 1800 66 66 66, Pieta House 1800 247 247, Samaritans 1850 60 90 90, drugs helpline 1800 459 459",
     "John McGlynn (M.M.), Dymphna Kelly (1st Anniv.) and all age groups",
     "O come let us adore Him, say yes to Him",
@@ -242,3 +250,26 @@ def test_the_parishs_own_bulletin_stays_a_bulletin():
 
     page = '<p>Read this bulletin</p><div class="ocr-body" id="ocr-text"><p>Please take this bulletin home</p></div>'
     assert "Please take this bulletin home" in reword(page, False, True)
+
+
+@pytest.mark.parametrize("line", [
+    "11.00am Marie McClorey| Deceased members of the McGreevy & Flanagan Families | Liam McMahon | Deceased",
+    "10.00am †Gormley †Mulgrew †McAviney, Ballybay",
+    "9.00am Mary ~McGlynn and Seán Bruen|Clynch",
+    "7.30pm Bríd Uí Ghallchóir| Packie McElhinney• Dympna Quigg=",
+])
+def test_a_name_with_a_sign_against_it_stays(line):
+    """Newry, 20/12/2026: "Marie McClorey|" had become "Marie". A name of the dead is never dropped."""
+    names = re.findall(r"[^\W\d_]{4,}", line)
+    said = cb.clean_ocr_line(line)
+    assert all(name in said for name in names), said
+
+
+def test_a_websites_menu_is_no_part_of_the_newsletter():
+    """Achonry-Mullinabreena. What a parish itself writes stays, also when it says "Contact Us" or "News"."""
+    menu = ["Home", "News", "Diary", "Church", "Gallery", "Community", "Message Board", "Our Mission", "Contact Us"]
+    foot = ["Home | News | Diary | Gallery | Message board | Contact us", "© Copyright 2009 Achonry Mullinabreena. All rights reserved. Admin | Terms and Conditions | Privacy Policy | Design by: X"]
+    paper = ["Sundays of December 10am: Nonie Marren", "Thank you. Happy Christmas everyone."]
+    assert te.without_the_sites_menu([paper[0], *menu, paper[1], *foot]) == paper
+    own = ["Contact Us", "Tel: 042 9740027", "News", "Home", "Mary Kelly, late of Home Farm", "Church | Hall | John Home | Mary Gallery", "Texts © Liturgy Commission. All rights reserved."]
+    assert te.without_the_sites_menu(own) == own

@@ -115,6 +115,7 @@ def is_word(token: str) -> bool:
 
 
 _NAME = re.compile(r"[A-ZÁÉÍÓÚ][a-zà-ÿ]{3,}|[A-ZÁÉÍÓÚ]{4,}")
+_ONE_NAME = re.compile(r"[^\w\s]?(?:Mc|Mac|O[’'])?[A-ZÁÉÍÓÚ][a-zà-ÿ]{2,}[^\w\s]?")
 _SCRAP = re.compile(r"([A-Za-z])\1{3,}|^(?:([A-Za-z])\2){3,}$|[bcdfghjklmnpqrstvwxz]{7}", re.I)
 _KNOWN_SCRAPS = frozenset({"scedi", "yii", "iito", "darkne"})  # of photos, seen on the live pages
 
@@ -136,7 +137,12 @@ def _matters(token: str) -> bool:
         return letters in "AIO" and not letters == token or bool(re.search(r"[.:()\[\]\"“”‘’']", token)) and letters.isupper()
     if letters.lower() in _SHORT or len(letters) <= 6 and re.search(r"[./()\[\]]", token) and (letters[:1].isupper() or re.search(r"[(\[]", token)):
         return True
-    for part in re.split(r"[-–—/&+.,;:!?*_()\[\]\"“”‘’']+", token):
+    if re.fullmatch(r"[^\W\d_]{3,}(?:\|[^\W\d_]{3,})+", token):
+        return any(_matters(part) or bool(_ONE_NAME.fullmatch(part)) for part in token.split("|"))
+    if _ONE_NAME.fullmatch(token) and re.search(r"[aeiouyáéíóú]", token, re.I) and not _SCRAP.search(token):
+        return True  # a name with one sign against it: "Bru|", "~Clynch"
+    # At every sign, not only at a comma: "McClorey|", "†Gormley" and "=Mulgrew" are names (Newry's list has a line between its names).
+    for part in re.split(r"[^A-Za-zÀ-ÿ{}<>\\^~]+", token):
         if not part or _SCRAP.search(part):
             continue
         if is_word(part) or _NAME.fullmatch(part) and re.search(r"[aeiouyáéíóú]", part, re.I):
@@ -222,6 +228,8 @@ def _wrongly_joined(parts: list[str], at_the_start: bool = False) -> bool:
         return False
     if _letters(words[0]) in ("Mc", "MC", "Mac"):  # "Mc Aviney" is McAviney. "Mac Donnacha" is written so in Irish.
         return _letters(words[0]) == "Mac"
+    if _letters(words[-1]) in ("e", "i", "o", "u", "w", "y", "z", "x"):
+        return True  # "cuori e pensieri", "Zdrowia i radości", "Amy x x": a word of its own in other languages, or a kiss
     lone = sum(len(_letters(part)) == 1 and not is_word(part) for part in words)
     return not (lone >= 2 or lone and not any(is_word(part) for part in words))
 

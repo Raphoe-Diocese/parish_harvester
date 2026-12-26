@@ -678,7 +678,7 @@ def write_parish_pages_for_diocese(
             if slice_pdf.exists() and not fail_reason:
                 embedded_html = (given_words or {}).get(parish.key)
                 if not embedded_html and (embedded_html := ocr_html_from_embedded_pdf(slice_pdf)):
-                    embedded_html = carry_over(embedded_html, chunk.html if chunk else "")
+                    embedded_html = carry_over(embedded_html, chunk.html if chunk else "", start_page)
 
             if embedded_html:
                 # Sponsor/advert pages stay in the PDF but not in the text.

@@ -43,9 +43,11 @@ from harvester.pdf_compress import lighten
 from harvester.report import _pdf_error_page_reason
 from harvester.stitcher import _build_parish_header_pdf
 from ocr import generate_bulletin_pages as pages_builder
+from ocr import picture_words
 from ocr.bulletin_layout import mark_seen, render_parish_masthead
 from ocr.convert_bulletin import build_html_content
 from ocr.parish_pages import ocr_html_from_embedded_pdf, write_parish_pages_for_diocese
+from ocr.text_extract import extract_all_page_lines
 
 REPORT_PATH = Path("Bulletins/report.json")
 MAST = re.compile(r'<header class="ocr-parish-masthead"[^>]*data-parish-name="([^"]*)"[^>]*>.*?</header>', re.S)
@@ -181,6 +183,14 @@ def seen(key: str, why: str, status_path: Path = PARISH_STATUS_PATH) -> None:
     print(f"{key}: read by a person")
 
 
+def words_of_typed_paper(paper: Path) -> str | None:
+    """The words typed in a paper, with a line on each page where a picture holds words of its own: no reader is asked here."""
+    body = ocr_html_from_embedded_pdf(paper)
+    typed = extract_all_page_lines(paper) if body else []
+    posters = picture_words.find(paper, typed) if typed else []
+    return build_html_content(picture_words.add(typed, posters, [None] * len(posters))) if posters else body
+
+
 def typed_json(status_path: Path) -> Path:
     return status_path.with_name("words_by_a_person.json")
 
@@ -301,7 +311,7 @@ def put_in(diocese: str, key: str, paper: Path, url: str, website: str, docs: Pa
     layout = json.loads(index.read_text(encoding="utf-8"))
     if layout["date"] != target.isoformat():
         raise ValueError(f"The {diocese} book is for {layout['date']}, not {target}")
-    body = words_html(words) if words else ocr_html_from_embedded_pdf(paper)
+    body = words_html(words) if words else words_of_typed_paper(paper)
     if not body:
         raise ValueError(f"{key}: the PDF has no text to read, give its words with --words")
 
@@ -333,7 +343,7 @@ def put_in(diocese: str, key: str, paper: Path, url: str, website: str, docs: Pa
         # The parish's own pages, by the normal builder; nobody else's page is touched.
         write_parish_pages_for_diocese(
             diocese, target.isoformat(), draft, "", f"../../mega_pdf/{book.name}", out_dir=out, parish_status_path=copy,
-            given_words={key: body} if words else None, read_by_a_person={key} if read else set())
+            given_words={key: body}, read_by_a_person={key} if read else set())
         made = [p for p in (out / f"{key}{end}" for end in (".pdf", ".html", "-ocr.html", "-pdf.html")) if p.is_file()]
         if len(made) != 4:
             raise ValueError(f"{key}: parish pages were not built")

@@ -299,6 +299,10 @@ jobs:
           # Events fall back to last week's saved list when Groq is busy.
           AI_ROUTER_GEMINI_MAX: '0'
           OMP_THREAD_LIMIT: '1'
+          # The newsletters go live after this step. After so many minutes of
+          # waiting for the readers nobody is asked any more: a picture that is
+          # left says so on its page, and the next run reads it (ocr/ocr_done.py).
+          OCR_READING_MINUTES: '25'
           FORCE_ALL: ${{ github.event.inputs.force_all || 'false' }}
         run: |
           set -euo pipefail

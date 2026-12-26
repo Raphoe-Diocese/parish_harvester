@@ -152,6 +152,8 @@ def add_box(page: str, key: str, name: str, parish: tuple[str, str] | None = Non
     """parish = (page path "<folder>/<file>", parish name) on a parish page; None on a diocese page."""
     if MARK in page or "</header>" not in page:
         return page
+    if parish and ' data-never="1"' in page:  # we never had its newsletter: "it's pointless signing up" (Frank, 25/12/2026)
+        return page
     if parish:
         pn = html.escape(parish[1], quote=False)
         # The email goes out only once the parish's page has this week's newsletter, so a page without one promises no Sunday.

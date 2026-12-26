@@ -128,6 +128,16 @@
       document.body.style.paddingBottom = "70px";
     } else panel.after(el);
   }
+  // The page of a parish whose newsletter we never had asks for help in its own words: the button stands there.
+  const spot = document.getElementById("pp-tell-us");
+  if (spot) {
+    button(spot, "reader");
+    const here = spot.nextElementSibling;
+    here.textContent = "Tell us where it is";
+    here.style.margin = "0 0 14px";
+    spot.remove();
+    return;
+  }
   const pdf = document.querySelector("#panel-pdf, .pdf-standalone-shell");
   const ocr = document.querySelector("#ocr-panel, #ocr-text");
   if (pdf) button(pdf, "pdf");

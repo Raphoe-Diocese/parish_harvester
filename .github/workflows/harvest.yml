@@ -1,12 +1,15 @@
 name: Harvest Parish Bulletins
-run-name: Harvest ${{ github.event_name == 'schedule' && 'sunday-all-dioceses' || github.event.inputs.target_parish || github.event.inputs.diocese || 'full' }}
+run-name: Harvest ${{ github.event.schedule == '0 16 * * 0' && 'sunday-all-dioceses, second run' || github.event_name == 'schedule' && 'sunday-all-dioceses' || github.event.inputs.target_parish || github.event.inputs.diocese || 'full' }}
 
 on:
   schedule:
-    # Sunday 14:00 Ireland local time (GMT in winter, IST in summer).
-    # Let more parishes publish their Sunday newsletter before harvesting.
-    # GitHub timezone-aware schedule handles Irish daylight saving automatically.
-    - cron: '0 14 * * 0'
+    # Sunday, Ireland local time (GMT in winter, IST in summer): GitHub's timezone-aware
+    # schedule handles daylight saving. Two runs since 27/12/2026 (Frank): at 13:00 every
+    # parish, at 16:00 only those still missing (harvester/second_run.py); the readers'
+    # emails go out at 18:00. The second waits while the first is still running.
+    - cron: '0 13 * * 0'
+      timezone: 'Europe/Dublin'
+    - cron: '0 16 * * 0'
       timezone: 'Europe/Dublin'
   push:
     branches: [main]
@@ -64,6 +67,7 @@ on:
 permissions:
   contents: write
   issues: write
+  actions: read  # the second run fetches what the first one brought
 
 # Sunday and manual "all dioceses" runs normally queue in harvest-full-matrix.
 # One-diocese runs use their own groups and cannot cancel or block a full run.
@@ -571,7 +575,7 @@ jobs:
   diocese:
     if: ${{ github.event_name == 'schedule' || github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && (github.event.inputs.target_parish || '') == '' && (github.event.inputs.diocese || 'all') == 'all') }}
     runs-on: ubuntu-latest
-    timeout-minutes: 200  # more than its steps together
+    timeout-minutes: 220  # more than its steps together
     strategy:
       fail-fast: false
       max-parallel: 8
@@ -615,11 +619,15 @@ jobs:
         continue-on-error: true
         timeout-minutes: 5
         uses: actions/checkout@v5
+        with:
+          ref: ${{ github.event_name == 'schedule' && 'main' || github.sha }}
 
       - name: Checkout repository, second try
         if: steps.checkout.outcome != 'success'
         timeout-minutes: 5
         uses: actions/checkout@v5
+        with:
+          ref: ${{ github.event_name == 'schedule' && 'main' || github.sha }}
 
       - name: Set up Python 3.12
         timeout-minutes: 10
@@ -662,12 +670,30 @@ jobs:
           GDRIVE_ARCHIVE_DRIVE_ID: ${{ secrets.GDRIVE_ARCHIVE_DRIVE_ID }}
         run: bash scripts/fetch_parish_uploads.sh
 
+      # Only Sunday's second run: the parts of the first one, found by its day. Nothing there: every parish is asked.
+      - name: Fetch what the first run of the day brought
+        if: ${{ github.event.schedule == '0 16 * * 0' || contains(github.event.head_commit.message, '[second-run]') }}
+        timeout-minutes: 10
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PART: harvest-slice-${{ matrix.diocese }}
+        run: bash scripts/first_run_of_the_day.sh "$PART" _first
+
       - name: Harvest one diocese
         timeout-minutes: 110
         id: harvest_run
         run: |
           set -euo pipefail
-          python main.py --diocese ${{ matrix.diocese }}
+          if [ -d _first ] && missing="$(python -m harvester.second_run missing _first)"; then
+            echo "Second run of the day: ${missing} parishes of ${{ matrix.diocese }} are still missing."
+            if [ "${missing}" != "0" ]; then
+              HARVEST_FIRST_PART=_first python main.py --diocese ${{ matrix.diocese }} \
+                || echo "::warning::The second run of ${{ matrix.diocese }} broke off; what the first one brought stays."
+            fi
+            python -m harvester.second_run join _first
+          else
+            python main.py --diocese ${{ matrix.diocese }}
+          fi
         env:
           HARVEST_MEGA_PDF: "1"
           HARVEST_KEEP_CURRENT_PDFS: "1"
@@ -713,6 +739,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v5
+        with:
+          ref: ${{ github.event_name == 'schedule' && 'main' || github.sha }}
 
       - name: Set up Python 3.12
         uses: actions/setup-python@v6
@@ -736,6 +764,15 @@ jobs:
           pattern: harvest-slice-*
           path: _slices
           merge-multiple: false
+
+      # Sunday's second run: a diocese that broke keeps what the first run brought. If that cannot be fetched,
+      # this job fails and the site stays as the first run left it.
+      - name: Put back what the first run brought for a diocese that broke
+        if: ${{ github.event.schedule == '0 16 * * 0' || contains(github.event.head_commit.message, '[second-run]') }}
+        timeout-minutes: 15
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash scripts/restore_first_parts.sh _slices
 
       - name: Report diocese slice coverage
         run: |

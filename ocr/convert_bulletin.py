@@ -9,6 +9,7 @@ import time
 import html as html_utils
 import sys
 import tempfile
+import threading
 from pathlib import Path
 
 from ocr.bulletin_layout import split_heading_prefix
@@ -239,6 +240,9 @@ HR_MD_PATTERN = re.compile(r"^\s*(?:-{3,}|\*{3,}|_{3,})\s*$")
 BOLD_MD_PATTERN = re.compile(r"\*\*(.+?)\*\*")
 _WORD_DUP_RE = re.compile(r"\b([A-Za-zÀ-ÿ0-9'’&./+-]{2,})\b(?:\s+\1\b)+", re.IGNORECASE)
 _ORDINAL_DUP_RE = re.compile(r"\b(\d{2,})\1(st|nd|rd|th)\b", re.IGNORECASE)
+# "20 th" is 20th and "21 ST DECEMBER" 21ST. "10:00 St. Stephen's Day" and "29 St. Mary's Villas" stay as they are.
+SPACED_ORDINAL = re.compile(r"(?<![\d.:])\b(\d?1(?<!11)(?=\s+st)|\d?1(?<!11)(?=\s+ST\s+[A-Z]{3})|\d?2(?<!12)(?=\s+nd)|\d?2(?<!12)(?=\s+ND)|\d?3(?<!13)(?=\s+rd)|"
+                            r"\d?3(?<!13)(?=\s+RD)|\d{1,2}(?=\s+(?:th|TH)))\s+(st|nd|rd|th|ST|ND|RD|TH)\b")
 _SPACE_ORDINAL_RE = re.compile(r"\b(\d)\s+(\d)(st|nd|rd|th)\b", re.IGNORECASE)
 _WORD_TH_DUP_RE = re.compile(
     r"\b([A-Za-zÀ-ÿ]{3,})(st|nd|rd|th)\s+\1\b", re.IGNORECASE
@@ -296,6 +300,8 @@ def _is_out_for_the_run(exc) -> bool:
             "billing",
             "no gemini model in the list answered",
             "answered with text, not json",
+            "paid pages of this run are used up",
+            "model_not_found",  # Groq's second model, when the first one's day is over: 62 seconds of waiting for each page to hear it again
         )
     )
 
@@ -308,24 +314,85 @@ def _switch_off_for_run(name: str, exc) -> None:
         pass
 
 
+def _reading_seconds(more: float = 0.0) -> float:
+    """How long this run has waited for the readers, over all its dioceses (each is a process of its own, hence a file)."""
+    path = _PROVIDER_OFF_DIR / "parishpress-reading-seconds"
+    try:
+        so_far = float(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        so_far = 0.0
+    if more:
+        try:
+            path.write_text(str(so_far + more), encoding="utf-8")
+        except OSError:
+            pass
+    return so_far + more
+
+
+def reading_time_left(share: float = 1.0, more: float = 0.0) -> bool:
+    """The newsletters go live after this step. With OCR_READING_MINUTES set nobody is asked after that many minutes: the pages left say so,
+    their dioceses get no receipt (ocr/ocr_done.py), and the next run reads them. *share*: the part of the time that posters may have.
+    *more*: seconds of this call that are not in the count yet."""
+    try:
+        limit = float(os.environ.get("OCR_READING_MINUTES") or 0)
+    except ValueError:
+        limit = 0.0
+    return not limit or _reading_seconds() + more < 60 * limit * share
+
+
 # Who read each sparse page of the last call (GAMEPLAN 14g count), and how many words the plain reader saw on it (None: it did not look).
 LAST_SPARSE_READERS: list[str | None] = []
 LAST_WORDS_SEEN: list[int | None] = []
 _LAST_CALL_AT: dict[str, float] = {}
 
 
+_PACE_LOCK = threading.Lock()
+
+
 def _pace(name: str) -> None:
-    """Keep a reader's per-minute limit now that pages go one at a time."""
+    """Keep a reader's per-minute limit: its requests start this far apart, whether the one before has been answered or not."""
     gap = {"gemini": GEMINI_SECONDS_BETWEEN_PAGES, "groq": GROQ_SECONDS_BETWEEN_PAGES}.get(name, 0)
-    last = _LAST_CALL_AT.get(name)
-    if gap and last is not None:
-        wait = gap - (time.monotonic() - last)
-        if wait > 0:
-            time.sleep(wait)
-    _LAST_CALL_AT[name] = time.monotonic()
+    with _PACE_LOCK:
+        now = time.monotonic()
+        last = _LAST_CALL_AT.get(name)
+        start = now if not gap or last is None else max(now, last + gap)
+        _LAST_CALL_AT[name] = start
+    if start > now:
+        time.sleep(start - now)
 
 
-def ocr_selected_images_with_fallbacks(images):
+GEMINI_AT_ONCE = 6
+
+
+def _geminis_first_look(images, places: list[int], share_of_time: float) -> dict[int, tuple | Exception]:
+    """Gemini on the pictures at *places*, several in the air at once: a full page takes it half a minute, and one after the other a Sunday's
+    300 pictures took two hours. {place: (lines, reader, stopped before the end?) or the error}; a place that was not asked is left out."""
+    from concurrent.futures import ThreadPoolExecutor
+
+    began = time.monotonic()
+
+    def ask(place: int):
+        if provider_switched_off("gemini") or not reading_time_left(share_of_time, time.monotonic() - began):
+            return None
+        _pace("gemini")
+        if provider_switched_off("gemini"):
+            return None
+        try:
+            lines_list, reader = ocr_images_with_gemini([images[place]])
+        except Exception as exc:  # noqa: BLE001
+            print(f"::warning::Gemini OCR failed ({type(exc).__name__}: {str(exc)[:300]}).")
+            if _is_out_for_the_run(exc):
+                _switch_off_for_run("gemini", exc)
+            return exc
+        return list((lines_list or [[]])[0] or []), reader, getattr(_GEMINIS_LAST, "broke_off", False)
+
+    with ThreadPoolExecutor(max_workers=GEMINI_AT_ONCE) as pool:
+        answers = dict(zip(places, pool.map(ask, places)))
+    _reading_seconds(time.monotonic() - began)
+    return {place: answer for place, answer in answers.items() if answer is not None}
+
+
+def ocr_selected_images_with_fallbacks(images, share_of_time: float = 1.0):
     """Gemini, Groq, GitHub Models, OpenAI, then OCR.space — sparse pages only.
 
     03/12/2026 (Frank: make the free readers last all 25 dioceses):
@@ -356,15 +423,24 @@ def ocr_selected_images_with_fallbacks(images):
     saved = vision_cache.load(root)
     keys = [vision_cache.image_key(image) for image in images]
     looked_over = [k for k, key in enumerate(keys) if "missing" not in (saved.get(key) or {})]
-    seen = dict(zip(looked_over, (second_look.sure_words(text) for text in second_look.go_over([images[k] for k in looked_over]))))
+    seen, full = {}, set()  # what the plain reader makes of each; the pictures full of words in any language
+    for k, text in zip(looked_over, second_look.go_over([images[k] for k in looked_over])):
+        seen[k] = text
+        if second_look.full_of_words(text):
+            full.add(k)
     pages: list[list[str]] = []
     readers: list[str | None] = []
     changed = False
+    for place, text in seen.items():
+        if hit := saved.get(keys[place]):
+            hit["missing"], changed = second_look.left_out(text, hit["lines"]), True
+    first = {}
+    if os.environ.get("GEMINI_API_KEY"):
+        unread = [place for place, key in enumerate(keys) if key not in keys[:place] and (not (hit := saved.get(key)) or vision_cache.is_weak(hit) and "gemini" not in (hit.get("asked") or []))]
+        first = _geminis_first_look(images, unread, share_of_time) if len(unread) > 1 else {}
     for place, image in enumerate(images):
         number, key, words = place + 1, keys[place], seen.get(place)
         hit = saved.get(key)
-        if hit and words is not None:
-            hit["missing"], changed = second_look.most_missing(words, hit["lines"]), True
         if hit and not vision_cache.is_weak(hit):
             print(f"  Page {number}/{len(images)}: saved read from {hit['reader']} (no request sent)")
             pages.append(list(hit["lines"]))
@@ -376,26 +452,37 @@ def ocr_selected_images_with_fallbacks(images):
         for name, label, env_key, fn in chain:
             service = name.partition("-other")[0]
             again = got is not None or bool(hit) and not plain_only  # an AI reader has read it, but not all of it
-            if not os.environ.get(env_key) or provider_switched_off(service) or name in asked:
+            early = first.get(place) if name == "gemini" else None
+            if isinstance(early, Exception):
+                continue
+            if early is None and (not os.environ.get(env_key) or provider_switched_off(service) or provider_switched_off(name) or name in asked
+                                  or not reading_time_left(share_of_time)):
                 continue
             if name == "ocrspace" and (hit or got):
                 break  # a saved plain read: keep OCR.space's allowance too
             if name == "gemini-other" and not again or name == "openai" and again:
                 continue  # a second look costs nothing
-            _pace(service)
-            try:
-                lines_list, provider = fn([image])
-            except Exception as e:  # noqa: BLE001
-                print(f"::warning::{label} OCR failed ({type(e).__name__}: {str(e)[:300]}).")
-                if _is_out_for_the_run(e):
-                    _switch_off_for_run(service, e)
-                continue
+            if early:
+                lines_list, provider, broke_off = [early[0]], early[1], early[2]
+            else:
+                began = time.monotonic()
+                _pace(service)
+                try:
+                    lines_list, provider = fn([image])
+                    _reading_seconds(time.monotonic() - began)
+                except Exception as e:  # noqa: BLE001
+                    _reading_seconds(time.monotonic() - began)
+                    print(f"::warning::{label} OCR failed ({type(e).__name__}: {str(e)[:300]}).")
+                    if _is_out_for_the_run(e):  # Gemini's other model is gone (404)? Then only that one: on 25/12/2026 it took Gemini with it
+                        _switch_off_for_run(name, e)
+                    continue
+                broke_off = service == "gemini" and getattr(_GEMINIS_LAST, "broke_off", False)
             asked.add(name)
             lines = list((lines_list or [[]])[0] or [])
             if words is None:
-                words = second_look.sure_words(second_look.plain_text(image))
-            missing = second_look.most_missing(words, lines)
-            if service == "gemini" and _GEMINI_BROKE_OFF:
+                words = second_look.plain_text(image)
+            missing = second_look.left_out(words, lines)
+            if broke_off:
                 missing = max(missing, second_look.MISSING_IN_A_ROW)
             if got is None or missing < got[0]:
                 got = (missing, lines, provider)
@@ -404,7 +491,7 @@ def ocr_selected_images_with_fallbacks(images):
             print(f"  Page {number}/{len(images)}: {provider} left out {missing} words or more in a row; another reader is asked.")
         if got and hit and not plain_only and not vision_cache.cut_off(hit) and int(hit.get("missing") or 0) <= got[0]:
             got = None  # no better than the saved one
-        if got and not any(line.strip() for line in got[1]) and got[0] >= second_look.MISSING_IN_A_ROW:
+        if got and not any(line.strip() for line in got[1]) and (place in full or got[0] >= second_look.MISSING_IN_A_ROW):
             got = None  # nothing from a picture full of words is no reading
         if got:
             missing, lines, provider = got
@@ -427,7 +514,7 @@ def ocr_selected_images_with_fallbacks(images):
         except OSError as exc:
             print(f"  Vision read cache not saved ({exc}).")
     LAST_SPARSE_READERS[:] = readers
-    LAST_WORDS_SEEN[:] = [len(seen[place]) if place in seen else None for place in range(len(images))]
+    LAST_WORDS_SEEN[:] = [max(len(second_look.sure_words(seen[place])), 8 * (place in full)) if place in seen else None for place in range(len(images))]
     named = [r for r in readers if r]
     if not named:
         return None, None
@@ -565,7 +652,7 @@ def _image_to_base64_png(image):
 
 
 _GEMINI_WORKING_MODEL: str | None = None
-_GEMINI_BROKE_OFF = False  # did its last answer end before the page did?
+_GEMINIS_LAST = threading.local()  # .broke_off: did its last answer end before the page did?
 # Free Flash-Lite allows about 15 requests a minute. 01/12/2026: OCR sent
 # pages back-to-back, hit 429 after 14 pages, and the run switched Gemini
 # off for good — 128-150 pages per diocese then went to OCR.space instead.
@@ -669,10 +756,16 @@ def ocr_images_with_geminis_other_model(images):
     """A second look by the last model of the list that has not read these pictures: each has an allowance of its own."""
     from harvester.gemini_models import gemini_models
 
+    from harvester.gemini_models import is_model_missing_error
+
     others = [name for name in gemini_models() if name not in _GEMINI_SPENT_MODELS and name != _GEMINI_WORKING_MODEL]
-    if not others:
-        raise RuntimeError("Gemini has no other model left.")
-    return ocr_images_with_gemini(images, only=others[-1])
+    for name in reversed(others):
+        try:
+            return ocr_images_with_gemini(images, only=name)
+        except RuntimeError as exc:
+            if not is_model_missing_error(exc):
+                raise
+    raise RuntimeError("No Gemini model in the list answered: there is no other one left.")
 
 
 def ocr_images_with_gemini(images, only: str | None = None):
@@ -684,7 +777,7 @@ def ocr_images_with_gemini(images, only: str | None = None):
     PER-DAY quota is used up the next model is tried (03/12/2026) before
     Gemini is switched off for the run.
     """
-    global _GEMINI_WORKING_MODEL, _GEMINI_BROKE_OFF
+    global _GEMINI_WORKING_MODEL
     api_key = os.environ.get("GEMINI_API_KEY")
     if not api_key:
         raise RuntimeError("GEMINI_API_KEY is not set.")
@@ -732,8 +825,8 @@ def ocr_images_with_gemini(images, only: str | None = None):
             # Blocked or empty answer (no valid Part): keep the page empty
             # rather than losing every page after it.
             text = ""
-        _GEMINI_BROKE_OFF = bool(getattr(response, "broke_off", ""))
-        if _GEMINI_BROKE_OFF:
+        _GEMINIS_LAST.broke_off = bool(getattr(response, "broke_off", ""))
+        if _GEMINIS_LAST.broke_off:
             print(f"    Gemini stopped before the end of the page ({response.broke_off}).")
         lines = [
             line for line in text.splitlines()
@@ -1049,11 +1142,29 @@ def ocr_images_with_ocrspace(images):
     return pages_text, "OCR.space fallback"
 
 
+def _paid_pages(more: int) -> None:
+    """Count *more* pages for OpenAI, the one reader that costs money, over all dioceses of a run. Past OCR_PAID_PAGES (20, about 10 to 20 cents) it is
+    not asked: with up to 60 pictures a diocese a day without Gemini would spend what is kept for weeks."""
+    try:
+        most = int(os.environ.get("OCR_PAID_PAGES") or 20)
+    except ValueError:
+        most = 20
+    path = _PROVIDER_OFF_DIR / f"parishpress-paid-pages-{os.environ.get('GITHUB_RUN_ID') or 'local'}"
+    try:
+        so_far = int(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        so_far = 0
+    if so_far + more > most:
+        raise RuntimeError(f"The paid pages of this run are used up ({so_far} of {most} read, {more} more asked for).")
+    path.write_text(str(so_far + more), encoding="utf-8")  # an error here stops the paid reader: nothing is spent uncounted
+
+
 def ocr_images_with_openai(images):
     """Run OpenAI OCR across images and return (pages_text, provider_summary)."""
     openai_api_key = os.environ.get("OPENAI_API_KEY")
     if not openai_api_key:
         raise RuntimeError("OPENAI_API_KEY is not set.")
+    _paid_pages(len(images))
 
     from openai import OpenAI
 
@@ -1649,7 +1760,7 @@ _KEEP_CAMEL = frozenset({
     "gofundme", "linkedin", "tiktok", "facebook", "ebay", "powerpoint",
     "mailchimp", "zoom", "eircode", "covid", "macbook", "wifi", "gaa",
     "churchservices", "churchmedia", "mcn", "ourparish", "dropbox",
-    "onedrive", "googledrive", "jpeg", "pdf", "fm", "nowtv", "rté", "seniorline", "southdoc",
+    "onedrive", "googledrive", "jpeg", "pdf", "fm", "nowtv", "rté", "seniorline", "southdoc", "childline", "lifeline", "justgiving", "employability",
 })
 _CAMEL_BOUNDARY_RE = re.compile(r"(?<=[a-zà-ÿ])(?=[A-Z])")
 
@@ -1968,7 +2079,7 @@ def _letters_put_right(text: str) -> str:
     cleaned = re.sub(r"\b(\d{1,2})tl\b", r"\1th", cleaned)
     cleaned = re.sub(r"\bTIME ala,? racy['’]?\s*", "", cleaned)  # Kilbarron's photo
     cleaned = repair_broken_superscripts(_normalize_ocr_glyphs(cleaned))
-    cleaned = re.sub(r"\b(\d{1,2})\s+(st|nd|rd|th)\b", r"\1\2", cleaned, flags=re.I)
+    cleaned = SPACED_ORDINAL.sub(r"\1\2", cleaned)
     return re.sub(r"\s+", " ", cleaned).strip()
 
 
@@ -2047,7 +2158,7 @@ def _mend_torn_words(text: str) -> str:
     # Spaced clock times: 7: 00 pm / 10: 30 am
     cleaned = _BROKEN_CLOCK_RE.sub(_mend_clock, cleaned)
     # 7 th → ordinal
-    cleaned = re.sub(r"\b(\d{1,2})\s+(st|nd|rd|th)\b", r"\1\2", cleaned, flags=re.I)
+    cleaned = SPACED_ORDINAL.sub(r"\1\2", cleaned)
 
     words = cleaned.split()
     if not words:
@@ -2121,8 +2232,10 @@ def clean_ocr_line(text: str) -> str:
 
 
 def _once(match: re.Match) -> str:
-    """Printed twice for its shadow, or said twice? "1800 66 66 66" is Childline's number, "10am 10am" are two Masses."""
-    return match[0] if re.search(r"\d", match[0]) or not (match[1].isupper() or match[0] == match.string.strip()) else match[1]
+    """"CHEQUES CHEQUES" was printed twice for its shadow. "1800 66 66 66" is Childline's number, "10am 10am" are two Masses, "No Mass No Mass" two
+    churches, and "THE PARISH OFFICE The Parish Office will close" a heading and its sentence."""
+    twice = match[0].split() == match[1].split() * (len(match[0].split()) // len(match[1].split()))
+    return match[1] if twice and match[1].isupper() and not re.search(r"\d", match[0]) else match[0]
 
 
 @functools.lru_cache(maxsize=200_000)
@@ -2420,6 +2533,14 @@ def write_stub_and_fail(date: str, reason: str) -> None:
     sys.exit(1)
 
 
+def _to_be_believed(readers: list[str | None]) -> list[str | None]:
+    """The readers whose words may stand on a page. OCR.space is plain OCR like Tesseract: a letter wrong in the name of a dead parishioner, or a
+    digit in an hour of Mass. What only that one read counts as not read: the page sends people to the newsletter, and the next run asks again."""
+    from ocr.vision_cache import WEAK_READERS
+
+    return [None if who and any(name in who for name in WEAK_READERS) else who for who in readers]
+
+
 def words_of_pictures(pdf_path, pages_text, leave_out):
     """The words of the posters on typed pages, below those of the page (ocr/picture_words.py). *leave_out*: pages that were read as a whole."""
     from ocr import picture_words
@@ -2428,8 +2549,8 @@ def words_of_pictures(pdf_path, pages_text, leave_out):
         found = picture_words.find(pdf_path, pages_text, leave_out)
         if not found:
             return pages_text
-        read, _ = ocr_selected_images_with_fallbacks(picture_words.draw(pdf_path, found))
-        lines = [part if who else None for part, who in zip(read, LAST_SPARSE_READERS)] if read else [None] * len(found)
+        read, _ = ocr_selected_images_with_fallbacks(picture_words.draw(pdf_path, found), share_of_time=0.5)
+        lines = [part if who else None for part, who in zip(read, _to_be_believed(LAST_SPARSE_READERS))] if read else [None] * len(found)
         print(f"  Pictures with words on typed pages: {sum(part is not None for part in lines)} of {len(found)} read.")
         return picture_words.add(pages_text, found, lines)
     except Exception as exc:  # noqa: BLE001 - the typed words are worth more than a picture's
@@ -2527,11 +2648,12 @@ def main():
         if not vision_pages and len(vision_indexes) > MAX_PICTURE_PAGES_PER_PDF:
             vision_indexes = vision_indexes[:MAX_PICTURE_PAGES_PER_PDF]  # the free readers have a daily allowance
         page_readers = [sparse_provider] * len(vision_pages or []) if vision_pages else []
+        asked_readers: list[str | None] = []
         if not vision_pages:
             try:
                 sparse_images = pdf_images_for_pages(pdf_file, vision_indexes)
                 vision_pages, sparse_provider = ocr_selected_images_with_fallbacks(sparse_images)
-                page_readers = list(LAST_SPARSE_READERS)
+                page_readers, asked_readers = _to_be_believed(LAST_SPARSE_READERS), list(LAST_SPARSE_READERS)
             except Exception as e:
                 print(f"  Sparse-page vision failed ({type(e).__name__}: {e}).")
                 vision_pages = None
@@ -2549,7 +2671,7 @@ def main():
                 typed = list(native_all[idx])
                 pages_text[idx] = typed + [line for line in pages_text[idx] if line.strip("#* ") not in {one.strip("#* ") for one in typed}]
             provider_used = f"Tier0+{sparse_provider}"
-            sparse_reader = page_readers
+            sparse_reader = asked_readers or page_readers  # the count names every one of them
             few = {idx for idx, words in zip(vision_indexes, LAST_WORDS_SEEN) if words is not None and words < 8}  # a photo of the crib
             pages_read = {idx for idx, lines in read if idx in few or sum(len(line.strip()) for line in lines or []) >= 30}
     elif pages_text is None and native_all:

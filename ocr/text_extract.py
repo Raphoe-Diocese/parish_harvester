@@ -12,6 +12,7 @@ from pathlib import Path
 from pypdf import PdfReader
 
 from harvester.pdf_text_repair import restore_verified_fadas
+from ocr import mass_tables
 
 _URL_RE = re.compile(r"(?:https?://|www\.)\S+", re.IGNORECASE)
 
@@ -265,7 +266,6 @@ def _page_lines_with_headings(page) -> list[str]:
                     sizes.extend([round(float(span.get("size") or 0), 1)] * len(stripped))
     median = statistics.median(sizes) if sizes else 0.0
     printed: list[list[dict]] = []
-    blocks: list[list[dict]] = []
     for block in data.get("blocks", []):
         rows: list[dict] = []
         for line in block.get("lines", []) or []:
@@ -294,13 +294,82 @@ def _page_lines_with_headings(page) -> list[str]:
                 heading = biggest >= 1.2 * median or (bold and capitals and len(words) <= 6)
             rows.append(_row(text, heading, visible, line))
         printed.append(rows)
-    for rows in _times_with_their_names([_whole_rows(rows) for rows in _week_tables(printed)]):
+    lines, faults = _in_reading_order(printed)
+    try:
+        lines = _tables_by_row(page, printed, lines, faults)
+    except Exception as exc:  # noqa: BLE001 - a strange table never costs the page its words
+        print(f"  A table was left as it stands in the PDF ({type(exc).__name__}: {exc}).")
+    return without_the_sites_menu(lines)
+
+
+_MENU_WORDS = frozenset(
+    "home|news|diary|church|churches|gallery|photo gallery|community|message board|our mission|contact us|contact|about us|about|history|links|events|calendar|newsletter|"
+    "newsletters|parish newsletter|bulletin|mass times|sacraments|safeguarding|privacy policy|cookies policy|cookie policy|terms and conditions|sitemap|site map|admin|search|"
+    "login|log in|donate|webcam|schools|location|services|resources".split("|"))
+
+
+def without_the_sites_menu(lines: list[str]) -> list[str]:
+    """A newsletter that is a page of the parish's website is printed with the site's menu and its last line (Achonry-Mullinabreena). Out goes only
+    what is nothing else: five or more of a menu's words, one below the other from "Home" on or in one line with bars between them, and a
+    line of copyright with the site's rules or its maker."""
+    word = lambda line: re.sub(r"\s+", " ", line.lstrip("#").strip()).lower()  # noqa: E731
+    out: list[str] = []
+    n = 0
+    while n < len(lines):
+        end = n
+        while end < len(lines) and word(lines[end]) in _MENU_WORDS:
+            end += 1
+        if word(lines[n]) == "home" and end - n >= 5:
+            n = end
+            continue
+        parts = [part for part in (word(part) for part in re.split(r"[|•·]", lines[n])) if part]
+        menu = len(parts) >= 4 and "home" in parts and all(part in _MENU_WORDS for part in parts)
+        rights = re.search(r"copyright|©", lines[n], re.I) and re.search(r"all rights reserved", lines[n], re.I) and re.search(
+            r"privacy policy|terms and conditions|design(?:ed)? by", lines[n], re.I) and len(lines[n]) < 220
+        if not menu and not rights:
+            out.append(lines[n])
+        n += 1
+    return out
+
+
+def _tables_by_row(page, printed: list[list[dict]], lines: list[str], faults: int) -> list[str]:
+    """*lines*, or the same with the tables of Masses read row by row where that leaves fewer *faults*: hours without a name (ocr/mass_tables.py)."""
+    chosen = printed
+    if faults or mass_tables.worth_a_look(printed, lines):
+        tables = mass_tables.printed_tables(page)
+        moved = mass_tables.at_their_place(printed, tables, page.rect.height)
+        if moved is not printed:
+            chosen = printed = moved
+            lines, faults = _in_reading_order(moved)
+        rows, churches = mass_tables.in_rows(tables, printed)
+        better, left = _in_reading_order(rows)
+        if left < faults or left == faults and (churches or mass_tables.lists(better) < mass_tables.lists(lines)):
+            chosen = printed = rows
+            lines, faults = better, left
+        if faults or mass_tables.lists(lines):
+            rows = mass_tables.in_columns(printed, tables)
+            better, left = _in_reading_order(rows)
+            if left < faults or left == faults and mass_tables.lists(better) < mass_tables.lists(lines):
+                chosen, lines, faults = rows, better, left
+    apart = mass_tables.hours_apart(chosen)
+    if apart is not chosen:
+        better, left = _in_reading_order(apart)
+        if left <= faults:
+            return better
+    return lines
+
+
+def _in_reading_order(printed: list[list[dict]]) -> tuple[list[str], int]:
+    """The page's lines, and how many of them are hours and days in a pile, with nobody beside them."""
+    blocks: list[list[dict]] = []
+    for rows in _times_with_their_names([_whole_rows(rows) for rows in mass_tables.headings_to_their_text(_week_tables(printed))]):
         if blocks and _runs_on(blocks[-1], rows):
             blocks[-1] = _whole_rows(blocks[-1] + rows)
         else:
             blocks.append(rows)
     lefts = [(min(r["x0"] for r in rows), max(r["x1"] - r["x0"] for r in rows), len(rows)) for rows in blocks if rows]
-    return [f"## {row['text']}" if row["heading"] else row["text"] for rows in blocks for row in _whole_sentences(rows, lefts)]
+    lines = [f"## {row['text']}" if row["heading"] else row["text"] for rows in blocks for row in _whole_sentences(rows, lefts)]
+    return lines, mass_tables.piles(lines)
 
 
 # ── Lines that belong together ──────────────────────────────────────────
@@ -331,8 +400,10 @@ def _row(text: str, heading: bool, spans: list[dict], line: dict) -> dict:
             break
         word.append(char)
     boxes = [c["bbox"] for c in chars if not c["c"].isspace()] or [line["bbox"]]
-    return {"text": text, "heading": heading, "x0": min(b[0] for b in boxes), "x1": max(b[2] for b in boxes), "y0": line["bbox"][1], "y1": line["bbox"][3],
-            "size": max((float(s.get("size") or 0) for s in spans), default=0.0) or 1.0, "level": line.get("dir") == (1.0, 0.0), "cells": 1,
+    size = max((float(s.get("size") or 0) for s in spans), default=0.0) or 1.0
+    return {"chars": [(c["c"], c["bbox"][0], c["bbox"][2]) for c in chars],  # a table's cells can be one printed line (ocr/mass_tables.py)
+            "text": text, "heading": heading, "x0": min(b[0] for b in boxes), "x1": max(b[2] for b in boxes), "y0": line["bbox"][1], "y1": line["bbox"][3],
+            "size": size, "level": line.get("dir") == (1.0, 0.0), "cells": 1,
             "word": word[-1]["bbox"][2] - word[0]["bbox"][0] if word else 0.0}
 
 
@@ -353,6 +424,11 @@ def _week_tables(blocks: list[list[dict]]) -> list[list[dict]]:
         head = [row for row in days if abs(row["y0"] + row["y1"] - first["y0"] - first["y1"]) < 0.7 * (first["y1"] - first["y0"])]
         if len(head) < 4 or head[0] is not first or id(first) in gone:
             continue
+        numbers = [int(row["text"][:2].rstrip("stndrh")) for row in head if row["text"][:1].isdigit()]
+        steps = [b - a for a, b in zip(numbers, numbers[1:])]
+        weekly = len(numbers) == len(head) and all(step in (7, -21, -22, -23, -24) for step in steps)  # "19th Dec | 26th Dec | 2nd Jan" (Ovens)
+        if numbers and not weekly and any(step != 1 for step in steps):
+            continue  # "35th | 15th | 28th": anniversaries
         middle = [(row["x0"] + row["x1"]) / 2 for row in head]
         pitch = min(b - a for a, b in zip(middle, middle[1:]))
         said: list[list[dict]] = [[] for _ in head]
@@ -377,15 +453,28 @@ def _week_tables(blocks: list[list[dict]]) -> list[list[dict]]:
                 text += (", " if text and re.match(r"\d", row["text"]) and re.search(r"[a-z]$", text) and re.search(r"\d", text) else " " if text else "") + row["text"]
             if text:
                 lines.append({**day, "text": f"{day['text']}: {text}", "heading": False, "level": False})  # not level: nothing is joined to it
+        if lines:
+            lines[0]["area"] = (head[0]["x0"], first["y0"], head[-1]["x1"], bottom)
         put[id(first)] = lines
         gone |= {id(row) for row in [*head, *(row for own in said for row in own)]}
     if not put:
         return blocks
     out = []
     for rows in blocks:
-        out.append([row for row in rows if id(row) not in gone])
-        out += [put[id(row)] for row in rows if id(row) in put]
-    return [rows for rows in out if rows]
+        rest: list[dict] = []
+        for row in rows:
+            if id(row) in put:
+                out += [rest, put[id(row)]]
+                rest = []
+            elif id(row) not in gone:
+                rest.append(row)
+        out.append(rest)
+    out = [rows for rows in out if rows]
+    for lines in put.values():
+        at = next((n for n, rows in enumerate(out) if rows is lines), None)
+        if at is not None:
+            out = mass_tables.below_its_heading(out, [at], lines[0]["area"])
+    return out
 
 
 _A_TIME_CELL_RE = re.compile(r"\b\d{1,2}(?:[.:]\d{2})?\s*(?:am|pm|a\.m|p\.m|noon)\b|\b\d{1,2}[.:]\d{2}\b|^(?:mon|tue|wed|thu|fri|sat|sun)", re.I)
@@ -394,7 +483,8 @@ _A_TIME_CELL_RE = re.compile(r"\b\d{1,2}(?:[.:]\d{2})?\s*(?:am|pm|a\.m|p\.m|noon
 def _times_with_their_names(blocks: list[list[dict]]) -> list[list[dict]]:
     """"Sat 6pm", "Sun 10am" in one column and the names they are said for in the next: one row each (Beaumont, Loughrea, Sallynoggin 20/12/2026)."""
     out = [list(rows) for rows in blocks]
-    for a, times in enumerate(blocks):
+    for a, printed in enumerate(blocks):
+        times = mass_tables.day_over_hour(printed)
         if len(times) < 3 or not all(row["level"] for row in times) or sum(
                 len(row["text"]) < 26 and bool(_A_TIME_CELL_RE.search(row["text"])) for row in times) < 0.7 * len(times):
             continue
@@ -411,6 +501,10 @@ def _times_with_their_names(blocks: list[list[dict]]) -> list[list[dict]]:
             if len(pairs) < len(times):
                 continue
             beside = [names[n] for n in pairs]
+            first = min(pairs)
+            if first and not names[first - 1]["heading"] and abs(names[first - 1]["x0"] - names[first]["x0"]) < 0.6 * times[0]["size"] and (
+                    0 < names[first]["y0"] - names[first - 1]["y0"] < 1.6 * (names[first]["y1"] - names[first]["y0"])):
+                continue  # a list of names that begins higher than the hours is a list of its own (Aghagallon's anniversaries)
             if (
                 min(row["x0"] for row in beside) - right > 1.6 * max(row["size"] for row in times)
                 or max(row["x0"] for row in beside) - min(row["x0"] for row in beside) > times[0]["size"]
@@ -455,12 +549,41 @@ def _whole_rows(rows: list[dict]) -> list[dict]:
             gap = (row["x0"] - last["x1"]) / max(row["size"], last["size"])
             near = gap <= (3 if by_the_word else 0.6)  # the next word of the line
             if near and (by_the_word or row["heading"] == last["heading"]) or (
-                    not near and not row["heading"] and not last["heading"] and min(len(row["text"]), len(last["text"])) < 28):
-                out[-1] = {**last, "text": f"{last['text']}{'' if gap <= 0.08 else ' '}{row['text']}", "x1": row["x1"], "y1": max(last["y1"], row["y1"]),
-                           "cells": last["cells"] + (0 if near else 1)}
+                    not near and not row["heading"] and not last["heading"] and min(len(row["text"]), len(last["text"])) < 28
+                    and (by_the_word or not _begins_a_name(last.get("tail", last["text"]), row["text"]))):
+                out[-1] = {**last, "text": f"{last['text']}{'' if gap <= 0.08 else ' ' if near or by_the_word or not _two_names(last.get('tail', last['text']), row['text']) else ' | '}{row['text']}", "x1": row["x1"], "y1": max(last["y1"], row["y1"]),
+                           "cells": last["cells"] + (0 if near else 1), "tail": f"{last.get('tail', last['text'])} {row['text']}" if near else row["text"]}
                 continue
         out.append(row)
     return out
+
+
+_NO_NAME_RE = re.compile(
+    r"\b(?:mass(?:es)?|church|chapel|parish|feast|intentions?|office|centre|school|collection|tel|telephone|phone|mobile|email|christmas|readers?|ministers?|"
+    r"servers?|sunday|monday|tuesday|wednesday|thursday|friday|saturday|street|road|saint|st|times?|weekend|service|people|holy|january|december)\b", re.I)
+_WHOLE_NAME_RE = re.compile(r"[A-ZÁÉÍÓÚ][^\W\d_]*[^\W\d_’'.]\S*(?:\s+(?:&|and|née|nee|[A-ZÁÉÍÓÚ]\S*|[ií]|de|van|\(\S+\)))*\s+(?:O[’'])?[A-ZÁÉÍÓÚ][^\W\d_]*[^\W\d_]", re.U)
+
+
+def _two_names(left: str, right: str) -> bool:
+    """Names in two columns, "Mary Burke" and "John Walsh" with a wide gap between them, are two people: a bar goes between them, not only a space.
+    Each side has a whole name. "Rosemary" and "O'Carroll", which a scanner set far apart, are one person."""
+    if re.search(r"(?:[&,:–-]|\band)$", left) or re.match(r"(?:[&,–-]|and\b)", right):
+        return False
+    for part in (re.sub(r"\([^)]*\)", " ", side).strip() for side in (left, right)):
+        if hour := mass_tables._TIME.match(part):  # "10.00am Cathal Bennett" in one piece (Tullogher's readers)
+            part = part[hour.end():].strip()
+        if re.match(r"(?:deceased |dec[’']?d\.? )?members of the [A-Z]", part, re.I):
+            continue
+        part = re.sub(r"\s[–-]\s\d{1,2}(?:st|nd|rd|th) Anniv\w*\.?$", "", part)
+        part = re.sub(r",[^,]*\b(?:Road|Street)$", "", part)  # an address after the name
+        if re.search(r"\d|[€£:@]", part) or _NO_NAME_RE.search(part) or not _mostly_names(part) or not _WHOLE_NAME_RE.match(part):
+            return False
+    return True
+
+
+def _begins_a_name(left: str, right: str) -> bool:
+    """"Helen Harte" and, in the next column, "Margaret" over "McLaughlin": the first name stays with what is printed below it (Strabane)."""
+    return not re.match(r"(?:Anniv\w*|Remem\w*|Birth\w*|Deceased|Dec|Recent\w*|Intentions?)\b", right) and bool(re.fullmatch(r"[A-ZÁÉÍÓÚ][a-zà-ÿ]{2,}", right)) and _two_names(left, f"{right} {right}")
 
 
 def _by_the_word(rows: list[dict]) -> bool:
@@ -682,7 +805,7 @@ def extract_all_page_lines(pdf_path: str | Path) -> list[list[str]] | None:
         return None
     from ocr.ocr_cache import cached_pdf_result
 
-    return cached_pdf_result("page-lines-15", path, "", lambda: _extract_all_page_lines_uncached(path))
+    return cached_pdf_result("page-lines-17", path, "", lambda: _extract_all_page_lines_uncached(path))
 
 
 def _extract_all_page_lines_uncached(path: Path) -> list[list[str]] | None:

@@ -1742,7 +1742,7 @@ def _status(p: dict) -> str:
         return (f'<p class="p-status ok">Newsletter contacts · last printed {uk(p["latest"])}</p>')
     if p["here"]:
         return '<p class="p-status basic">Newsletter read — no regular contacts printed in it. Basic contacts only.</p>'
-    return '<p class="p-status basic">No newsletter here this week — basic contacts only.</p>'
+    return '<p class="p-status basic">We couldn’t find this week’s newsletter — basic contacts only.</p>'
 
 
 def render_diocese(d: dict, today: str) -> str:

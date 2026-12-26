@@ -6,7 +6,7 @@
  * Readers who signed up on a parish page (a Parish is stored) get ONLY that
  * parish's newsletter instead (Frank, 15/12/2026): sent once a week, on Sunday
  * evening if the parish page already shows this week's newsletter, otherwise by
- * the 15-minute job as soon as it does, until the week ends (next Sunday 17:00).
+ * the 15-minute job as soon as it does, until the week ends (next Sunday 18:00).
  * Every email is sent to one reader at a time, so it carries that reader's own
  * one-tap unsubscribe link and the List-Unsubscribe headers that make Gmail and
  * Outlook show their own "Unsubscribe" button (people leave instead of
@@ -64,7 +64,7 @@ var READER_DIOCESES = {  // every diocese page has a sign-up box (07/12/2026); g
   "tuam": {"name": "Tuam", "page": "dioceses/tuam/", "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/Tuam_Cathedral_of_the_Assumption_2009_09_14.jpg/1280px-Tuam_Cathedral_of_the_Assumption_2009_09_14.jpg", "place": "Cathedral of the Assumption, Tuam", "credit": "Andreas F. Borchert / Wikimedia Commons / CC BY-SA 4.0"},
   "waterford-and-lismore": {"name": "Waterford and Lismore", "page": "dioceses/waterford-and-lismore/", "photo": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/02/Waterford_Holy_Trinity_Cathedral_2014_09_22.jpg/1280px-Waterford_Holy_Trinity_Cathedral_2014_09_22.jpg", "place": "Holy Trinity Cathedral, Waterford", "credit": "Andreas F. Borchert / Wikimedia Commons / CC BY-SA 4.0"}
 };
-var SEND_HOURS = [17, 18, 19, 20, 21];   // Sunday, Irish time: send at the first hour the page is ready
+var SEND_HOURS = [18, 19, 20, 21];       // Sunday, Irish time, after both harvests: send at the first hour the page is ready
 var MAX_SENDS_PER_DAY = 1400;             // Workspace allows 2,000 a day for the whole account
 var SIGNUPS_PER_HOUR = 60;
 
@@ -137,7 +137,7 @@ function turnSendingOff() {
 /** One-off "we're back" email, sent INSTEAD of that diocese's first weekly email, on this Sunday (DD/MM/YYYY). */
 var RELAUNCH_DATES = { raphoe: '13/12/2026' };
 
-/** Manual fallback only: sends the relaunch email now. Normally sundaySendJob sends it at 17:00 on the date above. */
+/** Manual fallback only: sends the relaunch email now. Normally sundaySendJob sends it at 18:00 on the date above. */
 function sendRelaunch() {
   var firstSunday = RELAUNCH_DATES.raphoe;
   if (!sendingOn_()) throw new Error('Sending is OFF. Run turnSendingOn first.');
@@ -331,9 +331,9 @@ function hasParish_(r) {
   return !!(r.parish && /^[a-z0-9_]{2,60}\/[a-z0-9_-]{2,80}$/.test(r.parishPage || ''));
 }
 
-/** The Sunday (DD/MM/YYYY, Irish time) of the week we are in: a week runs from Sunday 17:00 to the next Sunday 17:00. */
+/** The Sunday (DD/MM/YYYY, Irish time) of the week we are in: a week runs from Sunday 18:00 to the next Sunday 18:00. */
 function parishWeekSunday_(now) {
-  var d = new Date(now.getTime() - 17 * 3600000);
+  var d = new Date(now.getTime() - 18 * 3600000);
   while (Utilities.formatDate(d, 'Europe/Dublin', 'u') !== '7') d = new Date(d.getTime() - 86400000);
   return Utilities.formatDate(d, 'Europe/Dublin', 'dd/MM/yyyy');
 }
@@ -367,7 +367,7 @@ function parishAvailability_(page, sunday) {
 
 /**
  * Parish readers: ONE email a week, only when that parish's page shows this week's newsletter.
- * Runs every 15 minutes (Sunday 17:00 to the next Sunday 17:00 is "this week"). The week is stamped on the
+ * Runs every 15 minutes (Sunday 18:00 to the next Sunday 18:00 is "this week"). The week is stamped on the
  * row BEFORE sending, so a failure loses an email and never repeats one. A reader already sent anything
  * this week (Last sent) is skipped, so nobody gets the diocese email and this one for the same week.
  */
@@ -375,7 +375,7 @@ function sendParishNewsletters_(book, now) {
   if (!sendingOn_()) return;
   var sunday = parishWeekSunday_(now);
   var p = sunday.split('/');
-  var weekStart = Date.UTC(+p[2], +p[1] - 1, +p[0], 16, 0);       // Sunday 17:00 Irish time, read as UTC (at most 1 hour out)
+  var weekStart = Date.UTC(+p[2], +p[1] - 1, +p[0], 17, 0);       // Sunday 18:00 Irish time, read as UTC (at most 1 hour out)
   var tab = book.getSheetByName('Readers');
   var waiting = readAll_(book).filter(function (r) {
     return r.status === 'active' && hasParish_(r) && r.parishWeek !== sunday && parseAdded_(r.lastSent) < weekStart;
