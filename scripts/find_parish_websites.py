@@ -156,7 +156,10 @@ def pick_card_site(links: list[tuple[str, str]], name: str, furniture: set[str],
             score += 1
         if score > best_score:
             best, best_score = href, score
-    return site_root(best) if best else ""
+    if not best:
+        return ""
+    # A camera company's front page is nobody's: keep the parish's own page on it.
+    return best if not_a_parish_site(site_root(best)) else site_root(best)
 
 
 def search_result_links(page_html: str) -> list[str]:

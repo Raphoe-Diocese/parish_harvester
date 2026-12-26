@@ -105,6 +105,7 @@ Overseer rule: when Frank asks for something, add a row the same day. A row leav
 | 23/12 | Every idea ever asked for, checked against the live site: done, half done, said done but is not | Running 23/12 on the API credit (branch `api/requests-audit-2312`). |
 | 25/12/2026 | Two harvest runs every Sunday: 13:00 all parishes, 16:00 only those still missing; emails 18:00. 'Not in yet' until six, then 'we couldn't find it'; no sign-up box for parishes we never had | Live 25/12 (#862, #863; live site checked, nothing lost). First real proof: Sunday 27/12/2026. |
 | 25/12/2026 | The old search job (batch scanner) asks parish websites once a week, Sunday 10:15, not 33 times a week | Branch `claude/search-once`. Its two schedules are now one, and finding new websites no longer starts it. Nothing else changed. |
+| 26/12/2026 | (Found while testing) The website search saved five camera companies' front pages as parish websites | Branch `claude/camera-sites`: the parish's own page on such a site is kept whole; the five wrong rows are removed. |
 
 ## Handover 07/12/2026 — a colleague runs this from today
 
