@@ -1,17 +1,18 @@
-# Generate OCR bulletin viewers — run 51149945473
+# Generate OCR bulletin viewers — run 51951935859
 
-- Title: Generate OCR bulletin viewers
-- Event: workflow_run · branch main · commit a4f18ba8
-- Started: 2026-12-22T19:31:45Z · updated: 2026-12-22T19:56:12Z
+- Title: Text version: names and Mass times kept right (#867)
+- Event: push · branch main · commit 65ad6afc
+- Started: 2026-12-26T13:06:19Z · updated: 2026-12-26T13:32:46Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/51149945473
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/51951935859
 
 ## Jobs
 
 - generate-ocr-viewers: success
 
-## Warnings and errors (2)
+## Warnings and errors (9)
 
-- warning: 2
+- notice: 3
+- warning: 6
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/51149945473) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/51951935859) for details.
