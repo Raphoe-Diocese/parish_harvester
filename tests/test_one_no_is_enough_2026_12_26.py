@@ -1,4 +1,4 @@
-"""A website that says no, or asks for proof of a human, is asked once (practice websites, 26/12/2026: three and five times)."""
+"""A website that asks for proof of a human is asked once (practice websites, 26/12/2026: five times)."""
 import asyncio
 
 import pytest
@@ -37,21 +37,6 @@ async def _visit(page):
     await replay._navigate_page(page, URL, 1000)
 
 
-def test_a_refusal_is_the_last_word_for_that_parish_only():
-    async def run():
-        human_check.listen("first")
-        page = _Page(_Response(403))
-        for _ in range(2):
-            with pytest.raises(replay.RecipeReplayError, match="HTTP 403"):
-                await replay._navigate_page(page, URL, 1000)
-        assert page.asked == 1 and human_check.left_alone("https://parish.example/other")
-        human_check.listen("second")  # a parish that shares the website asks for its own page
-        assert not human_check.left_alone(URL)
-
-    asyncio.run(run())
-    assert human_check.said_no_to("first") == {"parish.example"}
-
-
 @pytest.mark.parametrize("status", [200, 202])
 def test_a_prove_you_are_human_page_is_asked_for_once(status):
     page = _Page(_Response(status, b"<html><title>Just a moment...</title></html>"))
@@ -59,11 +44,7 @@ def test_a_prove_you_are_human_page_is_asked_for_once(status):
     assert page.asked == 1
 
 
-def test_a_busy_server_is_not_a_refusal():
-    async def run():
-        human_check.listen("first")
-        with pytest.raises(replay.RecipeReplayError):
-            await replay._navigate_page(_Page(_Response(503)), URL, 1000)
-        assert not human_check.left_alone(URL)
-
-    asyncio.run(run())
+def test_an_ordinary_page_is_read():
+    page = _Page(_Response(200))
+    asyncio.run(_visit(page))
+    assert page.asked == 1 and not human_check.left_alone(URL)

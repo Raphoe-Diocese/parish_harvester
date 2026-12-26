@@ -18,10 +18,6 @@ _WORDS = re.compile(rb"verify(?:ing)? (?:that )?you(?:'re| are) (?:a )?human|are
 SAYS = "the website asks visitors to prove that they are human"
 
 _left: set[str] = set()
-# "403 Forbidden" and the like: not asked again for that parish. Another parish's page on the same website may well be open.
-_NO = frozenset({401, 403, 429})
-_refusals: dict[str, set[str]] = {}
-_parish: ContextVar[str] = ContextVar("parish", default="")
 _met: ContextVar[list[str] | None] = ContextVar("met", default=None)
 
 
@@ -44,25 +40,8 @@ def shown(body: bytes) -> bool:
     return len(body) < 20_000 and len(said) < 600 and not re.search(rb"(?i)\.pdf|newsletter|bulletin", start) and bool(_WORDS.search(said))
 
 
-def answered(url: str, status: int) -> None:
-    """A page was asked for: was the answer "no"?"""
-    if status in _NO and _parish.get():
-        _refusals.setdefault(_parish.get(), set()).add(_host(url))
-
-
-def said_no_to(parish: str) -> set[str]:
-    """The websites (without "www.") that refused this parish in this run."""
-    return set(_refusals.get(parish, ()))
-
-
-def refused(url: str) -> bool:
-    return _host(url) in _refusals.get(_parish.get(), ())
-
-
-def listen(parish: str = "") -> list[str]:
+def listen() -> list[str]:
     """For one parish: the list returned fills with the addresses where it was not let in, or would not go again."""
-    _parish.set(parish)
-    _refusals.pop(parish, None)
     met: list[str] = []
     _met.set(met)
     return met
@@ -80,7 +59,7 @@ def leave_alone(url: str) -> None:
 
 def left_alone(url: str) -> bool:
     if _host(url) not in _left:
-        return refused(url)
+        return False
     _note(url, _met.get())
     return True
 

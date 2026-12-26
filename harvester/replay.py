@@ -893,7 +893,6 @@ def _raise_if_blocked_response(response, url: str) -> None:
     if response is None:
         return
     status = response.status
-    human_check.answered(url, status)
     if status in _BOT_BLOCK_HTTP_STATUSES:
         raise RecipeReplayError(
             f"HTTP {status} for {url} — site may be blocking automated access "
@@ -909,8 +908,6 @@ async def _navigate_page(
     wait_until: str = "domcontentloaded",
 ) -> None:
     """Navigate with recipe/host wait policy — commit avoids hung domcontentloaded."""
-    if human_check.refused(url):
-        raise RecipeReplayError(f"HTTP 403 for {url} — the website refused us already; not asked again")
     if human_check.left_alone(url):
         raise RecipeReplayError(human_check.SAYS)
     mode = wait_until if wait_until in _VALID_NAV_WAIT_UNTIL else "domcontentloaded"
