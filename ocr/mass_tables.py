@@ -80,7 +80,8 @@ def _beside(a: dict, b: dict) -> bool:
 
 
 _OPEN = re.compile(r"(?:[,&-]|\b(?:and|of|the|for|to|in|at|from|with|née|nee))$", re.I)
-_COMPLETE = re.compile(r"(?:[.:;)]|\bR\.?I\.?P\.?)$", re.I)
+_NEXT_ONE = re.compile(r"(?:mass(?:es)?\s+for|a\.?m\.\s|m\.?m\.\s|months?['’]?s?\s+(?:mind|memory)|\d{1,2}(?:st|nd|rd|th)\s+ann)", re.I)  # another intention begins
+_COMPLETE = re.compile(r"(?:[.:;)]|\bR\.?I\.?P\.?|\b(?:anniversary|anniv|mind|rem|remembrance))$", re.I)
 
 
 def _joined(rows: list[dict], wide: float) -> list[dict]:
@@ -88,14 +89,21 @@ def _joined(rows: list[dict], wide: float) -> list[dict]:
     out: list[dict] = []
     for row in rows:
         last = out[-1] if out else None
-        if last and kind(row["text"]) == "-" == kind(last["text"]) and (
+        if last and kind(row["text"]) == "-" == kind(last["text"]) and not (_NEXT_ONE.match(row["text"]) and not _OPEN.search(last["text"])) and (
             _OPEN.search(last["text"]) or row["text"][:1].islower() or row["text"][:1] == "&"
             or not _COMPLETE.search(last["text"]) and row["y0"] - last["y1"] < 0.35 * last["size"] and last["x1"] - last["x0"] + 0.25 * last["size"] + row["word"] > wide - 8
         ):
-            out[-1] = {**last, "text": f"{last['text']} {row['text']}", "x0": row["x0"], "x1": row["x1"], "y1": row["y1"]}
+            out[-1] = {**last, "text": _put_together(last["text"], row["text"]), "x0": row["x0"], "x1": row["x1"], "y1": row["y1"]}
         else:
             out.append(row)
     return out
+
+
+def _put_together(line: str, following: str) -> str:
+    """"Bernard Mulli-" over "gan": one name again. "Mary Burke-" over "Walsh" keeps its hyphen."""
+    if re.search(r"[A-Za-zÀ-ÿ]{2}-$", line) and following[:1].islower():
+        return line[:-1] + following
+    return f"{line} {following}"
 
 
 def _text(rows: list[dict]) -> str:
@@ -113,18 +121,25 @@ _MONTH = re.compile(r"\b(?:dec|jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|nolla
 _FEAST = re.compile(r"christmas|new year|nollag", re.I)
 
 
-def _one_day(rows: list[dict]) -> list[dict]:
-    """"Christmas" over "Eve", or "Wednesday" over "23rd" over "December", in a narrow column of days is one day."""
+def _one_day(rows: list[dict], near: bool = False) -> list[dict]:
+    """"Christmas" over "Eve", or "Wednesday" over "23rd" over "December", in a narrow column of days is one day.
+    *near*: only right below it. In a list without borders "Christmas Eve", some lines below "Wed. 23rd", is the next day (Banagher)."""
     out: list[dict] = []
     for row in rows:
         if out and re.fullmatch(r"(?:eve|day)\.?:?", row["text"], re.I) and re.search(r"\bchristmas$", out[-1]["text"], re.I):
             christmas = out.pop()
-            row = {**christmas, "text": f"{christmas['text']} {row['text']}"}
+            row = {**christmas, "text": f"{christmas['text']} {row['text']}", "below": row["y1"]}  # at the height of its first line
         last, text = out[-1]["text"] if out else "", row["text"]
+        if out and re.fullmatch(r"christmas\.?:?", text, re.I) and kind(last) == "D" and not _FEAST.search(last) and row["y0"] - out[-1]["y1"] < 0.6 * row["size"]:
+            out[-1] = {**out[-1], "text": f"{last} {text}", "below": row["y1"]}  # "Fri. 25th" over "Christmas"
+            continue
+        if near and out and row["y0"] - out[-1].get("below", out[-1]["y1"]) > 0.6 * row["size"]:
+            out.append(row)
+            continue
         if kind(last) == "D" == kind(text) and not _WEEKDAY.search(text) and not _FEAST.search(last) and (
             _FEAST.search(text) or not re.search(r"\d", last) and re.search(r"\d", text) or not _MONTH.search(last) and _MONTH.search(text)
         ):
-            out[-1] = {**out[-1], "text": f"{last} {text}"}  # it stays at the height of its first line, where the hour is
+            out[-1] = {**out[-1], "text": f"{last} {text}", "below": row["y1"]}  # it stays at the height of its first line, where the hour is
         else:
             out.append(row)
     return out
@@ -159,6 +174,23 @@ def _with_remarks(cells: list[tuple[list[dict], float]], anchor: int) -> list[tu
             own["text"] = f"{own['text']} {row['text']}"
             own["word"] = 0.0
     return [*cells[:main], (names, float("inf"))]
+
+
+_EVENT = re.compile(r"(?:the\s)?(?:rosary|adoration|exposition|benediction|novena|confessions?|penance|penitential|carols?|holy hour|stations|vespers)\b", re.I)
+
+
+def _levels(rows: list[dict], heads: list[list[dict]]) -> list[int | None]:
+    """Which of the *heads* each line stands beside. An hour that is printed between two lines belongs to the one that names an event: "6pm" between
+    the last name of the 11.30 Mass and "Rosary" (Castleblayney)."""
+    level = [next((k for k, head in enumerate(heads) if any(_beside(row, part) for part in head)), None) for row in rows]
+    for n, (row, below) in enumerate(zip(rows, rows[1:])):
+        k = level[n]
+        if k is None or level[n + 1] not in (None, k) or not _EVENT.match(below["text"]) or _EVENT.match(row["text"]):
+            continue
+        hour = next((part for part in heads[k] if _an_hour(part)), None)
+        if n and hour and len(heads[k]) == 1 and _middle(row) + 0.25 * row["size"] < _middle(hour) and _middle(below) - _middle(hour) < 0.8 * row["size"]:
+            level[n], level[n + 1] = None, k
+    return level
 
 
 def _read_row(cells: list[tuple[list[dict], float]], many: bool = False) -> list[dict] | None:
@@ -199,10 +231,10 @@ def _read_row(cells: list[tuple[list[dict], float]], many: bool = False) -> list
     before: list[dict] = []
     title: list[dict] = []
     heads: list[list[dict]] = []  # what stands on one line left of the names: "Sun 20th" and "10am", or only one of them
-    left = [(row, n) for n, (rows, _) in enumerate(cells) if n <= anchor for row in (_one_day(rows) if n < anchor else rows)]
+    left = [(row, n) for n, (rows, _) in enumerate(cells) if n <= anchor for row in (_one_day(rows, near=many) if n < anchor else rows)]
     hours = [row for row, n in left if n == anchor and _an_hour(row)]
     for n, (rows, right) in enumerate(cells[:anchor]):
-        own = _one_day(rows)
+        own = _one_day(rows, near=many)
         if not many and len(own) <= 3 and sum(any(_beside(row, hour) for hour in hours) for row in own) < len(hours):
             before.append(_line(_joined(rows, right)))  # "Thursday 24th December / Christmas Eve" beside three hours
             left = [(row, k) for row, k in left if k != n]
@@ -217,8 +249,8 @@ def _read_row(cells: list[tuple[list[dict], float]], many: bool = False) -> list
     for n, (rows, right) in enumerate(cells):
         if n <= anchor:
             continue
-        level = [next((k for k, head in enumerate(heads) if any(_beside(row, part) for part in head)), None) for row in rows]
-        if all(k is None for k in level) and not many:
+        level = _levels(rows, heads)
+        if not many and (all(k is None for k in level) or len(rows) == 1 and len(hours) > 1 and re.search(r"\bmasses\b", rows[0]["text"], re.I)):
             before.append(_line(_joined(rows, right)))  # "Christmas Day Masses" in the middle beside two hours
             continue
         over = next((k for k, place in enumerate(level) if place is not None), len(level))
@@ -228,11 +260,18 @@ def _read_row(cells: list[tuple[list[dict], float]], many: bool = False) -> list
             title += _joined(rows[:over], right)  # "Christmas Eve Vigil Mass" over the churches and their hours
         at = 0
         for row, k in zip(rows[over:], level[over:]):
-            at = k if k is not None else at
+            if k is None:  # under the last hour above it, also when that hour has no name beside it or has it in its own line ("12 Noon Moody Family")
+                k = max((m for m, head in enumerate(heads) if _middle(head[0]) <= _middle(row)), default=at)
+            at = max(at, k)
             names[at][n].append(row)
     out = ([_line(before)] if before else []) + [{**row, "level": False} for row in title]
     for head, parts in zip(heads, names):
         rest = [_joined(rows, cells[n][1]) for n, rows in enumerate(parts) if rows]
+        if rest and _hours(head) and not any(_beside(part, rows[0]) for part in head for rows in rest) and any(
+                kind(part["text"]) == "-" and _TIME.match(part["text"]) for part in head):
+            out.append(_line(sorted(head, key=lambda row: row["x0"])))  # "12 Noon Moody Family" has its name: the next one is a line of its own
+            out += [{**row, "level": False} for rows in rest for row in rows]
+            continue
         out.append(_line([*sorted(head, key=lambda row: (_middle(row) > _middle(head[0]) + 0.6 * row["size"], row["x0"])), *(rows[0] for rows in rest)]))
         out += [{**row, "level": False} for rows in rest for row in rows[1:]]
     return out
@@ -255,7 +294,7 @@ def _by_church(rows: list[list[tuple[list[dict], float]]]) -> list[dict] | None:
     days_on_top = not any(down) and not _DAY.search(names[0]) and all(_WEEKDAY.search(name) or _FEAST.search(name) for name in names[1:]) and len(timed) == len(names) - 1
     if not days_on_top and (len(rows) < 4 or len(churches) < len(names) - 1 or sum(down) < 0.7 * len(body)):
         return None
-    out = [_line([row for cell, _ in rows[0] for row in cell])]
+    out = [] if days_on_top else [_line([row for cell, _ in rows[0] for row in cell])]  # every line says its day in full
     for row in body:
         parts = [(names[n], _joined(cell, right)) for n, (cell, right) in enumerate(row) if n and re.search(r"\w", _text(cell))]
         day, first = _text(row[0][0]), row[0][0][:1]
@@ -265,6 +304,43 @@ def _by_church(rows: list[list[tuple[list[dict], float]]]) -> list[dict] | None:
             continue
         out.append({**_line(first), "text": day})
         out += [{**_line(cell), "text": f"{name}: {_text(cell)}"} for name, cell in parts]
+    return out
+
+
+def _parts(table) -> list:
+    """The table without the frames of pictures in its cells and the slivers between double lines, and apart from a box beside it whose rows
+    are others: the tall "Mass Times" left of Castleblayney's list of Masses made one row of all its names."""
+    from types import SimpleNamespace
+
+    rows = [[box for box in row.cells if box and box[2] - box[0] >= 8] for row in table.rows]
+    every = {tuple(box) for boxes in rows for box in boxes}
+
+    def inside(a, b) -> bool:
+        return a != b and b[0] - 1 <= a[0] and a[2] <= b[2] + 1 and b[1] - 1 <= a[1] and a[3] <= b[3] + 1
+
+    keep = {box for box in every if not any(inside(box, other) for other in every)}
+    lefts = sorted({box[0] for box in keep})
+    if not keep:
+        return []
+    groups = [keep]
+    for x in lefts[1:]:
+        left, right = {box for box in keep if box[2] <= x + 1}, {box for box in keep if box[0] >= x - 1}
+        for tall, other in ((left, right), (right, left)):
+            if not left or not right or len(left) + len(right) != len(keep) or max(box[3] - box[1] for box in tall) < 0.6 * (max(box[3] for box in keep) - min(box[1] for box in keep)):
+                continue
+            edges = {round(y) for box in tall for y in (box[1], box[3])}
+            lines = {round(box[3]) for box in other}
+            if len(lines) >= 4 and sum(any(abs(y - edge) <= 2 for edge in edges) for y in lines) <= 0.3 * len(lines):
+                groups = [left, right]
+        if len(groups) > 1:
+            break
+    out = []
+    for group in groups:
+        own = [[box for box in boxes if tuple(box) in group] for boxes in rows]
+        own = [SimpleNamespace(cells=boxes) for boxes in own if boxes]
+        whole = groups == [keep]
+        bbox = table.bbox if whole else (min(b[0] for b in group), min(b[1] for b in group), max(b[2] for b in group), max(b[3] for b in group))
+        out.append(SimpleNamespace(rows=own, bbox=tuple(bbox)))
     return out
 
 
@@ -293,6 +369,19 @@ def _grid(table, blocks: list[list[dict]], gone: dict[int, int]) -> tuple[list[l
     return None
 
 
+def _words(row: dict) -> list[list[tuple[str, float, float]]]:
+    """The letters of a printed line, word by word. Between two cells there may be no space, only a gap: "20th" and "9:30" (Curraheen)."""
+    out: list[list[tuple[str, float, float]]] = [[]]
+    for char in row["chars"]:
+        if char[0].isspace():
+            out.append([])
+            continue
+        if out[-1] and char[1] - out[-1][-1][2] > 0.4 * row["size"]:
+            out.append([])
+        out[-1].append(char)
+    return [word for word in out if word]
+
+
 def _by_columns(columns: list, bands: list, inside: list[dict], x0: float, x1: float, y0: float, y1: float):
     """The grid of ``_grid`` when these are its columns. None when the lines of the page say that they are not."""
     if len(columns) < 2:
@@ -300,9 +389,10 @@ def _by_columns(columns: list, bands: list, inside: list[dict], x0: float, x1: f
     edges = [x0, *((a[2] + b[0]) / 2 for a, b in zip(columns, columns[1:])), x1]
     if any(b <= a for a, b in zip(edges, edges[1:])):
         return None
+    across_all = {n for n, (top, bottom, boxes) in enumerate(bands) if len(boxes) == 1 and boxes[0][2] - boxes[0][0] > 0.9 * (x1 - x0)}
     cut = sum(not any(top - 0.35 * (row["y1"] - row["y0"]) <= row["y0"] and row["y1"] <= bottom + 0.35 * (row["y1"] - row["y0"]) for top, bottom, _ in bands) for row in inside)
     if cut > 0.1 * len(inside):  # these lines belong to something else on the page: the whole is one row, told by the height of its words
-        bands = [(y0, y1, [])]
+        bands, across_all = [(y0, y1, [])], set()
     grid, taken = [], []
 
     def column(x: float) -> int:
@@ -314,13 +404,12 @@ def _by_columns(columns: list, bands: list, inside: list[dict], x0: float, x1: f
         if edges[n] - 4 <= row["x0"] and row["x1"] <= edges[n + 1] + 4:
             return [(n, row)]
         words: list[tuple[int, str, float, float]] = []
-        for word in re.finditer(r"\S+", "".join(char for char, _, _ in row["chars"])):
-            own = row["chars"][word.start() : word.end()]
+        for own in _words(row):
             x0, x1 = own[0][1], own[-1][2]
             n = column((x0 + x1) / 2)
             if x0 < edges[n] - 2 or x1 > edges[n + 1] + 2:
                 return []
-            words.append((n, word.group(), x0, x1))
+            words.append((n, "".join(char for char, _, _ in own), x0, x1))
         out = []
         for n in sorted({n for n, *_ in words}):
             own = [word for word in words if word[0] == n]
@@ -328,26 +417,40 @@ def _by_columns(columns: list, bands: list, inside: list[dict], x0: float, x1: f
         return out
 
     across = 0
-    for top, bottom, _ in bands:
+    titles: list[int] = []  # the rows of the grid that are one line across the table
+    own_rows: list[list[dict]] = []  # and the printed lines of every row
+    for number, (top, bottom, _) in enumerate(bands):
         cells: list[tuple[list[dict], float]] = [([], edges[n + 1] - edges[n]) for n in range(len(columns))]
         outside = 0
-        for row in sorted((row for row in inside if top - 1 <= _middle(row) < bottom), key=lambda row: (round(_middle(row)), row["x0"])):
+        own = sorted((row for row in inside if top - 1 <= _middle(row) < bottom), key=lambda row: (round(_middle(row)), row["x0"]))
+        if number in across_all and any(not pieces(row) for row in own):
+            titles.append(len(grid))
+            grid.append([(own, float("inf")), *cells[1:]])  # "St Patrick's Church" between two rows, or "Christmas Mass Times" over all of them
+            own_rows.append(own)
+            continue
+        for row in own:
             found = pieces(row)
             outside += not found
             for n, piece in found:
                 cells[n][0].append(piece)
-                if not taken or taken[-1] is not row:
-                    taken.append(row)
         if not any(rows for rows, _ in cells):
             continue
         across += outside
+        placed = [row for row in own if pieces(row)]
         day = cells[0][0]
-        if grid and day and grid[-1][0][0] and _dated(grid[-1][0][0]) and all(re.fullmatch(r"\W*(?:christmas|eve|day|new year.?s?|\W)+", row["text"], re.I) for row in day):
+        if grid and len(grid) - 1 not in titles and day and grid[-1][0][0] and _dated(grid[-1][0][0]) and all(re.fullmatch(r"\W*(?:christmas|eve|day|new year.?s?|\W)+", row["text"], re.I) for row in day):
             grid[-1] = [(above + rows, wide) for (above, wide), (rows, _) in zip(grid[-1], cells)]  # "Thurs 24th" over "Christmas Eve"
+            own_rows[-1] += placed
         else:
             grid.append(cells)
-    # Lines that run across the columns belong to a box below the table. Among its rows they say that these are not its columns.
-    return (grid, taken) if grid and across <= max(1, 0.05 * len(taken)) else None
+            own_rows.append(placed)
+    while titles and titles[0] == 0:  # what stands over the table or under it stays where it is
+        grid, own_rows, titles = grid[1:], own_rows[1:], [n - 1 for n in titles[1:]]
+    while titles and titles[-1] == len(grid) - 1:
+        grid, own_rows, titles = grid[:-1], own_rows[:-1], titles[:-1]
+    taken = [row for rows in own_rows for row in rows]
+    # A line that runs across the columns says that these are not its columns. Left out, it would land above or below the whole table.
+    return (grid, taken) if grid and not across else None
 
 
 def _two_ways(grid: list[list[tuple[list[dict], float]]]) -> bool:
@@ -358,6 +461,8 @@ def _two_ways(grid: list[list[tuple[list[dict], float]]]) -> bool:
         names = max((rows for rows, _ in cells), key=lambda rows: sum(len(row["text"]) for row in rows))
         if len(hours) == 1 and len(names) > 1 and hours[0] not in names:
             beside += _beside(names[0], hours[0])
+            if abs(_middle(hours[0]) - (_middle(names[0]) + _middle(names[-1])) / 2) < 1.5 * hours[0]["size"]:
+                continue  # in the middle of its names, as Word sets a cell: the border says whose they are (Tarbert)
             day = cells[0][0]  # beside the first name while the hour is lower: that first line has no hour (Clontibret)
             above += _middle(names[0]) < _middle(hours[0]) - 0.6 * (hours[0]["y1"] - hours[0]["y0"]) and not (day and _beside(day[0], names[0]))
     return beside > 0 and above > 0
@@ -461,13 +566,16 @@ def in_rows(tables: list, blocks: list[list[dict]]) -> tuple[list[list[dict]], b
     gone: dict[int, int] = {}
     put: dict[int, list[dict]] = {}
     churches = False
-    for number, table in enumerate(tables):
+    # The smallest first: a frame round half of the page is found as a table too, and must not take the lines of the tables in it (Donaghmede).
+    parts = sorted((part for table in tables for part in _parts(table)), key=lambda part: (part.bbox[2] - part.bbox[0]) * (part.bbox[3] - part.bbox[1]))
+    for number, table in enumerate(parts):
         found = _grid(table, blocks, gone)
         if found is None:
             continue
         grid, taken = found
         many = len(grid) == 1  # a whole list without lines between its rows
-        if any(len(rows) > (60 if many else 14) for cells in grid for rows, _ in cells) or sum(kind(row["text"]) in "TBD" for cells in grid for rows, _ in cells for row in rows) < 3:
+        if any(len(rows) > (60 if many else 14 if not 1 <= min((n for n in (_hours(own) for own, _ in cells) if n), default=0) <= 3 else 40)
+               for cells in grid for rows, _ in cells) or sum(kind(row["text"]) in "TBD" for cells in grid for rows, _ in cells for row in rows) < max(3, 0.3 * len(grid)):
             continue
         heading = [_text(rows) for rows, _ in grid[0]]
         if _two_ways(grid) or len(heading) > 2 and all(kind(text) == "D" for text in heading):
@@ -492,7 +600,8 @@ def in_rows(tables: list, blocks: list[list[dict]]) -> tuple[list[list[dict]], b
                 else:
                     continue
                 break
-            if not lines:
+            # Nothing put beside anything: no table of hours but the page's own layout, and the order in the PDF is as good (Rathmines, Clondalkin).
+            if not lines or not any(row["cells"] > 1 for row in lines):
                 continue
         for row in taken:
             gone[id(row)] = number
@@ -523,8 +632,100 @@ def _put(blocks: list[list[dict]], gone: dict[int, int], put: dict[int, list[dic
     return [rows for rows in out if rows]
 
 
-def in_columns(blocks: list[list[dict]]) -> list[list[dict]]:
-    """The same for a list without printed lines: a column of hours, the days left of it, churches and names right of it, told by where they stand."""
+def hours_apart(blocks: list[list[dict]]) -> list[list[dict]]:
+    """"11am / 6pm / Anna Horan / Julia Martin" on two heights (Loughrea): each hour goes before the name printed right beside it. Only where every one of
+    two or more hours in a row has exactly one line there, close by; and "35th Anniversary" goes to the name over the picture (``_over_pictures``)."""
+    every = [row for rows in blocks for row in rows if row["level"]]
+    hour_of: dict[int, dict] = {}
+    for rows in blocks:
+        n = 0
+        while n < len(rows):
+            end = n
+            while end < len(rows) and rows[end]["level"] and kind(rows[end]["text"]) == "T" and (end == n or 0 < rows[end]["y0"] - rows[end - 1]["y0"] < 2 * rows[end]["size"]
+                                                                                              and rows[end]["x0"] < rows[end - 1]["x1"]):
+                end += 1
+            own = [[other for other in every if other is not hour and other["x0"] >= hour["x1"] - 1 and other["x0"] - hour["x1"] < 2.5 * hour["size"]
+                    and abs(_middle(other) - _middle(hour)) < 0.25 * hour["size"]] for hour in rows[n:end]]
+            if end - n >= 2 and all(len(found) == 1 and kind(found[0]["text"]) == "-" and not found[0]["heading"] and id(found[0]) not in hour_of for found in own) and (
+                    max(found[0]["x0"] for found in own) - min(found[0]["x0"] for found in own) < rows[n]["size"]):
+                hour_of.update({id(found[0]): hour for hour, found in zip(rows[n:end], own)})
+            n = max(end, n + 1)
+    moved = {id(hour) for hour in hour_of.values()}
+    if moved:
+        blocks = [[_line([hour_of[id(row)], row]) if id(row) in hour_of else row for row in rows if id(row) not in moved] for rows in blocks]
+        blocks = [rows for rows in blocks if rows]
+    return _over_pictures(blocks)
+
+
+_YEARS = re.compile(r"\d{1,2}(?:st|nd|rd|th)(?:\s+(?:anniversary|anniv\.?))?", re.I)
+
+
+def _over_pictures(blocks: list[list[dict]]) -> list[list[dict]]:
+    """Names over a row of pictures and "35th Anniversary" under each (Portlaoise): "George 35th Anniversary", never "George / Pat / 35th / 15th".
+    Only where every picture has one name and one number, each in the middle over the other."""
+    every = sorted((row for rows in blocks for row in rows if row["level"]), key=lambda row: row["x0"])
+    centre = lambda row: (row["x0"] + row["x1"]) / 2  # noqa: E731
+    numbers = [row for row in every if _YEARS.fullmatch(row["text"])]
+    said: dict[tuple[int, int], list[dict]] = {}
+    gone: set[int] = set()
+    for first in numbers:
+        line = [row for row in numbers if _beside(first, row)]
+        if line[0] is not first or len(line) < 2:
+            continue
+        size, found = first["size"], []
+        for row in line:
+            below = [other for other in every if other["text"].lower().startswith("anniv") and abs(centre(other) - centre(row)) < 3 and 0 < other["y0"] - row["y0"] < 2 * size]
+            above = [other for other in every if abs(centre(other) - centre(row)) < 3 and 0 < row["y0"] - other["y1"] < 12 * size and other not in numbers]
+            name = max(above, key=lambda other: other["y0"], default=None)
+            words = f"{row['text']} {below[0]['text']}" if len(below) == 1 else row["text"]
+            if name and "anniv" in words.lower() and re.fullmatch(r"[^\W\d_][^\d]{1,40}", name["text"]):
+                found.append((name, f"{name['text']} {words}", [row, *below[:1]]))
+        if len(found) == len(line) and all(_beside(found[0][0], name) for name, _, _ in found) and len({id(name) for name, _, _ in found}) == len(found):
+            # In the order in which they stand on the page, at the place of the first.
+            for name, _, parts in found:
+                gone |= {id(name), *map(id, parts)}
+            said[min(((n, k) for n, rows in enumerate(blocks) for k, row in enumerate(rows) if row in [name for name, _, _ in found]))] = [
+                {**_line([name]), "text": text} for name, text, _ in found]
+    if not said:
+        return blocks
+    out = []
+    for n, rows in enumerate(blocks):
+        own: list[dict] = []
+        for k, row in enumerate(rows):
+            own += said.get((n, k), [])
+            if id(row) not in gone:
+                own.append(row)
+        out.append(own)
+    return [rows for rows in out if rows]
+
+
+def _border_between(own: list[dict], band: list[dict], tables: list) -> bool:
+    """Do the printed lines of the page say that a name is not this hour's? Its box is another one than the hour's (Laurel Lodge: the recently
+    deceased right of the Masses), or a line runs between an hour and a name that would go under it (Tarbert)."""
+    def inside(row: dict, box) -> bool:
+        return box[0] - 1 <= (row["x0"] + row["x1"]) / 2 <= box[2] + 1 and box[1] - 1 <= _middle(row) <= box[3] + 1
+
+    boxes = [table.bbox for table in tables]
+    right = max(row["x1"] for row in band)
+    hours = [row for row in band if _an_hour(row)]
+    for name in (row for row in own if row["x0"] > right - 1):
+        above = [hour for hour in hours if _middle(hour) <= _middle(name) or _beside(hour, name)]
+        if not above:
+            continue
+        hour = max(above, key=_middle)
+        if any(inside(hour, a) and not inside(name, a) for a in boxes) and any(inside(name, a) and not inside(hour, a) for a in boxes):
+            return True
+        if not _beside(hour, name) and any(
+                box and box[0] - 1 <= (hour["x0"] + hour["x1"]) / 2 <= box[2] + 1 and _middle(hour) < box[3] < _middle(name)
+                and any(other and abs(other[3] - box[3]) < 2 and other[0] - 1 <= (name["x0"] + name["x1"]) / 2 <= other[2] + 1 for other in row.cells)
+                for table in tables for row in table.rows for box in row.cells):
+            return True
+    return False
+
+
+def in_columns(blocks: list[list[dict]], tables: list = ()) -> list[list[dict]]:
+    """The same for a list without printed lines: a column of hours, the days left of it, churches and names right of it, told by where they stand.
+    *tables*: what the page has of printed lines; a list that they contradict is not read."""
     rows = [row for block in blocks for row in block if row["level"]]
     hours = [row for row in rows if kind(row["text"]) in "TBD"]
     gone: dict[int, int] = {}
@@ -540,7 +741,7 @@ def in_columns(blocks: list[list[dict]]) -> list[list[dict]]:
             if sum(kind(row["text"]) in "TB" for row in part) < 2:
                 continue
             found = _beside_the_hours(part, [row for row in rows if id(row) not in gone], first["size"])
-            if found:
+            if found and not _border_between(found[0], part, tables):
                 own, read = found
                 for row in own:
                     gone[id(row)] = id(part[0])
@@ -610,9 +811,21 @@ def _beside_the_hours(band: list[dict], rows: list[dict], size: float) -> tuple[
         return None
     read = _read_row(cells, many=True)
     own = [row for column, _ in cells for row in column]
+    if _left_over(own, rows, cells[-1][0], max(one["y1"] for one in band)):
+        return None
     if read is None or Counter(_text(read).split()) != Counter(_text(own).split()) or len({id(row) for row in own}) != len(own):
         return None
     return own, read
+
+
+def _left_over(own: list[dict], rows: list[dict], names: list[dict], bottom: float) -> bool:
+    """Does a line stand among the names that the list has not taken? Read without it, the names of one Mass land under another: the ten o'clock
+    names of 20/12 stood under 27/12, for they begin two points further right (Castleblayney)."""
+    x0 = min(row["x0"] for row in names)
+    taken = {id(row) for row in own}
+    near = [row for row in rows if id(row) not in taken and abs(row["x0"] - x0) < 0.6 * row["size"]]
+    # A column of names that begins higher than the hours is a list of its own: the anniversaries beside the week's Masses (Aghagallon).
+    return any(names[0]["y0"] - 1 < _middle(row) < bottom or not row["heading"] and -0.5 * row["size"] < names[0]["y0"] - row["y1"] < 0.5 * row["size"] for row in near)
 
 
 def _one_list(rows: list[dict], first: dict, most: float = 14.0) -> list[dict]:

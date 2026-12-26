@@ -5,6 +5,8 @@ Every layout here is one of those pages, drawn again; the words are fewer.
 """
 from __future__ import annotations
 
+import re
+
 import pymupdf
 import pytest
 
@@ -85,7 +87,7 @@ def test_a_day_without_an_hour_and_a_first_line_without_one():
         (180, [(102, "11.00am"), (114, "1.00pm"), (144, "7.00 - 8.00pm"), (162, "9.30am"), (174, "11.00am")]),
         (280, [(102, "Teresa Dooley"), (114, "Funeral Mass"), (132, "No Mass."), (144, "Adoration in Straide"), (162, "Christmas Day Mass."), (174, "Christmas Day Mass.")]),
     ], rules=(100, 130, 160, 190), sides=(36, 176, 276, 560))
-    assert _lines(straide)[2:4] == ["Tuesday, December 22nd. No Mass.", "7.00 - 8.00pm Adoration in Straide"]
+    assert _lines(straide)[:5] == ["Monday, December 21st.", "11.00am Teresa Dooley", "1.00pm Funeral Mass", "Tuesday, December 22nd. No Mass.", "7.00 - 8.00pm Adoration in Straide"]
 
 
 def test_a_title_over_the_hours_and_a_church_below_one():
@@ -97,7 +99,7 @@ def test_a_title_over_the_hours_and_a_church_below_one():
                (165, "St Mary's Church, Clontibret"), (192, "John McMullen, Drumgoalet")]),
     ], rules=(100, 130, 190, 220), sides=(36, 116, 196, 560))
     assert _lines(page) == [
-        "Sat 19th 7.30pm St Mary's Pat Murphy, Gallagh.", "Bennie Hughes, Lisaginney.", "Thurs 24th Christmas Eve Christmas Eve Vigil Mass",
+        "Sat 19th 7.30pm St Mary's Pat Murphy, Gallagh.", "Bennie Hughes, Lisaginney.", "Thurs 24th Christmas Eve", "Christmas Eve Vigil Mass",
         "6pm St Michael's Church, Annyalla", "7pm St Mary's Church, Clontibret", "Sat 26th 7.30pm St Mary's John McMullen, Drumgoalet"]
 
 
@@ -183,3 +185,114 @@ def test_a_strange_table_never_costs_the_page_its_words(monkeypatch):
     page = _page([(40, [(100, "Fri 25th"), (111, "Sat 26th"), (122, "Sun 27th")]), (120, [(100, "9am"), (111, "10am"), (122, "11am")])])
     monkeypatch.setattr(mt, "worth_a_look", lambda *_: 1 / 0)
     assert len(" ".join(_lines(page)).split()) == 9
+
+
+# 26/12/2026: what was left. A name beside the wrong hour is the worst mistake, so most of these say when a list is NOT read.
+
+
+def _list(hours, names, x=(40, 120), **more):
+    return _page([(x[0], hours), (x[1], names)], **more)
+
+
+def test_an_hour_in_the_middle_of_its_names_with_a_border_round_them():
+    """Tarbert: Word sets "11.30am" in the middle of its cell. The first names of the Sunday Mass stood under the funeral of the Saturday."""
+    page = _page([
+        (40, [(108, "Saturday 19th"), (148, "Sunday 20th"), (188, "Monday 21st"), (208, "Sunday 27th")]),
+        (120, [(108, "11am"), (148, "11.30am"), (208, "11.30am")]),
+        (200, [(108, "Funeral of Hannah Carmody"), (126, "John O'Connor"), (137, "Mary Hennessy"), (148, "Joan Ferris"), (159, "Phil Buckley"), (170, "Mary Kiely"),
+               (208, "Teddy Leahy"), (219, "Helen O'Connor")]),
+    ], rules=(100, 122, 184, 204, 236), sides=(36, 116, 196, 560))
+    assert _lines(page) == [
+        "Saturday 19th 11am Funeral of Hannah Carmody", "Sunday 20th 11.30am John O'Connor", "Mary Hennessy", "Joan Ferris", "Phil Buckley", "Mary Kiely",
+        "Monday 21st", "Sunday 27th 11.30am Teddy Leahy", "Helen O'Connor"]
+
+
+def test_the_anniversaries_beside_the_weeks_masses_are_not_their_names():
+    """Aghagallon: a list of the dead that begins higher than the hours is a list of its own."""
+    page = _list([(140, "Monday: 10am"), (151, "Tuesday: 7pm"), (162, "Wednesday: 10am"), (173, "Thursday: 7pm"), (184, "Friday: 9am")],
+                 [(118 + 11 * k, name) for k, name in enumerate(("Shauna O'Neill", "Annie McDonald", "Eileen Hamill", "Irene Irwin", "James Kelly", "Sarah Mallon", "Dan McHenry"))])
+    text = _lines(page)
+    assert not any(re.search(r"\d[ap]m", line) and re.search("Hamill|Irwin|Kelly|Mallon|McHenry", line) for line in text)
+
+
+def test_the_recently_deceased_in_the_next_box_are_not_the_names_of_a_mass():
+    """Laurel Lodge: two boxes side by side."""
+    hours = [{**te_row(text, 40, y), "x1": 90.0} for text, y in (("5pm", 100), ("7pm", 120), ("9am", 140), ("11am", 160))]
+    names = [te_row(text, 120, y) for text, y in (("Melissa Jay", 100), ("Ciara Bailey", 120), ("Patrick Irwin", 140), ("David Maguire", 160))]
+    left, right = _box(30, 90, 100, 180), _box(110, 90, 300, 180)
+    assert mt.in_columns([hours, names], [left, right]) == [hours, names]
+    assert mt.in_columns([hours, names], []) != [hours, names]
+
+
+def _box(*box):
+    from types import SimpleNamespace
+    return SimpleNamespace(bbox=box, rows=[SimpleNamespace(cells=[box])])
+
+
+def test_a_name_goes_under_the_last_hour_above_it():
+    """Palmerstown: "12 Noon Moody Family" is one printed line. The names below it went to Saturday's Mass, the last one with a name beside it."""
+    row = lambda text, x, y: te_row(text, x, y)  # noqa: E731
+    left = [row("10am", 40, 100), row("9.30am", 40, 120), row("12 Noon Moody Family", 40, 140), row("10am", 40, 180)]
+    names = [row("Noel O'Hara", 120, 100), row("Justin Hennelly", 120, 151), row("Karl Herra", 120, 162), row("Tony Wasser", 120, 180)]
+    read = [line["text"] for line in mt._read_row([(left, float("inf")), (names, float("inf"))], many=True)]
+    assert read == ["10am Noel O'Hara", "9.30am", "12 Noon Moody Family", "Justin Hennelly", "Karl Herra", "10am Tony Wasser"]
+
+
+def test_christmas_eve_some_lines_below_is_the_next_day():
+    """Banagher: "Wed. 23rd Christmas Eve 9.30 a.m."."""
+    rows = [te_row("Wed. 23rd", 40, 100), te_row("Christmas", 40, 122), te_row("Eve", 40, 133)]
+    assert [row["text"] for row in mt._one_day(rows, near=True)] == ["Wed. 23rd", "Christmas Eve"]
+    rows = [te_row("Thursday", 40, 100), te_row("24th December", 40, 111), te_row("Christmas Eve", 40, 122)]
+    assert [row["text"] for row in mt._one_day(rows, near=True)] == ["Thursday 24th December Christmas Eve"]
+
+
+def test_an_hour_between_a_name_and_the_rosary():
+    """Castleblayney: 6pm is the Rosary's."""
+    heads = [[te_row("11.30am", 40, 100)], [te_row("6pm", 40, 117)]]
+    names = [te_row("Pakie Reynolds", 120, 100), te_row("Patrick Maguire", 120, 111.5), te_row("Rosary", 120, 123.5)]
+    assert mt._levels(names, heads) == [0, None, 1]
+
+
+def test_a_tall_box_beside_the_table_and_a_picture_in_it():
+    """Castleblayney has "Mass Times" down the side of its table, and Carrickmacross a crib in the row of Christmas Day."""
+    from types import SimpleNamespace
+    tall, rows = (25, 50, 170, 800), [[(170, y, 230, y + 80), (230, y, 575, y + 80)] for y in range(60, 700, 80)]
+    table = SimpleNamespace(bbox=(25, 50, 575, 800), rows=[SimpleNamespace(cells=[tall])] + [SimpleNamespace(cells=[None, *cells]) for cells in rows])
+    assert sorted(part.bbox[0] for part in mt._parts(table)) == [25, 170]
+    crib = SimpleNamespace(bbox=(50, 100, 570, 200), rows=[
+        SimpleNamespace(cells=[(50, 100, 160, 166), (160, 100, 570, 166), (366, 100, 570, 112)]), SimpleNamespace(cells=[(366, 112, 493, 130), (493, 112, 570, 130)]),
+        SimpleNamespace(cells=[(50, 166, 160, 200), (160, 166, 570, 200), None])])
+    assert [len(row.cells) for row in mt._parts(crib)[0].rows] == [2, 2]
+
+
+def test_two_hours_apart_from_their_names_and_years_under_pictures():
+    """Loughrea and Portlaoise."""
+    blocks = [[te_row("9am Tom Manton", 40, 100), te_row("11am", 200, 100), te_row("6pm", 200, 111)], [te_row("Anna Horan", 226, 100), te_row("Julia Martin", 226, 111)]]
+    assert [row["text"] for rows in mt.hours_apart(blocks) for row in rows] == ["9am Tom Manton", "11am Anna Horan", "6pm Julia Martin"]
+    names = [_centred(text, 60 + 100 * k, 100) for k, text in enumerate(("George", "Pat", "Mary"))]
+    years = [_centred(text, 60 + 100 * k, 170) for k, text in enumerate(("35th", "15th", "28th"))]
+    words = [_centred("Anniversary", 60 + 100 * k, 182) for k in range(3)]
+    said = [row["text"] for rows in mt.hours_apart([names, years, words]) for row in rows]
+    assert said == ["George 35th Anniversary", "Pat 15th Anniversary", "Mary 28th Anniversary"]
+    names[1]["x0"] += 20; names[1]["x1"] += 20  # noqa: E702
+    assert mt.hours_apart([names, years, words]) == [names, years, words]  # one of them cannot be told: all stay as they are
+
+
+def _centred(text, x, y):
+    row = te_row(text, 0, y)
+    half = (row["x1"] - row["x0"]) / 2
+    return {**row, "x0": x - half, "x1": x + half}
+
+
+def test_weekly_dates_over_their_churches():
+    """Ovens: "19th Dec | 26th Dec | 2nd Jan" over "Ovens | Farran | Ovens"."""
+    cells = [[te_row(text, 40 + 100 * k, y) for k, text in enumerate(row)] for y, row in (
+        (100, ("19th Dec", "26th Dec", "2nd Jan", "9th Jan")), (112, ("Ovens", "Farran", "Ovens", "Farran")))]
+    assert [row["text"] for rows in te._week_tables(cells) for row in rows] == ["19th Dec: Ovens", "26th Dec: Farran", "2nd Jan: Ovens", "9th Jan: Farran"]
+
+
+def test_two_intentions_stay_two_and_a_broken_name_is_whole():
+    lines = [{"text": text, "x0": 0.0, "x1": 6.0 * len(text), "y0": 11.0 * k, "y1": 11.0 * k + 11, "size": 9.0, "word": 30.0} for k, text in enumerate((
+        "Thomas Callan & his wife Alice, Carrickmacross", "Mass for the Deceased of the Choir", "Elizabeth & Bernard Mulli-", "gan"))]
+    assert [row["text"] for row in mt._joined(lines, 280.0)] == [
+        "Thomas Callan & his wife Alice, Carrickmacross", "Mass for the Deceased of the Choir", "Elizabeth & Bernard Mulligan"]

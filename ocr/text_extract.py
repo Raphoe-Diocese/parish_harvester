@@ -304,19 +304,28 @@ def _page_lines_with_headings(page) -> list[str]:
 
 def _tables_by_row(page, printed: list[list[dict]], lines: list[str], faults: int) -> list[str]:
     """*lines*, or the same with the tables of Masses read row by row where that leaves fewer *faults*: hours without a name (ocr/mass_tables.py)."""
+    chosen = printed
     if faults or mass_tables.worth_a_look(printed, lines):
         tables = mass_tables.printed_tables(page)
         moved = mass_tables.at_their_place(printed, tables, page.rect.height)
         if moved is not printed:
-            printed, (lines, faults) = moved, _in_reading_order(moved)
+            chosen = printed = moved
+            lines, faults = _in_reading_order(moved)
         rows, churches = mass_tables.in_rows(tables, printed)
         better, left = _in_reading_order(rows)
         if left < faults or left == faults and (churches or mass_tables.lists(better) < mass_tables.lists(lines)):
-            printed, lines, faults = rows, better, left
+            chosen = printed = rows
+            lines, faults = better, left
         if faults or mass_tables.lists(lines):
-            better, left = _in_reading_order(mass_tables.in_columns(printed))
+            rows = mass_tables.in_columns(printed, tables)
+            better, left = _in_reading_order(rows)
             if left < faults or left == faults and mass_tables.lists(better) < mass_tables.lists(lines):
-                lines = better
+                chosen, lines, faults = rows, better, left
+    apart = mass_tables.hours_apart(chosen)
+    if apart is not chosen:
+        better, left = _in_reading_order(apart)
+        if left <= faults:
+            return better
     return lines
 
 
@@ -386,7 +395,9 @@ def _week_tables(blocks: list[list[dict]]) -> list[list[dict]]:
         if len(head) < 4 or head[0] is not first or id(first) in gone:
             continue
         numbers = [int(row["text"][:2].rstrip("stndrh")) for row in head if row["text"][:1].isdigit()]
-        if numbers and any(b != a + 1 for a, b in zip(numbers, numbers[1:])):
+        steps = [b - a for a, b in zip(numbers, numbers[1:])]
+        weekly = len(numbers) == len(head) and all(step in (7, -21, -22, -23, -24) for step in steps)  # "19th Dec | 26th Dec | 2nd Jan" (Ovens)
+        if numbers and not weekly and any(step != 1 for step in steps):
             continue  # "35th | 15th | 28th": anniversaries
         middle = [(row["x0"] + row["x1"]) / 2 for row in head]
         pitch = min(b - a for a, b in zip(middle, middle[1:]))
@@ -460,6 +471,10 @@ def _times_with_their_names(blocks: list[list[dict]]) -> list[list[dict]]:
             if len(pairs) < len(times):
                 continue
             beside = [names[n] for n in pairs]
+            first = min(pairs)
+            if first and not names[first - 1]["heading"] and abs(names[first - 1]["x0"] - names[first]["x0"]) < 0.6 * times[0]["size"] and (
+                    0 < names[first]["y0"] - names[first - 1]["y0"] < 1.6 * (names[first]["y1"] - names[first]["y0"])):
+                continue  # a list of names that begins higher than the hours is a list of its own (Aghagallon's anniversaries)
             if (
                 min(row["x0"] for row in beside) - right > 1.6 * max(row["size"] for row in times)
                 or max(row["x0"] for row in beside) - min(row["x0"] for row in beside) > times[0]["size"]
