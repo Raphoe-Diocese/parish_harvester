@@ -36,6 +36,8 @@ def _no_website_is_left_alone_yet(monkeypatch):
     from harvester import human_check, not_there
 
     monkeypatch.setattr(human_check, "_left", set())
+    monkeypatch.setattr(human_check, "_refusals", {})
+    human_check._parish.set("")
     monkeypatch.setattr(not_there, "_gone", set())
     monkeypatch.setattr(not_there, "_silent", {})
     yield

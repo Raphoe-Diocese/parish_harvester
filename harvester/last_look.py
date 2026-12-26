@@ -864,6 +864,7 @@ def find(target: date, trail: dict[str, str], starts: list[str], dest: Path, *, 
     end = time.monotonic() + seconds
     pause = (1.0 if get is plain_get else 0.0) if pause is None else pause
     shut: set[str] = set()
+    said_no = human_check.said_no_to(key)  # refused the trained instructions a moment ago: the answer is still no
     before = sorted(trail.items(), reverse=True)
     last_url = before[0][1] if before else ""
     shapes = {shape(url) for _, url in before if _FILE.search(url)}
@@ -885,7 +886,7 @@ def find(target: date, trail: dict[str, str], starts: list[str], dest: Path, *, 
     def fetch(url: str, cap: int = 2_000_000):
         nonlocal end, waited
         host = urlparse(url).netloc
-        if stopped() or url in tried or host in shut or human_check.left_alone(url) or time.monotonic() > end or not_there.silent(url) and host in _WAITED_FOR:
+        if stopped() or url in tried or host in shut or host.lower().removeprefix("www.") in said_no or human_check.left_alone(url) or time.monotonic() > end or not_there.silent(url) and host in _WAITED_FOR:
             return None  # one that gave the harvest's hasty tries no answer gets one patient visit in a run
         _WAITED_FOR.add(host)
         tried.add(url)
