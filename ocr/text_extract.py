@@ -583,7 +583,7 @@ def _two_names(left: str, right: str) -> bool:
 
 def _begins_a_name(left: str, right: str) -> bool:
     """"Helen Harte" and, in the next column, "Margaret" over "McLaughlin": the first name stays with what is printed below it (Strabane)."""
-    return not re.match(r"Anniv|Remem|Birth|Dec|Rec|Intention", right) and bool(re.fullmatch(r"[A-ZÁÉÍÓÚ][a-zà-ÿ]{2,}", right)) and _two_names(left, f"{right} {right}")
+    return not re.match(r"(?:Anniv\w*|Remem\w*|Birth\w*|Deceased|Dec|Recent\w*|Intentions?)\b", right) and bool(re.fullmatch(r"[A-ZÁÉÍÓÚ][a-zà-ÿ]{2,}", right)) and _two_names(left, f"{right} {right}")
 
 
 def _by_the_word(rows: list[dict]) -> bool:
