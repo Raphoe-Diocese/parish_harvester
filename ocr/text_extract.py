@@ -549,7 +549,8 @@ def _whole_rows(rows: list[dict]) -> list[dict]:
             gap = (row["x0"] - last["x1"]) / max(row["size"], last["size"])
             near = gap <= (3 if by_the_word else 0.6)  # the next word of the line
             if near and (by_the_word or row["heading"] == last["heading"]) or (
-                    not near and not row["heading"] and not last["heading"] and min(len(row["text"]), len(last["text"])) < 28):
+                    not near and not row["heading"] and not last["heading"] and min(len(row["text"]), len(last["text"])) < 28
+                    and (by_the_word or not _begins_a_name(last.get("tail", last["text"]), row["text"]))):
                 out[-1] = {**last, "text": f"{last['text']}{'' if gap <= 0.08 else ' ' if near or by_the_word or not _two_names(last.get('tail', last['text']), row['text']) else ' | '}{row['text']}", "x1": row["x1"], "y1": max(last["y1"], row["y1"]),
                            "cells": last["cells"] + (0 if near else 1), "tail": f"{last.get('tail', last['text'])} {row['text']}" if near else row["text"]}
                 continue
@@ -560,7 +561,7 @@ def _whole_rows(rows: list[dict]) -> list[dict]:
 _NO_NAME_RE = re.compile(
     r"\b(?:mass(?:es)?|church|chapel|parish|feast|intentions?|office|centre|school|collection|tel|telephone|phone|mobile|email|christmas|readers?|ministers?|"
     r"servers?|sunday|monday|tuesday|wednesday|thursday|friday|saturday|street|road|saint|st|times?|weekend|service|people|holy|january|december)\b", re.I)
-_WHOLE_NAME_RE = re.compile(r"[A-ZÁÉÍÓÚ][^\W\d_]*[^\W\d_’'.]\S*(?:\s+(?:&|and|née|nee|[A-ZÁÉÍÓÚ]\S*|[ií]|de|van|\(\S+\)))*\s+[A-ZÁÉÍÓÚ][^\W\d_]*[^\W\d_]", re.U)
+_WHOLE_NAME_RE = re.compile(r"[A-ZÁÉÍÓÚ][^\W\d_]*[^\W\d_’'.]\S*(?:\s+(?:&|and|née|nee|[A-ZÁÉÍÓÚ]\S*|[ií]|de|van|\(\S+\)))*\s+(?:O[’'])?[A-ZÁÉÍÓÚ][^\W\d_]*[^\W\d_]", re.U)
 
 
 def _two_names(left: str, right: str) -> bool:
@@ -569,9 +570,20 @@ def _two_names(left: str, right: str) -> bool:
     if re.search(r"(?:[&,:–-]|\band)$", left) or re.match(r"(?:[&,–-]|and\b)", right):
         return False
     for part in (re.sub(r"\([^)]*\)", " ", side).strip() for side in (left, right)):
+        if hour := mass_tables._TIME.match(part):  # "10.00am Cathal Bennett" in one piece (Tullogher's readers)
+            part = part[hour.end():].strip()
+        if re.match(r"(?:deceased |dec[’']?d\.? )?members of the [A-Z]", part, re.I):
+            continue
+        part = re.sub(r"\s[–-]\s\d{1,2}(?:st|nd|rd|th) Anniv\w*\.?$", "", part)
+        part = re.sub(r",[^,]*\b(?:Road|Street)$", "", part)  # an address after the name
         if re.search(r"\d|[€£:@]", part) or _NO_NAME_RE.search(part) or not _mostly_names(part) or not _WHOLE_NAME_RE.match(part):
             return False
     return True
+
+
+def _begins_a_name(left: str, right: str) -> bool:
+    """"Helen Harte" and, in the next column, "Margaret" over "McLaughlin": the first name stays with what is printed below it (Strabane)."""
+    return not re.match(r"Anniv|Remem|Birth|Dec|Rec|Intention", right) and bool(re.fullmatch(r"[A-ZÁÉÍÓÚ][a-zà-ÿ]{2,}", right)) and _two_names(left, f"{right} {right}")
 
 
 def _by_the_word(rows: list[dict]) -> bool:
@@ -793,7 +805,7 @@ def extract_all_page_lines(pdf_path: str | Path) -> list[list[str]] | None:
         return None
     from ocr.ocr_cache import cached_pdf_result
 
-    return cached_pdf_result("page-lines-16", path, "", lambda: _extract_all_page_lines_uncached(path))
+    return cached_pdf_result("page-lines-17", path, "", lambda: _extract_all_page_lines_uncached(path))
 
 
 def _extract_all_page_lines_uncached(path: Path) -> list[list[str]] | None:

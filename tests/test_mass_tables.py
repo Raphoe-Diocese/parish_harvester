@@ -365,3 +365,19 @@ def test_the_readers_of_hours_and_services_do_not_mind_the_bar(tmp_path):
     read = ss.newsletter_lines(page)
     assert "Lilly Gill | Tom Grimes" in read[-1] and "<table" not in page.read_text(encoding="utf-8")
     assert ss.season_part(read).replace(" | ", " ") == ss.season_part([line.replace(" | ", " ") for line in read]) != ""
+
+
+def test_an_o_name_has_its_bar_and_a_lone_first_name_stays_with_its_surname():
+    """Aghagallon: "Annie O'Neill Ambrose O'Neill". Strabane: "Helen Harte" and beside her "Margaret", whose surname is printed below."""
+    for mark in "'’":
+        rows = [te_row(f"Annie O{mark}Neill", 40, 100), te_row(f"Ambrose O{mark}Neill", 200, 100)]
+        assert [row["text"] for row in te._whole_rows(rows)] == [f"Annie O{mark}Neill | Ambrose O{mark}Neill"]
+    rows = [te_row("Helen Harte", 40, 100), te_row("Margaret", 200, 100), te_row("McLaughlin", 200, 111)]
+    assert [row["text"] for row in te._whole_rows(rows)] == ["Helen Harte", "Margaret", "McLaughlin"]
+    rows = [te_row("Brian Foy", 40, 100), te_row("Anniversary", 200, 100)]
+    assert [row["text"] for row in te._whole_rows(rows)] == ["Brian Foy Anniversary"], "what is said of a name stays beside it"
+    rows = [te_row("Jack Abbey, Phelan Street – 1st Anniversary", 40, 100), te_row("Myra Farrell, Clondalkin", 400, 100)]
+    assert " Anniversary | Myra" in te._whole_rows(rows)[0]["text"]
+    for left, right in (("10.00am Cathal Bennett", "Sheila Hanlon"), ("Michael, Julia & Leslie Brennan", "Members of the Mulholland")):
+        rows = [te_row(left, 40, 100), te_row(right, 300, 100)]
+        assert te._whole_rows(rows)[0]["text"] == f"{left} | {right}"
