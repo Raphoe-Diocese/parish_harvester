@@ -1,10 +1,10 @@
-# Deploy Parish Press to GitHub Pages — run 51862380084
+# Deploy Parish Press to GitHub Pages — run 51875980608
 
-- Title: Merge pull request #865 from Raphoe-Diocese/claude/missing-papers
-- Event: push · branch main · commit 73f788ea
-- Started: 2026-12-25T23:11:26Z · updated: 2026-12-25T23:17:29Z
+- Title: Teach Sunday's second look to find the newsletters we missed (#866)
+- Event: push · branch main · commit c4909f79
+- Started: 2026-12-26T01:13:53Z · updated: 2026-12-26T01:20:43Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/51862380084
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/51875980608
 
 ## Jobs
 
@@ -15,4 +15,4 @@
 
 - warning: 1
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/51862380084) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/51875980608) for details.
