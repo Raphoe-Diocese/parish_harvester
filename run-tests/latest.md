@@ -1,16 +1,18 @@
-# Run tests — run 51964147313
+# Run tests — run 51974018273
 
-- Title: No false hope: no 'not in yet'; a diocese menu link is not a parish w…
-- Event: push · branch main · commit 25a27aad
-- Started: 2026-12-26T14:53:53Z · updated: 2026-12-26T15:01:07Z
-- Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/51964147313
+- Title: Facebook buttons from the diocese cards we already read
+- Event: pull_request · branch claude/facebook-from-cards · commit 75145956
+- Started: 2026-12-26T16:17:04Z · updated: 2026-12-26T16:22:24Z
+- Result: **cancelled**
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/51974018273
 
 ## Jobs
 
-- test: success
+- test: cancelled
+    - step 'Run tests': cancelled
 
-## Warnings and errors (0)
+## Warnings and errors (2)
 
+- failure: 2
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/51964147313) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/51974018273) for details.
