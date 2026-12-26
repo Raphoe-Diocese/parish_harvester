@@ -312,6 +312,8 @@ def goatcounter_week(code: str, token: str, start: date, end: date, get: GetJson
         "text_versions": ev_sum("text-version/"),
         "shares": sum(count for name, count in fixed.items() if name.startswith("share/")),
         "signups": ev_sum("signup-submit/"),
+        "email_opens": ev_sum("email-open/"),
+        "email_open_campaigns": [(str(h.get("path"))[len("email-open/"):], _count(h)) for h in ranked_events(events, "email-open/")[:10]],
         "find_parish": fixed.get("find-parish", 0),
         "outreach_clicks": fixed.get("outreach-click", 0),
         "top_parishes": title_pairs(ranked("/parishes/"), 10),
@@ -482,6 +484,9 @@ def render(end: date, gc_now: dict | None, gc_before: dict | None, gsc: dict | N
             lines.append(f"{gc_now['email_visits']:,} visits: " + ", ".join(f"{n} ({c})" for n, c in gc_now["email_campaigns"][:10]))
         else:
             lines.append("None recorded in this period.")
+        if gc_now.get("email_opens"):
+            lines.append(f"Emails opened (rough guide; mail apps that preload pictures inflate it): {gc_now['email_opens']:,}: " +
+                         ", ".join(f"{n} ({c})" for n, c in gc_now.get("email_open_campaigns", [])))
         lines += ["", "## Engagement (share of visitors; GoatCounter gives buckets, not exact time on page)", ""]
         rows = [[lbl, gc_now["engaged"][k], _share(gc_now["engaged_share"][k])] for k, lbl in ENGAGE]
         rows += [[f"Scrolled to {lbl}", gc_now["scroll"][k], _share(gc_now["scroll_share"][k])] for k, lbl in SCROLL]

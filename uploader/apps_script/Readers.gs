@@ -439,6 +439,7 @@ function readerLinks_(reader, campaign) {
   var utm = 'utm_source=email&utm_campaign=' + encodeURIComponent(campaign);
   var d = READER_DIOCESES[reader.diocese] || READER_DIOCESES.raphoe;
   return {
+    campaign: campaign,
     page: SITE + '/' + d.page + '?' + utm,
     home: SITE + '/?' + utm,
     unsub: READER_PAGE + '#unsub=' + encodeURIComponent(reader.token),
@@ -477,7 +478,8 @@ function relaunchEmail_(reader, firstSunday) {
         '<p style="margin:0 0 4px;">Thank you for your continued support of Parish Press.</p>' +
         '<p style="margin:16px 0 0;">Yours sincerely,<br><br>Frank Mc Neill<br>Parish Press</p>',
       links: L,
-      photo: true
+      photo: true,
+      pixel: true
     })
   };
 }
@@ -498,7 +500,8 @@ function weeklyEmail_(reader, sunday) {
       button: { text: 'Read this week\'s newsletters', href: L.page },
       afterHtml: '',
       links: L,
-      photo: true
+      photo: true,
+      pixel: true
     })
   };
 }
@@ -521,7 +524,8 @@ function parishEmail_(reader, sunday, info) {
       button: { text: 'Read ' + reader.parish + '\'s newsletter', href: mine },
       afterHtml: '',
       links: L,
-      photo: false
+      photo: false,
+      pixel: true
     })
   };
 }
@@ -559,6 +563,17 @@ function footerText_() {
   return 'Parish Press · Falcarragh, County Donegal, F92 A4Y6 · ' + SITE;
 }
 
+/**
+ * Open counter (Frank, 19/12/2026): a 1x1 picture that GoatCounter counts as the event "email-open/<campaign>".
+ * No address or token is in it, so it says how many emails were opened, never who opened them.
+ * Mail apps that preload pictures (Apple Mail, Gmail) can count an email that was not read, so treat opens as a rough guide.
+ */
+function openPixel_(campaign) {
+  if (!campaign) return '';
+  return '<img src="https://parishpress.goatcounter.com/count?p=' + encodeURIComponent('email-open/' + campaign) +
+    '&e=true&t=Email%20opened" width="1" height="1" alt="" style="display:block;border:0;width:1px;height:1px;">';
+}
+
 function emailHtml_(o) {
   var d = o.links.diocese || {};
   var showPhoto = o.photo && d.photo;
@@ -582,7 +597,7 @@ function emailHtml_(o) {
     '<strong style="color:#166678;">Parish Press</strong> · Falcarragh, County Donegal, F92 A4Y6<br>' +
     'You are receiving this email because you signed up on the Parish Press website.<br>' +
     unsub + '<a href="' + esc_(o.links.home) + '" style="color:#166678;">parishpress.ie</a>' + credit +
-    '</td></tr></table></td></tr></table></body></html>';
+    '</td></tr></table></td></tr></table>' + (o.pixel ? openPixel_(o.links.campaign) : '') + '</body></html>';
 }
 
 // ── Pure helpers (tested by uploader/apps_script/readers_selftest.js) ───
