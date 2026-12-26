@@ -1,10 +1,10 @@
-# Run tests — run 51994529173
+# Run tests — run 51995698778
 
-- Title: A 'prove you are human' page is asked for once
-- Event: pull_request · branch claude/one-refusal · commit 8ccd9749
-- Started: 2026-12-26T19:06:45Z · updated: 2026-12-26T19:14:07Z
+- Title: A 'prove you are human' page is asked for once (#873)
+- Event: push · branch main · commit 5e9d0acc
+- Started: 2026-12-26T19:16:27Z · updated: 2026-12-26T19:23:11Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/51994529173
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/51995698778
 
 ## Jobs
 
@@ -13,4 +13,4 @@
 ## Warnings and errors (0)
 
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/51994529173) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/51995698778) for details.
