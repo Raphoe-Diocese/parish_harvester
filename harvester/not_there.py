@@ -16,6 +16,7 @@ PATIENCE, REST = 6, 180.0  # answers that did not come, seconds
 
 _gone: set[str] = set()
 _silent: dict[str, tuple[int, float]] = {}
+_spoke: set[str] = set()  # websites that answered in this run
 
 
 def note(url: str) -> None:
@@ -31,11 +32,15 @@ def _host(url: str) -> str:
     return (urlparse(url).hostname or "").lower().removeprefix("www.")
 
 
-def no_answer(url: str) -> None:
-    _silent[_host(url)] = (_silent.get(_host(url), (0, 0.0))[0] + 1, time.monotonic())
+def no_answer(url: str, *, waited: bool = False) -> None:
+    """*waited*: it was given minutes, not seconds. When it has not answered once in this run, that is enough to know."""
+    host = _host(url)
+    times = PATIENCE if waited and host not in _spoke else _silent.get(host, (0, 0.0))[0] + 1
+    _silent[host] = (times, time.monotonic())
 
 
 def answered(url: str) -> None:
+    _spoke.add(_host(url))
     _silent.pop(_host(url), None)
 
 
@@ -47,3 +52,4 @@ def silent(url: str) -> bool:
 def forget() -> None:
     _gone.clear()
     _silent.clear()
+    _spoke.clear()
