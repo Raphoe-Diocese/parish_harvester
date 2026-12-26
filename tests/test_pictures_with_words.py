@@ -341,3 +341,29 @@ def test_a_picture_that_nobody_can_read_does_not_keep_its_diocese_waiting_for_ev
     page.write_text("<p>All of it.</p>", encoding="utf-8")
     ocr_done.record("raphoe", "2026-12-27", "x.pdf")
     assert state()["dioceses"]["raphoe"]["week"] == "2026-12-27" and not state()["waiting"]
+
+
+def test_the_paid_reader_has_a_few_pages_a_run_and_no_more(monkeypatch, tmp_path):
+    """OpenAI costs money. Without Gemini 60 pictures a diocese would go to it."""
+    import sys
+    from types import SimpleNamespace
+
+    monkeypatch.setattr(cb, "_PROVIDER_OFF_DIR", tmp_path)
+    monkeypatch.setenv("OPENAI_API_KEY", "x")
+    monkeypatch.setenv("OCR_PAID_PAGES", "3")
+    sent = []
+
+    def create(**_):
+        sent.append(1)
+        return SimpleNamespace(choices=[SimpleNamespace(message=SimpleNamespace(content="Mass at ten"))])
+
+    client = SimpleNamespace(chat=SimpleNamespace(completions=SimpleNamespace(create=create)))
+    monkeypatch.setitem(sys.modules, "openai", SimpleNamespace(OpenAI=lambda **_: client))
+    cb.ocr_images_with_openai([PAGE, PAGE])
+    with pytest.raises(RuntimeError, match="used up") as stop:
+        cb.ocr_images_with_openai([PAGE, PAGE])  # a whole book of pictures is not begun either
+    assert len(sent) == 2 and cb._is_out_for_the_run(stop.value)
+    cb.ocr_images_with_openai([PAGE])
+    with pytest.raises(RuntimeError, match="used up"):
+        cb.ocr_images_with_openai([PAGE])
+    assert len(sent) == 3

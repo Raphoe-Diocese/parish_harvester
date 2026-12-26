@@ -300,6 +300,7 @@ def _is_out_for_the_run(exc) -> bool:
             "billing",
             "no gemini model in the list answered",
             "answered with text, not json",
+            "paid pages of this run are used up",
             "model_not_found",  # Groq's second model, when the first one's day is over: 62 seconds of waiting for each page to hear it again
         )
     )
@@ -1141,11 +1142,29 @@ def ocr_images_with_ocrspace(images):
     return pages_text, "OCR.space fallback"
 
 
+def _paid_pages(more: int) -> None:
+    """Count *more* pages for OpenAI, the one reader that costs money, over all dioceses of a run. Past OCR_PAID_PAGES (20, about 10 to 20 cents) it is
+    not asked: with up to 60 pictures a diocese a day without Gemini would spend what is kept for weeks."""
+    try:
+        most = int(os.environ.get("OCR_PAID_PAGES") or 20)
+    except ValueError:
+        most = 20
+    path = _PROVIDER_OFF_DIR / f"parishpress-paid-pages-{os.environ.get('GITHUB_RUN_ID') or 'local'}"
+    try:
+        so_far = int(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        so_far = 0
+    if so_far + more > most:
+        raise RuntimeError(f"The paid pages of this run are used up ({so_far} of {most} read, {more} more asked for).")
+    path.write_text(str(so_far + more), encoding="utf-8")  # an error here stops the paid reader: nothing is spent uncounted
+
+
 def ocr_images_with_openai(images):
     """Run OpenAI OCR across images and return (pages_text, provider_summary)."""
     openai_api_key = os.environ.get("OPENAI_API_KEY")
     if not openai_api_key:
         raise RuntimeError("OPENAI_API_KEY is not set.")
+    _paid_pages(len(images))
 
     from openai import OpenAI
 

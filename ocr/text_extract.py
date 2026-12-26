@@ -550,11 +550,28 @@ def _whole_rows(rows: list[dict]) -> list[dict]:
             near = gap <= (3 if by_the_word else 0.6)  # the next word of the line
             if near and (by_the_word or row["heading"] == last["heading"]) or (
                     not near and not row["heading"] and not last["heading"] and min(len(row["text"]), len(last["text"])) < 28):
-                out[-1] = {**last, "text": f"{last['text']}{'' if gap <= 0.08 else ' '}{row['text']}", "x1": row["x1"], "y1": max(last["y1"], row["y1"]),
-                           "cells": last["cells"] + (0 if near else 1)}
+                out[-1] = {**last, "text": f"{last['text']}{'' if gap <= 0.08 else ' ' if near or by_the_word or not _two_names(last.get('tail', last['text']), row['text']) else ' | '}{row['text']}", "x1": row["x1"], "y1": max(last["y1"], row["y1"]),
+                           "cells": last["cells"] + (0 if near else 1), "tail": f"{last.get('tail', last['text'])} {row['text']}" if near else row["text"]}
                 continue
         out.append(row)
     return out
+
+
+_NO_NAME_RE = re.compile(
+    r"\b(?:mass(?:es)?|church|chapel|parish|feast|intentions?|office|centre|school|collection|tel|telephone|phone|mobile|email|christmas|readers?|ministers?|"
+    r"servers?|sunday|monday|tuesday|wednesday|thursday|friday|saturday|street|road|saint|st|times?|weekend|service|people|holy|january|december)\b", re.I)
+_WHOLE_NAME_RE = re.compile(r"[A-ZÁÉÍÓÚ][^\W\d_]*[^\W\d_’'.]\S*(?:\s+(?:&|and|née|nee|[A-ZÁÉÍÓÚ]\S*|[ií]|de|van|\(\S+\)))*\s+[A-ZÁÉÍÓÚ][^\W\d_]*[^\W\d_]", re.U)
+
+
+def _two_names(left: str, right: str) -> bool:
+    """Names in two columns, "Mary Burke" and "John Walsh" with a wide gap between them, are two people: a bar goes between them, not only a space.
+    Each side has a whole name. "Rosemary" and "O'Carroll", which a scanner set far apart, are one person."""
+    if re.search(r"(?:[&,:–-]|\band)$", left) or re.match(r"(?:[&,–-]|and\b)", right):
+        return False
+    for part in (re.sub(r"\([^)]*\)", " ", side).strip() for side in (left, right)):
+        if re.search(r"\d|[€£:@]", part) or _NO_NAME_RE.search(part) or not _mostly_names(part) or not _WHOLE_NAME_RE.match(part):
+            return False
+    return True
 
 
 def _by_the_word(rows: list[dict]) -> bool:
@@ -776,7 +793,7 @@ def extract_all_page_lines(pdf_path: str | Path) -> list[list[str]] | None:
         return None
     from ocr.ocr_cache import cached_pdf_result
 
-    return cached_pdf_result("page-lines-15", path, "", lambda: _extract_all_page_lines_uncached(path))
+    return cached_pdf_result("page-lines-16", path, "", lambda: _extract_all_page_lines_uncached(path))
 
 
 def _extract_all_page_lines_uncached(path: Path) -> list[list[str]] | None:

@@ -296,3 +296,72 @@ def test_two_intentions_stay_two_and_a_broken_name_is_whole():
         "Thomas Callan & his wife Alice, Carrickmacross", "Mass for the Deceased of the Choir", "Elizabeth & Bernard Mulli-", "gan"))]
     assert [row["text"] for row in mt._joined(lines, 280.0)] == [
         "Thomas Callan & his wife Alice, Carrickmacross", "Mass for the Deceased of the Choir", "Elizabeth & Bernard Mulligan"]
+
+
+# 26/12/2026, after the independent review.
+
+
+def _cells(*rows):
+    from types import SimpleNamespace
+    boxes = [box for row in rows for box in row]
+    return SimpleNamespace(bbox=(min(b[0] for b in boxes), min(b[1] for b in boxes), max(b[2] for b in boxes), max(b[3] for b in boxes)),
+                           rows=[SimpleNamespace(cells=list(row)) for row in rows])
+
+
+def test_a_table_whose_rows_lie_over_each_other_is_left_alone():
+    """St Brigid's, Belfast: every hour stood on the page twice."""
+    blocks = [[te_row("Monday", 40, 104), te_row("7pm", 120, 104), te_row("Tuesday", 40, 124), te_row("9am", 120, 124), te_row("Friday", 40, 144), te_row("7pm", 120, 144)]]
+    good = _cells(*[[(30, y, 110, y + 20), (110, y, 200, y + 20)] for y in (100, 120, 140)])
+    assert [row["text"] for rows in mt.in_rows([good], blocks)[0] for row in rows] == ["Monday 7pm", "Tuesday 9am", "Friday 7pm"]
+    over = _cells(*[[(30, y, 110, y + high), (110, y, 200, y + high)] for y, high in ((100, 32), (120, 20), (140, 20))])
+    assert mt.in_rows([over], blocks)[0] == blocks
+
+
+def test_an_hour_below_its_church_goes_with_both():
+    """Corduff: "Corduff." over "11.00am" in one cell; the hour stood apart from its day, beside the second name."""
+    cells = [([te_row("Sunday 20th December.", 40, 100)], 120.0), ([te_row("Corduff.", 170, 100), te_row("11.00am.", 170, 111)], 70.0),
+             ([te_row("John Hand, Corduff.", 250, 100), te_row("Ann Finnegan, Cornalaragh.", 250, 111)], 300.0)]
+    assert [row["text"] for row in mt._read_row(cells)] == ["Sunday 20th December. Corduff. 11.00am. John Hand, Corduff.", "Ann Finnegan, Cornalaragh."]
+
+
+def test_a_line_that_fits_no_column_stays_between_its_rows():
+    """Glenties: "Sunday Collection:" under the Masses went to the foot of the page."""
+    wide = {**te_row("Teach Pobail Cholmcille Naofa agus gach duine", 60, 124), "x1": 330.0}
+    wide["chars"] = [("T", 60.0, 330.0)]  # one word that lies on the edge of the cells
+    blocks = [[te_row("Sunday 20th", 40, 104), te_row("9am", 140, 104), te_row("John Breslin", 220, 104), wide,
+               te_row("Friday 25th", 40, 144), te_row("10am", 140, 144), te_row("Mary Boyle", 220, 144)]]
+    table = _cells(*[[(30, y, 130, y + 20), (130, y, 210, y + 20), (210, y, 400, y + 20)] for y in (100, 120, 140)])
+    text = [row["text"] for rows in mt.in_rows([table], blocks)[0] for row in rows]
+    assert text == ["Sunday 20th 9am John Breslin", wide["text"], "Friday 25th 10am Mary Boyle"]
+
+
+def test_names_in_two_columns_have_a_bar_between_them():
+    """Aghagallon and four more: "Willie Lavery Sheila Doran Edward Fegan" were three people."""
+    def line(*cells):
+        x, out = 40.0, []
+        for text in cells:
+            out.append(te_row(text, x, 100))
+            x = out[-1]["x1"] + 40
+        return te._whole_rows(out)[0]["text"]
+
+    assert line("Willie Lavery", "Sheila Doran", "Edward Fegan (snr)") == "Willie Lavery | Sheila Doran | Edward Fegan (snr)"
+    assert line("Sunday", "9:30am", "Lilly Gill (R)", "Tom Grimes (R)") == "Sunday 9:30am Lilly Gill (R) | Tom Grimes (R)"
+    for one in (("Rosemary", "O’Carroll"), ("Danny", "Campbell"), ("Peter & Mary", "Walsh"), ("Mary Burke &", "John Burke"), ("Christmas Eve", "Family Mass"),
+                ("Sat 7pm", "Mary Burke"), ("St Mary’s", "John Burke")):
+        assert " | " not in line(*one), one
+
+
+def test_the_readers_of_hours_and_services_do_not_mind_the_bar(tmp_path):
+    from ocr import convert_bulletin as cb
+    from scripts import season_services as ss
+    from scripts.mass_times_page import _CLOCK
+
+    barred = ["Thursday 24th December Christmas Eve", "6.00pm Vigil Mass", "Friday 25th December 9.30am Lilly Gill | Tom Grimes"]
+    plain = [line.replace(" | ", " ") for line in barred]
+    clocks = lambda lines: [m[0] for line in lines for m in _CLOCK.finditer(line)]  # noqa: E731
+    assert clocks(barred) == clocks(plain) == ["6.00pm", "9.30am"]
+    page = tmp_path / "x-ocr.html"
+    page.write_text("".join(cb.render_markdown_lines([cb.clean_ocr_line(line) for line in barred])), encoding="utf-8")
+    read = ss.newsletter_lines(page)
+    assert "Lilly Gill | Tom Grimes" in read[-1] and "<table" not in page.read_text(encoding="utf-8")
+    assert ss.season_part(read).replace(" | ", " ") == ss.season_part([line.replace(" | ", " ") for line in read]) != ""

@@ -221,7 +221,8 @@ def _read_row(cells: list[tuple[list[dict], float]], many: bool = False) -> list
         rows, first = [_joined(rows, wide) for rows, wide in cells], []
         hour = next((row for row in cells[timed[0]][0] if _an_hour(row)), None) if timed and 0 < timed[0] < len(cells) - 1 else None
         names = cells[-1][0]
-        if hour and not _beside(hour, names[0]) and _beside(cells[0][0][0], names[0]) and any(_beside(hour, name) for name in names):
+        # Only when the hour is the first line of its cell: a church or a day above it would be left standing apart from it.
+        if hour and hour is cells[timed[0]][0][0] and not _beside(hour, names[0]) and _beside(cells[0][0][0], names[0]) and any(_beside(hour, name) for name in names):
             # "Tuesday | No Mass." over "7.00 - 8.00pm | Adoration": the first line has no hour.
             k = next(k for k, name in enumerate(names) if _beside(hour, name))
             first = [_line([*rows[0], *_joined(names[:k], cells[-1][1])])]
@@ -434,6 +435,10 @@ def _by_columns(columns: list, bands: list, inside: list[dict], x0: float, x1: f
             for n, piece in found:
                 cells[n][0].append(piece)
         if not any(rows for rows, _ in cells):
+            if own:  # a line that fits none of the columns stays between the rows where it is printed
+                titles.append(len(grid))
+                grid.append([(own, float("inf")), *cells[1:]])
+                own_rows.append(own)
             continue
         across += outside
         placed = [row for row in own if pieces(row)]
@@ -573,6 +578,8 @@ def in_rows(tables: list, blocks: list[list[dict]]) -> tuple[list[list[dict]], b
         if found is None:
             continue
         grid, taken = found
+        if len({id(row) for row in taken}) != len(taken):
+            continue  # rows of the table lie over each other, and a line would stand on the page twice (St Brigid's, Belfast)
         many = len(grid) == 1  # a whole list without lines between its rows
         if any(len(rows) > (60 if many else 14 if not 1 <= min((n for n in (_hours(own) for own, _ in cells) if n), default=0) <= 3 else 40)
                for cells in grid for rows, _ in cells) or sum(kind(row["text"]) in "TBD" for cells in grid for rows, _ in cells for row in rows) < max(3, 0.3 * len(grid)):
