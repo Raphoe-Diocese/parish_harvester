@@ -42,6 +42,7 @@ sys.path.insert(0, str(ROOT))
 from harvester.discovery_identity import disproved_parish_origin, not_a_parish_site  # noqa: E402
 
 OUTPUT = ROOT / "parishes" / "found_websites.json"
+FACEBOOK = ROOT / "parishes" / "found_facebook.json"
 STATUS = ROOT / "parishes" / "parish_status.json"
 USER_AGENT = "Mozilla/5.0 (compatible; ParishPress-WebsiteFinder/1.0; +https://www.parishpress.ie/)"
 
@@ -135,6 +136,39 @@ def outside_links(page_html: str, card_url: str) -> list[tuple[str, str]]:
             continue
         out.append((href, text))
     return out
+
+
+def facebook_links(page_html: str, card_url: str) -> list[str]:
+    """Addresses of Facebook pages a diocese card links to (not share buttons or single posts)."""
+    out = []
+    for href, _text in page_links(page_html, card_url):
+        parsed = urlparse(href)
+        name = host(href).removeprefix("m.").removeprefix("web.")
+        first = parsed.path.strip("/").split("/")[0].lower()
+        if name != "facebook.com" or first in ("", "sharer", "sharer.php", "share", "share.php", "dialog", "plugins", "tr", "login", "watch", "events"):
+            continue
+        if re.search(r"diocese|catholicbishops", href, re.I) or "/posts/" in parsed.path or "/videos/" in parsed.path:
+            continue
+        if href not in out:
+            out.append(href)
+    return out
+
+
+def pick_card_facebook(links: list[str], name: str, furniture: set[str], diocese: str = "") -> str:
+    """The parish's Facebook page on its card: only one whose address carries the parish's name, and only when there is no doubt."""
+    def path(url: str) -> str:
+        return re.sub(r"[^a-z]", "", urlparse(url).path.lower())
+
+    def words(text: str) -> list[str]:
+        return [w for w in re.findall(r"[a-z]+", text.lower().replace("'", "").replace("’", "")) if len(w) >= 4 and w not in ("parish", "saint")]
+
+    theirs = words(diocese.replace("_", " "))  # facebook.com/CashelAndEmly is the diocese's, not Cashel parish's
+    # Every word of the name must be there: "Clonmel South" must not take Clonmel's page.
+    every = words(name)
+    found = {u.rstrip("/").lower(): u for u in links
+             if u.rstrip("/").lower() not in furniture and name_words(name) and all(w in path(u) for w in every)
+             and not (theirs and all(w in path(u) for w in theirs) and not set(theirs) <= set(every))}
+    return next(iter(found.values())) if len(found) == 1 else ""
 
 
 def pick_card_site(links: list[tuple[str, str]], name: str, furniture: set[str], shared: bool = False) -> str:
@@ -358,9 +392,13 @@ def main(argv: list[str] | None = None) -> int:
     # 1. Read every card first (in parallel), so links shared by many cards can be dropped.
     import concurrent.futures
 
+    facebooks: dict[str, list[str]] = {}
+
     def read_card(card: str) -> tuple[str, list[tuple[str, str]] | None]:
         try:
-            return card, outside_links(fetch(card, timeout=12), card)
+            body = fetch(card, timeout=12)
+            facebooks[card] = facebook_links(body, card)  # the same visit: no extra request
+            return card, outside_links(body, card)
         except Exception as exc:
             print(f"  card unreadable: {card} ({type(exc).__name__})", flush=True)
             return card, None
@@ -386,6 +424,26 @@ def main(argv: list[str] | None = None) -> int:
                      "The batch scanner looks for this Sunday's newsletter on each.",
             "updated": today, "parishes": dict(sorted(found.items())),
         }, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
+    shown: dict[str, Counter] = {}
+    for item in todo:
+        if not item["shared"]:
+            shown.setdefault(item["diocese"], Counter()).update({u.rstrip("/").lower() for u in facebooks.get(item["card"], [])})
+    try:
+        pages_of = json.loads(FACEBOOK.read_text(encoding="utf-8")).get("parishes", {})
+    except (OSError, ValueError):
+        pages_of = {}
+    for item in todo:
+        furniture = {u for u, n in shown.get(item["diocese"], Counter()).items() if n >= 3}
+        if item["card"] not in facebooks:
+            continue  # not read this time: keep what we had
+        if page := pick_card_facebook(facebooks[item["card"]], item["name"], furniture, item["diocese"]):
+            pages_of[item["key"]] = {"facebook": page, "card": item["card"], "checked": today}
+        else:
+            pages_of.pop(item["key"], None)
+    FACEBOOK.write_text(json.dumps({"about": "Facebook pages linked from diocese cards (scripts/find_parish_websites.py).",
+                                    "updated": today, "parishes": dict(sorted(pages_of.items()))}, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    print(f"{len(pages_of)} Facebook pages on record from diocese cards.", flush=True)
 
     deadline = time.time() + args.search_minutes * 60
     from_card = from_search = 0

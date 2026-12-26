@@ -53,15 +53,16 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          cp parishes/found_websites.json /tmp/found_websites.json
-          if git diff --quiet -- parishes/found_websites.json && git ls-files --error-unmatch parishes/found_websites.json >/dev/null 2>&1; then
+          files="parishes/found_websites.json parishes/found_facebook.json"
+          cp $files /tmp/
+          if git diff --quiet -- $files && git ls-files --error-unmatch $files >/dev/null 2>&1; then
             echo "No change."; exit 0
           fi
           for attempt in 1 2 3 4; do
             git fetch origin main
             git reset --hard origin/main
-            cp /tmp/found_websites.json parishes/found_websites.json
-            git add parishes/found_websites.json
+            cp /tmp/found_websites.json /tmp/found_facebook.json parishes/
+            git add $files
             git commit -m "Find parish websites: $(python -c "import json;print(len(json.load(open('parishes/found_websites.json'))['parishes']))") parish sites on record" || exit 0
             if git push origin HEAD:main; then exit 0; fi
             sleep $((attempt * 10))
