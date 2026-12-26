@@ -1,10 +1,10 @@
-# Deploy Parish Press to GitHub Pages — run 51956363945
+# Deploy Parish Press to GitHub Pages — run 51964147365
 
-- Title: Put the text pages back as they were before today's remake (parish pa…
-- Event: push · branch main · commit 904f9b46
-- Started: 2026-12-26T13:45:40Z · updated: 2026-12-26T13:51:11Z
+- Title: No false hope: no 'not in yet'; a diocese menu link is not a parish w…
+- Event: push · branch main · commit 25a27aad
+- Started: 2026-12-26T14:53:53Z · updated: 2026-12-26T15:00:58Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/51956363945
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/51964147365
 
 ## Jobs
 
@@ -15,4 +15,4 @@
 
 - warning: 1
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/51956363945) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/51964147365) for details.
