@@ -234,3 +234,53 @@ def test_a_paper_that_was_put_up_early_is_no_old_paper(tmp_path, web, monkeypatc
     import hashlib
     (tmp_path / "read.json").write_text(json.dumps({"2026-12-27": {"ballyboden": {"sha256": hashlib.sha256(b"%PDF-1.4 the very file").hexdigest(), "why": "dated the 27th"}}}))
     assert ask("b.pdf")
+
+
+# St Patrick's, Dundalk, second page: its days without a month, church by church, and one look ahead at the foot. Names made up.
+LIST_OF_MASSES = ["ST PATRICK'S", "Sat 19th 6.00pm: Ann Example", "Sun 20th 9.00am: Joe Sample", "Mon 21st 10.00am: Example Family", "Tues 22nd 10.00am:", "Wed 23rd 10.00am:", "Thurs 24th 10.00am: Pat Sample",
+                  "Fri 25th 9.00am: Example Family", "Sat 26th 10.00am:", "Anniversaries Weekend Beginning", "27th December, 2026", "11.00am: Mary Example"]
+
+
+@reads
+def test_last_weeks_second_page_does_not_come_along(tmp_path, web):
+    """The first page was new, the second still last week's: together they passed for this Sunday's (found by the reviewer)."""
+    site, asked, get = web
+    site.update({"https://d.ie/weekly-bulletin": '<img src="/scann1.png"><img src="/scann2.png">', "https://d.ie/scann1.png": picture(THIS), "https://d.ie/scann2.png": picture(LIST_OF_MASSES)})
+    look = last_look.find(T, {}, ["https://d.ie/weekly-bulletin"], tmp_path / "a.pdf", get=get)
+    assert look.url == "https://d.ie/scann1.png" and last_look._pages(look.file) == 1
+    site["https://d.ie/scann2.png"] = picture(["ST PATRICK'S", "Fri 25th 9.00am: Christmas Day", "Sat 26th 6.00pm: Ann Example", "Sun 27th 9.00am: Joe Sample", "Mon 28th 10.00am: Example Family"])
+    assert last_look._pages(last_look.find(T, {}, ["https://d.ie/weekly-bulletin"], tmp_path / "b.pdf", get=get).file) == 2
+    site["https://d.ie/scann2.png"] = picture(["Second sheet", "Ann Example died on Tuesday 22nd December", "Joe Sample died on Monday 21st December", "Sunday 27th December 10.15am"])
+    assert last_look._pages(last_look.find(T, {}, ["https://d.ie/weekly-bulletin"], tmp_path / "c.pdf", get=get).file) == 2  # Drumraney's
+
+
+def test_nobody_opens_a_paper_when_the_time_is_up(tmp_path, monkeypatch):
+    """Threads left behind went on opening papers beside the harvest's own reader, and PyMuPDF is not made for threads (found by the reviewer)."""
+    from harvester.fetcher import FetchResult, ParishEntry
+
+    keys, asked, opened, over = [f"zz{n}" for n in range(4)], [], [], []
+    monkeypatch.setattr(last_look, "trails", lambda *a: {key: {"2026-12-20": f"https://{key}.ie/newsletter/"} for key in keys})
+    monkeypatch.setattr(last_look, "_as_pdf", lambda blobs, dest: bool(over and opened.append(1)))
+
+    def get(url, cap=0):
+        asked.append(url)
+        time.sleep(0.5)
+        return 200, "text/html", b'<a href="/a-27-december-2026.pdf">Newsletter</a><a href="/b-27-december-2026.pdf">Newsletter</a>', url
+    entries = [ParishEntry(key=key, display_name="Zz", pattern="F", content_type="pdf", bulletin_page=f"https://{key}.ie/newsletter/", example_url="") for key in keys]
+    last_look.last_look([FetchResult(key=key, display_name="Zz", status="error", url="", error="x") for key in keys], entries, T, tmp_path, get=get, minutes=0.005,
+                        published_root=tmp_path, status_path=tmp_path / "none.json")
+    over.append(True)
+    before = len(asked)
+    time.sleep(1.5)
+    assert before and len(asked) == before and not opened
+
+
+def test_the_second_reading_only_while_there_is_time(tmp_path, web, monkeypatch):
+    site, asked, get = web
+    site.update({"https://k.ie/newsletter": '<a href="/27th-December-2026.png">Newsletter</a>', "https://k.ie/27th-December-2026.png": picture(THIS, (620, 877))})
+    read = []
+    monkeypatch.setattr(last_look, "proof", lambda *a, **k: read.append(1) or "")
+    for name, clock, times in (("a", None, 2), ("b", time.monotonic() - 1, 1)):
+        read.clear()
+        last_look.find(T, {}, ["https://k.ie/newsletter"], tmp_path / f"{name}.pdf", get=get, no_reading_after=clock)
+        assert len(read) == times

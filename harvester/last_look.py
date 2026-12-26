@@ -649,7 +649,9 @@ def _says_enough(blob: bytes) -> bool:
 
 
 def _of_an_earlier_week(pdf: Path, target: date, parish: str) -> bool:
-    """Does this page say itself that it is of an earlier Sunday?"""
+    """Does this page say itself that it is of an earlier Sunday: by its date, its Sunday's name, or its days? "Sat 19th ... Fri 25th" and one look
+    ahead to the 27th is last week's list of Masses (St Patrick's, Dundalk). Two days gone by are allowed beside one to come (Drumraney's
+    second sheet names two of the dead of that week), and more when most are still to come."""
     from harvester import keep_this_week as kw
     from harvester.bulletin_freshness import saved_bulletin_issue_date
     from harvester.liturgical import church_sundays_named, is_church_sunday
@@ -659,6 +661,10 @@ def _of_an_earlier_week(pdf: Path, target: date, parish: str) -> bool:
     sundays = church_sundays_named(withoutnames_parish(text[:400], parish))
     dates = kw._first_heading_dates([text], target)
     first = target - timedelta(days=1)
+    days = kw._days_with_their_weekday(text, first - timedelta(days=14))[0]
+    over = {day for day in days if day < first}
+    if len(over) >= (3 if days - over else 2) and len(over) >= len(days - over):
+        return True
     return found is not None and found < first or bool(dates) and max(dates) < first or bool(sundays) and not any(is_church_sunday(named, target) for named in sundays)
 
 
@@ -847,12 +853,12 @@ def _reads_like_one(body: str, target: date) -> bool:
 
 def find(target: date, trail: dict[str, str], starts: list[str], dest: Path, *, own: bool = True, last: Path | None = None, parish: str = "", key: str = "",
          on_file: dict[str, dict] | None = None, is_ours=lambda file: False, get=plain_get, seconds: float = 100, pause: float | None = None, look: Look | None = None,
-         no_reading_after: float | None = None) -> Look:
+         no_reading_after: float | None = None, stop: threading.Event | None = None) -> Look:
     """This Sunday's newsletter of one parish. *trail*: {Sunday: address} of earlier ones; *starts*: pages of its website.
 
     *own*: the website is not a diocese's or a webcam company's; there only the parish's own page and its next address count.
     *on_file*: parish_status.json, for the names of the parishes on the same website. *no_reading_after*: undated pictures are slow to read; the
-    clock (time.monotonic) after which there is no time for them.
+    clock (time.monotonic) after which there is no time for them. *stop*: nobody waits for the answer any more: ask nothing, open nothing.
     """
     look = look or Look()
     end = time.monotonic() + seconds
@@ -870,15 +876,23 @@ def find(target: date, trail: dict[str, str], starts: list[str], dest: Path, *, 
 
     waited = 0.0
 
+    def stopped() -> bool:
+        return stop is not None and stop.is_set()
+
+    def in_time() -> bool:
+        return no_reading_after is None or time.monotonic() < no_reading_after
+
     def fetch(url: str, cap: int = 2_000_000):
         nonlocal end, waited
         host = urlparse(url).netloc
-        if url in tried or host in shut or human_check.left_alone(url) or time.monotonic() > end or not_there.silent(url) and host in _WAITED_FOR:
+        if stopped() or url in tried or host in shut or human_check.left_alone(url) or time.monotonic() > end or not_there.silent(url) and host in _WAITED_FOR:
             return None  # one that gave the harvest's hasty tries no answer gets one patient visit in a run
         _WAITED_FOR.add(host)
         tried.add(url)
         for again in (False, True):
             time.sleep(max(0.0, quiet.get(host, 0.0) - time.monotonic()))  # one question a second for a volunteer's website
+            if stopped():
+                return None
             quiet[host] = time.monotonic() + (pause if not again else 3 * pause)
             began = time.monotonic()
             try:
@@ -910,12 +924,12 @@ def find(target: date, trail: dict[str, str], starts: list[str], dest: Path, *, 
         nonlocal end
         began = time.monotonic()
         with _ONE_READER:
-            good = judge(*paper, **said)
+            good = not stopped() and judge(*paper, **said)
         end += time.monotonic() - began  # a parish's time is for asking its website, not for the queue of scans to be read
         return good
 
     def judge(blobs: list[bytes], url: str, said: str = "", named: bool = True) -> bool:
-        clear = [_clear(blob) if blob[:5] != b"%PDF-" else None for blob in blobs]
+        clear = [_clear(blob) if blob[:5] != b"%PDF-" else None for blob in blobs] if in_time() else []  # a second reading only while there is time for it
         for version in [blobs, [better or blob for better, blob in zip(clear, blobs)]] if any(clear) else [blobs]:
             if not _as_pdf(version, dest):
                 continue
@@ -1043,15 +1057,12 @@ def find(target: date, trail: dict[str, str], starts: list[str], dest: Path, *, 
         look.page, look.said = offer.url, "" if offer.guessed else f"{offer.said} {unquote(offer.url).rstrip('/').rsplit('/', 1)[-1]}"  # or be it: for the browser to print
         whole = _reads_like_one(got[1].decode("utf-8", "ignore"), target)
     # 5. The pictures without a date: the first on the page that proves itself, with the pages beside it.
-    def in_time() -> bool:
-        return no_reading_after is None or time.monotonic() < no_reading_after
-
     if not look.page and loose and in_time():
         shown = [(url, name, _clear(got[1]) or got[1]) for url, name in list(loose.items())[:_LOOSE] if (got := fetch(url, 25_000_000)) is not None and _like_a_page(got[1])]
         judged = 0
         for n, (url, name, blob) in enumerate(shown):
             with _ONE_READER:
-                if not in_time() or judged == 3:
+                if stopped() or not in_time() or judged == 3:
                     break
                 worth = _says_enough(blob)
             if not worth:
@@ -1065,7 +1076,7 @@ def find(target: date, trail: dict[str, str], starts: list[str], dest: Path, *, 
                 while 0 <= m < len(shown) and next_page(leaves[0 if step < 0 else -1][1], shown[m][1]):
                     page = dest.with_suffix(".page.pdf")
                     with _ONE_READER:
-                        good = _as_pdf([shown[m][2]], page) and not _of_an_earlier_week(page, target, parish)
+                        good = not stopped() and _as_pdf([shown[m][2]], page) and not _of_an_earlier_week(page, target, parish)
                         page.unlink(missing_ok=True)
                     if not good:
                         break
@@ -1180,16 +1191,19 @@ def last_look(results: list, entries: list, target: date, raw_dir: Path, *, prin
         look = Look()
         dest = Path(raw_dir) / "last_look" / f"{entry.key}.pdf"
         try:
-            return find(target, trail, starts, dest, own=own, last=ours, parish=entry.display_name, key=entry.key, on_file=rows, is_ours=lambda file: kw._is_that_paper(row, ours, file), get=get, look=look, no_reading_after=no_reading_after)
+            return find(target, trail, starts, dest, own=own, last=ours, parish=entry.display_name, key=entry.key, on_file=rows, is_ours=lambda file: kw._is_that_paper(row, ours, file), get=get, look=look, no_reading_after=no_reading_after, stop=stop)
         except Exception as exc:  # noqa: BLE001 - a second look must never cost a diocese its harvest
             look.asked.append(f"{type(exc).__name__}: {exc}"[:200])
             return look
 
     took: dict[str, str] = {}
-    pool = ThreadPoolExecutor(8)
+    pool, stop = ThreadPoolExecutor(8), threading.Event()
     futures = {pool.submit(visit, job): job for job in jobs}
     done, late = wait(futures, timeout=minutes * 60)
+    stop.set()  # those still on the road open no more papers: PyMuPDF is not made for threads, and the harvest goes on to read its own
     pool.shutdown(wait=False, cancel_futures=True)
+    with _ONE_READER:
+        pass  # the one that has a paper open finishes it first
     if late:
         print(f"  \u26a0\ufe0f  Last look: out of time for {len(late)} of {len(jobs)} parishes")
     looks = sorted(((futures[future], future.result()) for future in done), key=lambda pair: pair[0][0])
