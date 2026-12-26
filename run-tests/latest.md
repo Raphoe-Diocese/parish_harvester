@@ -1,10 +1,10 @@
-# Run tests — run 51933352833
+# Run tests — run 51934238397
 
-- Title: Website search: camera companies' front pages are not parish websites…
-- Event: push · branch main · commit 060a120c
-- Started: 2026-12-26T10:15:45Z · updated: 2026-12-26T10:22:02Z
+- Title: Text version: names and Mass times kept right
+- Event: pull_request · branch claude/text-right · commit 70481103
+- Started: 2026-12-26T10:23:51Z · updated: 2026-12-26T10:30:11Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/51933352833
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/51934238397
 
 ## Jobs
 
@@ -13,4 +13,4 @@
 ## Warnings and errors (0)
 
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/51933352833) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/51934238397) for details.
