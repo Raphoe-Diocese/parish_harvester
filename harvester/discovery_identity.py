@@ -22,6 +22,7 @@ _NOT_PARISH_SITES = frozenset("""
     standrews.ie stciaransballygawley.org stmartinsps.co.uk suncroftns.ie templederryns.ie tinrylandns.ie
     prayerandspirituality.com pay-payzone.easypaymentsplus.com platform.payzone.ie
     ballymascanlon.com mscmissions.ie theabbeymultyfarnham.ie
+    armaghpriest.com armaghprays.com resource-ni.com acnireland.org trocaire.org
 """.split())
 # A webcam company's front page is nobody's; the page of one church on it can carry that parish's newsletter.
 _WEBCAM_COMPANIES = frozenset("ipcamlive.com twitch.tv churchmedia.tv churchservices.tv churchtv.ie mcn.live mcnmedia.tv".split())
