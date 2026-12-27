@@ -282,6 +282,8 @@ assert.strictEqual(ctx.readerSignup_({ email: 'nobody@example.ie', diocese: 'rap
   let cacheNow = 0, cacheStore = {};
   ctx.CacheService = { getScriptCache: () => ({ get: (k) => (cacheStore[k] && cacheStore[k].exp > cacheNow ? cacheStore[k].v : null), put: (k, v, ttl) => { cacheStore[k] = { v, exp: cacheNow + ttl * 1000 }; } }) };
   const at = (y, m, d, h, mi) => { const t = new RealDate(Date.UTC(y, m - 1, d, h, mi || 0)); cacheNow = t.getTime(); return t; };
+  // The job's own "now" follows the made-up clock too, or these checks change with the day they are run.
+  ctx.Date = class extends RealDate { constructor(...a) { super(...(a.length ? a : [cacheNow || RealDate.now()])); } static now() { return cacheNow || RealDate.now(); } };
   const f = mkRows();
 
   // Sunday evening, page still last week's: nothing sent, nothing stamped
