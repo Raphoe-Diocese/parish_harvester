@@ -2,7 +2,7 @@ from __future__ import annotations
 
 """Extract dated community events from parish bulletin OCR text.
 
-Uses the ai_router multi-provider fallback (Gemini → Groq → Mistral).
+Uses the ai_router multi-provider fallback (Gemini → Groq).
 On AI failure returns ``[]`` and logs honestly — never invents events.
 
 Output schema per event::

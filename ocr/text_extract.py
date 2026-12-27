@@ -3,7 +3,7 @@ from __future__ import annotations
 """Tier 0: extract text from born-digital PDFs before any vision OCR.
 
 Returns None when the PDF looks scanned or image-only so callers can fall back
-to Mistral / Gemini / OpenAI.
+to the vision readers.
 """
 
 import re

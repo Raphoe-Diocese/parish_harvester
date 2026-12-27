@@ -12,7 +12,6 @@ on:
 
 permissions:
   contents: read
-  models: read
 
 jobs:
   test:
@@ -36,7 +35,6 @@ jobs:
           OCR_SPACE_API_KEY: ${{ secrets.OCR_SPACE_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY || secrets.GROQNOV2026 }}
-          GITHUB_TOKEN: ${{ github.token }}
         run: |
           cfg=.github/ocr-provider-test.txt
           pdf="$(sed -n 's/^pdf:[[:space:]]*//p' "$cfg" 2>/dev/null | head -1)"

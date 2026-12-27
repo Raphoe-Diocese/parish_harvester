@@ -7,14 +7,12 @@ import hashlib
 import os
 import re
 import tempfile
-import time
 from dataclasses import dataclass
 from datetime import date, timedelta
 from pathlib import Path
 
 from pypdf import PdfReader
 
-from harvester.ai_summaries import summarise_bulletin
 from harvester.events_extractor import (
     extract_events_with_status,
     keep_saved_events_on_outage,
@@ -34,7 +32,6 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 DOCS_DIR = REPO_ROOT / "docs"
 BULLETINS_DIR = DOCS_DIR / "bulletins"
 BULLETINS_DATA_DIR = REPO_ROOT / "Bulletins"
-SUMMARIES_DIR = BULLETINS_DATA_DIR / "summaries"
 DIFFS_DIR = BULLETINS_DATA_DIR / "diffs"
 CONTACTS_PATH_BY_DIOCESE = {
     "achonry": REPO_ROOT / "parishes" / "achonry_diocese_contacts.json",
@@ -821,11 +818,6 @@ def _write_parish_reader_outputs(
         previous_text = ""
         prior_missing = True
 
-    summaries_disabled = os.getenv("PARISH_AI_SUMMARIES_DISABLE", "").strip() == "1"
-    if summaries_disabled:
-        print("AI bulletin summaries disabled via PARISH_AI_SUMMARIES_DISABLE=1")
-
-    mistral_api_key = os.getenv("MISTRAL_API_KEY")
     parish_chunks = (
         split_ocr_by_parish(ocr_text, parish_entries)
         if mapped_parish_chunks is None
@@ -835,32 +827,9 @@ def _write_parish_reader_outputs(
         split_ocr_by_parish(previous_text, parish_entries) if previous_text else {}
     )
 
-    for idx, (parish_key, parish_name) in enumerate(parish_entries):
+    for parish_key, parish_name in parish_entries:
         parish_ocr = parish_chunks.get(parish_key) or ""
         prev_parish_ocr = previous_chunks.get(parish_key) or ""
-
-        if not parish_ocr.strip():
-            summary_payload = {"bullets": None, "error": "parish_text_missing"}
-        elif summaries_disabled:
-            summary_payload = {"bullets": None, "error": "ai_summaries_disabled"}
-        else:
-            # Only pace real calls: with no key this slept 0.5 s for each of
-            # ~1,300 parishes per OCR run (≈11 minutes) for nothing.
-            if idx > 0 and (mistral_api_key or "").strip():
-                time.sleep(0.5)
-            summary_result = summarise_bulletin(parish_ocr, parish_name, mistral_api_key)
-            if summary_result is None:
-                missing_api_key = not (mistral_api_key or "").strip()
-                if missing_api_key:
-                    error_reason = "missing_mistral_api_key"
-                else:
-                    error_reason = "summary_generation_failed"
-                summary_payload = {"bullets": None, "error": error_reason}
-            else:
-                summary_payload = summary_result
-
-        _write_json(SUMMARIES_DIR / diocese / f"{parish_key}.json", summary_payload)
-        _update_bulletins_index(SUMMARIES_DIR, diocese, parish_key, bulletin_date)
 
         if prior_missing or not prev_parish_ocr.strip() or not parish_ocr.strip():
             diff_payload = {

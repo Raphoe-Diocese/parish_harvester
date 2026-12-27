@@ -163,7 +163,7 @@ def _section_ai_calls(repo_root: Path) -> str:
     lines.append("")
     lines += [
         "**What to do if a provider stops working:** The ai_router automatically falls back to",
-        "the next provider (Gemini → Groq → Mistral). Events and summaries will degrade gracefully.",
+        "the next provider (Gemini → Groq). Events will degrade gracefully.",
         "",
     ]
     return "\n".join(lines)
@@ -205,8 +205,7 @@ def _section_free_forever() -> str:
         "- **GitHub Actions** — this public repo gets free minutes.",
         "- **GitHub Pages** — free hosting, 100 GB/month bandwidth.",
         "- **Gemini** — free tier, no card. The daily cap is in AI Studio. It is **not** a forever 1,500.",
-        "- **Mistral** — Free plan is **$10 / month** API credits (about 2,500 OCR pages at $4 / 1,000). Not unlimited.",
-        "- **Groq** — not used to read bulletins.",
+        "- **Groq** — free tier. Reads pictures Gemini cannot, within its daily allowance.",
         "- **Repository storage** — 5 GB hard cap. Zip archives stay off.",
         "",
         "_Providers can change free tiers. Read the OCR table above for this month’s pages._",

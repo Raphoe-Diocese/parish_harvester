@@ -880,42 +880,6 @@ MAX_VISION_PAGES_PER_PDF = 10
 # Pages that are pictures and nothing else have no such limit. On 20/12/2026 four dioceses had 11 to 25 of them; the ones after the tenth went to
 # Tesseract, and St Teresa's Christmas Masses stood on the site as "LIMe CSTOF lviasses at CNTISt". All 26 dioceses had 126, Gemini reads 500 a day free.
 MAX_PICTURE_PAGES_PER_PDF = 60
-# Mistral OCR is a paid document model (~$1 per 1,000 pages) that reads
-# columns properly. With a key set there is no reason to leave scanned
-# parish pages as a banner line, so the cap is much higher.
-MAX_MISTRAL_VISION_PAGES_PER_PDF = 80
-
-
-# One failed Mistral call (no credit, bad key) marks Mistral off for the
-# rest of the OCR run, so 25 dioceses do not each wait on a dead provider.
-# Each diocese runs convert_bulletin.py in its own process, hence a file.
-MISTRAL_DISABLED_MARKER = Path(tempfile.gettempdir()) / "parishpress-mistral-disabled"
-
-
-def mistral_usable() -> bool:
-    import os
-
-    return bool(os.environ.get("MISTRAL_API_KEY")) and not MISTRAL_DISABLED_MARKER.exists()
-
-
-def mark_mistral_unusable(reason: str) -> None:
-    try:
-        MISTRAL_DISABLED_MARKER.write_text(reason[:500], encoding="utf-8")
-    except OSError:
-        pass
-
-
-def vision_page_cap() -> int:
-    """80 pages only when Mistral is actually usable.
-
-    Gemini's free tier has a small daily cap, so when Mistral is off the
-    fallback providers keep the old 10-page limit per diocese.
-    """
-    if mistral_usable():
-        return MAX_MISTRAL_VISION_PAGES_PER_PDF
-    return MAX_VISION_PAGES_PER_PDF
-
-
 def _reads_like_typing(lines: list[str] | None) -> bool:
     """Three quotations on a page passed for a garbled one, and 60 typed pages a week were sent to the readers for nothing."""
     text = "\n".join(lines or [])

@@ -39,14 +39,12 @@ class OcrBulletinPageTests(unittest.TestCase):
             patch.object(pages, "_load_parish_entries", return_value=[("missing", "Missing Parish")]),
             patch.object(pages, "_find_previous_viewer_path", return_value=None),
             patch.object(pages, "split_ocr_by_parish", return_value={}),
-            patch.object(pages, "summarise_bulletin") as summary,
             patch.object(pages, "extract_events_with_status") as extract,
             patch.object(pages, "_write_json") as write,
             patch.object(pages, "_update_bulletins_index"),
             patch.object(pages, "write_events_json") as events,
         ):
             pages._write_parish_reader_outputs("derry", "2026-11-22", "Another parish's notices", [])
-        summary.assert_not_called()
         extract.assert_not_called()
         self.assertEqual(events.call_args.kwargs["error"], "parish_text_missing")
         self.assertEqual(write.call_args.args[1]["added_lines"], [])
