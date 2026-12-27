@@ -122,6 +122,10 @@ SPEC = [
     ("church", "Adoration", "from 7 p.m. And finishing at 9 p.m.", "Oratory", _each(), "gf:31-34"),
     ("church", "Eucharistic Adoration", "", "",
      _each("tuesday", "thursday", "friday", pdf_heading="Eucharistic Adoration"), "in:79,97-99"),
+    ("church", "Adoration", "", "", _each("thursday", back="2027-01-07"), "fa:73-74"),
+    ("church", "The Holy Rosary", "before Mass", "",
+     _each("tuesday", "wednesday", "thursday", "friday", "sunday"), "an:26"),
+    ("church", "The Children’s Rosary", "will resume in January", "", _each(), "tw:168-169"),
     ("church", "Adoration of the Blessed Sacrament", "", "",
      _each(back="2027-01-04"), "ky:48"),
     ("church", "ST. PIUS X ADORATION CHAPEL", "from Sunday 1 pm to Friday at 8 pm", "",
@@ -237,6 +241,8 @@ def _short(d: date, today: date) -> str:
 def _weekdays(days: list[str]) -> str:
     if not days:
         return ""
+    if days == [*WEEKDAYS[1:5], "sunday"]:
+        return "Tuesday to Friday and Sunday"
     if len(days) == 7:
         return "Every day"
     if days == [*WEEKDAYS[:5], "sunday"]:
@@ -253,7 +259,7 @@ def when(card: dict, today: date) -> tuple[date | None, str] | None:
         if back and today < date.fromisoformat(back):
             start = _short(date.fromisoformat(back), today)
             return None, f"{days}, from {start}" if days else f"Resumes {start}"
-        return None, days or "Day not printed"
+        return None, days or ("" if "resume" in card.get("time", "") else "Day not printed")
     if "monthly" in card:
         which, weekday = card["monthly"]
         return None, f"{which.title()} {weekday.title()} of the month"
