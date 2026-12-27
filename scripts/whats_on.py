@@ -7,6 +7,10 @@ left over is listed. Nothing here writes to docs/ or changes the site.
 
 Usage: python scripts/whats_on.py OUT_DIR [SAVED_results.json]
 With a saved file the saved answers are checked again and nothing is called.
+
+       python scripts/whats_on.py --save results.json [YYYY-MM-DD]
+Writes parishes/whats_on/raphoe.json, the list the Raphoe "What's on" page
+shows (scripts/enrich_site.py). Calls nothing.
 """
 from __future__ import annotations
 
@@ -23,7 +27,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path[:0] = [str(ROOT), str(ROOT / "scripts")]
 
-from enrich_site import _paragraphs  # noqa: E402
+from enrich_site import WHATS_ON_DIR, _paragraphs, newsletter_date  # noqa: E402
 from harvester.gemini_models import gemini_models, is_model_missing_error  # noqa: E402
 
 WINDOW = (date(2026, 12, 27), date(2027, 2, 7))
@@ -502,6 +506,67 @@ class Readers:
         return None, calls
 
 
+# The owner's decisions on what is not a "What's on" item (27/12/2026).
+_SUPPORT_GROUP = re.compile(
+    r"(?i:\b(?:alcoholics|narcotics|gamblers|overeaters) anonymous\b|\bal-?anon\b|\bsupport groups?\b)"
+    r"|\bAA\b(?=.{0,30}[Mm]eeting)")
+_PARISH_GROUP = re.compile(
+    r"\b(?:liturgy|ministry|ministers?|readers?|pastoral(?! cent)|sacristans?|altar (?:society|servers?))\b"
+    r".{0,30}\b(?:group|team|committee|council|meets?|meeting)\b", re.I)
+_LOTTO = re.compile(r"\blotto\b|\bnext draw\b|\bwinning (?:numbers|€)|\bthis week['’]?s numbers\b", re.I)
+_CHOIR_FOR_CHRISTMAS = re.compile(r"(?=.*\bchoir\b)(?=.*\bpracti[cs]es?\b)(?=.*\bchristmas\b)", re.I | re.S)
+
+
+def owner_leaves_out(text: str, today: date) -> str:
+    """Why the owner does not want this on "What's on", or ''."""
+    if _SUPPORT_GROUP.search(text):
+        return "support group"
+    if _PARISH_GROUP.search(text):
+        return "parish group meeting"
+    if _LOTTO.search(text):
+        return "lotto results or draw notice"
+    if word := religious(text):
+        return f"devotional ({word})"
+    christmas_over = today.month == 1 or (today.month, today.day) > (12, 25)
+    if christmas_over and _CHOIR_FOR_CHRISTMAS.search(text):
+        return "choir practice for past Christmas Masses"
+    return ""
+
+
+def publish_list(results: dict, status: dict, pages: Path, today: date) -> tuple[dict, list[dict]]:
+    """(the list to commit, what the owner's rules left out). Words are the newsletter's own."""
+    rows = status.get("parishes") or {}
+    issues = {key: day.isoformat() for key in results["parishes"]
+              if (day := newsletter_date(rows.get(key) or {}))}
+    events, left = [], []
+    for event in results["events"]:
+        sources = []
+        for at in [event, *event["also"]]:
+            key = at["parish"]
+            lines = (event["lines"] if at is event else
+                     numbered_lines((pages / f"{key}-ocr.html").read_text(encoding="utf-8"))[at["start"] - 1:at["end"]])
+            if why := owner_leaves_out(" \n".join(lines), today):
+                left.append({"parish": key, "why": why, "words": " ".join(lines)})
+            elif key in issues:
+                sources.append({"parish": key, "newsletter": issues[key], "lines": lines})
+        if sources:
+            when = {k: event[k] for k in ("date", "until", "dates", "weekly") if event.get(k)}
+            events.append({**when, "sources": sources})
+    return {"schema_version": 1, "diocese": "raphoe", "newsletters": issues, "events": events}, left
+
+
+def save(results_path: str, today: date) -> int:
+    results = json.loads(Path(results_path).read_text(encoding="utf-8"))
+    status = json.loads((ROOT / "parishes/parish_status.json").read_text(encoding="utf-8"))
+    data, left = publish_list(results, status, ROOT / "docs/parishes/raphoe", today)
+    WHATS_ON_DIR.mkdir(parents=True, exist_ok=True)
+    (WHATS_ON_DIR / "raphoe.json").write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    for item in left:
+        print(f"left out [{item['why']}] {item['parish']}: {item['words'][:80]}")
+    print(f"{len(data['events'])} events saved, {len(left)} left out")
+    return 0
+
+
 def _when(event: dict) -> str:
     if event["weekly"]:
         return "every " + ", ".join(event["weekly"])
@@ -593,4 +658,6 @@ def main(out_dir: str, saved: str | None = None) -> int:
 
 
 if __name__ == "__main__":
+    if sys.argv[1] == "--save":
+        sys.exit(save(sys.argv[2], date.fromisoformat(sys.argv[3]) if len(sys.argv) > 3 else date.today()))
     sys.exit(main(*sys.argv[1:3]))
