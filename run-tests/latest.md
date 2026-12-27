@@ -1,10 +1,10 @@
-# Run tests — run 52164540002
+# Run tests — run 52165389663
 
-- Title: Groq backup: drop retired and used-up models; remove unused keys
-- Event: pull_request · branch claude/groq-fix · commit 29ba9a28
-- Started: 2026-12-27T20:08:14Z · updated: 2026-12-27T20:15:09Z
+- Title: Groq: drop retired models and used-up ones; stop passing keys we do n…
+- Event: push · branch main · commit 7076524e
+- Started: 2026-12-27T20:15:15Z · updated: 2026-12-27T20:21:07Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/52164540002
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/52165389663
 
 ## Jobs
 
@@ -13,4 +13,4 @@
 ## Warnings and errors (0)
 
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/52164540002) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/52165389663) for details.
