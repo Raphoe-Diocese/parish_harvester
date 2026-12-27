@@ -1,10 +1,10 @@
-# Deploy Parish Press to GitHub Pages — run 52168148701
+# Deploy Parish Press to GitHub Pages — run 52172908945
 
-- Title: Remove readers that cannot run: Mistral, OpenAI and GitHub Models (re…
-- Event: push · branch main · commit 4f8f9bf5
-- Started: 2026-12-27T20:38:19Z · updated: 2026-12-27T20:44:55Z
+- Title: Deploy Parish Press to GitHub Pages
+- Event: workflow_dispatch · branch main · commit 4be5d662
+- Started: 2026-12-27T21:18:01Z · updated: 2026-12-27T21:24:38Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/52168148701
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/52172908945
 
 ## Jobs
 
@@ -15,4 +15,4 @@
 
 - warning: 1
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/52168148701) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/52172908945) for details.
