@@ -119,3 +119,5 @@ Overseer rule: when Frank asks for something, add a row the same day. A row leav
 | 27/12 | What's On: AA, Al-Anon and parish groups go on the Contacts page instead | Listed. Leave them out of What's On. |
 | 27/12 | Show club lotto numbers | Listed. Own heading, not mixed into events, with the club and newsletter date so old numbers are never shown as new. |
 | 27/12 | A separate page for Holy Hours, prayer and religious groups, and trips to holy places, with a short name | Listed for later (not now). Name to choose: 'Prayer', 'Faith' or 'Pilgrimage and prayer'. |
+| 27/12 | A jobs page for each diocese, from the bulletins | Listed for later. Show closing date and source; drop closed ones. |
+| 27/12 | Take the bulletins apart properly, to get the most from them | Listed for later. One reading per newsletter that sorts every part (events, jobs, lotto, prayer and groups, volunteers, diocese facts). |
