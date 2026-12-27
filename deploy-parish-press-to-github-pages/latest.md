@@ -1,10 +1,10 @@
-# Deploy Parish Press to GitHub Pages — run 51975970599
+# Deploy Parish Press to GitHub Pages — run 52120763952
 
-- Title: Facebook buttons from the diocese cards we already read (#871)
-- Event: push · branch main · commit 81a85432
-- Started: 2026-12-26T16:33:08Z · updated: 2026-12-26T16:38:44Z
+- Title: Deploy Parish Press to GitHub Pages
+- Event: workflow_run · branch main · commit d9487ff7
+- Started: 2026-12-27T14:11:23Z · updated: 2026-12-27T14:16:57Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/51975970599
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/52120763952
 
 ## Jobs
 
@@ -15,4 +15,4 @@
 
 - warning: 1
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/51975970599) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/52120763952) for details.
