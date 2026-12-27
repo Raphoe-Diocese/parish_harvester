@@ -32,10 +32,11 @@ except ModuleNotFoundError:  # direct script invocation
     from christmas_publisher_schedules import archive_path, publisher_schedules, review_text, reviewed_listing_identity, reviewed_venue
 
 try:
-    from scripts import changed_days, mass_times_page
+    from scripts import changed_days, mass_times_page, whats_on_page
 except ModuleNotFoundError:  # direct script invocation
     import changed_days
     import mass_times_page
+    import whats_on_page
 
 try:
     from harvester.reader_notice import NOTICE, add_notice, notice_html
@@ -4179,6 +4180,7 @@ def event_entries(site: Path, status: dict, today: date, *, link: bool = True,
     reviewed = _load_reviewed_events(REVIEWED_EVENTS_PATH if reviewed_path is None else reviewed_path)
     picked = _load_picked_events(WHATS_ON_DIR if picked_dir is None else picked_dir)
     covered: dict[str, dict] = {}
+    parishes_read: dict[str, dict] = {}  # {folder: {key: (parish, cite, words)}} fit to be quoted
     for key, row in parishes.items():
         record = reviewed.get(key)
         if not record or (record.get("issue") != row.get("last_pdf_week")
@@ -4217,6 +4219,7 @@ def event_entries(site: Path, status: dict, today: date, *, link: bool = True,
         cite = _citation_source(pages[key], page_html, write=link)[1] if key in pages and (link or record) else None
         entry = by_slug.setdefault(slug, {"name": diocese, "events": []})
         parish = {"name": name, "key": key, "href": f"/parishes/{folder}/{key}.html", "date_uk": _date_uk(row)}
+        parishes_read.setdefault(folder, {})[key] = (parish, cite, plain)
         if folder in picked and _picked_covers(picked[folder], key, row, plain):
             covered.setdefault(folder, {})[key] = (parish, cite, plain)
             continue
@@ -4249,7 +4252,7 @@ def event_entries(site: Path, status: dict, today: date, *, link: bool = True,
     _add_picked_events(picked, covered, by_slug, today)
     for entry in by_slug.values():
         entry["events"] = _merge_published_notices(entry["events"])
-    return {"by_slug": by_slug, "review": review}
+    return {"by_slug": by_slug, "review": review, "parishes_read": parishes_read}
 
 
 def _event_origin(p: dict) -> str:
@@ -4343,6 +4346,28 @@ def write_events_review(review: list[dict], path: Path) -> None:
     path.write_text("\n".join(out), encoding="utf-8")
 
 
+def _whats_on_cards(data: dict, name: str, slug: str, entry: dict, today: date, title: str, desc: str) -> str:
+    """The card layout (scripts/whats_on_page.py), or '' when its list matches none of the newsletters."""
+    layout = whats_on_page.load(WHATS_ON_DIR)
+    if not layout:
+        return ""
+    covered = {key: read for key, read in data["parishes_read"].get("raphoe", {}).items()
+               if _picked_covers({"newsletters": layout["newsletters"], "events": layout["cards"] + layout["lotto"]},
+                                 key, {"bulletin_date_uk": read[0]["date_uk"]}, read[2])}
+    if not covered:
+        return ""
+    top = (
+        f'<p class="pp-back" style="margin:0 0 12px"><a href="/dioceses/{slug}/" style="color:#1a6b6b;font-weight:600;text-decoration:none">← Back to {html.escape(name)}</a></p>'
+        f"<h1>What's on in {html.escape(name)} parishes</h1>"
+        f"{_accuracy_box()}"
+        '<p class="lede">From recent parish newsletters. Tap one to read the newsletter\'s own words. '
+        '<a href="/events/">All dioceses</a></p>'
+        + _broadcast_link(f"/events/{slug}/broadcast/")
+    )
+    body = whats_on_page.body(layout, covered, entry["events"] + entry.get("weekly", []), today, top)
+    return _page_shell(title, desc, f"{BASE}/events/{slug}/", body, whats_on_page.STYLE)
+
+
 def build_events(site: Path, status: dict, today: date) -> int:
     """/events/<diocese>/ pages of dated community events (EVENT_DIOCESES), plus /events/."""
     data = event_entries(site, status, today)
@@ -4365,7 +4390,9 @@ def build_events(site: Path, status: dict, today: date) -> int:
                 "dances, coffee mornings, courses and concerts.")
         out = site / "events" / slug / "index.html"
         out.parent.mkdir(parents=True, exist_ok=True)
-        out.write_text(_add_share(_page_shell(title, desc, f"{BASE}/events/{slug}/", _events_body(name, slug, groups, weekly))),
+        page = _whats_on_cards(data, name, slug, entry, today, title, desc) if slug == "raphoe" else ""
+        out.write_text(_add_share(page or _page_shell(title, desc, f"{BASE}/events/{slug}/",
+                                                      _events_body(name, slug, groups, weekly))),
                        encoding="utf-8")
         _write_events_broadcast(site, name, slug, groups, today, weekly)
         made[slug] = (name, len(entry["events"]) + len(weekly))
