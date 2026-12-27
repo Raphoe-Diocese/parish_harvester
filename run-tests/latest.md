@@ -1,10 +1,10 @@
-# Run tests — run 52168148718
+# Run tests — run 52170955244
 
-- Title: Remove readers that cannot run: Mistral, OpenAI and GitHub Models (re…
-- Event: push · branch main · commit 4f8f9bf5
-- Started: 2026-12-27T20:38:19Z · updated: 2026-12-27T20:44:37Z
+- Title: What's on for Raphoe: reader-picked list with the old method as fallback
+- Event: pull_request · branch claude/whats-on · commit 34400e24
+- Started: 2026-12-27T21:02:02Z · updated: 2026-12-27T21:08:00Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/52168148718
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/52170955244
 
 ## Jobs
 
@@ -13,4 +13,4 @@
 ## Warnings and errors (0)
 
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/52168148718) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/52170955244) for details.
