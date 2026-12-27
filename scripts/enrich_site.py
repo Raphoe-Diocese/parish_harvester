@@ -4103,8 +4103,73 @@ def _add_reviewed_web_events(site: Path, parishes: dict, by_slug: dict, today: d
             entry["events"].append({"date": day, "text": excerpt, "parishes": [source]})
 
 
+# A list picked by a reader and checked word for word (scripts/whats_on.py).
+WHATS_ON_DIR = Path(__file__).resolve().parent.parent / "parishes" / "whats_on"
+WHATS_ON_DIOCESES = ("raphoe",)
+
+
+def _load_picked_events(directory: Path) -> dict:
+    """{folder: saved list}. A missing or unreadable list means the usual method."""
+    picked = {}
+    for folder in WHATS_ON_DIOCESES:
+        try:
+            data = json.loads((directory / f"{folder}.json").read_text(encoding="utf-8"))
+        except FileNotFoundError:
+            continue
+        except (OSError, ValueError) as error:
+            print(f"::warning::What's on list for {folder} not read: {type(error).__name__}")
+            continue
+        if data.get("schema_version") == 1:
+            picked[folder] = data
+    return picked
+
+
+def _picked_covers(data: dict, key: str, row: dict, plain: str) -> bool:
+    """The list was made from this very newsletter: same date, and its words are still on the page."""
+    day = newsletter_date(row)
+    return bool(day and data["newsletters"].get(key) == day.isoformat()
+                and all(line in plain for event in data["events"]
+                        for source in event["sources"] if source["parish"] == key
+                        for line in source["lines"]))
+
+
+def _picked_day(event: dict, today: date) -> date | None:
+    """The day a dated item is listed under, or None once it is over (or too far off)."""
+    if until := event.get("until"):
+        day = max(date.fromisoformat(event["date"]), today)
+        if today > date.fromisoformat(until):
+            return None
+    else:
+        days = [date.fromisoformat(d) for d in event.get("dates") or [event["date"]]]
+        day = next((d for d in days if d >= today), None)
+    return day if day and day <= today + timedelta(days=EVENT_WINDOW_DAYS) else None
+
+
+def _add_picked_events(picked: dict, covered: dict, by_slug: dict, today: date) -> None:
+    for folder, data in picked.items():
+        for event in data["events"]:
+            sources, text = [], ""
+            for source in event["sources"]:
+                if source["parish"] not in covered.get(folder, {}):
+                    continue  # that parish has a newer newsletter, or none that may be quoted
+                parish, cite, plain = covered[folder][source["parish"]]
+                words = " ".join(source["lines"])
+                text = text or words
+                dated = next((line for line in source["lines"]
+                              if re.search(rf"\b(?:{_WD}|{_MONTH})\b", line, re.I)), source["lines"][0])
+                sources.append(dict(parish, url=cite(dated) if cite else parish["href"],
+                                    source=event_source(plain, words)))
+            if not sources:
+                continue
+            slug = FOLDER_TO_DIOCESE_SLUG.get(folder, folder)
+            if event.get("weekly"):
+                by_slug[slug].setdefault("weekly", []).append({"text": text, "parishes": sources})
+            elif day := _picked_day(event, today):
+                by_slug[slug]["events"].append({"date": day, "text": text, "parishes": sources})
+
+
 def event_entries(site: Path, status: dict, today: date, *, link: bool = True,
-                  reviewed_path: Path | None = None) -> dict:
+                  reviewed_path: Path | None = None, picked_dir: Path | None = None) -> dict:
     """{"by_slug": {slug: {"name", "events": [...]}}, "review": [...]} with the accuracy rules applied."""
     parishes = status.get("parishes") or {}
     pages = _scoped_ocr_pages(site, parishes)
@@ -4112,6 +4177,8 @@ def event_entries(site: Path, status: dict, today: date, *, link: bool = True,
     by_slug: dict[str, dict] = {}
     review: list[dict] = []
     reviewed = _load_reviewed_events(REVIEWED_EVENTS_PATH if reviewed_path is None else reviewed_path)
+    picked = _load_picked_events(WHATS_ON_DIR if picked_dir is None else picked_dir)
+    covered: dict[str, dict] = {}
     for key, row in parishes.items():
         record = reviewed.get(key)
         if not record or (record.get("issue") != row.get("last_pdf_week")
@@ -4150,6 +4217,9 @@ def event_entries(site: Path, status: dict, today: date, *, link: bool = True,
         cite = _citation_source(pages[key], page_html, write=link)[1] if key in pages and (link or record) else None
         entry = by_slug.setdefault(slug, {"name": diocese, "events": []})
         parish = {"name": name, "key": key, "href": f"/parishes/{folder}/{key}.html", "date_uk": _date_uk(row)}
+        if folder in picked and _picked_covers(picked[folder], key, row, plain):
+            covered.setdefault(folder, {})[key] = (parish, cite, plain)
+            continue
         reviewed_rows, held = _reviewed_event_rows(record, today, cite, plain)
         held += [{"date": d, "text": t, "reason": why} for d, t, why in unfinished if d >= today]
         for day, text, url, label, excerpt in reviewed_rows:
@@ -4176,6 +4246,7 @@ def event_entries(site: Path, status: dict, today: date, *, link: bool = True,
             review.append({"key": key, "name": name, "diocese": diocese, "slug": slug, "date_uk": _date_uk(row),
                            "whole": "", "held": held})
     _add_reviewed_web_events(site, parishes, by_slug, today)
+    _add_picked_events(picked, covered, by_slug, today)
     for entry in by_slug.values():
         entry["events"] = _merge_published_notices(entry["events"])
     return {"by_slug": by_slug, "review": review}
@@ -4195,16 +4266,17 @@ def _event_sources(ev: dict) -> str:
     )
 
 
-def _events_body(name: str, slug: str, groups: dict[date, list[dict]]) -> str:
+def _events_body(name: str, slug: str, groups: dict[date, list[dict]], weekly: list[dict] = ()) -> str:
     parts = []
-    for d in sorted(groups):
+    headed = [(_date_heading(d), groups[d]) for d in sorted(groups)]
+    for heading, events in headed + ([("Every week", weekly)] if weekly else []):
         lis = "".join(
             f"<li>{html.escape(ev['text'])} — "
             + ", ".join(f'<a href="{html.escape(p["href"])}">{html.escape(p["name"])}</a>' for p in ev["parishes"])
             + f'<details class="from-line"><summary>View sources ({len(ev["parishes"])})</summary>{_event_sources(ev)}</details></li>'
-            for ev in groups[d]
+            for ev in events
         )
-        parts.append(f"<h2>{_date_heading(d)}</h2><div class=\"parish\"><ul>{lis}</ul></div>")
+        parts.append(f"<h2>{heading}</h2><div class=\"parish\"><ul>{lis}</ul></div>")
     return (
         f'<p class="pp-back" style="margin:0 0 12px"><a href="/dioceses/{slug}/" style="color:#1a6b6b;font-weight:600;text-decoration:none">← Back to {html.escape(name)}</a></p>'
         f"<h1>What's on in {html.escape(name)} parishes</h1>"
@@ -4224,17 +4296,17 @@ def _short_day(d: date) -> str:
     return f"{_WEEKDAY_NAMES[d.weekday()]} {d.day:02d}/{d.month:02d}/{d.year}"
 
 
-def _write_events_broadcast(site: Path, name: str, slug: str, groups: dict[date, list[dict]], today: date) -> None:
+def _write_events_broadcast(site: Path, name: str, slug: str, groups: dict[date, list[dict]], today: date,
+                            weekly: list[dict] = ()) -> None:
     last = date.fromordinal(today.toordinal() + BROADCAST_EVENT_DAYS - 1)
     heading = f"What's on this week — {name} — for broadcast and print"
     plain = [heading.upper(), ACCURACY_NOTE, ""]
     parts = []
-    for d in sorted(groups):
-        if not today <= d <= last:
-            continue
-        plain.append(_short_day(d))
+    headed = [(_short_day(d), groups[d]) for d in sorted(groups) if today <= d <= last]
+    for day, events in headed + ([("Every week", weekly)] if weekly else []):
+        plain.append(day)
         lis = []
-        for ev in groups[d]:
+        for ev in events:
             who = ", ".join(p["name"] for p in ev["parishes"])
             froms = "; ".join(
                 f"{_event_origin(p)} · "
@@ -4245,7 +4317,7 @@ def _write_events_broadcast(site: Path, name: str, slug: str, groups: dict[date,
             lis.append(f'<div class="ev"><p>{html.escape(ev["text"])} <strong>({html.escape(who)})</strong></p>'
                        f'<p class="src">{_event_sources(ev)}</p></div>')
         plain.append("")
-        parts.append(f'<h3 class="day">{_short_day(d)}</h3>{"".join(lis)}')
+        parts.append(f'<h3 class="day">{day}</h3>{"".join(lis)}')
     if not parts:
         parts.append('<p>None shown here for the next 7 days (not confirmed). Please check the parish bulletins.</p>')
         plain.append("None shown here for the next 7 days (not confirmed). Please check the parish bulletins.")
@@ -4281,7 +4353,8 @@ def build_events(site: Path, status: dict, today: date) -> int:
         pass
     made = {}
     for slug, entry in by_slug.items():
-        if not entry["events"]:
+        weekly = sorted(entry.get("weekly", []), key=lambda e: e["parishes"][0]["name"].lower())
+        if not (entry["events"] or weekly):
             continue
         groups: dict[date, list[dict]] = {}
         for ev in sorted(entry["events"], key=lambda e: (e["date"], e["parishes"][0]["name"].lower())):
@@ -4292,10 +4365,10 @@ def build_events(site: Path, status: dict, today: date) -> int:
                 "dances, coffee mornings, courses and concerts.")
         out = site / "events" / slug / "index.html"
         out.parent.mkdir(parents=True, exist_ok=True)
-        out.write_text(_add_share(_page_shell(title, desc, f"{BASE}/events/{slug}/", _events_body(name, slug, groups))),
+        out.write_text(_add_share(_page_shell(title, desc, f"{BASE}/events/{slug}/", _events_body(name, slug, groups, weekly))),
                        encoding="utf-8")
-        _write_events_broadcast(site, name, slug, groups, today)
-        made[slug] = (name, len(entry["events"]))
+        _write_events_broadcast(site, name, slug, groups, today, weekly)
+        made[slug] = (name, len(entry["events"]) + len(weekly))
     if not made:
         return 0
     chips = "".join(f'<li><a href="/events/{s}/">{html.escape(n)}</a></li>' for s, (n, _) in sorted(made.items(), key=lambda kv: kv[1][0]))
