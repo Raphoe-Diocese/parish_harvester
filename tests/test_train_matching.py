@@ -483,7 +483,8 @@ https://www.antrimparish.com
         self.assertIn("ocr/convert_bulletin.py", workflow)
         self.assertIn("ocr/generate_bulletin_pages.py", workflow)
         self.assertIn("GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}", workflow)
-        self.assertIn("OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}", workflow)
+        # No OpenAI key is held; the wiring was removed at Frank's request (27/12/2026).
+        self.assertNotIn("OPENAI_API_KEY: ${{", workflow)
         self.assertIn("git add docs", workflow)
 
     def test_ocr_staging_rejects_old_index_and_accepts_matching_pair(self) -> None:

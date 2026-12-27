@@ -206,11 +206,9 @@ jobs:
           SENDGRID_API_KEY: ${{ secrets.SENDGRID_API_KEY }}
           MAILGUN_API_KEY: ${{ secrets.MAILGUN_API_KEY }}
           MAILGUN_DOMAIN: ${{ secrets.MAILGUN_DOMAIN }}
-          MISTRAL_API_KEY: ${{ secrets.MISTRAL_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           # The Groq key is saved as GROQNOV2026; GROQ_API_KEY wins if added later.
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY || secrets.GROQNOV2026 }}
-          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
 
       - name: Validate harvest outputs
         if: steps.harvest_run.outcome == 'success'
@@ -698,11 +696,9 @@ jobs:
           HARVEST_MEGA_PDF: "1"
           HARVEST_KEEP_CURRENT_PDFS: "1"
           HARVEST_MATRIX_SLICE: "1"
-          MISTRAL_API_KEY: ${{ secrets.MISTRAL_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           # The Groq key is saved as GROQNOV2026; GROQ_API_KEY wins if added later.
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY || secrets.GROQNOV2026 }}
-          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
 
       # After PDFs and report.json exist. Image PDFs stay blank: no tesseract.
       - name: Date blank ok bulletins from saved PDFs
