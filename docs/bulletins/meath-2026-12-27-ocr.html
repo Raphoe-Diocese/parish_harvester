@@ -1,0 +1,3038 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5" />
+  <title>Meath Diocese text version — 27/12/2026</title>
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      background: #f3f5f4;
+      color: #141918;
+      line-height: 1.7;
+      font-size: 1.125rem;
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+      overflow-x: hidden;
+    }
+    a { color: #1a6b6b; text-decoration: underline; font-weight: 600; }
+    .page {
+      max-width: min(68ch, 100%);
+      margin: 0 auto;
+      padding: 14px 18px 40px;
+    }
+    .top {
+      display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
+      gap: 8px 14px;
+      margin-bottom: 12px;
+    }
+    .top-left { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 14px; }
+    .back-link {
+      font-size: 0.9rem; font-weight: 700;
+      color: #166678; text-decoration: none;
+    }
+    .title-line {
+      font-size: 1rem; font-weight: 700; color: #141918;
+    }
+    .font-size-controls { display: none; }
+    
+    .ocr-sticky-chrome {
+      position: relative;
+      top: auto;
+      z-index: 8;
+      background: #f3f5f4;
+      padding: 8px 0 10px;
+      margin: 0 0 8px;
+    }
+    .ocr-sticky-chrome.is-searching {
+      position: sticky;
+      top: 0;
+    }
+    .ocr-sticky-chrome .ocr-zoom-bar {
+      position: relative;
+      top: auto;
+    }
+    html.is-ocr-searching { scroll-padding-top: 10rem; }
+    mark.search-active { scroll-margin-top: 10rem; }
+    
+    
+    .scroll-top-btn {
+      position: fixed;
+      right: 16px;
+      bottom: 20px;
+      z-index: 9999;
+      width: 46px;
+      height: 46px;
+      border: 0;
+      border-radius: 999px;
+      background: #1a6b6b;
+      color: #fff;
+      font-size: 1.35rem;
+      line-height: 1;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(17, 75, 75, 0.28);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(8px);
+      transition: opacity 160ms ease, transform 160ms ease;
+    }
+    .scroll-top-btn.is-visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: none;
+    }
+    .scroll-top-btn:focus-visible {
+      outline: 3px solid #166678;
+      outline-offset: 2px;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .scroll-top-btn { transition: none; }
+    }
+    
+    .ocr-zoom-bar {
+      display: flex; justify-content: center; align-items: center; gap: 8px;
+      margin: 0 0 10px; padding: 6px 10px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid #d4ddd9; border-radius: 8px;
+    }
+    .ocr-zoom-bar button {
+      min-width: 40px; min-height: 40px; border: 1px solid #1a6b6b; border-radius: 6px;
+      background: #fff; color: #1a6b6b; font-weight: 700; font-size: 1.1rem; cursor: pointer;
+      line-height: 1;
+    }
+    .ocr-zoom-pct {
+      min-width: 3.25rem; text-align: center; font-weight: 700; font-size: 0.9rem; color: #166678;
+    }
+    .ocr-zoom-hint { display: none; font-size: 0.75rem; color: #5a6a68; }
+    @media (pointer: coarse) { .ocr-zoom-hint { display: inline; margin-left: 4px; } }
+    
+    .ocr-body {
+      background: #f3f5f4;
+      color: #141918;
+      font-family: Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, "Times New Roman", Times, serif;
+      font-size: calc(1.125rem * var(--ocr-scale, 1));
+      line-height: 1.7;
+      max-width: min(68ch, 100%);
+      margin-left: auto;
+      margin-right: auto;
+      overflow-x: hidden;
+      overflow-wrap: anywhere;
+      word-wrap: break-word;
+      hyphens: auto;
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+      touch-action: pan-x pan-y pinch-zoom;
+    }
+    .ocr-body h1, .ocr-body h2 {
+      color: #166678;
+      margin: 1.35em 0 0.45em;
+      font-weight: 700;
+      font-size: 1.22em;
+      line-height: 1.3;
+      max-width: 100%;
+    }
+    .ocr-body h2.b-title, .ocr-body .b-title {
+      font-size: 1.28em;
+      color: #0f2b5b;
+      border-bottom: 2px solid #c5d0c9;
+      padding-bottom: 0.18em;
+      margin-top: 1.5em;
+    }
+    .ocr-body h3.b-head, .ocr-body .b-head {
+      font-size: 1.2em;
+      color: #0a3333;
+      margin: 1.5em 0 0.5em;
+      padding: 0.35em 0.55em 0.35em 0.65em;
+      border-left: 4px solid #1a6b6b;
+      border-bottom: 1px solid #cfd8d4;
+      background: #e7ecea;
+      font-weight: 700;
+      line-height: 1.35;
+      max-width: 100%;
+      letter-spacing: 0.01em;
+    }
+    .ocr-body h4.b-sub, .ocr-body .b-sub {
+      font-size: 1.08em;
+      color: #145a3d;
+      margin: 1.1em 0 0.35em;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+    .ocr-body h3, .ocr-body h4 {
+      color: #1a6b6b;
+      margin: 1.2em 0 0.4em;
+      font-weight: 700;
+      line-height: 1.35;
+      max-width: 100%;
+    }
+    .ocr-body p {
+      margin: 0 0 0.95em;
+    }
+    .ocr-body h3.ocr-page-heading,
+    .ocr-body .page-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin: 1.6em 0 0.55em;
+      color: #5a6a68;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    .ocr-body p {
+      margin: 0 0 0.9em;
+      max-width: 100%;
+    }
+    .ocr-body hr {
+      border: 0;
+      border-top: 1px solid #d4ddd9;
+      margin: 1.35em 0;
+    }
+    .ocr-body strong { color: #0f2b5b; }
+    .ocr-body a {
+      color: #1554b0;
+      font-weight: 700;
+      text-decoration: underline;
+      text-decoration-thickness: 0.1em;
+      text-underline-offset: 0.16em;
+      overflow-wrap: anywhere;
+    }
+    .ocr-body a:visited { color: #6535a5; }
+    .ocr-body a:hover, .ocr-body a:focus-visible {
+      color: #103b80;
+      text-decoration-thickness: 0.15em;
+    }
+    .ocr-body a:focus-visible {
+      outline: 2px solid #103b80;
+      outline-offset: 2px;
+    }
+    .ocr-body mark {
+      background: #fef08a;
+      padding: 1px 3px;
+      border-radius: 2px;
+    }
+    .ocr-body mark.search-active {
+      background: #fde047;
+      outline: 2px solid #0f5e5e;
+    }
+    .ocr-body table.b-table {
+      border-collapse: collapse;
+      width: 100%;
+      max-width: 100%;
+      margin: 0.55em 0 1em;
+      font-size: 0.95em;
+      display: block;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .ocr-body table.b-table td, .ocr-body table.b-table th {
+      border: 1px solid #c9d4cf;
+      padding: 6px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    .ocr-body table.b-table th {
+      background: #e4ebe8;
+      color: #0f2b5b;
+    }
+    .ocr-body table.b-table tr:nth-child(even) td {
+      background: #f7f9f8;
+    }
+    .ocr-body img, .ocr-body iframe, .ocr-body video {
+      max-width: 100%;
+      height: auto;
+    }
+    .ocr-body > :first-child {
+      margin-top: 0;
+    }
+    
+    .ocr-body .ocr-parish-masthead {
+      margin: 2.1em 0 1.15em;
+      padding: 0.85em 0 0.7em;
+      border-top: 3px solid #166678;
+      border-bottom: 1px solid #c5d0c9;
+    }
+    .ocr-body .ocr-parish-masthead:first-child {
+      margin-top: 0;
+    }
+    .ocr-body h2.ocr-parish-name,
+    .ocr-body .ocr-parish-name {
+      font-family: Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, "Times New Roman", Times, serif;
+      font-size: 1.45em;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: #166678;
+      margin: 0 0 0.2em;
+      line-height: 1.25;
+      border: 0;
+      padding: 0;
+      text-transform: none;
+    }
+    .ocr-body .ocr-parish-date {
+      margin: 0;
+      font-size: 0.88rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: #5a6a68;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    .ocr-body .ocr-parish-link {
+      margin: 0.25em 0 0;
+      font-size: 0.88rem;
+    }
+    .ocr-body h3.b-head {
+      margin-top: 1.45em;
+      margin-bottom: 0.5em;
+      padding-bottom: 0.2em;
+      border-bottom: 1px solid #d4ddd9;
+      color: #0f3d3d;
+    }
+
+
+    .ocr-body {
+      padding: 4px 2px 8px;
+    }
+    .search-panel {
+      margin: 0 0 12px;
+      border: 1px solid #d4ddd9;
+      border-radius: 8px;
+      padding: 10px 12px;
+      background: rgba(255, 255, 255, 0.85);
+    }
+    .search-panel .ocr-search-bar { margin-bottom: 6px; }
+    .ocr-search-bar { position: relative; margin-bottom: 6px; }
+    .search-input {
+      width: 100%; min-height: 44px; border: 1px solid #c9d4cf; border-radius: 8px;
+      padding: 8px 36px 8px 12px; font-size: 1rem;
+      color: #141918; background: #fff;
+    }
+    .search-clear { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); width: 32px; height: 32px; border: 0; background: transparent; color: #5a6a68; font-size: 1.1rem; cursor: pointer; }
+    .search-clear[hidden] { display: none; }
+    .ocr-search-tools {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      flex-wrap: wrap;
+    }
+    .ocr-search-tools button {
+      border: 1px solid #1a6b6b; border-radius: 6px; background: #fff; color: #1a6b6b;
+      font-weight: 600; min-height: 40px; padding: 6px 12px; cursor: pointer; font-size: 0.9rem;
+    }
+    .ocr-search-tools button:disabled { color: #999; border-color: #d4ddd9; cursor: not-allowed; }
+    .match-count { color: #5a6a68; font-size: 0.85rem; font-weight: 600; }
+    .note-box {
+      margin-top: 18px;
+      color: #5a6a68;
+      font-weight: 400;
+      font-size: 0.85rem;
+      line-height: 1.5;
+      padding: 0;
+    }
+    .ocr-failed-banner {
+      margin: 12px 0;
+      padding: 12px 14px;
+      background: #fff4df;
+      border: 1px solid #f5d08d;
+      border-radius: 8px;
+      color: #713f12;
+      font-weight: 600;
+      font-size: 0.9rem;
+      line-height: 1.45;
+    }
+    body.embed-mode .top { display: none !important; }
+    body.embed-mode .page { padding-top: 8px; }
+    @media (max-width: 600px) {
+      .page { padding: 12px 14px 32px; }
+      .ocr-search-tools button { min-height: 48px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="top" id="ocr-top">
+      <div class="top-left">
+        <a class="back-link" href="meath-2026-12-27.html">← Viewer</a>
+        <span class="title-line">MEATH text version · 27/12/2026</span>
+      </div>
+    </div>
+    <div class="ocr-sticky-chrome">
+    <div class="ocr-zoom-bar" role="group" aria-label="Text zoom">
+      <button type="button" data-ocr-zoom="-1" aria-label="Zoom out">−</button>
+      <span class="ocr-zoom-pct" id="ocr-zoom-pct">100%</span>
+      <button type="button" data-ocr-zoom="1" aria-label="Zoom in">+</button>
+      <span class="ocr-zoom-hint">or pinch to zoom</span>
+    </div>
+    <div class="search-panel" role="search">
+      <div class="ocr-search-bar">
+        <input id="ocr-search" class="search-input" type="search" placeholder="Search text (mass, bingo, parish…)" aria-label="Search bulletin text" />
+        <button id="clear-search" class="search-clear" type="button" aria-label="Clear search" hidden>×</button>
+      </div>
+      <div class="ocr-search-tools">
+        <span id="ocr-match-count" class="match-count">0 matches</span>
+        <div>
+          <button id="ocr-prev" type="button" disabled>← Prev</button>
+          <button id="ocr-next" type="button" disabled>Next →</button>
+        </div>
+      </div>
+    </div>
+    </div>
+    <div class="ocr-body" id="ocr-text"><header class="ocr-parish-masthead" id="ocr-parish-athboy" data-parish-name="Athboy"><h2 class="ocr-parish-name">Athboy</h2><p class="ocr-parish-date">27/12/2026</p></header>
+<p class="page-label">Page 1</p>
+<p>THE HOLY FAMILY OF JESUS, MARY &amp; JOSEPH</p>
+<p>Sunday 27th December 2026</p>
+<p>Wishing all parishioners in Athboy, Rathmore and Rathcairn every</p>
+<p>blessing and happiness in 2027. Thank you for your generosity and support in your Christmas Offerings and throughout 2026.</p>
+<p>In the New Year, may all who live in our parish feel welcome and at home in our faith-community.</p>
+<p>Through our celebration of Mass, the Sacraments and becoming actively involved in parish life, may we come to know Christ more intimately, the source of all love.</p>
+<p>Fr Padraig</p>
+<p>A Prayer at the Start of a New Year</p>
+<p>Grateful for the blessings of a year gone by, and filled with hope as a new year begins, let us pray:</p>
+<p>An old year has once more come to a close; we face with confidence and hope the beginning of a new,</p>
+<p>with all the promise that it holds, the mixture of grief and blessing.</p>
+<p>Be with us, Father, as this New Year unfolds.</p>
+<p>Through our efforts and your help, deepen the measure of peace that is ours; bind us more closely together to each other</p>
+<p>and to you through your great gift of love.</p>
+<p>We make this prayer through Christ our Lord. Amen.</p>
+<p>“Disarming Technology, Serving Peace:</p>
+<p>Politics as Preventive Responsibility”</p>
+<p>We live in an age marked by extraordinary advances in science and technology, which have opened up prospects that until only a few years ago were scarcely imaginable.</p>
+<p>Without a doubt, among the most significant of these is the development of artificial intelligence, whose applications are rapidly extending into an ever-growing number of areas of human life, offering new possibilities for addressing practical challenges in a timely manner, yet raising questions and giving rise to new responsibilities.</p>
+<p>Indeed, there are applications and fields in which the early deployment of artificial intelligence models, if left without adequate prior controls or sufficient verification, can entail risks for the protection of human life and for peace.</p>
+<p>The development of artificial intelligence carries with it the danger of human disengagement, allowing complex systems to make decisions in our place and even to influence the structures of human thought.</p>
+<p>For what distinguishes the human person is the coexistence of intellect and will, which interact constantly and make each of us capable of avoiding evil and doing good.</p>
+<p>At the beginning of this New Year, I invite everyone to experience the challenges of our time as an opportunity to rediscover the importance of personal responsibility, so as to make informed and just choices.</p>
+<p>Not choices for death, but choices for life.</p>
+<p>Not choices of hatred and revenge, but choices of love and forgiveness.</p>
+<p>Only in this way will swords be turned into ploughshares and spears into pruning hooks, and “nation shall not lift up sword against nation, neither shall they learn war any more.</p>
+<p>Pope Leo’s Message for World Day of Peace 1st January 2027</p>
+<p>Pastoral Area includes Ballivor, Clonmellon, Delvin &amp;</p>
+<p>Kildalkey</p>
+<p>Athboy Parochial House</p>
+<h4 class="b-sub">Tel</h4>
+<p><a href="tel:+353469432184" style="color:#1d4ed8;font-weight:600;">046 9432184</a></p>
+<p>Website: <a href="https://www.athboyparish.ie" target="_blank" rel="noopener noreferrer">www.athboyparish.ie</a></p>
+<h4 class="b-sub">Email</h4>
+<p><a href="mailto:athboyensis@gmail.com" target="_blank" rel="noopener noreferrer">athboyensis@gmail.com</a></p>
+<h3 class="b-head">MASS TIMES</h3>
+<p>this week:</p>
+<p>Sunday: 9am Rathmore</p>
+<p>10.15am Rathcairn</p>
+<p>11.30am Athboy</p>
+<p>Monday 10am Tuesday 7.30pm</p>
+<p>Wednesday &amp; Thursday 10am</p>
+<p>New Year’s Day Friday 11am</p>
+<p>Saturday 10am, Vigil 6.15pm</p>
+<p>MASS INTENTIONS this week:</p>
+<p>Sun 9am Christy &amp; Mary Duignan</p>
+<p>11.30 am Hugh Lynagh MM</p>
+<p>Mai Hayes</p>
+<p>Rosaleen &amp; Andrew Cullen</p>
+<p>Michael &amp; Margaret Connell, dec family</p>
+<p>Mon 10am Thomas &amp; Eileen Maguire,</p>
+<p>Rita O’Dwyer &amp; Naoise McManus</p>
+<p>Tue 7.30pm: Micil O’Loughlin,</p>
+<p>Bernard, Margaret &amp; Mary Monaghan</p>
+<p>Fri 11am: List of the Dead</p>
+<p>Next Sat 6.15pm Vigil:</p>
+<p>John McHale</p>
+<p>Next Sun 9am: Brendan Smith</p>
+<p>11.30am: Frank &amp; Mona Brogan</p>
+<p>John Carolan</p>
+<p>Tony &amp; Phyllis O’Connor</p>
+<p>Baptisms: contact Parish Office</p>
+<p>Offertory Collection</p>
+<p>Sunday 20th December</p>
+<p>Athboy €1,045 Thank</p>
+<p>Rathmore €165 You!</p>
+<p>Rathcairn €205</p>
+<p>RIP</p>
+<p>Bridget Halpin, née Gill,</p>
+<p>Mooneystown</p>
+<p>Billy Masterson,</p>
+<p>London,</p>
+<p>Maura Costello, née McGuinness, London</p>
+<p>Tommy Raleigh</p>
+<p>Raharney</p>
+<p>Athbliain faoi shéan agus faoi</p>
+<p>mhaise daoibh go léir.</p>
+<hr>
+<header class="ocr-parish-masthead" id="ocr-parish-ballivor" data-parish-name="Ballivor"><h2 class="ocr-parish-name">Ballivor</h2></header>
+<p class="page-label">Page 2</p>
+<p>Mass Intentions &amp; Adoration Times: Sun 27th Dec – Wed 6th Jan</p>
+<p>Sun 10.00am Julia Flynn, Jack &amp; Bridie Flynn, grandson J.D, son Noel</p>
+<p>and his wife May. Sun 11.30am Colm Walsh &amp; decd family. Bart (Bassie) Regan (40th Anniv)</p>
+<p>and his wife Betty, sons Bart &amp; Kevin.</p>
+<p>Mon 10.00am Mass Card Intention.</p>
+<p>Tues 10.00am Mass Card Intention.</p>
+<p>Tuesday 29th Adoration Ballivor 10.30am-2pm &amp; 6-8pm.</p>
+<p>Thursday 31st No Adoration Kildalkey for New Year’s Eve.</p>
+<p>Fri 10.00am New Year’s Day – First Friday Parish List of the Dead.</p>
+<p>Sat 6.00pm Paddy Potterton. Jimmy &amp; Séamus McMahon.</p>
+<p>Sat 7.00pm Rosanna Carolan (1st Anniv). Decd Gogarty family.</p>
+<p>Séamus Henry, his parents William &amp; Margaret.</p>
+<p>Noel Flynn (30th Anniv.) &amp; his wife May.</p>
+<p>Sun 10.00am Anthony O’Reilly (Birthday remembrance). Kate &amp; Tess Kelly.</p>
+<p>Sun 11.30am John Quinn (1st Anniv). Oliver &amp; Teresa Larkin. Philip Quinn.</p>
+<p>Mon 10.00am Mass Card Intention.</p>
+<p>Tues 10.00am Mass Card Intention.</p>
+<p>Wed 6th Jan - Feast of the Epiphany – Holy Day:</p>
+<p>10.00am Kildalkey Mass Card Intention.</p>
+<p>7.00pm Ballivor Johnny Murray. Peter &amp; Nan Cunningham and their decd families.</p>
+<p>St Columbanus’ Church</p>
+<p>Ministers of the Word</p>
+<p>Sun 27th: S Farrelly</p>
+<p>Sat 2nd: J Corrigan</p>
+<p>Sun 3rd: S Clarke</p>
+<p>Ministers of the Eucharist</p>
+<p>Sun 27th: T. Murray</p>
+<p>Sat 2nd: A Corrigan</p>
+<p>Sun 3rd: D O’Connor</p>
+<p>St Dympna’s Church</p>
+<p>Ministers of the Word</p>
+<p>Sun 27th: A Kumorek</p>
+<p>Sat 2nd: C Corrigan</p>
+<p>Sun 3rd: M Hayes</p>
+<p>Ministers of the Eucharist</p>
+<p>Sun 27th: M Reidy</p>
+<p>Sat 2nd: R Kumorek</p>
+<p>Sun 3rd: D Connor</p>
+<p>Ballivor &amp; Kildalkey Parish</p>
+<p>Sun 27th December 2026</p>
+<p><a href="mailto:bkparishoffice@gmail.com" target="_blank" rel="noopener noreferrer">bkparishoffice@gmail.com</a></p>
+<p>The Holy family of Jesus Mary &amp; Joseph</p>
+<h3 class="b-head">Parish Office</h3>
+<p>Opens</p>
+<p>Tuesday</p>
+<p>5th January</p>
+<p>Please pray for the repose of the souls of Lena Walsh (née Doyle), Culmullen, Drumree and Josephine Moran (née Molloy), Raheney, Dublin &amp; formerly of Kildalkey.</p>
+<hr>
+<p class="page-label">Page 3</p>
+<p>Holy Week Camino 2027</p>
+<p>Experience the Camino de</p>
+<p>Santiago in the Spirit of St. James for Holy Week.</p>
+<p>Portuguese Coastal Route:</p>
+<p>Tui to Santiago de Compostela.</p>
+<p>Departing Dublin 19 - 26 March.</p>
+<p>Return flights, coach transfers, hotel accommodation, Marian</p>
+<p>Pilgrimages Rep throughout,</p>
+<p>5 walk days with daily Mass and spiritual programme. Further details call 01 8788159 or <a href="https://www.marian.ie" target="_blank" rel="noopener noreferrer">www.marian.ie</a></p>
+<p>Confirmation Preparation Programme</p>
+<p>Kildalkey: 13th, 20th, 27th January</p>
+<p>Ballivor: 14th, 21st, 28th January</p>
+<p>Sacrament of Confirmation Wednesday</p>
+<p>24th February at 3pm in Athboy.</p>
+<p>Post Parish Mission Survey</p>
+<p>What’s Next for Our Parish?</p>
+<p>Thank you for being part of our parish community.</p>
+<p>Following our recent Parish Mission, the PPC (Parish Pastoral Council) would love to hear your thoughts on how we can keep this spirit alive and grow together.</p>
+<p>The survey will take less than 2 mins to complete.</p>
+<p>Survey sheets are available at the church porches and also available on the parish website (ballivorkildalkey.ie) and Facebook page or scan this QR Code</p>
+<p>First Holy Communion</p>
+<p>Kildalkey</p>
+<p>Saturday 15th May at 11am.</p>
+<p>Saturday 22nd May at 11am.</p>
+<p>St Columbanus’ N.S., Ballivor Enrolment for 2027/2028</p>
+<p>Application for admission to Junior Infants will open on Wednesday 6th January to Wednesday 9th February 2027</p>
+<p>Relevant information and documents are</p>
+<p>available on School Admissions section website: <a href="https://ballivorns.com/admissions/" target="_blank" rel="noopener noreferrer">https://ballivorns.com/admissions/</a> School Office Hours Monday to Friday</p>
+<p>9am–12.30pm &amp; 1pm–3.30pm</p>
+<p>January Visits for Sick &amp; Housebound</p>
+<p>The visits will take place after Mass on Monday 4th January in Kildalkey</p>
+<p>Tuesday 5th January in Ballivor</p>
+<hr>
+<header class="ocr-parish-masthead" id="ocr-parish-beauparc" data-parish-name="Beauparc"><h2 class="ocr-parish-name">Beauparc</h2></header>
+<p class="page-label">Page 4</p>
+<p>BEAUPARC &amp; KENTSTOWN PARISH</p>
+<p>27 December 2026 – THE HOLY FAMILY OF JESUS, MARY &amp; JOSEPH - YEAR B</p>
+<p>St Patrick’s Pastoral Area comprising of the Parishes of Beauparc, Duleek, Rathkenny &amp; Slane</p>
+<p>FR DAVID BRENNAN, P.P. 041 982 52 76</p>
+<p><a href="mailto:bkyfparish@gmail.com" target="_blank" rel="noopener noreferrer">bkyfparish@gmail.com</a> 087 997 32 64</p>
+<p>FR PETER FARRELLY, P.E. 046 902 41 14</p>
+<p>KENTSTOWN CHURCH OF THE ASSUMPTION Eircode C15 ED21</p>
+<p>WebCam: <a href="https://mcn.live/Camera/churchof-the-assumption-kentstown" target="_blank" rel="noopener noreferrer">https://mcn.live/Camera/churchof-the-assumption-kentstown</a></p>
+<p>SATURDAY</p>
+<p>6:00pm – The Collins Family – Elizabeth, John, Tess &amp; Jimmy Kinsella</p>
+<p>SUNDAY</p>
+<p>9:00am – James Finegan – James, Alice, Judy &amp; Declan Curran</p>
+<p>Tuesday &amp; Wednesday at 10am</p>
+<p>SATURDAY</p>
+<p>NO VIGIL MASS IN KENTSTOWN IN JANUARY</p>
+<p>SUNDAY</p>
+<p>9:00am – Jolanta Magdziarz</p>
+<p>Eva &amp; Fintan Brennan</p>
+<p>BEAUPARC CHURCH OF THE ASSUMPTION Eircode C15 YX22<br>
+WebCam: <a href="https://www.mcn.live/Camera/churchof-the-assumption" target="_blank" rel="noopener noreferrer">https://www.mcn.live/Camera/churchof-the-assumption</a></p>
+<p>SATURDAY</p>
+<p>NO VIGIL MASS IN BEAUPARC IN DECEMBER</p>
+<p>SUNDAY</p>
+<p>11:00am – Ann Flynn, Sean &amp; Ita Collins</p>
+<p>Monday (The Clarke &amp; Geaney Families) &amp; Thursday at 10am</p>
+<p>FRIDAY 10.00 am – MARY, THE MOTHER OF GOD</p>
+<p>SATURDAY</p>
+<p>6:00pm – Kathleen (1st Anv) &amp; Eddie Bennett</p>
+<p>Tom &amp; Mary Ruddy – Seanie Dalton</p>
+<p>SUNDAY</p>
+<p>11:00am – James &amp; Molly Lyons</p>
+<p>Marie Sheridan</p>
+<p>COMMUNION CALLS FOR JANUARY will take place on (the second)</p>
+<p>Friday 8 January.</p>
+<p>CARETAKER REQUIRED FOR KENTSTOWN NATIONAL SCHOOL.</p>
+<p>Part-time flexible hours - For more info please call <a href="tel:+353419825458" style="color:#1d4ed8;font-weight:600;">041 9825458</a></p>
+<p>THANK YOU to all who support our parish financially and to those who support it in other ways too.</p>
+<p>Parishioners who are PAYE OR SELF-ASSESSED TAXPAYERS and who donate €250 or more to the parish each calendar year can help the parish, which is an eligible charity, to reclaim a further €112 from the Revenue Commissioners.</p>
+<p>JANUARY WALKING CHALLENGE - Are you determined to get out and walk every single day in January, no matter what?</p>
+<p>Then why not join our Parish Walking Group.</p>
+<p>The challenge is simple: each day you&#x27;ll be given a randomly selected distance of between 1km and 5km, and your mission is to get out and complete it – whatever the weather!</p>
+<p>It costs just €10 to take part for the month.</p>
+<p>At the end of January, everyone who has successfully completed all 31 days will be entered into a draw to win the prize pot!</p>
+<p>If you&#x27;re up for the challenge and ready to commit, get in touch with Fr David to join the group.</p>
+<p>HERE TO HELP – The New Year can be a difficult time for people.</p>
+<p>We encourage you to reach out for help. Don’t be afraid to ask.</p>
+<p>THE NUMBER FOR THE SAMARITANS IS 116 123.</p>
+<p>COUPLES WHO ARE GETTING MARRIED IN 2027 should contact Fr David to make sure that their wedding date has been transferred to the 2027 Church diary.</p>
+<p>SENESCHALSTOWN G.F.C.’S STRICTLY COME DANCING takes place in Knightsbrook Hotel on Saturday 30 January 27. We encourage everyone to get behind our 14 dancing couples, support the fundraising activities and purchase tickets for what promises to be a fantastic night of entertainment.</p>
+<p>All support will go towards the redevelopment of our club facilities.</p>
+<p>For tickets, team sponsorship and event updates, visit <a href="https://www.events54.com/sgfc" target="_blank" rel="noopener noreferrer">https://www.events54.com/sgfc</a></p>
+<p>FEAST DAYS THIS WEEK</p>
+<p>28 Dec – THE HOLY INNOCENTS, Martyrs, are the children who were slaughtered at the orders of King Herod, in the hope that by killing every boy born in Bethlehem at the same time as Jesus, he would succeed in killing the new-born King of the Jews.</p>
+<hr>
+<header class="ocr-parish-masthead" id="ocr-parish-bohermeen" data-parish-name="Bohermeen"><h2 class="ocr-parish-name">Bohermeen</h2><p class="ocr-parish-date">27/12/2026</p></header>
+<p class="page-label">Page 5</p>
+<p>Parish of St. Ultan</p>
+<p>BOHERMEEN-CORTOWN-BOYERSTOWN</p>
+<p>~~~~~</p>
+<p>Fr. Andy Doyle. P.P.</p>
+<p>BOHERMEEN Parish belonging to the Ardbraccan</p>
+<p>Pastoral Area along with Navan, Johnstown and Oristown Parishes.</p>
+<p>THE HOLY FAMILY OF JESUS, MARY AND JOSEPH</p>
+<p>27th December 2026</p>
+<h4 class="b-sub">e-mail</h4>
+<p><a href="mailto:bohermeenparish1@gmail.com" target="_blank" rel="noopener noreferrer">bohermeenparish1@gmail.com</a></p>
+<p><a href="https://www.bohermeenparish.ie" target="_blank" rel="noopener noreferrer">www.bohermeenparish.ie</a></p>
+<p>Office</p>
+<h4 class="b-sub">Tel</h4>
+<p><a href="tel:+353469073805" style="color:#1d4ed8;font-weight:600;">046 907 3805</a></p>
+<p>Mon-Fri 9.30am-1.00pm</p>
+<p>&#x27;We are called to be a welcoming caring faith community who bring people to Jesus who sends us out with Good News for all&#x27;.</p>
+<p>LOVE AND THE WOUNDED FAMILY Homily of Pope Leo XIV</p>
+<p>We should recognise and support the efforts of so many</p>
+<p>families who live out their vocation and mission day by day, without fanfare, yet at times with heroic fidelity.</p>
+<p>They offer a generous and compelling witness to the words of Jesus we heard in the Gospel: &#x27;you did not choose me but I chose you.</p>
+<p>And I appointed you to go and bear fruit, fruit that will last&#x27; (Jn</p>
+<p>15:16). Through the witness of parents, children, grandparents, young people and the elderly, the Gospel&#x27;s message of truth and the fullness of life reaches the world.</p>
+<p>The Evangelist John handed down to us the simple and clear</p>
+<p>instruction that Jesus spoke at the end of his earthly life: &#x27;This</p>
+<p>is my commandment, that you love one another as I have</p>
+<p>loved you&#x27; (Jn 15:12). Let us put it into practice, so that we may</p>
+<p>grow as a Church that is a &#x27;family of families&#x27; (Amoris Laetitia,</p>
+<p>no. 87), in an atmosphere of reciprocal care that will benefit us</p>
+<p>all. Thus, young couples will feel encouraged as they begin</p>
+<p>their married life; parents will find support as they face the</p>
+<p>demanding challenges of raising their children and managing</p>
+<p>family life; and older people will be recognized and valued in</p>
+<p>their role as witnesses to wisdom and virtue, even as their</p>
+<p>physical strength wanes.</p>
+<p>Those who are more vulnerable, or who are experiencing</p>
+<p>difficult circumstances and moments of crisis, will also find</p>
+<p>support and encouragement, surrounded by affection and</p>
+<p>shielded from judgment and prejudice. Let us remember that</p>
+<p>&#x27;as wounded as the family may be, it can always grow</p>
+<p>beginning with love&#x27;</p>
+<p>Mass Intentions Sat. 26th Dec. to Sun. 3rd Jan. 2027</p>
+<p>Bohemeen Church-Daily Mass at 9.30am (Funeral replaces Mass)</p>
+<p>Sat. 26th Dec.-St. Stephen’s Day</p>
+<p>Bohermeen at 11.00am</p>
+<p>Boyerstown at 6.00pm-Vigil Mass</p>
+<p>Sun. 27th Dec.</p>
+<p>The Holy Family of Jesus, Mary &amp; Joseph</p>
+<p>Cortown at 10.00am-for the people of the parish</p>
+<p>Bohermeen at 11.30am</p>
+<p>MM-Richie Farnan</p>
+<p>Mon. to Fri. Bohermeen at 10.00am</p>
+<p>Sat. 2nd Jan.</p>
+<p>Cortown at 6.00pm</p>
+<p>-Judy Brady-3rd Aniversary</p>
+<p>-Sarah Brady-13th Anniversary</p>
+<p>Sun. 3rd Jan.</p>
+<p>Boyerstown at 10.00am</p>
+<p>-William, Margaret &amp; William Smith</p>
+<p>Bohermeen at 11.30am</p>
+<p>-Kathleen McCormack-1st Ann.</p>
+<p>-Maura Holmes-2nd Ann.</p>
+<p>-Noel Dolan-5th Ann.</p>
+<p>-Joe McDonnell-10th Ann.</p>
+<p>-Tony &amp; MaryAnn English-Ann. Mass</p>
+<p>~~~~~~~~~~~</p>
+<p>Ministers of the Word:</p>
+<p>Sun. 27th Dec: Helen Mallon</p>
+<p>Sun. 3rd Jan: Ray/Michelle Finnegan</p>
+<p>Eucharistic Ministers:</p>
+<p>Sun. 27th: Brigid Mackin &amp; Ann Reilly</p>
+<p>Sun. 3rd Jan: Julie Yore &amp; Trish Henry</p>
+<p>~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~</p>
+<hr>
+<p class="page-label">Page 6</p>
+<p>FINANCES - THANK YOU-We wish to acknowledge and thank all those who have sent in their Offerings and weekly envelopes and all those who pay by standing order.</p>
+<p>This really helps our finances. It is greatly appreciated.</p>
+<p>Offerings can be made by;</p>
+<p>leaving your weekly envelopes into the envelope boxes in the Churches or into the Parish Office.</p>
+<p>Tap to donate machine located in the Church</p>
+<p>go online and do a weekly/monthly direct debit to Bank of Ireland, Navan,</p>
+<p>IBAN IE04 BOFI 903509 8059 7424</p>
+<p>BIC BOFIIE2D (please include your box no.)</p>
+<p>Building Fund €830.00</p>
+<p>Priests Offerings €0.00</p>
+<p>Bohermeen 400.00 Cortown –€300.00</p>
+<p>Boyerstown – €112.00.</p>
+<p>Thank you.</p>
+<p>You can now donate to the Offertory</p>
+<p>Collection by scanning the QR code and following the guide.</p>
+<p>Contributions through envelopes or standing order allow the Parish to claim an income tax rebate on annual donations totalling €250 or more.</p>
+<p>Contact the Parish Office to become a regular contributor. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ ‘LOOK’ Children’s newletter is now in all three Churches. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~</p>
+<p>EUCHARIST ADORATION</p>
+<p>Will take a break for Christmas and return on Monday 4th January at 3.00pm</p>
+<p>~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ THE CHOSEN–will take a break for Christmas and return on Tuesday 5th January at 7.30pm.</p>
+<p>~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ ST. VINCENT DE PAUL Please contact us on Freephone 1800 677</p>
+<p>777 or through our website <a href="mailto:info.northeast@svp.ie" target="_blank" rel="noopener noreferrer">info.northeast@svp.ie</a> Strict confidentiality is guaranteed at all times. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ FIRST FRIDAY CALLS TO THE SICK-If you or anyone you know would like Fr. Andy to call on the First Friday of the month, please contact the Parish Office on <a href="tel:+353469073805" style="color:#1d4ed8;font-weight:600;">046 907 3805</a>.</p>
+<p>~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ BOHERMEEN COMMUNITY CENTRE- Room to rent for a longterm lease. May suit a small local business.</p>
+<p>Contact Joe at <a href="tel:+353860870864" style="color:#1d4ed8;font-weight:600;">086 087 0864</a> .</p>
+<p>~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~</p>
+<p>SUNDAY MISSALS FOR 2027 are available in the Sacristy for our Minister’s of the Word. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ CATHOLIC MOTHERS IRELAND – a supportive community where faith and family come together.</p>
+<p>Connect with like-minded mothers, share experiences, and grow spiritually through prayer, fellowship, and encouragement.</p>
+<p>Be part of something uplifting – you are not alone on this journey!</p>
+<p>Visit <a href="https://www.catholicmothers.ie" target="_blank" rel="noopener noreferrer">https://www.catholicmothers.ie</a> to learn more.</p>
+<p>SEE OUR WEBSITE AND NOTICE BOARDS FOR INFORMATION ON EVENTS TAKING PLACE DURING THE UPCOMING MONTHS.</p>
+<p>THOUGHT for the DAY The Intercom</p>
+<p>We help in creating unity within the family, while hoping for unity among all people.</p>
+<p>We help in offering hospitality, space, and welcome in our homes, mindful of how fortunate we are to have somewhere to call home and to feel at home because many do not.</p>
+<p>We help in creating peace by offering peace to each other, while also praying for peace in our very troubled world.</p>
+<p>We help in reaching out to others especially in our generosity and giving, hoping to make but even a small difference in the lives of those less fortunate.</p>
+<p>Simply put, in our homes and community, we try to live and make real the bigger vision of help we dream of, for the world. ~~~~~~~~~~~~~~~~~~~~~~~</p>
+<p>Wishing all our parishioners a</p>
+<p>very Happy and Blessed New</p>
+<p>Year.</p>
+<p>The Year Ahead Author unknown</p>
+<p>May God make our new year a happy one!</p>
+<p>Not by shielding us from all sorrows and pain, But by strengthening us to bear it, as it comes;</p>
+<p>Not by making our path easy,</p>
+<p>But by making us sturdy to travel any path;</p>
+<p>Not by taking hardships from us,</p>
+<p>But by taking fear from our heart;</p>
+<p>Not by granting us unbroken sunshine,</p>
+<p>But by keeping our face bright, even in the shadows;</p>
+<p>Not by making our life always pleasant,</p>
+<p>But by showing us when people and their causes need</p>
+<p>us most, and by making us anxious to be there to help.</p>
+<p>God&#x27;s love, peace, hope and joy to us for the year ahead</p>
+<hr>
+<header class="ocr-parish-masthead" id="ocr-parish-castletown-geoghegan" data-parish-name="Castletown-Geoghegan"><h2 class="ocr-parish-name">Castletown-Geoghegan</h2></header>
+<p class="page-label">Page 7</p>
+<p>Fáilte Christmas Newsletter Support Contact</p>
+<p>24 Dec</p>
+<h3 class="b-head">Christmas Day 2026</h3>
+<hr>
+<p class="page-label">Page 8</p>
+<p>Flipbook created with</p>
+<p>Publish for free</p>
+<p>Christmas 2026</p>
+<p>“A Saviour has been born this holynight; unto us theSon of God is given!”</p>
+<p>Mydear parishioners,</p>
+<p>I thankyou all for the welcome</p>
+<p>}and kind support which you have given me since July.</p>
+<p>You have shared your hopes, joys and prayers with me at Mass, homes, schools, hospitals, nursing homes, cemeteries and wherever we have met.</p>
+<p>Our hope as a parish family has a name and a face – that of the child</p>
+<p>Jesus who strengthens, who heals and nourishes us especiallywhen we praytogether.</p>
+<p>Let’s keep Fr Barry in our prayers as he gets to know and to praywith the families of Tubberclaire-Glasson this year.</p>
+<p>A warm welcome to all who have moved to the parish during the past year. Fáiltear ais abhaileto all who have travelled to spend</p>
+<p>Christmas at home. Mayyou rekindle the memories of years past and cherish the gifts of health, joyand peace which we can never take for granted.</p>
+<p>Be assured of myprayers for you all this Christmas Season!</p>
+<p>I pray God’s abundant blessing on you all in the year ahead. FrRobert</p>
+<p>Fr Robert McCabe, P.P. Tel <a href="tel:+353449223115" style="color:#1d4ed8;font-weight:600;">044 9223115</a> <a href="mailto:office@ctgparish.ie" target="_blank" rel="noopener noreferrer">office@ctgparish.ie</a></p>
+<p>Parish Office, Tyrrellspass, County Westmeath <a href="https://www.ctgparish.ie" target="_blank" rel="noopener noreferrer">www.ctgparish.ie</a></p>
+<p>Christmas 2026</p>
+<p>“A Saviour has been born this holynight; unto us theSon of God is given!”</p>
+<p>Mydear parishioners,</p>
+<p>I thankyou all for the welcome</p>
+<p>}and kind support which you have given me since July.</p>
+<p>You have shared your hopes, joys and prayers with me at Mass, homes, schools, hospitals, nursing homes, cemeteries and wherever we have met.</p>
+<p>Our hope as a parish family has a name and a face – that of the child</p>
+<p>Jesus who strengthens, who heals and nourishes us especiallywhen we praytogether.</p>
+<p>Let’s keep Fr Barry in our prayers as he gets to know and to praywith the families of Tubberclaire-Glasson this year.</p>
+<p>A warm welcome to all who have moved to the parish during the past year. Fáiltear ais abhaileto all who have travelled to spend</p>
+<p>Christmas at home. Mayyou rekindle the memories of years past and cherish the gifts of health, joyand peace which we can never take for granted.</p>
+<p>Be assured of myprayers for you all this Christmas Season!</p>
+<p>I pray God’s abundant blessing on you all in the year ahead. FrRobert</p>
+<p>Fr Robert McCabe, P.P. Tel <a href="tel:+353449223115" style="color:#1d4ed8;font-weight:600;">044 9223115</a> <a href="mailto:office@ctgparish.ie" target="_blank" rel="noopener noreferrer">office@ctgparish.ie</a></p>
+<p>Parish Office, Tyrrellspass, County Westmeath <a href="https://www.ctgparish.ie" target="_blank" rel="noopener noreferrer">www.ctgparish.ie</a></p>
+<p>1 / 2</p>
+<p>There is also a picture with words on this page, and they are not written out here. Please open the newsletter itself to see it.</p>
+<hr>
+<p class="page-label">Page 9</p>
+<p>18.12.2026</p>
+<p>Pope meets with children from Italian Catholic Action</p>
+<p>27.12.2026</p>
+<p>Pope encourages Taizé youth to be witnesses to hope and peace</p>
+<p>The HOLY SEE</p>
+<p>L&#x27;OSSERVATORE ROMANO</p>
+<p>RADIO VATICANA</p>
+<p>Fourth Sunday of Advent 2026</p>
+<hr>
+<p class="page-label">Page 10</p>
+<p>We are part of the Mullingar Pastoral Area comprising the parishes of Mullingar, Taghmon, Ballynacargy, Milltown, Dysart &amp; Castletown Geoghegan</p>
+<p>Our patrons are St Michael (CTG), St Peter (RHM) and St Stephen (Tpass).</p>
+<p>……………………………………….</p>
+<p>Castletown Geoghegan Parish 2026</p>
+<hr>
+<header class="ocr-parish-masthead" id="ocr-parish-clara" data-parish-name="Clara"><h2 class="ocr-parish-name">Clara</h2></header>
+<p class="page-label">Page 11</p>
+<h3 class="b-head">Mass times for the week</h3>
+<p>ahead</p>
+<h3 class="b-head">MASS INTENTIONS</h3>
+<p>Saturday 26th December @7.00pm</p>
+<p>Lilly Bracken. Jim Dignam.</p>
+<p>Sunday 27th December @10.00am</p>
+<p>Horseleap</p>
+<p>The Holy Family</p>
+<p>No Intention.</p>
+<p>Sunday 27th December @11.30am</p>
+<p>The Holy Family</p>
+<p>Paddy &amp; Betty Fitzpatrick. Patrick, John, Philomena &amp; PJ Fleming.</p>
+<p>Philip Brennan. Liam Corcoran.</p>
+<p>Tuesday 29th December @7.30pm</p>
+<p>St. Thomas à Becket</p>
+<p>Paddy Stanley. John McCormack. Lisa McRedmond. Paddy</p>
+<p>Concannon. Billy, Nellie, Paddy &amp; deceased of Nolan family.</p>
+<p>Wednesday 30th December @7.30pm</p>
+<p>Nora &amp; Joe Newman. Deceased of Dunne &amp; Newman families.</p>
+<p>Jimmy Doyle.</p>
+<p>Thursday 31st December @10.00am</p>
+<p>St. Sylvester I No Intention.</p>
+<p>FIRST FRIDAY</p>
+<p>Friday 1st January @10.00am</p>
+<p>MARY, The Holy Mother of God.</p>
+<p>Day of Prayer for World Peace.</p>
+<p>Saturday 2nd January @10.00am</p>
+<p>Sts. Basil &amp; Gregory</p>
+<p>No Intention.</p>
+<p>Saturday 2nd January @7.00pm</p>
+<p>No Intention.</p>
+<p><a href="https://claraparish.com/wp/category/newsletter/" target="_blank" rel="noopener noreferrer">https://claraparish.com/wp/category/newsletter/</a></p>
+<hr>
+<p class="page-label">Page 12</p>
+<p>Confession available on Saturday mornings after Mass or any time on request.</p>
+<p>Please pray for Tommy Carbury, Lismoyney/UK: recently deceased. R.I.P.</p>
+<p>Adoration of the Blessed Eucharist</p>
+<p>CLARA: Monday &amp; Friday – 5.00pm-6.00pm</p>
+<p>CLARA: Tuesday– 8.00pm-9.00pm</p>
+<p>CLARA: Wednesday – after 7.30pm Mass to 9.00pm</p>
+<p>HORSELEAP: Tuesday– 7.00pm-8.00pm</p>
+<p>All are welcome!</p>
+<p>Come and find peace in the Lord.</p>
+<p>Also on the First Saturday of every month- First Saturday Devotions with the</p>
+<p>Devine Mercy Chaplet, Rosary &amp; Quite Meditation before the Blessed</p>
+<p>Sacrament. Join us for even a brief period of time.</p>
+<p>The Holy Family of Jesus, Mary and Joseph.</p>
+<p>Mary and Joseph did not simply provide for Jesus’ physical needs; they also nurtured Him in faith and obedience to God.</p>
+<p>They understood that raising a child involves more than providing food, clothing, education, and material comforts.</p>
+<p>It also means teaching values, developing good character, and helping children discover their relationship with God.</p>
+<p>Parents have the responsibility to become the first teachers of faith to their children.</p>
+<p>Let our homes become places where faith is not merely discussed but demonstrated through daily actions.</p>
+<p>The Holy Family experienced the realities of human life, including uncertainty, hardship, and sacrifice.</p>
+<p>Mary and Joseph accepted their responsibilities with love and trust in God’s plan.</p>
+<p>Their example teaches us that genuine family love is not measured by how much we receive but by how much we are willing to give.</p>
+<p>Parents make sacrifices for their children, children learn to care for their parents, and family members support one another through difficult moments.</p>
+<p>Love becomes meaningful when it is expressed through patience, generosity, forgiveness, and selflessness.</p>
+<p>Let us never take our family members for granted.</p>
+<p>As we celebrate the Feast of the Holy Family, let us remember that holiness begins at home.</p>
+<p>We do not need to have a perfect family to become a holy family.</p>
+<p>We need hearts willing to love, forgive, understand, sacrifice, and to place God first.</p>
+<p>Collections 19th/20th Development Fund: €1,255; Plate: €520; Christmas</p>
+<p>Offerings: €675; Missions: €1,000.</p>
+<p>Thank You Very Much!</p>
+<p>For less than the cost of a cup of coffee, you can support our parish with a quick and simple donation, by simply clicking the button below:</p>
+<p>Sunday 3rd January @10.00am</p>
+<p>Horseleap</p>
+<p>Bernard &amp; Bridget Keegan. Paddy Young</p>
+<p>Sunday 3rd January @11.30am</p>
+<p>Rosie Walsh. Tom, Norrie, John (snr) &amp; Peg Duffin.</p>
+<hr>
+<p class="page-label">Page 13</p>
+<p>Heavenly Father, in this New Year, we seek the renewal of our faith.</p>
+<p>Strengthen our spiritual resolve, deepen our connection with You, and fortify our</p>
+<p>trust in Your unfailing love.</p>
+<p>May the blessings of this coming year be rooted in the richness of our faith in You.</p>
+<p>Eternal Father, as we step into the unknown of a New Year, we seek Your guidance.</p>
+<p>Illuminate our path with the Wisdom of Your Holy Spirit, leading us in Your ways.</p>
+<p>May every decision be guided by Your light, and may Your blessings flow abundantly in the journey ahead.</p>
+<p>Amen.</p>
+<p>HAPPY NEW YEAR</p>
+<p>Image “The child Jesus brought to the temple and recognised by Simeon” by William Hole from his book “The life of Jesus of Nazareth“</p>
+<p>++++</p>
+<p>Views: 39</p>
+<hr>
+<header class="ocr-parish-masthead" id="ocr-parish-clonmellon" data-parish-name="Clonmellon" data-seen-for="2026-12-27" data-also-printed="2026-12-20"><h2 class="ocr-parish-name">Clonmellon</h2><p class="ocr-parish-date">20/12/2026</p></header>
+<p class="page-label">Page 14</p>
+<p>Sat. Dec. 19th CLONMELLON 7pm: Hosanna Rock Musical (No Mass)</p>
+<p>Sun. Dec. 20th KILLALLON 10am: Anniv. Paddy &amp; Maisie Carolan &amp; D.F.M.</p>
+<p>CLONMELLON 11.30am: Nancy &amp; Matt Farrelly &amp; deceased members of Farrelly &amp; McDonnell families. D.F.M. of Galligan family</p>
+<p>Sat. Dec. 26th CLONMELLON 7pm: No intentions</p>
+<p>Sun. Dec. 27th KILLALLON 10am: Anniv. Niamh Casserly &amp; D.F.M.</p>
+<p>CLONMELLON 11.30am: 1st Anniv. Rose Cunneen. Anniv. Gerard Sheridan &amp; Christina Sheridan</p>
+<p>Church of Sts. Peter &amp; Paul, Clonmellon</p>
+<p>Church of St. Bartholomew, Killallon</p>
+<p>4th Sunday of Advent – 20th December 2026</p>
+<p>Fr. David Bradley PP: <a href="tel:+353469433124" style="color:#1d4ed8;font-weight:600;">046 9433124</a>,</p>
+<h4 class="b-sub">Email</h4>
+<p><a href="mailto:clonmellonparish@gmail.com" target="_blank" rel="noopener noreferrer">clonmellonparish@gmail.com</a></p>
+<p>Website: <a href="https://clonmellonkillallonparish.ie" target="_blank" rel="noopener noreferrer">https://clonmellonkillallonparish.ie</a><br>
+Live webcam: <a href="https://www.churchservices.tv/" target="_blank" rel="noopener noreferrer">https://www.churchservices.tv/</a></p>
+<p>Total Parish Collections last weekend: Sincere thank you for your generosity.</p>
+<p>Plate Collection Maintenance Shrine | Charity Box</p>
+<p>Offerings</p>
+<p>€670 €1150 €115 €35 €100</p>
+<p>Christmas Mass Times</p>
+<p>Christmas Eve Thursday Dec 24th</p>
+<p>Children’s Mass 5pm</p>
+<p>Vigil Mass 7pm</p>
+<p>Christmas Day Friday Dec 25th</p>
+<p>Killallon 10am</p>
+<p>Clonmellon 11.30am</p>
+<p>St. Stephen’s Day Saturday Dec 26th</p>
+<p>Midday Mass 12 o’ clock – please note No Evening Mass on St. Stephen’s Day</p>
+<p>Sunday Dec 27th – usual mass times 10am &amp; 11.30am</p>
+<p>Monday Dec 28th to Thurs Dec 31st – 11am</p>
+<p>New Year’s Day Friday 1st Jan - Midday Mass 12 o’ clock</p>
+<p>Christmas Mass Bouquets are available in the Sacristy. Suggesting a donation of your choice. Proceeds go to UNICEF.</p>
+<p>Please note: There will be no vigil mass on Saturday 19th Dec 7pm (instead there will be mass Sun 20th 6pm).</p>
+<p>LIVE CRIB EXPERIENCE in the old farm house behind the Parochial House will be on Sun 20th Dec 4 – 8pm.</p>
+<p>All the animals in residence along with Mary, Joseph &amp; a real live baby will ensure a living and authentic experience of the true meaning of Christmas.</p>
+<p>So come along and enjoy while supporting homeless children</p>
+<p>Donation Box in aid of FOCUS IRELAND</p>
+<p>Reflection:</p>
+<p>Lord, as we prepare to celebrate the birth of your son, Jesus Christ, Help us to welcome him into our hearts.</p>
+<p>As the light of our advent wreath grows stronger, week by week, make us strong in following him in the love and the peace we show to others.</p>
+<p>Through Christ our Lord. Amen.</p>
+<p>Christmas Blessings to all parishioners.</p>
+<p>As we celebrate the coming of our Lord, I wish you a Blessed Christmas, and a New Year filled with the peace of Christ – Fr. David</p>
+<hr>
+<header class="ocr-parish-masthead" id="ocr-parish-curraha" data-parish-name="Curraha"><h2 class="ocr-parish-name">Curraha</h2><p class="ocr-parish-date">27/12/2026</p></header>
+<p class="page-label">Page 15</p>
+<p>WEEKEND MASSES</p>
+<h3 class="b-head">PARISH OFFICE</h3>
+<p>ARDCATH: 6:30PM (SAT VIGIL) TUES &amp; FRI: 1.00PM – 3.00PM</p>
+<p>CLONALVY: 10.00AM (SUNDAY)</p>
+<h4 class="b-sub">TELEPHONE</h4>
+<p>(01) 835 0136</p>
+<p>CURRAHA: 11:30AM (SUNDAY)</p>
+<h4 class="b-sub">EMAIL</h4>
+<p><a href="mailto:ACCPARISH@gmail.com" target="_blank" rel="noopener noreferrer">ACCPARISH@gmail.com</a></p>
+<p>CURATE: FR. STEVE CIUBOTARU</p>
+<h4 class="b-sub">WEB</h4>
+<p>CURRAHAPARISH.IE</p>
+<p><a href="mailto:FRSTEVECC@gmail.com" target="_blank" rel="noopener noreferrer">FRSTEVECC@gmail.com</a> <a href="tel:+353873379031" style="color:#1d4ed8;font-weight:600;">0873379031</a></p>
+<h4 class="b-sub">WEB</h4>
+<p>ARDCATH-CLONALVYPARISH.IE<br>
+PARISHES OF ST MARY’S ARDCATH, ST JOHN THE BAPTIST CLONALVY, ST ANDREW’S</p>
+<p>PASTORAL AREA OF ASHBOURNE, ARDCATH/CLONALVY, CURRAGHA, DUNSHAUGHLIN, RATOATH AND SKRYNE</p>
+<p>Parish Newsletter</p>
+<p>Holy Family of Jesus Mary &amp; Joseph</p>
+<p>27TH DECEMBER 2026</p>
+<p>Please pray for the soul of Kate O’Connor (Cushinstown) who was laid to rest during the week. May she rest in peace.</p>
+<p>Sunday 3rd Jan</p>
+<p>MINISTERS OF THE EUCHARIST</p>
+<p>MINISTERS OF THE WORD</p>
+<p>Ardcath 6.30pm Geraldine Wall | Trisha Fox</p>
+<p>Clonalvy 10.00am Margaret Andrews | Anne White</p>
+<p>Curraha 11.30am Gerard O’Connor | Paula Moran</p>
+<p>Baptism: God’s Holy Church joyfully welcomes Laura Michelle Wall, who was baptised in St Mary’s - Ardcath, last weekend.</p>
+<p>SUNDAY 27TH DECEMBER THE HOLY FAMILY OF JESUS, MARY AND JOSEPH</p>
+<p>Vigil Ardcath 6.30pm People of the Parish</p>
+<p>Sunday Clonalvy 10.00am A.V. Sean Whyte</p>
+<p>A.V. Annie &amp; Dan Collins</p>
+<p>Sunday Curraha 11.30am D.M. Crehan family</p>
+<p>A.V. Colm McManus</p>
+<p>A.V. Con Egan</p>
+<p>D.M. Wall family</p>
+<p>Emma Holmes</p>
+<p>A.V. Christopher Lynch, Rem. wife Ita</p>
+<p>Mon 28th Curraha 7.30pm No Mass</p>
+<p>Tues 29th Clonalvy 9.30am No Mass</p>
+<p>Thurs 30th Curraha 9.30am No Mass</p>
+<p>Fri 1st Ardcath 9.30am No Mass</p>
+<p>SUNDAY 3RD JANUARY SECOND SUNDAY AFTER CHRISTMAS</p>
+<p>Vigil Ardcath 6.30pm Birthday Rem Ann Dunne</p>
+<p>A.V. Margaret Dunne Rem Dunne &amp; Fox Families</p>
+<p>A.V. Jimmy &amp; Maura Murphy</p>
+<p>A.V. James, Margaret &amp; Noel Murphy</p>
+<p>Sunday Clonalvy 10.00am</p>
+<p>Sunday Curraha 11.30am A.V. Jack &amp; Alice Plunkett</p>
+<p>A.V. Colin Nall</p>
+<p>PARISH COLLECTIONS 31.10.26 and 01.11.26</p>
+<p>Ardcath Clonalvy Curraha</p>
+<p>THANK YOU</p>
+<p>Offertory € 170.87 €204.50 € 282.05</p>
+<p>FOR YOUR GENEROUS SUPPORT</p>
+<p>Envelopes € 170.00 € 10.00 € 260.00</p>
+<p>OF THE WORK AND UPKEEP</p>
+<p>Offerings € 138.00 € 20.00 € 160.00</p>
+<p>OF OUR PARISH</p>
+<p>MASS DIARY 2027: Don’t let important anniversaries and intentions pass unnoticed.</p>
+<p>Our new Mass Diary is open, and now is a good time to arrange Masses for loved ones, special intentions, thanksgiving, or those needing prayer.</p>
+<p>A Mass is a precious spiritual gift, bringing the people and concerns we carry in our hearts before God.</p>
+<p>WELCOME TO OUR PARISH! You have arrived in a rural Catholic community living the Gospel through Eucharist, prayer, and charity.</p>
+<p>Rooted in faith and Irish heritage. Journeying together in Christ: spreading faith, nurturing communion, sharing God’s blessings.</p>
+<p>May you feel as good as possible among us and benefit from this experience!</p>
+<p>PRAYER BEFORE THE CRIB: Come before the Christmas crib with joy and gratitude, welcoming Jesus, God-with-us, into your heart and home.</p>
+<p>May His birth renew our faith, deepen our love, and inspire kindness and hospitality.</p>
+<p>Bring your hopes and prayers to our heavenly Father, trusting His mercy and guidance as we journey together towards lasting peace and joy.</p>
+<p>GRATEFUL WISHES: To everyone who serves and supports our parish, thank you.</p>
+<p>From preparing our churches to enriching our masses and sustaining our community, your generosity makes a difference.</p>
+<p>Your friendship and kindness to me personally mean more than words can express.</p>
+<p>May the Christ Child bless you and your families with Christmas peace and joy.</p>
+<p>Fr. Steve</p>
+<p>CHRISTMAS BOOKS: Discover three beautifully illustrated Christmas treasures!</p>
+<p>The Road to Bethlehem follows faithful animals to the Nativity.</p>
+<p>The Spider Who Saved Christmas celebrates humble courage and divine protection.</p>
+<p>The Sparrow Who Fell to the Ground reveals grace through bravery.</p>
+<p>Beautifully illustrated and rich in faith, these stories make perfect gifts to inspire wonder and joy this Christmas season.</p>
+<p>HOLY FAMILY: On this Feast of the Holy Family, we entrust our families to Jesus, Mary and Joseph.</p>
+<p>We remember newlyweds, couples celebrating silver, golden and diamond anniversaries, and families struggling with hardship, illness or division.</p>
+<p>May the Holy Family intercede for us, strengthening every marriage, healing wounded relationships and filling our homes with patience and peace.</p>
+<p>A HEART THAT LISTENS: My gift to you is a heart-shaped ear: a promise to listen from heart to heart.</p>
+<p>Help us walk together by completing this short questionnaire: <a href="https://forms.gle/TCMiTMYiUXQnuFCz5" target="_blank" rel="noopener noreferrer">https://forms.gle/TCMiTMYiUXQnuFCz5</a>. Your voice matters and will guide our parish mission.</p>
+<p>Reflect on your faith and share your thoughts by January 31, 2027. It takes just 5 minutes.</p>
+<p>Thank you.</p>
+<p>THANK YOU: To everyone who helped make our Christmas Celebration memorable, our deepest gratitude.</p>
+<p>Your kindness, generosity, hard work, and joyful participation created something truly special for our parish family.</p>
+<p>We appreciate every helping hand and every generous heart.</p>
+<p>May the Christ Child reward your goodness and bless your homes with lasting peace, and joy.</p>
+<h3 class="b-head">PARISH OFFICE</h3>
+<p>CHRISTMAS BREAK: As our parish office closes for Christmas, we extend heartfelt thanks to Lorna, our wonderful parish secretary, for her tireless work and generous service throughout the year.</p>
+<p>We wish her a peaceful, happy Christmas and a well-earned rest. The office will reopen on Tuesday, 5 January 2027. With warmest Christmas wishes to all!</p>
+<p>FAREWELL 2026: As we bid farewell to 2026, we look back with gratitude for every blessing received, every kindness shared, and every challenge overcome.</p>
+<p>Through moments of joy and difficulty, God has walked beside us.</p>
+<p>May we carry forward thankful hearts, renewed faith, and the hope of brighter days, embracing 2027 with peace and trust.</p>
+<p>ANNO DOMINI 2027! As we welcome the Year of Our Lord 2027, let gratitude inspire renewed faith and purpose.</p>
+<p>A new year, a fresh opportunity to grow closer to God!</p>
+<p>Begin with gratitude, prayer, and trust in the Holy Spirit.</p>
+<p>Discover the beauty of Scripture, pray the Rosary, serve your parish, and share Christ’s love.</p>
+<p>May 2027 bring renewed faith, generous hearts, stronger families, and abundant blessings for all.</p>
+<p>CATECHISM IN A YEAR PODCAST: Make 2027 a year of spiritual growth!</p>
+<p>Join The Catechism in a Year podcast and explore Catholic faith, teaching, and tradition in 365 inspiring daily episodes.</p>
+<p>Listen anytime, anywhere, and discover a deeper understanding of God’s love.</p>
+<p>Get your free reading plan at Ascension Press. Your faith journey begins today!</p>
+<p>POPE LEO XIV: CHRISTMAS MESSAGE 2026: This Christmas 2026, Pope Leo XIV’s message of hope invites us to celebrate the birth of Jesus with renewed faith and joyful hearts.</p>
+<p>As families and communities gather, may the light of Christ bring peace to our world, comfort to those in need and a spirit of kindness, generosity and love to all this Christmas season.</p>
+<p>ZERO A.D. brings the Gospel story of Christ’s birth to the screen through Mary, Joseph,</p>
+<p>Jesus, and the threat of Herod. For Catholics, it can become an invitation to rediscover the mystery of the Incarnation: God enters human vulnerability, Mary trusts, Joseph protects, and Christ comes not with worldly power, but salvation and love.</p>
+<p>FAITH IN ACTION: Sincere thanks to the generous person who recently cleaned our candle shrine in Curraha.</p>
+<p>It may seem a simple gesture, but such initiative speaks beautifully.</p>
+<p>How blessed we are to have people who quietly see a need, respond generously, and make our sacred spaces beautiful.</p>
+<p>May this wonderful example inspire many more acts of loving service.</p>
+<p>Thanks to the generous donor who has sponsored the Bulletin for January 2027.</p>
+<p>Bulletin: We welcome relevant parish and local news for inclusion in our bulletin, subject to space, editorial approval and deadlines.</p>
+<p>Curraha (Ardcath) <a href="https://currahaparish.ie/bulletin/" target="_blank" rel="noopener noreferrer">https://currahaparish.ie/bulletin/</a></p>
+<hr>
+<header class="ocr-parish-masthead" id="ocr-parish-drogheda-st-mary-s" data-parish-name="Drogheda (St Mary&#x27;s)"><h2 class="ocr-parish-name">Drogheda (St Mary&#x27;s)</h2></header>
+<p class="page-label">Page 16</p>
+<p>Priests:</p>
+<p>Fr. John Conlon P.P.</p>
+<p>Fr. Derek Ryan C.C. Priest on Duty</p>
+<p>Fr. Emmanuel Ibitoye A.P.</p>
+<h3 class="b-head">MASS TIMES</h3>
+<p>SUNDAY: 9:00am, 11:00am, 7:00pm</p>
+<p>MONDAY TO FRIDAY: 8:00am &amp; 10:00am</p>
+<p>SATURDAY: 10:00am HOLYDAYS: 8:00am, 10:00am &amp; 7:00pm</p>
+<p>Mass Intentions for Sunday 20th December - 27th December 2026</p>
+<p>Fourth Sunday of Advent</p>
+<p>Sun 20th 9am Kieran Collier; Mary Nolan &amp; Matt Nolan Jnr; James Caffrey;</p>
+<p>11am Raymond Cooney; Tony &amp; Marie Wade; Noreen &amp; Michael Power; George Durnin; Niall Mooney;</p>
+<p>Bernard &amp; Catherine Reynolds &amp; deceased members of the Reynolds family; Frank &amp; Una Leonard</p>
+<p>&amp; deceased members of the Leonard family; Rose Henry; James, Kathleen &amp; Denis McQuillan; Con</p>
+<p>Duffy; Maureen, Oliver, Agnes &amp; Thomas Halpin; Deceased members of the Leech &amp; Williams</p>
+<p>Families, Anna Carton; John Caffrey &amp; deceased members of the Whearty &amp; Caffrey families;</p>
+<p>Larry &amp; Carmel McEntee, Cahill &amp; Betty Carson, Mick &amp; Maisie Owens; Bernard Bowden &amp; deceased members of Bowden &amp; Doyle families;</p>
+<p>12:30pm Polish Mass</p>
+<p>7pm Marino Almeida Birthday Remembrance:</p>
+<p>Mon 21st 8am Laura Bathe &amp; Michael Bathe Junior;</p>
+<p>10am - Brigid Allen; Marino Almeida;</p>
+<p>Tues 22nd 8am - 10am -</p>
+<p>Wed 23rd 8am Mary Ann Prendergast &amp; deceased relatives; Aine Daly; Rose Teelan &amp; family;</p>
+<p>10am James &amp; Rose Teelan, Eileen Harty, Jean Cooney, Tony Teelan, Mary Daly;</p>
+<p>Michael &amp; Nora Commons; Deceased members of Gallagher &amp; Murray families</p>
+<p>Thur 24th 10am See List at back of Church</p>
+<p>12.00 Midnight Mass</p>
+<p>Fri 25th 9am Joe &amp; Teresa Smith; Dorrie &amp; James Woods; Tom &amp; Sarah Reilly;</p>
+<p>11am Ann Black: Oliver Judge and the Judge family; Gerard Black and the Black family; Seamus Branigan;</p>
+<p>Noel MacQuillan Birthday remembrance;</p>
+<p>Sat 26th 10am Hugh Byrne; Jim &amp; Margaret Byrne; Deceased members of the Byrne &amp; Browne families;</p>
+<p>Sun 27th 9am Dan Breen &amp; deceased relatives;</p>
+<p>11am Michael Hughes First Anniversary; Marie Wade; Michael Everitt; Michael &amp; Rose McEvoy;</p>
+<p>Derek Gavin Birthday remembrance;</p>
+<p>7pm -</p>
+<p>St Mary’s Parish, Drogheda A92 XO96</p>
+<p>St. Mary’s Parish Office, 24, James Street. 9834587</p>
+<p>St. Mary’s Presbytery, Dublin Road. 9838347</p>
+<p>Website: <a href="https://www.stmarysdrogheda.ie" target="_blank" rel="noopener noreferrer">www.stmarysdrogheda.ie</a></p>
+<h4 class="b-sub">Email</h4>
+<p><a href="mailto:stmarysdrogheda@gmail.com" target="_blank" rel="noopener noreferrer">stmarysdrogheda@gmail.com</a></p>
+<p>Confessions: Saturday after 10am Mass &amp; Sunday after 7:00pm Mass</p>
+<p>Baptisms: Saturday 11:00am &amp; Sunday 2:00pm; Call Parish Office</p>
+<p>Adoration: Every Thursday &amp; Friday from 10am-7pm in St Mary’s</p>
+<p>Blessed Sacrament Chapel</p>
+<p>Supporting St. Mary’s Parish:</p>
+<p>Sun 13th Dec. Offertory: €1,605.00</p>
+<p>Dev. Fund: €820.00</p>
+<p>Scan to donate St Mary’s:</p>
+<p>If you have no cash you can just scan your phone over this QR code to contribute to the basket collection.</p>
+<p>Prayer For Vocations in the Diocese of Meath</p>
+<p>We pray that our diocesan seminarians and the men considering a vocation will echo Mary&#x27;s &quot;Yes&quot; to the Lord&#x27;s call to them to serve the Church as priests.</p>
+<p>CHRISTMAS CARDS: Thank you to all our volunteers who are in the process of delivering Christmas Cards around the Parish.</p>
+<p>We will endeavor to get as many cards delivered as possible.</p>
+<p>There will be cards available at the back of the Church if you haven’t received one.</p>
+<p>Fr. John, Fr. Derek &amp; Fr. Emmanuel would like to take this opportunity to wish every parishioner a very Happy and Peaceful Christmas.</p>
+<p>We would like to thank everyone for their kindness and support in so many ways throughout the year. With every Blessing.</p>
+<p>Fr. John, Fr. Derek &amp; Fr. Emmanuel</p>
+<p>Christmas - Parish Office Opening Hours N.B. The office will close at 5pm on Tuesday 22nd December and reopen on Tuesday 5th January.</p>
+<p>Christmas Mass Bouquet Cards: are now available in St. Mary’s Parish Office and in the Sacristy of Holy Family Church</p>
+<p>Holy Family Mass Intentions 19th December - 27th December 2026</p>
+<p>Fourth Sunday of Advent</p>
+<p>Sat 19th 7.30pm See List at back of the Church</p>
+<p>Sun 20th 10am Brendan Sherry; Tony Murray &amp; deceased members of the Murray &amp; Kelly family; Noel &amp; Marie Cunningham; Andy &amp; Eileen Donnelly; Peter Moore &amp; his daughter Martina; Noeleen Brannigan;</p>
+<p>12pm See List at back of the Church</p>
+<p>Mon 21st 10am Val, Joe &amp; Anna Vaughey; Patrick &amp; Maureen McDonnell; Paul, Benny &amp; Patricia Smith; Mae &amp; Paul Hoey; Shaun Hoey; Olive Coady (Née Hoey) &amp; deceased members of the Hoey family; Anna</p>
+<p>Branigan; Henry Gray &amp; deceased members of the Gray &amp; Branigan family; Birthday Intention;</p>
+<p>Tues 22nd 10am Nellie McDonnell; Liam &amp; Aine Higgins; Tony Murray;</p>
+<p>Wed 23rd 10am Deceased members of the McNeill &amp; Browne families; Frank, Bridget &amp; Jim McNally; Roy, Peggy &amp; Paddy Floody; Peter &amp; Patricia McCullough; Kevin &amp; Maisie Fox; Margaret &amp; Valerie McElligott;</p>
+<p>Karoline &amp; Jim Murray; Ronan Byrne &amp; deceased members of the Everitt &amp; Byrne families;</p>
+<p>Thurs 24th 4pm Children’s Mass</p>
+<p>7.30pm Elizabeth Clarke First Anniversary; Paddy Plunkett; Thomas &amp; Bernadette Finnegan; Lily Thomas;</p>
+<p>Tommy Fallon &amp; deceased members of the Fallon family; Tom &amp; Nora Kavanagh &amp; deceased family members; Frank &amp; Bridget McCague &amp; deceased family members; Fintan &amp; Esther Brennan</p>
+<p>&amp; deceased family members; Tom Heavey &amp; his son Thomas; Matt &amp; Kathleen Davis &amp; deceased members of the Heavey and Davis families; Holy Souls;</p>
+<p>Fri 25th 10am See List at back of the Church</p>
+<p>12pm See List at back of the Church</p>
+<p>Sat 26th 7.30pm John Brennan &amp; deceased family members; Malachy &amp; Margaret Finnegan; Terry McCabe;</p>
+<p>Sun 27th 10am Anne &amp; James Brady; Dan &amp; Marie Connor &amp; deceased members of the Donagh &amp; Rice families; Mary &amp; George Cunningham; Mary Faulkner; Tom, Derek &amp; Fiona Faulkner; William Reilly;</p>
+<p>Annette Faulkner; Patricia &amp; Richard Benton; Rose McKenna; Special Intention;</p>
+<p>12pm Agnes &amp; Christy O’Neill; Lil &amp; Jim Rath; Patrick &amp; Elizabeth Callaghan; Paddy, Eugene &amp; Kit</p>
+<p>Callaghan; Brigid Gaffney; Noel O’Connor;</p>
+<p>Parish Activities:</p>
+<p>Eucharistic Adoration: Daily: 3.00pm- with Divine Mercy Chaplet &amp; Holy Rosary</p>
+<p>Baptisms: Sat – 12pm; Sun – 12.45pm; call Parish Office.</p>
+<p>Confessions: Saturday at 7pm before Vigil Mass.</p>
+<p>Mass intentions: Call into sacristy or leave a message on (041) 9831991.</p>
+<p>Prayer for Vocations &amp; Priests: Fr. Willie Doyle Prayer Group: Hymns, Holy</p>
+<p>Rosary, Reflection, Litany for Priests 7pm – 8pm every Thursday.</p>
+<h3 class="b-head">MASS TIMES</h3>
+<p>SATURDAY VIGIL: 7:30pm</p>
+<p>SUNDAY: 10:00am &amp; 12:00pm</p>
+<p>MONDAY TO FRIDAY: 10:00am</p>
+<p>HOLYDAYS: 10:00am</p>
+<p>Holy Family Parish, Drogheda A92 P263</p>
+<p>Phone: <a href="tel:+353419831991" style="color:#1d4ed8;font-weight:600;">041-9831991</a></p>
+<p>Website: <a href="https://www.holyfamilydrogheda.ie" target="_blank" rel="noopener noreferrer">www.holyfamilydrogheda.ie</a></p>
+<h4 class="b-sub">Email</h4>
+<p><a href="mailto:holyfamilyballsgrove@outlook.ie" target="_blank" rel="noopener noreferrer">holyfamilyballsgrove@outlook.ie</a></p>
+<p>Supporting Holy Family:</p>
+<p>Sun 13th Dec. Offertory: €2,095.00</p>
+<p>A prayer for those who died in the Parish recently</p>
+<p>Joe Leonard, Hazel Lane; Oliver Cunningham, Grange Rath;</p>
+<p>Nicky Murray, Ballsgrove: Danny O’Donoghue, Carrickmacross;</p>
+<p>May they rest in peace.</p>
+<p>Scan to donate Holy Family:</p>
+<p>If you have no cash you can just scan your phone over this QR code to contribute to the basket collection.</p>
+<p>Holy Family Christmas Raffle: Raffle tickets are €2 per line and can be purchased from Mary McNally in the Sacristy. Some fantastic hampers to be won!</p>
+<p>Leading the singing in Holy Family this Christmas:</p>
+<p>Christmas Eve 7.30pm - Orla McDermott &amp; Cathal O’Malley</p>
+<p>Christmas Day 10am - Amie Dyer</p>
+<p>Christmas Day 12pm - St Cecelia’s Choir</p>
+<p>Christmas Eve Mass in Holy Family will be signed in ISL by Cormac Leonard</p>
+<p>Children’s Mass on Christmas Eve - Holy Family Church will once again host a children’s Mass on Christmas Eve at 4pm. Music will be provided by St. Paul’s N.S. Choir and children are invited to bring their favorite Teddy Bear to Mass.</p>
+<p>A special visitor may be joining us at the end of our celebration.</p>
+<p>All are welcome.</p>
+<p>Drogheda (St Mary's &amp; Holy Family) <a href="https://stmarysdrogheda.ie/" target="_blank" rel="noopener noreferrer">https://stmarysdrogheda.ie/</a></p>
+<hr>
+<header class="ocr-parish-masthead" id="ocr-parish-drumconrath" data-parish-name="Drumconrath"><h2 class="ocr-parish-name">Drumconrath</h2><p class="ocr-parish-date">27/12/2026</p></header>
+<p class="page-label">Page 17</p>
+<p>Home Event The Holy Family</p>
+<p>The Holy Family</p>
+<p>December 1, 2026</p>
+<p>1–2 minutes</p>
+<p>Liturgical celebration during Christmas. Rank: Feast.</p>
+<p>/ /</p>
+<p>Today’s Mass</p>
+<p>Sunday, 27 December 2026</p>
+<p>Church of St Brigid and Patrick, Meath Hill</p>
+<p>Home Our Parish Prayer Mass Sacraments News Bereavement</p>
+<p>Notices Groups Donate Contact Us</p>
+<hr>
+<p class="page-label">Page 18</p>
+<p>10:00AM</p>
+<p>Church of St Peter and Paul, Drumconrath</p>
+<p>11:15AM</p>
+<p>(Sunday Mass)</p>
+<p>(Sunday Mass)</p>
+<h3 class="b-head">Parish Events</h3>
+<p>The Holy Family</p>
+<p>Sunday, Dec 27</p>
+<p>Holy Innocents, martyrs</p>
+<p>Monday, Dec 28</p>
+<p>Feast of the Day</p>
+<p>Feast: The Holy Family</p>
+<p>Liturgical colour: White</p>
+<p>Rank: Feast</p>
+<p>Today’s Readings</p>
+<p>First Reading: Isaiah 62:1-5</p>
+<p>Responsorial Psalm: Ps 88:4-5, 16-17 ,27. 29</p>
+<p>Second Reading: Titus 2:11-14</p>
+<p>Gospel Acclamation: Lk 2:14</p>
+<p>Gospel: Matthew 1:1-25</p>
+<p>Liturgical Details</p>
+<p>Date: December 27, 2026</p>
+<p>Liturgical Season: Christmas</p>
+<p>Sunday Cycle: B</p>
+<hr>
+<p class="page-label">Page 19</p>
+<p>Weekday Cycle: Season</p>
+<p>Liturgy of the Hours: Volume I</p>
+<p>Today’s Rosary</p>
+<p>The Joyful Mysteries</p>
+<p>1. The Annunciation</p>
+<p>2. The Visitation</p>
+<p>3. The Nativity</p>
+<p>4. The Presentation</p>
+<p>5. Finding Jesus in the Temple</p>
+<p>Popular Links</p>
+<p>Useful Links</p>
+<p>A collection of useful links and resources</p>
+<p>Social Links</p>
+<p>Our Parish Social Media accounts, follow them to stay up to date!</p>
+<p>Our Diocese</p>
+<p>About Donate Parish Newsletter Mass Readings Mass Times Contact Us</p>
+<h3 class="b-head">Parish Office</h3>
+<p>Visit Diocese of Meath</p>
+<p>Visit Vatican Website</p>
+<hr>
+<p class="page-label">Page 20</p>
+<p>Search the website</p>
+<p>Search... Search</p>
+<p>Mass &amp; Prayer</p>
+<p>Parish Life</p>
+<p>Sacraments</p>
+<h3 class="b-head">Parish Office</h3>
+<h3 class="b-head">Mass Times</h3>
+<p>Online Live Mass</p>
+<p>Mass Readings</p>
+<p>Prayer Library</p>
+<p>Morning Prayer</p>
+<p>Evening Prayer</p>
+<p>About Us</p>
+<p>Photo Gallery</p>
+<h3 class="b-head">Parish News</h3>
+<p>Parish Newsletter</p>
+<p>Events</p>
+<p>Schools</p>
+<p>Baptism</p>
+<p>Reconciliation</p>
+<p>Eucharist</p>
+<p>Confirmation</p>
+<p>Marriage</p>
+<p>Anointing</p>
+<p>Priesthood</p>
+<p>Bereavement</p>
+<hr>
+<p class="page-label">Page 21</p>
+<p>Drumconrath, Navan, Co. Meath C15 X432</p>
+<p><a href="tel:+353416854146" style="color:#1d4ed8;font-weight:600;">041 6854146</a></p>
+<p><a href="mailto:info@drumconrathparish.ie" target="_blank" rel="noopener noreferrer">info@drumconrathparish.ie</a></p>
+<p>Designed with Greenberry by Bernard McWeeney</p>
+<p>All rights reserved. Part of the Diocese of Meath</p>
+<p>Privacy Policy</p>
+<p>Accessibility</p>
+<p>Safeguarding Login</p>
+<hr>
+<header class="ocr-parish-masthead" id="ocr-parish-duleek" data-parish-name="Duleek"><h2 class="ocr-parish-name">Duleek</h2><p class="ocr-parish-date">27/12/2026</p></header>
+<p class="page-label">Page 22</p>
+<p>DULEEK-BELLEWSTOWN PARISH NEWSLETTER 27TH DECEMBER 2026</p>
+<p>Fr. Stephen Kennedy IVE, Adm.</p>
+<p>FEAST OF THE HOLY FAMILY OF JESUS, MARY &amp; JOSEPH - YEAR B</p>
+<p>Fr. Brendan O’Rourke IVE, C.C.</p>
+<p>Parochial House, Parish Secretary:</p>
+<p>Duleek, Caroline Doyle</p>
+<p>Co Meath, A92 E085</p>
+<h4 class="b-sub">Tel</h4>
+<p><a href="tel:+353419823205" style="color:#1d4ed8;font-weight:600;">041-9823205</a></p>
+<p><a href="https://www.duleekbellewstownparish.com" target="_blank" rel="noopener noreferrer">www.duleekbellewstownparish.com</a>;</p>
+<h4 class="b-sub">email</h4>
+<p><a href="mailto:duleekparish@gmail.com" target="_blank" rel="noopener noreferrer">duleekparish@gmail.com</a></p>
+<p>Duleek is part of the Meath Diocesan Pastoral Area of Parish Office Hours:</p>
+<p>Beauparc, Slane &amp; Rathkenny. Tuesday: 10.00am - 4.00pm</p>
+<h3 class="b-head">MASS INTENTIONS</h3>
+<p>Wed &amp; Thurs: 9.00am - 4.00pm</p>
+<p>Saturday 26th December</p>
+<p>7.00pm Denise Bissett; Patrick &amp; Nancy Harris; Cahill &amp; Noreen</p>
+<p>O’Hara; Patrick &amp; Bernadette Harris.</p>
+<p>Sunday 27th December</p>
+<p>Feast of the Holy family of Jesus, Mary &amp; Joseph</p>
+<p>9.00am People of the Parish.</p>
+<p>10.00am</p>
+<p>(Bellewstown)</p>
+<p>Pat Joyce 1st Ann; Adrian Ludlow 1st Ann; Tommy Arnold;</p>
+<p>Lar, Larry &amp; Christina Brien &amp; dec. family.</p>
+<p>12.00pm People of the Parish.</p>
+<p>Monday 28th December</p>
+<p>Feast of the Holy Innocents</p>
+<p>9.30am People of the Parish.</p>
+<p>Tuesday 29th December 9.30am People of the Parish.</p>
+<p>Wednesday 30th December 9.30am</p>
+<p>(Bellewstown)</p>
+<p>People of the Parish.</p>
+<p>Thursday 31st December 9.30am People of the Parish.</p>
+<p>Friday 1st January</p>
+<p>Solemnity of Mary, the Holy</p>
+<p>Mother of God</p>
+<p>9.30am Parish List of the Dead (First Friday of the month).</p>
+<p>Saturday 2nd January</p>
+<p>10.00am People of the Parish (First Saturday of the month).</p>
+<p>7.00pm Sheila, Joe &amp; Paddy McKenna; Sally Piper.</p>
+<p>Sunday 3rd January</p>
+<p>Second Sunday of Christmas</p>
+<p>9.00am In thanksgiving for all volunteers in our Parish.</p>
+<p>10.00am</p>
+<p>(Bellewstown)</p>
+<p>Joe Mulvaney.</p>
+<p>12.00pm Maura &amp; Larry Flynn &amp; dec family; Paddy &amp; Mary Gorevan;</p>
+<p>George &amp; Dorie Ryan &amp; dec family; Declan Murray;</p>
+<p>Jim &amp; Delia Murray &amp; dec family.</p>
+<p>THROUGH BAPTISM WE WELCOME INTO OUR FAITH COMMUNITY: Ella Mae McKenna; Luca Cole Bilei.</p>
+<p>FEAST OF THE HOLY FAMILY OF JESUS, MARY &amp; JOSEPH</p>
+<p>Today we celebrate the Feast Day of the Holy Family.</p>
+<p>We recall that God Himself was born into a human family, with the Blessed Virgin Mary as mother, and St. Joseph as foster-father.</p>
+<p>Today we ask God to bless all of the families in our parish in a special way, as we seek to imitate the virtues which we admire in the Holy Family: love, unity, patience, and generosity.</p>
+<p>PRAYER TO THE HOLY FAMILY</p>
+<p>Jesus, Son of God and Son of Mary, bless our family; help us to put You at the centre of our family, so that we may experience the love that you experienced in the Holy Family.</p>
+<p>Mary, Mother of Jesus, nourish our family with Your faith and love; help us to be pure, kind, gentle, and self-sacrificing.</p>
+<p>St. Joseph, Spouse of Mary and foster father of Jesus, protect our family and keep it safe from harm; obtain for all fathers the grace of strength, wisdom, and prudence.</p>
+<p>Holy Family of Nazareth: Make our family and home more and more like Yours, a place of communion, prayer, and peace, until we are one family in heaven with You.</p>
+<p>SOLEMNITY OF MARY, THE MOTHER OF GOD &amp; WORLD DAY OF PEACE – 1ST JANUARY</p>
+<p>As well as being New Year’s Day, the 1st of January is a special feast day in our church calendar, in which we celebrate Mary as the Mother of God.</p>
+<p>This feast day dates back to the Council of Ephesus in the year 431 AD, when the Divine Maternity was solemnly declared for the first time as dogma of the Catholic Church.</p>
+<p>We pray in a special way to Our Lady on this day, and ask her to pray for us and for our parish.</p>
+<p>This day is also the World Day of Peace, in which we ask God to bring peace to all areas of the world afflicted by war and conflict.</p>
+<p>In his message for the World Day of Peace, Pope Leo XIV says: “I invite everyone to experience the challenges of our time as an opportunity to rediscover the importance of personal responsibility, so as to make informed and just choices.</p>
+<p>Not choices for death, but choices for life.</p>
+<p>Not choices of hatred and revenge, but choices of love and forgiveness.” - Message for World Day of Peace, 1st January 2027.</p>
+<p>FIRST FRIDAY &amp; FIRST SATURDAY MASSES</p>
+<p>The First Friday of the month of January falls on 1st January, and Mass will be celebrated as usual at 9.30am in St. Cianan’s Church for all of those on our Parish List of the Dead.</p>
+<p>On 2nd January, there will be Mass at 10.00am for the First Saturday of the Month.</p>
+<p>This will be a votive Mass of the Blessed Virgin Mary, in accordance with the desires of Our Lady of Fatima.</p>
+<p>The monthly sick calls will take place on the following Friday: the 8th of January.</p>
+<p>PARISH OFFICE CLOSED FOR A CHRISTMAS BREAK</p>
+<p>The parish office will remain closed for the next week, and will reopen once more on Tuesday 5th January.</p>
+<p>We wish Caroline, our parish secretary, a very happy Christmas and thank her for all of her invaluable work in our parish office over this past year.</p>
+<p>THANK YOU TO ALL OF OUR PARISH VOLUNTEERS</p>
+<p>As 2026 concludes, a word of thanks is expressed to all of our parish volunteers.</p>
+<p>You have helped to ensure that this year’s Christmas ceremonies were beautifully and meaningfully celebrated in our churches.</p>
+<p>We thank you for your help not only now but throughout the past year.</p>
+<p>It is by people being involved in their parish in a voluntary capacity that the faith community is strengthened, and that the Gospel message of Christ can spread to others.</p>
+<p>On behalf of all parishioners, thank you!</p>
+<p>The 9.00am Mass next Sunday (3rd January) will be offered in thanksgiving for your role.</p>
+<p>PRAYERS FOR THE FAITHFUL DEPARTED</p>
+<p>We pray for Jane (Jean) McKenna, Gaskinstown Lane, Duleek who passed away last week.</p>
+<p>We also pray for Radar Boyaryn, Mill Race, whose funeral will take place in St. Cianan’s on Tuesday at 11.00am. Eternal rest grant unto them O Lord, and let perpetual light shine upon them.</p>
+<p>May they rest in peace.</p>
+<p>HAPPY NEW YEAR!</p>
+<p>Fr Stephen and Fr Brendan wish all of our parishioners every blessing for 2027. Many thanks once again for your support, and may God grant you every grace for the new year!</p>
+<p>ADORATION &amp; EUCHARISTIC BENEDICTION</p>
+<p>SACRAMENT OF CONFESSION</p>
+<p>St. Cianan’s, Duleek Bellewstown St. Cianan’s, Duleek Bellewstown</p>
+<p>Tuesday 6.00pm - 7.00pm Saturday 6.00pm – 7.00pm</p>
+<p>Wednesday 8.30am - 9.30am Sunday 10.45am – 11.15am</p>
+<p>Saturday 5.00pm – 6.00pm</p>
+<p>TO ASSIST AT THE MASSES</p>
+<p>All kindly check in at the sacristy before Mass</p>
+<p>ST. CIANÁN’S MINISTERS OF THE WORD 27TH DEC &amp; 3RD JAN</p>
+<p>Saturday Vigil Sam Power &amp; Geraldine Little Sun. 9am James McKenna &amp; Frank Ryan Sun 12noon Lily Murray &amp; John Heeney</p>
+<p>ST. CIANÁN’S MINISTERS OF HOLY COMMUNION 2ND &amp; 3RD JAN - TEAM C</p>
+<p>Sat Vigil 7pm Debbie O’Sullivan; Rosemary Reilly; Sam Power Sun. 9am Billy Doyle &amp; William Maguire</p>
+<p>Sun 12noon Henry Clifford; Una McGuinness; Olga Hunt.</p>
+<p>ST. THÉRÉSE’S MINISTER OF THE WORD SUNDAY 3RD JAN Joe Collins</p>
+<p>MINISTERS OF HOLY COMMUNION SUNDAY 3RD JAN Sindy Nelson &amp; Rose Forbes</p>
+<h3 class="b-head">SUNDAY MASS</h3>
+<p>PLATE COLLECTION 20th Dec: € 1,226.38</p>
+<p>SHRINES (Duleek): € 118.62</p>
+<p>PARISH DEVELOPMENT FUND: € 636.80</p>
+<p>Duleek Parish Development: IBAN IE26 AIBK 9323 9604 1618 61</p>
+<p>If you prefer to use this QR just scan your phone over it.</p>
+<hr>
+<header class="ocr-parish-masthead" id="ocr-parish-dunboyne-kilbride" data-parish-name="Dunboyne &amp; Kilbride" data-seen-for="2026-12-27" data-also-printed="2026-12-20"><h2 class="ocr-parish-name">Dunboyne &amp; Kilbride</h2><p class="ocr-parish-date">20/12/2026</p></header>
+<p class="page-label">Page 23</p>
+<h3 class="b-head">Parish Office</h3>
+<p>Hours:</p>
+<p>Monday, Tuesday, Thursday &amp; Friday (closed Wednesday)</p>
+<p>9.30 am – 2.30 pm</p>
+<h4 class="b-sub">Email</h4>
+<p><a href="mailto:dunboynekilbride.parish@gmail.com" target="_blank" rel="noopener noreferrer">dunboynekilbride.parish@gmail.com</a>.</p>
+<p>Website: <a href="https://www.dunboynekilbrideparish.org" target="_blank" rel="noopener noreferrer">www.dunboynekilbrideparish.org</a>.</p>
+<p>Mass Intentions: Dunboyne.</p>
+<p>Intentions: Kilbride.</p>
+<p>Saturday 7 pm John Doyle (Month’s Mind) | Phil &amp; Eileen Connell | Cissie &amp; Alfie Carton |</p>
+<p>Joseph, Olive &amp; Brendan Greene | Declan Darcy | Peggy &amp; Christy Hanley.</p>
+<p>Sunday 9 am Kathleen Reilly &amp; deceased members of the O’Toole Family.</p>
+<p>11.30 am Des Caprani (Month’s Mind) | Patricia Mitchell (1st Anniversary) |</p>
+<p>Michael Murray | Tom, Pat, Barney &amp; Annie Yourell.</p>
+<p>Monday 9 am Daire Lynch.</p>
+<p>Tuesday 9 am Dom Oliver Farrell &amp; Laurence Branigan.</p>
+<p>Wednesday 9 am Nan Gannon (30th Anniversary) &amp; Matthew Gannon.</p>
+<p>Novena Mass to end abortion &amp; protect the life of the unborn.</p>
+<p>Thursday 9 am Christmas Eve. Packie Somers | Michael, Colm &amp; Leo O’Brien.</p>
+<p>5 pm Mass for the People of the Parish.</p>
+<p>7 pm Mass for the People of the Parish.</p>
+<p>9 pm Mass for the People of the Parish.</p>
+<p>Friday 9 am Christmas Day. Mass for the People of the Parish.</p>
+<p>11.30 am Tony Bastianiello | Mass for the People of the Parish.</p>
+<p>Saturday 11 am St. Stephens’s Day Christopher Ennis | Deceased members of the Tully Family &amp;</p>
+<p>Jim Fay.</p>
+<p>7 pm No Vigil Mass.</p>
+<p>Sunday 9 am Gerry Darcy (Month’s Mind) | Matt Dwyer &amp; Joseph &amp; Margaret Dwyer.</p>
+<p>11.30am Claire McDonnell | Kathleen Fenner | Elizabeth (Betty) Ryan |</p>
+<p>Paddy &amp; Frances Quinn &amp; James &amp; Mary Reilly.</p>
+<p>Parish of Dunboyne and Kilbride.</p>
+<p>Parish Grouping - Dunboyne Kilcloon Moynalvey</p>
+<p>Saturday 19th December 2026 – Sunday 27th December 2026</p>
+<h4 class="b-sub">Telephone</h4>
+<p>01-8255342.</p>
+<p>Saturday 6 pm Martin Quinn | Joe &amp; Marie O’Sullivan | Pat Fanning.</p>
+<p>Sunday 10 am Peggy &amp; Brendan Sutton.</p>
+<p>Thursday 7 pm Christmas Eve. Mass for the People of the Parish.</p>
+<p>Friday 10 am Christmas Day. Mass for the People of the Parish.</p>
+<p>Saturday 6 pm St. Stephens Day. No Vigil Mass.</p>
+<p>Sunday 10 am</p>
+<p>This week we celebrate the birth of Jesus Christ, a birth that reveals God’s greatest accomplishment.</p>
+<p>This week humanity knows that it is not here by some random act or by pure human choice but because of a magnificient and wonderful Divine blessing.</p>
+<p>The humble birth of Jesus Christ shows the world that every human being is a unique, incredible, blessed and infinitely loved child of God.</p>
+<p>God wants us to be who we are! There is no way that the world can reveal this eternal truth to us.</p>
+<p>All the world can do if offer us illusions and myths that entertain but do not redeem us.</p>
+<p>We would like to wish all our parishioners the peace and joy our Saviour was born to bring and we welcome those who are spending their first Christmas in our Parish.</p>
+<p>We would like also to thank all who have supported us during the past year.</p>
+<hr>
+<p class="page-label">Page 24</p>
+<h3 class="b-head">Eucharistic Adoration</h3>
+<p>Dunboyne - :</p>
+<p>No Eucharistic Adoration on Christmas Day.</p>
+<p>Adoration will resume on Friday 8th January 2027.</p>
+<p>Pray for vocations to the priesthood in our Diocese.</p>
+<p>Rosary and Prayer for Priests on Saturday morning at 9am before</p>
+<p>10 am Mass. All welcome.</p>
+<p>Divine Mercy Prayer Meeting in the Baptistery on Tuesdays at 7 pm. All welcome.</p>
+<p>Dunboyne Pioneer Association:</p>
+<p>If you are interested in joining.</p>
+<p>Please call <a href="tel:+353876182713" style="color:#1d4ed8;font-weight:600;">087 6182713</a>.</p>
+<p>Vincent&#x27;s Charity Shop opens</p>
+<p>Monday to Saturday from 10am to 4.30pm. Shop Phone number:</p>
+<p><a href="tel:+353833342873" style="color:#1d4ed8;font-weight:600;">083 3342873</a></p>
+<p>Need Help: Contact Freephone: - 1800 677777.</p>
+<p>Visiting the Sick: As the list of patients is no longer available to the priest at the hospital reception desks, if any member of your family is sick in hospital, nursing centre or at home and would like a visit from the priest please feel free to contact the Parochial House at any time at (01) 8255342</p>
+<p>Parish Development Envelopes for 2027:</p>
+<p>The present weekly envelope series are coming to an end. . The funds raised by this collection are used for the repairs and improvement of parish buildings.</p>
+<p>It is an essential source of funding for the parish.</p>
+<p>The new series has been prepared and is ready for distribution.</p>
+<p>We invite the people who so obligingly distribute the boxes, to collect them at the parish office.</p>
+<p>Alternatively, if families wish to collect their own box, they are welcome to do so from the parish office.</p>
+<p>If you do not receive a series of envelopes and wish to contribute to the parish building fund, you can contact the parish office, or collect a standing order form from the church.</p>
+<p>Our Facebook/Instagram page is dunboynekilbrideparish</p>
+<p>Kilbride GOAL Mile in Kilbride GFC Grounds, Kilbride.</p>
+<p>Please join the local community on 26th December at 12 noon for a fun meet up, run/jog/walk and cuppa and support the GOAL charity.</p>
+<p>The Vincent de Paul conference wish to acknowledge the successful collection this year with €2559.80 collected at both churches of this parish last W/E. Your generosity is much appreciated and will certainly make a positive difference to individuals and families in need.</p>
+<p>Sincere thank you.</p>
+<p>To make contact with SVP call Freephone 1800 677777</p>
+<p>Calling All Catholic Mothers in Ireland!</p>
+<p>Join Catholic Mothers Ireland – a supportive community where faith and family come together.</p>
+<p>Connect with like-minded mothers, share experiences, and grow spiritually through prayer, fellowship, and encouragement.</p>
+<p>Be part of something uplifting – you are not alone on this journey!Visit https:// <a href="https://www.catholicmothers.ie" target="_blank" rel="noopener noreferrer">www.catholicmothers.ie</a> to learn more.</p>
+<p>We reserve the right to edit notices that are submitted for publication in our weekly bulletin.</p>
+<h3 class="b-head">Community Notices</h3>
+<p>World Youth Day Seoul, Korea (27th July - 10th August 2027)</p>
+<p>(27th July - 10th August 2027)</p>
+<p>There are only a few places left to join the Meath group.</p>
+<p>If interested please contact your Parish Priest or further information is on <a href="https://www.dioceseofmeath.ie/youth" target="_blank" rel="noopener noreferrer">www.dioceseofmeath.ie/youth</a> or email <a href="mailto:meathyouth@gmail.com" target="_blank" rel="noopener noreferrer">meathyouth@gmail.com</a></p>
+<p>Safeguarding: Our safeguarding representatives are John Reynolds and Eleanor Healy.</p>
+<p>Contact: (01) 8255342</p>
+<p>COLLECTIONS</p>
+<p>Dunboyne Offertory Collection - €1,651.00</p>
+<p>Dunboyne Development - €1,840.00</p>
+<p>Kilbride Offertory - €355.00</p>
+<p>Kilbride Development - €310.00</p>
+<p>Rosary for children continues every Monday at 3pm in the church baptistery.</p>
+<p>A special invitation for grandparents to join us with their grandchildren.</p>
+<p>Everybody welcome.</p>
+<p>Christmas Masses: Dunboyne Church -</p>
+<p>Christmas Eve - 5.00pm, 7.00pm &amp; 9.00pm.</p>
+<p>Christmas Day - 9.00am &amp; 11.30am</p>
+<p>St. Stephen’s Day - 11.00 am (No Vigil Mass)</p>
+<p>Kilbride Church. Christmas Eve 7.00pm - Christmas Day - 10.00 am.</p>
+<p>St. Stephen’s Day - No Vigil Mass</p>
+<p>Christmas Offerings: Christmas Day is an Offerings Day for the priests of the parish. Please use the green envelope in your box of envelopes.</p>
+<h4 class="b-sub">Parish Office</h4>
+<p>The parish office will close on 22nd December and reopen on 4th January.</p>
+<hr>
+<header class="ocr-parish-masthead" id="ocr-parish-dunshaughlin-culmullen" data-parish-name="Dunshaughlin &amp; Culmullen" data-seen-for="2026-12-27" data-also-printed="2026-12-20"><h2 class="ocr-parish-name">Dunshaughlin &amp; Culmullen</h2><p class="ocr-parish-date">20/12/2026</p></header>
+<p class="page-label">Page 25</p>
+<p>NEWSLETTER</p>
+<p>Fourth Sunday of Advent</p>
+<p>Sunday the 20th December 2026</p>
+<p>Fourth Sunday of Advent</p>
+<p>On this Sunday when we light the fourth candle on our wreath we enter the final days of preparation for the Nativity of the Lord.</p>
+<p>The role of Mary in the Incarnation of the Word is celebrated.</p>
+<p>She is that House of David which God promised would be built according to His plan.</p>
+<p>The plan is revealed in Jesus Christ and is now known to all peoples.</p>
+<p>Confessions for Christmas</p>
+<p>Spiritual preparation involves prayer and the Sacrament of Reconciliation as we seek God’s saving love and forgiveness.</p>
+<p>Penance Service will be celebrated on Monday Dec 21st in Dunshaughlin Church at 7 pm. Confessions available from 7-8 pm with visiting priest.</p>
+<p>We encourage families with children to come along for the Sacrament on Monday evening.</p>
+<p>Christmas Masses</p>
+<p>Dunshaughlin Church Christmas Eve; Mass, 6 pm for families - young children</p>
+<p>Solemn Mass of the Nativity with Choir at 9 pm.</p>
+<p>(Carols before the Mass from 8pm)</p>
+<p>Christmas Day Masses; Dunshaughlin at 9 am and 12 noon.</p>
+<p>Christmas Eve Mass; Culmullen at 8 pm Christmas Day 10.30</p>
+<p>St Stephens Day Dunshaughlin; Mass at 10 am</p>
+<p>Vigil Mass in Culmullen for Sunday at 6 pm.</p>
+<p>(Please note no Vigil Mass on Sat in Dunshaughlin.)</p>
+<p>We Remember in Prayer</p>
+<p>The soul of Lena Walsh, Culmullen. May she rest in peace.</p>
+<p>Priests of the Parish;</p>
+<p>Fr Seán, P.P. 01- 825 9114. Fr Joe, P.A. 01- 824 1976</p>
+<h3 class="b-head">Parish Office</h3>
+<p>Telephone 01 - 825 9114 or Email <a href="mailto:office@dcparish.ie" target="_blank" rel="noopener noreferrer">office@dcparish.ie</a></p>
+<p>Monday to Friday (10am - 2 pm)</p>
+<p>Pastoral Centre; 01-802 4780</p>
+<p>Email <a href="mailto:pcmanager@dcparish.ie" target="_blank" rel="noopener noreferrer">pcmanager@dcparish.ie</a></p>
+<h3 class="b-head">Mass Times</h3>
+<p>Culmullen: Saturday Vigil Mass 6pm,</p>
+<p>Sunday 10:30am.</p>
+<p>Dunshaughlin: Saturday Vigil Mass 7pm,</p>
+<p>Sunday 9 am, 12 noon.</p>
+<h3 class="b-head">Weekday Masses</h3>
+<p>Culmullen: 9am, Dunshaughlin: 10am.</p>
+<p>Confessions: Dunshaughlin: Saturday 12noon - 1pm</p>
+<p>Dunshaughlin and Culmullen Parish</p>
+<p>(St Seachnall’s Pastoral Area)</p>
+<p>Website <a href="https://www.dunshaughlin-culmullenparish.ie" target="_blank" rel="noopener noreferrer">www.dunshaughlin-culmullenparish.ie</a></p>
+<hr>
+<p class="page-label">Page 26</p>
+<p>Mass Intentions for the coming week</p>
+<p>Bambinelli Sunday</p>
+<p>Blessing of the baby Jesus figures at Masses today.</p>
+<p>Mass Servers</p>
+<p>We invite our Mass Servers to join us for Masses on Christmas Eve and Christmas Day.</p>
+<p>Culmullen Christmas Meet and Greet</p>
+<p>Our Christmas Meet and Greet, including our Christmas raffle, will be held in Culmullen Hall, this Sunday, 20th December, after 10:30 Mass.</p>
+<p>Chat with fellow parishioners over tea, coffee and festive treats.</p>
+<p>St. Vincent de Paul</p>
+<p>On behalf St. Brigid’s Conference of St. Vincent de Paul thanks to all who contributed to our Annual Church Gate Collection. The amounts raised are as follows:</p>
+<p>Dunshaughlin €3,381Culmullen: €1,198.</p>
+<p>We appreciate your continued generous support thanks very much.</p>
+<p>Christmas Offerings</p>
+<p>Christmas Day is the principal offering day for the support of the Priests of the Parish.</p>
+<p>Please use the offerings envelope marked Christmas Offerings or any envelope with your name and address on the outside.</p>
+<p>Thank you for your support.</p>
+<p>A Prayer for Christmas Dinner</p>
+<p>Dear Lord thank you for the food before us, the people beside us and the Opportunity to gather together. As we celebrate the birth of Jesus Christ,</p>
+<p>Help us remember the greatest gift we have ever received.</p>
+<p>Let our conversations be filled with kindness our hearts with gratitude and our home with harmony and peace.</p>
+<p>We ask that you provide for those who have no meal to enjoy with family today.</p>
+<p>Bless the hands that prepared this food bless our family.</p>
+<p>May we never become so accustomed to your blessings that we forget to give thanks.</p>
+<p>In Jesus’s name. Amen.</p>
+<p>Christmas Blessings</p>
+<p>Fr Seán and Fr Joe wish all our parishioners a very happy Christmas.</p>
+<p>May the Lord bless all of you and your families this Holy Season.</p>
+<p>Happy Christmas, Nollaig Shona, Buon Natale, Wesolvch Swiat Welcome home to all who have come to spend Christmas with families</p>
+<p>Saturday 19th December Cul 6pm Therése Connolly;</p>
+<p>Saturday 19th December Dunsh Vigil 7pm</p>
+<p>Clare Casey &amp; Breda Walsh; Conor</p>
+<p>Gavin;</p>
+<p>Sunday 20th December Dunsh 9am James &amp; Angela Connolly;</p>
+<p>Sunday 20th December Dunsh 12noon Michael &amp; Mark Faherty;</p>
+<p>Dominic Jones;</p>
+<p>Jim &amp; Kay Marsden;</p>
+<p>Monday 21st December Dunsh 10am Bridget &amp; Thomas Tyson;</p>
+<p>Tuesday 22nd December Dunsh 10am Thomas &amp; Mary Cahill;</p>
+<p>Wednesday 23rd December Cul 9am William &amp; Kathleen Murphy &amp;</p>
+<p>Dec’d Family &amp; Friends;</p>
+<p>Saturday 26th December Cul 6pm Kathleen Jordan;</p>
+<p>Sunday 27th December Cul 9am Thomas Ward;</p>
+<hr>
+<header class="ocr-parish-masthead" id="ocr-parish-johnstown" data-parish-name="Johnstown"><h2 class="ocr-parish-name">Johnstown</h2><p class="ocr-parish-date">27/12/2026</p></header>
+<p class="page-label">Page 27</p>
+<p>WEEKEND MASSES</p>
+<h3 class="b-head">PARISH OFFICE</h3>
+<p>WALTERSTOWN: 6:00PM (SAT VIGIL)</p>
+<p>TUES, WEDS &amp; THURS: 10.00AM-1.00PM</p>
+<p>JOHNSTOWN: 7:30PM (SAT VIGIL)</p>
+<h4 class="b-sub">TELEPHONE</h4>
+<p>(046) 9021731</p>
+<p>WALTERSTOWN: 9.30AM (SUNDAY)</p>
+<h4 class="b-sub">EMAIL</h4>
+<p><a href="mailto:JOHNSNAVAN1@gmail.com" target="_blank" rel="noopener noreferrer">JOHNSNAVAN1@gmail.com</a></p>
+<p>JOHSNTOWN: 11:00AM (SUNDAY)</p>
+<h4 class="b-sub">WEB</h4>
+<p>JWPARISH.COM</p>
+<p>PARISH PRIEST: FR. KEVIN HEERY PP</p>
+<p>SOCIAL: JOHNSTOWNPARISH</p>
+<p>PARISH NEWSLETTER</p>
+<p>FEAST OF THE HOLY FAMILY</p>
+<p>SUNDAY 27TH DECEMBER 2026</p>
+<p>PARISH LITURGICAL CELEBRATIONS:</p>
+<h3 class="b-head">WEEKDAY MASSES</h3>
+<p>JOHNSTOWN 9:30AM MONDAY TO FRIDAY (EXCEPT WEDNESDAY)</p>
+<p>ON OCCASION OF A FUNERAL, 9:30AM MASS IS SUSPENDED</p>
+<p>SYRO-MALABAR MASSES:</p>
+<p>JOHNSTOWN 1ST &amp; 3RD SATURDAY OF THE MONTH</p>
+<p>BAPTISMS:</p>
+<p>SUNDAY FOLLOWING 11:00AM MASS – ENQUIRIES TO PARISH OFFICE</p>
+<p>CONFESSION: CELEBRATED IN THE CONFESSIONAL IN JOHNSTOWN, SATURDAY, 7:10PM</p>
+<p>The Holy Family of Jesus, Mary and Joseph</p>
+<p>Saturday, 26th December</p>
+<p>6:00pm:</p>
+<p>7:30pm: Pro Populo</p>
+<p>Sunday, 27th December</p>
+<p>9:30am: Niall &amp; Sheila McNelis &amp; sons Danny &amp; Joe</p>
+<p>11:00am: Joe McLoughlin (2nd):</p>
+<p>Richard &amp; John Murphy</p>
+<p>The Second Sunday of Christmas</p>
+<p>Saturday, 2nd January</p>
+<p>6:00pm: ProPopulo</p>
+<p>7:30pm: Tommy Lynch</p>
+<p>Sunday, 3rd January</p>
+<p>9:30am:</p>
+<p>11:00am: Mary Nugent</p>
+<h3 class="b-head">Weekday Mass Intention</h3>
+<p>Mon. 9:30am</p>
+<p>No Mass</p>
+<p>Tue. 9:30am</p>
+<p>No Mass</p>
+<p>Thurs. 9:30am</p>
+<p>No Mass</p>
+<p>Fri. New Year’s Day 11:00am</p>
+<p>Parish List of the Dead</p>
+<p>⚫Baptism: God’s Holy Church welcomed, with great joy, Laoch James McIvor into God’s family, through the Sacrament of Baptism.</p>
+<p>We pray God’s blessing on him, his parents and family</p>
+<p>⚫Holy Matrimony: Congratulations to David Madden and Ciara McCormack, who married last Tuesday in Johnstown Church.</p>
+<p>We wish them a lifetime of love, health and happiness as they enter the sacred covenant of marriage.</p>
+<p>⚫Morning Mass: There will be no 9.30am Mass from Mon-Thurs in Johnstown. Mass resumes on Friday – 1st January at 11:00am. All Welcome.</p>
+<p>St. Mary’s Navan – Christmas Week Mass: Monday – Friday 10:00am.</p>
+<p>⚫</p>
+<h4 class="b-sub">Parish Office</h4>
+<p>will reopen again on Tuesday 5th Jan. 2027, after the Christmas Break.</p>
+<p>⚫New Year’s Day Mass: Ring in the New Year with the praise of God.</p>
+<p>Holy Mass will be celebrated in Johnstown at 11:00am. This Mass is on the Solemnity of Mary, the Mother of God and more recently has been asked to have an intention to pray for peace.</p>
+<p>All welcome to pray for the gift of peace in our homes, families and community, and above all the end of warfare in the troubled and suffering parts of the world.</p>
+<p>Happy New Year!</p>
+<p>A Prayer for Families</p>
+<p>&quot;O God, who gave us the Holy Family of Nazareth as a perfect model of life,</p>
+<p>Help us to live our family life in faith, love, and total commitment to your will,</p>
+<p>Just as Jesus, Mary, and Joseph lived in humble obedience and mutual respect.</p>
+<p>Lord Jesus, consecrate our homes by your virtues,</p>
+<p>Grant us the wisdom of Joseph, the gentle heart of Mary, and the truth of your presence.</p>
+<p>May our families become authentic schools of the Gospel, places of communion, prayer, and deep understanding.</p>
+<p>Protect us from violence, rejection, and division, and help us to experience the sacredness and beauty of the family in your divine plan.</p>
+<p>Strengthen the faith of our children, Increase love in all marriages,</p>
+<p>And guide us all to the eternal joy of our heavenly home. We ask this through Christ our Lord. Amen.&quot;</p>
+<hr>
+<p class="page-label">Page 28</p>
+<p>Happy Christmas &amp; Happy New Year!</p>
+<p>Anno Domini 2027! The Year of the Lord 2027: As we end this year of 2026, let us thank God for the blessings which He has bestowed on us, and seek his blessing for the New Year about to begin.</p>
+<p>A notable tradition of our faith, and one richly blessed by</p>
+<p>the church, by offering a Plenary Indulgence to all who offer the “Te</p>
+<p>Deum” Prayer on 31st December (A great prayer of thanksgiving to God) and invoking the Holy Spirit with the prayer “Veni Creator Spiritus/Come O Creator Spirit” on 1st January, placing this new year under His guidance and providence.</p>
+<p>Both prayers can be found on the Parish Website under “Prayer” section.</p>
+<p>Let this year be truly lived as the Year of the Lord by ordering all things to His service.</p>
+<p>⚫A Big Thank You to all our parishioners who assisted at the Christmas Masses: choir members, organists, musicians, servers, readers, ExOrd.</p>
+<p>Ministers, stewards and collectors. Thanks also to those “behind the scenes”: Parish Pastoral Council and Parish Finance Team, Sacristans, Parish Secretary, our parish cleaners and polishers, gardeners, counters and lockup teams. So many give so much of their time for the parish.</p>
+<p>Thank you!</p>
+<p>SILENT NIGHT!</p>
+<p>Holy night!</p>
+<p>All is calm, all is bright</p>
+<p>Round yon virgin mother and child!</p>
+<p>Holy infant, so tender and mild,</p>
+<p>Sleep in heavenly peace!</p>
+<p>Silent night! Holy night!</p>
+<p>Shepherds quake at the sight!</p>
+<p>Glories stream from heaven afar,</p>
+<p>Heavenly hosts sing Alleluia!</p>
+<p>Christ the Saviour is born!</p>
+<p>Silent night! Holy night!</p>
+<p>Son of God, love&#x27;s pure light</p>
+<p>Radiant beams from thy holy face</p>
+<p>With the dawn of redeeming grace, Jesus, Lord, at thy birth!</p>
+<p>O COME, ALL YE FAITHFUL</p>
+<p>Joyful and triumphant!</p>
+<p>O come ye, O come ye to Bethlehem;</p>
+<p>Come and behold him</p>
+<p>Born the King of Angels:</p>
+<p>O come, let us adore Him (x3)</p>
+<p>Christ the Lord.</p>
+<p>God of God, Light of Light,</p>
+<p>Lo, he abhors not the Virgin’s womb;</p>
+<p>Very God, Begotten, not created:</p>
+<p>Sing, choirs of angels,</p>
+<p>Sing in exultation,</p>
+<p>Sing, all ye citizens of Heaven above!</p>
+<p>Glory to God In the highest.</p>
+<p>AWAY IN A MANGER</p>
+<p>no crib for a bed, the little Lord Jesus laid down his sweet head; the stars in the bright sky looked down where he lay, the little Lord Jesus asleep on the hay.</p>
+<p>The cattle are lowing, the baby awakes; but little Lord Jesus, no crying he makes;</p>
+<p>I love thee, Lord Jesus, look down from the sky, and stay by my bedside till morning is nigh.</p>
+<p>Be near me, Lord Jesus; I ask thee to stay close by me forever, and love me, I pray:</p>
+<p>bless all the dear children in thy tender care, and fit us for heaven to live with thee there</p>
+<p>Parish Envelopes 2027 The new Parish Envelopes are now available for collection in both churches.</p>
+<p>The parish envelopes are of vital support to the parish and go towards the maintenance of the parish buildings, offsetting the running costs of the parish and allows us to plan towards future projects.</p>
+<p>If you wish to begin contributing by envelope, please contact the Parish Office.</p>
+<p>A Standing Order, Direct Debit or Donating online are also available through the Parish Website.</p>
+<p>Offertory: €734.44 Envelopes: €995.00</p>
+<p>Online: €463.50</p>
+<p>Bank details for direct debits etc. BOI Navan.</p>
+<p>A/C name: Johnstown Church Current Account</p>
+<p>IBAN IE97 BOFI 9035 0989 9651 74</p>
+<p>----------------- December Bulletin kindly sponsored by</p>
+<p>Frank Burke</p>
+<p>Johnstown Childcare Centre-<a href="tel:+353863785015" style="color:#1d4ed8;font-weight:600;">086 3785015</a></p>
+<p>Thank you to all our generous Sponsors!</p>
+<p>Mobile Donation: Scan QR code to donate to the parish for Offertory, Envelopes, Donations, or candle shrines. If you have</p>
+<p>any queries please don’t hesitate to contact the Parish</p>
+<p>Office. Thank you to all who have chosen to donate in this</p>
+<p>way.</p>
+<hr>
+<header class="ocr-parish-masthead" id="ocr-parish-kells" data-parish-name="Kells"><h2 class="ocr-parish-name">Kells</h2><p class="ocr-parish-date">27/12/2026</p></header>
+<p class="page-label">Page 29</p>
+<p>CHURCH OF ST. COLMCILLE KELLS</p>
+<p>CHURCH OF THE IMMACULATE CONCEPTION GIRLEY</p>
+<p>Kells Pastoral Area with Parishes of Kells, Carnaross, Kilskyre &amp; Moynalty</p>
+<p>SUNDAY 27TH DECEMBER 2026</p>
+<p>Masses Kells - Saturday Vigil 6.30pm; Sunday 9.30am &amp; 12noon</p>
+<p>Girley - Sunday 10.30am</p>
+<p>Weekdays - 10am Confessions after the 10am on Saturdays</p>
+<p>Priests of the Parish: Fr. Mark English PP, Fr. Declan Kelly CC &amp; Fr. John Byrne AP</p>
+<p>Parish Secretary: Emma Woods</p>
+<h3 class="b-head">Parish Office</h3>
+<p>Hours: Mon - Thurs 10am - 3pm</p>
+<h3 class="b-head">Parochial House</h3>
+<p>&amp; Parish Office: 046/9240213;</p>
+<h4 class="b-sub">Email</h4>
+<p><a href="mailto:info@kellsparish.ie" target="_blank" rel="noopener noreferrer">info@kellsparish.ie</a> Website: <a href="https://www.kellsparish.ie" target="_blank" rel="noopener noreferrer">www.kellsparish.ie</a></p>
+<p>HAPPY NEW YEAR! As you ring in the New Year 2027</p>
+<p>Fr. Declan, Fr. John and I would like to extend blessings and good wishes to you and your families.</p>
+<p>Many thanks again to all who have assisted with the Masses for Christmas, in-particular our sacristans, servers, stewards, Ministers of the Word and Ministers of Holy Communion; to everyone who helped prepare the churches, assisted with the flowers and putting up the crib displays; to the choirs &amp; musicians who enhanced our liturgies in both churches; all the extra effort by so many is greatly appreciated.</p>
+<p>We look ahead with New Year’s resolutions and much expectation as to what 2026 will hold for us, let us do so, confidently entrusting all to God under the maternal care of our Heavenly Mother, to whom the first day of the New Year is dedicated.</p>
+<p>Our Lady, Queen of Peace, pray for us.</p>
+<p>New Year’s Eve Prayer Vigil with Adoration, Rosary &amp; Benediction</p>
+<p>St. Colmcille’s Church at 6pm.</p>
+<p>MESSAGE OF HIS HOLINESS POPE Leo XIV FOR THE LX WORLD DAY OF PEACE 1st JANUARY 2027</p>
+<p>Theme:” Disarming Technology, Serving Peace: Politics as Preventive Responsibility”</p>
+<p>“The development of artificial intelligence carries with it the danger of human disengagement, allowing complex systems to make decisions in our place and even to influence the structures of human thought.</p>
+<p>For what distinguishes the human person is the coexistence of intellect and will, which interact constantly and make each of us capable of avoiding evil and doing good.</p>
+<p>At the beginning of this New Year, I invite everyone to experience the challenges of our time as an opportunity to rediscover the importance of personal responsibility, so as to make informed and just choices.</p>
+<p>Not choices for death, but choices for life.</p>
+<p>Not choices of hatred and revenge, but choices of love and forgiveness.</p>
+<p>Only in this way will swords be turned into plowshares and spears into pruning hooks, and “nation shall not lift up sword against nation, neither shall they learn war any more.”</p>
+<p>St. Carlos Acutis We wish to acknowledge a donor’s gift of the image of St. Carlos Acutis recently placed in our Church.</p>
+<p>Let us seek the intercession of this Patron Saint of Teenagers.</p>
+<p>Knights of Columbanus We thank the Knights for their beautiful prayer books donated for our children.</p>
+<p>We invite the children to take one from the Crib this weekend.</p>
+<hr>
+<p class="page-label">Page 30</p>
+<h3 class="b-head">Recently Deceased</h3>
+<p>Anna Walsh, Kilmainham</p>
+<p>Mass Intentions for Kells</p>
+<p>St. Stephen’s Day 6.30pm - Michael &amp; Caroline Geraghty</p>
+<p>- Doris Denning</p>
+<p>- Peter &amp; Kitty Nelson, Kilmainham; Also Jimmy Nelson</p>
+<p>- Emma &amp; Daniel O’Keeffe</p>
+<p>Feast of Holy Family</p>
+<p>Sun (Dec 27) 9.30am -</p>
+<p>12.00pm - Joe Flanagn, Bective St</p>
+<p>- Mary Murray, Blackwater Heights</p>
+<p>- Mary Carry, Bective St - Dec’d mems O’Neill &amp; O’Brien Families</p>
+<p>Mon (Dec 28) 11.00am - Christy &amp; John Carberry &amp; Dec’d mems Carberry Family</p>
+<p>- John Brady, Newrath View</p>
+<p>Tues (Dec 29) 11.00am - Tommy, Lily, Pat &amp; Ellen Flanagan, Cavan Rd</p>
+<p>- Donor’s Intentions</p>
+<p>Wed (Dec 30) 11.00am - Dec’d mem Carry Family, Sheeney; Willie, Mary, Jimmy,</p>
+<p>Kathleen &amp; Mary Carry; John Carry, Willie Black Crescent</p>
+<p>New Years Eve 11.00am - Donor’s Intentions</p>
+<p>New Years Day 11.00am - For World Peace &amp; Parish List of the Dead</p>
+<p>Sat (Jan 2) 11.00am Saint Padre Pio</p>
+<p>- Tom Burke, Beechlawn (MM)</p>
+<p>6.30pm - Patrick Maguire, St. Colmcille’s Villas (1st Ann)</p>
+<p>- Cathy Dempsey, Headfort Road</p>
+<p>- Agnes Carolan</p>
+<p>- Liam O’Brien, Headfort Park</p>
+<p>- Rosie Hand, North Lodge, Headfort; Also Benny &amp; Matt Hand</p>
+<p>Sun (Jan 3) 9.30am - Peter Farrell, Oliver Plunkett Rd</p>
+<p>12.00pm - George Lynch, Blackwater Heights (MM)</p>
+<p>- Paddy Newman, Curragh Farm &amp; Dec’d mems Newman Family</p>
+<p>- TP Rogers</p>
+<p>- Colm Mulvany, Sycamore Ave</p>
+<p>Mass Intentions for Girley</p>
+<p>Sun (Dec 27) 10.30am -</p>
+<p>Sun (Jan 3) 10.30am - Sheila Doran (1st Ann); Also Sean Doran</p>
+<p>COLLECTIONS (Kells &amp; Girley)</p>
+<p>Plate Collection: €2069 Weekly Env: €2170 Offerings: €1035</p>
+<p>Thank you to all who contribute, count &amp; collect.</p>
+<p>If you wish to contribute by online banking our details are: Kells Church; IE17BOFI90344525066479</p>
+<h4 class="b-sub">Community Notices</h4>
+<p>Invitation from Knights of St Columbanus to our respected senior citizens for our annual party on 3rd Jan&#x27;27 in Headfort Arms, enquires/donations to Michael <a href="tel:+353872224724" style="color:#1d4ed8;font-weight:600;">0872224724</a>, Pat <a href="tel:+353879144936" style="color:#1d4ed8;font-weight:600;">0879144936</a> . There will be refreshments and prize draws for attendees on the night.</p>
+<p>Chrisrtmas Offerings Kindly use the WHITE envelope from your Box or Christmas Offering</p>
+<p>Envelopes available from doors of church</p>
+<p>MINISTERS OF THE WORD FOR JANUARY(weekend Masses)</p>
+<p>Sat 6.30pm: Caitlin Reilly &amp; Maria Monaghan</p>
+<p>Sun 9.30am: Mary P. Coffey Sun 12.00pm: John Murphy</p>
+<p>MINISTERS OF THE WORD FOR JANUARY (10am weekday Masses)</p>
+<p>Val Mulvany (4-9 Jan); Ann Moore (11-16 Jan); Mary Casey Kelly (18-23 Jan)</p>
+<p>Ger O’Dea (25-30 Jan)</p>
+<p>MINISTERS OF HOLY COMMUNION – JANUARY (Weekend Masses) GROUP 1</p>
+<hr>
+<header class="ocr-parish-masthead" id="ocr-parish-kilbeggan" data-parish-name="Kilbeggan"><h2 class="ocr-parish-name">Kilbeggan</h2></header>
+<p class="page-label">Page 31</p>
+<p>God’s People Our Parish</p>
+<p>KILBEGGAN: Saturday Vigil 7.30 p.m. &amp; Sunday 11 a.m.</p>
+<p>Monday, Tuesday, Thursday &amp; Friday 9.30 a.m.</p>
+<p>Wednesday 7.30 p.m. &amp; Saturday 10 a.m</p>
+<p>Confessions: Saturday 10.30 a.m. - 11.30 a.m.</p>
+<p>RAHUGH: Sunday 9.30 a.m.</p>
+<p>Fr. Brendan Corrigan: <a href="tel:+353872618353" style="color:#1d4ed8;font-weight:600;">087 2618353</a></p>
+<h4 class="b-sub">Email</h4>
+<p><a href="mailto:brendanfcorrigan@gmail.com" target="_blank" rel="noopener noreferrer">brendanfcorrigan@gmail.com</a></p>
+<p>W Website and Webcam: <a href="https://www.kilbegganparish.ie" target="_blank" rel="noopener noreferrer">https://www.kilbegganparish.ie</a></p>
+<p>Tullamore Pastoral Area: Kilbeggan / Tullamore / Rahan / Kilcormac / Eglish</p>
+<p>I wish all our Parishioners at home and away a</p>
+<p>blessed New Year. May you know the love and</p>
+<p>presence of Jesus in your lives, and the care of Mary Our Mother.</p>
+<p>Feast of the Holy Family</p>
+<p>7.30 p.m. Peter and Annie Jo McLoughlin</p>
+<p>M Michael and Rose Cummins P</p>
+<p>P Peter and Sheila Spillane and their daughter Kathleen</p>
+<p>9.30 a.m. Aidan Joe Grehan</p>
+<p>11 a.m. Joe Whaley, Months Mind</p>
+<p>J John, Annie and Frank Keoghan J</p>
+<p>J Jack and Rose McCormack</p>
+<p>Mass will be at 10 a.m. for Christmas week, Monday to Friday.</p>
+<p>Friday 1st January 2027 10 a.m. Solemnity of Mary, Mother of God a and 60th World Day for Peace</p>
+<p>Second Sunday of Christmas</p>
+<p>7.30 p.m. Stephen Kelly</p>
+<p>D Cloonan family, Cumminstown</p>
+<p>C Richard Keoghan</p>
+<p>9.30 a.m. Margaret Egan</p>
+<p>11 a.m. Frank Keenan, Months Memory</p>
+<p>B Bernie and Dill Ward, Shureen and Martin Ward, Ballydaly</p>
+<p>Adoration of the Blessed Sacrament - Kilbeggan: Monday 10 a.m. - 11 a.m.;</p>
+<p>Wednesday 6.30 p.m. until start of Mass at 7.30 p.m.; and Rahugh: Friday 7 p.m. - 8 p.m.</p>
+<p>Plate Collection: €1,410; Maintenance envelopes: €295; November Offerings: €25;</p>
+<p>Christmas Offerings: €630; List of the Dead: €20. Thanks to all who are so generous.</p>
+<p>Catholic Newspaper on sale at the entrance for €3.80 per copy.</p>
+<p>Confirmation will be celebrated in St. James’ Church at 11 a.m.</p>
+<p>Wednesday 27th January. I would like to encourage parents to bring their son/daughter to Mass as a sign of their commitment to the faith.</p>
+<p>The Parish Charity Shop will be having its annual break until Wednesday 6th January 2027.</p>
+<p>Thanks to all who support the shop and the ladies in the shop.</p>
+<p>We were able to give €6,000 to Dóchas Offaly Cancer Support Group - many families in our parish who have a member with cancer, were helped by Dóchas.</p>
+<hr>
+<p class="page-label">Page 32</p>
+<p>Pope Leo’s prayer intention for December - For single-parent families</p>
+<p>Let us pray for families experiencing the absence of a mother or father, that they may find support and accompaniment in the Church, and help and strength in the Faith during difficult times.</p>
+<p>See Pope’s video and transcript/prayer on our parish website <a href="https://www.kilbegganparish.ie" target="_blank" rel="noopener noreferrer">https://www.kilbegganparish.ie</a></p>
+<p>Prayer for the New Year</p>
+<p>Lord, make me an instrument of your peace.</p>
+<p>Where there is hatred, let me sow love; where there is injury, pardon; where there is doubt, faith; where there is despair, hope; where there is darkness, light; and where there is sadness, joy.</p>
+<p>O Divine Master, grant that I may not so much seek to be consoled as to console; to be understood as to understand; to be loved as to love.</p>
+<p>For it is in giving that we receive; it is in pardoning that we are pardoned; and it is in dying that we are born to eternal life.</p>
+<p>St Francis of Assisi</p>
+<p>“Disarming Technology, Serving Peace:</p>
+<p>Politics as Preventive Responsibility”</p>
+<p>The development of artificial intelligence carries with it the danger of human disengagement, allowing complex systems to make decisions in our place and even to influence the structures of human thought.</p>
+<p>For what distinguishes the human person is the coexistence of intellect and will, which interact constantly and make each of us capable of avoiding evil and doing good.</p>
+<p>At the beginning of this New Year, I invite everyone to experience the challenges of our time as an opportunity to rediscover the importance of personal responsibility, so as to make informed and just choices.</p>
+<p>Not choices for death, but choices for life.</p>
+<p>Not choices of hatred and revenge, but choices of love and forgiveness.</p>
+<p>Only in this way will swords be turned into plowshares and spears into pruning hooks, and “nation shall not lift up sword against nation, neither shall they learn war any more.”</p>
+<p>From the Vatican, 8 December 2026 - MESSAGE OF HIS HOLINESS POPE LEO XIV FOR THE LX WORLD DAY OF PEACE 1st JANUARY 2027</p>
+<p>NEW YEAR’S RESOLUTIONS - Some suggestions</p>
+<p>1. Go to Mass every Sunday and try to go on a weekday</p>
+<p>2. Read a piece of the Gospel each day and reflect on it prayerfully</p>
+<p>3. Say the Rosary regularly</p>
+<p>4. Visit someone who is alone</p>
+<p>5. Join one of the Parsh Choirs</p>
+<p>6. Get involved in our Parish - Fr. Brendan has p plenty of jobs for you</p>
+<p>7. Bring children to Mass</p>
+<p>8. Control your screen time</p>
+<p>9. Have time for Family Prayer</p>
+<p>There is also a picture with words on this page, and they are not written out here. Please open the newsletter itself to see it.</p>
+<hr>
+<header class="ocr-parish-masthead" id="ocr-parish-kilcloon" data-parish-name="Kilcloon" data-seen-for="2026-12-27" data-also-printed="2026-12-20"><h2 class="ocr-parish-name">Kilcloon</h2><p class="ocr-parish-date">20/12/2026</p></header>
+<p class="page-label">Page 33</p>
+<p>Kilcloon, Batterstown &amp; Little Chapel Parish</p>
+<p>Parish Grouping - Our Lady, Queen of Peace</p>
+<p>(incorporating the parishes of Dunboyne, Kilcloon and Moynalvey Kiltale)</p>
+<p><a href="https://www.kilcloonparish.ie" target="_blank" rel="noopener noreferrer">www.kilcloonparish.ie</a> <a href="mailto:secretary@kilcloonparish.ie" target="_blank" rel="noopener noreferrer">secretary@kilcloonparish.ie</a></p>
+<h3 class="b-head">Parish Office</h3>
+<p>Hours Wednesday 9.30am – 12.30pm &amp; Friday 11am – 2pm</p>
+<p>Fr Declan D Kelly</p>
+<h4 class="b-sub">Tel</h4>
+<p>01 8259267</p>
+<p>20th December2026 – 4th Sunday of Advent Year B</p>
+<p>Sat 19th 5.30pm Little Chapel</p>
+<p>Jim Grehan &amp; remembering his wife Elizabeth</p>
+<p>Roseleen McEneaney &amp; remembering her parents</p>
+<p>Michael &amp; Maureen Byrne</p>
+<p>Patrick, Jane &amp; Tom Burke</p>
+<p>Thomas Grehan &amp; remembering his wife Popsy &amp; his daughter Mandy</p>
+<p>Sun 20th 9.30am Batterstown</p>
+<p>People of the Parish</p>
+<p>11am Kilcloon</p>
+<p>Karl Cosgrave (MM)</p>
+<p>Thomas (Tom) Jennings (4th Anniversary)</p>
+<p>Edward &amp; Mary O’Reilly and Kathleen O’Reilly</p>
+<p>Martin &amp; Bridget O’Malley</p>
+<p>Jack &amp; Kathleen O’Malley</p>
+<p>Jennifer McEntee</p>
+<p>Denis &amp; Elizabeth Doyle</p>
+<p>Deceased members of the McGuillicuddy &amp; Fagan families</p>
+<p>Tues 22nd 10.00am Kilcloon Philip &amp; Mary Vaughan</p>
+<p>Wed 23rd 10.00am Kiltale</p>
+<p>Thurs 24th 5.30pm Little Chapel Christmas Eve</p>
+<p>7.30pm Kilcloon Christmas Eve</p>
+<p>Fri 25th 9.30am Batterstown Christmas Day</p>
+<p>11.00am Kilcloon Christmas Day</p>
+<p>Sat 26th 5.30pm Little Chapel St Stephen’s Day</p>
+<p>27th December 2026 – The Holy family of Jesus, Mary &amp; Joseph Year B</p>
+<p>Sun 27th 9.30am Batterstown People of the Parish</p>
+<p>11.00am Kilcloon Patrick &amp; Margaret Conway</p>
+<p>We wish you a very happy Christmas and a peaceful new year.</p>
+<p>There will be no weekday masses 28/12/26 – 31/12/26.</p>
+<p>Weekday Masses recommence on Fri 1st Jan 2027 11am in Kilcloon. The Parish Office will be closed 23rd December – 5th January</p>
+<p>Weekly Collection Batterstown Kilcloon Little Chapel</p>
+<p>Feast Immaculate Conception €69.00 €144.00</p>
+<p>Cash 13.12.26 €242.00 €525.00 €266.00</p>
+<p>Envelopes 13.12.26 €203.00 €1029.00 €897.00</p>
+<p>Christmas Confession Times</p>
+<p>Kilcloon Tues, 22nd Dec 10.30am – 11.30am</p>
+<p>Little Chapel Sat, 19th Dec 4.30pm – 5.30pm</p>
+<p>First Friday calls to the sick or housebound will occur on Wed 23rd Dec.</p>
+<p>There will be no First Friday Calls in the first week of January</p>
+<p>Thank you</p>
+<p>I’d like to express many thanks to all our volunteers who help in our parish.</p>
+<p>Your dedication is greatly appreciated, and your efforts have not gone unnoticed.</p>
+<p>Thanks to our amazing sacristans, choirs, readers, ministers, servers, church cleaners, collectors and all those who help out.</p>
+<p>Also, I would like to thank our volunteers on our Boards of Management, our Parish Pastoral Council and our Finance and Hall committees.</p>
+<p>Thanks also to our parishioners for being an important part of our church community.</p>
+<p>I would like to wish you all a very happy and peaceful Christmas and a fruitful new year.</p>
+<p>St. Vincent De Paul Church Gate Collection Thanks to everyone across the parish for your generosity and good cheer towards the Vincent de Paul collection last weekend.</p>
+<p>A total of €2673.12 was collected. It will help many over the coming weeks.</p>
+<p>To contact SVP call Freephone 1800 677777</p>
+<p>Woodland Energy Park, Batterstown</p>
+<p>If you have concerns about the proposed variation No 6 of the Meath County Development Plan 21-30 with regards to your well water, noise, traffic, loss of rural character, change of landscape by data centres and power plants, please</p>
+<p>make a submission online at consult.meath.ie. Deadline for submission is 4pm on 22nd December 2026.</p>
+<hr>
+<header class="ocr-parish-masthead" id="ocr-parish-killina" data-parish-name="Killina"><h2 class="ocr-parish-name">Killina</h2><p class="ocr-parish-date">27/12/2026</p></header>
+<p class="page-label">Page 34</p>
+<p>Shamrock’s Lotto 5, 11, 26, 9 Mucklagh Community Center Lotto: 2, 4, 14, 1</p>
+<p>An Irish Blessing for the New Year: May your joys be as bright as the morning, and your sorrows merely be shadows that fade in the sunlight of love.</p>
+<p>May you have enough happiness to keep you sweet, enough trials to keep you strong, enough sorrow to keep you human, enough hope to keep you happy, enough failure to keep you humble, enough success to keep you eager, enough friends to give you comfort, enough faith and courage in yourself to banish sadness, enough wealth to meet your needs and one thing more; enough determination to make each day a more wonderful day than the one before</p>
+<p>The Baptism of Our Lord is celebrated next weekend. In a special way we ask God’s blessing on all children baptized in our parish in the past year</p>
+<p>Prayer to the Holy Family Jesus, Mary and Joseph, in you we contemplate the splendour of true love; to you we turn with trust. Holy Family of Nazareth, grant that our families too may be places of communion and prayer, authentic schools of the Gospel and small domestic churches.</p>
+<p>Holy Family of Nazareth, may families never again experience violence, rejection and division; may all who have been hurt or scandalized find ready comfort and healing.</p>
+<p>Holy Family of Nazareth, make us once more mindful of the sacredness and inviolability of the family, and its beauty in God’s plan.</p>
+<p>This Sunday, we remember and celebrate the Feast of the Holy Family of Mary, Joseph and Jesus.</p>
+<p>There is often a sense of nostalgia and romance about the birth of Jesus.</p>
+<p>This can be heard in the best of our much loved Christmas Carols and even seen in the worst of our Christmas cards!</p>
+<p>These cards show us a crisp winter night, stars in the sky and snow on the manger.</p>
+<p>That is not to say that they are not helpful, but we need to look beyond them, particularly on this great and important feast. Mary was called personally by her name and asked to take on what would seem to be an impossible task.</p>
+<p>However, she was not expected to do what she was asked by herself or to rely on her on own efforts or strength.</p>
+<p>On hearing that she was to be the mother of Jesus, ‘she was deeply disturbed and wondered what the greeting could mean.</p>
+<p>Told not to be afraid, she was filled with the power of the Holy Spirit.</p>
+<p>She was strengthened and encouraged by God to do what was asked of her.</p>
+<p>Joseph too was called to take on a role he did not ask for.</p>
+<p>Like Mary, he too heard the message, ‘do not to be afraid.</p>
+<p>God who called both of them would not ignore or abandoned them as they became the parents of Jesus.</p>
+<p>Jesus too in his own life and ministry was guided and led by God.</p>
+<p>He said, ‘The Spirit of the Lord is upon me, I have been called to bring the good news to the poor.</p>
+<p>Even Jesus does not rely on his own efforts!</p>
+<p>On this feast of the Holy Family, it good to pray in gratefulness and thanks for our own parents and family.</p>
+<p>No one’s family is perfect. All our family members, including ourselves have made mistakes and gotten things wrong.</p>
+<p>We have all done and said things that we have later regretted.</p>
+<p>Regardless of this, we owe our family everything and for this we thanks God.</p>
+<p>May the Holy Family of Nazareth bless, guide and protect all our families, now and always.</p>
+<p>Official Family Prayer for World Meeting of Families God, our Father, We are brothers and sisters in Jesus your Son, One family, in the Spirit of your love.</p>
+<p>Bless us with the joy of love. Make us patient and kind, gentle and generous, welcoming to those in need.</p>
+<p>Help us to live your forgiveness and peace.</p>
+<p>Protect all families with your loving care, Especially those for whom we now pray: [We pause and remember family members and others by name].</p>
+<p>Increase our faith, Strengthen our hope, Keep us safe in your love, Make us always grateful for the gift of life that we share.</p>
+<p>This we ask, through Christ our Lord, Amen Mary, mother and guide, pray for us.</p>
+<p>Saint Joseph, Father and Protector, pray for us.</p>
+<p>Saints Joachim and Anne, pray for us. Saints Louis and Zélie Martin, pray for us</p>
+<p>Killina Sun 27th 10.30am Intentions of Christmas Mass Bouquets</p>
+<p>Tues 29th 7,30pm Susan Walsh</p>
+<p>Thurs 31st No evening Mass</p>
+<p>Fri 1st: 9.30am First Friday Mary, Mother of God World Day of Prayer for Peace:</p>
+<p>Sun 3rd: 10.30am Violet Lowry, Newtown</p>
+<p>The Island Sat 26th: 6pm Intentions of Christmas Mass Bouquets</p>
+<p>Fri 1st: Mary, Mother of God World Day of Prayer for Peace No Mass</p>
+<p>Sat 2nd: 6pm Dan, Annie and Margaret Clavin and Mass of Blessing for The New Year</p>
+<p>Mucklagh Sat 26th 7.30pm Nuala Owens 1st Anniversary</p>
+<p>Sun 27th 9am Mass for all families and friends of our parish</p>
+<p>Sun 27th 12 noon Mass for all families and friends of our parish</p>
+<p>Mon 28th: No Mass</p>
+<p>Tues 29th 10am Christmas Mass Bouquets</p>
+<p>Wed 30th: 10am Sr. Ann Keating</p>
+<p>Thurs 31st 10am Christmas Mass Bouquets</p>
+<p>Fri 1st:11am First Friday Mary, Mother of God World Day of Prayer for Peace</p>
+<p>Sat 2nd: 10am First Saturday Devotions</p>
+<p>Sat 2nd: 7.30pm Annie &amp; Patsy Fletcher, his brother Tom Betsy Flanagan,</p>
+<p>Breda and Pat Joe Conroy, their great grandchild Patrick &amp; Dec relatives</p>
+<p>Sun 3rd: 9.00am Intentions of Parishioners</p>
+<p>Sun 3rd: 12noon Lucy Kenehan and her parents Eddie and Mary Michael and Nora Kenaney</p>
+<p>D Details of Christmas Collections next week</p>
+<p>Tullamore Church of Ireland Union of Parish&#x27;s Join us for our ecumenical carol service on Sunday 27th December at 4pm at St Carthage’s ancient church in Rahan, for joyful traditional Christmas Carols, readings and music by Rahan Comhaltas.</p>
+<p>Date for Diaries Parish Novena to Our Lady of Perpetual Help will be held on the 4</p>
+<p>Tuesdays of February 2nd, 9th, 16th and 23rd in Mucklagh Church at 7.30pm with 4 visiting speakers. Lots of nice singing, prayers, readings and reflections.</p>
+<p>Pray for Con Finnerty, Tully, Rahan, Bridie Waters, Durrow, Sean Slevin, Cheltenham, England and formerly, Kilcormac, brother of Ursula Craven, Mucklagh, Mary Casey Tullamore mother of Bernadette Daly, Mucklagh, P.J Egan, Tullamore and formerly Screggan Jenny Murphy, Ballinanahown</p>
+<p>Thanks to all who helped over Christmas in our churches: Readers, Eucharistic Ministers, Altar Society, Soloists, Choirs, Church Cleaners, Altar Servers, Collectors, Sacristans and Caretakers</p>
+<p>Rahan Hall New Years Eve Dance Dancing to John Molloy and DJ afterwards. Hot Food served Adm by ticket only €20 Doors Open 8.30pm Food served 9.30pm sharp</p>
+<p>Eucharistic Adoration: Please Note No Adoration for the next 2 weeks</p>
+<p>Rahan Hall New Years Eve Dance Dancing to John Molloy and DJ afterwards. HotFood served</p>
+<p>Adm by ticket only €20 Doors Open 8.30pm Food served 9.30pm sharp</p>
+<p>Fr. Michael and Fr. Frank wish everybody peace and joy for Christmas and blessings for the New Year and thank you for your help, support and generosity</p>
+<p>Christmas Offering Envelopes are to be found at back of churches or in yearly box of envelopes.</p>
+<p>Or use ordinary envelope and put name on it and box number if you have one</p>
+<p>Rahan Parish</p>
+<p>Fr. Michael <a href="tel:+353872900844" style="color:#1d4ed8;font-weight:600;">087-2900844</a></p>
+<p>Fr. Frank <a href="tel:+353579378181" style="color:#1d4ed8;font-weight:600;">057 9378181</a>.</p>
+<p>Secretary <a href="tel:+353579378181" style="color:#1d4ed8;font-weight:600;">0579378181</a>. Wed 9am-5pm</p>
+<p>Pastoral Area of Kilbeggan, Tullamore, Rahan, Kilcormac, Eglish</p>
+<p>Feast of the Holy Family 27th December 2026</p>
+<hr>
+<header class="ocr-parish-masthead" id="ocr-parish-kingscourt-corlea-muff" data-parish-name="Kingscourt-Corlea-Muff"><h2 class="ocr-parish-name">Kingscourt-Corlea-Muff</h2><p class="ocr-parish-date">27/12/2026</p></header>
+<p class="page-label">Page 35</p>
+<p>Kingscourt Parish Bulletin Sunday December 27th 2026</p>
+<p><a href="mailto:info@kingscourtparish.ie" target="_blank" rel="noopener noreferrer">info@kingscourtparish.ie</a></p>
+<p>f@kingscourtpar</p>
+<p><a href="https://www.kingscourtparish.ie" target="_blank" rel="noopener noreferrer">www.kingscourtparish.ie</a></p>
+<p><a href="tel:+353429667314" style="color:#1d4ed8;font-weight:600;">042 9667314</a></p>
+<p>Parish House</p>
+<p><a href="tel:+353838287147" style="color:#1d4ed8;font-weight:600;">083 8287147</a> (Emergency)</p>
+<p>Fr. Gerry</p>
+<p>The Emmaus Pastoral Area</p>
+<p>December 26th/27th:</p>
+<p>Saturday Vigil 6 p.m.:</p>
+<p>Ann Monaghan, Caroline Carry,</p>
+<p>George and Mary Monaghan, Paul Carroll, Glen Curtis,</p>
+<h3 class="b-head">Anniversary</h3>
+<p>Muff Vigil 7 p.m.:</p>
+<p>Jean Smith, Anniversary</p>
+<p>Corlea 9 a.m.:</p>
+<p>Deceased members of the Muldoon Family, Anniversary</p>
+<p>10.30 a.m.:</p>
+<p>Matthew Muldoon, Anniversary</p>
+<p>12 Noon:</p>
+<p>Betty Kelly and deceased members of the Kelly and Ryan families.</p>
+<p>January 2nd/3rd 2027:</p>
+<p>Saturday Vigil 6 p.m.</p>
+<p>Altar List of the Dead and Anniversaries</p>
+<p>Occurring:</p>
+<p>Peter Hegarty and deceased family,</p>
+<p>Thomas and Noreen Wakely,</p>
+<p>Arthur McGinley, Eileen Queenan</p>
+<p>Paul Carolan and deceased family,</p>
+<p>John Lee and deceased family,</p>
+<p>Matt and Mary Muldoon</p>
+<p>Muff Vigil 7 p.m.: Mass</p>
+<p>Corlea 9 a.m: Maurice Holland, Anniversary</p>
+<p>10.30 a.m.: Anthony Carrroll, Months Memory</p>
+<p>12 Noon: Peter Boylan, Anniversary</p>
+<p>Monday 28th 1 p.m.: Wedding in Kingscourt.</p>
+<p>Tuesday 29th 10 a.m.: Thomas and Lucy Reilly</p>
+<p>Wednesday 30th 10 a.m.:</p>
+<p>John, Kathleen, Colm and Jim Kavanagh</p>
+<p>Thursday 31st 10 a.m.: Mass</p>
+<p>1 p.m.: Wedding in Kingscourt.</p>
+<p>Friday January 1st 10 a.m.:</p>
+<p>First Mass of New Year.</p>
+<h3 class="b-head">Parish Office</h3>
+<p>Eternal rest grant unto them O Lord:</p>
+<p>Reborn through</p>
+<p>Baptism and The Holy Spirit:</p>
+<p>One in the Sacrament of Marriage:</p>
+<p>The Parish Office is currently closed and reopens on Tuesday 5th January</p>
+<p>2027. All notices to be included in the bulletin should be emailed to The Parish Office by 10.00 a.m. on Thursday.</p>
+<p>Kathleen Clarke, Enniscorthy, Jimmy Boyle, Granard,</p>
+<p>Congratulations to Lisbeth Lord, Sarlote Gumbreviciute and Estera Gumbreviciute on their recent baptisms.</p>
+<p>Baptisms take place on the 2nd and 4th Saturday of every month at 4 p.m. in</p>
+<p>Kingscourt Church. The next baptism preparation meeting is on Thursday 7th January 2027 at 8 p.m. in The Parish Centre, with Team D.</p>
+<p>Please note ALL BAPTISMS TAKE PLACE IN KINGSCOURT.</p>
+<p>We extend a warm welcome to those parents and families who celebrated the birth and baptism of their child during 2026 at our special Mass on this Sunday</p>
+<p>at 12noon, the feast of the Family. We pray God’s continued blessing on the children, their parents and families.</p>
+<p>We thank the volunteer members of the Parish Baptismal Team for their continued commitment, dedication and time for the monthly preparation meetings.</p>
+<p>Congratulations to Jacqueline Bohan and Keane Kavanaghon their recent marriage.</p>
+<p>Couples intending marriage in the Diocese of Meath must complete an ACCORD pre marriage workshop, <a href="https://www.accord.ie.The" target="_blank" rel="noopener noreferrer">www.accord.ie.The</a> 2027 dates for the Navan ACCORD Centre are January 8th/9th, January 29th/30th, April 11th &amp; 18th, Sept.</p>
+<p>26th &amp; Oct. 3rd.</p>
+<hr>
+<p class="page-label">Page 36</p>
+<p>Supporting the parish:</p>
+<p>Happy New</p>
+<p>Year:</p>
+<p>Ministers for January:</p>
+<p>Christmas</p>
+<p>Offerings:</p>
+<p>New Years Day</p>
+<p>Mass:</p>
+<p>The Parish Mass</p>
+<p>Diary 2027:</p>
+<p>Dates for the Diary in January:</p>
+<p>A Heartfelt</p>
+<p>Thanks:</p>
+<p>Plate € 1890 Development Fund €2540 Many Thanks.</p>
+<p>Wishing all our parishioners at home and all over the known world a Happy, Healthy and Blessed New Year of 2027.</p>
+<p>Vigil: A. Smith, K. Cunningham, A. Sexton, D. Carolan, B. Lynch.</p>
+<p>10.30 a.m. A. Regan, S. Geary, N. Dimbylow, A. Russell.</p>
+<p>12noon: T. O’Reilly, P. Flood, A.M. Murtagh, B. Glacken.</p>
+<p>Thank you to all for your kind and generous support of your priests in the recent Christmas Offerings.</p>
+<p>Your ongoing support is deeply valued and sincerely appreciated.</p>
+<p>Please join us on this New Year’s Day for our First Mass of 2027 at 10 a.m. here in Kingscourt, praying with Pope Leo for World Peace and the intentions of all our families as a new year begins.</p>
+<p>The Parish Mass Diary 2027 is now available for families wishing to book</p>
+<p>Anniversary Masses for their deceased loved ones. Please contact The Parish Office on Mondays, Tuesdays or Thursdays from 10.30 a.m.</p>
+<p>12.30 p.m.</p>
+<p>Dates for the Diary in January 2027</p>
+<p>1st January:</p>
+<p>4th January:</p>
+<p>6th January:</p>
+<p>7th January:</p>
+<p>20th January:</p>
+<p>24th January:</p>
+<p>First Mass of the New Year at 10.00 a.m. in Kingscourt, asking God’s blessing on our families and praying for world peace. All are welcome.</p>
+<p>Wedding in Kingscourt.</p>
+<p>Feast of the Epiphany, Nollag na mBan with Mass at 10 a.m.</p>
+<p>Adoration resumes in Kingscourt. All are welcome.</p>
+<p>Parish Pastoral Planning meeting at 7 p.m.</p>
+<p>Baptism Preparation meeting in The Parish Centre at 8 p.m.</p>
+<p>Annual Ecumenical Service to mark The Week of Prayer for Christian Unity to be held in Saint Ernan’s Church of Ireland at 7.30 p.m.</p>
+<p>Catholic Schools Sunday 2027</p>
+<p>A very sincere thanks to all who planned, prepared, participated and engaged in the many aspects of our Christmas liturgies.</p>
+<p>Thanks to all our choirs, musicians, servers, ministers and sacristan teams. Thanks to all who prepared our churches, decorating them with Cribs, and Christmas trees, along with the wonderful flower displays and window displays which add so much to this holy season, completed by Sonia, Mary, Valerie, Loretto and Ann.</p>
+<p>The generosity of your wonderful talent and valuable time in a totally volunteer capacity is truly valued, appreciated and admired.</p>
+<p>To everyone who was involved in any way a heartfelt and very sincere THANKS!</p>
+<h3 class="b-head">Community Notices</h3>
+<p>Congratulations to Leo and Pauline Maguire on their recent Diamond Jubilee of marriage. Ad multos annos!</p>
+<hr>
+<header class="ocr-parish-masthead" id="ocr-parish-moynalvey" data-parish-name="Moynalvey" data-seen-for="2026-12-27" data-also-printed="2026-12-20"><h2 class="ocr-parish-name">Moynalvey</h2><p class="ocr-parish-date">20/12/2026</p></header>
+<p class="page-label">Page 37</p>
+<p>MOYNALVEY KILTALE PARISH</p>
+<p>Parish Grouping - Our Lady, Queen of Peace</p>
+<p>(incorporating the parishes of Dunboyne, Kilcloon and Moynalvey Kiltale)</p>
+<p><a href="https://www.moynalveykiltaleparish.com" target="_blank" rel="noopener noreferrer">www.moynalveykiltaleparish.com</a> <a href="mailto:mknotices@gmail.com" target="_blank" rel="noopener noreferrer">mknotices@gmail.com</a></p>
+<h3 class="b-head">Parish Office</h3>
+<p>Hours Thursday 9.30am – 12.30pm</p>
+<p>20th December 2026 4th Sunday in Advent Year B</p>
+<p>Church of the Assumption, Kiltale</p>
+<p>Sat 19th 7.00pm</p>
+<p>Sun 20th 10.00am</p>
+<p>Wed 23rd 10.00am NO MASS</p>
+<p>Thur 24th 6.00pm Christmas Eve</p>
+<p>Patricia Lawless</p>
+<p>Fri 25th 10.00am Christmas Day</p>
+<p>Sat 26th 7.00pm NO MASS</p>
+<p>Sun 27th 10.00am Laura McCormack (MM)</p>
+<p>Church of the Nativity, Moynalvey</p>
+<p>Sat 19th 7.00pm NO MASS</p>
+<p>Sun 20th 11.30am Thomas Tallon &amp; deceased members of the Tallon family</p>
+<p>Thur 24th 8.00pm Christmas Eve</p>
+<p>Mary Reid &amp; dec’d members of the Reid &amp; Cribbon families</p>
+<p>Fri 25th 10.00am Christmas Day</p>
+<p>Noleen Buckley</p>
+<p>Sat 26th 7.00pm</p>
+<p>Sun 27th 11.30am William Nolan</p>
+<p>Weekly Collection Thank you for your generosity</p>
+<p>Building Fund €271.00 Offertory €647.69 Offerings €20.00</p>
+<p>Ministers of the Eucharist 27th Dec</p>
+<p>Kiltale - Sat 7pm – No Mass Sun 10am - J Byrne</p>
+<p>Moynalvey - Sat 7pm – S Deegan</p>
+<p>Sun 11.30 - M O’Sullivan Byrne</p>
+<p>Readers 27th Dec</p>
+<p>Kiltale - Sat 7pm – No Mass Sun 10am - T McCarthy</p>
+<p>Moynalvey - Sat 7pm – M Moran Sun 11.30 - Mary Dunne</p>
+<p>Thank You!</p>
+<p>The Priests of the Parish have appreciated those who have supported the parish in the last year.</p>
+<p>Special thanks to our able and dedicated parish secretary Àine Murphy, all members of the Parish Pastoral Council (PPC), all members of the Finance Committee, our wonderful and committed Sacristans: Helena Forde, Mary Foy &amp; Nellie Donovan, and all our volunteers who work with and support them (Michael, Ann, Betty and Frank).</p>
+<p>Sincere gratitude to our amazing Choirs, Readers, Eucharistic Ministers, Altar Servers, Church Cleaners, Collectors and all those who quietly offer assistance and support in various ways.</p>
+<p>Your support is sincerely appreciated.</p>
+<p>We also say a Big Thanks to Paddy Farrell for keeping our Church grounds in good shape, Vincent Walsh &amp; John Donoghue who erected our beautiful cribs in Moynalvey and Kiltale Churches.</p>
+<p>Thanks to Gerry and Mary Tallon for the decorations and the flowers.</p>
+<p>We are grateful to all those who donated money and flowers for the altar, and to every parishioner for being an important part of our parish community.</p>
+<p>Let us continue to keep the faith alive and active in our parish through our ACTIVE PARTICIPATION. We wish you and all your loved ones every grace and blessings of Christmas and a very happy and peaceful New Year.</p>
+<p>St. Vincent De Paul Church Gate Collection Thanks to everyone across the parish for your generosity and good cheer towards the Vincent de Paul collection last weekend.</p>
+<p>It will help many over the coming weeks.</p>
+<p>Fourth Candle on the Advent Wreath is known as the Angel’s Candle, and stands for love and peace, reminding us of the message of the angels: “Peace on Earth, Good Will toward all people.</p>
+<p>Love plays a vital role in the Christmas story.</p>
+<p>Because of Joseph’s love for Mary, he didn’t reject her when he found out she was pregnant with what he thought was a child out of wedlock.</p>
+<p>Mary has a natural motherly love for Jesus and ultimately, we see God’s love for everyone by sending His Son for us.</p>
+<p>Christmas Offerings Christmas Eve and Christmas Day are Offering Days for the support of the priests of the parish.</p>
+<p>Offering Envelopes available at back of church or in yearly box of envelopes.</p>
+<p>Thanks to everybody for their generosity during the year</p>
+<p>Moynalvey choir will sing a selection of Christmas Carols before Christmas Eve mass (from 7.30pm until 8pm).</p>
+<hr>
+<header class="ocr-parish-masthead" id="ocr-parish-mullingar-cathedral-of-christ-the-king" data-parish-name="Mullingar (Cathedral of Christ the King)"><h2 class="ocr-parish-name">Mullingar (Cathedral of Christ the King)</h2></header>
+<p class="page-label">Page 38</p>
+<p>Paróiste na hArdeaglaise Chríost Rí, An Muileann gCearr.</p>
+<p>Cathedral of Christ the King, St Paul’s,</p>
+<p>Walshestown, Brotenstown &amp; Gainstown.</p>
+<p>Mullingar Pastoral Area.</p>
+<p>Castletown Geoghegan| Taghmon | Ballynacargy | Milltown| Dysart | Mullingar.</p>
+<p>Fhéile an Teaghlaigh Naofa. 27 Nollaig 2026.</p>
+<p>Míle Buíochas: We welcome you all who joined with us for the celebration of the birth of Christ.</p>
+<p>A special Cead Míle Fáilte to you who have come home to be with your families this Christmas.</p>
+<p>Christmas 2026 has finally arrived, another year draws to a close, with its many changes and immense challenges.</p>
+<p>We look back and give thanks for all that has happened in our lives and we are grateful for all those people who have been good to us.</p>
+<p>The Christmas message remains timeless. The Word of God became flesh and lived among us.</p>
+<p>God is with us and whatever challenges lie ahead for us in 2027, we face them with confidence, putting our faith and trust in our Saviour, Jesus Christ.</p>
+<p>Thank you for all who have been involved in our parish life, throughout the year - our Parish Team, our Parish Pastoral Council, our Ministers of the Word and their coordinators, Ministers of Holy Communion and their coordinators, Sacristans, Collectors and Counters, Cathedral Staff, Office Staff and Volunteers, our Florists and Floral Committee, those teams of volunteers who ensure our churches are decorated for Christmas, those teams who clean and maintain our churches and their environs, and those who prepare our Prayer of the Faithful weekly, the Boards of Management of our schools, staff and students of our Primary and Secondary Schools.</p>
+<p>A Special Word of Thanks to those involved in music ministry in our parish: The Cathedral Choir, Choristers, the Cathedral Girls’ Choir, Saint Paul&#x27;s Choir, soloists and musicians, Mullingar Town Band, cantors, Choir Director, organists and those who open and close our churches and ensure the church is accessible to everyone.</p>
+<h3 class="b-head">Parish Finance</h3>
+<p>Committee, our Parish Community Centre Committee, Legion of Mary, Eucharistic Adoration Committee, the Pioneer Total Abstinence Association, Knights of St Columbanus, our Baptism Team, those who oversee and maintain our parish cemeteries, the Society of Saint Vincent de Paul, Parish Safeguarding Representatives, those who advise and assist in the management of our parish; OCIA team, the catechists from our parish sacramental programme.</p>
+<p>We also remember those who we have lost loved ones this year and assure them of our thoughts and prayers along with those in long term care, those are able to come home for Christmas.</p>
+<p>Finally, we would like to take this opportunity to thank you for our loyal parishioners for your cooperation, understanding, generosity and support during 2026.</p>
+<p>On behalf of Bishop Tom and the priest of the Parish of Mullingar, we take this opportunity to wish you and your loved ones are very happy and peaceful Christmas.</p>
+<p>We pray that the New Year 2027 will be a year of great blessings for you, your family and all those dear to you.</p>
+<p>Fr. Phil Gaffney Adm.</p>
+<p>Nollaig shona daoibh go léir, agus athbhliain faoi mhaise daoibh.</p>
+<p>Go mbeirimid beo ar an am seo arís!</p>
+<p>Priests of the Parish</p>
+<p>Fr. Phil Gaffney, Adm.</p>
+<p>Fr. Barry White, CC.</p>
+<p>Fr. Marcin Pietras, CC.</p>
+<p>Fr. Iulian Robert Gherghel, CC.</p>
+<p>Fr. Francis Musoke, AP.</p>
+<h3 class="b-head">PARISH OFFICE</h3>
+<p>HOURS</p>
+<p>See notice in newsletter</p>
+<p>T: <a href="tel:+353449348338" style="color:#1d4ed8;font-weight:600;">044 9348338</a></p>
+<p>E: <a href="mailto:office@mullingarparish.ie" target="_blank" rel="noopener noreferrer">office@mullingarparish.ie</a>.</p>
+<p>W: <a href="https://www.mullingparish.ie" target="_blank" rel="noopener noreferrer">www.mullingparish.ie</a>.</p>
+<p>CATHEDRAL SHOP</p>
+<p>See notice in newsletter</p>
+<h3 class="b-head">DAILY MASS SCHEDULE</h3>
+<p>See notice in newsletter for this week.</p>
+<h3 class="b-head">SUNDAY MASS</h3>
+<p>TIMES</p>
+<p>Cathedral: Vigil 6pm (Sat)</p>
+<p>Cathedral 8.30am, 11am,</p>
+<p>12.30pm.</p>
+<p>St Paul’s 10.30 &amp; 12noon.</p>
+<p>Walshestown 9am.</p>
+<p>Brotenstown 10am.</p>
+<p>Gainstown 11am.</p>
+<h3 class="b-head">CONFESSIONS</h3>
+<p>CATHEDRAL</p>
+<p>See notice in newsletter for this week.</p>
+<p>ADORATION OF THE</p>
+<p>BLESSED SACRAMENT</p>
+<p>Cathedral 8am-8pm Mon—Fri St Paul’s 4-5pm—Wed.</p>
+<p>CHILD SAFEGUARDING</p>
+<p>RESPRESNTATIVES</p>
+<p>Linda Duncan &amp; Fiona Kiernan</p>
+<p>Contact Parish Office.</p>
+<p>ACCORD COUNSELLING</p>
+<p>Accord Mullingar Phone 044 93</p>
+<p>48707 or email:<a href="mailto:accordmullingar@gmail.co" target="_blank" rel="noopener noreferrer">accordmullingar@gmail.co</a> m.</p>
+<p>VOCATIONS: Contact Fr. Tony</p>
+<p>Gonoude, Vocation Director: <a href="tel:+353449373923" style="color:#1d4ed8;font-weight:600;">044- 9373923</a>.</p>
+<p><a href="https://www.mullingarparish.ie/" target="_blank" rel="noopener noreferrer">https://www.mullingarparish.ie/</a></p>
+<hr>
+<p class="page-label">Page 39</p>
+<p>We wish our parishioners every blessing and</p>
+<p>happiness for 2027</p>
+<p>New Year’s Day – Friday 1st January 2027 – Solemnity of Mary,</p>
+<p>the Mother of God, 12noon Mass in the Cathedral (no 7.45am or 9.15am)</p>
+<h3 class="b-head">Mass Schedule</h3>
+<p>for this week</p>
+<p>Weekend of 26th/27th December- Feast of the Holy Family - Usual Sunday</p>
+<h3 class="b-head">Mass Schedule</h3>
+<p>(including 6pm on 26th December)</p>
+<p>Monday 28th - Thursday 31st December, 10am Mass only in the Cathedral</p>
+<p>(no 7.45am or 9.15am)</p>
+<p>Saturday 2nd January: 10:00am Mass only (no 7.45am)</p>
+<p>Usual Weekday Schedule Resumes from Monday 4th January 2027.</p>
+<p>----------------------------- Parish Office &amp; Cathedral Shop</p>
+<p>The Parish Office &amp; Cathedral</p>
+<p>Shop will reopen on Monday</p>
+<p>4th January at 9am.</p>
+<p>Pope Leo XIV&#x27;s Prayer Intention for January: That the power of prayer might be discovered.</p>
+<p>Let us pray that everyone in the Church might discover the power of prayer as a personal encounter with the Lord that transforms our hearts and the world.</p>
+<hr>
+<p>Today is the Feast of the Holy</p>
+<p>Family of Jesus, Mary and Joseph. We ask God to bless all our families today.</p>
+<p>The Church encourages us to look to the Family of Jesus, Mary and Joseph for inspiration, example, and encouragement.</p>
+<p>They were a model family in which both parents worked hard, helped each other, and took good care of their Child so that Jesus might grow up not only in human knowledge but also as a Child of God.</p>
+<p>Mass Intentions 26th December – 3rd January</p>
+<p>Cathedral Vigil 6pm: Doreen Smullen, Cathedral</p>
+<p>View (M.M.) Sunday 27th December 8.30am Eugene</p>
+<p>Dunne, Columb Drive (M.M.) 11am: Breda Hussey,</p>
+<p>College Street (M.M.) 12.30pm John Broderick,</p>
+<p>Highfield (1st Ann)</p>
+<p>St Paul’s 10.30am: Delia Walsh, The Downs (M.M.)</p>
+<p>12noon: Mary (1st Ann) &amp; Joseph Quinn, Lakepoint.</p>
+<p>Walshestown 9am: Noel Kirby</p>
+<p>Gainstown 11am: Patrick &amp; Margaret Morton.</p>
+<p>Monday: 10am: James Duncan.</p>
+<p>Tuesday: 10am: Jackie John Duffy.</p>
+<p>Wednesday: 10am: Peter Ruane.</p>
+<p>Thursday: 10am: Reilly &amp; McDonald families.</p>
+<p>Saturday: 10am: Anniversaries Occurring.</p>
+<p>Sunday 3rd January 2027 8.30am: Des Doherty,</p>
+<p>Ballinderry (M.M.) 11am: John Duff, Newbrook</p>
+<p>(M.M.) &amp; Francis (Fran) Maguire, late of Ginnell</p>
+<p>Tce (M.M.) 12.30pm Teresa (1st Ann) &amp; Tom</p>
+<p>Frayne, Mount Street. St Paul’s 10.30am: Eileen</p>
+<p>Mahon, late of Springfield (1st Ann) 12noon: Robert</p>
+<p>(Bobby) Carroll, Bellview Heights (1st Ann)</p>
+<p>Walshestown 9am: Geraldine Purcell, Newtown &amp; Slanemore (1st Ann) Brotenstown 10am: Frances</p>
+<p>Creamer, Glascorn (M.M.)</p>
+<h3 class="b-head">Rest in Peace</h3>
+<p>Patrick (Paddy) McAndrew, Tullaniskey</p>
+<p>Patricia (Tish) McAdam, Muiríosa Foundation,</p>
+<p>Cullion House, Cullion</p>
+<p>Ar dheis Dé go raibh a n-anamacha dílse.</p>
+<hr>
+<header class="ocr-parish-masthead" id="ocr-parish-navan-st-mary-s" data-parish-name="Navan (St Mary&#x27;s)"><h2 class="ocr-parish-name">Navan (St Mary&#x27;s)</h2></header>
+<p class="page-label">Page 40</p>
+<p>ST MARY’S: Vigil 6pm</p>
+<p>Sunday 8am, 11am, 1pm</p>
+<p>ST OLIVER’S: Vigil 7pm</p>
+<p>Sunday 10am, 12noon</p>
+<h3 class="b-head">Weekday Masses</h3>
+<p>St. Mary’s 10am (Mon – Sat)</p>
+<p>St. Oliver’s 7:30pm (Mon - Thurs</p>
+<p>Saturday Confessions</p>
+<p>7pm – 9pm [in St Mary’s] &amp; 7:40pm [in St Oliver’s]</p>
+<p>St Mary’s Parish Office</p>
+<p>9am-1pm &amp; 2pm-5pm</p>
+<p>Monday – Friday</p>
+<p>Tel <a href="tel:+353469027518" style="color:#1d4ed8;font-weight:600;">046 902 7518</a></p>
+<p>Ext:111</p>
+<h4 class="b-sub">email</h4>
+<p><a href="mailto:office@navanparish.ie" target="_blank" rel="noopener noreferrer">office@navanparish.ie</a></p>
+<p>Parish Shop</p>
+<p>Mon-Sat 9:30am – 5:30pm</p>
+<p>Sun 11:30am-2:30pm</p>
+<p>Tel <a href="tel:+353469027518" style="color:#1d4ed8;font-weight:600;">046 902 7518</a></p>
+<p>Ext 127</p>
+<p>Duty: Fr Noel Weir</p>
+<p>Funerals: Fr Martin McErlean</p>
+<p>We wish all our Parishioners a Happy and a Blessed New Year.</p>
+<p>We thank you all for your prayerful friendship and support during the past year.</p>
+<p>May the infant Jesus bring many blessings to your homes and relations!</p>
+<p>Frs Denis McNelis, Noel Weir, Martin McErlean, Robert Budău and Anthony Kerr, Deacon David Balan</p>
+<p>NEW YEAR’S DAY FRIDAY 1 JANUARY 2027</p>
+<p>Solemnity of Mary, The Holy Mother of God</p>
+<p>Mass at 12noon in St. Mary’s</p>
+<p>8am Mass will resume Monday 4 January</p>
+<p>We thank all our parishioners who assisted at the Masses and other liturgies at Christmas and during</p>
+<p>Advent: choir members, organists, musicians, soloists, readers, all who led</p>
+<p>Morning &amp; Evening Prayer before daily Masses; extraordinary ministers of Holy Communion, altar servers, and stewards.</p>
+<p>Thanks also to those “behind the scenes”: sacristans, caretakers, office staff, counters, shop staff.</p>
+<p>And thanks to the staff and volunteers of Meals-on-Wheels for their work and service during Christmas.</p>
+<p>St Mary’s Church Christmas Tree: We thank Aidan Jordan for his generous donation of a tree to St Mary’s Church once again this year.</p>
+<p>We encourage parishioners to support Aidan’s charity Wells of Life Ireland at <a href="https://www.wellsoflife.org" target="_blank" rel="noopener noreferrer">www.wellsoflife.org</a></p>
+<p>Blessing of Expectant Mothers Saturday next 2 January following the 6pm Vigil Mass in St. Mary’s.</p>
+<h3 class="b-head">Recently Deceased</h3>
+<p>Helen McEntagart, Dublin Road</p>
+<p>Marie Duffy, Abbeygrove</p>
+<p>Kevin MacNamidhe, Clogherboy House</p>
+<p>Pat Conneely, Galway</p>
+<p>Anthony ‘Tony’ Crow, Donegal</p>
+<p>Kay D’Arcy, Terenue, Dublin</p>
+<p>Corpus Christi Prayer Group - Next meeting will take place on Sunday 10 January 2027.</p>
+<p>Meals-on-Wheels wish to thank most sincerely Steen O’Reilly for €250; Mercy Sisters: €200; Donors: €500; €400; €150; €100; €100; €50. €150. One for All Vouchers from Hugh</p>
+<p>World Youth Day 2027 Seoul:</p>
+<p>27 July – 10 Aug. A festival of youth and faith. If you are 19-35 yrs, please see bio.site/meathyouth.</p>
+<p>Contact: <a href="mailto:Meathyouth@gmail.com" target="_blank" rel="noopener noreferrer">Meathyouth@gmail.com</a></p>
+<hr>
+<p class="page-label">Page 41</p>
+<p>&quot;Whatever you do, whether in speech or in action, do it in the name of the Lord Jesus.</p>
+<p>We must see all our activities as linked with God&#x27;s work.</p>
+<p>In keeping with the Christmas season, we</p>
+<p>can reflect on God&#x27;s presence in even the most &quot;secular&quot; places.</p>
+<p>Parents, children, communities, single persons, young and old should find hope in this presence.</p>
+<p>The passages for this Sunday from Ecclesiasticus and Colossians specify the shape of a happy home for their</p>
+<p>times. Whether it be in care for an aging parent or in the loving interaction of spouses, the ideals have perennial appeal.</p>
+<p>The particular historical applications remind us that the ideals need ever-fresh interpretation in our daily lives.</p>
+<p>We are challenged to see what a happy home</p>
+<p>can be for us. How will our relationships evolve if we do all in the name of Christ Jesus?</p>
+<p>The gospel opens up for us an episode in Jesus&#x27; early life.</p>
+<p>His happy home, the Holy Family, is far</p>
+<p>from idyllic. Joseph and Mary marvel at the poetic words of an aged man who awaits the consolation of Israel.</p>
+<p>Even here, Simeon&#x27;s words show the swords of pain and division in their</p>
+<p>home. Mary, the first to hear God&#x27;s Word must encounter the challenges of his life In their family interaction, Joseph, Mary, and Jesus did all in the name of God.</p>
+<p>Within our own history, we must do all in the name of the Lord who is present with us.</p>
+<p>Christmas Octave</p>
+<p>28 -</p>
+<p>December 2026</p>
+<p>– 2</p>
+<p>January 2027</p>
+<p>Saturday: St. Mary’s 6pm Teddy Woods, Reask Crescent (First Ann)</p>
+<p>Sunday: St. Mary’s 11am Dick Horton, Balreask Old (First Ann)</p>
+<p>St. Mary’s 1pm Bernard Delaney, Parnell Park (First Ann)</p>
+<p>Monday: St. Mary’s 10am Vocations Society of St. Joseph</p>
+<p>Wednesday: St. Oliver’s 7:30pm Divine Mercy Mass</p>
+<p>Saturday St Mary’s 10am Anniversaries occurring: Patricia ‘Patty’ O’Brien Carmel Dolan Joseph Curran</p>
+<p>David McDyer • Rodger McDyer • Lorraine O’Connor née McDyer • Sharon Fitzpatrick • Charles Reilly • Mary Carolan • Tracy Nelson • Hugh McNelis • Kathleen McNelis • Annie, Peter, Breda &amp; Sean McAndrew • Patrick Wolfe • Margaret McMahon • Nancy Alexander • Michael John Alexander • dec mem Mc Andrew fam • James Watters • Johnny Clarke • Kathleen Tancred • Noel Sheridan • Ann McNulty • Richard, Julia, James.</p>
+<p>Una, Esther &amp; Margaret Timmons • Derek Tindale • Dr Emmanuel Oquw • Paddy Fitzsimons • Maureen, Paddy &amp; Gaye Grimes • Michael Geraghty • Una Sherlock • Maureen Delaney • Julia Rogers • David McDonnell (2) all holy souls who have nobody to remember or to pray for them by name.</p>
+<p>Kindly provide names for Saturday Anniversaries at least ten days in advance for inclusion in the parish bulletin</p>
+<p>Sunday: St. Mary’s 11am Teresa Moran, Athlumney (Month’s Mind)</p>
+<p>St. Mary’s 1pm Mary Máire McCabe, Moatlands (Month’s Mind)</p>
+<p>Mass Requested: Margaret Nelson Thomas &amp; Maggie Cahill &amp; fam Patsy &amp; Maisie Smith &amp; fam Nancy Smith née Cahill Sean Kelly Julia &amp; Sonny Rogers Tommy Rogers Jack &amp; Mary Kelly Rose McDonnell (2) Frank, Elsie, Paul &amp; Dessie Lallaway Francis &amp; Julia Lallaway Thomas &amp; Ann Lallaway •Thomas, Julia, Christopher &amp; Bridget Carolan Tony &amp; Violet Carolan Mick &amp; Ann Richardson John Lally (5)</p>
+<p>Thanks to parishioners for your recent generosity. Offertory: €5,740 Development Fund: €1,567</p>
+<p>Contributions through envelopes or standing order allow the Parish to claim an income tax rebate on annual donations totalling €250 or more.</p>
+<p>Contact the Parish Office to become a regular contributor.</p>
+<p>St Mary’s Cemetery Wintertime hours Monday - Saturday: 12noon - 5pm; Sunday: 9am - 5pm.</p>
+<h3 class="b-head">COMMUNITY NOTICES</h3>
+<p>Navan O’Mahony’s: Bingo on Tues at 8pm.</p>
+<p>Bective GFC this Sunday 27 Dec at 2pm. Jackpot</p>
+<p>€2000</p>
+<p>Community Centre: bingo on Mon 4 Jan 27 at 8pm</p>
+<p>ALONE provides many services to older people to enable them to stay living at home for longer.</p>
+<p>There are currently older people in the area seeking these services.</p>
+<p>Volunteers needed. For info contact <a href="mailto:volunteer@alone.ie" target="_blank" rel="noopener noreferrer">volunteer@alone.ie</a> Volunteer Support Officer No: <a href="tel:+353861085965" style="color:#1d4ed8;font-weight:600;">086 108 5965</a></p>
+<p>Meath Alzheimer Café Meeting will not take place in January or February in Pastoral Centre, Dunshaughlin.</p>
+<p>Meath Befriending Service connects older people with trained, Garda-vetted volunteers who provide a friendly weekly visit, a chat, walk or just company.</p>
+<p>Call <a href="tel:+353858622496" style="color:#1d4ed8;font-weight:600;">085-8622496</a> or email:</p>
+<p><a href="mailto:eva.ofarrell@meathpartnership.ie" target="_blank" rel="noopener noreferrer">eva.ofarrell@meathpartnership.ie</a> Age Friendly Clinics:</p>
+<p>Navan Citizens Information Centre 13 &amp; 27 Jan from 2- 4pm. Call 0818 076150 for appointment</p>
+<hr>
+<header class="ocr-parish-masthead" id="ocr-parish-oldcastle" data-parish-name="Oldcastle"><h2 class="ocr-parish-name">Oldcastle</h2></header>
+<p class="page-label">Page 42</p>
+<p>The Parish of Oldcastle &amp; Moylagh</p>
+<p>Christmas 2026</p>
+<p>Nollaig Shona Feliz Natal Joyeux Noël Feliz Navidad</p>
+<p>Buon Natale • Wesołych Świąt • Щасливого Різдва • Happy Christmas!</p>
+<p>A special Christmas welcome to all our parishioners, those who have travelled home and all who join us in celebrating the birth of our Saviour.</p>
+<p>Dear brothers and sisters in Christ,</p>
+<p>The celebration of Christmas invites us once again to reflect upon the wonderful gift of God’s love made visible to us in the birth of Jesus Christ. The wonder of Christmas is that God did not remain distant from us.</p>
+<p>He came among us, sharing our humanity, our joys and our sorrows, so that we might know the depth of His love and the promise of eternal life.</p>
+<p>To those who may not have been with us for some time, I extend a particularly warm welcome.</p>
+<p>May this Christmas be an opportunity to renew your relationship with Christ and to rediscover the joy of belonging to our parish family.</p>
+<p>I am particularly mindful of those for whom Christmas may be a difficult time, especially those experiencing illness, bereavement, sadness or loneliness.</p>
+<p>May the gentle presence of the Christ Child bring you comfort, strength and consolation.</p>
+<p>I wish to express my sincere gratitude to all who contribute so generously to the life of our parish.</p>
+<p>To our parish staff, volunteers and all who give so freely of their time, talents and resources throughout the year, I offer my heartfelt thanks.</p>
+<p>The Holy Mass on Christmas morning will be offered for the intentions of all our parish benefactors, in gratitude for your continued kindness and generosity.</p>
+<p>On a personal note, I wish to thank you for your kindness, encouragement, friendship and prayerful support throughout the past year.</p>
+<p>It is a privilege to serve as your Parish Priest.</p>
+<p>May the joy, hope and peace of Bethlehem fill our hearts, our homes and our troubled world.</p>
+<p>With my warmest wishes for a happy and holy Christmas and a blessed New Year.</p>
+<p>Fr Mark</p>
+<p>Saints Brigid &amp; Oliver’s Church, Oldcastle</p>
+<p>Saint Mary’s Church, Moylagh</p>
+<p><a href="mailto:oldcastleparish@gmail.com" target="_blank" rel="noopener noreferrer">oldcastleparish@gmail.com</a></p>
+<p><a href="https://www.oldcastlemoylaghparish.ie" target="_blank" rel="noopener noreferrer">www.oldcastlemoylaghparish.ie</a></p>
+<p>MASS INTENTIONS FOR THE WEEK AHEAD...</p>
+<p>Sat 25th Dec-Sun 3rd Jan</p>
+<p>Sat 5.45pm Mass</p>
+<p>Sat 7.00pm Seán Gaffney - MM. Eugene Cadden.</p>
+<p>Margaret &amp; John Fitzsimons (Snow) also sons</p>
+<p>Michael, John &amp; their grandchildren.</p>
+<p>Sun 10.00am Missa Pro Populo</p>
+<p>Sun 11.30am Michael Lee-1st Anniv. Garda Seán Rawle,</p>
+<p>parents &amp; decd family. Tom &amp; Mary Brady &amp; decd Brady &amp; Reilly family</p>
+<p>Mon 11.00am Thomas Tunney</p>
+<p>Tues 10:00am Kathleen McCaul - 1st Anniv.</p>
+<p>Wed 10.00am Oliver &amp; Sheila Keoghan</p>
+<p>Fri 11.00am New Year’s Day First Friday - List of the</p>
+<p>dead Missa Pro Populo</p>
+<p>Sat 5.45pm Mass</p>
+<p>Sat 7.00pm Anne McCann - 1st Anniv. Imelda Culleton</p>
+<p>(nee Gilsenan)</p>
+<p>Oliver Purcell.</p>
+<p>Sun 10.00am Mass</p>
+<p>Sun 11.30am Mass</p>
+<p>The Parish Office will re-open on Wed 6th &amp; Thurs 7th</p>
+<p>January</p>
+<p>Prayer for Vocations: We pray for the men who are or will be studying for the diocesan priesthood.</p>
+<p>Like Jesus after the Presentation, may they &quot;grow in maturity,&quot; be &quot;filled with wisdom,&quot; and feel God&#x27;s grace, presence, and favour accompanying them always.</p>
+<p>The First Noel</p>
+<p>Traditional Christmas Carol</p>
+<p>1. The first Noel the angel did say Was to certain poor shepherds in fields as they lay;</p>
+<p>In fields where they lay keeping their sheep,</p>
+<p>On a cold winter’s night that was so deep.</p>
+<p>REFRAIN</p>
+<p>Noel, Noel, Noel, Noel,</p>
+<p>Born is the King of Israel!</p>
+<p>2. They looked up and saw a star, Shining in the east, beyond them far; And to the earth it gave great light, And so it continued both day and night.</p>
+<p>REFRAIN</p>
+<p>Noel, Noel, Noel, Noel,</p>
+<p>Born is the King of Israel!</p>
+<p>Lectors for Dec/Jan</p>
+<p>Oldcastle Moylagh</p>
+<p>Sat 26th: Mary Cathy</p>
+<p>Sun 27th: Ann Siobhan</p>
+<p>Sat 2nd: Imelda Gerry</p>
+<p>Sun 3rd: Ann Marie</p>
+<p>Eileen</p>
+<p>Special Ministers for JAN 2027</p>
+<p>Sat: Oliver, Karen Charlie</p>
+<p>Sun: Sinead H, Annette, Joan, Margaret</p>
+<p>Moylagh</p>
+<p>Sat: Nora &amp; Brendan</p>
+<p>Sun: Rosaleen &amp; Aoife</p>
+<hr>
+<header class="ocr-parish-masthead" id="ocr-parish-ratoath" data-parish-name="Ratoath" data-seen-for="2026-12-27" data-also-printed="2026-12-20"><h2 class="ocr-parish-name">Ratoath</h2><p class="ocr-parish-date">20/12/2026</p></header>
+<p class="page-label">Page 43</p>
+<p>Parish of Holy Trinity, Ratoath</p>
+<p>, Diocese of Meath, 202</p>
+<p>6 AD</p>
+<p>01 8256207 <a href="mailto:ratoathparish@gmail.com" target="_blank" rel="noopener noreferrer">ratoathparish@gmail.com</a> <a href="https://www.rataothparish.ie" target="_blank" rel="noopener noreferrer">www.rataothparish.ie</a> Eircode A85 VX46</p>
+<p>Vigil Mass– 7.00pm</p>
+<p>Sunday Mass – 9.00am and 11.00am</p>
+<p>Holy Days – 11.00am and as indicated in bulletin of the previous week</p>
+<h3 class="b-head">Daily Mass</h3>
+<p>Monday to Friday 9.45am</p>
+<p>Confessions: Before Vigil Mass</p>
+<p>Baptisms: on the 1st &amp; 3rd Saturday of the month at 4.30pm</p>
+<p>Exposition of the Blessed Sacrament after Wednesday Mass until 7pm</p>
+<p>Parish Priest: Rev Michael Cahill ~ Assistant Priest: Rev Gerry Stuart</p>
+<h3 class="b-head">Parochial House</h3>
+<p>Eircode: A85 CK73. Church Eircode A85 VX46</p>
+<h3 class="b-head">Parish Office</h3>
+<p>Monday and Friday 10am-1pm; Wednesday 2pm-5pm.</p>
+<p>Our Pastoral Area is Ratoath, Ashbourne, Dunshaughlin, Curragha, Ardcath/Clonalvy &amp; Skryne.</p>
+<p>Parish Safeguarding Reps – Donal Fadden &amp; Raewyn McKenna. <a href="https://www.safeguardingmeath.ie" target="_blank" rel="noopener noreferrer">www.safeguardingmeath.ie</a></p>
+<p>Direct bank transfer – Your donation can be transferred to:</p>
+<p>Account Name: Ratoath Church Account No. 1 IBAN: IE33BOFI90318910247285 / BIC: BOFIIE2D</p>
+<p>20TH DECEMBER – FOURTH SUNDAY OF ADVENT</p>
+<p>27TH DECEMBER – FEAST OF THE HOLY FAMILY</p>
+<p>Saturday</p>
+<p>7.00pm</p>
+<p>William Bourke, 3rd Anniversary;</p>
+<p>Maura McLoughlin;</p>
+<p>Margaret &amp; John Donnelly &amp; Ella &amp; Margareth Smyth;</p>
+<p>Pat &amp; Sheila Naughton;</p>
+<p>Paddy, Teeny, Raymond, Declan &amp; the Brennan Family</p>
+<p>Saturday</p>
+<p>7.00pm</p>
+<p>James Brennan, 3rd Anniversary</p>
+<p>Sunday</p>
+<p>9.00am</p>
+<p>Pro Populo - for the People of the Parish</p>
+<p>Sunday</p>
+<p>9.00am</p>
+<p>Pro Populo - for the People of the Parish</p>
+<p>11.00am</p>
+<p>Frank Quigley, 3rd Anniversary;</p>
+<p>Paul Donnelly;</p>
+<p>Aubrey &amp; Patrick McAuley &amp; dec’d mbrs of McAuley</p>
+<p>&amp; Carty Families;</p>
+<p>Peter Malone, Birthday Remembrance;</p>
+<p>Marty Kerrigan, 55th Anniversary;</p>
+<p>Pat, Eddie &amp; Ian Smith;</p>
+<p>George McAuley, 30th Anniversary</p>
+<p>11.00am</p>
+<p>Sean Sweeney, 1st Anniversary;</p>
+<p>Christina Traynor, Birthday Remembrance</p>
+<h3 class="b-head">Rest in Peace</h3>
+<p>Kathleen Donnelly, Ballyhack; Ann O’Donoghue, mother of Lorraine, Fox Lodge;</p>
+<p>Marian Flinter, Fairyhouse Rd; Kathleen Sutton, Kells, sister of Pat Cummins, St Oliver’s;</p>
+<p>Theresa McCarthy, Ballincollig, mother of Noreen Hayes, Glebe Park; Gene Rice, Dundalk, father of Anthony Rice, Meadowbank Hill; Mary Doyle, The Ward, mother of Josephine Talbot, Meadowbank Hill; and Ciaran Henderson, brother of Eanna Henderson, Tankardstown.</p>
+<h3 class="b-head">Mass Intentions</h3>
+<p>Mon- Mary Smith; Tue - Christopher &amp; Kathleen Hartford; Wed - Cowley &amp; Lawlor Families; John Ryan</p>
+<p>*Christmas Mass Times*</p>
+<p>Christmas Eve: 5pm - Children’s Choir; 7pm - Folk Group; 9pm - Parish Choir</p>
+<p>Christmas Day: 9am and 11am. Organist and Cantors at all Masses</p>
+<p>Please share these Mass times with others and invite them to join us as our parish celebrates at its festive best!</p>
+<p>If needed, could you offer a lift to Christmas Mass to a friend or neighbour?</p>
+<p>All Christmas Masses will be livestreamed on the parish webcam.</p>
+<p>Confession for Christmas on Saturday 19th December from 6pm before the Vigil Mass.</p>
+<p>No 9.45am Mass on Christmas Eve. St Stephen’s Day: Mass at 11 am and 7pm Vigil as usual.</p>
+<p>Office open this week Monday &amp; Wednesday 10am - 1pm, then closed until Monday 4th January 2027.</p>
+<p>Christmas Service of Confession &amp; Reconciliation. Dunshaughlin church Monday 21st December at 7pm.</p>
+<hr>
+<p class="page-label">Page 44</p>
+<p>No Adoration in the Family Room this Wednesday 23rd December due to Christmas commitments.</p>
+<p>Christmas Mass Bouquet Cards, signed by the priests of the parish, available at the parish office and sacristy.</p>
+<p>Thanks to John &amp; Bernie Lord at Ratoath Garden Centre for the two beautiful Christmas trees!</p>
+<p>Ratoath SVP sincerely thank parishioners for their generosity in the annual collection last weekend.</p>
+<p>All donations go directly to support local needs at Christmas and throughout the year.</p>
+<p>Congratulations to the parish Folk Group on a spectacularly successful Carol Concert last Wednesday which raised the spirits of all who attended and raised over €8,500 for Rehab Care!</p>
+<p>Coeliac hosts – please be aware that the coeliac hosts are very low gluten but not entirely gluten free.</p>
+<p>Weekly Offerings Envelopes ready for distribution/collection at the Pastoral Centre.</p>
+<p>If your envelope box has no name, please contact the parish office so we can update our data base.</p>
+<p>The envelopes are at the Pastoral Centre if the area distributors would be SO kind as to collect them.</p>
+<p>It would be helpful if parishioners would collect their own envelopes after Mass!</p>
+<p>All are labelled numerically on tables in the Pastoral Centre.</p>
+<h3 class="b-head">Parish Finance</h3>
+<p>Committee Meeting Report: The Annual Report and Unaudited Financial Statement for the year ending 31st December 2025 from the parish accountant was passed by the Committee; all accounts, assets and resources on hand were reviewed and prospective expenditure in 2027 discussed; Joe Sheerin was thanked for his commitment and contribution to the PFC for the past twenty years and Aaron O’Neill was welcomed as a new member on the Committee.</p>
+<p>The next meeting will take place in February.</p>
+<p>Christmas ‘helpers’ needed! Readers, Ministers of Holy Communion, Collectors needed for all Masses, and Stewards for car parking and seating on 24th Dec.</p>
+<p>If you are available, please contact the parish office and a schedule can be drawn up so all know in advance what Mass they are assisting at.</p>
+<p>St Paul Sunday Missal 2027- complimentary copy available to all our Readers at the sacristy.</p>
+<p>World Youth Day Seoul 2027- only a few places left to join the Meath group.</p>
+<p>If interested, contact your Parish Priest or further information on <a href="https://www.dioceseofmeath.ie/youth" target="_blank" rel="noopener noreferrer">www.dioceseofmeath.ie/youth</a> or email <a href="mailto:meathyouth@gmail.com" target="_blank" rel="noopener noreferrer">meathyouth@gmail.com</a></p>
+<p>Join Catholic Mothers Ireland – a supportive community where faith and family come together.</p>
+<p>Connect with like-minded mothers, share experiences, and grow spiritually through prayer, fellowship, and encouragement.</p>
+<p>Be part of something uplifting – you are not alone on this journey! Visit <a href="https://www.catholicmothers.ie" target="_blank" rel="noopener noreferrer">https://www.catholicmothers.ie</a></p>
+<p>Experience the Camino de Santiago in the Spirit of St. James for Holy Week 2027. Portuguese Coastal Route: Tui to Santiago de Compostela.19th – 26th March.</p>
+<p>Flights, transfers, accommodation, Marian Pilgrimages rep, 5 Walk days, daily Mass and spiritual programme.</p>
+<p>For details, contact Marian Pilgrimages 01 8788159 or <a href="https://www.marian.ie" target="_blank" rel="noopener noreferrer">www.marian.ie</a></p>
+<p>Offertory Collection for Sunday 13th December: €1,795.00</p>
+<p>Totals for period ending 13th December: White Envelopes €1,577.61; Blue Envelopes €855.00 Standing Orders for the period ending 29th November: €3,957.11</p>
+<p>Our Parish Mission Statement</p>
+<p>The mission of Holy Trinity parish is to bring the joy of Christ to where we live, building a community who journey together in faith, hope and love.</p>
+<p>Our parish wishes everyone everywhere</p>
+<p>A TRULY JOYFUL, HAPPY, HOLY, BLESSED AND PEACEFUL CHRISTMAS</p>
+<p>Bulletin for November &amp; December is kindly sponsored by O’Donnell’s Pharmacy, Ashbourne For all your healthcare and prescription needs</p>
+<p>Email <a href="mailto:odonnellspharmacy@outlook.ie" target="_blank" rel="noopener noreferrer">odonnellspharmacy@outlook.ie</a> or call on <a href="tel:+35318353967" style="color:#1d4ed8;font-weight:600;">018353967</a></p>
+<p>Have your prescription emailed to <a href="mailto:odonnells.ashbourne@healthmail.ie" target="_blank" rel="noopener noreferrer">odonnells.ashbourne@healthmail.ie</a></p>
+<hr>
+<header class="ocr-parish-masthead" id="ocr-parish-slane" data-parish-name="Slane" data-seen-for="2026-12-27" data-also-printed="2026-12-20"><h2 class="ocr-parish-name">Slane</h2><p class="ocr-parish-date">20/12/2026</p></header>
+<p class="page-label">Page 45</p>
+<p>Fourth Sunday of Advent &amp; Christmas – 19th</p>
+<p>December 2026 to 1st January 2027</p>
+<p>St. Patrick’s Pastoral Area, Parish of Slane &amp; Monknewtown</p>
+<p>Fr. Richard Matthews P.P. <a href="tel:+353876829849" style="color:#1d4ed8;font-weight:600;">087-6829849</a></p>
+<h3 class="b-head">Mass Times</h3>
+<p>&amp; Intentions</p>
+<p>Fourth Sunday of Advent – 19th &amp; 20th December</p>
+<p>Saturday Vigil 7.15pm – Slane</p>
+<p>AnnMarie Owens (M.M.), Marion Hickey, May Smith &amp; her grandsons Matthew &amp; James, Jim &amp; Kathleen White, Babies Paric &amp; Frank, John &amp; Nan White, Mary Dundon, Tommy &amp; Mary Wall, Frank &amp; May Rooney, Pat &amp; Mary Crinion, Annie &amp; Kathleen Wogan, Liam, Phyllis, Richard, Kitty, Delia &amp; deceased members of the Reilly family.</p>
+<p>Sunday 9.00am – Monknewtown</p>
+<p>Sunday 11.00am – Slane</p>
+<p>Christy &amp; Bridget Mongey, Kathleen &amp; Nicholas Roche, Mary Reilly, Frances Kelly, Tony &amp; Bernie Coyle, Anne Cunnane.</p>
+<p>Sunday 1.00pm – Slane – Mass in Latin.</p>
+<p>Christmas Week – 21st to 26th December</p>
+<p>Monday – Adoration 10am–12 noon &amp; 7pm–9pm.</p>
+<p>Tuesday – Slane – Confessions 6.30pm.</p>
+<p>Slane – Mass 7pm. Bill &amp; Tom Hanly.</p>
+<p>Wednesday – Slane – Mass 9am.</p>
+<p>Monknewtown – Confessions 7pm.</p>
+<p>Christmas Eve – Monknewtown – Mass 6pm.</p>
+<p>Slane – Carol Service 7.30pm, Mass 8pm. Lily Connor, Eileen Fitzpatrick, Christy, Josie &amp; Bernadette Mimnagh.</p>
+<p>Christmas Day – Monknewtown – Mass 9am. Maureen Lane, Noel &amp; Maura Stafford, Paul</p>
+<p>Heston, John, Bridget &amp; deceased members of the West family.</p>
+<p>Slane – Mass 11am.</p>
+<p>The Holy Family of Jesus, Mary &amp; Joseph – 26th &amp; 27th December</p>
+<p>St. Stephen’s Day 11am – Slane</p>
+<p>Saturday Vigil 7.15pm – Slane</p>
+<p>Sunday 9am – Monknewtown</p>
+<p>Sunday 11am – Slane – Geraldine Holland.</p>
+<p>Sunday 1pm – Slane – Mass in Latin.</p>
+<h3 class="b-head">Weekday Masses</h3>
+<p>&amp; Adoration</p>
+<p>Monday – Adoration 10am–12 noon &amp; 7pm–9pm.</p>
+<p>Tuesday – Mass 7pm.</p>
+<p>Wednesday – Mass 10am.</p>
+<p>Thursday – Mass 10am.</p>
+<p>Friday, New Year’s Day – Mass 11am. Fr. Joe Dooley &amp; all deceased priests.</p>
+<hr>
+<p class="page-label">Page 46</p>
+<h3 class="b-head">Parish Notices</h3>
+<p>Welcome to the Fourth Week of Advent</p>
+<p>As we light the candle of love and all four Advent candles shine, may the love of Christ fill your home &amp; give you the quiet trust to say “yes” to what lies ahead.</p>
+<p>Four weeks of waiting bring us to the threshold of Emmanuel – God with us. Carry that love into your family, your neighbourhood &amp; your prayers this week.</p>
+<p>Please pray for Dermot Smyth, recently deceased. R.I.P.</p>
+<p>Weekly Collections – Baskets White Envelopes Blue Envelopes Many thanks for your continued support.</p>
+<p>A Christmas Blessing</p>
+<p>May the joy of the angels, the eagerness of the shepherds, the perseverance of the wise men, the obedience of Joseph &amp; Mary, and the peace of the Christ Child be yours this Christmas.</p>
+<p>“Lord, thank you for the gift of Christmas, the love of family &amp; friends and the blessings we share. Fill our home with peace, gratitude &amp; kindness. Amen.”</p>
+<p>New Year Blessing</p>
+<p>May God bless you and your loved ones throughout the coming year.</p>
+<p>May He guide your steps, strengthen your faith and fill your hearts and homes with peace, happiness &amp; good health.</p>
+<p>Weekly Collections – Baskets €820, White Envelopes €1,195, Blue Envelopes €1,385. Many thanks for your continued support.</p>
+<p>World Youth Day – Seoul, South Korea (27th July – 10th August 2027)</p>
+<p>If you are aged 19–35 and interested in joining the Meath Diocesan group for this gathering of young Catholics with Pope Leo XIV, please contact <a href="mailto:meathyouth@gmail.com" target="_blank" rel="noopener noreferrer">meathyouth@gmail.com</a>.</p>
+<p>Many priests from our diocese have served as missionaries in Korea with the Columbans of Dalgan Park.</p>
+<p>One was martyred there during the Korean War.</p>
+<p>World Youth Day gives us an opportunity to honour their memory and experience the parishes they established.</p>
+<p>Places are limited. Total cost €2,250. Visit <a href="https://www.wydseoul.org" target="_blank" rel="noopener noreferrer">www.wydseoul.org</a>.</p>
+<p>Recently Baptised</p>
+<p>Congratulations to the children recently baptised here in Slane.</p>
+<p>“May God guide your steps &amp; shine His light upon you always.”</p>
+<p>St. Patrick’s Pastoral Area Mass Times</p>
+<p>Slane Parish Rathkenny Parish</p>
+<p>Slane – Saturday Vigil 7.15pm Rushwee – Saturday Vigil 6.15pm</p>
+<p>Monknewtown – Sunday 9am Grangegeeth – Sunday 10am</p>
+<p>Slane – Sunday 11am Rathkenny – Sunday 12 noon</p>
+<p>Printed from the parish website: <a href="https://slaneparish.ie/newsletters/fourth-sunday-of-advent-christmas-19th-december-2026-to-1st-january-2027/" target="_blank" rel="noopener noreferrer">https://slaneparish.ie/newsletters/fourth-sunday-of-advent-christmas-19th-december-2026-to-1st-january-2027/</a></p>
+<hr>
+<header class="ocr-parish-masthead" id="ocr-parish-tullamore-durrow" data-parish-name="Tullamore - Durrow"><h2 class="ocr-parish-name">Tullamore - Durrow</h2><p class="ocr-parish-date">27/12/2026</p></header>
+<p class="page-label">Page 47</p>
+<p>TULLAMORE PARISH MISSION STATEMENT</p>
+<p>“Tullamore parish is a community of God&#x27;s people centred on the Eucharist and the Word of God.</p>
+<p>We gather in prayer and celebrate the sacraments.</p>
+<p>We strive to be Vibrant, Inclusive, Nurturing and Encouraging, and in our own lives we aim to live justly, to love tenderly, and to walk humbly with our God.”</p>
+<hr>
+<p>Pastoral Area of</p>
+<p>KILBEGGAN, TULLAMORE, RAHAN, KILCORMAC, EGLISH</p>
+<p>WEEKEND MASS SCHEDULE</p>
+<p>Saturday Vigil Mass Sunday Mass</p>
+<p>- 6pm Rath - 8.30am Tullamore</p>
+<p>- 6pm The Island - 9am Hospital &amp; Mucklagh</p>
+<p>- 6.30pm Tullamore - 9.30am Mount Bolus &amp; Rahugh</p>
+<p>- 7pm Kilcormac - 10am Tullamore</p>
+<p>- 7.30pm Kilbeggan - 10.30am Killina</p>
+<p>- 7.30pm Mucklagh - 11am Eglish &amp; Kilbeggan</p>
+<p>- 11.30am Tullamore &amp; Durrow</p>
+<p>- 12noon Kilcormac &amp; Mucklagh</p>
+<p>- 1pm Tullamore</p>
+<h3 class="b-head">WEEKDAY MASSES</h3>
+<p>Church of the Assumption, Tullamore</p>
+<p>Mon-Fri 7.45am, 10am; Saturday 10.00am</p>
+<p>First Friday 7.45am, 10.00am</p>
+<p>CONFESSIONS: Saturday 2.00-3.00pm.</p>
+<p>EUCHARISTIC ADORATION: Mon-Sat 11am-6pm; Sun 2-6pm</p>
+<p>Enquiries <a href="tel:+353851162668" style="color:#1d4ed8;font-weight:600;">085 1162668</a>.</p>
+<p>GET IN TOUCH</p>
+<p>St Mary’s Parish Centre, Benburb St, <a href="tel:+353579321587" style="color:#1d4ed8;font-weight:600;">0579321587</a></p>
+<p>Office Hours: Mon-Thurs, 9.30-1; 1.30-5pm</p>
+<h4 class="b-sub">Email</h4>
+<p><a href="mailto:tullamoreparishsecretary@gmail.com" target="_blank" rel="noopener noreferrer">tullamoreparishsecretary@gmail.com</a></p>
+<h4 class="b-sub">Web</h4>
+<p><a href="https://www.tullamoreparish.ie" target="_blank" rel="noopener noreferrer">www.tullamoreparish.ie</a></p>
+<p>Reception service Monday to Friday, 9.30am-5.00pm</p>
+<p>Priest available for emergencies 24 hours daily</p>
+<p>Meeting Rooms available: Contact Administrator</p>
+<p>Teas after 10.00am Mass Tuesday &amp; Friday</p>
+<p>Bereavement Listening Support: Ph <a href="tel:+353579321587" style="color:#1d4ed8;font-weight:600;">0579321587</a></p>
+<hr>
+<p>SACRAMENT OF BAPTISM</p>
+<p>Baptisms take place monthly on the first Sunday in Tullamore, second Sunday in Durrow, third and fourth</p>
+<p>Saturday in Tullamore. Pre-Baptism Meetings are on the third Wednesday monthly.</p>
+<p>Contact the Parish Secretary.</p>
+<p>SACRAMENT OF MARRIAGE</p>
+<p>To book the Church for weddings, contact the Parish Secretary at least three months in advance.</p>
+<p>All couples getting married must complete a pre-marriage course.</p>
+<p>Contact ACCORD <a href="tel:+353579341831" style="color:#1d4ed8;font-weight:600;">0579341831</a> or <a href="https://www.accord.ie" target="_blank" rel="noopener noreferrer">www.accord.ie</a>.</p>
+<hr>
+<p>NB: NOTICES FOR THE BULLETIN must be in the Parish Centre by 9.30am Wednesday.</p>
+<p>Only notices from parish groups, non-profit making organizations &amp; clubs included.</p>
+<p>Please pray for FIONA PENDER, our parishoner who has been missing since 22nd August 1996</p>
+<h3 class="b-head">MASS INTENTIONS</h3>
+<p>Mon 28 10.00 Jim &amp; Kathleen Cassidy &amp; daughter</p>
+<p>Barbara</p>
+<p>Elizabeth Doyle, Pearse Park</p>
+<p>Tues 29 10.00 Mary &amp; Marcus Byrne</p>
+<p>Wed 30 10.00 Michael Snr, Nancy &amp; Michael Jnr Kane</p>
+<p>Maureen Lawless &amp; Kelly Family</p>
+<p>Thurs 31 10.00 Kathleen &amp; Des Walsh, Charleville Rd</p>
+<p>Gertie Hoey</p>
+<p>Sat 2 10.00 Vincent Wynter, Clonminch Rd</p>
+<p>Bobby Walsh, Henry St 6.30 Carmel Bane, 1st Ann</p>
+<p>Sun 3 8.30 Rose O’Brien, Daingean Rd</p>
+<p>10.00 Wyer Family</p>
+<p>Shay Daly</p>
+<p>1.00 Fr Tony Clancy, Mon Mem</p>
+<p>Claire Wyer, Convent View, 1st Ann, parents Michael &amp; Margaret Talbot</p>
+<p>Durrow Sun 3, 11.30am: Brenda Quinn; Lar Daly; Ger Roe;</p>
+<p>Michael, Rose &amp; Eugene Walsh.</p>
+<p>EUCHARISTIC ADORATION: Urgent help required Thurs</p>
+<p>12-1pm, 1-2pm, 2-3pm. Phone Pat <a href="tel:+353851162668" style="color:#1d4ed8;font-weight:600;">085 1162668</a></p>
+<p>PUBLIC ROSARY: Sat 2 Jan, 1pm, Bandstand, Town Park, for peace in the world. All welcome.</p>
+<p>ST VINCENT DE PAUL, OFFALY ST:</p>
+<p>Contact <a href="tel:+353579346507" style="color:#1d4ed8;font-weight:600;">0579346507</a>/<a href="tel:+353877557294" style="color:#1d4ed8;font-weight:600;">0877557294</a> <a href="mailto:vincentstullamore@gmail.com" target="_blank" rel="noopener noreferrer">vincentstullamore@gmail.com</a></p>
+<p>DOCHAS OFFALY CANCER SUPPORT GROUP: Mon–Fri, 9.30-5pm. Ph <a href="tel:+353579328268" style="color:#1d4ed8;font-weight:600;">0579328268</a>. Email <a href="mailto:info@dochasoffaly.ie" target="_blank" rel="noopener noreferrer">info@dochasoffaly.ie</a>.</p>
+<p>Website <a href="https://www.dochasoffaly.com" target="_blank" rel="noopener noreferrer">www.dochasoffaly.com</a></p>
+<p>ALONE support line for older people who have concerns or are facing difficulties. Ph 0818 222 024, 8am-8pm.</p>
+<p>OFFALY HOSPICE CHARITY SHOP: Opening hours Mon- Sat, 10am-5pm, Main St. (opposite Lidl)</p>
+<p>OFFALY DOMESTIC VIOLENCE SUPPORT SERVICES: For confidential advice and support call <a href="tel:+353579351886" style="color:#1d4ed8;font-weight:600;">0579351886</a> or <a href="tel:+353860419154" style="color:#1d4ed8;font-weight:600;">0860419154</a>. <a href="https://www.odvss.ie" target="_blank" rel="noopener noreferrer">www.odvss.ie</a></p>
+<p>TULLAMORE RAPE CRISIS CENTRE: Mon-Fri 9.30am-5pm.</p>
+<p>Ph <a href="tel:+353579322500" style="color:#1d4ed8;font-weight:600;">0579322500</a>; Freephone 1800323232; email <a href="mailto:info@tullamorerapecrisis.ie" target="_blank" rel="noopener noreferrer">info@tullamorerapecrisis.ie</a>; website</p>
+<p>AA: Tanyard Resource Centre, R35V5W4, Mon, Wed,</p>
+<p>Thurs, Sat, Sun, 8.15 pm; Tues, Wed, Fri, 1pm; Sun 12 noon.</p>
+<p>AL-ANON Thurdays, 8pm, Darmagh Community Centre,</p>
+<p>Tihilly, Lanello, Clontarf Rd.</p>
+<p>ACCESSIBLE COUNSELLING (ACT) provide an affordable and timely counselling service Mon-Fri. For appointment:</p>
+<p>Ph <a href="tel:+353579352879" style="color:#1d4ed8;font-weight:600;">057 9352879</a></p>
+<p>Email <a href="mailto:info@accessiblecounselling.ie" target="_blank" rel="noopener noreferrer">info@accessiblecounselling.ie</a></p>
+<p>POINTS TO PONDER</p>
+<p>The Holy Family of Jesus, Mary and Joseph</p>
+<p>While we are still celebrating the great mystery of the Incarnation, the Church is asking us to focus on Jesus, Mary and Joseph together as a unit, to think of their humble life in Nazareth, to learn from them.</p>
+<p>Enormous changes in society, in daily life patterns, over the past few centuries have shaken this basic human institution.</p>
+<p>As is always the case, the stubborn insistence on the Church’s part to uphold the family has little to do with her alleged ‘conservatism’, or even with preserving ‘traditional values’. Defending the family in our times means defending a correct understanding of who we are, the very basis for a happy life.</p>
+<p>And we are persons, not isolated individuals.</p>
+<p>We are God’s creatures, endowed with dignity and worth that cannot be taken away, totally independent of our achievements or even merits.</p>
+<p>We are social beings, born into a complex web of personal relations and not individuals with an unlimited freedom of choice.</p>
+<p>By relating first to our parents, grandparents and siblings, and then to neighbours, friends, teachers and so on, we learn how to properly relate to God, to nature, and to the rest of humanity.</p>
+<p>And we find ourselves, our identities, vocations and yes, true freedom, in doing just that, trying to love and respect other human beings.</p>
+<p>True, real-life families are rarely holy and never perfect, but grace builds on nature.</p>
+<p>If you do away with nature, grace has little left to build on.</p>
+<p>While with the help of grace, families can become ‘intimate communities of life and love’, as Pope John Paul II put it, little ‘domestic churches’. The Holy Family surely has to be the model here.</p>
+<p><a href="https://www.pluscardenabbey.org" target="_blank" rel="noopener noreferrer">www.pluscardenabbey.org</a> Intercom Dec 2026</p>
+<p>DEATHS</p>
+<p>We offer our sympathy to the families of Bridie Waters, P J Egan, Mary Casey &amp; Ann Hayden.</p>
+<p>BAPTISMS</p>
+<p>Welcome to God’s family Aria Naudziunas who was baptised recently.</p>
+<h3 class="b-head">MASS TIMES</h3>
+<p>MON 28TH-FRI 1ST</p>
+<p>Mon Dec 28-Fri Jan 1 incl. one Mass only at 10.00am.</p>
+<p>MESSAGE FOR WORLD DAY OF</p>
+<p>PEACE 2027</p>
+<p>“Peace be with you all. Towards an unarmed and disarming peace” is the theme of Pope Leo XIV&#x27;s Message for the World Day of Peace 2027 which will be celebrated on January 1.</p>
+<p>The Holy Father invites everyone to welcome peace and become witnesses to it because it “exists; it wants to dwell within us.</p>
+<p>It has the gentle power to enlighten and expand our understanding; it resists and overcomes violence.</p>
+<p>Peace is a breath of the eternal”. Christians must become witnesses, and quoting St. Augustine, the Pope invites them &quot; to forge an unbreakable bond with peace”. We are all invited to walk this path traced by the Risen One.</p>
+<p>He himself embodied unarmed peace because &quot;his was an unarmed struggle”.</p>
+<p>Peace is a gift that must be safeguarded, in fact if it “is not a reality that is lived, cultivated and protected, then aggression spreads into domestic and public life” and one can fall into the trap of thinking that in order to achieve it, one must prepare for war by embodying the “irrationality of relations between nations, built not on law, justice and trust, but on fear and domination by force”.</p>
+<p>The Holy Father recalls that St. Augustine recommends “not to burn bridges or persist in reproach, but to prefer listening and, where possible, engaging in discussions with others ”. In order to achieve disarming peace, we must embody meekness because “goodness is disarming.</p>
+<p>Perhaps this is why God became a child”. Peace comes from evangelical humility.</p>
+<p>A child, in all its fragility, could change hearts, question our choices, and lay down our weapons.</p>
+<p>Pope Leo reminds us that peace is possible, it is not a utopia, and that ecumenical and interreligious dialogue are privileged ways to achieve it.</p>
+<p>Nor must we forget to embark on “the disarming path of diplomacy, mediation, and international law,” which requires mutual trust, loyalty, and responsibility in the commitments we make.</p>
+<p>&quot;This is the peace of the risen Christ – a peace that is unarmed and disarming, humble and persevering.</p>
+<p>It comes from God who loves us all unconditionally &quot; Pope Leo XIV</p>
+<p>THERE WILL BE A SPECIAL MASS FOR PEACE IN TULLAMORE CHURCH ON FRIDAY 1ST JANUARY AT 10.00AM.</p>
+<p>BULLETIN FOR SUNDAY 27-12-2026</p></div>
+    <p class="note-box">Made automatically from the newsletter PDF. Irish (Gaeilge) and English preserved as printed. Check mass times and names against the original PDF.</p>
+  </div>
+  <script>
+    (function () {
+      try {
+        if (new URLSearchParams(window.location.search).get('embed') === '1') {
+          document.body.classList.add('embed-mode');
+        }
+      } catch (e) {}
+    })();
+    (function () {
+      var KEY = 'ph_ocr_scale';
+      var percents = [75, 85, 100, 115, 130, 150, 175, 200];
+      var root = document.getElementById('ocr-text');
+      var label = document.getElementById('ocr-zoom-pct');
+      if (!root) return;
+      function apply(pct) {
+        root.style.setProperty('--ocr-scale', String(pct / 100));
+        if (label) label.textContent = pct + '%';
+        try { localStorage.setItem(KEY, String(pct)); } catch (e) {}
+      }
+      var saved = 100;
+      try {
+        var raw = localStorage.getItem(KEY);
+        if (raw) {
+          var n = parseFloat(raw);
+          if (n > 0 && n < 3) saved = Math.round(n * 100);
+          else if (n >= 50 && n <= 250) saved = Math.round(n);
+        }
+      } catch (e) {}
+      if (percents.indexOf(saved) < 0) {
+        saved = percents.reduce(function (best, p) {
+          return Math.abs(p - saved) < Math.abs(best - saved) ? p : best;
+        }, 100);
+      }
+      apply(saved);
+      document.querySelectorAll('[data-ocr-zoom]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var dir = parseInt(btn.getAttribute('data-ocr-zoom'), 10) || 0;
+          var idx = percents.indexOf(saved);
+          if (idx < 0) idx = percents.indexOf(100);
+          idx = Math.max(0, Math.min(percents.length - 1, idx + dir));
+          saved = percents[idx];
+          apply(saved);
+        });
+      });
+    })();
+    (function () {
+      const ocrRoot = document.getElementById('ocr-text');
+      const ocrSearch = document.getElementById('ocr-search');
+      const clearSearch = document.getElementById('clear-search');
+      const matchCount = document.getElementById('ocr-match-count');
+      const prevMatchBtn = document.getElementById('ocr-prev');
+      const nextMatchBtn = document.getElementById('ocr-next');
+      if (!ocrRoot || !ocrSearch) return;
+      const originalHtml = ocrRoot.innerHTML;
+      let ocrMatches = [];
+      let currentMatchIndex = -1;
+      function escapeRegExp(text) {
+        return text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      }
+      function scrollToMatch(idx) {
+        if (!ocrMatches.length || idx < 0 || idx >= ocrMatches.length) return;
+        ocrMatches.forEach((mark) => mark.classList.remove('search-active'));
+        ocrMatches[idx].classList.add('search-active');
+        ocrMatches[idx].scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+      function updateMatchUi() {
+        const total = ocrMatches.length;
+        if (!total) {
+          matchCount.textContent = '0 matches';
+          prevMatchBtn.disabled = true;
+          nextMatchBtn.disabled = true;
+          return;
+        }
+        matchCount.textContent = `${currentMatchIndex + 1} of ${total} matches`;
+        prevMatchBtn.disabled = false;
+        nextMatchBtn.disabled = false;
+      }
+      function applySearch(query) {
+        ocrRoot.innerHTML = originalHtml;
+        ocrMatches = [];
+        currentMatchIndex = -1;
+        if (!query) {
+          clearSearch.hidden = true;
+          updateMatchUi();
+          return;
+        }
+        clearSearch.hidden = false;
+        const regex = new RegExp(escapeRegExp(query), 'gi');
+        const walker = document.createTreeWalker(ocrRoot, NodeFilter.SHOW_TEXT, null);
+        const nodes = [];
+        while (walker.nextNode()) {
+          const node = walker.currentNode;
+          if (node.parentElement && node.parentElement.tagName !== 'MARK' && node.nodeValue.trim()) nodes.push(node);
+        }
+        nodes.forEach((node) => {
+          const text = node.nodeValue;
+          regex.lastIndex = 0;
+          if (!regex.test(text)) return;
+          regex.lastIndex = 0;
+          const fragment = document.createDocumentFragment();
+          let lastIndex = 0;
+          let match;
+          while ((match = regex.exec(text)) !== null) {
+            if (match.index > lastIndex) fragment.appendChild(document.createTextNode(text.slice(lastIndex, match.index)));
+            const mark = document.createElement('mark');
+            mark.textContent = match[0];
+            fragment.appendChild(mark);
+            ocrMatches.push(mark);
+            lastIndex = match.index + match[0].length;
+          }
+          if (lastIndex < text.length) fragment.appendChild(document.createTextNode(text.slice(lastIndex)));
+          node.parentNode.replaceChild(fragment, node);
+        });
+        ocrRoot.querySelectorAll('details.parish-block').forEach((details) => {
+          details.open = Boolean(details.querySelector('mark'));
+        });
+        if (ocrMatches.length) {
+          currentMatchIndex = 0;
+          scrollToMatch(currentMatchIndex);
+        }
+        updateMatchUi();
+      }
+      ocrSearch.addEventListener('input', (e) => applySearch(e.target.value.trim()));
+      clearSearch.addEventListener('click', () => { ocrSearch.value = ''; applySearch(''); ocrSearch.focus(); });
+      prevMatchBtn.addEventListener('click', () => {
+        if (!ocrMatches.length) return;
+        currentMatchIndex = (currentMatchIndex - 1 + ocrMatches.length) % ocrMatches.length;
+        updateMatchUi();
+        scrollToMatch(currentMatchIndex);
+      });
+      nextMatchBtn.addEventListener('click', () => {
+        if (!ocrMatches.length) return;
+        currentMatchIndex = (currentMatchIndex + 1) % ocrMatches.length;
+        updateMatchUi();
+        scrollToMatch(currentMatchIndex);
+      });
+      ocrSearch.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' && ocrMatches.length) {
+          e.preventDefault();
+          currentMatchIndex = (currentMatchIndex + 1) % ocrMatches.length;
+          updateMatchUi();
+          scrollToMatch(currentMatchIndex);
+        }
+      });
+    })();
+    
+    (function () {
+      function syncOcrSearchSticky() {
+        var chrome = document.querySelector('.ocr-sticky-chrome');
+        var input = document.getElementById('ocr-search');
+        if (!chrome || !input) return;
+        var active = Boolean((input.value || '').trim());
+        chrome.classList.toggle('is-searching', active);
+        document.documentElement.classList.toggle('is-ocr-searching', active);
+      }
+      document.addEventListener('input', function (event) {
+        if (event.target && event.target.id === 'ocr-search') syncOcrSearchSticky();
+      }, true);
+      document.addEventListener('click', function (event) {
+        if (event.target && event.target.id === 'clear-search') {
+          window.setTimeout(syncOcrSearchSticky, 0);
+        }
+      }, true);
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', syncOcrSearchSticky);
+      } else {
+        syncOcrSearchSticky();
+      }
+    })();
+    
+    
+    (function () {
+      function boot() {
+        var btn = document.getElementById('scroll-top-btn');
+        if (!btn) {
+          if (!document.body) return;
+          btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'scroll-top-btn';
+          btn.id = 'scroll-top-btn';
+          btn.setAttribute('aria-label', 'Back to top');
+          btn.textContent = '↑';
+          document.body.appendChild(btn);
+        }
+        function innerBoxes() {
+          return Array.prototype.slice.call(
+            document.querySelectorAll('.pdf-inpage-pages, #ocr-panel')
+          );
+        }
+        function maxInnerScroll() {
+          return innerBoxes().reduce(function (max, el) {
+            return Math.max(max, el.scrollTop || 0);
+          }, 0);
+        }
+        function shown() {
+          var y = window.scrollY || document.documentElement.scrollTop || 0;
+          btn.classList.toggle('is-visible', y > 80 || maxInnerScroll() > 16);
+        }
+        function shownSoon() {
+          shown();
+          if (window.requestAnimationFrame) window.requestAnimationFrame(shown);
+          else window.setTimeout(shown, 16);
+        }
+        function bindBox(el) {
+          if (!el || el.getAttribute('data-pp-scroll-top') === '1') return;
+          el.setAttribute('data-pp-scroll-top', '1');
+          el.addEventListener('scroll', shownSoon, { passive: true });
+        }
+        function bindBoxes() {
+          innerBoxes().forEach(bindBox);
+          shown();
+        }
+        window.parishPressBindScrollTopBoxes = bindBoxes;
+        if (btn.getAttribute('data-pp-bound') !== 'inner-2') {
+          btn.setAttribute('data-pp-bound', 'inner-2');
+          var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          window.addEventListener('scroll', shownSoon, { passive: true });
+          document.addEventListener('scroll', shownSoon, { capture: true, passive: true });
+          document.addEventListener('wheel', shownSoon, { capture: true, passive: true });
+          document.addEventListener('touchmove', shownSoon, { capture: true, passive: true });
+          if (window.MutationObserver && document.body) {
+            new MutationObserver(bindBoxes).observe(document.body, { childList: true, subtree: true });
+          }
+          btn.addEventListener('click', function () {
+            var behavior = reduce ? 'auto' : 'smooth';
+            window.scrollTo({ top: 0, behavior: behavior });
+            innerBoxes().forEach(function (el) {
+              el.scrollTop = 0;
+              if (el.scrollTo) el.scrollTo({ top: 0, behavior: behavior });
+            });
+            window.setTimeout(shown, reduce ? 0 : 400);
+          });
+        }
+        bindBoxes();
+      }
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', boot);
+      } else {
+        boot();
+      }
+    })();
+    
+  </script>
+  <button type="button" class="scroll-top-btn" id="scroll-top-btn" aria-label="Back to top">↑</button>
+</body>
+</html>

@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5" />
+  <title>Cashel and Emly Diocese text version — 27/12/2026</title>
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      background: #f3f5f4;
+      color: #141918;
+      line-height: 1.7;
+      font-size: 1.125rem;
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+      overflow-x: hidden;
+    }
+    a { color: #1a6b6b; text-decoration: underline; font-weight: 600; }
+    .page {
+      max-width: min(68ch, 100%);
+      margin: 0 auto;
+      padding: 14px 18px 40px;
+    }
+    .top {
+      display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
+      gap: 8px 14px;
+      margin-bottom: 12px;
+    }
+    .top-left { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 14px; }
+    .back-link {
+      font-size: 0.9rem; font-weight: 700;
+      color: #166678; text-decoration: none;
+    }
+    .title-line {
+      font-size: 1rem; font-weight: 700; color: #141918;
+    }
+    .font-size-controls { display: none; }
+    
+    .ocr-sticky-chrome {
+      position: relative;
+      top: auto;
+      z-index: 8;
+      background: #f3f5f4;
+      padding: 8px 0 10px;
+      margin: 0 0 8px;
+    }
+    .ocr-sticky-chrome.is-searching {
+      position: sticky;
+      top: 0;
+    }
+    .ocr-sticky-chrome .ocr-zoom-bar {
+      position: relative;
+      top: auto;
+    }
+    html.is-ocr-searching { scroll-padding-top: 10rem; }
+    mark.search-active { scroll-margin-top: 10rem; }
+    
+    
+    .scroll-top-btn {
+      position: fixed;
+      right: 16px;
+      bottom: 20px;
+      z-index: 9999;
+      width: 46px;
+      height: 46px;
+      border: 0;
+      border-radius: 999px;
+      background: #1a6b6b;
+      color: #fff;
+      font-size: 1.35rem;
+      line-height: 1;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(17, 75, 75, 0.28);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(8px);
+      transition: opacity 160ms ease, transform 160ms ease;
+    }
+    .scroll-top-btn.is-visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: none;
+    }
+    .scroll-top-btn:focus-visible {
+      outline: 3px solid #166678;
+      outline-offset: 2px;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .scroll-top-btn { transition: none; }
+    }
+    
+    .ocr-zoom-bar {
+      display: flex; justify-content: center; align-items: center; gap: 8px;
+      margin: 0 0 10px; padding: 6px 10px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid #d4ddd9; border-radius: 8px;
+    }
+    .ocr-zoom-bar button {
+      min-width: 40px; min-height: 40px; border: 1px solid #1a6b6b; border-radius: 6px;
+      background: #fff; color: #1a6b6b; font-weight: 700; font-size: 1.1rem; cursor: pointer;
+      line-height: 1;
+    }
+    .ocr-zoom-pct {
+      min-width: 3.25rem; text-align: center; font-weight: 700; font-size: 0.9rem; color: #166678;
+    }
+    .ocr-zoom-hint { display: none; font-size: 0.75rem; color: #5a6a68; }
+    @media (pointer: coarse) { .ocr-zoom-hint { display: inline; margin-left: 4px; } }
+    
+    .ocr-body {
+      background: #f3f5f4;
+      color: #141918;
+      font-family: Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, "Times New Roman", Times, serif;
+      font-size: calc(1.125rem * var(--ocr-scale, 1));
+      line-height: 1.7;
+      max-width: min(68ch, 100%);
+      margin-left: auto;
+      margin-right: auto;
+      overflow-x: hidden;
+      overflow-wrap: anywhere;
+      word-wrap: break-word;
+      hyphens: auto;
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+      touch-action: pan-x pan-y pinch-zoom;
+    }
+    .ocr-body h1, .ocr-body h2 {
+      color: #166678;
+      margin: 1.35em 0 0.45em;
+      font-weight: 700;
+      font-size: 1.22em;
+      line-height: 1.3;
+      max-width: 100%;
+    }
+    .ocr-body h2.b-title, .ocr-body .b-title {
+      font-size: 1.28em;
+      color: #0f2b5b;
+      border-bottom: 2px solid #c5d0c9;
+      padding-bottom: 0.18em;
+      margin-top: 1.5em;
+    }
+    .ocr-body h3.b-head, .ocr-body .b-head {
+      font-size: 1.2em;
+      color: #0a3333;
+      margin: 1.5em 0 0.5em;
+      padding: 0.35em 0.55em 0.35em 0.65em;
+      border-left: 4px solid #1a6b6b;
+      border-bottom: 1px solid #cfd8d4;
+      background: #e7ecea;
+      font-weight: 700;
+      line-height: 1.35;
+      max-width: 100%;
+      letter-spacing: 0.01em;
+    }
+    .ocr-body h4.b-sub, .ocr-body .b-sub {
+      font-size: 1.08em;
+      color: #145a3d;
+      margin: 1.1em 0 0.35em;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+    .ocr-body h3, .ocr-body h4 {
+      color: #1a6b6b;
+      margin: 1.2em 0 0.4em;
+      font-weight: 700;
+      line-height: 1.35;
+      max-width: 100%;
+    }
+    .ocr-body p {
+      margin: 0 0 0.95em;
+    }
+    .ocr-body h3.ocr-page-heading,
+    .ocr-body .page-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin: 1.6em 0 0.55em;
+      color: #5a6a68;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    .ocr-body p {
+      margin: 0 0 0.9em;
+      max-width: 100%;
+    }
+    .ocr-body hr {
+      border: 0;
+      border-top: 1px solid #d4ddd9;
+      margin: 1.35em 0;
+    }
+    .ocr-body strong { color: #0f2b5b; }
+    .ocr-body a {
+      color: #1554b0;
+      font-weight: 700;
+      text-decoration: underline;
+      text-decoration-thickness: 0.1em;
+      text-underline-offset: 0.16em;
+      overflow-wrap: anywhere;
+    }
+    .ocr-body a:visited { color: #6535a5; }
+    .ocr-body a:hover, .ocr-body a:focus-visible {
+      color: #103b80;
+      text-decoration-thickness: 0.15em;
+    }
+    .ocr-body a:focus-visible {
+      outline: 2px solid #103b80;
+      outline-offset: 2px;
+    }
+    .ocr-body mark {
+      background: #fef08a;
+      padding: 1px 3px;
+      border-radius: 2px;
+    }
+    .ocr-body mark.search-active {
+      background: #fde047;
+      outline: 2px solid #0f5e5e;
+    }
+    .ocr-body table.b-table {
+      border-collapse: collapse;
+      width: 100%;
+      max-width: 100%;
+      margin: 0.55em 0 1em;
+      font-size: 0.95em;
+      display: block;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .ocr-body table.b-table td, .ocr-body table.b-table th {
+      border: 1px solid #c9d4cf;
+      padding: 6px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    .ocr-body table.b-table th {
+      background: #e4ebe8;
+      color: #0f2b5b;
+    }
+    .ocr-body table.b-table tr:nth-child(even) td {
+      background: #f7f9f8;
+    }
+    .ocr-body img, .ocr-body iframe, .ocr-body video {
+      max-width: 100%;
+      height: auto;
+    }
+    .ocr-body > :first-child {
+      margin-top: 0;
+    }
+    
+    .ocr-body .ocr-parish-masthead {
+      margin: 2.1em 0 1.15em;
+      padding: 0.85em 0 0.7em;
+      border-top: 3px solid #166678;
+      border-bottom: 1px solid #c5d0c9;
+    }
+    .ocr-body .ocr-parish-masthead:first-child {
+      margin-top: 0;
+    }
+    .ocr-body h2.ocr-parish-name,
+    .ocr-body .ocr-parish-name {
+      font-family: Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, "Times New Roman", Times, serif;
+      font-size: 1.45em;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: #166678;
+      margin: 0 0 0.2em;
+      line-height: 1.25;
+      border: 0;
+      padding: 0;
+      text-transform: none;
+    }
+    .ocr-body .ocr-parish-date {
+      margin: 0;
+      font-size: 0.88rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: #5a6a68;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    .ocr-body .ocr-parish-link {
+      margin: 0.25em 0 0;
+      font-size: 0.88rem;
+    }
+    .ocr-body h3.b-head {
+      margin-top: 1.45em;
+      margin-bottom: 0.5em;
+      padding-bottom: 0.2em;
+      border-bottom: 1px solid #d4ddd9;
+      color: #0f3d3d;
+    }
+
+
+    .ocr-body {
+      padding: 4px 2px 8px;
+    }
+    .search-panel {
+      margin: 0 0 12px;
+      border: 1px solid #d4ddd9;
+      border-radius: 8px;
+      padding: 10px 12px;
+      background: rgba(255, 255, 255, 0.85);
+    }
+    .search-panel .ocr-search-bar { margin-bottom: 6px; }
+    .ocr-search-bar { position: relative; margin-bottom: 6px; }
+    .search-input {
+      width: 100%; min-height: 44px; border: 1px solid #c9d4cf; border-radius: 8px;
+      padding: 8px 36px 8px 12px; font-size: 1rem;
+      color: #141918; background: #fff;
+    }
+    .search-clear { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); width: 32px; height: 32px; border: 0; background: transparent; color: #5a6a68; font-size: 1.1rem; cursor: pointer; }
+    .search-clear[hidden] { display: none; }
+    .ocr-search-tools {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      flex-wrap: wrap;
+    }
+    .ocr-search-tools button {
+      border: 1px solid #1a6b6b; border-radius: 6px; background: #fff; color: #1a6b6b;
+      font-weight: 600; min-height: 40px; padding: 6px 12px; cursor: pointer; font-size: 0.9rem;
+    }
+    .ocr-search-tools button:disabled { color: #999; border-color: #d4ddd9; cursor: not-allowed; }
+    .match-count { color: #5a6a68; font-size: 0.85rem; font-weight: 600; }
+    .note-box {
+      margin-top: 18px;
+      color: #5a6a68;
+      font-weight: 400;
+      font-size: 0.85rem;
+      line-height: 1.5;
+      padding: 0;
+    }
+    .ocr-failed-banner {
+      margin: 12px 0;
+      padding: 12px 14px;
+      background: #fff4df;
+      border: 1px solid #f5d08d;
+      border-radius: 8px;
+      color: #713f12;
+      font-weight: 600;
+      font-size: 0.9rem;
+      line-height: 1.45;
+    }
+    body.embed-mode .top { display: none !important; }
+    body.embed-mode .page { padding-top: 8px; }
+    @media (max-width: 600px) {
+      .page { padding: 12px 14px 32px; }
+      .ocr-search-tools button { min-height: 48px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="top" id="ocr-top">
+      <div class="top-left">
+        <a class="back-link" href="cashel_and_emly-2026-12-27.html">← Viewer</a>
+        <span class="title-line">CASHEL AND EMLY text version · 27/12/2026</span>
+      </div>
+    </div>
+    <div class="ocr-sticky-chrome">
+    <div class="ocr-zoom-bar" role="group" aria-label="Text zoom">
+      <button type="button" data-ocr-zoom="-1" aria-label="Zoom out">−</button>
+      <span class="ocr-zoom-pct" id="ocr-zoom-pct">100%</span>
+      <button type="button" data-ocr-zoom="1" aria-label="Zoom in">+</button>
+      <span class="ocr-zoom-hint">or pinch to zoom</span>
+    </div>
+    <div class="search-panel" role="search">
+      <div class="ocr-search-bar">
+        <input id="ocr-search" class="search-input" type="search" placeholder="Search text (mass, bingo, parish…)" aria-label="Search bulletin text" />
+        <button id="clear-search" class="search-clear" type="button" aria-label="Clear search" hidden>×</button>
+      </div>
+      <div class="ocr-search-tools">
+        <span id="ocr-match-count" class="match-count">0 matches</span>
+        <div>
+          <button id="ocr-prev" type="button" disabled>← Prev</button>
+          <button id="ocr-next" type="button" disabled>Next →</button>
+        </div>
+      </div>
+    </div>
+    </div>
+    <div class="ocr-body" id="ocr-text"><header class="ocr-parish-masthead" id="ocr-parish-boherlahan-dualla" data-parish-name="Boherlahan &amp; Dualla"><h2 class="ocr-parish-name">Boherlahan &amp; Dualla</h2><p class="ocr-parish-date">27/12/2026</p></header>
+<p class="page-label">Page 1</p>
+<p>Parish of Boherlahan and Dualla</p>
+<p>PP Fr. Michael Mullaney (Tel. <a href="tel:+353876364403" style="color:#1d4ed8;font-weight:600;">087 636 4403</a>)</p>
+<p><a href="https://www.boherlahanduallaparish.ie" target="_blank" rel="noopener noreferrer">www.boherlahanduallaparish.ie</a></p>
+<p>Newsletter, 26th and 27th December, 2026</p>
+<p>We remember in prayer</p>
+<p>Boherlahan: Saturday 26th: Missa Pro Populo</p>
+<p>Sunday 27th: Missa Pro Populo</p>
+<p>Sunday 3rd January: Missa Pro Populo</p>
+<p>Dualla: Saturday 26th Dec: (St. Stephen’s Day) Missa Pro Populo</p>
+<p>Saturday 2nd Jamuary: Jim and Peggy Sheridan, Dualla and their son, Kevin. Josephine</p>
+<p>Long, Clonmel and Ballinure.</p>
+<h3 class="b-head">Recently Deceased</h3>
+<p>Christine (Chris) O’Brien (née Brown), Clonoulty / New park,</p>
+<p>Dualla; Pascal O’Dwyer, Bawnmore. Mary O’Gorman, Smithtown, Kilkenny</p>
+<p>Holy Communion Ministers (on duty next week)</p>
+<p>Dualla: Mona Heffernan</p>
+<p>Boherlahan: Mary Ryan</p>
+<p>Ministers for the Month of January, 2027;</p>
+<p>Boherlahan:</p>
+<p>Reader: Michael Taylor</p>
+<p>Collectors: Main Aisle – Brendan Ryan and Willie J. Dwyer; Our Lady’s Aisle –Tricia</p>
+<p>Donnelly; St Joseph’s Aisle – Mary Ryan (F)</p>
+<p>Church Flower Group: Ann Maher and Helen O’Dwyer.</p>
+<p>Dualla:</p>
+<p>Readers: Tiernan O’Donnell and Marie Gleeson.</p>
+<p>Collectors: Ann Leamy and Maura Hunt.</p>
+<p>Altar Society: Maura Hunt, Aileen Sheehy, Kate Leamy, Mairead Power.</p>
+<p>Offertory Collection: Weekend 19th and 20th December - € .</p>
+<h3 class="b-head">Daily Masses</h3>
+<p>Boherlahan:</p>
+<p>Monday 10.00 am; Funeral Mass in Dualla at 11:30am; No Mass Wednesday.</p>
+<p>Dualla Thursday, 10:00am; New Year’s Day Mass – Boherlahan – 10:00am. Dualla: Saturday (St. Stephen’s Day) 6.00pm, Friday 1st (New Year’s Day),</p>
+<p>Boherlahan 10.00 am</p>
+<p>Newsletter Notices: Items for the newsletter by Wednesday evening to Fr. Mullaney at <a href="mailto:boherlahanduallaparish@gmail.com" target="_blank" rel="noopener noreferrer">boherlahanduallaparish@gmail.com</a>. CC to <a href="mailto:eleanordwyerm@gmail.com" target="_blank" rel="noopener noreferrer">eleanordwyerm@gmail.com</a>.</p>
+<p>NEW YEAR’S DAY MASS – FEAST OF MARY, MOTHER OF GOD AND WORLD DAY OF PRAYER FOR PEACE – MASS IN BOHERLAHAN FRIDAY MORNING 10: OOAM</p>
+<p>Quiet Light in the Winter</p>
+<p>Beyond the rush of tinsel, ribbon, and bright glass,</p>
+<p>A smaller, steadier wonder comes to pass:</p>
+<p>A hush across the frosty fields, a lantern in the lane,</p>
+<p>A grace that asks for nothing and refuses to complain.</p>
+<p>No crown of gold was waiting in the straw,</p>
+<p>No trumpets broke the stillness of that law— Just open hands, a breath of steam, a promise kept anew That even in the darkest hour, the light can still come through.</p>
+<p>So carry what is gentle from the manger to the street:</p>
+<p>A patient word for weary minds, a table made to seat</p>
+<p>The ones who felt forgotten when the season rushed along,</p>
+<p>And let a quiet reverence outlast the final song.</p>
+<p>Weekly and Special Collection Envelopes 2027: Due to production issues, there was a delay in the delivery of the collection envelope boxes for 2027. These have now arrived and have been bundled according to townland.</p>
+<p>I would be very grateful if those who have kindly volunteered to distribute the envelopes in previous years would collect their bundles from the respective sacristies.</p>
+<p>Each box is accompanied by a parish calendar, and most also include a copy of our Christmas parish newsletter.</p>
+<p>Unfortunately, we ran short of newsletters.</p>
+<p>Additional copies have been ordered and will be circulated and made available in the church porches.</p>
+<p>The newsletter is also available online on the parish website.</p>
+<p>My sincere thanks to all who so generously give their time each year to distribute the envelopes and to everyone who continues to support the parish through their financial contributions.</p>
+<p>Your generosity and commitment to our parish community are greatly appreciated.</p>
+<p>Míle Buíochas: A heartfelt word of thanks to everyone who contributes in so many ways to the life of our parish: our sacristans, choirs, readers, Eucharistic Ministers, altar servers, collectors and counters, members of the Parish Pastoral Team and Parish Finance Council, the Friends of Bianconi, those who care for Ardmayle and Dualla cemeteries, and our teachers who help prepare our children for the Sacraments of First Holy Communion, Reconciliation and Confirmation.</p>
+<p>Thanks also to those who care for our churches and grounds, arrange flowers, distribute collection envelopes and undertake the many quiet and often unseen tasks involved in parish life.</p>
+<p>THANK YOU!!!</p>
+<p>New Year Blessing: I wish you and your families peace, good health, renewed faith, hope and love in the year ahead.</p>
+<p>May the Lord bless your homes with abundance, fill your hearts with joy and inspire your decisions with wisdom.</p>
+<p>May 2027 be a year of grace and blessing for us all.</p>
+<p>Athbhliain faoi mhaise daoibh go léir! Fr Michael</p>
+<hr>
+<header class="ocr-parish-masthead" id="ocr-parish-caherconlish-inch-st-lawrence" data-parish-name="Caherconlish &amp; Inch St. Lawrence"><h2 class="ocr-parish-name">Caherconlish &amp; Inch St. Lawrence</h2><p class="ocr-parish-date">23/12/2026</p></header>
+<p class="page-label">Page 2</p>
+<p>Caherconlish / Caherline Parish</p>
+<p>Member of the St Ita’s Parish Pastoral Group</p>
+<p>23rd December 2026</p>
+<p>The Pastoral Team and Fr Roy wish God’s blessings on all of you and your loved ones during this ‘wonder’ season of Christmas.</p>
+<p>We welcome all those who are home at this time and joining us for the celebration of Christmas.</p>
+<p>We ask for God’s blessings for the New Year of 2027.</p>
+<p>Follow the STAR to Bethlehem! Both Churches have lovely Cribs &amp; trees and are open daily for people to drop in and say a prayer or light a candle.</p>
+<p>You are encouraged to visit the Crib – a strong Irish tradition.</p>
+<p>Bring along your children/ grandchildren to pray and to ponder that God is with us and for us in this newborn baby.</p>
+<p>CHRISTMAS EVE MASS (Thursday) 6.30pm in Caherconlish. All are welcome.</p>
+<p>CHRISTMAS DAY (Friday): 9.30am Bohermore; 10.30am Caherline. All are welcome.</p>
+<p>WEEKEND EUCHARIST: 6.30pm Saturday Caherconlish; 10.30am Sunday Caherline.</p>
+<p>THE FEAST OF CHRISTMAS/ 12 DAYS continues until the Celebration of the EPIPHANY on Wednesday 6th January 2027, and we thank God for the joys and blessings it brings Us.</p>
+<p>NEW YEAR’S DAY MASS: Friday 1st January 10am in Caherconlish.</p>
+<p><a href="https://ccpp.ie/content/newsletters/parish_notes_wk52_-_23.12.26.pdf" target="_blank" rel="noopener noreferrer">https://ccpp.ie/content/newsletters/parish_notes_wk52_-_23.12.26.pdf</a></p>
+<hr>
+<p class="page-label">Page 3</p>
+<p>Caherconlish / Caherline Parish</p>
+<p>Member of the St Ita’s Parish Pastoral Group</p>
+<p>CHRISTMAS SPECIAL 4 ENVELOPE (SP4) is for the Diocesan Common Fund from which the Priests receive their salaries.</p>
+<p>Thank you for contributing to the Church Fund through the weekly envelope system.</p>
+<p>We ask those making their contributions on a once off annual basis to do so as soon as possible.</p>
+<p>The 2027 BOXES of Envelopes have being distributed. Extra boxes available in both Sacristies.</p>
+<p>ANNIVERSARIES: 26th December Saturday 6.30pm in Caherconlish: Eileen O’Connell, High</p>
+<p>Street.</p>
+<p>MONTH’S MIND MASS: 2nd January Saturday 6.30pm in Caherconlish: Josh Halvey,</p>
+<p>Dunvullen Lower.</p>
+<p>ANNIVERSARIES: 2nd January Saturday 6.30pm in Caherconlish: Kathleen &amp; Paddy Minahan, Beechfield Gardens; Joan Cooke, Rural Estate; Tommy Deere, Caherconlish &amp; his Son Tommy; Chris Hill, Oakley Park.</p>
+<p>ONLINE PARISH FUNDRAISER LOTTO: Jackpot is €600. Draw each Thursday.</p>
+<p><a href="https://www.ourfundraiser.ie/org/caherconlishcaherline" target="_blank" rel="noopener noreferrer">https://www.ourfundraiser.ie/org/caherconlishcaherline</a></p>
+<p>Caherconlish Church open daily 9am to 6pm. Caherline Church open daily 9am to 5pm.</p>
+<p>Drop in to say a prayer or light a candle for your loved ones.</p>
+<p>Link to LIVE STREAM IN CAHERCONLISH</p>
+<p>CHURCH: "<a href="https://churchcamlive.ie/caherconlish" target="_blank" rel="noopener noreferrer">https://churchcamlive.ie/caherconlish</a> or from our parish website.</p>
+<p>Keep in Touch- PARISH WEBSITE - <a href="https://www.ccpp.ie/" target="_blank" rel="noopener noreferrer">https://www.ccpp.ie/</a></p>
+<p>FOLLOW US ON FACEBOOK - Caherconlish Caherline Parish //<a href="https://www.facebook.com/ccparishpastoral/" target="_blank" rel="noopener noreferrer">www.facebook.com/ccparishpastoral/</a></p>
+<p>Parish Priest of Caherconlish &amp; Caherline &amp; Moderator of St. Ita’s Pastoral Unit: Roy Donovan <a href="tel:+353872225150" style="color:#1d4ed8;font-weight:600;">087-2225150</a>, <a href="mailto:donovan8roy@gmail.com" target="_blank" rel="noopener noreferrer">donovan8roy@gmail.com</a></p>
+<p>Priests of St. Ita’s Pastoral Unit: Sean Fennelly <a href="tel:+353872501671" style="color:#1d4ed8;font-weight:600;">087- 2501671</a>, Hospital &amp; Herbertstown; Eddie Cleary <a href="tel:+353868142801" style="color:#1d4ed8;font-weight:600;">086- 8142801</a>, Knockainey &amp; Patrickswell/ Ballybricken &amp; Bohermore.</p>
+<hr>
+<header class="ocr-parish-masthead" id="ocr-parish-doon" data-parish-name="Doon"><h2 class="ocr-parish-name">Doon</h2></header>
+<p class="page-label">Page 4</p>
+<h3 class="b-head">Anniversaries</h3>
+<p>Saturday 26th December 6.30</p>
+<p>Patrick &amp; Elizabeth Reale Assumption Terrace &amp; their daughter Nancy and son in law Tommy Shanahan anniversaries and their recently deceased son Michael</p>
+<p>Reale.</p>
+<p>Sunday 27th December 11.00</p>
+<p>Maura &amp; John Hayes Bank Place and their daughter Mary Walsh anniversaries</p>
+<p>Kathleen Heffernan 3rd anniversary</p>
+<p>Kitty Keogh Clonlusk 3rd anniversary</p>
+<p>Ellen &amp; Paddy Kennedy St Fintan’s Terrace and their daughters Patricia Power</p>
+<p>&amp; Kathleen Clarke anniversaries</p>
+<p>Friday 1st January 7.30</p>
+<p>Connie O’ Connell Cooga 8th anniversary</p>
+<p>Saturday 2nd January 6.30</p>
+<p>John &amp; Nora Thompson Bank Place anniversaries</p>
+<p>Peggy O’Dwyer, Carnahalla anniversary</p>
+<p>Sunday 3rd January 11.00</p>
+<p>Anne Kennedy Clonlusk anniversary</p>
+<p>John Ryan Gurtavalla and Edinburgh anniversary</p>
+<p>Masses this week</p>
+<p>Friday 7.30</p>
+<p>First Friday Friday next is 1st Friday of January. Novena Prayers to Our Lady of Perpetual Help and devotions during 7.30pm Mass.</p>
+<p>Please Note there will be no printed newsletter next week end 2/3 January. Newsletter will be available on the parish facebook page and on the website.</p>
+<p>Ministers of the Eucharist &amp; Readers for next weekend: Please refer to your rota.</p>
+<p>Eucharistic Adoration: Adoration takes place every Wednesday in the parish church from 3 p.m. to 7 p.m.</p>
+<p>Weekly Envelopes:</p>
+<p>Your financial support for your parish is very much appreciated and every contribution makes a difference.</p>
+<p>It is the only means of income for the parish to meet its financial obligations.</p>
+<p>Please make cheques payable to Doon Parochial A/C. Basket collection taken up at weekend masses.</p>
+<p>Donations can also be</p>
+<hr>
+<p class="page-label">Page 5</p>
+<p>made online via the parish website. Collection last weekend €1055,. Thanks to all who contributed. Christmas Clergy collection €2273.40.</p>
+<p>New Year Wishes. Wishing all parishioners and the Doon diaspora a happy and prosperous New Year.<br>
+Community Café (10:00 - 16:00) Friday’s (10.00-14.00) Saturday’s at</p>
+<p>Social Farm.</p>
+<p>Cllr Noreen Stokes will be in the office at Doon Community Centre on the 1st</p>
+<p>Saturday every month from 11am-12, if you have any problems or questions.</p>
+<p>Doon and District Mens Shed Meet in the Shed at the Old Convent building from 8pm every Monday night for a chat, cuppa, game of cards or pool and a spot of Archery on a Friday night.</p>
+<p>New members always welcome.</p>
+<p>Doon Community Council Notes: For bookings of hall or Astro Turf pitch:</p>
+<p>please text/phone <a href="tel:+353857557318" style="color:#1d4ed8;font-weight:600;">085 755 7318</a>. Bookings must be made in advance.</p>
+<p>Doon GAA Note This week’s Lotto numbers.5,6,15,18. Jackpot €13,400. No Winner.</p>
+<p>Match 3.1. Olivia &amp; Owen Coughlan, Oola. 2. John Noonan, Ballyneety.</p>
+<p>Lucky dip. 1. Niamh Carew c/o Mikey. 2. Patricia O&#x27;Dwyer, Shanacloon. 3. Marian Coughlan c/o John Power. 4. Greg Kennedy c/o Dan Holmes. 5. Patrick &amp; Mary Keogh c/o Doon P.O. 6. Paddy Richardson c/o Mike Ryan. 7. Pa Hynes, Moanduff (Online). 8. Marie Doyle, Toomaline (Online). 9. Luke Treacy, Doon East (Online). 10. Yvette Crowe, Hillview Grove (Online).</p>
+<p>Promoters Prize: Maura O&#x27;Connell. Play our Club Lotto online and be in with a chance to win €13,600 next week!</p>
+<p>Lotto Tickets can also be purchased in Doon at Lenihan’s Centra &amp; Damien Richardson Butchers.</p>
+<p>Legion of Mary: Our Lady Queen of Peace Praesidium Doon continues to seek new members.</p>
+<p>Meetings Recommence Tuesday evening 5th Jan in the Pastoral centre from 6.30 to 7.30. All are welcome.</p>
+<p>The Alzheimer society of Ireland holds a get together for people with dementia and their supporters each Tuesday morning from 11:00 - 13:00 In the Social farm Doon titled: &quot;Social farming for the brain&quot;.</p>
+<p>Contact Donal on <a href="tel:+353870296617" style="color:#1d4ed8;font-weight:600;">0870296617</a> for details all welcome.</p>
+<p>Beginner Line Dance classes Friday 7-8pm in Doon Community Centre. All welcome.</p>
+<p>Contact Pat O’ Dea <a href="tel:+353872577761" style="color:#1d4ed8;font-weight:600;">0872577761</a> .</p>
+<hr>
+<p class="page-label">Page 6</p>
+<p>Village Voices Choir Wednesday 7.30 pm to 8.30pm upstairs in the front room in the main hall. All are welcome.</p>
+<p>Doon Badminton Club Monday nights from 8-10pm in Doon Community Centre.</p>
+<p>Old and New members welcome. Over 18’s €5 per night. 16- 18 who must be accompanied by an adult €2 per night.</p>
+<p>Light Up Doon Charity Walk Kilmoylan Woods 27th December 2026</p>
+<p>Starting 1pm Pastoral Centre. All money raised will be donated to Irish Kidney</p>
+<p>Association. Tea / Coffee afterwards.</p>
+<p>St Michael’s Festive Memory Café, There will be NO Memory Café evening in January, and we are very excited to welcome everyone back on Tuesday, 2nd February 2027.</p>
+<p>Bleisce. The 35th annual parish journal is now available in the local shops cost is €15 and would make a wonderful Christmas present.</p>
+<p>Well done to the committee on another wonderful edition.</p>
+<p>Senior Alert Scheme, Doon: As of the beginning of January 2027, a new coordinator will be required in running the Senior Alert Scheme in the parish and village of Doon.</p>
+<p>If you have time and would like to take charge in running the scheme, please contact Mike at <a href="tel:+353876764345" style="color:#1d4ed8;font-weight:600;">0876764345</a> . In the meantime, if you think someone would benefit from a panic alarm, please contact either Cathal Gleeson of Cappamore Community Alert on <a href="tel:+353872264654" style="color:#1d4ed8;font-weight:600;">087 2264654</a> or Willie Meagher of Oola Community Alert on <a href="tel:+353833090109" style="color:#1d4ed8;font-weight:600;">083 3090109</a> . If you or a relative have a panic alarm and, for whatever reason, are not using it, please send it to Task Ltd., Unit 1,</p>
+<p>Block 3, City North Business Park, Starmullin, Co. Meath, K32V008. It has been a pleasure to do this for the people and parish of Doon, and I thank those who entrusted me with it from day one, especially the Doon Text Alert Committee, regards Michael Mac Jnr.</p>
+<p>Dún Bleisce Historical Society. Annual Table Quiz in Moore’s Bar Doon on Monday the 28th of December 2025 - 8:30PM. €40 per Table.</p>
+<p>Raffle and a good evening’s entertainment guaranteed.</p>
+<p>New Unislim class in Doon, held in the Red Cross Centre on the Monastery</p>
+<p>Road. Its on Tuesday evenings from 5.30pm to 7pm. We will be returning for 2027 on Tuesday 5th of January. My contact details are Orlaigh <a href="tel:+353873827080" style="color:#1d4ed8;font-weight:600;">087 3827080</a></p>
+<hr>
+<header class="ocr-parish-masthead" id="ocr-parish-emly" data-parish-name="Emly" data-seen-for="2026-12-27" data-also-printed="2026-12-20"><h2 class="ocr-parish-name">Emly</h2><p class="ocr-parish-date">20/12/2026</p></header>
+<p class="page-label">Page 7</p>
+<p>Emly Parish Bulletin</p>
+<p>20th &amp; 27th December 2026, 4th Sunday of Advent.</p>
+<p>Contact Details: Fr. Michael Kennedy, Administrator of Emly ( &amp; P.P. Lattin/Cullen ), <a href="tel:+353874147229" style="color:#1d4ed8;font-weight:600;">087- 414 7229</a>; Fr. Bernie Moloney A.P, <a href="tel:+3536257111" style="color:#1d4ed8;font-weight:600;">062- 57111</a>, <a href="tel:+353876366656" style="color:#1d4ed8;font-weight:600;">087-636 6656</a>; Fr. Seamus Rochford, A.P., <a href="tel:+3536257103" style="color:#1d4ed8;font-weight:600;">062-57103</a>; Tomás O’Connell, (Pallasgreen/Templebraden), ; <a href="tel:+353613841124" style="color:#1d4ed8;font-weight:600;">061-384 1124</a>, <a href="tel:+353876482544" style="color:#1d4ed8;font-weight:600;">087-648 2544</a>.</p>
+<p>Masses:– Sunday 11.15am, Wednesday 10.00am, Friday 25th – 11.15am.</p>
+<p>Christmas: Eve Masses – 5.00pm, Cullen; 6.15pm, Nicker; 7.30pm, Kilteely. Morning:</p>
+<p>9.00am, Dromkeen; 9.30am, Templebraden; 10.15am, Lattin; 11.15am, Emly.</p>
+<p>Weekend: Sat 26th: 6.15pm, Nicker; 7.30pm, Kilteely; . Sun 27th: Templebraden, 9.30am;</p>
+<p>10.15am, Lattin; 11.15am, Emly. Weekdays: Mon 28th – Sat 2nd Jan, 9.30am Lattin;</p>
+<p>Wednesday 30th, 10.00am Emly;</p>
+<p>New Year, Mass Fri 1st – 10.00am, Emly. Adoration/Holy Hour for Peace: 10.30am –</p>
+<p>11.30am. World Peace Day. We pray that the Ceasefire in Ukraine will grow to become permanent. 1st January – solemn feastday of the Blessed Virgin Mary, Mother of God.</p>
+<p>Deaths: James Burke, Ballyvistea.</p>
+<p>Helen O’Meara, Chantersland.</p>
+<p>Month’s Mind: Patrick (Padden) McGrath, Galtee View – Sunday, 3rd January.</p>
+<h3 class="b-head">Anniversaries</h3>
+<p>Breda Dalton, Lackelly – Sunday 20th December.</p>
+<p>Gerard Birrane, Main Street – Sunday 20th December.</p>
+<p>Mgr. John F. Burns – Sunday 27th December.</p>
+<p>Patrick Clancy &amp; Clancy Family, Bartoose- Sunday 27th Dec.</p>
+<p>Jerry Hanley, Lackelly – Sunday 27th December.</p>
+<p>Tom Slattery, Lisobyhane – Sunday, 27th December.</p>
+<p>Jerry Keogh, Breansha – Sunday 3rd Janu</p>
+<p>Week 25th and 27th December.</p>
+<p>Reader: Liz Creamer.</p>
+<p>Eucharistic Ministers: Bridget Keogh, Norita Kemp.</p>
+<p>Collector: Rita Quish, Johnny Martin.</p>
+<p>Counters: Kathleen Dawson, Betty Callanan, Jack Hennessy.</p>
+<p>Sacristans: Trish Cahill, Thomas Croker.</p>
+<p>Altar Servers: 4rd Class.</p>
+<p>The Parish at Prayer</p>
+<p>Rosary: Our Lady’s Chapel, Parish Church: Sun, Mon, Tue/Wed, Thu, Fri, 7.30pm.</p>
+<p>Lectio Divina: … The Lord in the culmination of the mystery of the Incarnation, chose to reach our intimate depths through a fragment of matter.</p>
+<p>He comes not from above, but from within, he comes that we might find him in this world of our, Pope Francis Laudato Si’ 236</p>
+<p>Adoration: Our Lady’s Chapel, in Church, Fri, 10am to 12 noon &amp; Sat at 7.00 – 9.00pm.</p>
+<p>Parish Fundraiser Lotto: Lucky Dip winner. John McGrath.</p>
+<p>The winners of the 5 vouchers are Prize 1 - Seamus Walsh - €50 voucher for Byrnes shop Prize 2 - Hannah Murphy - €50 voucher for Callanan&#x27;s shop, Prize 3 - Aileen Burke - €50 voucher for Andrew English, butcher, Prize 4 - Rachel Breen - €50 voucher for McGrath oil,</p>
+<p>Prize 5 - Marguerite &amp; Diarmuid Condron - €50 voucher for Seasons café</p>
+<p>Parish at Prayer: Mary was made of stern stuff.</p>
+<p>In youth, she seeks clarity from the angel, accedes to God’s request, and then, newly pregnant, she journeys to support her elderly cousin, Elizabeth.</p>
+<p>During this Visitation, she proclaims the core of the prayer we know as the Magnificat.</p>
+<p>Next, while heavily pregnant, she travels to Bethlehem, where she gives birth in rough conditions, and then flees to Egypt for her infant’s safety.</p>
+<p>Subsequently, back in her home village of Nazareth, Mary makes an annual pilgrimage to the Temple in Jerusalem, with Joseph and the boy Jesus.</p>
+<p>In later life she takes to the roads again with the women disciples who accompany Jesus to Jerusalem and ultimately to Calvary.</p>
+<p>She cradles his body taken down from the Cross.</p>
+<p>Made of stern stuff, may Mary give motherly care to all for whom life’s pathway is tough, painful and daunting.</p>
+<p>Emly Hospice support group will hold a festive coffee morning and raffle Today after Mass in Byrne’s Tavern. Your support would be appreciated</p>
+<p>Emly Community Council Vision Statement is A progressive, diverse, rural community where inclusivity, sustainability and well being are at the heart of everything we do.</p>
+<p>A huge thank you to everyone who came along and supported Emly Winterfest. Your support, generosity and community spirit made it so special.</p>
+<p>We couldn’t have done it without you! We will launch our new digital platform in January 2027, which will promote community groups and activities happening in and around the village, Pilates, Zumba, Yoga, Let’s go Lego, Ladies DIY will all be commencing on January/February.</p>
+<p>More details of this and other village news and events on our Facebook and Instagram pages – just search Emly Community Council.</p>
+<p>World Day of Peace: (extract from Pope Leo’s Message) The use of artificial intelligence is profoundly changing the nature of conflicts and the way decisions concerning military force are made.</p>
+<p>Every new advantage gained by one State is perceived by others as a potential threat, in a constant race to acquire superior capabilities.</p>
+<p>In the light of this mentality, the prophet Isaiah points to a different horizon for human endeavour: “They shall beat their swords into ploughshares; nation shall not lift up sword against nation, neither shall they learn war anymore.”</p>
+<p>Only through effective and honest international cooperation is it possible to break the spiral in which every new weapon is justified by the fear aroused by the weapons of others.</p>
+<p>Politics and diplomacy are responsible for promoting dialogue and an effective legal framework.</p>
+<p>We are all called to build justice and fraternity so that future generations may inherit not fear, but hope.</p>
+<p>A Blessed</p>
+<p>Christmas and a</p>
+<p>favourable 2027.</p>
+<hr>
+<header class="ocr-parish-masthead" id="ocr-parish-holycross-ballycahill" data-parish-name="Holycross &amp; Ballycahill"><h2 class="ocr-parish-name">Holycross &amp; Ballycahill</h2></header>
+<p class="page-label">Page 8</p>
+<h3 class="b-head">HOLYCROSS BALLYCAHILL</h3>
+<p>Newsletter</p>
+<p>Fr. Celsus Tierney 0504-43118</p>
+<p>Parish Office 0504-43124</p>
+<p>holycrossballycahill.com</p>
+<h4 class="b-sub">email</h4>
+<p><a href="mailto:hbparishnewsletter@gmail.com" target="_blank" rel="noopener noreferrer">hbparishnewsletter@gmail.com</a> PRGN-1055</p>
+<p>BALLYCAHILL: (Sat 2nd Jan 7.30pm)</p>
+<p>Liturgy Reader: Sophia Fanning Eucharistic Minister: Eileen Barry</p>
+<p>THE ABBEY: (Sun 3rd Jan 11am) Liturgy Reader: Sadie Dwyer</p>
+<p>Eucharistic Ministers: Marie Gavin, Kathleen Flanagan, Betty Callanan</p>
+<p>NEW YEAR PRAYER:</p>
+<p>Thank you Lord for giving me, the brand New Year ahead</p>
+<p>Help me live the way I should, as each new day I tread</p>
+<p>Give me gentle wisdom, that I might help a friend</p>
+<p>Give me strength and courage, so a shoulder I might lend</p>
+<p>The year ahead is empty, help me fill it with good things</p>
+<p>Each new day filled with joy and happiness it brings. Amen</p>
+<p>WEEKDAY MASS TIMES – THIS WEEK:</p>
+<p>The Abbey: Mon to Sat 10am</p>
+<p>Ballycahill: Tues &amp; Thurs 7pm</p>
+<p>WORLD DAY OF PEACE: The 60th World Day of Peace will be celebrated throughout the Church on 1st January – the Feast of Mary, Mother of God.</p>
+<p>The theme this year, set by Pope Leo XIV, is &quot;Disarming Technology, Serving Peace: Politics as Preventive Responsibility&quot;. This resonates very much with his pontificate and also flows from his first encyclical letter Magnifica Humanitas, on safeguarding the human person in the time of artificial intelligence.</p>
+<p>The World Day for Peace offers each of us an opportunity to pray for peace throughout the world, to reflect on our shared responsibility to be peacemakers and to renew our commitment to building communities rooted in peace, justice, solidarity and reconciliation.</p>
+<p>EXPOSITION OF THE BLESSED SACRAMENT: will take place in Holycross Abbey daily from Friday 1st January until Saturday 9th January (inclusive) after morning Mass for one hour.</p>
+<p>We invite you to join us and pray for the intentions of all who have requested the support of our prayers.</p>
+<h4 class="b-sub">PARISH NEWSLETTER</h4>
+<p>Notices for publication may be left into the Sacristy or Parish Office or email <a href="mailto:hbparishnewsletter@gmail.com" target="_blank" rel="noopener noreferrer">hbparishnewsletter@gmail.com</a> before 2pm on Thursdays.</p>
+<p>Holycross Ballycahill Offertory Collection: 19th &amp; 20th Dec €4,088</p>
+<hr>
+<p>Weekend Mass Times</p>
+<p>Holycross Abbey</p>
+<p>Sunday: 11.00am</p>
+<p>Ballycahill</p>
+<p>Saturday Vigil: 7.30pm</p>
+<h3 class="b-head">Weekday Mass</h3>
+<p>Times</p>
+<p>Holycross Abbey</p>
+<p>Monday to Thursday 10.00am</p>
+<p>Friday: 10.00am (Novena)</p>
+<p>Eircode: Holycross Abbey E41PH01 St. Cataldus Church: E41A978</p>
+<p>Baptisms &amp; Weddings by Appointment contact 0504-43124 or <a href="mailto:hbparishoffice@gmail.com" target="_blank" rel="noopener noreferrer">hbparishoffice@gmail.com</a></p>
+<p>The Priests of the Parish thank all who shared Christmas with them in the Abbey and Ballycahill.</p>
+<p>May your New Year be filled with God&#x27;s blessing and good health.</p>
+<p>HOLYCROSS</p>
+<h3 class="b-head">PARISH OFFICE</h3>
+<p>Christmas Opening Hours Re-opens Monday 4th January at 9.30am.</p>
+<p>HOLYCROSS ABBEY SHOP: Re-opens on Sundays only in January from Sun 3rd Jan 11.30am to 4pm. We wish all our patrons a very Happy New Year and thank you for your support during the year.</p>
+<p>MARY&#x27;S MEALS: Help Mary&#x27;s Meals Feed A Child This Christmas: Mary&#x27;s Meals provides life-changing school meals to more than 3 million children living in some of the world&#x27;s poorest communities.</p>
+<p>The promise of a good meal brings hungry children into the classroom, where they can gain an education and better opportunities for the future.</p>
+<p>It costs just €22 to feed a child with Mary&#x27;s Meals every day for a school year.</p>
+<p>We are delighted to share that each donation will have double the impact with our Double the Love campaign.</p>
+<p>Thanks to the generosity of the Tom Cunningham Trust, donations will be doubled until 11th January 2027 or until the matched funding pot has reached its limit.</p>
+<p>To donate, go to <a href="https://www.marysmeals.ie" target="_blank" rel="noopener noreferrer">www.marysmeals.ie</a> or phone 01 853 5163 or drop an envelope marked Mary&#x27;s Meals into any collection bag, box or the Parish Office.</p>
+<p>Every donation is greatly appreciated.</p>
+<p>We remember in our prayers those who have died:</p>
+<p>Alexandra Ryan Dauner, Cloneyharp, Clonoulty</p>
+<p>We pray for those whose anniversaries occur at this time:</p>
+<p>BALLYCAHILL:</p>
+<p>Thursday 7pm: Mary &amp; Jack Dwyer, Garrynamona</p>
+<p>HOLYCROSS:</p>
+<p>Sunday 11am: John &amp; Ann Doyle, Glenbane &amp; Fr. Ray Reidy, Kiltegan; Gerry O&#x27;Meara, Galbertstown</p>
+<p>Sunday 3rd 11am: Bernie Moylan, Tobins Cross &amp; Biddy and Patrick Dwyer, Glenreigh &amp; Jimmie Hayes, Clonoulty</p>
+<hr>
+<header class="ocr-parish-masthead" id="ocr-parish-killenaule-moyglass" data-parish-name="Killenaule &amp; Moyglass"><h2 class="ocr-parish-name">Killenaule &amp; Moyglass</h2></header>
+<p class="page-label">Page 9</p>
+<p>This page is a photo, and we could not read it well enough to give its words here. Please open the newsletter itself to read it.</p>
+<hr>
+<header class="ocr-parish-masthead" id="ocr-parish-thurles" data-parish-name="Thurles"><h2 class="ocr-parish-name">Thurles</h2></header>
+<p class="page-label">Page 10</p>
+<p>PARISH CENTRE: 22229/22779; CATHEDRAL PRESBYTERY: 22505</p>
+<p>BÓTHAR NA NAOMH PRESBYTERY: 22688.</p>
+<p>PARISH CENTRE MOBILE NUMBER: <a href="tel:+353858819575" style="color:#1d4ed8;font-weight:600;">085 8819575</a></p>
+<p>WEBSITE: <a href="https://www.thurlesparish.ie" target="_blank" rel="noopener noreferrer">www.thurlesparish.ie</a></p>
+<h4 class="b-sub">email</h4>
+<p><a href="mailto:parishcentre@thurlesparish.ie" target="_blank" rel="noopener noreferrer">parishcentre@thurlesparish.ie</a></p>
+<h3 class="b-head">MASS TIMES</h3>
+<p>WEEKENDS: Cathedral: Saturday Vigil 7.00 p.m., Sunday 11.00 a.m.</p>
+<p>Bóthar na Naomh Church: Sunday 09.30 a.m. &amp; 7.00 p.m.</p>
+<p>WEEKDAYS: Cathedral: Monday - Friday: 11.00 a.m.</p>
+<p>Bóthar na Naomh: Tuesday &amp; Thursday 7.00 p.m. Saturday: 11.00 a.m.</p>
+<p>FOR OUR STREAMING SERVICE ON-LINE visit <a href="https://www.thurlesparish.ie" target="_blank" rel="noopener noreferrer">www.thurlesparish.ie</a>.</p>
+<p>CATHEDRAL OF THE ASSUMPTION: “RAISE THE ROOF”</p>
+<p>LOTTO INITIATIVE</p>
+<p>Details of December 24th Winner next weekend. Winning Numbers 14; 25; 29; 30. The Jackpot was not won. Cash Prize of €50 to the weekly winner</p>
+<p>Next Draw: December 31st, 2027.</p>
+<p>We are deeply grateful to all who have supported to date our fundraising drive for the Cathedral Reroofing Project –- A very significant milestone in our fundraising - we are delighted to inform you that we now have exceeded €2 million!! A big Míle Buíochas to all who continue to support our very worthwhile project.</p>
+<p>The lotto has assisted immensely in reaching the €2 million of the €2.5 million required for us to commence the Reroofing of our Cathedral.</p>
+<p>Thank you!!</p>
+<p>‘IN OUR HANDS: PRESERVING OUR CATHEDRAL’</p>
+<p>Having now commenced Phase 2 of our fundraising campaign which we hope will get us to the magic figure of €2.5 million. “In Our Hands: Preserving Our Cathedral” is a fundraising campaign that we hope will encourage people, near and far, to support the reroofing project by donating towards the cost of the slates.</p>
+<p>Our objective is to have all the necessary works to this magnificent building completed in time for the 150th anniversary of the Cathedral’s construction in 2029. You can purchase a slate or a bundle of 4 – a symbolic and practical way to help reroof the Cathedral.</p>
+<p>Let us preserve our sacred</p>
+<p>Cathedral, protect its rich history and ensure it continues to inspire for generations to come! Visit <a href="https://www.inourhandsthurles.ie" target="_blank" rel="noopener noreferrer">www.inourhandsthurles.ie</a> for more information.</p>
+<p>DUN LAOGHAIRE CHORAL SOCIETY: Performing Fauré Requiem, McDonagh Fire &amp; Sun &amp; other Irish favourites in the Cathedral, Sunday Feb. 7th, 3.30 p.m.</p>
+<p>Ticket Donation: €25, available at Parish Centre (0504 22225), Bookworm (0504 22257),</p>
+<p>&amp; Eventbrite.</p>
+<p>CHRISTMAS RAFFLE: Sincere thanks to all who supported our Christmas Raffle.</p>
+<p>Amount raised: €2,300.00</p>
+<p>HANDCRAFTED CHRISTMAS CARDS: A big Thanks to Moireen and Marina for supplying the beautiful, handcrafted Christmas Cards – €370.00 was collected all for the Cathedral Reroofing Project.</p>
+<p>CAROL SERVICE PRESENTED BY URSULINE SEONDRAY SCHOOL, SCOIL ANGELA, ST. ANGELA’S ACADAMY OF MUSIC: A big “Thank You” to all who supported this wonderful night.</p>
+<p>A very generous €2,000 was raised for the “In Our Hands Persevering our Cathedral” Campaign.</p>
+<p>WEEKLY ENVELOPE CONTRIBUTION: We are very grateful for your Weekly Offertory Contributions - €5,083.00 received.</p>
+<p>CAROL SERVICE: Congratulations and thanks to all our Parish Choirs and all involved in this beautiful evening of seasonal music and song. €2,540 was collected towards the cost of sending our young people to World Youth Day 2027 in Seoul.</p>
+<h3 class="b-head">MASS TIMES</h3>
+<p>WEEK COMMENCING MONDAY JANUARY 28th:</p>
+<p>Cathedral: 11.00 a.m. daily Monday – Friday.</p>
+<p>Bóthar na Naomh Church: Please note no evening Mass Tuesday, Dec.29th or Thursday Dec. 31st. Saturday Jan. 2nd: 11.00 a.m.</p>
+<p>CLERGY COLLECTION: Sincere thanks to all who supported this Clergy Collections and all our Collections during 2026.</p>
+<p>PARISH CRIBS: We invite you to visit our Cribs in the Cathedral &amp; Bóthar na Naomh Church during the Christmas season.</p>
+<p>DECEMBER 2026: Each household will receive the Parish Calendar, Christmas Card &amp; package of envelopes for all Church Collections 2027 including Weekly Offertory Collection Envelopes which begin Jan. 3rd, 2026. If you do not receive a package, please contact the Parish Office.</p>
+<h3 class="b-head">PARISH OFFICE</h3>
+<p>Re-opens Thursday December 31st.</p>
+<p>THURLES MEMORY CAFÉ: Takes place on the January 6th in Bookworm, looking forward to seeing you all there.</p>
+<p>A WORD OF THANKS</p>
+<p>As 2026 draws to a close we reflect with great joy and gratitude on the involvement of so many parishioners in the vigour and wellbeing of our parish.</p>
+<p>We give thanks for the witness you provide to our Christian Faith through your participation in the different groups; our Parish Pastoral Team incorporating all the existing ministry groups, Sacristans, Secretarial Staff, Funeral Ministry Team, Eucharistic Ministers, Choirs Cantors, Folk Group, Organists and Musicians, Altar Servers, Eucharistic Adorers, Readers, Offertory Collectors, Stewards, Thurles Care of Creation, Hospitality Personnel, Events Committee, Altar Societies, Envelope Distributors, Church Flower Arrangers, Crib Builders and those who organised the Carol Service.</p>
+<p>We appreciate those who help in the cleaning of the Churches.</p>
+<p>We are very grateful to all who contribute to our Collections including our Parish Building Fund.</p>
+<p>We value the time and advice given by our Finance Committee and Cathedral Reroofing Fund-Raising Committee.</p>
+<p>Finally, conscious of the many families that have been bereaved in the past year, we renew our sympathy to you and remember you particularly in our prayers during this time.</p>
+<p>Best wishes for 2027 – Wishing everyone a year filled with happiness, health and peace. Thurles Parish Pastoral Team.</p>
+<p>NEWLY BAPTISED: *Daniel James O’Shea, Dun Lia. *Allie Jennifer Helen Dempsey, Greenwich, Connecticut.</p>
+<h3 class="b-head">RECENTLY DECEASED</h3>
+<p>Alice Cleary, née Currivan, Castle Park.</p>
+<p>NEW YEAR’S PRAYER:</p>
+<p>Lord, here we are at the edge of another year.</p>
+<p>Thank You for the one behind us: for the mornings You gave us, the people who loved us, the prayers You answered and the ones You carried us through without answering the way we wanted.</p>
+<p>We don&#x27;t know what this year holds. We are not asking You to make it easy, just to stay close.</p>
+<p>Make us quicker to forgive, slower to worry and more present with the people we love.</p>
+<p>Whatever comes, let us meet it with You.</p>
+<p>Amen.</p></div>
+    <p class="note-box">Made automatically from the newsletter PDF. Irish (Gaeilge) and English preserved as printed. Check mass times and names against the original PDF.</p>
+  </div>
+  <script>
+    (function () {
+      try {
+        if (new URLSearchParams(window.location.search).get('embed') === '1') {
+          document.body.classList.add('embed-mode');
+        }
+      } catch (e) {}
+    })();
+    (function () {
+      var KEY = 'ph_ocr_scale';
+      var percents = [75, 85, 100, 115, 130, 150, 175, 200];
+      var root = document.getElementById('ocr-text');
+      var label = document.getElementById('ocr-zoom-pct');
+      if (!root) return;
+      function apply(pct) {
+        root.style.setProperty('--ocr-scale', String(pct / 100));
+        if (label) label.textContent = pct + '%';
+        try { localStorage.setItem(KEY, String(pct)); } catch (e) {}
+      }
+      var saved = 100;
+      try {
+        var raw = localStorage.getItem(KEY);
+        if (raw) {
+          var n = parseFloat(raw);
+          if (n > 0 && n < 3) saved = Math.round(n * 100);
+          else if (n >= 50 && n <= 250) saved = Math.round(n);
+        }
+      } catch (e) {}
+      if (percents.indexOf(saved) < 0) {
+        saved = percents.reduce(function (best, p) {
+          return Math.abs(p - saved) < Math.abs(best - saved) ? p : best;
+        }, 100);
+      }
+      apply(saved);
+      document.querySelectorAll('[data-ocr-zoom]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var dir = parseInt(btn.getAttribute('data-ocr-zoom'), 10) || 0;
+          var idx = percents.indexOf(saved);
+          if (idx < 0) idx = percents.indexOf(100);
+          idx = Math.max(0, Math.min(percents.length - 1, idx + dir));
+          saved = percents[idx];
+          apply(saved);
+        });
+      });
+    })();
+    (function () {
+      const ocrRoot = document.getElementById('ocr-text');
+      const ocrSearch = document.getElementById('ocr-search');
+      const clearSearch = document.getElementById('clear-search');
+      const matchCount = document.getElementById('ocr-match-count');
+      const prevMatchBtn = document.getElementById('ocr-prev');
+      const nextMatchBtn = document.getElementById('ocr-next');
+      if (!ocrRoot || !ocrSearch) return;
+      const originalHtml = ocrRoot.innerHTML;
+      let ocrMatches = [];
+      let currentMatchIndex = -1;
+      function escapeRegExp(text) {
+        return text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      }
+      function scrollToMatch(idx) {
+        if (!ocrMatches.length || idx < 0 || idx >= ocrMatches.length) return;
+        ocrMatches.forEach((mark) => mark.classList.remove('search-active'));
+        ocrMatches[idx].classList.add('search-active');
+        ocrMatches[idx].scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+      function updateMatchUi() {
+        const total = ocrMatches.length;
+        if (!total) {
+          matchCount.textContent = '0 matches';
+          prevMatchBtn.disabled = true;
+          nextMatchBtn.disabled = true;
+          return;
+        }
+        matchCount.textContent = `${currentMatchIndex + 1} of ${total} matches`;
+        prevMatchBtn.disabled = false;
+        nextMatchBtn.disabled = false;
+      }
+      function applySearch(query) {
+        ocrRoot.innerHTML = originalHtml;
+        ocrMatches = [];
+        currentMatchIndex = -1;
+        if (!query) {
+          clearSearch.hidden = true;
+          updateMatchUi();
+          return;
+        }
+        clearSearch.hidden = false;
+        const regex = new RegExp(escapeRegExp(query), 'gi');
+        const walker = document.createTreeWalker(ocrRoot, NodeFilter.SHOW_TEXT, null);
+        const nodes = [];
+        while (walker.nextNode()) {
+          const node = walker.currentNode;
+          if (node.parentElement && node.parentElement.tagName !== 'MARK' && node.nodeValue.trim()) nodes.push(node);
+        }
+        nodes.forEach((node) => {
+          const text = node.nodeValue;
+          regex.lastIndex = 0;
+          if (!regex.test(text)) return;
+          regex.lastIndex = 0;
+          const fragment = document.createDocumentFragment();
+          let lastIndex = 0;
+          let match;
+          while ((match = regex.exec(text)) !== null) {
+            if (match.index > lastIndex) fragment.appendChild(document.createTextNode(text.slice(lastIndex, match.index)));
+            const mark = document.createElement('mark');
+            mark.textContent = match[0];
+            fragment.appendChild(mark);
+            ocrMatches.push(mark);
+            lastIndex = match.index + match[0].length;
+          }
+          if (lastIndex < text.length) fragment.appendChild(document.createTextNode(text.slice(lastIndex)));
+          node.parentNode.replaceChild(fragment, node);
+        });
+        ocrRoot.querySelectorAll('details.parish-block').forEach((details) => {
+          details.open = Boolean(details.querySelector('mark'));
+        });
+        if (ocrMatches.length) {
+          currentMatchIndex = 0;
+          scrollToMatch(currentMatchIndex);
+        }
+        updateMatchUi();
+      }
+      ocrSearch.addEventListener('input', (e) => applySearch(e.target.value.trim()));
+      clearSearch.addEventListener('click', () => { ocrSearch.value = ''; applySearch(''); ocrSearch.focus(); });
+      prevMatchBtn.addEventListener('click', () => {
+        if (!ocrMatches.length) return;
+        currentMatchIndex = (currentMatchIndex - 1 + ocrMatches.length) % ocrMatches.length;
+        updateMatchUi();
+        scrollToMatch(currentMatchIndex);
+      });
+      nextMatchBtn.addEventListener('click', () => {
+        if (!ocrMatches.length) return;
+        currentMatchIndex = (currentMatchIndex + 1) % ocrMatches.length;
+        updateMatchUi();
+        scrollToMatch(currentMatchIndex);
+      });
+      ocrSearch.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' && ocrMatches.length) {
+          e.preventDefault();
+          currentMatchIndex = (currentMatchIndex + 1) % ocrMatches.length;
+          updateMatchUi();
+          scrollToMatch(currentMatchIndex);
+        }
+      });
+    })();
+    
+    (function () {
+      function syncOcrSearchSticky() {
+        var chrome = document.querySelector('.ocr-sticky-chrome');
+        var input = document.getElementById('ocr-search');
+        if (!chrome || !input) return;
+        var active = Boolean((input.value || '').trim());
+        chrome.classList.toggle('is-searching', active);
+        document.documentElement.classList.toggle('is-ocr-searching', active);
+      }
+      document.addEventListener('input', function (event) {
+        if (event.target && event.target.id === 'ocr-search') syncOcrSearchSticky();
+      }, true);
+      document.addEventListener('click', function (event) {
+        if (event.target && event.target.id === 'clear-search') {
+          window.setTimeout(syncOcrSearchSticky, 0);
+        }
+      }, true);
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', syncOcrSearchSticky);
+      } else {
+        syncOcrSearchSticky();
+      }
+    })();
+    
+    
+    (function () {
+      function boot() {
+        var btn = document.getElementById('scroll-top-btn');
+        if (!btn) {
+          if (!document.body) return;
+          btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'scroll-top-btn';
+          btn.id = 'scroll-top-btn';
+          btn.setAttribute('aria-label', 'Back to top');
+          btn.textContent = '↑';
+          document.body.appendChild(btn);
+        }
+        function innerBoxes() {
+          return Array.prototype.slice.call(
+            document.querySelectorAll('.pdf-inpage-pages, #ocr-panel')
+          );
+        }
+        function maxInnerScroll() {
+          return innerBoxes().reduce(function (max, el) {
+            return Math.max(max, el.scrollTop || 0);
+          }, 0);
+        }
+        function shown() {
+          var y = window.scrollY || document.documentElement.scrollTop || 0;
+          btn.classList.toggle('is-visible', y > 80 || maxInnerScroll() > 16);
+        }
+        function shownSoon() {
+          shown();
+          if (window.requestAnimationFrame) window.requestAnimationFrame(shown);
+          else window.setTimeout(shown, 16);
+        }
+        function bindBox(el) {
+          if (!el || el.getAttribute('data-pp-scroll-top') === '1') return;
+          el.setAttribute('data-pp-scroll-top', '1');
+          el.addEventListener('scroll', shownSoon, { passive: true });
+        }
+        function bindBoxes() {
+          innerBoxes().forEach(bindBox);
+          shown();
+        }
+        window.parishPressBindScrollTopBoxes = bindBoxes;
+        if (btn.getAttribute('data-pp-bound') !== 'inner-2') {
+          btn.setAttribute('data-pp-bound', 'inner-2');
+          var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          window.addEventListener('scroll', shownSoon, { passive: true });
+          document.addEventListener('scroll', shownSoon, { capture: true, passive: true });
+          document.addEventListener('wheel', shownSoon, { capture: true, passive: true });
+          document.addEventListener('touchmove', shownSoon, { capture: true, passive: true });
+          if (window.MutationObserver && document.body) {
+            new MutationObserver(bindBoxes).observe(document.body, { childList: true, subtree: true });
+          }
+          btn.addEventListener('click', function () {
+            var behavior = reduce ? 'auto' : 'smooth';
+            window.scrollTo({ top: 0, behavior: behavior });
+            innerBoxes().forEach(function (el) {
+              el.scrollTop = 0;
+              if (el.scrollTo) el.scrollTo({ top: 0, behavior: behavior });
+            });
+            window.setTimeout(shown, reduce ? 0 : 400);
+          });
+        }
+        bindBoxes();
+      }
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', boot);
+      } else {
+        boot();
+      }
+    })();
+    
+  </script>
+  <button type="button" class="scroll-top-btn" id="scroll-top-btn" aria-label="Back to top">↑</button>
+</body>
+</html>

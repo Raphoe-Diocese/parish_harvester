@@ -227,9 +227,15 @@
       color: #fff;
       flex: 0 0 auto;
     }
-    .pdf-inpage-backup { display: flex; gap: 8px; flex-wrap: wrap; }
-    .pdf-inpage-backup a { color: #fff; font-weight: 700; font-size: 0.85rem; }
-    .pdf-inpage-status { padding: 10px 12px; background: #1f3d3c; color: #d8f0ee; font-size: 0.9rem; }
+    /* Open PDF (left) / Download (right) buttons; same rules as the
+       pp-pdf-toolbar-style block that pdf-inpage-viewer.js injects. */
+    .pdf-inpage-toolbar .pdf-inpage-backup{display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:8px;width:100%}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-width:44px;min-height:44px;padding:8px 18px;background:#166678;color:#fff;border:2px solid #fff;border-radius:8px;font-weight:700;font-size:1rem;line-height:1.2;text-decoration:none;white-space:nowrap;cursor:pointer}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab:hover,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download:hover{background:#fff;color:#166678}
+    html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-open-newtab:focus-visible,html body .pdf-inpage-toolbar .pdf-inpage-backup a.pdf-force-download:focus-visible{outline:3px solid #ffd89a;outline-offset:2px}
+    .pdf-inpage-status { padding: 10px 12px; background: #166678; color: #fff; font-size: 0.9rem; }
+    html body .pdf-inpage-viewer .pdf-inpage-status{background:#166678;color:#fff;border-top:1px solid rgba(255,255,255,.2)}
+    html body .pdf-inpage-viewer .pdf-inpage-status.is-error{background:#ffd89a;color:#3b1f00;border-top-color:#8a5a00}
     .pdf-inpage-pages {
       box-sizing: border-box;
       flex: 0 0 auto;
@@ -988,13 +994,12 @@
   <div class="page">
     
     <header class="header has-hero" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/e/e8/Letterkenny_-_Cathedral_of_St._Eunan_and_St._Columba_-_20190421142600.jpg/1280px-Letterkenny_-_Cathedral_of_St._Eunan_and_St._Columba_-_20190421142600.jpg');background-position:center;">
-      <a class="back-link" href="../../dioceses/raphoe/index.html" target="_blank" rel="noopener noreferrer">← Back to Raphoe newsletters</a>
+      <a class="back-link" href="../../dioceses/raphoe/index.html">← Back to Raphoe newsletters</a>
       <p class="diocese-label">RAPHOE</p>
       <h1>Gortahork Parish Bulletin</h1>
-      <p class="stale-note">Latest bulletin we have is not from this week</p>
       <p class="hero-text">Mass times, notices and parish news from Gortahork.</p>
       
-      <p class="meta">Latest bulletin we have is not from this week.</p>
+      <p class="meta">Bulletin for Gortahork. Also in the Raphoe Diocese newsletters.</p>
       <a class="download-link-top pdf-force-download" href="gort-a-choirce.pdf" download="gort-a-choirce.pdf">Download (PDF)</a>
     </header>
     
@@ -1052,144 +1057,148 @@
         <a class="ocr-open-text" href="gort-a-choirce-ocr.html" target="_blank" rel="noopener noreferrer">Open text in new tab</a>
       </div>
       <div id="ocr-panel"><header class="ocr-parish-masthead" id="ocr-parish-gortahork" data-parish-name="Gortahork"><h2 class="ocr-parish-name">Gortahork</h2></header>
-<p class="page-label">Page 17</p>
-<h3 class="b-head">POBAL CHRÍOST RÍ</h3>
-<p>GORT A&#x27; CHOIRCE</p>
+<p class="page-label">Page 15</p>
+<p>Gortahork</p>
+<p><a href="https://www.parishpress.net/wp-content/uploads/parish-bulletins/donegal/raphoe/gort-a-choirce/bulletin.pdf?t=1771000171" target="_blank" rel="noopener noreferrer">https://www.parishpress.net/wp-content/uploads/parish-bulletins/donegal/raphoe/gort-a-choirce/bulletin.pdf?t=1771000171</a></p>
+<h3 class="b-head">POBAL CHRÍOST RÍ GORT A’ CHOIRCE</h3>
 <p>An tAth. Donnchadh Ó Baoill</p>
 <p>(086) 603 1749 / (074) 91 35214</p>
 <p><a href="mailto:tpcr1906@gmail.com" target="_blank" rel="noopener noreferrer">tpcr1906@gmail.com</a></p>
-<p>13ú Nollaig 2026</p>
-<h4 class="b-sub">AIFRINN NA SEACHTAINE</h4>
-<p>- 12.12 Dé Satharn 7 i.n.</p>
-<p>Mamie McLean, An Bhealtaine</p>
-<p>- 13.12 Dé Domhnaigh 9 i.n.</p>
-<p>- 13.12 Dé Domhnaigh 11 i.n.</p>
-<p>- 14.12 Dé Luain 7 i.n.</p>
-<p>- 15.12 Dé Mairt 10 r.n.</p>
-<p>- 16.12 Dé Céadaoine 7 i.n.</p>
-<p>Barney Shusaí &amp; Kitty Roarty, Fána Bhuí</p>
-<p>- 17.12 Déardaoin 7 i.n. (Cuimh Míosa)</p>
-<p>Kitty Ní Fhearraigh, An Ardaí Mhór</p>
-<p>- 18.12 Dé hAoine 7 i.n.</p>
-<p>Bridie Doogan, Cauldroim Íochtarach</p>
-<p>- 19.12 Dé Satharn 7 i.n.</p>
-<p>Mary &amp; Joe Coll, Machaire Rabhartaigh</p>
-<p>- 20.12 Dé Domhnaigh 9 i.n.</p>
-<p>- Dé Domhnaigh 11 i.n.</p>
-<p>Maighréad Ní Dhubhchóin, Doire Chonaire</p>
-<h4 class="b-sub">BÁS LE GAIRID</h4>
-<p>William Ó Briain, An Ardaí Bheag / Londain</p>
-<p>Martin Doohan, Baile na Bó / Austria</p>
-<p>John Coyle, An Ardaí Bheag</p>
-<h4 class="b-sub">Medjugorje</h4>
-<p>Oilithreacht go Medjugorje 8ú Meán Fómhair 2027.</p>
-<p>8 n-oíche ar luach 7 n-oíche le treoraí spioradalta.</p>
-<p>€829 má íocann tú roimh Nollaig 2026 agus €929 i ndiaidh sin.</p>
-<p>Tuilleadh eolais - Mairead <a href="tel:+353877698195" style="color:#1d4ed8;font-weight:600;">087-7698195</a></p>
-<p>Cáitlín <a href="tel:+353863721962" style="color:#1d4ed8;font-weight:600;">086-3721962</a> .</p>
-<h4 class="b-sub">CRUINNIÚ AIRGID</h4>
-<p>Tógadh €1,625 an tseachtains&#x27;chuaigh thart. Buíochas don phobal.</p>
-<p>CUMANN N. UINSIONN DEPÓL - <a href="tel:+353871965933" style="color:#1d4ed8;font-weight:600;">087 1965933</a></p>
+<p>27ú Nollaig 2026</p>
+<p><a href="https://www.pobalchriostri.ie" target="_blank" rel="noopener noreferrer">www.pobalchriostri.ie</a> / <a href="https://www.mcn.live" target="_blank" rel="noopener noreferrer">www.mcn.live</a></p>
+<h3 class="b-head">AIFRINN NA SEACHTAINE</h3>
+<p>26.12 Dé Satharn 7 i.n.</p>
+<p>Willie, Grainne &amp; Mary Doohan, Mín Lárach</p>
+<p>27.12 Dé Domhnaigh 9 r.n.</p>
+<p>Dé Domhnaigh 11 r.n.</p>
+<p>Johnny Tom McGeever, Glais a’ Chú</p>
+<p>28.12 Dé Luain 7 i.n.</p>
+<p>James Beag Ó Gallchóir, Machaire Rabhartaigh</p>
+<p>29.12 Dé Mairt 10 r.n.</p>
+<p>Sarah McCafferty, Glais a’ Chú</p>
+<p>Dé Máirt 6 i.n.</p>
+<p>Hugo Roarty, An Bhealtaine</p>
+<p>30.12 Dé Céadaoin 3 i.n. Baisteadh</p>
+<p>Dé Céadaoin (Níl Aifreann sa Teach Pobail)</p>
+<p>Brid Fitzpatrick(Teach Neidí Beag Mín Lárach 7 i.n.)</p>
+<p>31.12 Déardaoin 7 i.n.</p>
+<p>Mánus, Mary &amp; Mánus óg Cannon, Mín na Craoibhe</p>
+<p>01.01 Dé hAoine (Níl Aifreann sa Teach Pobail)</p>
+<p>Aifreann Buíochais Barney Mc Garvey, Caoldroim sa teach 8 i.n. (100 Bliain)</p>
+<p>02.01 Dé Satharn 11 i.n.</p>
+<p>An Chéad Satharn - Faoistin 10.15-11.00. Comoineach. Paidrín. 15 bomajte ag machnamh ar Rún Diamhair an Chreidimh</p>
+<p>Dé Satharn 7 i.n.</p>
+<p>03.01 Dé Domhnaigh 9 r.n.</p>
+<p>03.01 Dé Domhnaigh 11 r.n.</p>
+<p>04.01 Dé Luain 7 i.n.</p>
+<p>Nelius Coyle, An Ardaí Bheag</p>
+<p>05.01 Dé Máirt 7 i.n.(Athrú ama) Bigil na hEipeafáine</p>
+<p>06.01 Dé Céadaoin 11 r.n. (Athrú ama) Eipeafáine ár dTierna</p>
+<p>07.01 Déardaoin 7 i.n.</p>
+<p>08.01 Dé hAoine 10 r.n. (Athrú ama)</p>
+<p>09.01 Dé Satharn 7 i.n.</p>
+<p>10.01 Dé Domhnaigh 9 r.n.</p>
+<p>Dé Domhnaigh 11 r.n.</p>
+<h3 class="b-head">BÁS LE GAIRID</h3>
+<p>Michael Cannon, Londain/An Ardaí Bheag</p>
+<p>Kathleen Flannery, Dingle/Daingean Uí Chúis</p>
+<p>Séamus Downey, Enniskillen</p>
+<p>John Ward, Na Gleannta</p>
+<p>William Ó Briain, An Ardaí Bheag/Londain</p>
+<h3 class="b-head">CUIMHNEACHÁIN BÁIS</h3>
+<p>Hughie Mór Mccready &amp; Mary, An Tseanbhaile</p>
+<h3 class="b-head">CRUINNIÚ AIRGID</h3>
+<p>Tógadh €1,415 an tseachtain s’chuagh thart. Buíochas don phobal.</p>
+<p>CUMANN N. UINSIONN N. PÓL - <a href="tel:+353871965933" style="color:#1d4ed8;font-weight:600;">087 1965933</a></p>
 <p>BANC BIA CHLOICH CHEANN FHAOLA <a href="tel:+353857560177" style="color:#1d4ed8;font-weight:600;">085 756 0177</a></p>
 <p>THE IRISH CATHOLIC</p>
-<p>Ar fáil ag cúl Theach a&#x27; Phobail achan tseachtain. €3.00 sa bhocsa bhán.</p>
-<h4 class="b-sub">Paidrín</h4>
-<p>Beidh Paidrín sa Teach Phobail achan Mháirt do theaghlaigh tré idirghuí Naomh Mhuire agus Naomh Carlo 6.20 - 6.40 i.n.</p>
-<h4 class="b-sub">CLEACHTADH DON CHÓIR</h4>
-<p>Beidh cleachtadh cóir mar ullmhúcán don Nollaig Dé Céadaoine ag 7.40 i.n. gach seachtain go dtí Nollaig.</p>
-<h4 class="b-sub">ADHDRADH NA NAOMHSHACRAIMINTE</h4>
-<p>- Dé Máirt 10.30 r.n - 7.00 i.n.</p>
-<p>- PAIDRÍN (CHAPLET) THRÓCAIRE DÉ - Dé Máirt 7.00 i.n.</p>
-<p>- PAIDRÍN NA NAOMHSHACRAIMINTE Dé Domhnaigh 7.00 i.n.</p>
+<p>Ar fáil ag cúl Theach a’ Phobail achan tseachtain. €3.00 sa bhocsa bhán</p>
+<p>Paidrín</p>
+<p>Beidh Paidrín sa Teach Pobail achan Mháirt do theaghlaigh tré idirghuí Naomh Mhuire agus Naomh Carlo 6.20 - 6.40 i.n.</p>
+<p>ADHRADH NA NAOMHSHACRAIMINTE - Dé Máirt 10.30 r.n - 7.00 i.n.</p>
+<p>PAIDRÍN (CHAPLET) THRÓCAIRE DÉ - Dé Máirt 7.00 i.n.</p>
+<p>PAIDRÍN NA NAOMHSHACRAIMINTE Dé Domhnaigh. 7.00 i.n.</p>
+<p>FÉILE AN TEAGHLAIGH NAOFA B</p>
+<h3 class="b-head">AN CHÉAD LÉACHT</h3>
+<p>Sliocht as leabhar Genesis 15:1-6. 21:1-3</p>
+<p>Tháinig briathar an Tiarna chuig Abrám í bhfís á rá: “Ná bíodh eagla ort, Abrám.</p>
+<p>Is mé do sciath; beidh luach saothair an-mhór agat.” “A Thierna Dia liom,” arsa Abrám, “caidé a thabharfas tú domh?</p>
+<p>Tá mé go fóill gan chlann ... Féach,” arsa Abrám ansin, “níor thug tú aon sliocht orm i dtreo go mbeidh daor a rugadh i mo theach féin ina oidhre orm.” Agus féach! tháinig briathar an Tiarna chuige gan mhoill: “Ní hé an fear seo a bhéas ina oidhre ort.</p>
+<p>Beidh mac a ghinfear ó do leasra féin ina oidhre ort.” Agus thug sé leis amach é agus dúirt: “Féach suar an spéir agus cuntas na réaltaí más féidir leat i duntas.</p>
+<p>Mar sin,” ar sé ansin, “a bhéas do shíol.” Agus chreid seisean an Tiarna agus mheas an Tiarna é sin mar fhíréantacht aige.</p>
+<p>Thug Tiarna cuairt ar Shárá mar a dúirt sé, agus rinne sé di mar a gheall sé. Agus ghabh Sárá gin agus rug sí mac d’Abrahám ina sheanaois ag an am a gheall Dia dó. Íosac an t-ainm a thug Abrahám ar an mac a rugadh dó, an mac a rug Sárá dó. Briathar an Tiarna.</p>
+<p>FR. Buíochas do Dhia.</p>
+<h3 class="b-head">FREAGRA AN tSAILM</h3>
+<p>Is beannaithe iad sin a mbíonn eagla an Tiarna orthu agus a shiúlas ina bhealaí.</p>
+<h3 class="b-head">AN DARA LÉACHT</h3>
+<p>Sliocht as an litir chuig na hEabhraigh 11:8, 11-12, 17-19.</p>
+<p>Ba tré chreideamh a d’fhreagair Abrahám an scairt a fuair sé a aghaidh a thabhairt ar tír a bhí le fáil aige mar oidhreacht; d’imigh sé leis, bíodh is nach raibh a fhios aige cá raibh a thríall.</p>
+<p>Ba tré chreideamh fosta a fuair Sárá neart le mac a ghabháil ainneoin go raibh sí thar an aois; óir chreid sí go raibh an té a thug an gealltanas dílis.</p>
+<p>Dá bhrí sin, tháinig ó fhear amháin, duine a bhí cheana féin chomh maith agus a bheith marbh, sliocht a bhí chomh líonmhar le réaltaí na spéire nó chomh fairsing le gaineamh na trá. Tré chreideamh d’ofráil Abrahám Íosac nuair a cuireadh triail air.</p>
+<p>Bhí sé réidh lena aonmhac a íobairt siúd is go bhfuair sé na gealltanas go ndúradh leis: “Is trí Íosac a bheidh sliocht ort.” Óir chreid sé go bhféadfadh Dia Íosac a thógáil.</p>
 <hr>
-<p>AN TRÍÚ DOMHNACH DEN AIDBHINT B</p>
-<h4 class="b-sub">AN CHÉAD LÉACHT</h4>
-<p>Sliocht as leabhar Ísáia fhaidh. 61:1-2a, 10-11.</p>
-<p>Tá spiorad an Tiarna Diaorm, de bhrí go ndearna an Tiarna mé a choisreacan, le dea-scéala a thabhairt chuig na bochta, le cóir leighis a chur ar chroíthe brúite; le cead a gcos a fhógairt dona príosúnaigh; agus saoirse do chimí, le bliain fabhrach a fhógairt thar ceann an Tiarna.</p>
-<p>Gáirim le gairdeas sa Tiarna, tá lúcháir ar m&#x27;anam i mo Dhia, óirtámé gléasta in éide an tSlánaithe aige agus clúdaithe le brat na fíréantachta cúsuil le fear óg réidhe le pósadh mar a bhéadh bríadeach a maisiú féin lena cuid seod.</p>
-<p>Mar a chuireann an talamh geamhar aníos, mar a chuireann an gárradh a shíolchur ag fás aníos, mar a gcéanna a chuirfidh an Tiarna Dia fíréantacht agus moladh ag fás aníos os comhair na náisiún uilig.</p>
-<p>Briathar an Tiarna. FR. Buíochas do Dhia.</p>
-<h4 class="b-sub">FREAGRA AN TSAILM</h4>
-<p>Tá lúcháir ar m&#x27;anam i mo Dhia.</p>
-<h4 class="b-sub">AN DARA LÉACHT</h4>
-<p>Sliocht as céad litir Naomh Pól chuig na Teasalánaigh. 5:16-24.</p>
-<p>A bhráithre, bígí lúcháireach i gcónaí, bígí ag urnaí de shíor, gabhaigí buíochas fá choinne an uile ní; óir is é sin toil Dé in Íosa Críost in bhur dtaobh.</p>
-<p>Ná múchaigí an Spiorad, ná caithigí drochmheas ar an tairngreacht; ach scrúdaigí an uile ní, ag cloí i gcónaí leis an mhaith agus seachnaigí gach cineál oilc.</p>
-<p>Dia na síochána, go naomhaí sé sibh go hiomlán agus go gcoimeádtar sibh saor ó chionta nó go dtaga ár dTiarna Íosa Críost. Is dílis an té a ghlaoigh oraibh agus rachaidh sé siar ar a fhocal.</p>
-<p>Briathar an Tiarna. FR. Buíochas do Dhia.</p>
-<h4 class="b-sub">ALLELUIA</h4>
-<p>Alleluia, alleluia!</p>
-<p>Tá spiorad an Tiarna orm.</p>
-<p>Chuir sé uaidh mé ag thabhairt an dea-scéil do na bochta. Alleluia!</p>
-<hr>
-<p class="page-label">Page 18</p>
+<p class="page-label">Page 16</p>
+<p>ó na mairbh féin. Dá bharr sin, tugadh ar ais dó é – eachtra a raibh brí shamhailteach léi. Briathar an Tiarna.</p>
+<p>FR. Buíochas do Dhia.</p>
+<p>ALLELUIA</p>
+<p>Alleluia, Alleluia!</p>
+<p>Go raibh síocháin Chríost i réim i bhur gcroí;</p>
+<p>go raibh teachtaireacht Chríost go buan istigh ionaibh.</p>
+<p>Alleluia!</p>
 <p>SOISCÉAL</p>
-<p>Sliocht as an Soiscéal naofa de réir Naomh Eoin. 1:6-8, 19-28.</p>
-<p>Bhí fear a tháinig ina theachtaire ó Dhia, Eoin ab ainm dó. Tháinig sé ag déanamh fianaise le fianaise a thabhairt i dtaobh an tsolais le go gcreidfeadh gach duine fríd.</p>
-<p>Níorbh é féin an solas ach tháinig ag tabhairt fianaise i dtaobh an tsolais.</p>
-<p>Is é seo an fhianaise a thug Eoin nuair a chuir na Giúdaigh sagairt agus Lévítigh ó Iarúsailéim chuige á fhiafraí de:&quot;Céhé thusa?</p>
-<p>D&#x27;admhaigh sé agus níor shéan agus d&#x27;admhaigh sé:&quot;Ní hé an Críost mé.&quot; D&#x27;fhiafraigh siad de:&quot;Cé é, más éa?</p>
-<p>An tú Éilias?&quot; &quot;Nímé,&quot; ar seisean. &quot;Antú an Fáidh?</p>
-<p>D&#x27;fhhreagair sé:&quot;Ní mé.&quot; Dúirt siad leis mar sin:&quot;Céhéthú? - chun go mbeadh freagra againn dóibh seo a chuir chugat sinn.</p>
-<p>Caidé atá le rá agat mar gheall ort féin?</p>
-<p>Dúirt Eoin: &quot;Is glór duine mé ag scairt san fhásach; Déan díreach bealach an Tiarna, mar a dúirt Ísaía fáidh.</p>
-<p>Ó na Fairisínigh abea na teachtairí; chuir siad céist eile air:&quot;Cén fáth a mbíonn tú ag baisteadh,&quot; ar siad, &quot;mura tú an Críost, nó Eilias, nó an Fáidh?&quot;</p>
-<p>Thug Eoin freagra orthu: &quot;Déanaim féin baisteadh le huisce, achtá duine in bhur measc nach naithíonn sibh, an téatá ag teacht i mo dhiaidh, nach fiú mé iall a chuarán a scaoileadh.</p>
-<p>I MBéatáine, taobh thall den Iordáin, a tharla an méid sin mar go raibh Eoin ag baisteadh ansin.</p>
-<p>Sin é Siscéal Dé.</p>
-<p>FR. Moladh duit, a Chríost.</p>
-<p>Beidh bailiúchan &quot;Epilepsy &quot; ag geataí Theach An Phobail ar an 12 / 13 de Nollaig</p>
-<p>FÓGRAÍ DON NUACHTLITIR Duine ar bith a mhaith leo fógra a chur sa nuachtlitir, thig leo a bhfógra a chur chuig <a href="mailto:tpcr1906@gmail.com" target="_blank" rel="noopener noreferrer">tpcr1906@gmail.com</a> roimh an cúig a chlog Dé Céadaoine</p>
-<p>HALLA NA PARÓISTE</p>
-<p>Jeighbheáil le James Luan 8.00-9.30i.n. Tosaitheoirí 8.00-8.30 i.n.</p>
-<p>Ranganna Comhaltas (Ceol uirlise traidisiúnta) Luan 5.00-8.00 i.n.</p>
-<p>Bollaí(bowls) Dé Domhnaigh &amp; Dé Máirt 7.00 - 12.00 i.n.</p>
-<p>Traenáil Circuits Luan agus Céadaoin 6.30 - 7.30 i.n.</p>
-<p>Slimming World Déardaoin 7.30 - 9.00 r.n.</p>
-<p>Banna Ceoil Déardaoin 6.30 - 8.30 i.n</p>
-<p>TACAÍOCHT / COMHAIRLEOIREACHT Má tá tacaíocht de dhíth ort féin nó ar dhuine inneacht ar dheolas maidir le cosaint pháistí nó le mísúsáid pháistí i gcás dhuine de lucht oibre na hEaglaise téigh i dteagmháil leis an Phearsa Chúraim Thréadaigh - (OLP) Seirbhís Cosaint Pháistí Ráth Bhoth.</p>
+<h4 class="b-sub">Sliocht as an Soiscéal naofa de réir Naomh Lúcás. 2:22-40.</h4>
+<p>Nuair a bhí na laethe caite agus iad le glanadh de réir dhlí Mhaoise, thug a thuismitheoirí Íosa suas go Ierusalem lena thoirbhirt don Tiarna - nó tá sé scríofa i nDlí an Tiarna; &#x27;caithfear gach leanbh fireann atá ina chéadghin a choisreacadh don Tiarna&#x27; - agus le &#x27;péire colmán nó dhá cholúr ógá&#x27; a ofráil mar íobairt, de réir a bhfuil ráite i nDlí an Tiarna.</p>
+<p>Bhí fear in Ierusalem darbh ainm Simeon.</p>
+<p>Fear cráifeach diaganta a bhí ann. Bhí sé ag súil le solás Isráel agus bhí an Spiorad Naomh ina luí air.</p>
+<p>Agus bhí foilsiú faighte aige ón Spiorad Naomh nach bhfeicfeadh sé an bás go bhfeicfeadh sé Messiah an Tiarna.</p>
+<p>Faoi luí an spioraid, tháinig sé isteach sa Teampall.</p>
+<p>Nuair a thug tuismitheoirí Íosa an leanbh Íosa leis an Dlíomh a chomhlíonadh ghlac Simeon chuige ina ucht é, mhol Sé Dia agus dúirt sé: &#x27;Anois, a Thiarna, thig leat do sheirbhíseach a ligean uait fá shíocháin, mar a gheall tú; mar tá mo shúile i ndiaidh do shlánú a fheiceáil, an slánú atá ullmhaithe agat fá choinne na bpobal uilig, solas leis na náisiúin a shoilsiú agus glóir do phobail Isráel.</p>
+<p>Bhí a athair agus a mháthair ag déanamh iontais sna rudaí a dúradh fá dhaobh dó. Bheannaigh Simeon iad agus dúirt le Muire, a mháthair: &#x27;Féach an leanbh seo.</p>
+<p>Tá sé i ndán dó &#x27;bheith ina ábhar leagtha agus éirithe do mhórán in Isráel.</p>
+<p>Tá sé i ndán dó &#x27;bheith ina chomshartha a shéanfar - agus rachaidh claidheamh fríd d&#x27;anam féin fosta - sa dóigh is go bhfoilseofar smaointe as mórán croíthe&#x27;. Bhí banfháidh ansin fosta, Anna, inión Fanuéil, de threabh Asher, í go maith anonn i mblianta.</p>
+<p>I ndiaidh í a bheith ina cailín bhí sí pósta ar feadh seacht mbliana nuair a fágadh ina baintreach í. Bhí sí ochtó agus a ceathair bliain am seo.</p>
+<p>Ní fhágadh sí an Teampall, ag tabhairt seirbhíse do Dhia lá agus oíche le troscadh agus le hurnaithe.</p>
+<p>Tháinig sí i láthair go díreach ag an am sin agus thug sí moladh agus buíochas do Dhia.</p>
+<p>Labhair sí fán leanbh le achan duine a bhí ag súil le fuascailt Ierusalem.</p>
+<p>Nuair a bhí achan rud déanta acu de réir Dlíomh an Tiarna chuaigh siad ar ais go Galilee go dtí a gcathair féin, Nazareth.</p>
+<p>D&#x27;fhás an leanbh agus neartaigh sé agus é lán d&#x27;eagna, agus bhí grásta Dé ina luí air.</p>
+<p>Soiscéal an Tiarna. FR. Moladh duit, a Chríost.</p>
+<p>FÓGRAÍ DON NUACHTLITIR Duine ar bith ar mhaith leo fógra a chur sa nuachtlitir, thig leo a bhfógra a chur chuig <a href="mailto:tpcr1906@gmail.com" target="_blank" rel="noopener noreferrer">tpcr1906@gmail.com</a> roimh an cúig a chlog Dé Céadaoin</p>
+<p>TACAÍOCHT / COMHAIRLEOIREACHT Má tá tacaíocht de dhith ort féin nó ar dhuine ineacht ar d&#x27;eolas maidir le cosaint pháistí nó le mí-úsáid pháistí i gcás dhuine de lucht oibre na Eaglaise téigh i dteagmháil leis an Phearsa Chúraim Thréadaigh - (OLP) Seirbhís Saint Pháistí Ráth Bhoth.</p>
 <p>Margaret Northage <a href="tel:+353862183011" style="color:#1d4ed8;font-weight:600;">086 2183011</a></p>
 <p>MÁITHREACHA BREITHE Tá eolas agus tacaíocht ar fáil do mháithreacha a raibh a bpáistí uchtaithe (adopted) ar <a href="https://www.birthinfo.ie" target="_blank" rel="noopener noreferrer">www.birthinfo.ie</a> ná ag TUSLA ar +353 818 445 500.</p>
 <p>TACAÍOCHT AR FÁIL An bhfuil tú ag iompar clainne agus ar mhaith leat tacaíocht?</p>
-<p>Thig linn measúnaithe toirchis, scrúdú toirchis, ultrafhuaime a chur ar fáil ná tacaíocht a thabhairt i ndiaidh ginmhillteadh.</p>
+<p>Thig linn measúnaithe toirchis, scrúdú toirchis, ultrafhuaime a chur ar fail ná tacaíocht a thabhairt i ndiaidh ginnmhilleadh.</p>
 <p>Tuilleadh eolais: (089) 246 9599</p>
 <p>Narcotics Anonymous <a href="tel:+353874045030" style="color:#1d4ed8;font-weight:600;">087 4045030</a> / 00447810172991</p>
-<p>(Alcoholics Anonymous) <a href="tel:+353876273596" style="color:#1d4ed8;font-weight:600;">087 6273596</a></p>
+<p>AA (Alcoholics Anonymous) <a href="tel:+353876273596" style="color:#1d4ed8;font-weight:600;">087 6273596</a></p>
 <p>AL ANON <a href="tel:+35318732699" style="color:#1d4ed8;font-weight:600;">018732699</a>. info@al-anon-ireland</p>
 <p>CLÉIRIGH</p>
-<p>Dé Sathairn 12/12 7.00: Brídann Ní Ghallachóir</p>
-<p>Dé Domhnaigh 13 /12 9.00:</p>
-<p>Dé Domhnaigh 13/12 11.00: Marianna, Patrick Ryder &amp; Elena Nic Aoidh</p>
-<p>Dé Sathairn 19/12 7.00 Brídann Ní Ghallachóir</p>
-<p>Dé Domhnaigh 20/12 9.00: Iarla, Naoise &amp; Paddy Ó Ceallaigh</p>
-<p>Dé Domhnaigh 20/12 11.00:</p>
-<p>LÉITHEOIRÍ - Nollaig</p>
-<p>Dé Sathairn 7 i.n. Eibhlín Ní Chuireáin (Scanlon)</p>
-<p>Dé Domhnaigh 9 r.n. Dolores Mhic Géidigh</p>
-<p>Dé Domhnaigh 11 r.n. Marie Nic Maonghail</p>
-<p>MINISTRÍ EOCAIRISTEACHA - Nollaig</p>
-<p>Dé Sathairn 7 i.n. Caitlín Ní Ghallchóir &amp; Rita Nic Gabhann</p>
-<p>Dé Domhnaigh 9 r.n. Nóirín Nic Aoidh &amp; Bríd McCurry</p>
-<p>Dé Domhnaigh 11 r.n. Séamus Ó Briain &amp; Pearse O&#x27;Reilly</p>
-<p>IONAD POBAIL MHACHAIRE RABHARTAIGH</p>
-<p>Dé Luain:</p>
-<p>Glígíní 10.00-11.30 r.n.</p>
-<p>Dé Máirt:</p>
-<p>Damhsa Líne - Tosaitheoirí (6-7) Feabhsaitheoirí (7-8)</p>
-<p>Dé Céadaoine: Mná Phort Mhaise 10-12 i.n</p>
-<p>Déardaoin:</p>
-<p>Aeróbaice Cathaoir 11-12 Aeróbaic Chéime 12-12.30</p>
-<p>Ranganna Tacaíochta Foghlama 4 i.n Le tuilleadh eolais cuir scairt ar an lonad <a href="tel:+353749135556" style="color:#1d4ed8;font-weight:600;">0749135556</a>/<a href="tel:+353830769242" style="color:#1d4ed8;font-weight:600;">0830769242</a></p>
-<p>Club Óige ar ais Dé Céadaoin, cuir scáirt ar Maria <a href="tel:+353830769242" style="color:#1d4ed8;font-weight:600;">0830769242</a></p>
-<p>Find the Joker - Tarraingt beo ar ár leathanach FB gach Déardaoin @7i.n</p>
-<p>MEDJUGORJE</p>
-<p>Oilithreacht go Medjugorje le linn na Cásca 2027</p>
-<p>Márta 23ú ar feadh 6 óiche. As Baile Atha Cliath</p>
-<p>Treorai spioradalta Fr Vincent Brennan. Eolas o Beirní <a href="tel:+353879353953" style="color:#1d4ed8;font-weight:600;">087 935 3953</a>.</p>
-<p>BUÍON CHEOIL (SÓISEAR)</p>
-<p>Lotto: Comhghairdeachas le Patsy McGee agus Micheal McCausland a bhain €50 an duine. B&#x27;iad 8-10-11-12-14-20 na huimhreacha. Póta óir anois €4,350</p>
-<p>Rúndiamhair an Chreidimh</p>
-<p>Gach uair a ithimid an t-ar-án seo agus a olaimid an chailís seo, fógraimid do bhás, a Thiarna, nó go dtaga tú.</p>
+<p>Dé Sathairn 26/12 7.00: Brídann Ní Ghallachóir</p>
+<p>Dé Domhnaigh 27/12 9.00:</p>
+<p>Dé Domhnaigh 27/12 11.00: Marianna, Patrick Ryder &amp; Elena Nic Aodh</p>
+<p>Dé Sathairn 02/01 7.00 Brídann Ní Ghallachóir</p>
+<p>Dé Domhnaigh 03/01 9.00: Iarla, Naoise &amp; Paddy Ó Ceallaigh</p>
+<p>Dé Domhnaigh 03/01 11.00:</p>
+<p>Dé Satharn 09/01@ 7.00 Brídann Ní Ghallachóir</p>
+<p>Dé Domhnaigh 10/01 9.00</p>
+<p>Dé Domhnaigh 10/01 11.00: Marianna, Patrick Ryder &amp; Elena Nic Aodh</p>
+<p>CUARTAÍOCHT BHAILE 2027</p>
+<p>Déanfaidh an tAth. Donnchadh cuairt a thabhairt ar na seandaoine agus na daoine tinne, tráthnóna Dé Luain, Dé Céadaoine agus Déardaoin.</p>
+<p>Dé Luain 4.1.27: Cill Ulta, Doire Chonaire</p>
+<p>Dé Céadaoine 6.1.27: Machaire Rabhartaigh, Mín Lárach</p>
+<p>Déardaoin 7.1.27: Sruthán, Gort a&#x27; Choirce, Fána Bhuí, An Bhealtaine, An Cheathrúin, An Ardaidh Mhór, An Ardaidh Bheag</p>
+<p>LÉITHEOIRÍ - Éanair</p>
+<p>Dé Sathairn 7 i.n. Brídín Ní Ghallchóir</p>
+<p>Dé Domhnaigh 9 r.n. Molly Ní Fhril</p>
+<p>Dé Domhnaigh 11 r.n. Síle Ní Bhiataigh</p>
+<p>MINISTRÍ EOCAIRISTEACHA - Éanair</p>
+<p>Dé Sathairn 7 i.n. Graceann Ní Bhrádaigh &amp; Mícheál ó Ghallchóir</p>
+<p>Dé Domhnaigh 9 r.n. Nóirín Nic Gearailt &amp; Mícheál Mac Géidigh</p>
+<p>Dé Domhnaigh 11 r.n. Annette Nic Póil &amp; Sinead Nic Fhionnlaoich</p>
+<p>Tae agus Comhrá</p>
+<p>Beidh tae agus comhrá dTeach a&#x27;Cheoil Dé Domhnaigh 27ú Nollag ag 11.30-1</p>
+<p>Fáilte roimhe gach duine</p>
 <hr></div>
       <div class="note-box">Note: The text version is made automatically from the PDF and may contain errors, so please check the original PDF.</div>
     </div>
@@ -1197,7 +1206,7 @@
     <section class="parish-section">
       <h2 class="section-heading">Other RAPHOE Parishes</h2>
       <input id="parish-filter" class="parish-filter" type="search" placeholder="Filter parishes..." aria-label="Filter parishes" />
-      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="annagry"><a class="parish-link" href="annagryparish.html" target="_blank" rel="noopener noreferrer">Annagry</a></li><li class="parish-item" data-name="ardara"><a class="parish-link" href="ardara.html" target="_blank" rel="noopener noreferrer">Ardara</a></li><li class="parish-item" data-name="bruckless"><a class="parish-link" href="drive-1rjeey-ayy.html" target="_blank" rel="noopener noreferrer">Bruckless</a></li><li class="parish-item" data-name="cathedral"><a class="parish-link" href="steunanscathedral.html" target="_blank" rel="noopener noreferrer">Cathedral</a></li><li class="parish-item" data-name="drumholm (ballintra)"><a class="parish-link" href="drumholm-parish.html" target="_blank" rel="noopener noreferrer">Drumholm (Ballintra)</a></li><li class="parish-item" data-name="falcarragh"><a class="parish-link" href="naomhfionan.html" target="_blank" rel="noopener noreferrer">Falcarragh</a></li><li class="parish-item" data-name="gartan/termon (kilmacrenan)"><a class="parish-link" href="drive-1kna8f6t54.html" target="_blank" rel="noopener noreferrer">Gartan/Termon (Kilmacrenan)</a></li><li class="parish-item" data-name="glencolmcille (carrick &amp; meenaneary)"><a class="parish-link" href="glencolmcille.html" target="_blank" rel="noopener noreferrer">Glencolmcille (Carrick &amp; Meenaneary)</a></li><li class="parish-item" data-name="glenties"><a class="parish-link" href="drive-14alaxt4mv.html" target="_blank" rel="noopener noreferrer">Glenties</a></li><li class="parish-item" data-name="inver"><a class="parish-link" href="inverparish.html" target="_blank" rel="noopener noreferrer">Inver</a></li><li class="parish-item" data-name="irish martyrs"><a class="parish-link" href="drive-1m6sogz3de.html" target="_blank" rel="noopener noreferrer">Irish Martyrs</a></li><li class="parish-item" data-name="kilbarron"><a class="parish-link" href="kilbarron.html" target="_blank" rel="noopener noreferrer">Kilbarron</a></li><li class="parish-item" data-name="kilcar"><a class="parish-link" href="st-carthas-church-kilcar-f94-h2y5.html" target="_blank" rel="noopener noreferrer">Kilcar</a></li><li class="parish-item" data-name="killybegs"><a class="parish-link" href="st-mary-of-the-visitation-church-killybegs.html" target="_blank" rel="noopener noreferrer">Killybegs</a></li><li class="parish-item" data-name="kincasslagh"><a class="parish-link" href="kincasslagh.html" target="_blank" rel="noopener noreferrer">Kincasslagh</a></li><li class="parish-item" data-name="milford, rathmullan &amp; kerrykeel"><a class="parish-link" href="milfordrathmullanparishes.html" target="_blank" rel="noopener noreferrer">Milford, Rathmullan &amp; Kerrykeel</a></li><li class="parish-item" data-name="newtown killea"><a class="parish-link" href="newtownkilleaparish.html" target="_blank" rel="noopener noreferrer">Newtown Killea</a></li><li class="parish-item" data-name="raphoe"><a class="parish-link" href="drive-1jmslbrliw.html" target="_blank" rel="noopener noreferrer">Raphoe</a></li><li class="parish-item" data-name="stranolar"><a class="parish-link" href="stranorlarparish.html" target="_blank" rel="noopener noreferrer">Stranolar</a></li><li class="parish-item" data-name="tawnawilly"><a class="parish-link" href="tawnawillyparish.html" target="_blank" rel="noopener noreferrer">Tawnawilly</a></li><li class="parish-item" data-name="templecrone"><a class="parish-link" href="drive-1hh7w-ew0v.html" target="_blank" rel="noopener noreferrer">Templecrone</a></li></ul>
+      <div id="parish-empty" class="empty-state" hidden>No matching parishes found.</div><ul id="parish-grid" class="parish-grid"><li class="parish-item" data-name="annagry"><a class="parish-link" href="annagryparish.html" target="_blank" rel="noopener noreferrer">Annagry</a></li><li class="parish-item" data-name="ardara"><a class="parish-link" href="ardara.html" target="_blank" rel="noopener noreferrer">Ardara</a></li><li class="parish-item" data-name="bruckless"><a class="parish-link" href="drive-1rjeey-ayy.html" target="_blank" rel="noopener noreferrer">Bruckless</a></li><li class="parish-item" data-name="cathedral"><a class="parish-link" href="steunanscathedral.html" target="_blank" rel="noopener noreferrer">Cathedral</a></li><li class="parish-item" data-name="dunfanaghy"><a class="parish-link" href="holy-cross-church.html" target="_blank" rel="noopener noreferrer">Dunfanaghy</a></li><li class="parish-item" data-name="falcarragh"><a class="parish-link" href="naomhfionan.html" target="_blank" rel="noopener noreferrer">Falcarragh</a></li><li class="parish-item" data-name="glencolmcille (carrick &amp; meenaneary)"><a class="parish-link" href="glencolmcille.html" target="_blank" rel="noopener noreferrer">Glencolmcille (Carrick &amp; Meenaneary)</a></li><li class="parish-item" data-name="glenfin"><a class="parish-link" href="glenfin-parish.html" target="_blank" rel="noopener noreferrer">Glenfin</a></li><li class="parish-item" data-name="glenties"><a class="parish-link" href="drive-14alaxt4mv.html" target="_blank" rel="noopener noreferrer">Glenties</a></li><li class="parish-item" data-name="inver"><a class="parish-link" href="inverparish.html" target="_blank" rel="noopener noreferrer">Inver</a></li><li class="parish-item" data-name="irish martyrs"><a class="parish-link" href="drive-1m6sogz3de.html" target="_blank" rel="noopener noreferrer">Irish Martyrs</a></li><li class="parish-item" data-name="kilbarron"><a class="parish-link" href="kilbarron.html" target="_blank" rel="noopener noreferrer">Kilbarron</a></li><li class="parish-item" data-name="kilcar"><a class="parish-link" href="st-carthas-church-kilcar-f94-h2y5.html" target="_blank" rel="noopener noreferrer">Kilcar</a></li><li class="parish-item" data-name="killybegs"><a class="parish-link" href="st-mary-of-the-visitation-church-killybegs.html" target="_blank" rel="noopener noreferrer">Killybegs</a></li><li class="parish-item" data-name="kincasslagh"><a class="parish-link" href="kincasslagh.html" target="_blank" rel="noopener noreferrer">Kincasslagh</a></li><li class="parish-item" data-name="milford, rathmullan &amp; kerrykeel"><a class="parish-link" href="milfordrathmullanparishes.html" target="_blank" rel="noopener noreferrer">Milford, Rathmullan &amp; Kerrykeel</a></li><li class="parish-item" data-name="newtown killea"><a class="parish-link" href="newtownkilleaparish.html" target="_blank" rel="noopener noreferrer">Newtown Killea</a></li><li class="parish-item" data-name="raphoe"><a class="parish-link" href="drive-1jmslbrliw.html" target="_blank" rel="noopener noreferrer">Raphoe</a></li><li class="parish-item" data-name="stranolar"><a class="parish-link" href="stranorlarparish.html" target="_blank" rel="noopener noreferrer">Stranolar</a></li><li class="parish-item" data-name="tawnawilly"><a class="parish-link" href="tawnawillyparish.html" target="_blank" rel="noopener noreferrer">Tawnawilly</a></li><li class="parish-item" data-name="templecrone"><a class="parish-link" href="drive-1hh7w-ew0v.html" target="_blank" rel="noopener noreferrer">Templecrone</a></li></ul>
     </section>
   </div>
   <footer class="pp-footer"><div class="footer-inner"><span>© 2026 Parish Press</span><a class="pp-credits-link" href="/credits/">Photo credits</a></div></footer>
@@ -1464,20 +1473,16 @@
     (function() {
       var generated = document.querySelector('.meta');
       if (!generated) return;
-      var text = generated.textContent || '';
-      var match = text.match(/(\d{4})-(\d{2})-(\d{2})/);
-      if (!match) {
-        match = text.match(/(\d{2})[/](\d{2})[/](\d{4})/);
-        if (match) match = [null, match[3], match[2], match[1]];
-      }
-      if (!match) return;
-      var bulletinDate = new Date(match[1] + '-' + match[2] + '-' + match[3]);
-      var now = new Date();
-      var daysSince = Math.floor((now - bulletinDate) / 86400000);
+      // The latest date counts: "The bulletin of 20/12/2026 ... covers this Sunday too, 27/12/2026". Not the one in
+      // "Latest bulletin we have: 13/12/2026 (not this Sunday 27/12/2026)".
+      var text = (generated.textContent || '').replace(/\(not [^)]*\)/g, '');
+      var dates = (text.match(/\d{4}-\d{2}-\d{2}/g) || []).concat((text.match(/\d{2}[/]\d{2}[/]\d{4}/g) || []).map(function(d) { return d.split('/').reverse().join('-'); }));
+      if (!dates.length) return;
+      var daysSince = Math.floor((new Date() - new Date(dates.sort().pop())) / 86400000);
       if (daysSince > 8) {
         var banner = document.createElement('div');
         banner.style.cssText = 'max-width:1100px;margin:12px auto;padding:0 16px;';
-        banner.innerHTML = '<div style="background:#fef2f2;border:1px solid #fca5a5;border-radius:10px;padding:12px 16px;color:#991b1b;font-weight:600;text-align:center;">⚠️ This bulletin is ' + daysSince + ' days old. A newer version may be available — check back after Sunday\'s harvest run.</div>';
+        banner.innerHTML = '<div style="background:#fef2f2;border:1px solid #fca5a5;border-radius:10px;padding:12px 16px;color:#991b1b;font-weight:600;text-align:center;">⚠️ This newsletter is ' + daysSince + ' days old. There may be a newer one: please check with the parish.</div>';
         var page = document.querySelector('.page');
         if (page) page.insertBefore(banner, page.firstChild);
       }

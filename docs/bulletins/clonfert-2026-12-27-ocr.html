@@ -1,0 +1,1750 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5" />
+  <title>Clonfert Diocese text version — 27/12/2026</title>
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      background: #f3f5f4;
+      color: #141918;
+      line-height: 1.7;
+      font-size: 1.125rem;
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+      overflow-x: hidden;
+    }
+    a { color: #1a6b6b; text-decoration: underline; font-weight: 600; }
+    .page {
+      max-width: min(68ch, 100%);
+      margin: 0 auto;
+      padding: 14px 18px 40px;
+    }
+    .top {
+      display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
+      gap: 8px 14px;
+      margin-bottom: 12px;
+    }
+    .top-left { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 14px; }
+    .back-link {
+      font-size: 0.9rem; font-weight: 700;
+      color: #166678; text-decoration: none;
+    }
+    .title-line {
+      font-size: 1rem; font-weight: 700; color: #141918;
+    }
+    .font-size-controls { display: none; }
+    
+    .ocr-sticky-chrome {
+      position: relative;
+      top: auto;
+      z-index: 8;
+      background: #f3f5f4;
+      padding: 8px 0 10px;
+      margin: 0 0 8px;
+    }
+    .ocr-sticky-chrome.is-searching {
+      position: sticky;
+      top: 0;
+    }
+    .ocr-sticky-chrome .ocr-zoom-bar {
+      position: relative;
+      top: auto;
+    }
+    html.is-ocr-searching { scroll-padding-top: 10rem; }
+    mark.search-active { scroll-margin-top: 10rem; }
+    
+    
+    .scroll-top-btn {
+      position: fixed;
+      right: 16px;
+      bottom: 20px;
+      z-index: 9999;
+      width: 46px;
+      height: 46px;
+      border: 0;
+      border-radius: 999px;
+      background: #1a6b6b;
+      color: #fff;
+      font-size: 1.35rem;
+      line-height: 1;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(17, 75, 75, 0.28);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(8px);
+      transition: opacity 160ms ease, transform 160ms ease;
+    }
+    .scroll-top-btn.is-visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: none;
+    }
+    .scroll-top-btn:focus-visible {
+      outline: 3px solid #166678;
+      outline-offset: 2px;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .scroll-top-btn { transition: none; }
+    }
+    
+    .ocr-zoom-bar {
+      display: flex; justify-content: center; align-items: center; gap: 8px;
+      margin: 0 0 10px; padding: 6px 10px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid #d4ddd9; border-radius: 8px;
+    }
+    .ocr-zoom-bar button {
+      min-width: 40px; min-height: 40px; border: 1px solid #1a6b6b; border-radius: 6px;
+      background: #fff; color: #1a6b6b; font-weight: 700; font-size: 1.1rem; cursor: pointer;
+      line-height: 1;
+    }
+    .ocr-zoom-pct {
+      min-width: 3.25rem; text-align: center; font-weight: 700; font-size: 0.9rem; color: #166678;
+    }
+    .ocr-zoom-hint { display: none; font-size: 0.75rem; color: #5a6a68; }
+    @media (pointer: coarse) { .ocr-zoom-hint { display: inline; margin-left: 4px; } }
+    
+    .ocr-body {
+      background: #f3f5f4;
+      color: #141918;
+      font-family: Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, "Times New Roman", Times, serif;
+      font-size: calc(1.125rem * var(--ocr-scale, 1));
+      line-height: 1.7;
+      max-width: min(68ch, 100%);
+      margin-left: auto;
+      margin-right: auto;
+      overflow-x: hidden;
+      overflow-wrap: anywhere;
+      word-wrap: break-word;
+      hyphens: auto;
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+      touch-action: pan-x pan-y pinch-zoom;
+    }
+    .ocr-body h1, .ocr-body h2 {
+      color: #166678;
+      margin: 1.35em 0 0.45em;
+      font-weight: 700;
+      font-size: 1.22em;
+      line-height: 1.3;
+      max-width: 100%;
+    }
+    .ocr-body h2.b-title, .ocr-body .b-title {
+      font-size: 1.28em;
+      color: #0f2b5b;
+      border-bottom: 2px solid #c5d0c9;
+      padding-bottom: 0.18em;
+      margin-top: 1.5em;
+    }
+    .ocr-body h3.b-head, .ocr-body .b-head {
+      font-size: 1.2em;
+      color: #0a3333;
+      margin: 1.5em 0 0.5em;
+      padding: 0.35em 0.55em 0.35em 0.65em;
+      border-left: 4px solid #1a6b6b;
+      border-bottom: 1px solid #cfd8d4;
+      background: #e7ecea;
+      font-weight: 700;
+      line-height: 1.35;
+      max-width: 100%;
+      letter-spacing: 0.01em;
+    }
+    .ocr-body h4.b-sub, .ocr-body .b-sub {
+      font-size: 1.08em;
+      color: #145a3d;
+      margin: 1.1em 0 0.35em;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+    .ocr-body h3, .ocr-body h4 {
+      color: #1a6b6b;
+      margin: 1.2em 0 0.4em;
+      font-weight: 700;
+      line-height: 1.35;
+      max-width: 100%;
+    }
+    .ocr-body p {
+      margin: 0 0 0.95em;
+    }
+    .ocr-body h3.ocr-page-heading,
+    .ocr-body .page-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin: 1.6em 0 0.55em;
+      color: #5a6a68;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    .ocr-body p {
+      margin: 0 0 0.9em;
+      max-width: 100%;
+    }
+    .ocr-body hr {
+      border: 0;
+      border-top: 1px solid #d4ddd9;
+      margin: 1.35em 0;
+    }
+    .ocr-body strong { color: #0f2b5b; }
+    .ocr-body a {
+      color: #1554b0;
+      font-weight: 700;
+      text-decoration: underline;
+      text-decoration-thickness: 0.1em;
+      text-underline-offset: 0.16em;
+      overflow-wrap: anywhere;
+    }
+    .ocr-body a:visited { color: #6535a5; }
+    .ocr-body a:hover, .ocr-body a:focus-visible {
+      color: #103b80;
+      text-decoration-thickness: 0.15em;
+    }
+    .ocr-body a:focus-visible {
+      outline: 2px solid #103b80;
+      outline-offset: 2px;
+    }
+    .ocr-body mark {
+      background: #fef08a;
+      padding: 1px 3px;
+      border-radius: 2px;
+    }
+    .ocr-body mark.search-active {
+      background: #fde047;
+      outline: 2px solid #0f5e5e;
+    }
+    .ocr-body table.b-table {
+      border-collapse: collapse;
+      width: 100%;
+      max-width: 100%;
+      margin: 0.55em 0 1em;
+      font-size: 0.95em;
+      display: block;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .ocr-body table.b-table td, .ocr-body table.b-table th {
+      border: 1px solid #c9d4cf;
+      padding: 6px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    .ocr-body table.b-table th {
+      background: #e4ebe8;
+      color: #0f2b5b;
+    }
+    .ocr-body table.b-table tr:nth-child(even) td {
+      background: #f7f9f8;
+    }
+    .ocr-body img, .ocr-body iframe, .ocr-body video {
+      max-width: 100%;
+      height: auto;
+    }
+    .ocr-body > :first-child {
+      margin-top: 0;
+    }
+    
+    .ocr-body .ocr-parish-masthead {
+      margin: 2.1em 0 1.15em;
+      padding: 0.85em 0 0.7em;
+      border-top: 3px solid #166678;
+      border-bottom: 1px solid #c5d0c9;
+    }
+    .ocr-body .ocr-parish-masthead:first-child {
+      margin-top: 0;
+    }
+    .ocr-body h2.ocr-parish-name,
+    .ocr-body .ocr-parish-name {
+      font-family: Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, "Times New Roman", Times, serif;
+      font-size: 1.45em;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: #166678;
+      margin: 0 0 0.2em;
+      line-height: 1.25;
+      border: 0;
+      padding: 0;
+      text-transform: none;
+    }
+    .ocr-body .ocr-parish-date {
+      margin: 0;
+      font-size: 0.88rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: #5a6a68;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    .ocr-body .ocr-parish-link {
+      margin: 0.25em 0 0;
+      font-size: 0.88rem;
+    }
+    .ocr-body h3.b-head {
+      margin-top: 1.45em;
+      margin-bottom: 0.5em;
+      padding-bottom: 0.2em;
+      border-bottom: 1px solid #d4ddd9;
+      color: #0f3d3d;
+    }
+
+
+    .ocr-body {
+      padding: 4px 2px 8px;
+    }
+    .search-panel {
+      margin: 0 0 12px;
+      border: 1px solid #d4ddd9;
+      border-radius: 8px;
+      padding: 10px 12px;
+      background: rgba(255, 255, 255, 0.85);
+    }
+    .search-panel .ocr-search-bar { margin-bottom: 6px; }
+    .ocr-search-bar { position: relative; margin-bottom: 6px; }
+    .search-input {
+      width: 100%; min-height: 44px; border: 1px solid #c9d4cf; border-radius: 8px;
+      padding: 8px 36px 8px 12px; font-size: 1rem;
+      color: #141918; background: #fff;
+    }
+    .search-clear { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); width: 32px; height: 32px; border: 0; background: transparent; color: #5a6a68; font-size: 1.1rem; cursor: pointer; }
+    .search-clear[hidden] { display: none; }
+    .ocr-search-tools {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      flex-wrap: wrap;
+    }
+    .ocr-search-tools button {
+      border: 1px solid #1a6b6b; border-radius: 6px; background: #fff; color: #1a6b6b;
+      font-weight: 600; min-height: 40px; padding: 6px 12px; cursor: pointer; font-size: 0.9rem;
+    }
+    .ocr-search-tools button:disabled { color: #999; border-color: #d4ddd9; cursor: not-allowed; }
+    .match-count { color: #5a6a68; font-size: 0.85rem; font-weight: 600; }
+    .note-box {
+      margin-top: 18px;
+      color: #5a6a68;
+      font-weight: 400;
+      font-size: 0.85rem;
+      line-height: 1.5;
+      padding: 0;
+    }
+    .ocr-failed-banner {
+      margin: 12px 0;
+      padding: 12px 14px;
+      background: #fff4df;
+      border: 1px solid #f5d08d;
+      border-radius: 8px;
+      color: #713f12;
+      font-weight: 600;
+      font-size: 0.9rem;
+      line-height: 1.45;
+    }
+    body.embed-mode .top { display: none !important; }
+    body.embed-mode .page { padding-top: 8px; }
+    @media (max-width: 600px) {
+      .page { padding: 12px 14px 32px; }
+      .ocr-search-tools button { min-height: 48px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="top" id="ocr-top">
+      <div class="top-left">
+        <a class="back-link" href="clonfert-2026-12-27.html">← Viewer</a>
+        <span class="title-line">CLONFERT text version · 27/12/2026</span>
+      </div>
+    </div>
+    <div class="ocr-sticky-chrome">
+    <div class="ocr-zoom-bar" role="group" aria-label="Text zoom">
+      <button type="button" data-ocr-zoom="-1" aria-label="Zoom out">−</button>
+      <span class="ocr-zoom-pct" id="ocr-zoom-pct">100%</span>
+      <button type="button" data-ocr-zoom="1" aria-label="Zoom in">+</button>
+      <span class="ocr-zoom-hint">or pinch to zoom</span>
+    </div>
+    <div class="search-panel" role="search">
+      <div class="ocr-search-bar">
+        <input id="ocr-search" class="search-input" type="search" placeholder="Search text (mass, bingo, parish…)" aria-label="Search bulletin text" />
+        <button id="clear-search" class="search-clear" type="button" aria-label="Clear search" hidden>×</button>
+      </div>
+      <div class="ocr-search-tools">
+        <span id="ocr-match-count" class="match-count">0 matches</span>
+        <div>
+          <button id="ocr-prev" type="button" disabled>← Prev</button>
+          <button id="ocr-next" type="button" disabled>Next →</button>
+        </div>
+      </div>
+    </div>
+    </div>
+    <div class="ocr-body" id="ocr-text"><header class="ocr-parish-masthead" id="ocr-parish-aughrim-kilconnell" data-parish-name="Aughrim &amp; Kilconnell"><h2 class="ocr-parish-name">Aughrim &amp; Kilconnell</h2><p class="ocr-parish-date">24/12/2026</p></header>
+<p class="page-label">Page 1</p>
+<p>Ballinasloe Faith Community Area</p>
+<p>Newsletter: Dec. 2026 / Jan. 2027</p>
+<p>Christmas Readings:</p>
+<p>Christmas Eve – Readings: Pages: 163 – 167 – The Parish Missal Vol. II.</p>
+<p>Christmas Day – Readings: Pages: 163 – 167 – The Parish Missal Vol. II.</p>
+<p>Saturday 26th / Sunday 27th Dec. 2026 – 1st Sunday after Christmas.</p>
+<p>Readings: Pages: 182 – 186 – The Parish Missal Vol. II.</p>
+<h3 class="b-head">Mass Times</h3>
+<p>&amp; Intentions:</p>
+<p>St. Catherine’s Church - Aughrim:</p>
+<p>Thur. 24th Dec. - 7.00 pm - Christmas Eve Mass.</p>
+<p>Eamonn Boyle, Joe Treacy &amp; Padraic Dolan.</p>
+<p>Fri. 25th Dec. - 11.00 am - Christmas Day Mass.</p>
+<p>Bridie Fahy &amp; Deceased Family.</p>
+<p>Joe &amp; Nellie Whyte.</p>
+<p>Paddy, Maureen, Patsy, Brendan, Gerard, Mary</p>
+<p>&amp; Sean Kelly.</p>
+<p>Sat. 26th Dec. - 7.00 pm - The Holy Family of Jesus, Mary &amp; Joseph.</p>
+<p>Jimmy, Mary &amp; James Mannion.</p>
+<p>Mary &amp; Patrick Fahy. Michael Fahy.</p>
+<p>Sat. 2nd Jan. - 7.00 pm - Celia &amp; Eddie Hawe.</p>
+<p>Bob Trappe. Sean Naughton.</p>
+<p>Sat. 9th Jan. - 7.00 pm - Maureen Callanan (1st Anniversary).</p>
+<p>Sean Dolan.</p>
+<hr>
+<p class="page-label">Page 2</p>
+<h3 class="b-head">Mass Times</h3>
+<p>&amp; Intentions:</p>
+<p>Sacred Heart Church - Kilconnell.</p>
+<p>Thur. 24th Dec. - 6.00 pm - Christmas Eve Mass.</p>
+<p>Michael Mitchell. Sean Hogan. Martin and</p>
+<p>Margaret Donnellan &amp; Deceased Family.</p>
+<p>Fri. 25th Dec. - 10.00 am - Christmas Day Mass.</p>
+<p>Jimmy &amp; May Mitchell. Maura Glynn.</p>
+<p>Sun. 27th Dec. - 10.30 am - The Holy Family of Jesus, Mary &amp; Joseph.</p>
+<p>For the People of the Parish.</p>
+<p>Sat. 2nd Jan. - 2.00 pm. - Marion Noone (1st Anniversary).</p>
+<p>Sat. 2nd Jan. - 8.00 pm. - Fr. Kevin McDonagh celebrating Mass for</p>
+<p>Thomas, James, Monica &amp; Norah McDonagh</p>
+<p>&amp; Deceased Family Members.</p>
+<p>Sun. 3rd Jan. - 10.30 am - Andy Keane (Months Mind).</p>
+<p>Sun. 10th Jan. - 10.30 am -</p>
+<p>If you wish to have a Mass intention included in our Newsletter please contact:</p>
+<p>Fr Gerard Geraghty PP at <a href="tel:+353909673724" style="color:#1d4ed8;font-weight:600;">090-9673724</a>.</p>
+<p>E-mail address: <a href="mailto:aughrimkilconnell@clonfertdiocese.ie" target="_blank" rel="noopener noreferrer">aughrimkilconnell@clonfertdiocese.ie</a></p>
+<p>The Kids Bulletin:</p>
+<p>A fun way for Catholic kids to learn about the Faith every week.</p>
+<p>Here is the link: <a href="https://www.thekidsbulletin.com" target="_blank" rel="noopener noreferrer">www.thekidsbulletin.com</a></p>
+<p>Christmas Greetings from Bishop Michael – See Below.</p>
+<hr>
+<p class="page-label">Page 3</p>
+<p>Christmas Greetings from Bishop Michael</p>
+<p>“God does not wait for our lives or our world to be perfect...”</p>
+<p>“It’s the most wonderful time of the year” – so goes the 1960s Andy Williams Christmas classic.</p>
+<p>For Christians, it is the time to tell and retell the wonderful story of that first Christmas those many years ago.</p>
+<p>It is a story of ordinary people - a young couple setting out on their life together.</p>
+<p>The birth of their first child. It brings to the fore their joys and their struggles as well as the joys and the struggles of the world they inhabit and the people of their day.</p>
+<p>To our eyes, it was hardly the perfect place or the right circumstances for any birth to take place, much less a birth of such profound significance.</p>
+<p>Yet in all its raw imperfection, the story of Christmas powerfully portrays the fact that God does not wait for our lives or our world to be perfect before he draws near to us.</p>
+<p>God does not expect us to have everything sorted out before gently intervening in our human story.</p>
+<p>It seems that this is God’s way.</p>
+<p>God seeks the goodness hidden in the mixed-up messiness of our lives.</p>
+<p>God recognises the potential in each and every human heart and in humanity as a whole.</p>
+<p>God inspires us, accompanies us and even carries us despite our evident imperfection.</p>
+<p>This year again, the story of Christmas will echo in lives that are, in so many ways, far from what we might call perfect.</p>
+<p>It will resonate in hearts that are lonely, with people who are sick, and with those who mourn the loss of loved ones or live with depression.</p>
+<p>It will be told in places ravaged by war and violence, poverty, inequality and suffering.</p>
+<hr>
+<p class="page-label">Page 4</p>
+<p>In the telling and the retelling, the message is clear.</p>
+<p>There is a higher power who, with the gentleness of a newborn child, draws close to our human imperfections.</p>
+<p>A God who walks with us in life’s complications.</p>
+<p>A God who reaches out not only to befriend but to help us on our life-long journey to be better tomorrow than we are today.</p>
+<p>It is this message, and this message alone, that makes Christmas the “most wonderful time of the year.”</p>
+<p>Íosagán beag a tháinig chugam,</p>
+<p>Íosagán beag a chuir a lámh im’ láimh,</p>
+<p>Íosagán beag a labhair liom go séimh,</p>
+<p>Is a d’fhág a bheannacht agam go brách. (Pádraic H. Pearse)</p>
+<p>Guím Nollaig naofa, beannachtaí Íosa, agus Nollaig chroíúil ort féin, ar do mhuintir agus ar do chairde.</p>
+<p>I wish you all God’s blessings this Christmas, and throughout the New Year.</p>
+<p>+ Michael Duignan</p>
+<p>Bishop of Galway and Kilmacduagh</p>
+<p>Bishop of Clonfert</p>
+<p>Apostolic Administrator of Kilfenora</p>
+<p>24th December 2026</p>
+<hr>
+<header class="ocr-parish-masthead" id="ocr-parish-ballinakill-derrybrien" data-parish-name="Ballinakill &amp; Derrybrien" data-seen-for="2026-12-27" data-also-printed="2026-12-20"><h2 class="ocr-parish-name">Ballinakill &amp; Derrybrien</h2><p class="ocr-parish-date">20/12/2026</p></header>
+<p class="page-label">Page 5</p>
+<p>Parish of Ballinakill/Derrybrien/Parish of Woodford/looscaun</p>
+<p>Portumna Faith Community Area</p>
+<h4 class="b-sub">Tel</h4>
+<p><a href="tel:+353909745021" style="color:#1d4ed8;font-weight:600;">090 9745021</a></p>
+<p>Mob: 087 – 2492898 Email; <a href="mailto:ballinakillderrybrien@clonfertdiocese.ie" target="_blank" rel="noopener noreferrer">ballinakillderrybrien@clonfertdiocese.ie</a></p>
+<p>Saturday / Sunday 19 / 20 December 2026 ‘4th Sunday of Advent’</p>
+<p><a href="https://www.churchmedia.tv/stjohnbaptist" target="_blank" rel="noopener noreferrer">www.churchmedia.tv/stjohnbaptist</a> <a href="https://www.churchmedia.tv/ballinakill" target="_blank" rel="noopener noreferrer">www.churchmedia.tv/ballinakill</a> <a href="https://www.churchmedia.tv/stbrendans" target="_blank" rel="noopener noreferrer">www.churchmedia.tv/stbrendans</a></p>
+<p>St. Joseph’s Church Ballinakill Masses:</p>
+<p>Saturday 19 Dec. 8pm (A) Jim, Kathleen, Martin &amp; Padraig Spain.</p>
+<p>8pm (A) Mick Kennedy.</p>
+<p>Mon. 21 December 11am Requiem Mass; Laurence Leonard RIP.</p>
+<p>Tuesday 22 December No Mass.</p>
+<p>Wednesday 23 December 9.30am.</p>
+<p>Thurs. 24 December Vigil of Christmas; 8pm People of the Parish.</p>
+<p>Sat. 26 December St. Stephen’s Day 11am (A) Angela Connaire.</p>
+<p>8pm (A) Colm Dervan.</p>
+<p>St. Patrick’s Church Derrybrien Masses:</p>
+<p>Sunday 20 December 9.30am.</p>
+<p>Friday 25 December Christmas Day 9.30am (A) Jim Regan.</p>
+<p>Sunday 27 December 9.30am (A) Vincent Walsh.</p>
+<p>Eucharistic Ministers - Ballinakill:</p>
+<p>Sat. 19 Dec. Eugene Casey. Thursday 25 Dec. Christmas Eve;</p>
+<p>Margaret Tuohy. Sat. 26 Dec. St. Stephen’s Day; Phil Flynn.</p>
+<p>Altar Servers:</p>
+<p>19 December Group 2. Thurs. 25 Dec. Christmas Eve; Group 3.</p>
+<p>Saturday 26 December St. Stephen’s Day Group 4.</p>
+<p>Altar Society – December:</p>
+<p>Ballinakill: Mary O’Regan, Anna Daly, Christine O’Connor.</p>
+<p>Derrybrien: Detten Glynn &amp; Family.</p>
+<p>Lotto No’s 5, 8, 10, 15. No Jackpot Winner; €2,500. Win/Share</p>
+<p>€150: Mike Torpey, Gerard Duggan. Next Draw: 21/12 in the Clubhouse.</p>
+<p>Tickets on-line; <a href="https://hubklubfunder.com/TommyLarkinsG" target="_blank" rel="noopener noreferrer">https://hubklubfunder.com/TommyLarkinsG</a> AA Club/lotto usual outlets.</p>
+<p>Draw/results; Facebook Mon. 7pm.</p>
+<p>Davitt’s 50/50 Draw Congratulations Anne Keon, Moyglass:</p>
+<p>Winner of €724 in last week’s draw. Next Draw Christmas Bumper draw Monday 28 Dec. Tickets available; local shops/pubs/online</p>
+<p><a href="https://www.klubfunder.com/Clubs/DavittsCamogie_Club/TicketSales" target="_blank" rel="noopener noreferrer">www.klubfunder.com/Clubs/DavittsCamogie_Club/TicketSales</a></p>
+<p>Thanks for your on-going support. 50/50 Annual Draw Gift Certs; 1</p>
+<p>year ticket(s)/€50/€110 Woodford/Abbey/committee member/Facebook. Tel; Tracey <a href="tel:+353861626085" style="color:#1d4ed8;font-weight:600;">086 1626085</a></p>
+<p>Ailish <a href="tel:+353838439830" style="color:#1d4ed8;font-weight:600;">0838439830</a> . A gift that gives</p>
+<p>all year round/not just Christmas.</p>
+<p>Christmas Visits To Sick And Housebound; Ballinakill Parish:</p>
+<p>Wednesday next 23 December.</p>
+<p>Parish Masses 2027; In Response To Some Suggestions The:</p>
+<p>Parish of Ballinakill/Derrybrien are making changes in Mass times in 2027. From 1 January, weekend mass will be as follows.</p>
+<p>Saturday Derrybrien 8pm. Sunday Ballinakill 9.30am. These changes are experimental in nature/will be reviewed by the Pastoral Council after</p>
+<p>3 months. Parishioners’ views/suggestions are most welcome as we try to work out best policy in both parishes into the future.</p>
+<p>CHRISTMAS MASSES:</p>
+<p>Christmas Eve; Looscaun 6pm. Ballinakill 8pm.</p>
+<p>Christmas Day; Derrybrien 9.30am. Woodford 11am.</p>
+<p>Christmas Sacrament of Reconciliation Services:</p>
+<p>Monday 21 Dec.; 7pm Woodford Church. 8pm Eyrecourt Church.</p>
+<p>Tuesday 22 Dec.; 7pm Ballinakill Church. Any other time on request, Priests’ Christmas Collection:</p>
+<p>This supports the payment of your Priest.</p>
+<p>Planning Sunday Funerals; Given A Reduction In The Number:</p>
+<p>Of available priests/advancing age please note that the Diocesan Council of Priests has asked that Sunday Funerals throughout the Diocese of Clonfert are to take place at the Normal Scheduled</p>
+<h3 class="b-head">Sunday Masses</h3>
+<p>only and not at any other time.</p>
+<p>Galway Cathedral&#x27;s Annual Christmas Carol Service Tues. 22:</p>
+<p>Dec. 7:30pm, Bishop Michael Duignan presiding. All Are Welcome.</p>
+<p>St. John The Baptist Church Woodford Masses:</p>
+<p>Sun. 20 Dec. 11am (A) John &amp; Mary Kate Slattery. Joe &amp; Tom Slattery.</p>
+<p>Jim &amp; Jack Hickey. 11am (A) Mick Fogarty.</p>
+<p>Tues. 22 December 12 noon Requiem Mass; Paddy O’Reilly RIP.</p>
+<p>Friday 25 December Christmas Day; 11am People of the Parish.</p>
+<p>Sun. 27 Dec. 11am (A) Sheila Conroy.</p>
+<p>Altar Society December: Maura Cooney &amp; Jackie Hickey.</p>
+<p>St. Brendan’s Church Looscaun Masses:</p>
+<p>Sat. 19 Dec. 6.30pm (A) Mary Starr, Bolag, Teresa Banham, Peggy</p>
+<p>Forde, Derryoober.</p>
+<p>Monday 21 December No Mass.</p>
+<p>Thursday 24 December Vigil of Christmas; 6pm</p>
+<p>Sat. 26 Dec. St. Stephen’s Day 6.30pm Month’s Mind; Merlin Page.</p>
+<p>6.30pm (A) James, Babe, Eddie, Vincent &amp; Fr. Charlie Mulvihill.</p>
+<p>Altar Society Team 1: Betty Whelan &amp; Maura Tully.</p>
+<p>Woodford / Looscaun Parish Masses Changes In 2027:</p>
+<p>Saturday Woodford 6.30pm. Sunday; Looscaun 11am.</p>
+<p>Magic of Christmas Charity Concert Mon. 21 Dec.</p>
+<p>Shearwater Hotel, Town Band 7.30pm Concert 8pm. Ger Fahy/Seán Keane/ Johnny Brady/Rachel Goode, in aid of East Galway/Midlands Cancer Support Centre/Ballinasloe Social Services Tickets: Around €30; Eventbrite/Tel: <a href="tel:+353909644700" style="color:#1d4ed8;font-weight:600;">090 9644700</a> <a href="tel:+353909630400" style="color:#1d4ed8;font-weight:600;">090 9630400</a> .</p>
+<p>A Christmas Remembrance Tree Has Been Placed At Woodford:</p>
+<p>Gortaganna and Douras cemeteries. You are invited to bring along a red ribbon and tie it to the tree in remembrance of your loved one(s).</p>
+<p>Ministries Required; More Ministers Of The Eucharist/Readers:</p>
+<p>Altar Society members are needed/would be welcome.</p>
+<p>Names can be given to Fr. Pat/any member of the Pastoral Council in either parish.</p>
+<p>The Pastoral Council/Finance Committee Wish To Thank All Those:</p>
+<p>Who contributed to the farewell party for Fr. Kieran O’Rourke.</p>
+<p>He was presented with a Mass Kit, Vestments, a mobile phone and a cash gift.</p>
+<p>A Welcoming Church Children’s Art Competition Organised By:</p>
+<p>Diocesan Safeguarding Committee, invites children/young people to reflect on what it means to be part of a welcoming Church.</p>
+<p>Through their artwork, we hope they will share their own experiences of belonging/express how our churches can be places where everyone feels included/valued.</p>
+<p>Closing date; 15 Jan. 2027. Rules/details /application; <a href="mailto:artcompetition@clonfertgalway.ie" target="_blank" rel="noopener noreferrer">artcompetition@clonfertgalway.ie</a> Tel; <a href="tel:+35391563566" style="color:#1d4ed8;font-weight:600;">091 563566</a> .</p>
+<p>Many Thanks For Your Generous Contributions To Mary’s Meals:</p>
+<p>Coffee Morning in Tynagh raising €2,511 Which will feed/educate 114 children for a year.</p>
+<p>Your support is greatly appreciated Thank You For Supporting Our Recent ‘Thank You For The Music’:</p>
+<p>Which sold out 3 nights in Nov. at Gort Town Hall in Aid of QUEST Brain Injury, Galway in Association with The Wild Swan Theatre</p>
+<p>Company. Local musicians/artists/hilarious comedy/CD launch by Alanna Kenny Flaherty.</p>
+<p>Delighted to announce that they raised €6,500. Wishing you all a very Happy Christmas &amp; Healthy New Year.</p>
+<p>Mary’s Meals Feed A Child This Christmas Provides Life-changing:</p>
+<p>School meals. <a href="https://www.marysmeals.ie" target="_blank" rel="noopener noreferrer">www.marysmeals.ie</a></p>
+<h4 class="b-sub">Tel</h4>
+<p>01 853 5163. Every donation is greatly appreciated. Thank you.</p>
+<p>“Happy Christmas”</p>
+<p>Every Blessing On All Our Parishioners</p>
+<p>A Warm Welcome To All Who Are Visiting Our Parishes</p>
+<p>Over The Christmas Season.</p>
+<hr>
+<header class="ocr-parish-masthead" id="ocr-parish-ballinasloe-creagh-kilclooney" data-parish-name="Ballinasloe (Creagh &amp; Kilclooney)" data-seen-for="2026-12-27" data-also-printed="2026-12-20"><h2 class="ocr-parish-name">Ballinasloe (Creagh &amp; Kilclooney)</h2><p class="ocr-parish-date">20/12/2026</p></header>
+<p class="page-label">Page 6</p>
+<p>Parish of Kilclooney &amp; Creagh</p>
+<p>Ballinasloe Faith Community Area</p>
+<p>Sunday – 20th December 2026 – Fourth Sunday of Advent</p>
+<p>Tel (090) 9643916</p>
+<h4 class="b-sub">email</h4>
+<p><a href="mailto:stmichaelsballinasloe@clonfertdiocese.ie" target="_blank" rel="noopener noreferrer">stmichaelsballinasloe@clonfertdiocese.ie</a></p>
+<p>RIP: Daithi Brennan, Knocknacarra, Galway (form of St Joseph’s Pl. &amp; Creggane);</p>
+<p>Kevin Milmoe &amp; son Niall Milmoe, (brother-in-law &amp; Nephew of Josie Stewart, Moher);</p>
+<p>Gerry Gleeson, Tralee (brother of Sr. Alacoque)</p>
+<p>MASS INTENTIONS THIS WEEK IN ST. MICHAEL’S CHURCH: 10 a.m.</p>
+<p>Mon: Michael &amp; dec mem of Goode Family, Clarary; Fr. Pat Killeen, Dysart.</p>
+<p>Tues: Kevin Dowd, Glantaun; Mary Earls, Derrymullen; Eugene &amp; dec mem Hynes</p>
+<p>Family, Circular Rd, Creagh; Michael &amp; dec mem Dolan Family, Dysart.</p>
+<p>Wed: Jimmy &amp; Kate Frehill, Eyrecourt.</p>
+<p>Thurs: Christmas Eve: 10am: Olivia Corcoran, Meadowbrook Lawns &amp; Mary &amp; Bernard</p>
+<p>Ward, Curragh Park; Pat Corcoran; Grehan Family, St Grellan’s &amp; Ward Family, St Brendan’s Tce; Paul Kelly, Lismany, Clontuskert.</p>
+<p>Thur: Christmas Eve: 6pm: Dec mem of Dignan &amp; O Connor Families</p>
+<p>Friday: Christmas Day: 9am: Michael (Mick) Finlan, Oranmore.</p>
+<p>12noon: Kathleen, John &amp; Tommy Cawley, 28, Hymany Park;</p>
+<p>Helena Kenny, Kellysgrove.</p>
+<p>Sat: St Stephen’s Day:10 am: Bridie &amp; Paddy Bergin, St Josephs Place.</p>
+<p>Willie, Pak &amp; John Lynch, Canal Drive.</p>
+<p>SUNDAY, DECEMBER 27th; First Mass of; Sat 7 p.m: Mary Flynn, Dunlo Hill;</p>
+<p>Dignan &amp; O Connor Families; Kathy &amp; Baby Michael Smyth, Harbour Rd.</p>
+<p>9 a.m: John &amp; Mary Sweeney, Poolboy; Declan Lennon, Kilgarve.</p>
+<p>12noon: Johnny Riddell, St Michaels Place; Tom Waters, Dunlo Hill;</p>
+<p>John &amp; Julia Ann Sheil, Mackney; Margaret Burke, Taughmaconnell; Joe Keogh,</p>
+<p>Cleaghmore; Vinnie O Connor, St Josephs Place. Deirdre Curley, Mackney (M.M);</p>
+<p>OUR LADY OF LOURDES CHURCH, CREAGH:</p>
+<p>Christmas Eve 7.30pm: Imelda &amp; Sean Brooks, Portnick;</p>
+<p>Annie &amp; dec mem Kelly Family, Portnick.</p>
+<p>Christmas Day: 10.30 a.m. Private Intention</p>
+<p>SUNDAY, DECEMBER 27th: 10. 30 a.m: Hubert Croffey, Hawthorn, Creagh.</p>
+<hr>
+<p>Eucharistic Adoration: Sunday 4-6pm in The Family Centre, Brackernagh.</p>
+<p>Sacrament of Confession: Monday 22nd at 7.00pm.</p>
+<p>Priests Christmas Collection Thank you for your contributions to this special collection that supports the payment of Priests.</p>
+<p>Christmas Eve Family Mass &amp; Nativity: in St. Michael&#x27;s Church 6.00pm on Wednesday,</p>
+<p>December 24th. All children of the parish, from 1st to 6th class, are invited to take part.</p>
+<p>There will be one practice at 5.30 p.m. on Monday, December 21st in St. Michael&#x27;s Church.</p>
+<p>All Welcome! Help from parents will be welcome. Enquiries <a href="tel:+353868383741" style="color:#1d4ed8;font-weight:600;">086-8383741</a>.</p>
+<p>“A Welcoming Church” - Children’s Art Competition Launched for the Dioceses of Clonfert, Galway, Kilmacduagh and Kilfenora.</p>
+<p>The Art Competition is being organised by the Diocesan Safeguarding Committee.</p>
+<p>The Competition invites children and young people to reflect on what it means to be part of a welcoming Church.</p>
+<p>Through their artwork, we hope they will share their own experiences of belonging and express how our churches can be places where everyone feels included and valued.</p>
+<p>The closing date for entries is 15 January 2027. Full competition details, rules and application forms are available below.</p>
+<p>For further information, please contact <a href="mailto:artcompetition@clonfertgalway.ie" target="_blank" rel="noopener noreferrer">artcompetition@clonfertgalway.ie</a> or telephone <a href="tel:+35391563566" style="color:#1d4ed8;font-weight:600;">091 563566</a> .</p>
+<p>The Galway Cathedral&#x27;s annual Christmas Carol Service takes place on Tuesday 22 December 2026, beginning at 7:30pm with Bishop Michael Duignan presiding.</p>
+<p>The Cathedral Choir leads all present in an order of readings and music to celebrate the coming Nativity of the Christ-Child.</p>
+<p>The service lasts about an hour, and all are welcome.</p>
+<p>Greater Ballinasloe Syrian Refugee &amp; Gaza Christmas Appeal 2026 underway. More details <a href="https://www.creideamh.ie/2026-appeal" target="_blank" rel="noopener noreferrer">www.creideamh.ie/2026-appeal</a>. All donations appreciated.</p>
+<p>Charity Concert on Mon., 21st Dec., at 8pm in the Shearwater Hotel, Ballinasloe in aid of East Galway and Midlands Cancer Support Centre and Ballinasloe Social Services.</p>
+<p>Featuring Rachel Goode, Sean Keane, Ger Fahy and Johnny Brady.</p>
+<p>Tickets from Shearwater Hotel or eventbrite.ie.</p>
+<p>St. Michael&#x27;s Church Folk Choir together with friends will have their Annual Christmas Eve Carol Singing on Main Street from 12pm to 4pm. The Town Band will perform at 12pm. All monies collected will be given to St Teresa&#x27;s Special School and Ballinasloe Meals on Wheels.</p>
+<p>Want to stop Gambling: Weekly meeting in The Store House, Harbour Road (H53YD51)</p>
+<p>8 p.m. every Tuesday. All most welcome. Helpline: (086) 3494450. There is hope!</p>
+<p>Relationship Counselling. ACCORD Ballinasloe offers a professional, confidential, specialist couple counselling service to couples who would like to improve their relationship.</p>
+<p>Information or to make an appointment call <a href="tel:+353909643573" style="color:#1d4ed8;font-weight:600;">0909643573</a> / <a href="tel:+353864149033" style="color:#1d4ed8;font-weight:600;">0864149033</a> or email <a href="mailto:Ballinasloe@accord.ie" target="_blank" rel="noopener noreferrer">Ballinasloe@accord.ie</a></p>
+<p>Keeping Connected: Visit Clonfert Diocese Facebook Page or follow on Clonfert Diocese Twitter Boxes of Church Envelopes for 2027 and Calendars are available in the Presbytery.</p>
+<p>We are most grateful to people who collect and distribute them.</p>
+<p>“At Christmas time, the kindness and generosity of God comes centre stage in the story of Jesus born in Bethlehem.</p>
+<p>In sharing our human lot so as to transform our human condition, God gives us an example to follow.</p>
+<p>In a world where we can be anything we want, let us be kind, let us be generous.</p>
+<p>Let such kindness and generosity transform our own hearts and lives and through us the hearts and lives of others, of our families, our communities and our entire world.” – Bishop Michael</p>
+<p>CHRISTMAS 2026.</p>
+<p>St. Michael’s Church:</p>
+<p>Penitential Rite (Confessions): Monday, Dec 21st 7 p.m.</p>
+<p>Thursday Dec 24th Christmas Eve: 6 p.m.</p>
+<p>Friday, Dec 25th Christmas Day: 9 a.m. &amp; 12noon</p>
+<p>Our Lady of Lourdes, Creagh: Thursday 24th Christmas Eve: 7.30 p.m.</p>
+<p>Friday, Dec 25th Christmas Day: 10.30 a.m.</p>
+<p><a href="https://clonfertgalway.ie/parish/ballinasloe/" target="_blank" rel="noopener noreferrer">https://clonfertgalway.ie/parish/ballinasloe/</a></p>
+<hr>
+<header class="ocr-parish-masthead" id="ocr-parish-cappatagle-kilrickle" data-parish-name="Cappatagle &amp; Kilrickle" data-seen-for="2026-12-27" data-also-printed="2026-12-20"><h2 class="ocr-parish-name">Cappatagle &amp; Kilrickle</h2><p class="ocr-parish-date">20/12/2026</p></header>
+<p class="page-label">Page 7</p>
+<p>Parish of Cappataggle &amp; Kilrickle</p>
+<p>Loughrea Faith Community Area</p>
+<p>Fr. Iomar Daniels PP, Parochial House, Leitrim, Loughrea H62 RP40</p>
+<p>Phone: <a href="tel:+35391841758" style="color:#1d4ed8;font-weight:600;">091-841758</a></p>
+<h4 class="b-sub">Email</h4>
+<p>: <a href="mailto:cappykilrickle@clonfertdiocese.ie" target="_blank" rel="noopener noreferrer">cappykilrickle@clonfertdiocese.ie</a></p>
+<p>Fourth Sunday of Advent – Year B 20th December 2026</p>
+<p>St. Michael’s Church, Cappataggle</p>
+<p>Sun 20th December at 10 am</p>
+<p>Joe &amp; Margaret Monahan, Toormore and deceased members of the Monahan family</p>
+<p>Joe Lahart (2nd Ann) Eastwell and deceased members of the Lahart and O’Connell families.</p>
+<p>Sun 27th December at 10 am</p>
+<p>Billy O’Loughlin (3rd Ann) Gortnahoon</p>
+<p>Our Lady of Lourdes Church, Kilrickle</p>
+<p>Fri 25th December at 10 am - Mass for Christmas Day</p>
+<p>Offering for Mass: This offering should be made to the priest on the day of the Mass.</p>
+<p>Anniversary and Months Mind Masses are celebrated for the Parish at 10 am Mass on Sunday morning in St Michael Church, Cappataggle.</p>
+<p>They can be booked with Mary at <a href="tel:+353863079173" style="color:#1d4ed8;font-weight:600;">086 307 9173</a> or <a href="mailto:cappykilricklenews@gmail.com" target="_blank" rel="noopener noreferrer">cappykilricklenews@gmail.com</a>.</p>
+<p>Church Reader - Cappataggle 27th Dec Owen Palusak Gardiner Altar Society for December:</p>
+<p>Cappataggle – Mail Road West Kilrickle - Kilrickle</p>
+<p>Church Collection €425.40, Priests €683.00, Immaculate Conception €127 and All Saints €3.50.</p>
+<p>Our Sincere Sympathy to Christy Cormican and the Cormican family on the death of his brother Patrick (Patsy) Cormican, Mayo and formerly of Lurgan.</p>
+<p>May his Soul Rest in Peace.</p>
+<p>Second Basket Collection this Sunday 20th is for St Vincent de Paul.</p>
+<p>Please support.</p>
+<p>Pope’s Intention for December: For families experiencing the absence of a mother or a father, that they may find support and accompaniment in the Church, and help and strength in the Faith during difficult times.</p>
+<p>Readings this Weekend: The role of Mary in the Incarnation is celebrated.</p>
+<p>She is of that house of David which God promised would be built according to his plan.</p>
+<p>The plan is revealed in Jesus Christ and is now made known to all peoples.</p>
+<p>Reflection: The Virgin will conceive and give birth to a son and they shall call him Emmanuel.</p>
+<p>A thought: Loving God, help us to remember the birth of Jesus that we may share in the songs of the angels, the gladness of the shepherds, and the worship of the wise men.</p>
+<p>Close the door of hate and open the door of love all over the world. – Robert Louis Stevenson.</p>
+<p>**Forth Coming Events for the Parishes of Leitrim and Ballydugan and Cappataggle and Kilrickle: Christmas Day Mass, Our Lady of Lourdes Church, Kilrickle, 10am. All welcome.</p>
+<p>Keeping Connected: Why not visit Clonfert Diocese Facebook Page or follow on Clonfert Diocese Twitter.</p>
+<p>Diocesan Newsletter can be found on the Diocesan Website.</p>
+<p>“A Welcoming Church” - Children’s Art Competition for the Dioceses of Clonfert, Galway, Kilmacduagh and Kilfenora.</p>
+<p>Organised by the Diocesan Safeguarding Committee.</p>
+<p>The Competition invites children and young people to reflect on what it means to be part of a welcoming Church.</p>
+<p>The closing date for entries: 15 January 2027. Full competition details, rules and application forms are available below. <a href="mailto:artcompetition@clonfertgalway.ie" target="_blank" rel="noopener noreferrer">artcompetition@clonfertgalway.ie</a> or telephone <a href="tel:+35391563566" style="color:#1d4ed8;font-weight:600;">091 563566</a> .</p>
+<p>Planning Sunday Funerals: Given a reduction in the number of available priests and their advancing age please note that the Diocesan Council of Priests has asked that Sunday Funerals throughout the Diocese of Clonfert are to take place at the Normal Scheduled Sunday Masses only and not at any other time.</p>
+<p>Relationship Counselling. ACCORD Ballinasloe offers a professional, confidential, specialist couple counselling service to couples who would like to improve their relationship.</p>
+<p>For more information or to make an appointment call <a href="tel:+353909643573" style="color:#1d4ed8;font-weight:600;">0909643573</a> / <a href="tel:+353864149033" style="color:#1d4ed8;font-weight:600;">0864149033</a> or email <a href="mailto:Ballinasloe@accord.ie" target="_blank" rel="noopener noreferrer">Ballinasloe@accord.ie</a></p>
+<p>Help Mary’s Meals Feed A Child This Christmas Mary’s Meals provides life- changing school meals to more than 3 million children.</p>
+<p>It costs just €22 to feed a child with Mary&#x27;s Meals every day for a school year.</p>
+<p>Thanks to the generosity of the</p>
+<p>Tom Cunningham Trust, donations will be doubled until 11th January 2027 or until the matched funding pot has reached its limit.</p>
+<p>To donate, go to <a href="https://www.marysmeals.ie" target="_blank" rel="noopener noreferrer">www.marysmeals.ie</a> or phone 01 853 5163. Every donation is greatly appreciated.</p>
+<p>Thank you.</p>
+<p>The Alzheimer Society of Ireland run a Social Club in Clarinbridge at the SCCUL Sanctuary every Monday from 2 – 4pm. Please contact Teresa Coen <a href="tel:+353871888177" style="color:#1d4ed8;font-weight:600;">087 188 8177</a> for details or visit <a href="https://www.alzheimer.ie" target="_blank" rel="noopener noreferrer">www.alzheimer.ie</a> for other services and supports.</p>
+<p>A Weekend Like No Other Catholic Marriage Encounter Weekend St. Mary&#x27;s, Knock, Co. Mayo Friday 9th to Sunday 11th April 2027 This residential weekend starts at 7.30pm on Friday and finishes at 4.30pm on Sunday, and is open to all married couples.</p>
+<p>Online booking only at <a href="https://www.marriageencounter.ie" target="_blank" rel="noopener noreferrer">www.marriageencounter.ie</a></p>
+<p>A very happy and peaceful Christmas to you all, and a very prosperous and joy filled New Year. Fr Iomar.</p>
+<hr>
+<header class="ocr-parish-masthead" id="ocr-parish-clontuskert" data-parish-name="Clontuskert" data-seen-for="2026-12-27" data-also-printed="2026-12-20"><h2 class="ocr-parish-name">Clontuskert</h2><p class="ocr-parish-date">20/12/2026</p></header>
+<p class="page-label">Page 8</p>
+<p>Masses:</p>
+<p>10am Sunday 20th December Mass for the intentions of all parishioners.</p>
+<p>7pm Thursday 24th “ -------------</p>
+<p>10am Friday 25th “ Paul Kelly, Terry Slevin.</p>
+<p>10am Sunday 27th “ ------</p>
+<p>Please continue to pray for all the sick of the parish and for peace.</p>
+<p>Readers: Sunday 6th December: John Salmon; Sunday 13th: Monica Cormican;</p>
+<p>Sunday 20th: Christy Curley; Thursday 24th: Sean Kelly; Friday 25th: The Kelly Family;</p>
+<p>Sunday 27th: Liam Howley.</p>
+<p>Ministers of the Eucharist for December: Sunday 6th: Mary Callaghan;</p>
+<p>Sunday 13th: Padraic Colohan; Sunday 20th: Jim Stephenson.</p>
+<p>Thursday 24th: Sean Kelly; Friday 25th: Maria Brennan; Sunday 27th: Frances Turley.</p>
+<p>Altar Society for December: Mary Callaghan &amp; Martina Salmon.</p>
+<p>Christmas Wishes</p>
+<p>I wish you all a peaceful and joyful Christmas.</p>
+<p>As administrator, I thank all of you involved in looking after the two parishes and the chapel in Portiuncula Hospital.</p>
+<p>You are keeping the light of faith and hope alive, and it is only with your help and cooperation that this life of the faith community will survive.</p>
+<p>I will do my best to provide the liturgical events in both parishes and I look forward to working with you.</p>
+<p>Thanks to you all – with good wishes and God’s blessings for the New Year. Fr. Bernie.</p>
+<p>Keeping Connected Why not visit Clonfert Diocese Facebook Page or follow on Clonfert Diocese Twitter.</p>
+<p>Greater Ballinasloe Syrian Refugee &amp; Gaza Christmas Appeal 2026 underway. More details <a href="https://www.creideamh.ie/2026-appeal" target="_blank" rel="noopener noreferrer">www.creideamh.ie/2026-appeal</a>. All donations appreciated.</p>
+<p>St. Augustine’s Church Clontuskert - Mass Times for Christmas 2026</p>
+<p>Thursday 24th December (Christmas Eve): 7pm.</p>
+<p>Friday 25th December (Christmas Day): 10am.</p>
+<p>Ballinasloe COPD Support Group, a community-based exercise programme for people living with COPD. This exercise programme is free of charge.</p>
+<p>The classes will also offer a social gathering where individuals living with COPD can meet others who have a lived experience of this long-term lung condition.</p>
+<p>Classes are every Friday at 12pm in the Padraig Pearse GAA Club, H53 E398. New Members welcome.</p>
+<p>Please contact Katie in COPD Support Ireland on <a href="tel:+353830864118" style="color:#1d4ed8;font-weight:600;">083 086 4118</a> or email <a href="mailto:support@copd.ie" target="_blank" rel="noopener noreferrer">support@copd.ie</a> for more details and to book your place.</p>
+<p>“A Welcoming Church” - Children’s Art Competition Launched for the Dioceses of Clonfert, Galway, Kilmacduagh and Kilfenora.</p>
+<p>The Art Competition is being organised by the Diocesan Safeguarding Committee.</p>
+<p>The Competition invites children and young people to reflect on what it means to be part of a welcoming Church.</p>
+<p>Through their artwork, we hope they will share their own experiences of belonging and express how our churches can be places where everyone feels included and valued.</p>
+<p>The closing date for entries is 15 January 2027. Full competition details, rules and application forms are available below.</p>
+<p>For further information, please contact <a href="mailto:artcompetition@clonfertgalway.ie" target="_blank" rel="noopener noreferrer">artcompetition@clonfertgalway.ie</a> or telephone <a href="tel:+35391563566" style="color:#1d4ed8;font-weight:600;">091 563566</a> .</p>
+<p>Help Mary’s Meals Feed A Child This Christmas Mary’s Meals provides life-changing school meals to more than 3 million children living in some of the world’s poorest communities.</p>
+<p>It costs just €22 to feed a child with Mary’s Meals every day for a school year.</p>
+<p>We are delighted to share that each donation will have double the impact with our Double the Love campaign.</p>
+<p>Thanks to the generosity of the Tom</p>
+<p>Cunningham Trust, donations will be doubled until 11th January 2027 or until the matched funding pot has reached its limit.</p>
+<p>To donate, go to <a href="https://www.marysmeals.ie" target="_blank" rel="noopener noreferrer">www.marysmeals.ie</a> or phone 01 853 5163. Every donation is greatly appreciated.</p>
+<p>Thank you.</p>
+<p>The Lough Derg Christmas Mass Bouquet Card is an ideal gift for family and friends.</p>
+<p>Mgr Joe will offer the 10:30am Mass on Christmas Morning for the intentions of all who gave and received a Lough Derg Christmas Mass Bouquet.</p>
+<p>The Special Mass will be live streamed on <a href="https://www.churchservices.tv/pettigo" target="_blank" rel="noopener noreferrer">https://www.churchservices.tv/pettigo</a></p>
+<p>World Youth Day 2027 Seoul Ages 19-30 Expression of Interest Are you interested in joining our pilgrimage to Korea for World Youth Day 2027? If so, send an email with your name, age and parish to <a href="mailto:dlohan@clonfertgalway.ie" target="_blank" rel="noopener noreferrer">dlohan@clonfertgalway.ie</a> Travel Dates will be 27th July - 12th August 2027 approx.</p>
+<p>Relationship Counselling. ACCORD Ballinasloe offers a professional, confidential, specialist couple counselling service to couples who would like to improve their relationship.</p>
+<p>For more information or to make an appointment call <a href="tel:+353909643573" style="color:#1d4ed8;font-weight:600;">0909643573</a> / <a href="tel:+353864149033" style="color:#1d4ed8;font-weight:600;">0864149033</a> or email <a href="mailto:Ballinasloe@accord.ie" target="_blank" rel="noopener noreferrer">Ballinasloe@accord.ie</a></p>
+<p>A Weekend Like No Other Catholic Marriage Encounter Weekend St. Mary&#x27;s, Knock, Co. Mayo Friday 9th to Sunday 11th April 2027 This residential weekend starts at 7.30pm on Friday and finishes at 4.30pm on Sunday, and is open to all married couples.</p>
+<p>Online booking only at <a href="https://www.marriageencounter.ie" target="_blank" rel="noopener noreferrer">www.marriageencounter.ie</a></p>
+<p>Progressive 25 in Ballinasloe Golf Club on Tuesday next 22nd December at 8.30pm. All welcome.</p>
+<p>Kiltormer G.A.A. Club Weekly Lottery Results 13th December - Jackpot: €6,500. Numbers drawn:</p>
+<p>2,9,17,24. No Jackpot Winner. Lucky Dips: Ann Tierney, Lily &amp; Caroline Murphy.</p>
+<p>Noel &amp; Jill Kenny, Darragh Glynn, Paul Reilly.</p>
+<p>Sellers Prize: Paschal Claffey. Jackpot next week: €6,600. Venue: Sports Complex.</p>
+<p>Thank you for your continued support.</p>
+<p>St. Brendan's Education Centre, Abbey St., Loughrea, Co. Galway: Places available in the following course's registration/introduction week commencing 4th January 2027: Safety and Health, Care Support, Challenging Behaviour, Activities of a Living Patient, Marketing Practice, Business Administration Skills all Level 5, Word Processing Level 3 Thursday evenings 5-8pm. Please email <a href="mailto:freda.murphy@gretb.ie" target="_blank" rel="noopener noreferrer">freda.murphy@gretb.ie</a> for registration.</p>
+<p>St. Augustine’s Church, Clontuskert</p>
+<p>Fr. Bernie Costello, Administrator</p>
+<p>Ballinasloe Faith Community Area <a href="tel:+353909643916" style="color:#1d4ed8;font-weight:600;">090 9643916</a></p>
+<p>Fourth Sunday of Advent 105.5FM Radio 20th December 2026</p>
+<p>Masses and liturgical services live streamed. <a href="https://www.churchcamlive.ie/" target="_blank" rel="noopener noreferrer">www.churchcamlive.ie/</a></p>
+<p>Mass Bookings &amp; notices for newsletter contact - <a href="tel:+353876305804" style="color:#1d4ed8;font-weight:600;">087 6305804</a></p>
+<p>Planning Sunday Funerals</p>
+<p>Given a reduction in the number of available priests and their advancing age please note that the Diocesan Council of Priests has asked that Sunday Funerals throughout the Diocese of Clonfert are to take place at the Normal Scheduled Sunday Masses only and not at any other time.</p>
+<hr>
+<header class="ocr-parish-masthead" id="ocr-parish-eyrecourt-clonfert-meelick" data-parish-name="Eyrecourt, Clonfert &amp; Meelick" data-seen-for="2026-12-27" data-also-printed="2026-12-20"><h2 class="ocr-parish-name">Eyrecourt, Clonfert &amp; Meelick</h2><p class="ocr-parish-date">20/12/2026</p></header>
+<p class="page-label">Page 9</p>
+<p>Eyrecourt Meelick &amp; Clonfert (Portumna Faith Community Area)</p>
+<p>Fourth Sunday of Advent</p>
+<p>Office (090) 9675113</p>
+<p>Tuesday to Friday 10am to 2pm</p>
+<h4 class="b-sub">Email</h4>
+<p><a href="mailto:stbrenseyrecourt@clonfertdiocese.ie" target="_blank" rel="noopener noreferrer">stbrenseyrecourt@clonfertdiocese.ie</a></p>
+<p>Facebook Page Parish of Eyrecourt, Meelick &amp; Clonfert Parish</p>
+<p>Webcam <a href="https://www.churchservices.tv/Clonfert" target="_blank" rel="noopener noreferrer">www.churchservices.tv/Clonfert</a></p>
+<p>Fr. Kieran O’Rourke Parish Priest. (087) 0087333. Parish Phone.</p>
+<p>MASS INTENTIONS FOR THE 21st December to 27th December</p>
+<p>OUR LADY OF CLONFERT CHURCH (Masses from Clonfert are livestreamed on <a href="https://www.churchservices.tv/Clonfert" target="_blank" rel="noopener noreferrer">www.churchservices.tv/Clonfert</a> EIRCODE H53D702</p>
+<p>Christmas Day Mass at 10am</p>
+<p>Frances and Maura Turley</p>
+<hr>
+<p>ST BRENDAN’S CHURCH EYRECOURT</p>
+<p>Mass at 9.30am Monday to Wednesday (Tuesday at 9.30am Mass Private</p>
+<p>Intention)</p>
+<p>Monday 21st Confessions at 8pm</p>
+<p>Christmas Day Mass at 8.30am</p>
+<hr>
+<p>ST FRANCIS CHURCH MEELICK</p>
+<p>Thursday the 24th December Christmas Vigil Mass at 8pm.</p>
+<p>THE CHURCH CHOIRS FROM LUSMAGH, CLOGHAN, MEELICK AND BANAGHER parishes have come together to perform a &#x27;Concert of Christmas Carols&#x27;, hosted by St Mary&#x27;s Church, Cloghan.</p>
+<p>The concert takes place on Tuesday 22nd of December at 7pm in St Mary&#x27;s Church Cloghan.</p>
+<p>It promises to be a special occasion in the run up to Christmas.</p>
+<p>There is no admission charge, but any donations received on the night will be donated to, The Irish Cancer Society.</p>
+<p>Please come along to support this worthy cause.</p>
+<p>All are welcome.&quot;</p>
+<p>PRIESTS CHRISTMAS COLLECTION 2026 separate envelope in box for this collection.</p>
+<p>This Collection is in support of our Parish Priest and all contributions are appreciated.</p>
+<p>GREATER BALLINASLOE SYRIAN REFUGEE/GAZA CHRISTMAS APPEAL please support this very worthy cause, there are numerous ways to donate and our local fundraising committee members are Donal Burke Clonfert <a href="tel:+353872330131" style="color:#1d4ed8;font-weight:600;">0872330131</a> and Mary Killeen Meelick <a href="tel:+353861052022" style="color:#1d4ed8;font-weight:600;">0861052022</a> . Help those who are suffering in Gaza and the Lebanon.</p>
+<p>Donations can also be left to Parish Office.</p>
+<p>ST STEPHENS DAY FAMILY FUN RUN AND CYCLE at 12 Noon for 5Km fun run or walk and 10km run, and 10am for 50km cycle, Registration and starting point Eyrecourt Hall, €5 per child, €10 per adult and €20 max per family, All welcome, 50% of proceeds will be donated to a chosen charity.</p>
+<p>HELP MARY’S MEALS FEED A CHILD THIS CHRISTMAS Mary’s Meals provides life-changing school meals to more than 3 million children living in some of the world’s poorest communities.</p>
+<p>It costs just €22 to feed a child with Mary&#x27;s Meals every day for a school year.</p>
+<p>We are delighted to share that each donation will have double the impact with our Double the Love campaign.</p>
+<p>Thanks to the generosity of the Tom Cunningham Trust, donations will be doubled until 11th January 2027 or until the matched funding pot has reached its limit.</p>
+<p>To donate, go to <a href="https://www.marysmeals.ie" target="_blank" rel="noopener noreferrer">www.marysmeals.ie</a> or phone 01</p>
+<p>853 5163. Every donation is greatly appreciated. Thank you.</p>
+<p>GAA LOTTO No Jackpot Winner, Numbers were 2,8,14,25. Next week’s jackpot €3800 PARISH ACCOUNT; BIC BOFIIE2D IBAN IE89BOFI90165034759840, Many thanks Fr. Kieran and the Parish Finance Committee.</p>
+<p>Wishing all in our Parish a very Happy and Peaceful Christmas and best wishes for 2027.</p>
+<p>In all masses, all who are bereaved, all who are sick and in hospital and those who are</p>
+<p>far from home and spread throughout the world this Christmas will be remembered.</p>
+<p>May our Lady of Clonfert, comfort you in a special way at this time of year. Thank you</p>
+<p>to all who help in the ministry of the Church, Pastoral Council, Finance Committee, Readers, Ministers of the Eucharist, Choirs, Cleaners, Collectors, Carol in the Parish Office and numerous people who help out voluntarily with their time.</p>
+<p>The Parish could</p>
+<p>not operate without your help. Thanks to everyone who contribute financially to our Church Please be safe on the roads if you are traveling over the season.</p>
+<p>We pray that 2027 will be a good year for all.</p>
+<p>Fr. Kieran</p>
+<hr>
+<p>CHRISTMAS 2026</p>
+<p>Monday 21st December Confessions in Woodford at 7pm and Eyrecourt at 8pm</p>
+<p>Tuesday 22nd December Calls to Sick and Housebound of Parish</p>
+<p>Thursday 24th December Christmas Vigil Mass in Lusmagh at 6pm and in St. Francis</p>
+<p>Church Meelick at 8pm</p>
+<p>Christmas Day 25th December Mass at 8.30am In Eyrecourt and Mass at 10am In Our</p>
+<p>Lady of Clonfert Church</p>
+<p>Saturday 26th December No Vigil Mass</p>
+<p>Saturday 26th Mass at 11am in Eyrecourt Church</p>
+<p>Sunday 27th December Mass at 10am In Our Lady of Clonfert Church</p>
+<p>Saturday 2nd January 2027 Mass at 8pm in St Francis Church Meelick</p>
+<p>Sunday 3rd January 2027 Mass at 10am in Our Lady of Clonfert Church</p>
+<p><a href="https://clonfertgalway.ie/parish/eyrecourt-clonfert/" target="_blank" rel="noopener noreferrer">https://clonfertgalway.ie/parish/eyrecourt-clonfert/</a></p>
+<hr>
+<header class="ocr-parish-masthead" id="ocr-parish-leitrim-kilmeen" data-parish-name="Leitrim &amp; Kilmeen" data-seen-for="2026-12-27" data-also-printed="2026-12-20"><h2 class="ocr-parish-name">Leitrim &amp; Kilmeen</h2><p class="ocr-parish-date">20/12/2026</p></header>
+<p class="page-label">Page 10</p>
+<p>THE PARISH OF LEITRIM, BALLYDUGAN/KILMEEN (Loughrea Faith</p>
+<p>Community Area)</p>
+<p>Fr. Iomar Daniels P.P.</p>
+<h3 class="b-head">Parochial House</h3>
+<p>. Phone: (091) 841758. Non-resident PP of Cappataggle and Kilrickle.</p>
+<p>Parish email address: <a href="mailto:leitrimballydugankilmeen@clonfertdiocese.ie" target="_blank" rel="noopener noreferrer">leitrimballydugankilmeen@clonfertdiocese.ie</a></p>
+<p>(Newsletter available at <a href="https://www.clonfertdiocese.ie" target="_blank" rel="noopener noreferrer">www.clonfertdiocese.ie</a> )</p>
+<p>Fourth Week in Advent – Year B</p>
+<p>Masses:</p>
+<p>Sunday 20th St Andrew Church, Leitrim, 11.30am: John, Elizabeth, Michael, Martin and Delia</p>
+<p>Costello. Jane Dobson. Tess and John Joe O’Malley.</p>
+<p>No Daily Mass until further Notice.</p>
+<p>Sunday 27th Dec. St Jarlath Church, Ballydugan, 11.30am: Mary Daniels (3rd Anniv.) Michael and Frances Mannion.</p>
+<p>***Christmas</p>
+<h3 class="b-head">Mass Times</h3>
+<p>Christmas Eve, 7.30pm St. Andrew Church, Leitrim. Christmas Day, 11.30am, St Jarlath Church, Ballydugan.</p>
+<p>Note: The intentions for the Saturday evening Mass have been transferred to the Sunday.</p>
+<p>If this did not/does not suit you please contact me at the above number and I can rearrange the Mass on my return to full health.</p>
+<p>Confession is available before weekend Masses or by appointment.</p>
+<hr>
+<p>Collections: 13th: €440.00. Priests Christmas Collection: €1,870. St V de P: €100. Thank you!</p>
+<p>Readers: 20th Colm Riordan 24th 7.30pm Katie O’Connor, 25th Sarah Whelan, 27th</p>
+<p>William Stratford</p>
+<p>Eucharistic Ministers: 20th Catriona Kenny, 24th 7.30pm Tom Crosse, 25th Mary Horan, 27th</p>
+<p>Mary Callanan</p>
+<p>December Counters: Tom and Gavin Treacy. Church/Altar Ministry Leitrim: Bernie Costello and Mary Horan.</p>
+<p>Pope’s Intention for December: For families experiencing the absence of a mother or a father, that they may find support and accompaniment in the Church, and help and strength in the Faith during difficult times.</p>
+<p>Readings this Weekend: The role of Mary in the Incarnation is celebrated.</p>
+<p>She is of that house of David which God promised would be built according to his plan.</p>
+<p>The plan is revealed in Jesus Christ and is now made known to all peoples.</p>
+<p>Reflection: The Virgin will conceive and give birth to a son and they shall call him Emmanuel.</p>
+<p>A thought: Loving God, help us to remember the birth of Jesus that we may share in the songs of the angels, the gladness of the shepherds, and the worship of the wise men.</p>
+<p>Close the door od hate and open the door of love all over the world. – Robert Louis Stevenson.</p>
+<p>Notices: Leitrim/Kilnadeema GAA:</p>
+<p>**Forth Coming Events for the Parishes of Leitrim and Ballydugan and Cappataggle and Kilrickle:</p>
+<p>Keeping Connected: Why not visit Clonfert Diocese Facebook Page or follow on Clonfert Diocese Twitter.</p>
+<p>Diocesan Newsletter can be found on the Diocesan Website.</p>
+<p>Our sincere sympathy to Michael Flynn and family (Racecourse Rd) on the recent passing of Mary.</p>
+<p>May she rest in peace.</p>
+<p>Anniversary Masses: You can now book for 2027 at the above number. “A Welcoming Church” - Children’s Art Competition for the Dioceses of Clonfert, Galway, Kilmacduagh and Kilfenora.</p>
+<p>Organised by the Diocesan Safeguarding Committee.</p>
+<p>The Competition invites children and young people to reflect on what it means to be part of a welcoming Church.</p>
+<p>The closing date for entries:</p>
+<p>15 January 2027. Full competition details, rules and application forms are available below. <a href="mailto:artcompetition@clonfertgalway.ie" target="_blank" rel="noopener noreferrer">artcompetition@clonfertgalway.ie</a> or telephone <a href="tel:+35391563566" style="color:#1d4ed8;font-weight:600;">091 563566</a> . Planning Sunday Funerals: Given a reduction in the number of available priests and their advancing age please note that the Diocesan Council of Priests has asked that Sunday Funerals throughout the Diocese of Clonfert are to take place at the Normal Scheduled Sunday Masses only and not at any other time.</p>
+<p>Relationship Counselling. ACCORD Ballinasloe offers a professional, confidential, specialist couple counselling service to couples who would like to improve their relationship.</p>
+<p>For more information or to make an appointment call <a href="tel:+353909643573" style="color:#1d4ed8;font-weight:600;">0909643573</a> / <a href="tel:+353864149033" style="color:#1d4ed8;font-weight:600;">0864149033</a> or email <a href="mailto:Ballinasloe@accord.ie" target="_blank" rel="noopener noreferrer">Ballinasloe@accord.ie</a> Help Mary’s Meals Feed A Child This Christmas Mary’s Meals provides life-changing school meals to more than 3 million children.</p>
+<p>It costs just €22 to feed a child with Mary&#x27;s Meals every day for a school year.</p>
+<p>Thanks to the generosity of the Tom Cunningham Trust, donations will be doubled until 11th</p>
+<p>January 2027 or until the matched funding pot has reached its limit.</p>
+<p>To donate, go to <a href="https://www.marysmeals.ie" target="_blank" rel="noopener noreferrer">www.marysmeals.ie</a> or phone 01 853 5163. Every donation is greatly appreciated.</p>
+<p>Thank you. The Alzheimer Society of Ireland run a Social Club in Clarinbridge at the SCCUL Sanctuary every Monday from 2 – 4pm. Please contact Teresa Coen <a href="tel:+353871888177" style="color:#1d4ed8;font-weight:600;">087 188 8177</a> for details or visit <a href="https://www.alzheimer.ie" target="_blank" rel="noopener noreferrer">www.alzheimer.ie</a> for other services and supports.</p>
+<p>A Weekend Like No Other Catholic Marriage Encounter Weekend St. Mary&#x27;s, Knock, Co. Mayo Friday 9th to Sunday 11th April 2027 This residential weekend starts at 7.30pm on Friday and finishes at 4.30pm on Sunday, and is open to all married couples.</p>
+<p>Online booking only at <a href="https://www.marriageencounter.ie" target="_blank" rel="noopener noreferrer">www.marriageencounter.ie</a></p>
+<p>A very happy and peaceful Christmas to you all, and a very prosperous and joy filled New Year. Fr Iomar.</p>
+<hr>
+<header class="ocr-parish-masthead" id="ocr-parish-loughrea-st-brendan-s-cathedral" data-parish-name="Loughrea (St Brendan&#x27;s Cathedral)" data-seen-for="2026-12-27" data-also-printed="2026-12-20"><h2 class="ocr-parish-name">Loughrea (St Brendan&#x27;s Cathedral)</h2><p class="ocr-parish-date">20/12/2026</p></header>
+<p class="page-label">Page 11</p>
+<p>Christmas Message from the Parish Priest</p>
+<p>Greetings for the Holy Season of Christmas.</p>
+<p>The huge significance of the birth of Jesus into our world is at the centre of what we celebrate at this time of year.</p>
+<p>The birth of Jesus, also referred to as the celebration of the ‘Incarnation’, the ‘Word made Flesh’, means that our great God sent His Son into our world to draw us closer to Him.</p>
+<p>Jesus took on our human nature and revealed to us God’s generosity.</p>
+<p>He has done everything to make Himself known to us.</p>
+<p>He has offered us every opportunity to recognize Him.</p>
+<p>The image of the Baby Jesus in the crib, with his arms outstretched is a visible invitation for us to draw closer to God.</p>
+<p>As you gaze on the crib remember those outstretched arms are inviting you to be embraced in God’s love, to feel secure in His presence, to build a relationship with God that will sustain you in times of sorrow and nourish you in times of joy.</p>
+<p>Christmas is also a time for renewing our links with family and friends.</p>
+<p>We do it through social media, letters and cards, telephone calls and visits.</p>
+<p>For some people Christmas can be a lonely time because of bereavement or sickness.</p>
+<p>There are families who are suffering because of disharmony or family break-up.</p>
+<p>The outstretched arms of Jesus are there for you in every situation.</p>
+<p>We can reach out too to those who might benefit from the gift of our time with them.</p>
+<p>I encourage you to try to build a friendship with God through Jesus with the guidance of the Holy Spirit.</p>
+<p>He is the rock on which you can build your life.</p>
+<p>He is a sure shelter in the storm and a guiding light in the darkness.</p>
+<p>Without God we can be overwhelmed by the events of life.</p>
+<p>With Him we can be people of hope and through Him we can live a fulfilled life.</p>
+<p>As you celebrate this Christmas invite Jesus to be part of your life.</p>
+<p>By His birth he has invited us to be one with him.</p>
+<p>As you celebrate the birth of Christ make some time for Him, take part in the Holy Mass, visit the church, say a prayer at the crib, light a candle, sit quietly in the presence of Jesus in the Blessed Sacrament.</p>
+<p>At home you can make space for Him too. I love the tradition of lighting the Christmas candle before dinner and saying a prayer for all our loved ones, near and far, the living and the dead.</p>
+<p>May the blessings of the Christ Child come upon you and all those for whom you care. Happy Christmas to</p>
+<p>you all. Monsignor Cathal Geraghty. P.P., V.G</p>
+<p>“For unto us a child is born, unto us a son is given… and his name shall be called Wonder Counsellor, Mighty God, Everlasting Father, Prince of Peace.”</p>
+<p>ISAIAH 9:6</p>
+<p>DIOCESE OF CLONFERT LOUGHREA FAITH COMMUNITY AREA</p>
+<p>CATHEDRAL PARISH, LOUGHREA,</p>
+<p>CARMELITE ABBEY,</p>
+<p>KILNADEEEMA AND AILLE PARISH,</p>
+<p>KILTULLA, KILLIMORDALY AND CLOONCAGH PARISH</p>
+<p>The Presbytery 091 – 841212</p>
+<p>The Abbey 091 – 841209</p>
+<p>Website – loughreacathedral.ie clonfertdiocese.ie</p>
+<p>Newsletter online: loughreacathedral.ie clonfertdiocese.ie</p>
+<h4 class="b-sub">Email</h4>
+<p><a href="mailto:cathedral@clonfertdiocese.ie" target="_blank" rel="noopener noreferrer">cathedral@clonfertdiocese.ie</a></p>
+<p>Sunday 20th December 2026 Fourth Sunday of Advent</p>
+<p>Sunday 27th December 2026 The Holy Family of Jesus, Mary and Joseph</p>
+<p>MASS INTENTIONS FOR THE CATHEDRAL THIS WEEK 21ST TO 27TH DECEMBER</p>
+<p>Mon. 11am Eileen Ryan &amp; decd. family</p>
+<p>members</p>
+<p>Elizabeth &amp; Maurice Barrett</p>
+<p>8pm Elizabeth &amp; John Lambert</p>
+<p>Mary, Michael &amp; Richard Ward</p>
+<p>Tues. 11am John, Anne &amp; Conor Scully | 8pm Mary &amp; John Naughton</p>
+<p>David Barrett</p>
+<p>Wed. 11am Bernie Murphy | 8pm Anne Doheny</p>
+<p>Christmas Eve Masses Thursday 24th December</p>
+<p>Thurs. 11am</p>
+<p>Bridget Anne (Ciss) Sweeney</p>
+<p>6.30pm Personal Intention</p>
+<p>10pm Personal Intention</p>
+<p>The Nativity of our Lord Jesus Christ Friday 25th December</p>
+<p>Fri. 10am John Coen</p>
+<p>Anna Horan</p>
+<p>12noon Maureen Naughton and Mary Naughton</p>
+<p>Dilly Reilly</p>
+<p>Sat. 11am Personal Intention 8pm Personal Intention</p>
+<p>Sun. 10am Fr John Higgins | 12noon Frank, Kathleen &amp; Declan Duffy</p>
+<p>Angela Deeley</p>
+<p>Mamie &amp; Martin O’Regan &amp; decd. family members</p>
+<p>Cathedral Eucharistic Ministers</p>
+<p>Sat. 26th Dec.</p>
+<p>8pm: D. Fergus, H. Oliveira,</p>
+<p>M. Mulkerrins</p>
+<p>Sun. 27th Dec.</p>
+<p>10am: K. McKenna, A. Gardiner,</p>
+<p>M. Ryan</p>
+<p>12 noon: M. Connolly, C. Bolton,</p>
+<p>P. Sousa</p>
+<p>2027</p>
+<p>Sat. 2nd Jan.</p>
+<p>8pm: D. Fergus, M. Barrett,</p>
+<p>B. Mongan</p>
+<p>Sun. 3rd Jan.</p>
+<p>10am: T. Kennedy, M. Ryan</p>
+<p>I. Costello</p>
+<p>12noon: A. Wade, M. Harris,</p>
+<p>M. O’Brien</p>
+<p>Cathedral Ministers of the Word</p>
+<p>Sat. 26th Dec. 8pm: D. Joyce</p>
+<p>Sun. 27th Dec. 10am: M. Martin</p>
+<p>12 noon: M. Connolly</p>
+<p>2027</p>
+<p>Sat. 2nd Jan. 8pm: A. Toohey</p>
+<p>Sun. 3rd Jan. 10am: J. Hayes</p>
+<p>12 noon: A. Cronin</p>
+<p>Cathedral Offertory Collection</p>
+<p>Last weekend €1665 Thank you.</p>
+<p>Your contribution to the Christmas Collection for the support of the priests can still be made using the envelope in your box or any envelope.</p>
+<p>Please mark Priests’ Christmas Collection.</p>
+<p>Cathedral Mass Servers</p>
+<p>Sat. 26th Dec. 8pm: Team D</p>
+<p>Sun. 27th Dec. 10am: Team C</p>
+<p>12 noon: Team B</p>
+<p>2027</p>
+<p>Sat. 2nd Jan. 8pm: Team A Sun. 3rd Jan. 10am: Team B</p>
+<p>12 noon: Team C</p>
+<p>The Cathedral Parish Office</p>
+<p>Will be closed from Wednesday</p>
+<p>December 23rd at 4pm. Reopening on Thursday, 7th January 2026.</p>
+<p>Society of St. Vincent De Paul</p>
+<p>Contact <a href="tel:+353860551131" style="color:#1d4ed8;font-weight:600;">086 0551131</a></p>
+<p>Confessions for Christmas in the Cathedral</p>
+<p>Mon 21st Tues 22nd Wed 23rd</p>
+<p>After 11am and 8pm Masses</p>
+<p>Christmas Eve</p>
+<p>Thurs 24th 2.30pm to 4pm</p>
+<p>Confessions for Christmas in the Carmelite Abbey</p>
+<p>Mon. &amp; Tues. 21st &amp; 22nd Dec.</p>
+<p>12noon – 1pm, 3.30pm – 4.30pm &amp;</p>
+<p>5.30pm – 6.30pm</p>
+<p>Wed. 23rd Dec. 12noon – 1pm,</p>
+<p>3.30pm – 4.30pm &amp; Penitential</p>
+<p>Rite 6pm</p>
+<p>Christmas Eve. Thurs. 24th Dec.</p>
+<p>10.30am – 11.30am &amp; 6.30pm –</p>
+<p>7.30pm</p>
+<p>Confession available outside these hours at the Monastery.</p>
+<p>The Adoration Chapel</p>
+<p>Closed from Thursday Dec.24th, until Monday, January 4th, 2027.</p>
+<p>Wishing you a safe and Happy Christmas and New Year.</p>
+<p>MASS INTENTIONS FOR THE CARMELITE ABBEY THIS WEEK 21ST TO 27TH DECEMBER</p>
+<p>Mon. 8am Mary &amp; Michael Cahill 10am Nancy &amp; Mattie Wade</p>
+<p>Tues. 8am Con Rooney 10am Anne, Jack &amp; Anita Hynes</p>
+<p>Wed. 8am Sarah &amp; Patrick Loughrey 10am Kathleen, Michael &amp;</p>
+<p>Patrick Flaherty</p>
+<p>Christmas Eve Masses Thursday 24th December</p>
+<p>Thurs. 8am Gertie &amp; Michael Kelly 10am</p>
+<p>6pm</p>
+<p>Martin Leahy</p>
+<p>Vigil Mass</p>
+<p>The Nativity of our Lord Jesus Christ Friday 25th December</p>
+<p>Fri. 9am The Elwood &amp; Kelly families 11am Anne Maguire Flynn</p>
+<p>Sat. 8am Bernie &amp; John Gavin 10am Lilly Burke &amp; Lizzy Moran</p>
+<p>Sun. 9am John Burke 11am Tom, Brendan &amp; Mary Loughnane</p>
+<p>6pm Bill &amp; Christine Reynolds &amp; decd. members of the Reynolds &amp; Casey families</p>
+<p><a href="https://clonfertgalway.ie/parish/loughrea/" target="_blank" rel="noopener noreferrer">https://clonfertgalway.ie/parish/loughrea/</a></p>
+<hr>
+<p class="page-label">Page 12</p>
+<p>MASS INTENTIONS FOR CATHEDRAL 28TH Dec 2026 to 3rd Jan 2027</p>
+<p>Mon. 11am Carmina Botelho</p>
+<p>Margaret Mulvany</p>
+<p>8pm Margaret Maughan</p>
+<p>Albert, Anna, Hanorah Grant &amp; decd. family members</p>
+<p>Tues. 11am William Loughnane</p>
+<p>8pm Mary McPartland and Tony McPartland</p>
+<p>Wed. 11am Personal Intention 8pm Bridie &amp; Martin Conroy</p>
+<p>Thurs. 11am Cyril Connaughton</p>
+<p>John Dervan and Ann Dervan</p>
+<p>8pm Personal Intention</p>
+<p>Fri. 11am Personal Intention 8pm No Evening Mass</p>
+<p>Sat. 11am Personal Intention 8pm Trevor Clarke</p>
+<p>Sun. 10am Una Murphy | 12noon Tommy, Bobby &amp; Martin Carty</p>
+<p>Maude Deeley</p>
+<p>Theresa Moran</p>
+<p>MASS INTENTIONS FOR THE CARMELITE ABBEY 28th Dec 2026 to 3rd Jan 2027</p>
+<p>Mon. 8am Michael &amp; Ann Maher &amp; decd. family</p>
+<p>members</p>
+<p>10am Anna &amp; Owen Dwyer</p>
+<p>Tues. 8am Fintan Connaire | 10am Teresa &amp; John Robinson</p>
+<p>Wed. 8am Agnes &amp; Frank Duane &amp;</p>
+<p>P.J. ‘Laddin’ Duane</p>
+<p>10am Mary &amp; Vincent Sheridan</p>
+<p>Thurs. 8am Special Intentions 10am Patrick Burke</p>
+<p>Fri. 9am Tom Manton</p>
+<p>11am Anna Horan</p>
+<p>6pm Julia Martin &amp; Sean Connelly</p>
+<p>Sat. 8am Teresa &amp; Patrick Lynagh | 10am Nellie Casey</p>
+<p>Sun. 9am Angela Connaire,</p>
+<p>John &amp; Ellen Flaherty</p>
+<p>11am Terry Ainsworth</p>
+<p>6pm Decd. members of the Donohue and</p>
+<p>Finnerty families</p>
+<h3 class="b-head">Parish Notices</h3>
+<p>LOUGHREA</p>
+<p>The Abbey Craft Group would like to thank all those who supported our recent sale of work.</p>
+<p>A total of €1,063.60 was raised, which was donated to Galway Hospice.</p>
+<p>Loughrea Tidy Towns thank all volunteers for their active participation in keeping our town a better place to Live - Work - Visit.</p>
+<p>Wishing all a very Happy Christmas and the very best for 2027.</p>
+<p>Society of St Vincent De Paul Conference - Loughrea Conference.</p>
+<p>The Annual Collection (Second Basket) will be taken up at all Masses in the Cathedral and the Carmelite Abbey on 19th &amp; 20th December.</p>
+<p>All funds collected will be used by the Society to assist less fortunate families over Christmas and during 2027. Please support.</p>
+<p>Loughrea Lions Club will host their annual St. Stephen’s Day Mile in support of the Christmas Food Appeal.</p>
+<p>The event over a 1 mile lap of the town starts at the AIB on Main Street at 12 noon and finishes at the Temperance Hall.</p>
+<p>This year the event is sponsored by Salon 11, Main Street (award winning hair salon).</p>
+<p>There will be a draw amongst all participants for spot prizes and hot drinks available at the Temperance Hall.</p>
+<p>The Lions Club are appealing to the general public to please support us in this venture and there is the added bonus of enjoying some outdoor physical activity.</p>
+<p>Loughrea Lions Club Annual Collection will be taken up at Masses on the weekend of the 2nd of January 2027, to help with their charitable work in the community.</p>
+<p>Donations: Sincere thanks to all who have continued to make financial contributions to the Parish.</p>
+<p>There is an online facility for contributions on <a href="https://www.loughreacathedral.ie" target="_blank" rel="noopener noreferrer">www.loughreacathedral.ie</a> It provides a secure payment option through PayPal.</p>
+<p>Another option is to make a payment through your bank using the details below.</p>
+<p>ACCOUNT NAME: Cathedral Account, Bank of Ireland, Main St., Loughrea.</p>
+<p>A/c no.: 92656428 – S/C 90-38-91. IBAN: IE33 BOFI 9038 9192 6564 28</p>
+<p>BIC: BOFIIE2D</p>
+<p>All Bookings for the Temperance Hall must be made through the Parish Office.</p>
+<p>Phone: <a href="tel:+35391841212" style="color:#1d4ed8;font-weight:600;">091 841212</a> or Email: <a href="mailto:cathedral@clonfertdiocese.ie" target="_blank" rel="noopener noreferrer">cathedral@clonfertdiocese.ie</a> Office open Monday to Friday 9.30am – 5.30pm.</p>
+<p>Parish Notices - KILNADEEMA AND AILLE</p>
+<p>Sun. 20th Dec. 2026 11am Kilnadeema Gerry, Joe &amp; John Barrett &amp; decd. members of the Barrett &amp; Connors families</p>
+<p>Christmas Eve Thurs. 24th Dec. 2026 7pm Kilnadeema Eimear Forde, Paddy &amp; Martin Keady, Sadie O’Flaherty &amp; Peggy Canavan</p>
+<p>Christmas Day. 2026 11am Aille Mass in Aille</p>
+<p>Sat. 26th Dec. 2026 7pm Aille No Mass in Aille</p>
+<p>Sun. 27th Dec. 2026 11am Kilnadeema Bridget &amp; Eamon Coy</p>
+<p>Sun. 3rd Jan. 2027 11am Kilnadeema Maisie &amp; Vincent Fahy</p>
+<p>If you need to book a Mass, please call <a href="tel:+353861019553" style="color:#1d4ed8;font-weight:600;">086 1019553</a>.</p>
+<p>Weekday Mass: Broadcast by webcam every day from St. Brendan’s Cathedral Loughrea at 11am and 8pm and on RTE News Channel at 10.30am.</p>
+<p>Sunday Mass: Mass is available every Saturday evening at 8pm and Sunday at 10am and 12 noon from Loughrea Cathedral via webcam at <a href="https://www.loughreacathedral.ie" target="_blank" rel="noopener noreferrer">www.loughreacathedral.ie</a></p>
+<p>R.I.P.;</p>
+<p>Please pray for the repose of the soul of John Walsh, London &amp; formerly of Kilnadeema (Beside the school),</p>
+<p>Loughrea, Co. Galway who died recently.</p>
+<p>Kilnadeema &amp; Aille Churches Looking for Ministers of the Word and Eucharistic Ministers. If you would like to join our team contact the Sacristan after Mass.</p>
+<p>Kilnadeema Leitrim GAA Lotto Jackpot: €6,000. Draw Date: 13/12/2026. Winning Numbers: 4, 8, 23, 27. There was no jackpot winner.</p>
+<p>Match 3 Winners: PJ Whelan, James Walsh and Marie Lawlor.</p>
+<p>Next Draw Date: 20/12/2026.</p>
+<p>Next Week’s Jackpot: €6,100.</p>
+<p>Are you a young person between the ages of 18 and 30. Are you willing to be a contact person for Youth in the Parish?</p>
+<p>If so, give your name to Nancy or Margaret and they will put you in touch with Youth Services for Clonfert and Galway Contact Services.</p>
+<p>For more information contact <a href="mailto:d.lohan@clonfertgalway.ie" target="_blank" rel="noopener noreferrer">d.lohan@clonfertgalway.ie</a></p>
+<p>Parish Notices - KILTULLA KILLIMORDALY AND CLOONCAGH</p>
+<p>Sat. 19th Dec. 2026 Clooncagh 6pm Delia &amp; James Manton &amp; Martin Keady</p>
+<p>Brendan, Joe, Elizabeth Burke</p>
+<p>Tommy Melody</p>
+<p>Sun. 20th Dec. 2026 Kiltulla 10.30am Patrick Tarpey</p>
+<p>Aidan Whyte, Josie Whyte &amp; decd. members of the Whyte &amp; Noone families</p>
+<p>Kiltulla</p>
+<p>Christmas Eve. 8pm Personal Intention</p>
+<p>Christmas Day 10.30am Personal Intention</p>
+<p>Sun. 27th 2026 10.30am Personal Intention</p>
+<p>Killimordaly</p>
+<p>Sat. 2nd 2027 6pm Thomas Gilligan</p>
+<p>Kiltulla</p>
+<p>Sun. 3rd Jan. 2027 10.30am Sheila Dempsey</p>
+<p>R.I.P. Please pray for the soul of Joe Sheridan who died in England.</p>
+<p>READERS: Christmas Eve 8pm - Pat McDonagh. Christmas Day 10.30am - Lily McDonagh</p>
+<p>Sunday 27th Maureen Donoghue.</p>
+<p>CHURCH COLLECTOR December – Donal Cheshire.</p>
+<p>EUCHARISTIC MINISTERS: Christmas Eve - Maureen Earls, Eileen Daly, Pauline Skehill</p>
+<p>Christmas Day – Christy Corcoran, Fiona Lawless. Sunday 27th Dec. Tom Fahey, John Martyn</p>
+<p>KILTULLA CAROL SERVICE in Kiltulla Church on Christmas Eve at 7.30pm followed by Mass at 8pm.</p>
+<p>ESKER SCHOOL CAROL SERVICE in Kiltulla Church on Monday 21st Dec. at 12 noon.</p>
+<p>THE ROSARY is recited in Kiltulla Church every morning at 9.30am. The Novena in honour of Our Lady of Perpetual Help is offered every Saturday at 9.15am</p>
+<p>THE PARISH COUNCIL AND FINANCE COMMITTEE thank the parishioners of Kiltulla Killimordaly and Clooncagh for your help during the year.</p>
+<p>It was a sad year with the death of Fr. McNamara R.I.P. We express our gratitude to Monsignor Geraghty P.P., Fr. Michael, who was transferred to Galway, Fr. Tony and Fr. Augustine who served our parish during the year.</p>
+<p>We thank all the parishioners for your contributions to the church collections and Priests’ collections during the year and wish you all a Happy Christmas.</p>
+<p>CHRISTMAS COLLECTION for the support of the priests in now due.</p>
+<p>Please make your contribution in the basket collection and make it Priests’ Christmas Collection.</p>
+<p>Please remember that cheques must be made out in the name of Kiltulla Parish.</p>
+<p>Envelope boxes for 2027 will be distributed in the coming weeks.</p>
+<p>GAA LOTTO DRAW last week’s numbers were 15, 18, 22, and 29. Jackpot €20,000.</p>
+<p>GALWAY PLAZA TRACTOR RUN 2026 in aid of the Kevin Bell Repatriation Trust will take place on Monday</p>
+<p>28th December from 3pm. This year’s event will honour the memory of Gary Daly of Kingland South, Athenry, who sadly passed away following an accident in Essex, England earlier this year.</p>
+<p>Notices Common to all Parishes</p>
+<p>“A Welcoming Church” - Children’s Art Competition Launched for the Dioceses of Clonfert, Galway, Kilmacduagh and Kilfenora.</p>
+<p>The Art Competition is being organised by the Diocesan Safeguarding Committee.</p>
+<p>The Competition invites children and young people to reflect on what it means to be part of a welcoming Church.</p>
+<p>The closing date for entries is 15 January 2027. Full competition details, rules and application forms are available below.</p>
+<p>For further information, please contact <a href="mailto:artcompetition@clonfertgalway.ie" target="_blank" rel="noopener noreferrer">artcompetition@clonfertgalway.ie</a> or telephone <a href="tel:+35391563566" style="color:#1d4ed8;font-weight:600;">091 563566</a> .</p>
+<p>Thank You to Our Volunteers: Sincere thanks to our sacristans, choirs, organists, Eucharistic ministers, readers, altar servers, flower arrangers, basket collectors and parish volunteers.</p>
+<p>Thanks also to the Parish staff and the C.E. Scheme participants for their work.</p>
+<p>Go raibh míle maith agaibh go léir — Wishing you every blessing for 2027.</p>
+<hr>
+<header class="ocr-parish-masthead" id="ocr-parish-new-inn-bullaun" data-parish-name="New Inn &amp; Bullaun" data-seen-for="2026-12-27" data-also-printed="2026-12-20"><h2 class="ocr-parish-name">New Inn &amp; Bullaun</h2><p class="ocr-parish-date">20/12/2026</p></header>
+<p class="page-label">Page 13</p>
+<p>New Inn/Bullaun Parish (Loughrea Faith Community Area)</p>
+<p>Fr. Declan McInerney PP- <a href="tel:+353874665770" style="color:#1d4ed8;font-weight:600;">087-4665770</a></p>
+<p>Dec 20th, 2026</p>
+<p>Parish Facebook page – Parish of New Inn Bullaun Parish email – <a href="mailto:newinnbullaunparish@gmail.com" target="_blank" rel="noopener noreferrer">newinnbullaunparish@gmail.com</a></p>
+<p>NEW INN</p>
+<h3 class="b-head">Mass Times</h3>
+<p>Christmas Eve 6.30pm &amp; Sat (St Stephen’s Day) 7pm</p>
+<p>Mass Ints - Sat 19th Tommy Fahy, his wife Maeve (recently deceased) and their deceased family members. 7pm</p>
+<p>Thurs 24th Christmas Eve Thomas, Mary, Michael Kenny &amp; all their deceased family members. 6.30pm.</p>
+<p>Sat Dec 26th Johnny Murray – Months Mind &amp; Stephen Cunniffe – Months Mind. 7pm.</p>
+<p>Sincere Sympathy to Rose Kenny and family on the recent death of her brother Eric Kett formerly Woodlawn and to the Sheridan family on the death of Joe Sheridan, England, formerly of Lishane and Monaveen, Woodlawn.</p>
+<p>May they rest in peace.</p>
+<p>BULLAUN</p>
+<p>Mass Time: Christmas Day 10am &amp; Sun 11am</p>
+<p>Ints-Sun 20th Dec Margaret Keane. Benbeg (1st anniv)- 11am</p>
+<p>Sun 20th Dec Michael Ruane &amp; the deceased members of the Ruane &amp; Cahill family. 11 a.m.</p>
+<p>Sun 27th Dec Kathleen &amp; John Madden Carra &amp; their daughters Mary &amp; Ann-11am</p>
+<p>Sun 27th Dec Mary McCormack. Carra. 11am.</p>
+<p>Sincere Sympathy to Kay Cooney and family on the death of her brother Con Finnerty. May he rest in peace.</p>
+<p>GENERAL</p>
+<p>Sarsfields GAA Club – Lotto Nos drawn 01.21.29.30. No winner.</p>
+<p>Next week’s jackpot €24,200 Tickets are available online up until 8pm on the night of the draw <a href="https://www.sarsfields-gaa.com" target="_blank" rel="noopener noreferrer">www.sarsfields-gaa.com</a></p>
+<p>A Welcoming Church - Children’s Art Competition Launched for the Dioceses of Clonfert, Galway, Kilmacduagh and Kilfenora.</p>
+<p>The Art Competition is being organised by the Diocesan Safeguarding Committee.</p>
+<p>The Competition invites children and young people to reflect on what it means to be part of a welcoming Church.</p>
+<p>Through their artwork, we hope they will share their own experiences of belonging and express how our churches can be places where everyone feels included and valued.</p>
+<p>The closing date for entries is 15 January 2027. Full competition details, rules and application forms are available below.</p>
+<p>For further information, please contact <a href="mailto:artcompetition@clonfertgalway.ie" target="_blank" rel="noopener noreferrer">artcompetition@clonfertgalway.ie</a> or telephone <a href="tel:+35391563566" style="color:#1d4ed8;font-weight:600;">091 563566</a> .</p>
+<p>World Youth Day 2027 Seoul -Ages 19-30 Expression of Interest Are you interested in joining our pilgrimage to Korea for World Youth Day 2027? If so, send an email with your name, age and parish to <a href="mailto:dlohan@clonfertgalway.ie" target="_blank" rel="noopener noreferrer">dlohan@clonfertgalway.ie</a> - Travel Dates will be 27th July - 12th August 2027 approx.</p>
+<p>The Galway Cathedral annual Christmas Carol Service takes place on Tuesday 22 December beginning at 7:30pm with Bishop Michael Duignan presiding.</p>
+<p>The Cathedral Choir leads all present in an order of readings and music to celebrate the coming Nativity of the Christ-Child.</p>
+<p>The service lasts about an hour, and all are welcome.</p>
+<p>Greater Ballinasloe Syrian Refugee &amp; Gaza Christmas Appeal 2026 underway. More details <a href="https://www.creideamh.ie/2026-appeal" target="_blank" rel="noopener noreferrer">www.creideamh.ie/2026-appeal</a>. All donations appreciated.</p>
+<p>2027 Church Envelopes are available in the Church Porch. Please collect your box.</p>
+<p>Christmas Mass Times - Christmas Eve December 24th Mass in New Inn Church at 6.30pm</p>
+<p>Christmas Day 25th December Mass at 10am in Bullaun Church.</p>
+<p>May Christ, the light of the world, shine brightly in every home and heart across our parish</p>
+<p>this Christmas. May His love surround you and your families, bringing peace, comfort and</p>
+<p>joy. May the blessing of the Holy Family be with you, with all those dear to you, and with our</p>
+<p>whole parish community. Wishing you a truly holy and blessed Christmas. With prayer and</p>
+<p>every blessing, Fr. Declan.</p>
+<hr>
+<header class="ocr-parish-masthead" id="ocr-parish-taughmaconnell-moore" data-parish-name="Taughmaconnell (Moore)" data-seen-for="2026-12-27" data-also-printed="2026-12-20"><h2 class="ocr-parish-name">Taughmaconnell (Moore)</h2><p class="ocr-parish-date">20/12/2026</p></header>
+<p class="page-label">Page 14</p>
+<p>Christmas Time in Our Parish</p>
+<p>Fourth Sunday of Advent</p>
+<p>Sat 19th 10:30am Roisin Costello</p>
+<p>11:30am Baptism</p>
+<p>1pm Funeral Mass</p>
+<p>5pm Mass in Navan</p>
+<p>Sun 20th 11am Joe &amp; Stephen Grehan</p>
+<p>John Tumulty</p>
+<p>Pat &amp; Brigid Caulfield ~Lugboy</p>
+<p>Peter Stephens~Racepark</p>
+<p>Paddy &amp; Frances Curley</p>
+<p>Aidan &amp; Phyllis Judge</p>
+<p>John Tumulty</p>
+<p>Mon 21st 7:30pm Christmas Confessions in Ballinasloe</p>
+<p>8:30pm Ballinasloe</p>
+<p>Tues 22nd 8:30am Mass</p>
+<p>9am Visitation of the Housebound</p>
+<p>1pm St. Brendan’s</p>
+<p>Wed 23rd 9am Mass</p>
+<p>Thurs 24th Christmas Eve</p>
+<p>6pm Children’s Mass</p>
+<p>12:00 Midnight Mass</p>
+<p>Mike McHugh &amp; Fr. Egan</p>
+<p>Fri 25th 10am Christmas Day</p>
+<p>Sat 26th St. Stephen’s Day</p>
+<p>Sun 27th 11am Feast of the Holy Family</p>
+<p>John, Monica &amp; Jack Cunniffe</p>
+<p>Pat, Eileen &amp; Sean Spellman</p>
+<p>In Gods Loving Arms~Lizzie Keyes</p>
+<p>Just A Thought</p>
+<p>The Gift of Christmas</p>
+<p>A remarkable gift can arrive in an unremarkable package.</p>
+<p>No one expected God to come the way He did.</p>
+<p>Yet the way he came was every bit as important as the coming itself.</p>
+<p>The manger is the message.</p>
+<p>The One who made everything made himself nothing,</p>
+<p>Christ made himself small.</p>
+<p>He made himself dependent upon lungs, a larynx, and legs.</p>
+<p>He experienced hunger and thirst.</p>
+<p>He went through all the normal stages of human development.</p>
+<p>He was taught to walk, stand, wash his face, and dress himself.</p>
+<p>His muscles grew stronger; his hair grew longer.</p>
+<p>His voice cracked when he passed through puberty.</p>
+<p>He was genuinely human.</p>
+<p>In the middle of all the hectic Christmas Season Remember that Jesus is the Reason for the Season. If you take Him to your heart</p>
+<p>He can make a difference</p>
+<p>So</p>
+<p>Rekindle</p>
+<p>Lay Down</p>
+<p>Heal</p>
+<p>Servers: 24th Dec~ Children’s Mass: Shane &amp; Laura Lyons, Kate Butler, Millie</p>
+<p>&amp; Liam Keyes, Zoe Shaughnessy, James McHugh &amp; Amy Grehan</p>
+<p>Midnight Mass: Donal &amp; Niamh Cunniffe, Mia Costello, Cara Daly, Laura &amp; Shane Lyons</p>
+<p>Christmas Day: Daniel Lyons, Ben &amp; Ella May Lynch, Joe &amp; Anna Moore,</p>
+<p>Ronan, James &amp; Adam Creaven, April &amp; Lexie Fox &amp; Sennan Brooks.</p>
+<p>Castlesampson NS: Thanks to our Children &amp; Teachers for their beautiful presentation of Christmas Carols &amp; Nativity Story on Thursday Evening.</p>
+<p>Your contribution will leave a lasting memory to all of us.</p>
+<p>Collection Envelopes: These ae now available and you may take a box for a friend or neighbor who may not be coming to Church.</p>
+<p>Thanks for your generous support to all collections and appeals during 2026. We appreciate all of your generosity.</p>
+<hr>
+<header class="ocr-parish-masthead" id="ocr-parish-tynagh" data-parish-name="Tynagh"><h2 class="ocr-parish-name">Tynagh</h2><p class="ocr-parish-date">27/12/2026</p></header>
+<p class="page-label">Page 15</p>
+<p>‘</p>
+<p>6</p>
+<p>Vi</p>
+<p>SATURDAY 26th/SUNDAY 27th DECEMBER 2026</p>
+<p>Parish Priest: Fr Séamus Bohan –</p>
+<h4 class="b-sub">Tel</h4>
+<p><a href="tel:+353872304493" style="color:#1d4ed8;font-weight:600;">087 2304493</a></p>
+<p>Fr Brendan Kelly –</p>
+<h4 class="b-sub">Tel</h4>
+<p><a href="tel:+353896028911" style="color:#1d4ed8;font-weight:600;">089 6028911</a></p>
+<p>Office details: <a href="mailto:tkaduoffice@gmail.com" target="_blank" rel="noopener noreferrer">tkaduoffice@gmail.com</a>/phone <a href="tel:+353909745113" style="color:#1d4ed8;font-weight:600;">0909745113</a> - Hours: Mon, Thurs. and Friday 10 am to 3 pm</p>
+<p>ST LAWRENCES CHURCH TYNAGH &amp; SACRED HEART CHURCH KILLEEN</p>
+<p>Parish Website: tynaghkilleen.com</p>
+<h4 class="b-sub">Facebook</h4>
+<p>Tynagh &amp; Killeen Parish.</p>
+<p>Eircode: Tynagh Church H62 H580. Killeen Church H53 NW63.</p>
+<p>Defibs: Tynagh NS H62AW74 – Tynagh Hall H62EH70 – Killeen NS H53DP84</p>
+<h3 class="b-head">MASS TIMES AND INTENTIONS</h3>
+<p>Masses</p>
+<p>Livestreamed on parish Facebook page</p>
+<p>Ministers of The Word: Sat 2nd Jan Killeen - Josephine Finnerty</p>
+<p>Sat 9th Jan - Margaret Callanan</p>
+<p>Sat 2nd Jan Tynagh - Pauline McKeon Sat 9th Jan – Mary Killeen</p>
+<p>Eucharistic Ministers: Sat 2nd Jan Killeen - Josephine Finnerty</p>
+<p>Sat 9th Jan – Margaret Callanan</p>
+<p>Sat 2nd Jan Tynagh - Mary Nevin Sat 9th Jan – Gerry Keane</p>
+<p>CHURCH OF THE HOLY FAMILY DUNIRY &amp; CHURCH OF THE ASSUMPTION ABBEY</p>
+<p>Eircode: Abbey Church H62CR62. Duniry Church H62FT54</p>
+<p>Defibs: Holohan’s Shop H62H588 - Abbey NS H62FY64/Duniry Church H62FT54 – Duniry Pitch H62EW62</p>
+<h3 class="b-head">MASS TIMES AND INTENTIONS</h3>
+<p>Masses are transmitted live on Abbey-Duniry Parish Facebook page</p>
+<p>Masses are relayed on radio at 106.5 and where possible are streamed live on Abbey Church Webcam</p>
+<p>Duniry Readers: Sun 27th Dec - Carmel Lawless</p>
+<p>Sun Jan 3rd 2027 - Deirdre Ryan</p>
+<p>Sat 26th Dec</p>
+<p>Killeen 8 pm</p>
+<p>Private Intention Sun 27th Dec</p>
+<p>Tynagh 11 am</p>
+<p>Personal Intention</p>
+<p>Mon 28th Dec</p>
+<p>Tynagh 9.30 am</p>
+<p>Personal Intention Tues 29th Dec</p>
+<p>Killeen 9.30 am</p>
+<p>Personal Intention</p>
+<p>Wedding Tynagh Church 12.30 pm</p>
+<p>Wed 30th Dec</p>
+<p>Tynagh 8 pm</p>
+<p>Personal Intention Thurs 31st Dec</p>
+<p>Killeen 9.30 am</p>
+<p>Personal Intention</p>
+<p>Fri 1st Jan 2027</p>
+<p>Tynagh 11 am</p>
+<p>New Year’s Mass for parishioners at home and abroad</p>
+<p>Sat 2nd Jan</p>
+<p>Killeen 8 pm</p>
+<p>Personal Intention</p>
+<p>Sun 3rd Jan</p>
+<p>Tynagh 11 am</p>
+<p>(i) Kathleen &amp; Johnny Hoban, (Flowerhill) Anniversary.</p>
+<p>(ii) Michael (Junie) McDonagh, (Ballyleen) Anniversary.</p>
+<p>Sat 26th Dec</p>
+<p>Abbey 7 pm</p>
+<p>Private Intention Sunday 27th Dec</p>
+<p>Duniry 10 am</p>
+<p>Patrick &amp; Sarah Finnerty (Clonlee),</p>
+<p>James &amp; Bridie Broderick, (Limehill)</p>
+<h3 class="b-head">Anniversaries</h3>
+<p>Tues 29th Dec</p>
+<p>Wed 30th Dec</p>
+<p>No Mass Thurs 31st Dec</p>
+<p>Duniry 8 pm</p>
+<p>Duniry Church - Private Intention</p>
+<p>Fri 1st Jan 2027</p>
+<p>Abbey 7 pm</p>
+<p>Intentions of Hodgins Family</p>
+<p>Sat 2nd Jan 27</p>
+<p>Abbey 7 pm</p>
+<p>Kathleen Power, (Duniry)</p>
+<h3 class="b-head">Anniversary</h3>
+<p>Sun 3rd Jan</p>
+<p>Duniry 10 am</p>
+<p>Private Intention</p>
+<p>PARISHES OF TYNAGH &amp; KILLEEN – ABBEY &amp; DUNIRY</p>
+<p>Portumna Faith Community Area</p>
+<p>Tynagh &amp; Killeen (Abbey &amp; Duniry)</p>
+<p><a href="https://clonfertgalway.ie/find-your-parish/" target="_blank" rel="noopener noreferrer">https://clonfertgalway.ie/find-your-parish/</a></p>
+<hr>
+<p class="page-label">Page 16</p>
+<p>Eucharistic Ministers: Sun 27th Dec - Eleanor Farrell</p>
+<p>Sun Jan 3rd 2027 - Carmel Lawless</p>
+<p>Congratulations - To Nora Mae Power, Roscam on her baptism and to her parents Kevin and Hannah.</p>
+<p>To Ethan Michael Hodgins, Tomany Beg on his baptism and to his parents Liam and Siobhán.</p>
+<p>Tynagh &amp; Killeen Masses – please note the Church and times of Masses each day of this week.</p>
+<p>Abbey &amp; Duniry Masses – please note the Church and times of Masses for the coming week.</p>
+<p>First Friday Calls Tynagh &amp; Killeen – for January 2027 will take place on Friday 8th January starting at 10 am.</p>
+<p>New Year Greetings – Wishing all our parishioners at home and abroad a very happy, blessed and peaceful New</p>
+<p>Year. May 2027 bring you and your loved one’s health, happiness and many blessings throughout the year.</p>
+<p>Eucharistic Adoration: Every Monday 5-7 pm in Abbey Church.</p>
+<p>Rosary: at 8 pm in Abbey Church (except Saturdays) and relayed on radio 106.5. Rosary and the Divine Mercy</p>
+<p>Chaplet recited before all Masses in Abbey.</p>
+<p>Mass Bookings – Mass bookings and intentions for Abbey, Duniry, Tynagh and Killeen can be booked through the parish office – contact details and office hours at top of Newsletter.</p>
+<p>DIOCESAN NOTICES</p>
+<p>“A Welcoming Church” - Children’s Art Competition Launched for the Dioceses of Clonfert, Galway, Kilmacduagh and Kilfenora.</p>
+<p>The Art Competition is being organised by the Diocesan Safeguarding Committee.</p>
+<p>The Competition invites children and young people to reflect on what it means to be part of a welcoming Church.</p>
+<p>The closing date for entries is 15 January 2027. Full competition details, rules and application forms are available below.</p>
+<p>For further information, please contact <a href="mailto:artcompetition@clonfertgalway.ie" target="_blank" rel="noopener noreferrer">artcompetition@clonfertgalway.ie</a> or telephone <a href="tel:+35391563566" style="color:#1d4ed8;font-weight:600;">091 563566</a> .</p>
+<p>Relationship Counselling. ACCORD Ballinasloe offers a professional, confidential, specialist couple counselling service to couples who would like to improve their relationship.</p>
+<p>For more information or to make an appointment call <a href="tel:+353909643573" style="color:#1d4ed8;font-weight:600;">0909643573</a> / <a href="tel:+353864149033" style="color:#1d4ed8;font-weight:600;">0864149033</a> or email <a href="mailto:Ballinasloe@accord.ie" target="_blank" rel="noopener noreferrer">Ballinasloe@accord.ie</a></p>
+<p>St. Brendan's Education Centre. Abbey St., Loughrea, Co. Galway: Places available in the following course's commencing 4th January 2027: Safety and Health, Care Support, Challenging Behaviour, Activities of a Living Patient, Marketing Practice, Business Administration Skills all Level 5, Word Processing Level 3 Thursday evenings 5-8pm. Please email <a href="mailto:freda.murphy@gretb.ie" target="_blank" rel="noopener noreferrer">freda.murphy@gretb.ie</a> for registration.</p>
+<p>A Weekend Like No Other Catholic Marriage Encounter Weekend St. Mary&#x27;s, Knock, Co. Mayo Friday 9th to Sunday 11th April 2027 This residential weekend starts at 7.30pm on Friday and finishes at 4.30pm on Sunday and is open to all married couples.</p>
+<p>Online booking only at <a href="https://www.marriageencounter.ie" target="_blank" rel="noopener noreferrer">www.marriageencounter.ie</a></p>
+<p>Alzheimer Society of Ireland run a Social Club in Clarinbridge at the SCCUL Sanctuary every Monday from 2 – 4pm.</p>
+<p>Contact Teresa Coen <a href="tel:+353871888177" style="color:#1d4ed8;font-weight:600;">087 188 8177</a> for details or visit <a href="https://www.alzheimer.ie" target="_blank" rel="noopener noreferrer">www.alzheimer.ie</a> for other services and supports.</p>
+<h3 class="b-head">PARISH NOTICES</h3>
+<p>Tynagh NS – Thank You! A huge thank you to everyone who so generously supported our recent Carol Service and Bake Sale.</p>
+<p>We are delighted to announce that a fantastic €1,206.50 was raised for Tynagh NS! Your kindness and generosity are truly appreciated.</p>
+<p>We would like to wish you all a very Merry Christmas and a Happy New</p>
+<p>Year!</p>
+<p>Tynagh/Abbey-Duniry GAA Club – Lotto numbers drawn on 21st December - 6, 18, 26, 28. There was no jackpot winner and 2 match 3’s.</p>
+<p>Next week’s jackpot is €10,500 – draw on Mon 28th December.</p>
+<p>Davitts 50/50 – Congratulations to Anne Keon, Moyglass winner of €724 in last draw. Next draw bumper</p>
+<p>Christmas draw on Monday 28th Dec. Tickets available in local shops, pubs or online. Your continued support is greatly appreciated.</p>
+<p>Tynagh Bingo: Bingo this Sunday 27th December – Jackpot €3000.</p>
+<hr>
+<p>Thought: May the New Year remind us that every dawn brings a new beginning, every day offers a fresh opportunity, and every moment is a gift to be cherished.</p>
+<p>May we walk into 2027 with faith in our heart, hope in God and gratitude for all the blessings we have.</p>
+<hr>
+<header class="ocr-parish-masthead" id="ocr-parish-woodford-looscaun" data-parish-name="Woodford &amp; Looscaun" data-seen-for="2026-12-27" data-also-printed="2026-12-20"><h2 class="ocr-parish-name">Woodford &amp; Looscaun</h2><p class="ocr-parish-date">20/12/2026</p></header>
+<p class="page-label">Page 17</p>
+<p>Parish of Ballinakill/Derrybrien/Parish of Woodford/looscaun</p>
+<p>Portumna Faith Community Area</p>
+<h4 class="b-sub">Tel</h4>
+<p><a href="tel:+353909745021" style="color:#1d4ed8;font-weight:600;">090 9745021</a></p>
+<p>Mob: 087 – 2492898 Email; <a href="mailto:ballinakillderrybrien@clonfertdiocese.ie" target="_blank" rel="noopener noreferrer">ballinakillderrybrien@clonfertdiocese.ie</a></p>
+<p>Saturday / Sunday 19 / 20 December 2026 ‘4th Sunday of Advent’</p>
+<p><a href="https://www.churchmedia.tv/stjohnbaptist" target="_blank" rel="noopener noreferrer">www.churchmedia.tv/stjohnbaptist</a> <a href="https://www.churchmedia.tv/ballinakill" target="_blank" rel="noopener noreferrer">www.churchmedia.tv/ballinakill</a> <a href="https://www.churchmedia.tv/stbrendans" target="_blank" rel="noopener noreferrer">www.churchmedia.tv/stbrendans</a></p>
+<p>St. Joseph’s Church Ballinakill Masses:</p>
+<p>Saturday 19 Dec. 8pm (A) Jim, Kathleen, Martin &amp; Padraig Spain.</p>
+<p>8pm (A) Mick Kennedy.</p>
+<p>Mon. 21 December 11am Requiem Mass; Laurence Leonard RIP.</p>
+<p>Tuesday 22 December No Mass.</p>
+<p>Wednesday 23 December 9.30am.</p>
+<p>Thurs. 24 December Vigil of Christmas; 8pm People of the Parish.</p>
+<p>Sat. 26 December St. Stephen’s Day 11am (A) Angela Connaire.</p>
+<p>8pm (A) Colm Dervan.</p>
+<p>St. Patrick’s Church Derrybrien Masses:</p>
+<p>Sunday 20 December 9.30am.</p>
+<p>Friday 25 December Christmas Day 9.30am (A) Jim Regan.</p>
+<p>Sunday 27 December 9.30am (A) Vincent Walsh.</p>
+<p>Eucharistic Ministers - Ballinakill:</p>
+<p>Sat. 19 Dec. Eugene Casey. Thursday 25 Dec. Christmas Eve;</p>
+<p>Margaret Tuohy. Sat. 26 Dec. St. Stephen’s Day; Phil Flynn.</p>
+<p>Altar Servers:</p>
+<p>19 December Group 2. Thurs. 25 Dec. Christmas Eve; Group 3.</p>
+<p>Saturday 26 December St. Stephen’s Day Group 4.</p>
+<p>Altar Society – December:</p>
+<p>Ballinakill: Mary O’Regan, Anna Daly, Christine O’Connor.</p>
+<p>Derrybrien: Detten Glynn &amp; Family.</p>
+<p>Lotto No’s 5, 8, 10, 15. No Jackpot Winner; €2,500. Win/Share</p>
+<p>€150: Mike Torpey, Gerard Duggan. Next Draw: 21/12 in the Clubhouse.</p>
+<p>Tickets on-line; <a href="https://hubklubfunder.com/TommyLarkinsG" target="_blank" rel="noopener noreferrer">https://hubklubfunder.com/TommyLarkinsG</a> AA Club/lotto usual outlets.</p>
+<p>Draw/results; Facebook Mon. 7pm.</p>
+<p>Davitt’s 50/50 Draw Congratulations Anne Keon, Moyglass:</p>
+<p>Winner of €724 in last week’s draw. Next Draw Christmas Bumper draw Monday 28 Dec. Tickets available; local shops/pubs/online</p>
+<p><a href="https://www.klubfunder.com/Clubs/DavittsCamogie_Club/TicketSales" target="_blank" rel="noopener noreferrer">www.klubfunder.com/Clubs/DavittsCamogie_Club/TicketSales</a></p>
+<p>Thanks for your on-going support. 50/50 Annual Draw Gift Certs; 1</p>
+<p>year ticket(s)/€50/€110 Woodford/Abbey/committee member/Facebook. Tel; Tracey <a href="tel:+353861626085" style="color:#1d4ed8;font-weight:600;">086 1626085</a></p>
+<p>Ailish <a href="tel:+353838439830" style="color:#1d4ed8;font-weight:600;">0838439830</a> . A gift that gives</p>
+<p>all year round/not just Christmas.</p>
+<p>Christmas Visits To Sick And Housebound; Ballinakill Parish:</p>
+<p>Wednesday next 23 December.</p>
+<p>Parish Masses 2027; In Response To Some Suggestions The:</p>
+<p>Parish of Ballinakill/Derrybrien are making changes in Mass times in 2027. From 1 January, weekend mass will be as follows.</p>
+<p>Saturday Derrybrien 8pm. Sunday Ballinakill 9.30am. These changes are experimental in nature/will be reviewed by the Pastoral Council after</p>
+<p>3 months. Parishioners’ views/suggestions are most welcome as we try to work out best policy in both parishes into the future.</p>
+<p>CHRISTMAS MASSES:</p>
+<p>Christmas Eve; Looscaun 6pm. Ballinakill 8pm.</p>
+<p>Christmas Day; Derrybrien 9.30am. Woodford 11am.</p>
+<p>Christmas Sacrament of Reconciliation Services:</p>
+<p>Monday 21 Dec.; 7pm Woodford Church. 8pm Eyrecourt Church.</p>
+<p>Tuesday 22 Dec.; 7pm Ballinakill Church. Any other time on request, Priests’ Christmas Collection:</p>
+<p>This supports the payment of your Priest.</p>
+<p>Planning Sunday Funerals; Given A Reduction In The Number:</p>
+<p>Of available priests/advancing age please note that the Diocesan Council of Priests has asked that Sunday Funerals throughout the Diocese of Clonfert are to take place at the Normal Scheduled</p>
+<h3 class="b-head">Sunday Masses</h3>
+<p>only and not at any other time.</p>
+<p>Galway Cathedral&#x27;s Annual Christmas Carol Service Tues. 22:</p>
+<p>Dec. 7:30pm, Bishop Michael Duignan presiding. All Are Welcome.</p>
+<p>St. John The Baptist Church Woodford Masses:</p>
+<p>Sun. 20 Dec. 11am (A) John &amp; Mary Kate Slattery. Joe &amp; Tom Slattery.</p>
+<p>Jim &amp; Jack Hickey. 11am (A) Mick Fogarty.</p>
+<p>Tues. 22 December 12 noon Requiem Mass; Paddy O’Reilly RIP.</p>
+<p>Friday 25 December Christmas Day; 11am People of the Parish.</p>
+<p>Sun. 27 Dec. 11am (A) Sheila Conroy.</p>
+<p>Altar Society December: Maura Cooney &amp; Jackie Hickey.</p>
+<p>St. Brendan’s Church Looscaun Masses:</p>
+<p>Sat. 19 Dec. 6.30pm (A) Mary Starr, Bolag, Teresa Banham, Peggy</p>
+<p>Forde, Derryoober.</p>
+<p>Monday 21 December No Mass.</p>
+<p>Thursday 24 December Vigil of Christmas; 6pm</p>
+<p>Sat. 26 Dec. St. Stephen’s Day 6.30pm Month’s Mind; Merlin Page.</p>
+<p>6.30pm (A) James, Babe, Eddie, Vincent &amp; Fr. Charlie Mulvihill.</p>
+<p>Altar Society Team 1: Betty Whelan &amp; Maura Tully.</p>
+<p>Woodford / Looscaun Parish Masses Changes In 2027:</p>
+<p>Saturday Woodford 6.30pm. Sunday; Looscaun 11am.</p>
+<p>Magic of Christmas Charity Concert Mon. 21 Dec.</p>
+<p>Shearwater Hotel, Town Band 7.30pm Concert 8pm. Ger Fahy/Seán Keane/ Johnny Brady/Rachel Goode, in aid of East Galway/Midlands Cancer Support Centre/Ballinasloe Social Services Tickets: Around €30; Eventbrite/Tel: <a href="tel:+353909644700" style="color:#1d4ed8;font-weight:600;">090 9644700</a> <a href="tel:+353909630400" style="color:#1d4ed8;font-weight:600;">090 9630400</a> .</p>
+<p>A Christmas Remembrance Tree Has Been Placed At Woodford:</p>
+<p>Gortaganna and Douras cemeteries. You are invited to bring along a red ribbon and tie it to the tree in remembrance of your loved one(s).</p>
+<p>Ministries Required; More Ministers Of The Eucharist/Readers:</p>
+<p>Altar Society members are needed/would be welcome.</p>
+<p>Names can be given to Fr. Pat/any member of the Pastoral Council in either parish.</p>
+<p>The Pastoral Council/Finance Committee Wish To Thank All Those:</p>
+<p>Who contributed to the farewell party for Fr. Kieran O’Rourke.</p>
+<p>He was presented with a Mass Kit, Vestments, a mobile phone and a cash gift.</p>
+<p>A Welcoming Church Children’s Art Competition Organised By:</p>
+<p>Diocesan Safeguarding Committee, invites children/young people to reflect on what it means to be part of a welcoming Church.</p>
+<p>Through their artwork, we hope they will share their own experiences of belonging/express how our churches can be places where everyone feels included/valued.</p>
+<p>Closing date; 15 Jan. 2027. Rules/details /application; <a href="mailto:artcompetition@clonfertgalway.ie" target="_blank" rel="noopener noreferrer">artcompetition@clonfertgalway.ie</a> Tel; <a href="tel:+35391563566" style="color:#1d4ed8;font-weight:600;">091 563566</a> .</p>
+<p>Many Thanks For Your Generous Contributions To Mary’s Meals:</p>
+<p>Coffee Morning in Tynagh raising €2,511 Which will feed/educate 114 children for a year.</p>
+<p>Your support is greatly appreciated Thank You For Supporting Our Recent ‘Thank You For The Music’:</p>
+<p>Which sold out 3 nights in Nov. at Gort Town Hall in Aid of QUEST Brain Injury, Galway in Association with The Wild Swan Theatre</p>
+<p>Company. Local musicians/artists/hilarious comedy/CD launch by Alanna Kenny Flaherty.</p>
+<p>Delighted to announce that they raised €6,500. Wishing you all a very Happy Christmas &amp; Healthy New Year.</p>
+<p>Mary’s Meals Feed A Child This Christmas Provides Life-changing:</p>
+<p>School meals. <a href="https://www.marysmeals.ie" target="_blank" rel="noopener noreferrer">www.marysmeals.ie</a></p>
+<h4 class="b-sub">Tel</h4>
+<p>01 853 5163. Every donation is greatly appreciated. Thank you.</p>
+<p>“Happy Christmas”</p>
+<p>Every Blessing On All Our Parishioners</p>
+<p>A Warm Welcome To All Who Are Visiting Our Parishes</p>
+<p>Over The Christmas Season.</p></div>
+    <p class="note-box">Made automatically from the newsletter PDF. Irish (Gaeilge) and English preserved as printed. Check mass times and names against the original PDF.</p>
+  </div>
+  <script>
+    (function () {
+      try {
+        if (new URLSearchParams(window.location.search).get('embed') === '1') {
+          document.body.classList.add('embed-mode');
+        }
+      } catch (e) {}
+    })();
+    (function () {
+      var KEY = 'ph_ocr_scale';
+      var percents = [75, 85, 100, 115, 130, 150, 175, 200];
+      var root = document.getElementById('ocr-text');
+      var label = document.getElementById('ocr-zoom-pct');
+      if (!root) return;
+      function apply(pct) {
+        root.style.setProperty('--ocr-scale', String(pct / 100));
+        if (label) label.textContent = pct + '%';
+        try { localStorage.setItem(KEY, String(pct)); } catch (e) {}
+      }
+      var saved = 100;
+      try {
+        var raw = localStorage.getItem(KEY);
+        if (raw) {
+          var n = parseFloat(raw);
+          if (n > 0 && n < 3) saved = Math.round(n * 100);
+          else if (n >= 50 && n <= 250) saved = Math.round(n);
+        }
+      } catch (e) {}
+      if (percents.indexOf(saved) < 0) {
+        saved = percents.reduce(function (best, p) {
+          return Math.abs(p - saved) < Math.abs(best - saved) ? p : best;
+        }, 100);
+      }
+      apply(saved);
+      document.querySelectorAll('[data-ocr-zoom]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var dir = parseInt(btn.getAttribute('data-ocr-zoom'), 10) || 0;
+          var idx = percents.indexOf(saved);
+          if (idx < 0) idx = percents.indexOf(100);
+          idx = Math.max(0, Math.min(percents.length - 1, idx + dir));
+          saved = percents[idx];
+          apply(saved);
+        });
+      });
+    })();
+    (function () {
+      const ocrRoot = document.getElementById('ocr-text');
+      const ocrSearch = document.getElementById('ocr-search');
+      const clearSearch = document.getElementById('clear-search');
+      const matchCount = document.getElementById('ocr-match-count');
+      const prevMatchBtn = document.getElementById('ocr-prev');
+      const nextMatchBtn = document.getElementById('ocr-next');
+      if (!ocrRoot || !ocrSearch) return;
+      const originalHtml = ocrRoot.innerHTML;
+      let ocrMatches = [];
+      let currentMatchIndex = -1;
+      function escapeRegExp(text) {
+        return text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      }
+      function scrollToMatch(idx) {
+        if (!ocrMatches.length || idx < 0 || idx >= ocrMatches.length) return;
+        ocrMatches.forEach((mark) => mark.classList.remove('search-active'));
+        ocrMatches[idx].classList.add('search-active');
+        ocrMatches[idx].scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+      function updateMatchUi() {
+        const total = ocrMatches.length;
+        if (!total) {
+          matchCount.textContent = '0 matches';
+          prevMatchBtn.disabled = true;
+          nextMatchBtn.disabled = true;
+          return;
+        }
+        matchCount.textContent = `${currentMatchIndex + 1} of ${total} matches`;
+        prevMatchBtn.disabled = false;
+        nextMatchBtn.disabled = false;
+      }
+      function applySearch(query) {
+        ocrRoot.innerHTML = originalHtml;
+        ocrMatches = [];
+        currentMatchIndex = -1;
+        if (!query) {
+          clearSearch.hidden = true;
+          updateMatchUi();
+          return;
+        }
+        clearSearch.hidden = false;
+        const regex = new RegExp(escapeRegExp(query), 'gi');
+        const walker = document.createTreeWalker(ocrRoot, NodeFilter.SHOW_TEXT, null);
+        const nodes = [];
+        while (walker.nextNode()) {
+          const node = walker.currentNode;
+          if (node.parentElement && node.parentElement.tagName !== 'MARK' && node.nodeValue.trim()) nodes.push(node);
+        }
+        nodes.forEach((node) => {
+          const text = node.nodeValue;
+          regex.lastIndex = 0;
+          if (!regex.test(text)) return;
+          regex.lastIndex = 0;
+          const fragment = document.createDocumentFragment();
+          let lastIndex = 0;
+          let match;
+          while ((match = regex.exec(text)) !== null) {
+            if (match.index > lastIndex) fragment.appendChild(document.createTextNode(text.slice(lastIndex, match.index)));
+            const mark = document.createElement('mark');
+            mark.textContent = match[0];
+            fragment.appendChild(mark);
+            ocrMatches.push(mark);
+            lastIndex = match.index + match[0].length;
+          }
+          if (lastIndex < text.length) fragment.appendChild(document.createTextNode(text.slice(lastIndex)));
+          node.parentNode.replaceChild(fragment, node);
+        });
+        ocrRoot.querySelectorAll('details.parish-block').forEach((details) => {
+          details.open = Boolean(details.querySelector('mark'));
+        });
+        if (ocrMatches.length) {
+          currentMatchIndex = 0;
+          scrollToMatch(currentMatchIndex);
+        }
+        updateMatchUi();
+      }
+      ocrSearch.addEventListener('input', (e) => applySearch(e.target.value.trim()));
+      clearSearch.addEventListener('click', () => { ocrSearch.value = ''; applySearch(''); ocrSearch.focus(); });
+      prevMatchBtn.addEventListener('click', () => {
+        if (!ocrMatches.length) return;
+        currentMatchIndex = (currentMatchIndex - 1 + ocrMatches.length) % ocrMatches.length;
+        updateMatchUi();
+        scrollToMatch(currentMatchIndex);
+      });
+      nextMatchBtn.addEventListener('click', () => {
+        if (!ocrMatches.length) return;
+        currentMatchIndex = (currentMatchIndex + 1) % ocrMatches.length;
+        updateMatchUi();
+        scrollToMatch(currentMatchIndex);
+      });
+      ocrSearch.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' && ocrMatches.length) {
+          e.preventDefault();
+          currentMatchIndex = (currentMatchIndex + 1) % ocrMatches.length;
+          updateMatchUi();
+          scrollToMatch(currentMatchIndex);
+        }
+      });
+    })();
+    
+    (function () {
+      function syncOcrSearchSticky() {
+        var chrome = document.querySelector('.ocr-sticky-chrome');
+        var input = document.getElementById('ocr-search');
+        if (!chrome || !input) return;
+        var active = Boolean((input.value || '').trim());
+        chrome.classList.toggle('is-searching', active);
+        document.documentElement.classList.toggle('is-ocr-searching', active);
+      }
+      document.addEventListener('input', function (event) {
+        if (event.target && event.target.id === 'ocr-search') syncOcrSearchSticky();
+      }, true);
+      document.addEventListener('click', function (event) {
+        if (event.target && event.target.id === 'clear-search') {
+          window.setTimeout(syncOcrSearchSticky, 0);
+        }
+      }, true);
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', syncOcrSearchSticky);
+      } else {
+        syncOcrSearchSticky();
+      }
+    })();
+    
+    
+    (function () {
+      function boot() {
+        var btn = document.getElementById('scroll-top-btn');
+        if (!btn) {
+          if (!document.body) return;
+          btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'scroll-top-btn';
+          btn.id = 'scroll-top-btn';
+          btn.setAttribute('aria-label', 'Back to top');
+          btn.textContent = '↑';
+          document.body.appendChild(btn);
+        }
+        function innerBoxes() {
+          return Array.prototype.slice.call(
+            document.querySelectorAll('.pdf-inpage-pages, #ocr-panel')
+          );
+        }
+        function maxInnerScroll() {
+          return innerBoxes().reduce(function (max, el) {
+            return Math.max(max, el.scrollTop || 0);
+          }, 0);
+        }
+        function shown() {
+          var y = window.scrollY || document.documentElement.scrollTop || 0;
+          btn.classList.toggle('is-visible', y > 80 || maxInnerScroll() > 16);
+        }
+        function shownSoon() {
+          shown();
+          if (window.requestAnimationFrame) window.requestAnimationFrame(shown);
+          else window.setTimeout(shown, 16);
+        }
+        function bindBox(el) {
+          if (!el || el.getAttribute('data-pp-scroll-top') === '1') return;
+          el.setAttribute('data-pp-scroll-top', '1');
+          el.addEventListener('scroll', shownSoon, { passive: true });
+        }
+        function bindBoxes() {
+          innerBoxes().forEach(bindBox);
+          shown();
+        }
+        window.parishPressBindScrollTopBoxes = bindBoxes;
+        if (btn.getAttribute('data-pp-bound') !== 'inner-2') {
+          btn.setAttribute('data-pp-bound', 'inner-2');
+          var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          window.addEventListener('scroll', shownSoon, { passive: true });
+          document.addEventListener('scroll', shownSoon, { capture: true, passive: true });
+          document.addEventListener('wheel', shownSoon, { capture: true, passive: true });
+          document.addEventListener('touchmove', shownSoon, { capture: true, passive: true });
+          if (window.MutationObserver && document.body) {
+            new MutationObserver(bindBoxes).observe(document.body, { childList: true, subtree: true });
+          }
+          btn.addEventListener('click', function () {
+            var behavior = reduce ? 'auto' : 'smooth';
+            window.scrollTo({ top: 0, behavior: behavior });
+            innerBoxes().forEach(function (el) {
+              el.scrollTop = 0;
+              if (el.scrollTo) el.scrollTo({ top: 0, behavior: behavior });
+            });
+            window.setTimeout(shown, reduce ? 0 : 400);
+          });
+        }
+        bindBoxes();
+      }
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', boot);
+      } else {
+        boot();
+      }
+    })();
+    
+  </script>
+  <button type="button" class="scroll-top-btn" id="scroll-top-btn" aria-label="Back to top">↑</button>
+</body>
+</html>
