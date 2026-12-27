@@ -1,10 +1,10 @@
-# Run tests — run 52156436868
+# Run tests — run 52157513908
 
 - Title: Add New Year and Epiphany times from the 27/12 newsletters
-- Event: pull_request · branch claude/new-year-overlay · commit 37983b88
-- Started: 2026-12-27T19:01:07Z · updated: 2026-12-27T19:05:41Z
+- Event: pull_request · branch claude/new-year-overlay · commit 314bfd27
+- Started: 2026-12-27T19:09:39Z · updated: 2026-12-27T19:15:44Z
 - Result: **failure**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/52156436868
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/52157513908
 
 ## Jobs
 
@@ -15,4 +15,4 @@
 
 - failure: 1
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/52156436868) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/52157513908) for details.
