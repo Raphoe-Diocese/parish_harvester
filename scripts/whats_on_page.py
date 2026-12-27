@@ -41,8 +41,11 @@ def _on(day: str, **more) -> dict:
     return {"date": day, **more}
 
 
-def _each(*days: str, back: str = "", pdf_heading: str = "") -> dict:
-    return {"weekly": list(days), **({"from": back} if back else {}),
+def _each(*days: str, back: str = "", off: tuple = (), once: tuple = (), pdf_heading: str = "") -> dict:
+    """``back``: the printed day it starts again. ``off``: printed days it is not on.
+    ``once``: (day, note) when the printed time is for that one day only."""
+    return {"weekly": list(days), **({"from": back} if back else {}), **({"off": list(off)} if off else {}),
+            **({"time_on": {"date": once[0], "note": once[1]}} if once else {}),
             **({"pdf_heading": pdf_heading} if pdf_heading else {})}
 
 
@@ -53,7 +56,7 @@ SPEC = [
     ("community", "Quiz night", "9pm", "Highlands Hotel", _on("2026-12-29"), "gl:@are hosting a quiz+2"),
     ("community", "Table Quiz Night", "9.00 o'clock", "The Viking House, Kincasslagh",
      _on("2026-12-29"), "kc:@Table Quiz+1;tc:@TABLE QUIZ+1"),
-    ("community", "Inver Rowing Club", "9.30pm", "The Rising Tide", _on("2026-12-29"), "in:110-111"),
+    ("community", "Inver Rowing Club are holding a quiz night", "9.30pm", "The Rising Tide", _on("2026-12-29"), "in:110-111"),
     ("community", "Pro-life witness", "1-2pm", "Letterkenny Hospital roundabout", _on("2027-01-01"), "in:108-109"),
     ("community", "Bingo", "8:30pm", "The Bluestack Centre, Drimarone", _on("2027-01-06"), "in:@BLUESTACK+3"),
     ("community", "Quiz", "", "", _on("2027-01-08"), "gf:100-101"),
@@ -114,14 +117,18 @@ SPEC = [
      _each("wednesday"), "kb:51-53"),
     ("church", "Eucharistic Adoration", "after 10am Mass", "St. Columba’s", _each("monday"), "kc:76"),
     ("church", "Eucharistic Adoration", "11-12 noon", "St. Mary’s", _each("wednesday"), "kc:76"),
-    ("church", "Eucharistic Adoration", "10am – 7pm", "Newtown", _each("wednesday", back="2027-01-06"), "nk:56"),
+    ("church", "Eucharistic Adoration", "10am – 7pm", "Newtown", _each("wednesday", back="2027-01-06", once=("2027-01-06", "earlier finishing time that week")), "nk:56"),
     ("church", "Adoration", "", "Killea", _each("friday", back="2027-01-08"), "nk:57"),
     ("church", "Adoration", "1pm – 6pm", "St. Baithin’s in St. Johnston", _each(), "nk:61"),
     ("church", "Adoration", "10.30am - 10.00pm", "", _each("thursday"), "st:21"),
     ("church", "Eucharistic Adoration", "", "", _each("tuesday", "thursday", back="2027-01-05"), "tw:164-167"),
     ("church", "Adoration", "from 7 p.m. And finishing at 9 p.m.", "Oratory", _each(), "gf:31-34"),
-    ("church", "Eucharistic Adoration", "", "",
-     _each("tuesday", "thursday", "friday", pdf_heading="Eucharistic Adoration"), "in:79,97-99"),
+    ("church", "Eucharistic Adoration", "", "Frosses",
+     _each("tuesday", off=("2026-12-29",), pdf_heading="Eucharistic Adoration"), "in:97,79"),
+    ("church", "Eucharistic Adoration", "", "Ardaghey",
+     _each("thursday", back="2027-01-07", pdf_heading="Eucharistic Adoration"), "in:98"),
+    ("church", "Eucharistic Adoration", "", "Mountcharles",
+     _each("friday", off=("2027-01-01",), pdf_heading="Eucharistic Adoration"), "in:99"),
     ("church", "Adoration", "", "", _each("thursday", back="2027-01-07"), "fa:73-74"),
     ("church", "The Holy Rosary", "before Mass", "",
      _each("tuesday", "wednesday", "thursday", "friday", "sunday"), "an:26"),
@@ -141,17 +148,16 @@ SPEC = [
 ]
 
 # (club, source, numbers, draw date, jackpot): the last three exactly as printed, '' when not printed.
+# Clubs that print no numbers are left out. DRAWN_ON is the printed draw date, where one is needed.
 LOTTO = [
     ("CLG Ghleann Fhinne", "gf:71-72", "6-4-7-5-1-2-3-8", "Tuesday 8th December",
      "The jackpot next week is €10,000"),
-    ("Glenfin Area Council", "gf:105-108", "", "", ""),
     ("St Naul's", "in:104-105", "1-4-7-2-5-6-3", "13 Nollaig", "jackpot €13,360"),
-    ("Ionad Naomh Fionnán", "fa:86-87", "", "", ""),
     ("CLG Chloich Cheann Fhaola", "fa:91-93", "16,8,18,6,21,12", "", "The jackpot is now €3,900"),
     ("Cloughaneely Junior Band", "fa:100-103", "4-7-9-13-14-19", "", "This weeks jackpot €4400"),
-    ("EDENINFAGH CHURCH / HALL FUNDRAISER", "gl:70-77", "", "", ""),
 ]
 LOTTO_PRINTED = ("numbers", "drawn", "jackpot")
+DRAWN_ON = {"Tuesday 8th December": "2026-12-08"}
 
 
 def _norm(text: str) -> str:
@@ -209,7 +215,10 @@ def build() -> dict:
             card["graves"] = True
         cards.append(card)
     for club, spec, *printed_bits in LOTTO:
-        lotto.append({"club": club, **dict(zip(LOTTO_PRINTED, printed_bits)), "sources": sources(spec)})
+        row = {"club": club, **dict(zip(LOTTO_PRINTED, printed_bits)), "sources": sources(spec)}
+        if row["drawn"] in DRAWN_ON:
+            row["drawn_on"] = DRAWN_ON[row["drawn"]]
+        lotto.append(row)
     for row in cards + lotto:
         for field in ("heading", "time", "place", "club", *LOTTO_PRINTED):
             if row.get(field) and row[field] != row.get("pdf_heading") and not printed(row[field], row):
@@ -229,7 +238,47 @@ def load(directory: Path) -> dict | None:
     except (OSError, ValueError) as error:
         print(f"::warning::What's on page list not read: {type(error).__name__}")
         return None
-    return data if data.get("schema_version") == 1 else None
+    try:
+        _check(data)
+    except Exception as error:
+        print(f"::warning::What's on page list not read: not in the expected shape ({type(error).__name__}: {error})")
+        return None
+    return data
+
+
+def _check(data: dict) -> None:
+    """Raise unless every part the page reads is there and in the right form."""
+    def need(ok: bool, what: str) -> None:
+        if not ok:
+            raise ValueError(what)
+
+    need(isinstance(data, dict) and data.get("schema_version") == 1, "schema_version")
+    for name, kind in (("newsletters", dict), ("cards", list), ("lotto", list)):
+        need(isinstance(data.get(name), kind), name)
+    for day in data["newsletters"].values():
+        date.fromisoformat(day)
+    for row, label in [(c, "heading") for c in data["cards"]] + [(r, "club") for r in data["lotto"]]:
+        need(isinstance(row.get(label), str) and bool(row[label]), label)
+        need(bool(row["sources"]), "sources")
+        for source in row["sources"]:
+            need(isinstance(source["parish"], str) and bool(source["lines"])
+                 and all(isinstance(line, str) for line in source["lines"]), "source")
+            date.fromisoformat(source["newsletter"])
+    for card in data["cards"]:
+        need(card.get("group") in dict(GROUPS), "group")
+        if "weekly" in card:
+            need(all(d in WEEKDAYS for d in card["weekly"]), "weekly")
+        elif "monthly" in card:
+            need(len(card["monthly"]) == 2, "monthly")
+        elif "dates" not in card:
+            date.fromisoformat(card["date"])
+        for day in [card.get(k) for k in ("date", "until", "until_trip", "from", "drawn_on")] + \
+                (card.get("dates") or []) + (card.get("off") or []) + [(card.get("time_on") or {}).get("date")]:
+            if day is not None:
+                date.fromisoformat(day)
+    for row in data["lotto"]:
+        if row.get("drawn_on"):
+            date.fromisoformat(row["drawn_on"])
 
 
 # ── Dates ────────────────────────────────────────────────────────────────
@@ -255,11 +304,17 @@ def when(card: dict, today: date) -> tuple[date | None, str] | None:
     """(sort date, words for the day). Date None is a regular item; nothing at all means it is over."""
     if "weekly" in card:
         days = _weekdays(card["weekly"])
-        back = card.get("from")  # printed as the day a paused item starts again
+        back = card.get("from")
         if back and today < date.fromisoformat(back):
             start = _short(date.fromisoformat(back), today)
             return None, f"{days}, from {start}" if days else f"Resumes {start}"
-        return None, days or ("" if "resume" in card.get("time", "") else "Day not printed")
+        if not days:
+            if back:
+                return None, f"Resumed {_short(date.fromisoformat(back), today)}"
+            return None, "" if "resume" in card.get("time", "") else "Day not printed"
+        if off := [_short(d, today) for d in map(date.fromisoformat, card.get("off") or []) if d >= today]:
+            days += f", not {' or '.join(off)}"
+        return None, days
     if "monthly" in card:
         which, weekday = card["monthly"]
         return None, f"{which.title()} {weekday.title()} of the month"
@@ -320,7 +375,7 @@ STYLE = """<style>
     .wo-lotto li { padding: 5px 0; border-bottom: 1px solid #e8efee; }
     .wo-lotto li:last-child { border: 0; }
     .wo-lotto li > span, .wo-lotto small { display: block; }
-    .wo-lotto small, .wo-none { color: #5b6a75; }
+    .wo-lotto small { color: #5b6a75; }
     .wo-numbers { font-size: 1.15rem; font-weight: 700; letter-spacing: .03em; color: #0d5a4f; overflow-wrap: anywhere; }
   </style>
 """
@@ -367,17 +422,26 @@ def _quotes(card: dict) -> str:
     return body
 
 
-def _row(card: dict, day: str) -> str:
+def _time(card: dict, today: date) -> str:
+    """The printed time. One printed for a single day says so, and goes once that day is past."""
+    time_ = card.get("time") or ""
+    if once := card.get("time_on"):
+        day = date.fromisoformat(once["date"])
+        return f"on {_short(day, today)} {time_} ({once['note']})" if day >= today else ""
+    return time_
+
+
+def _row(card: dict, day: str, today: date) -> str:
     """One line of the adoration and prayer list."""
-    facts = " · ".join(x for x in (day, card.get("time"), card.get("place")) if x)
+    facts = " · ".join(x for x in (day, _time(card, today), card.get("place")) if x)
     return (f'<details class="wo-card" data-group="church"><summary><span class="wo-head">{html.escape(_title(card["heading"]))}</span> '
             f'<span class="wo-when">{html.escape(facts)}</span></summary><div class="wo-body">{_quotes(card)}</div></details>')
 
 
-def _prayer_list(items: list[tuple]) -> str:
+def _prayer_list(items: list[tuple], today: date) -> str:
     parishes: dict[str, list[str]] = {}
     for _, words, card in items:
-        parishes.setdefault(card["shown"][0][1]["name"], []).append(_row(card, words))
+        parishes.setdefault(card["shown"][0][1]["name"], []).append(_row(card, words, today))
     return ('<section class="wo-section"><h2>Adoration and prayer</h2><div class="wo-list">'
             + "".join(f'<div class="wo-parish"><h3>{html.escape(name)}</h3>{"".join(rows)}</div>'
                       for name, rows in sorted(parishes.items(), key=lambda kv: kv[0].casefold()))
@@ -438,14 +502,23 @@ def _usual(event: dict, today: date) -> tuple[date | None, str, dict]:
     return day, _short(day, today) if day else "", {"group": "community", "heading": heading, "shown": shown}
 
 
-def _lotto_row(row: dict, parish: dict) -> str:
+def _jackpot(row: dict, newsletter: str, today: date) -> str:
+    """The printed jackpot, unless it speaks of a week ("this week", "next week") that has passed."""
+    jackpot = row.get("jackpot") or ""
+    if week := re.search(r"\b(this|next) week", jackpot, re.I):
+        start = date.fromisoformat(row.get("drawn_on") or newsletter)
+        if today > start + timedelta(7 if week[1].lower() == "next" else 6):
+            return ""
+    return jackpot
+
+
+def _lotto_row(row: dict, parish: dict, newsletter: str, today: date) -> str:
     """Numbers, draw date and jackpot as printed. No winners' names."""
     club = row["club"].title() if row["club"].isupper() else row["club"]
-    bits = [f'<span class="wo-numbers">{html.escape(row["numbers"])}</span>' if row.get("numbers")
-            else '<span class="wo-none">No numbers printed</span>']
+    bits = [f'<span class="wo-numbers">{html.escape(row["numbers"])}</span>']
     if row.get("drawn"):
         bits.append(f'<span>Draw: {html.escape(row["drawn"])}</span>')
-    if jackpot := row.get("jackpot"):
+    if jackpot := _jackpot(row, newsletter, today):
         bits.append(f'<span>{html.escape(jackpot[0].upper() + jackpot[1:])}</span>')
     return (f'<li><strong>{html.escape(club)}</strong>{"".join(bits)}'
             f'<small>newsletter dated {html.escape(parish["date_uk"])} · '
@@ -500,11 +573,12 @@ def body(data: dict, covered: dict, usual: list[dict], today: date, top: str) ->
             out.append(f'<section class="wo-section"><h2>{title}</h2>'
                        + "".join(_card(card, words) for _, words, card in items) + "</section>")
     if prayer:
-        out.append(_prayer_list(prayer))
+        out.append(_prayer_list(prayer, today))
     rows = []
     for row in data["lotto"]:
-        for _, parish in _shown(row, covered)[:1]:
-            rows.append(_lotto_row(row, parish))
+        for source, parish in _shown(row, covered)[:1]:
+            if row.get("numbers"):
+                rows.append(_lotto_row(row, parish, source["newsletter"], today))
     if rows:
         out.append(f'<aside class="wo-lotto"><h2>Lotto and club draws</h2><ul>{"".join(rows)}</ul></aside>')
     out.append('<div id="pp-share-here"></div>')  # share.js puts its button here, not floating over entries

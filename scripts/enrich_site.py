@@ -4351,8 +4351,9 @@ def _whats_on_cards(data: dict, name: str, slug: str, entry: dict, today: date, 
     layout = whats_on_page.load(WHATS_ON_DIR)
     if not layout:
         return ""
+    with_cards = {source["parish"] for card in layout["cards"] for source in card["sources"]}
     covered = {key: read for key, read in data["parishes_read"].get("raphoe", {}).items()
-               if _picked_covers({"newsletters": layout["newsletters"], "events": layout["cards"] + layout["lotto"]},
+               if key in with_cards and _picked_covers({"newsletters": layout["newsletters"], "events": layout["cards"] + layout["lotto"]},
                                  key, {"bulletin_date_uk": read[0]["date_uk"]}, read[2])}
     if not covered:
         return ""
@@ -4390,7 +4391,12 @@ def build_events(site: Path, status: dict, today: date) -> int:
                 "dances, coffee mornings, courses and concerts.")
         out = site / "events" / slug / "index.html"
         out.parent.mkdir(parents=True, exist_ok=True)
-        page = _whats_on_cards(data, name, slug, entry, today, title, desc) if slug == "raphoe" else ""
+        page = ""
+        if slug == "raphoe":
+            try:
+                page = _whats_on_cards(data, name, slug, entry, today, title, desc)
+            except Exception as error:  # a bad list must never stop the build: the old layout is shown
+                print(f"::warning::What's on card layout skipped: {type(error).__name__}: {error}")
         page = _add_share(page or _page_shell(title, desc, f"{BASE}/events/{slug}/",
                                               _events_body(name, slug, groups, weekly)))
         if slug == "raphoe":
