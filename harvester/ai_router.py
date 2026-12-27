@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-"""Multi-provider AI router — Gemini Flash → Groq Llama → Mistral.
+"""Multi-provider AI router — Gemini Flash and Groq (both free).
 
 All providers are FREE tier only.  No paid dependencies.
 
@@ -37,29 +37,19 @@ GEMINI_URL = (
 )
 
 # ---------------------------------------------------------------------------
-# Groq (free tier — LLaMA 3.3 70B, 30 req/min)
+# Groq (free tier: each model has its own small per-minute and daily allowance)
 # ---------------------------------------------------------------------------
 GROQ_URL = "https://api.groq.com/openai/v1/chat/completions"
-GROQ_MODEL = "llama-3.3-70b-versatile"
-# Tried in order. 02/12/2026: every events call got "HTTP Error 404" from
-# llama-3.3-70b-versatile, so all ~1,300 parishes fell through to Gemini and
-# used up its free daily OCR allowance. Override with GROQ_TEXT_MODELS.
+GROQ_MODEL = "openai/gpt-oss-120b"
+# Tried in order. Override with GROQ_TEXT_MODELS. The two Llama models were
+# taken off on 27/12/2026: the free plan answered "Not Found" on every run.
 GROQ_TEXT_MODELS = (
     GROQ_MODEL,
-    "openai/gpt-oss-120b",
     "openai/gpt-oss-20b",
-    "llama-3.1-8b-instant",
     # qwen/qwen3.8-27b left out on purpose (03/12/2026): it is the OCR
     # vision model, and events text used up its 200,000 daily tokens
     # before the scanned pages were read.
 )
-
-# ---------------------------------------------------------------------------
-# Mistral (free tier — rate limited ~1 req/sec)
-# ---------------------------------------------------------------------------
-MISTRAL_URL = "https://api.mistral.ai/v1/chat/completions"
-MISTRAL_MODEL = "mistral-small"
-
 
 _GEMINI_WORKING: str | None = None
 _GEMINI_CALLS = 0
@@ -102,34 +92,6 @@ def _gemini(prompt: str, api_key: str) -> str | None:
     return None
 
 
-def _openai_compat(prompt: str, api_key: str, url: str, model: str, label: str) -> str | None:
-    """Shared helper for Groq and Mistral (both use OpenAI-compatible API)."""
-    payload = {
-        "model": model,
-        "messages": [{"role": "user", "content": prompt}],
-        "temperature": 0.1,
-    }
-    req = request.Request(
-        url,
-        data=json.dumps(payload).encode("utf-8"),
-        method="POST",
-        headers={
-            "Authorization": f"Bearer {api_key}",
-            "Content-Type": "application/json",
-            # Groq's edge answers 403 to the default "Python-urllib" agent
-            # (every call on 01/12/2026); a normal agent string is accepted.
-            "User-Agent": "parishpress-harvester/1.0 (+https://www.parishpress.ie/)",
-        },
-    )
-    try:
-        with request.urlopen(req, timeout=TIMEOUT_SECONDS) as resp:
-            body = json.loads(resp.read().decode("utf-8"))
-        return body["choices"][0]["message"]["content"]
-    except Exception as exc:  # noqa: BLE001
-        logger.warning("%s AI provider failed: %s", label, exc)
-        return None
-
-
 _GROQ_WORKING: str | None = None
 _GROQ_DEAD = False
 _GROQ_MISSING: set[str] = set()
@@ -137,6 +99,8 @@ _GROQ_NEXT = 0
 _GROQ_RESTING_UNTIL = 0.0
 # When every Groq model is at its per-minute limit, leave Groq alone this long.
 GROQ_REST_SECONDS = 20.0
+# Told to wait longer than this, a model is left alone for the rest of the run.
+GROQ_SPENT_WAIT_SECONDS = 120.0
 
 
 def _groq_text_models() -> list[str]:
@@ -173,13 +137,13 @@ def _groq(prompt: str, api_key: str) -> str | None:
             _GROQ_WORKING = model
             _GROQ_NEXT = position
             return result
-        if status == "missing":
+        if status in ("missing", "spent"):
             _GROQ_MISSING.add(model)
         elif status == "busy":
             busy += 1
     alive = [m for m in _groq_text_models() if m not in _GROQ_MISSING]
     if not alive:
-        logger.warning("Groq AI provider: no model in the list exists — Groq off for this run")
+        logger.warning("Groq AI provider: no model left to ask — Groq off for this run")
         _GROQ_DEAD = True
     elif busy == len(models):
         _GROQ_RESTING_UNTIL = time.monotonic() + GROQ_REST_SECONDS
@@ -190,7 +154,7 @@ def _groq(prompt: str, api_key: str) -> str | None:
 def _openai_compat_status(
     prompt: str, api_key: str, url: str, model: str, label: str
 ) -> tuple[str | None, bool]:
-    """Like :func:`_openai_compat`; status is ok, missing (404), busy (429) or error."""
+    """One Groq call; status is ok, missing (404), busy (429, short wait), spent (429, long wait) or error."""
     payload = {
         "model": model,
         "messages": [{"role": "user", "content": prompt}],
@@ -234,7 +198,14 @@ def _openai_compat_status(
         logger.warning("%s AI provider failed (%s): %s", label, model, exc)
         if missing:
             return None, "missing"
-        return None, "busy" if exc.code == 429 else "error"
+        if exc.code != 429:
+            return None, "error"
+        try:
+            wait = float(exc.headers.get("retry-after") or 0)
+        except (AttributeError, ValueError):
+            wait = 0.0
+        # A long wait means today's allowance is used up, not a busy minute.
+        return None, "spent" if wait > GROQ_SPENT_WAIT_SECONDS else "busy"
     except Exception as exc:  # noqa: BLE001
         logger.warning("%s AI provider failed (%s): %s", label, model, exc)
         return None, "error"
@@ -263,12 +234,6 @@ def call_ai(prompt: str) -> tuple[str | None, str | None]:
         result = _gemini(prompt, gemini_key)
         if result is not None:
             return result, "gemini"
-
-    mistral_key = os.getenv("MISTRAL_API_KEY", "").strip()
-    if mistral_key:
-        result = _openai_compat(prompt, mistral_key, MISTRAL_URL, MISTRAL_MODEL, "Mistral")
-        if result is not None:
-            return result, "mistral"
 
     logger.error("No AI provider available (no API keys set or all failed)")
     return None, None
