@@ -38,10 +38,10 @@ def test_a_paragraph_that_is_not_there_is_noticed():
 def _readers(monkeypatch, **answers):
     """Only these readers have a key; each gives its answer and is counted."""
     asked: list[str] = []
-    for key in ("GEMINI_API_KEY", "GROQ_API_KEY", "GITHUB_TOKEN", "OPENAI_API_KEY", "OCR_SPACE_API_KEY"):
+    for key in ("GEMINI_API_KEY", "GROQ_API_KEY", "OCR_SPACE_API_KEY"):
         monkeypatch.delenv(key, raising=False)
     names = {"gemini": ("GEMINI_API_KEY", "ocr_images_with_gemini"), "other": ("GEMINI_API_KEY", "ocr_images_with_geminis_other_model"),
-             "groq": ("GROQ_API_KEY", "ocr_images_with_groq"), "openai": ("OPENAI_API_KEY", "ocr_images_with_openai")}
+             "groq": ("GROQ_API_KEY", "ocr_images_with_groq")}
     for name, lines in answers.items():
         key, function = names[name]
         monkeypatch.setenv(key, "x")
@@ -70,9 +70,9 @@ def test_another_reader_is_asked_when_words_were_left_out(monkeypatch, tmp_path)
 
 
 def test_the_fullest_reading_stands_and_says_that_a_part_is_missing(monkeypatch):
-    asked = _readers(monkeypatch, gemini=HALF[:1], groq=HALF, openai=WHOLE)
+    asked = _readers(monkeypatch, gemini=HALF[:1], groq=HALF)
     pages, _ = cb.ocr_selected_images_with_fallbacks([PAGE])
-    assert pages == [[*HALF, spo.CUT_NOTE]] and asked == ["gemini", "groq"], "the paid reader is not asked for a second look"
+    assert pages == [[*HALF, spo.CUT_NOTE]] and asked == ["gemini", "groq"], "each reader is asked once"
     asked.clear()
     assert cb.ocr_selected_images_with_fallbacks([PAGE])[0] == [[*HALF, spo.CUT_NOTE]] and not asked, "nobody is asked twice"
 
@@ -343,27 +343,3 @@ def test_a_picture_that_nobody_can_read_does_not_keep_its_diocese_waiting_for_ev
     assert state()["dioceses"]["raphoe"]["week"] == "2026-12-27" and not state()["waiting"]
 
 
-def test_the_paid_reader_has_a_few_pages_a_run_and_no_more(monkeypatch, tmp_path):
-    """OpenAI costs money. Without Gemini 60 pictures a diocese would go to it."""
-    import sys
-    from types import SimpleNamespace
-
-    monkeypatch.setattr(cb, "_PROVIDER_OFF_DIR", tmp_path)
-    monkeypatch.setenv("OPENAI_API_KEY", "x")
-    monkeypatch.setenv("OCR_PAID_PAGES", "3")
-    sent = []
-
-    def create(**_):
-        sent.append(1)
-        return SimpleNamespace(choices=[SimpleNamespace(message=SimpleNamespace(content="Mass at ten"))])
-
-    client = SimpleNamespace(chat=SimpleNamespace(completions=SimpleNamespace(create=create)))
-    monkeypatch.setitem(sys.modules, "openai", SimpleNamespace(OpenAI=lambda **_: client))
-    cb.ocr_images_with_openai([PAGE, PAGE])
-    with pytest.raises(RuntimeError, match="used up") as stop:
-        cb.ocr_images_with_openai([PAGE, PAGE])  # a whole book of pictures is not begun either
-    assert len(sent) == 2 and cb._is_out_for_the_run(stop.value)
-    cb.ocr_images_with_openai([PAGE])
-    with pytest.raises(RuntimeError, match="used up"):
-        cb.ocr_images_with_openai([PAGE])
-    assert len(sent) == 3

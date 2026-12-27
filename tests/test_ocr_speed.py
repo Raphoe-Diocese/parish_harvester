@@ -217,7 +217,6 @@ def test_groq_text_skips_retired_model_then_remembers(monkeypatch):
     monkeypatch.setenv("GROQ_TEXT_MODELS", "old-model,new-model")
     monkeypatch.setenv("GROQ_API_KEY", "k")
     monkeypatch.delenv("GEMINI_API_KEY", raising=False)
-    monkeypatch.delenv("MISTRAL_API_KEY", raising=False)
     asked = []
 
     class _Resp(io.BytesIO):
@@ -250,7 +249,6 @@ def test_groq_switched_off_when_every_model_missing(monkeypatch):
     monkeypatch.setenv("GROQ_TEXT_MODELS", "a,b")
     monkeypatch.setenv("GROQ_API_KEY", "k")
     monkeypatch.delenv("GEMINI_API_KEY", raising=False)
-    monkeypatch.delenv("MISTRAL_API_KEY", raising=False)
     asked = []
 
     def fake_urlopen(req, timeout=None):
@@ -268,12 +266,10 @@ def _run_reader_outputs(tmp_path, monkeypatch, events_reply):
     from ocr import generate_bulletin_pages as gbp
 
     monkeypatch.setattr(gbp, "REPO_ROOT", tmp_path)
-    monkeypatch.setattr(gbp, "SUMMARIES_DIR", tmp_path / "Bulletins" / "summaries")
     monkeypatch.setattr(gbp, "DIFFS_DIR", tmp_path / "Bulletins" / "diffs")
     monkeypatch.setattr(gbp, "_find_previous_viewer_path", lambda *a: None)
     monkeypatch.setattr(gbp, "_load_parish_entries", lambda d, links: [("ardara", "Ardara")])
     monkeypatch.setattr(gbp, "split_ocr_by_parish", lambda text, entries: {"ardara": text})
-    monkeypatch.delenv("MISTRAL_API_KEY", raising=False)
     calls = []
 
     def fake_extract(text, name, key, diocese):
@@ -332,7 +328,6 @@ def test_groq_busy_model_hands_call_to_next_then_rests(monkeypatch):
     monkeypatch.setenv("GROQ_TEXT_MODELS", "a,b,c")
     monkeypatch.setenv("GROQ_API_KEY", "k")
     monkeypatch.delenv("GEMINI_API_KEY", raising=False)
-    monkeypatch.delenv("MISTRAL_API_KEY", raising=False)
     busy = {"a"}
     asked = []
 
@@ -388,7 +383,6 @@ def test_groq_empty_answer_tries_next_model(monkeypatch):
     monkeypatch.setenv("GROQ_TEXT_MODELS", "openai/gpt-oss-120b,llama-3.1-8b-instant")
     monkeypatch.setenv("GROQ_API_KEY", "k")
     monkeypatch.delenv("GEMINI_API_KEY", raising=False)
-    monkeypatch.delenv("MISTRAL_API_KEY", raising=False)
     sent = []
 
     class _Resp(io.BytesIO):

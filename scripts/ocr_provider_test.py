@@ -1,7 +1,7 @@
 """Send one mega-PDF page to each named OCR provider and print what came back.
 
 Usage: python scripts/ocr_provider_test.py <pdf> <page-number> <provider> [...]
-Providers: ocrspace gemini groq github-models. Exit 1 if any provider failed.
+Providers: ocrspace gemini groq. Exit 1 if any provider failed.
 """
 import sys
 import time
@@ -12,7 +12,6 @@ FUNCS = {
     "ocrspace": cb.ocr_images_with_ocrspace,
     "gemini": cb.ocr_images_with_gemini,
     "groq": cb.ocr_images_with_groq,
-    "github-models": cb.ocr_images_with_github_models,
 }
 
 

@@ -18,7 +18,7 @@ def readers(monkeypatch, tmp_path):
     # GitHub runner the tests would read and write the real Bulletins/ cache.
     monkeypatch.delenv("GITHUB_WORKSPACE", raising=False)
     monkeypatch.setenv("OCR_REPO_ROOT", str(tmp_path))
-    for key in ("GEMINI_API_KEY", "GROQ_API_KEY", "GITHUB_TOKEN", "OPENAI_API_KEY", "OCR_SPACE_API_KEY"):
+    for key in ("GEMINI_API_KEY", "GROQ_API_KEY", "OCR_SPACE_API_KEY"):
         monkeypatch.delenv(key, raising=False)
     calls: dict[str, int] = {}
 

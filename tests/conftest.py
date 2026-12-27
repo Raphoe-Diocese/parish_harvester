@@ -104,9 +104,7 @@ def test_data_dir(repo_root: Path) -> Path:
 @pytest.fixture
 def mock_api_keys(monkeypatch):
     """Mock API keys for testing without real credentials."""
-    monkeypatch.setenv("MISTRAL_API_KEY", "test-mistral-key-12345")
     monkeypatch.setenv("GEMINI_API_KEY", "test-gemini-key-12345")
-    monkeypatch.setenv("OPENAI_API_KEY", "test-openai-key-12345")
     monkeypatch.setenv("GROQ_API_KEY", "test-groq-key-12345")
 
 

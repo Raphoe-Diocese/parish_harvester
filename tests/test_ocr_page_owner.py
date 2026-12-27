@@ -32,7 +32,6 @@ def test_viewer_uses_page_owner_for_mastheads_and_derived_reader_outputs(tmp_pat
         ("st_michael", "St Michael the Archangel"),
     ]
     monkeypatch.setattr(pages, "BULLETINS_DIR", tmp_path)
-    monkeypatch.setattr(pages, "SUMMARIES_DIR", tmp_path / "summaries")
     monkeypatch.setattr(pages, "DIFFS_DIR", tmp_path / "diffs")
     monkeypatch.setattr(pages, "extract_ocr_fragment", lambda *args, **kwargs: fragment)
     monkeypatch.setattr("ocr.sparse_page_ocr.polish_ocr_html_from_pdf", lambda html, path: html)
@@ -44,7 +43,6 @@ def test_viewer_uses_page_owner_for_mastheads_and_derived_reader_outputs(tmp_pat
     monkeypatch.setattr(pages, "_write_parish_bulletin_pages", lambda *args: None)
     monkeypatch.setattr(pages, "_write_source_receipt", lambda *args: None)
     monkeypatch.setattr(pages, "_update_bulletins_index", lambda *args, **kwargs: None)
-    monkeypatch.setenv("PARISH_AI_SUMMARIES_DISABLE", "1")
     extracted = []
     errors = []
     monkeypatch.setattr(pages, "extract_events_with_status", lambda *args, **kwargs: (

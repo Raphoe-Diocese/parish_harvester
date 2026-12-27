@@ -1,5 +1,5 @@
 ﻿#!/usr/bin/env python3
-# Requires: pip install openai pdf2image Pillow mistralai
+# Requires: pip install openai pdf2image Pillow
 import os
 import base64
 import functools
@@ -252,7 +252,7 @@ _PHRASE_DUP_RE = re.compile(
     r"\b((?:[A-Za-zÀ-ÿ0-9'’&./+-]+(?:\s+[A-Za-zÀ-ÿ0-9'’&./+-]+){1,6}))\s+\1\b",
     re.IGNORECASE,
 )
-# Mistral OCR emits image placeholders like ![img-0.jpeg](img-0.jpeg); strip them.
+# Some saved reads carry image placeholders like ![img-0.jpeg](img-0.jpeg); strip them.
 IMAGE_MD_PATTERN = re.compile(r"!\[[^\]]*\]\([^)]*\)")
 
 
@@ -299,8 +299,6 @@ def _is_out_for_the_run(exc) -> bool:
             "account is not active",
             "billing",
             "no gemini model in the list answered",
-            "answered with text, not json",
-            "paid pages of this run are used up",
             "model_not_found",  # Groq's second model, when the first one's day is over: 62 seconds of waiting for each page to hear it again
         )
     )
@@ -393,7 +391,7 @@ def _geminis_first_look(images, places: list[int], share_of_time: float) -> dict
 
 
 def ocr_selected_images_with_fallbacks(images, share_of_time: float = 1.0):
-    """Gemini, Groq, GitHub Models, OpenAI, then OCR.space — sparse pages only.
+    """Gemini, Groq, then OCR.space — sparse pages only.
 
     03/12/2026 (Frank: make the free readers last all 25 dioceses):
     - Each page is read on its own, so a reader that runs out mid-diocese
@@ -415,8 +413,6 @@ def ocr_selected_images_with_fallbacks(images, share_of_time: float = 1.0):
         ("gemini", "Gemini", "GEMINI_API_KEY", ocr_images_with_gemini),
         ("gemini-other", "Gemini's other model", "GEMINI_API_KEY", ocr_images_with_geminis_other_model),
         ("groq", "Groq", "GROQ_API_KEY", ocr_images_with_groq),
-        ("github-models", "GitHub Models", "GITHUB_TOKEN", ocr_images_with_github_models),
-        ("openai", "OpenAI", "OPENAI_API_KEY", ocr_images_with_openai),
         ("ocrspace", "OCR.space", "OCR_SPACE_API_KEY", ocr_images_with_ocrspace),
     )
     root = repo_root()
@@ -460,7 +456,7 @@ def ocr_selected_images_with_fallbacks(images, share_of_time: float = 1.0):
                 continue
             if name == "ocrspace" and (hit or got):
                 break  # a saved plain read: keep OCR.space's allowance too
-            if name == "gemini-other" and not again or name == "openai" and again:
+            if name == "gemini-other" and not again:
                 continue  # a second look costs nothing
             if early:
                 lines_list, provider, broke_off = [early[0]], early[1], early[2]
@@ -521,119 +517,6 @@ def ocr_selected_images_with_fallbacks(images, share_of_time: float = 1.0):
     # Unread pages stay [] here; the caller keeps their PDF text.
     top = max(set(named), key=named.count)
     return pages, top
-
-
-MISTRAL_PAGES_PER_REQUEST = 25
-
-
-def _mistral_client():
-    api_key = os.environ.get("MISTRAL_API_KEY")
-    if not api_key:
-        raise RuntimeError("MISTRAL_API_KEY is not set.")
-    try:
-        from mistralai import Mistral
-    except ImportError:
-        from mistralai.client import Mistral
-    client = Mistral(api_key=api_key)
-    if not hasattr(client, "ocr"):
-        # mistralai 1.0.x has no OCR endpoint. That silently failed every
-        # Mistral call until 30/11/2026. requirements.txt now pins >=1.5.1.
-        raise RuntimeError("Installed mistralai SDK has no OCR endpoint — upgrade to >=1.5.1.")
-    return client
-
-
-def _mistral_pages_from_pdf_bytes(client, pdf_bytes: bytes) -> list[str]:
-    pdf_data = base64.standard_b64encode(pdf_bytes).decode("utf-8")
-    ocr_response = client.ocr.process(
-        model="mistral-ocr-latest",
-        document={
-            "type": "document_url",
-            "document_url": f"data:application/pdf;base64,{pdf_data}",
-        },
-    )
-    pages = []
-    for page in ocr_response.pages:
-        text = page.markdown or ""
-        lines = [
-            line for line in text.splitlines()
-            if line.strip()
-            and not MARKDOWN_FENCE_PATTERN.match(line)
-            and not re.match(r"^\s*!\[[^\]]*\]\([^)]*\)\s*$", line)
-        ]
-        pages.append("\n".join(lines))
-    return pages
-
-
-def ocr_pages_with_mistral(pdf_path, indexes_0based):
-    """Mistral OCR on just *indexes_0based* pages, in that order.
-
-    Builds small sub-PDFs (MISTRAL_PAGES_PER_REQUEST pages each) so a
-    134-page Dublin mega never hits the request size limit. Mistral's
-    document model keeps multi-column reading order, which Tesseract and
-    gpt-4o-mini at 150 dpi do not. Returns ``(pages_text, provider)``.
-    """
-    import pymupdf
-
-    client = _mistral_client()
-    indexes = list(indexes_0based or [])
-    out: list[list[str]] = []
-    src = pymupdf.open(str(pdf_path))
-    try:
-        for start in range(0, len(indexes), MISTRAL_PAGES_PER_REQUEST):
-            chunk = indexes[start:start + MISTRAL_PAGES_PER_REQUEST]
-            sub = pymupdf.open()
-            try:
-                for index in chunk:
-                    sub.insert_pdf(src, from_page=index, to_page=index)
-                pdf_bytes = sub.tobytes(garbage=3, deflate=True)
-            finally:
-                sub.close()
-            print(
-                f"  Mistral OCR on {len(chunk)} page(s) "
-                f"({start + 1}-{start + len(chunk)} of {len(indexes)}) ...",
-                flush=True,
-            )
-            texts = _mistral_pages_from_pdf_bytes(client, pdf_bytes)
-            for offset in range(len(chunk)):
-                text = texts[offset] if offset < len(texts) else ""
-                out.append(text.splitlines())
-    finally:
-        src.close()
-    return out, "Mistral"
-
-
-def ocr_with_mistral(pdf_path):
-    """Run Mistral OCR on a PDF and return list of page strings."""
-    import pymupdf
-
-    with pymupdf.open(str(pdf_path)) as doc:
-        page_count = doc.page_count
-    if page_count > MISTRAL_PAGES_PER_REQUEST:
-        pages, _provider = ocr_pages_with_mistral(pdf_path, range(page_count))
-        return ["\n".join(lines) for lines in pages]
-
-    client = _mistral_client()
-
-    with open(pdf_path, "rb") as f:
-        pdf_data = base64.standard_b64encode(f.read()).decode("utf-8")
-
-    ocr_response = client.ocr.process(
-        model="mistral-ocr-latest",
-        document={
-            "type": "document_url",
-            "document_url": f"data:application/pdf;base64,{pdf_data}",
-        },
-    )
-
-    pages = []
-    for page in ocr_response.pages:
-        text = page.markdown or ""
-        lines = [
-            line for line in text.splitlines()
-            if line.strip() and not MARKDOWN_FENCE_PATTERN.match(line)
-        ]
-        pages.append("\n".join(lines))
-    return pages
 
 
 def _image_png_bytes(image) -> bytes:
@@ -960,53 +843,6 @@ def ocr_images_with_groq(images):
     return pages_text, f"Groq {models[model_index]}"
 
 
-def ocr_images_with_github_models(images):
-    """Run GitHub Models OCR across images (free in Actions) and return (pages_text, provider_summary)."""
-    github_token = os.environ.get("GITHUB_TOKEN")
-    if not github_token:
-        raise RuntimeError("GITHUB_TOKEN is not set.")
-
-    from openai import OpenAI
-
-    # models.inference.ai.azure.com is the retired preview endpoint. The
-    # workflow must also grant ``permissions: models: read`` (added 30/11/2026).
-    client = OpenAI(
-        api_key=github_token,
-        base_url=os.environ.get("GITHUB_MODELS_BASE_URL", "https://models.github.ai/inference"),
-    )
-    pages_text = []
-    for i, image in enumerate(images, start=1):
-        print(f"  OCR on page {i}/{len(images)} via GitHub Models ...", flush=True)
-        # Same small JPEG as Groq: big PNGs came back as a plain-text error
-        # (the SDK then returns a str — "'str' object has no attribute
-        # 'choices'", every page on 01/12/2026).
-        b64 = _groq_image_b64(image)
-        response = client.chat.completions.create(
-            model=os.environ.get("GITHUB_MODELS_OCR_MODEL", "openai/gpt-4o-mini"),
-            messages=[
-                {
-                    "role": "user",
-                    "content": [
-                        {"type": "text", "text": OCR_PROMPT},
-                        {
-                            "type": "image_url",
-                            "image_url": {"url": f"data:image/jpeg;base64,{b64}"},
-                        },
-                    ],
-                }
-            ],
-        )
-        if isinstance(response, str):
-            raise RuntimeError(f"GitHub Models answered with text, not JSON: {response[:200]!r}")
-        text = response.choices[0].message.content or ""
-        lines = [
-            line for line in text.splitlines()
-            if line.strip() and not MARKDOWN_FENCE_PATTERN.match(line)
-        ]
-        pages_text.append(lines)
-    return pages_text, "GitHub Models fallback"
-
-
 OCR_SPACE_URL = "https://api.ocr.space/parse/image"
 # Free key (no card): 25,000 requests/month, 500/day per IP, 1 MB per file.
 OCR_SPACE_MAX_BYTES = 1_000_000
@@ -1140,61 +976,6 @@ def ocr_images_with_ocrspace(images):
         pages_text.append(reflow_ocrspace_lines(text.splitlines()))
         time.sleep(1)
     return pages_text, "OCR.space fallback"
-
-
-def _paid_pages(more: int) -> None:
-    """Count *more* pages for OpenAI, the one reader that costs money, over all dioceses of a run. Past OCR_PAID_PAGES (20, about 10 to 20 cents) it is
-    not asked: with up to 60 pictures a diocese a day without Gemini would spend what is kept for weeks."""
-    try:
-        most = int(os.environ.get("OCR_PAID_PAGES") or 20)
-    except ValueError:
-        most = 20
-    path = _PROVIDER_OFF_DIR / f"parishpress-paid-pages-{os.environ.get('GITHUB_RUN_ID') or 'local'}"
-    try:
-        so_far = int(path.read_text(encoding="utf-8"))
-    except (OSError, ValueError):
-        so_far = 0
-    if so_far + more > most:
-        raise RuntimeError(f"The paid pages of this run are used up ({so_far} of {most} read, {more} more asked for).")
-    path.write_text(str(so_far + more), encoding="utf-8")  # an error here stops the paid reader: nothing is spent uncounted
-
-
-def ocr_images_with_openai(images):
-    """Run OpenAI OCR across images and return (pages_text, provider_summary)."""
-    openai_api_key = os.environ.get("OPENAI_API_KEY")
-    if not openai_api_key:
-        raise RuntimeError("OPENAI_API_KEY is not set.")
-    _paid_pages(len(images))
-
-    from openai import OpenAI
-
-    client = OpenAI(api_key=openai_api_key)
-    pages_text = []
-    for i, image in enumerate(images, start=1):
-        print(f"  OCR on page {i}/{len(images)} via OpenAI ...", flush=True)
-        b64 = _image_to_base64_png(image)
-        response = client.chat.completions.create(
-            model="gpt-4o-mini",
-            messages=[
-                {
-                    "role": "user",
-                    "content": [
-                        {"type": "text", "text": OCR_PROMPT},
-                        {
-                            "type": "image_url",
-                            "image_url": {"url": f"data:image/png;base64,{b64}"},
-                        },
-                    ],
-                }
-            ],
-        )
-        text = response.choices[0].message.content or ""
-        lines = [
-            line for line in text.splitlines()
-            if line.strip() and not MARKDOWN_FENCE_PATTERN.match(line)
-        ]
-        pages_text.append(lines)
-    return pages_text, "OpenAI fallback"
 
 
 def to_tel_href(display):
@@ -2581,10 +2362,10 @@ def main():
     pages_read = set()  # the pages one of the readers answered for
 
     try:
-        from ocr.sparse_page_ocr import vision_page_cap
+        from ocr.sparse_page_ocr import MAX_VISION_PAGES_PER_PDF
 
         native_all = extract_all_page_lines(pdf_file)
-        vision_indexes = choose_vision_page_indexes(native_all, max_pages=vision_page_cap())
+        vision_indexes = choose_vision_page_indexes(native_all, max_pages=MAX_VISION_PAGES_PER_PDF)
         if vision_indexes is not None:
             beside_typed = [n for n in pictures_below_a_heading(pdf_file, native_all) if n not in vision_indexes]
             vision_indexes = vision_indexes + beside_typed
@@ -2604,12 +2385,9 @@ def main():
     except Exception as e:
         print(f"  Embedded-text check failed ({type(e).__name__}: {e}).")
 
-    mistral_api_key = os.environ.get("MISTRAL_API_KEY")
     gemini_api_key = os.environ.get("GEMINI_API_KEY")
-    github_token = os.environ.get("GITHUB_TOKEN")
-    openai_api_key = os.environ.get("OPENAI_API_KEY")
     has_vision_keys = bool(
-        mistral_api_key or gemini_api_key or os.environ.get("GROQ_API_KEY") or github_token or openai_api_key
+        gemini_api_key or os.environ.get("GROQ_API_KEY") or os.environ.get("OCR_SPACE_API_KEY")
     )
 
     if not has_vision_keys:
@@ -2632,31 +2410,19 @@ def main():
     if pages_text is not None and vision_indexes and has_vision_keys:
         vision_pages = None
         sparse_provider = None
-        from ocr.sparse_page_ocr import (
-            MAX_PICTURE_PAGES_PER_PDF,
-            mark_mistral_unusable,
-            mistral_usable,
-        )
+        from ocr.sparse_page_ocr import MAX_PICTURE_PAGES_PER_PDF
 
-        if mistral_usable():
-            try:
-                vision_pages, sparse_provider = ocr_pages_with_mistral(pdf_file, vision_indexes)
-            except Exception as e:
-                print(f"::warning::Mistral OCR failed ({type(e).__name__}: {e}). Mistral is off for the rest of this run.")
-                mark_mistral_unusable(f"{type(e).__name__}: {e}")
-                vision_pages = None
-        if not vision_pages and len(vision_indexes) > MAX_PICTURE_PAGES_PER_PDF:
+        if len(vision_indexes) > MAX_PICTURE_PAGES_PER_PDF:
             vision_indexes = vision_indexes[:MAX_PICTURE_PAGES_PER_PDF]  # the free readers have a daily allowance
-        page_readers = [sparse_provider] * len(vision_pages or []) if vision_pages else []
+        page_readers = []
         asked_readers: list[str | None] = []
-        if not vision_pages:
-            try:
-                sparse_images = pdf_images_for_pages(pdf_file, vision_indexes)
-                vision_pages, sparse_provider = ocr_selected_images_with_fallbacks(sparse_images)
-                page_readers, asked_readers = _to_be_believed(LAST_SPARSE_READERS), list(LAST_SPARSE_READERS)
-            except Exception as e:
-                print(f"  Sparse-page vision failed ({type(e).__name__}: {e}).")
-                vision_pages = None
+        try:
+            sparse_images = pdf_images_for_pages(pdf_file, vision_indexes)
+            vision_pages, sparse_provider = ocr_selected_images_with_fallbacks(sparse_images)
+            page_readers, asked_readers = _to_be_believed(LAST_SPARSE_READERS), list(LAST_SPARSE_READERS)
+        except Exception as e:
+            print(f"  Sparse-page vision failed ({type(e).__name__}: {e}).")
+            vision_pages = None
         if vision_pages:
             # A page no reader answered keeps its own PDF text.
             read = [
@@ -2677,28 +2443,6 @@ def main():
     elif pages_text is None and native_all:
         print(f"{len(native_all)} sparse pages sent to vision")
 
-    from ocr.sparse_page_ocr import mark_mistral_unusable, mistral_usable
-
-    if pages_text is None and mistral_api_key and not mistral_usable():
-        print("Mistral already failed earlier in this run — skipping it.")
-    elif pages_text is None and mistral_api_key:
-        for attempt in (1, 2):
-            label = "Trying" if attempt == 1 else "Retrying"
-            print(f"{label} Mistral OCR (mistral-ocr-latest) on PDF ...")
-            try:
-                mistral_pages = ocr_with_mistral(pdf_file)
-                pages_text = [page_text.splitlines() for page_text in mistral_pages]
-                provider_used = "Mistral"
-                print(f"  Mistral OCR succeeded on {len(mistral_pages)} page(s).")
-                break
-            except Exception as e:
-                print(f"  Mistral OCR failed ({type(e).__name__}: {e}).")
-                if attempt == 2:
-                    print("::warning::Mistral OCR failed twice. Mistral is off for the rest of this run.")
-                    mark_mistral_unusable(f"{type(e).__name__}: {e}")
-    elif pages_text is None:
-        print("MISTRAL_API_KEY not set, skipping Mistral OCR ...")
-
     if pages_text is None:
         if not gemini_api_key:
             print("GEMINI_API_KEY not set, skipping Gemini OCR ...")
@@ -2712,35 +2456,6 @@ def main():
                 pages_text, provider_used = ocr_images_with_gemini(images)
             except Exception as e:
                 print(f"  Gemini OCR failed ({type(e).__name__}: {e}).")
-
-    if pages_text is None:
-        if not github_token:
-            print("GITHUB_TOKEN not set, skipping GitHub Models OCR ...")
-        else:
-            if images is None:
-                print("Preparing PDF pages for image OCR ...")
-                images = pdf_to_images(pdf_file)
-                print(f"  {len(images)} page(s) found.")
-            print("Running image OCR with GitHub Models (gpt-4o-mini) fallback ...")
-            try:
-                pages_text, provider_used = ocr_images_with_github_models(images)
-            except Exception as e:
-                print(f"  GitHub Models OCR failed ({type(e).__name__}: {e}).")
-
-    if pages_text is None:
-        if not openai_api_key:
-            print("OPENAI_API_KEY not set, skipping OpenAI OCR ...")
-        else:
-            if images is None:
-                print("Preparing PDF pages for image OCR ...")
-                images = pdf_to_images(pdf_file)
-                print(f"  {len(images)} page(s) found.")
-            print("Running image OCR with OpenAI gpt-4o-mini fallback ...")
-            try:
-                pages_text, provider_used = ocr_images_with_openai(images)
-            except Exception as e:
-                print(f"  OpenAI OCR failed ({type(e).__name__}: {e}).")
-                pages_text = None
 
     if pages_text is None and has_vision_keys:
         print("Vision OCR unavailable — trying Tier 0 text extraction as fallback ...")
