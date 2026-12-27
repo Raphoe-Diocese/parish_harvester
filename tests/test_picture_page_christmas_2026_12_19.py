@@ -23,10 +23,11 @@ def _site(tmp_path):
         p = tmp_path / "parishes" / review["folder"]
         p.mkdir(parents=True, exist_ok=True)
         (p / f"{key}.html").write_text("<p>Fixture</p>")
-        shutil.copy(ROOT / f"docs/parishes/{review['folder']}/{key}.pdf", p / f"{key}.pdf")
         archived = tmp_path / cps.archive_path(review["folder"], key, review["bulletin_date"], 2026).lstrip("/")
         archived.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy(ROOT / "docs" / archived.relative_to(tmp_path), archived)
+        # The bulletin current on the day is the archived one; a later harvest may replace or remove the live file.
+        shutil.copy(archived, p / f"{key}.pdf")
         status[key] = dict(REGISTER[key])
     return status
 

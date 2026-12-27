@@ -1765,6 +1765,46 @@ def load_curated(curated_dir: Path | None = None) -> dict[str, dict]:
     return out
 
 
+NEW_YEAR_DIR = Path(__file__).resolve().parent.parent / "parishes" / "new_year_2027"
+_CHURCH_FILLER = {"church", "saint", "st", "sts", "the", "of", "our", "lady", "chapel", "parish", "s"}
+
+
+def _church_words(svc: dict) -> set[str]:
+    return set(re.findall(r"[a-záéíóú]+", (svc.get("church") or "").lower())) - _CHURCH_FILLER
+
+
+def without_repeats(cur: dict, extra: dict) -> dict:
+    """An earlier entry less the services a newer newsletter prints again: same day, same hour, same church or none named.
+
+    Everything else stays, so adding the newer lines can never take a time off the site."""
+    def again(old: dict) -> bool:
+        mine = _church_words(old)
+        return any(_same_slot(old, new) and (not mine or mine & _church_words(new)) for new in extra.get("services") or [])
+
+    return {**cur, "services": [s for s in cur.get("services") or [] if not again(s)]}
+
+
+def _same_slot(old: dict, new: dict) -> bool:
+    return old.get("date") == new.get("date") and old.get("time_24") == new.get("time_24")
+
+
+def only_new(extra: dict, cur: dict) -> dict:
+    """The newer lines, less any naming no church where the earlier entry already names one for that day and hour."""
+    kept = [new for new in extra.get("services") or [] if _church_words(new)
+            or not any(_same_slot(old, new) and _church_words(old) for old in cur.get("services") or [])]
+    return {**extra, "services": kept}
+
+
+def _by_day(parts: dict) -> dict:
+    """Items in calendar order, December before January; lines of one day keep their order."""
+    def key(n: int) -> tuple:
+        m = re.search(r"(\d{1,2}) (Dec|Jan)", parts["extra"][n][0])
+        return (1, m[2] == "Jan", int(m[1])) if m else (0, False, 0)
+
+    order = sorted(range(len(parts["extra"])), key=key)
+    return {**parts, **{name: [parts[name][n] for n in order] for name in ("items", "item_urls", "extra")}}
+
+
 def _issue_uk(iso: str) -> str:
     return f"{iso[8:10]}/{iso[5:7]}/{iso[:4]}" if re.fullmatch(r"\d{4}-\d{2}-\d{2}", iso or "") else ""
 
@@ -2431,6 +2471,8 @@ def christmas_entries(site: Path, status: dict, today: date, *, link: bool = Tru
     review: list[dict] = []
     counted: set[str] = set()
     curated = load_curated(curated_dir)
+    # Laid over the standard lists only: a caller that brings its own lists gets exactly those.
+    new_year = load_curated(NEW_YEAR_DIR) if curated_dir is None else {}
     for key, row in parishes.items():
         if key == "stamullen" and _status_diocese_folder(row) == "meath":
             native = curated.get("meath", {}).get(key, {})
@@ -2488,6 +2530,11 @@ def christmas_entries(site: Path, status: dict, today: date, *, link: bool = Tru
                 review.append({"key": key, "name": name, "diocese": diocese, "slug": slug,
                                "date_uk": _date_uk(row), "whole": problem, "held": [], "held_items": []})
                 cur = None  # The older review cannot override new, conservatively checked OCR.
+        later = new_year.get(folder, {}).get(key)
+        if later and _curated_issue_problem(later, row, today, year):
+            later = None
+        if later and (cur is None or cur.get("status") == "none-printed"):
+            cur, carried = {"newsletter_date": later["newsletter_date"], "services": [], "confessions": []}, False
         if cur is not None and not cur.get("reviewed_mass_schedule_only"):  # curated data replaces the regex output for the reviewed issue
             if cur.get("status") == "none-printed":
                 continue
@@ -2496,7 +2543,7 @@ def christmas_entries(site: Path, status: dict, today: date, *, link: bool = Tru
                 _, cite = _citation_source(ocr_page, page_html)
                 ocr_href = f"/parishes/{folder}/{key}.html"
             parts = curated_entry_parts(
-                cur, cite, folder, key,
+                without_repeats(cur, later) if later else cur, cite, folder, key,
                 issue_available=(lambda iss, f=folder, k=key: (site / "parishes" / f / f"{k}-issue-{iss}.pdf").is_file())
                 if carried else None,
                 archive_url=drive_archive_url(folder, key) if carried else "")
@@ -2509,13 +2556,17 @@ def christmas_entries(site: Path, status: dict, today: date, *, link: bool = Tru
                 own_days = {d for d in ("eve", "day") if any(_is_own_mass_line(x) for x in own[d])}
                 for d in own_days:
                     parts["times"][d], parts["time_urls"][d], parts["time_sources"][d] = [], [], []
+            older_lines = bool(parts["items"])
+            if later:  # added after the filter above: a newsletter's own lines are never judged against itself
+                added = curated_entry_parts(only_new(later, cur), cite, folder, key)
+                parts = _by_day({**parts, **{n: parts[n] + added[n] for n in ("items", "item_urls", "extra")}})
             if any(parts["times"].values()) or parts["items"]:
                 slug_for[diocese] = slug
-                date_uk = _curated_display_issue(cur) or _date_uk(row)
+                date_uk = _curated_display_issue(later or cur) or _date_uk(row)
                 by_diocese.setdefault(diocese, []).append({
                     "key": key, "name": name, "folder": folder, "href": f"/parishes/{folder}/{key}.html",
                     "ocr_href": ocr_href, "date_uk": date_uk, "curated": True,
-                    **({"newer_note": True} if carried else {}), **parts})
+                    **({"newer_note": True} if carried and (older_lines or not later) else {}), **parts})
             if not own_days:
                 continue
             cur, carried, carried_days_only = None, False, own_days
