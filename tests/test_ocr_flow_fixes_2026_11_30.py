@@ -96,42 +96,6 @@ class ParishPagesAllDiocesesTests(unittest.TestCase):
         for row in dioceses["dioceses"]:
             self.assertIn(row["key"], DIOCESE_STATUS_NAMES, row["key"])
 
-    def test_vision_cap_is_raised_with_mistral(self):
-        from ocr import sparse_page_ocr
-
-        with patch.dict("os.environ", {"MISTRAL_API_KEY": "x"}):
-            self.assertGreater(sparse_page_ocr.vision_page_cap(), 10)
-        with patch.dict("os.environ", {}, clear=True):
-            self.assertEqual(sparse_page_ocr.vision_page_cap(), 10)
-
-
-class MistralSdkTests(unittest.TestCase):
-    def test_requirements_pin_an_sdk_with_ocr(self):
-        text = (REPO / "requirements.txt").read_text(encoding="utf-8")
-        self.assertNotIn("mistralai==1.0.3", text)
-        self.assertIn("mistralai>=1.5.1", text)
-
-
-if __name__ == "__main__":
-    unittest.main()
-
-
-class MistralFailFastTests(unittest.TestCase):
-    def test_failed_mistral_drops_the_cap_back_to_ten(self):
-        from ocr import sparse_page_ocr as spo
-
-        spo.MISTRAL_DISABLED_MARKER.unlink(missing_ok=True)
-        try:
-            with patch.dict("os.environ", {"MISTRAL_API_KEY": "x"}):
-                self.assertTrue(spo.mistral_usable())
-                self.assertEqual(spo.vision_page_cap(), spo.MAX_MISTRAL_VISION_PAGES_PER_PDF)
-                spo.mark_mistral_unusable("402 Payment Required")
-                self.assertFalse(spo.mistral_usable())
-                self.assertEqual(spo.vision_page_cap(), spo.MAX_VISION_PAGES_PER_PDF)
-        finally:
-            spo.MISTRAL_DISABLED_MARKER.unlink(missing_ok=True)
-
-
 class GroqVisionTests(unittest.TestCase):
     def test_retired_model_falls_through_and_think_blocks_are_removed(self):
         from types import SimpleNamespace
@@ -166,4 +130,4 @@ class GroqVisionTests(unittest.TestCase):
             text = (REPO / ".github" / "workflows" / name).read_text(encoding="utf-8")
             self.assertIn("secrets.GROQNOV2026", text, name)
         ocr = (REPO / ".github" / "workflows" / "ocr-bulletin.yml").read_text(encoding="utf-8")
-        self.assertIn("models: read", ocr)
+        self.assertNotIn("models: read", ocr)  # GitHub Models was retired on 30/07/2026

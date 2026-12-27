@@ -33,8 +33,6 @@ permissions:
   contents: write
   # write: lets the last step start the Pages deploy (see below).
   actions: write
-  # Lets GITHUB_TOKEN call the free GitHub Models OCR fallback.
-  models: read
 
 # Two OCR runs pushing to main at once used to race (rebase loops). Queue them.
 concurrency:
@@ -281,13 +279,10 @@ jobs:
         if: steps.harvest_run.outputs.skip != 'true'
         id: ocr_generate
         env:
-          MISTRAL_API_KEY: ${{ secrets.MISTRAL_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           # The Groq key is saved as GROQNOV2026; GROQ_API_KEY wins if added later.
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY || secrets.GROQNOV2026 }}
-          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           OCR_SPACE_API_KEY: ${{ secrets.OCR_SPACE_API_KEY }}
-          GITHUB_TOKEN: ${{ github.token }}
           PYTHONPATH: ${{ github.workspace }}
           # convert_bulletin and generate_bulletin_pages share PDF text and
           # Tesseract reads through this folder (ocr/ocr_cache.py).
@@ -312,16 +307,14 @@ jobs:
             FORCE_ALL=true
           fi
           # A push to .github/ocr-now.txt may name providers to leave out of
-          # that one run ("skip_providers: gemini, mistral") so a fallback can
+          # that one run ("skip_providers: gemini, groq") so a fallback can
           # be tested. Only push runs read it, so Sunday OCR always uses all.
           if [ "${{ github.event_name }}" = "push" ] && [ -f .github/ocr-now.txt ]; then
             SKIP="$(sed -n 's/^skip_providers:[[:space:]]*//Ip' .github/ocr-now.txt | head -n 1 | tr 'A-Z' 'a-z')"
             for provider in $(echo "${SKIP}" | tr ',' ' '); do
               case "${provider}" in
-                mistral) unset MISTRAL_API_KEY ;;
                 gemini) unset GEMINI_API_KEY ;;
                 groq) unset GROQ_API_KEY ;;
-                openai) unset OPENAI_API_KEY ;;
                 ocrspace) unset OCR_SPACE_API_KEY ;;
               esac
               echo "::notice::OCR provider ${provider} switched off for this run (.github/ocr-now.txt)"

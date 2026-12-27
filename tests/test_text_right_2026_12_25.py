@@ -203,7 +203,7 @@ def test_half_a_page_is_known_for_half_a_page(tmp_path, monkeypatch):
     half = {"reader": "Groq qwen", "lines": ["word " * 100] * 6, "saved": "2099-01-01"}
     assert vision_cache.is_weak(half) and not vision_cache.is_weak({**half, "reader": "Gemini"})
     (tmp_path / "ocr_vision_cache.json").write_text(json.dumps({vision_cache.image_key(page): half}))  # conftest.py keeps it there
-    for key in ("GEMINI_API_KEY", "GROQ_API_KEY", "GITHUB_TOKEN", "OPENAI_API_KEY", "OCR_SPACE_API_KEY"):
+    for key in ("GEMINI_API_KEY", "GROQ_API_KEY", "OCR_SPACE_API_KEY"):
         monkeypatch.delenv(key, raising=False)
     pages, _ = cb.ocr_selected_images_with_fallbacks([page])
     assert pages[0][-1] == spo.CUT_NOTE

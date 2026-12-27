@@ -483,7 +483,8 @@ https://www.antrimparish.com
         self.assertIn("ocr/convert_bulletin.py", workflow)
         self.assertIn("ocr/generate_bulletin_pages.py", workflow)
         self.assertIn("GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}", workflow)
-        self.assertIn("OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}", workflow)
+        # No OpenAI key is held; the wiring was removed at Frank's request (27/12/2026).
+        self.assertNotIn("OPENAI_API_KEY: ${{", workflow)
         self.assertIn("git add docs", workflow)
 
     def test_ocr_staging_rejects_old_index_and_accepts_matching_pair(self) -> None:
@@ -533,26 +534,10 @@ https://www.antrimparish.com
 
     def test_ocr_convert_provider_fallback_order(self) -> None:
         source = (REPO_ROOT / "ocr" / "convert_bulletin.py").read_text(encoding="utf-8")
-        self.assertIn('label = "Trying" if attempt == 1 else "Retrying"', source)
-        self.assertIn("Mistral OCR (mistral-ocr-latest) on PDF ...", source)
-        self.assertIn("Running image OCR with Gemini (Flash-Lite list) fallback ...", source)
-        self.assertIn("Running image OCR with GitHub Models (gpt-4o-mini) fallback ...", source)
-        self.assertIn("Running image OCR with OpenAI gpt-4o-mini fallback ...", source)
-        self.assertIn("Tier 0 text extraction as fallback", source)
-        mistral_idx = source.find("Mistral OCR (mistral-ocr-latest) on PDF ...")
         gemini_idx = source.find("Running image OCR with Gemini (Flash-Lite list) fallback ...")
-        github_idx = source.find("Running image OCR with GitHub Models (gpt-4o-mini) fallback ...")
-        openai_idx = source.find("Running image OCR with OpenAI gpt-4o-mini fallback ...")
         tier0_idx = source.find("Tier 0 text extraction as fallback")
-        self.assertGreaterEqual(mistral_idx, 0)
         self.assertGreaterEqual(gemini_idx, 0)
-        self.assertGreaterEqual(github_idx, 0)
-        self.assertGreaterEqual(openai_idx, 0)
-        self.assertGreaterEqual(tier0_idx, 0)
-        self.assertLess(mistral_idx, gemini_idx)
-        self.assertLess(gemini_idx, github_idx)
-        self.assertLess(github_idx, openai_idx)
-        self.assertLess(openai_idx, tier0_idx)
+        self.assertLess(gemini_idx, tier0_idx)
 
     def test_ocr_convert_beautifying_markup(self) -> None:
         source = (REPO_ROOT / "ocr" / "convert_bulletin.py").read_text(encoding="utf-8")
