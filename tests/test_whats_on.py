@@ -78,3 +78,15 @@ def test_second_look_takes_running_and_restarting_items_only():
     rejected = w.turned_down({"rejected": [{"start": 1, "end": 3, "reason": "over"}]}, lines, ISSUE, [])
     assert [r["line"] for r in rejected] == [1, 2, 3]
     assert w.worth_a_second_look(rejected, ISSUE) == [1]
+
+
+def test_running_displays_start_today_and_restarts_use_the_day_groups_return():
+    good, _ = w.verify({"events": [{"start": 1, "end": 1, "date": "2027-01-06", "until": "2027-01-06"}]},
+                       ["The display will end on 6 January."], ISSUE, "a")
+    assert (good[0]["date"], good[0]["until"]) == ("2026-12-27", "2027-01-06")
+    lines = ["The office reopens Monday 4th January. All groups will start back on Monday 11th January."]
+    good, _ = w.verify({"events": [{"start": 1, "end": 1, "date": "2027-01-04"},
+                                   {"start": 1, "end": 1, "date": "2027-01-11"}]}, lines, ISSUE, "a")
+    assert [(e["date"], e.get("dates")) for e in good] == [("2027-01-11", None)]
+    good, _ = w.verify({"events": [{"start": 1, "end": 1, "weekly": ["monday"]}]}, lines, ISSUE, "a")
+    assert good[0]["date"] == "2027-01-11"

@@ -56,6 +56,7 @@ _DAY_MONTH = re.compile(  # "1st January", "Wednesday 30, Thursday 31 December"
     rf"\s*(?:of\s+)?(?:mí\s+(?:na\s+)?)?({_MONTH})(?!\w)", re.I)
 _MONTH_DAY = re.compile(rf"(?<!\w)({_MONTH})\.?\s+(\d{{1,2}}){_ORD}(?![\w:]|\.\d)", re.I)
 _NUMERIC = re.compile(r"(?<![\w.:/€£])(\d{1,2})([./])(\d{1,2})(?:\2(20\d\d|\d\d))?(?![\w/]|\.\d)")
+_RESTARTS = re.compile(r"\b(?:start(?:s|ing)? (?:back|again)|resum\w+|restart\w*)\b(.{0,60})", re.I)
 _UNTIL = re.compile(r"\b(?:until|till|up to|ends? on|go dt[íi])\b(.{0,30})", re.I)
 
 
@@ -204,6 +205,12 @@ def verify(answer: dict, lines: list[str], issue: date, parish: str) -> tuple[li
             if days := monthly_dates(which, weekday):
                 keep(date=days[0].isoformat(), monthly=f"{which} {weekday} of the month")
             continue
+        # A holiday notice has closing dates too: the day the groups come back is the one to list.
+        back = sorted(d for m in _RESTARTS.finditer(inside) for d in dates_in(m[1], issue)
+                      if WINDOW[0] <= d <= WINDOW[1])
+        if back and not _UNTIL.search(inside):
+            keep(date=back[0].isoformat(), restart=True)
+            continue
         weekly = [str(w).strip().lower() for w in item.get("weekly") or []]
         printed_days = sorted(d for d in dates_in(inside, issue) if WINDOW[0] <= d <= WINDOW[1])
         if weekly and printed_days and not _RECURS.search(inside) and not _UNTIL.search(inside):
@@ -227,7 +234,7 @@ def verify(answer: dict, lines: list[str], issue: date, parish: str) -> tuple[li
             if until not in dates_in(beside, issue):
                 hold(f"end date {until} not printed there")
                 continue
-            if not when or when not in dates_in(beside, issue):
+            if not when or when >= until or when not in dates_in(beside, issue):
                 when = max(issue, WINDOW[0])
         elif not when:
             hold("no date, end date or weekly day")
@@ -251,8 +258,9 @@ def _once_each(events: list[dict]) -> list[dict]:
     """One entry per notice, however many days the reader gave for it."""
     seen: dict[tuple, dict] = {}
     for event in events:
-        first = seen.setdefault((event["start"], event["end"]), event)
-        if first is not event and event["date"] and first["date"] and event["date"] != first["date"]:
+        # The same words printed twice in one newsletter are one notice too.
+        first = seen.setdefault(" ".join(event["lines"][-3:]), event)
+        if first is not event and not first.get("restart") and event["date"] and first["date"] and event["date"] != first["date"]:
             first["dates"] = sorted({*first.get("dates", [first["date"]]), event["date"]})
             first["date"] = first["dates"][0]
     return list(seen.values())
