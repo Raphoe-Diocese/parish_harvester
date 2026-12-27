@@ -1,10 +1,10 @@
-# Run tests — run 52167438662
+# Run tests — run 52168148718
 
-- Title: Remove readers that cannot run (Mistral, paid OpenAI, GitHub Models)
-- Event: pull_request · branch claude/remove-dead-readers · commit dc4900cb
-- Started: 2026-12-27T20:32:20Z · updated: 2026-12-27T20:38:13Z
+- Title: Remove readers that cannot run: Mistral, OpenAI and GitHub Models (re…
+- Event: push · branch main · commit 4f8f9bf5
+- Started: 2026-12-27T20:38:19Z · updated: 2026-12-27T20:44:37Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/52167438662
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/52168148718
 
 ## Jobs
 
@@ -13,4 +13,4 @@
 ## Warnings and errors (0)
 
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/52167438662) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/52168148718) for details.
