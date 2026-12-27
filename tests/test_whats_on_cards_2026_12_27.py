@@ -12,16 +12,19 @@ TODAY = date(2026, 12, 27)
 DATA = json.loads((es.WHATS_ON_DIR / page.FILE_NAME).read_text(encoding="utf-8"))
 
 
-def _copy_of_newsletters(site):
-    keys = DATA["newsletters"]
-    (site / "parishes" / "raphoe").mkdir(parents=True)
-    for key in keys:
-        name = f"parishes/raphoe/{key}-ocr.html"
-        (site / name).write_bytes((ROOT / "docs" / name).read_bytes())
+def _status():
     return {"parishes": {
         key: {"outcome": "ok", "display_name": key, "diocese": "Raphoe Diocese",
               "last_pdf_week": "2026-12-27", "bulletin_date_uk": date.fromisoformat(day).strftime("%d/%m/%Y")}
-        for key, day in keys.items()}}
+        for key, day in DATA["newsletters"].items()}}
+
+
+def _copy_of_newsletters(site):
+    (site / "parishes" / "raphoe").mkdir(parents=True)
+    for key in DATA["newsletters"]:
+        name = f"parishes/raphoe/{key}-ocr.html"
+        (site / name).write_bytes((ROOT / "docs" / name).read_bytes())
+    return _status()
 
 
 def test_words_are_copied_and_labels_are_printed_in_them(tmp_path):
@@ -32,7 +35,35 @@ def test_words_are_copied_and_labels_are_printed_in_them(tmp_path):
             printed = es._paragraphs(text, fix=False)
             assert all(line in printed for line in source["lines"])
         for field in ("heading", "time", "place", "club"):
-            assert not row.get(field) or page.printed(row[field], row), row[field]
+            assert (not row.get(field) or row[field] == row.get("pdf_heading")
+                    or page.printed(row[field], row)), row[field]
+
+
+def test_lotto_numbers_are_printed_in_the_newsletter_and_name_no_winners(tmp_path):
+    es.build_events(tmp_path, _copy_of_newsletters(tmp_path), TODAY)
+    assert sum(bool(row["numbers"]) for row in DATA["lotto"]) == 4
+    box = (tmp_path / "events/raphoe/index.html").read_text(encoding="utf-8").split('<aside class="wo-lotto">')[1]
+    box = box.split("</aside>")[0]
+    for row in DATA["lotto"]:
+        key = row["sources"][0]["parish"]
+        text = " ".join(es._paragraphs((tmp_path / f"parishes/raphoe/{key}-ocr.html").read_text(encoding="utf-8"), fix=False))
+        for field in page.LOTTO_PRINTED:
+            assert row[field] in text and row[field] in " ".join(row["sources"][0]["lines"])
+        assert row["numbers"] in box
+    for name in ("Donnell", "Britton", "Shane Boyle", "Groddy", "Teish", "McGlynn", "Noeline"):
+        assert name not in box
+
+
+def test_links_that_leave_the_site_open_in_a_new_tab(tmp_path):
+    out = page.outside_links_in_new_tab(
+        '<a href="https://example.org/x" rel="nofollow">a</a><a href="//www.parishpress.net/">b</a>'
+        '<a href="https://www.parishpress.ie/events/">c</a><a href="/parishes/x.html">d</a><a href="#top">e</a>')
+    assert out == ('<a href="https://example.org/x" target="_blank" rel="noopener">a</a>'
+                   '<a href="//www.parishpress.net/" target="_blank" rel="noopener">b</a>'
+                   '<a href="https://www.parishpress.ie/events/">c</a><a href="/parishes/x.html">d</a><a href="#top">e</a>')
+    es.build_events(tmp_path, _copy_of_newsletters(tmp_path), TODAY)
+    shown = (tmp_path / "events/raphoe/index.html").read_text(encoding="utf-8")
+    assert page.outside_links_in_new_tab(shown) == shown
 
 
 def test_no_aa_or_al_anon():
@@ -52,7 +83,9 @@ def test_page_has_filters_cards_and_lotto(tmp_path):
     es.build_events(tmp_path, _copy_of_newsletters(tmp_path), TODAY)
     shown = (tmp_path / "events/raphoe/index.html").read_text(encoding="utf-8")
     assert re.findall(r'<button type="button" data-group="(\w+)"', shown) == ["all", "community", "church", "trips"]
-    assert shown.count('<details class="wo-card"') > 50
+    assert shown.count('<details class="wo-card"') > 40
+    assert "Adoration and prayer" in shown and shown.count(">Graveyard Services<") == 1
+    assert "resumes Monday 4th January" in shown and 'id="pp-share-here"' in shown
     assert "Every week" in shown and "Lotto and club draws" in shown
     assert '<div class="wo-filters" role="group" aria-label="Show" hidden>' in shown  # no script, no dead buttons
     broadcast = (tmp_path / "events/raphoe/broadcast/index.html").read_text(encoding="utf-8")

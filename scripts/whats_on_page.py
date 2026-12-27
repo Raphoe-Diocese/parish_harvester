@@ -41,8 +41,9 @@ def _on(day: str, **more) -> dict:
     return {"date": day, **more}
 
 
-def _each(*days: str, back: str = "") -> dict:
-    return {"weekly": list(days), **({"from": back} if back else {})}
+def _each(*days: str, back: str = "", pdf_heading: str = "") -> dict:
+    return {"weekly": list(days), **({"from": back} if back else {}),
+            **({"pdf_heading": pdf_heading} if pdf_heading else {})}
 
 
 SPEC = [
@@ -106,7 +107,9 @@ SPEC = [
     ("church", "Adoration", "6.00pm-7.00pm", "", _each("friday"), "an:27"),
     ("church", "Exposition of the Blessed Sacrament", "10.30am-8pm", "St Crona’s", _each("monday"), "tc:37-38"),
     ("church", "ADHRADH NA NAOMHSHACRAIMINTE", "10.30 r.n - 7.00 i.n.", "", _each("tuesday"), "go:53"),
-    ("church", "Our Lady's Oratory", "7.30pm - 8.45pm", "Our Lady's Oratory", _each("tuesday"), "hc:24"),
+    # The heading is printed in the newsletter's PDF; the text version has no heading line.
+    ("church", "Eucharistic Adoration", "7.30pm - 8.45pm", "Our Lady's Oratory",
+     _each("tuesday", pdf_heading="Eucharistic Adoration"), "hc:24"),
     ("church", "Adoration of Blessed Sacrament", "10 am - 1 pm & 6 - 9 pm", "St. Barron’s Oratory",
      _each("wednesday"), "kb:51-53"),
     ("church", "Eucharistic Adoration", "after 10am Mass", "St. Columba’s", _each("monday"), "kc:76"),
@@ -116,8 +119,11 @@ SPEC = [
     ("church", "Adoration", "1pm – 6pm", "St. Baithin’s in St. Johnston", _each(), "nk:61"),
     ("church", "Adoration", "10.30am - 10.00pm", "", _each("thursday"), "st:21"),
     ("church", "Eucharistic Adoration", "", "", _each("tuesday", "thursday", back="2027-01-05"), "tw:164-167"),
-    ("church", "Adoration", "from 7 p.m.", "Oratory", _each(), "gf:31-34"),
-    ("church", "Adoration", "", "", _each("tuesday", "thursday", "friday"), "in:97-99"),
+    ("church", "Adoration", "from 7 p.m. And finishing at 9 p.m.", "Oratory", _each(), "gf:31-34"),
+    ("church", "Eucharistic Adoration", "", "",
+     _each("tuesday", "thursday", "friday", pdf_heading="Eucharistic Adoration"), "in:79,97-99"),
+    ("church", "Adoration of the Blessed Sacrament", "", "",
+     _each(back="2027-01-04"), "ky:48"),
     ("church", "ST. PIUS X ADORATION CHAPEL", "from Sunday 1 pm to Friday at 8 pm", "",
      _each(*WEEKDAYS[:5], "sunday"), "se:62-65"),
 
@@ -130,15 +136,18 @@ SPEC = [
      "br:80-84;se:28-30;tw:125-126"),
 ]
 
+# (club, source, numbers, draw date, jackpot): the last three exactly as printed, '' when not printed.
 LOTTO = [
-    ("CLG Ghleann Fhinne", "gf:71-72"),
-    ("Glenfin Area Council", "gf:105-108"),
-    ("St Naul's", "in:104-105"),
-    ("Ionad Naomh Fionnán", "fa:86-87"),
-    ("CLG Chloich Cheann Fhaola", "fa:91-93"),
-    ("Cloughaneely Junior Band", "fa:100-103"),
-    ("EDENINFAGH CHURCH / HALL FUNDRAISER", "gl:70-77"),
+    ("CLG Ghleann Fhinne", "gf:71-72", "6-4-7-5-1-2-3-8", "Tuesday 8th December",
+     "The jackpot next week is €10,000"),
+    ("Glenfin Area Council", "gf:105-108", "", "", ""),
+    ("St Naul's", "in:104-105", "1-4-7-2-5-6-3", "13 Nollaig", "jackpot €13,360"),
+    ("Ionad Naomh Fionnán", "fa:86-87", "", "", ""),
+    ("CLG Chloich Cheann Fhaola", "fa:91-93", "16,8,18,6,21,12", "", "The jackpot is now €3,900"),
+    ("Cloughaneely Junior Band", "fa:100-103", "4-7-9-13-14-19", "", "This weeks jackpot €4400"),
+    ("EDENINFAGH CHURCH / HALL FUNDRAISER", "gl:70-77", "", "", ""),
 ]
+LOTTO_PRINTED = ("numbers", "drawn", "jackpot")
 
 
 def _norm(text: str) -> str:
@@ -188,13 +197,18 @@ def build() -> dict:
 
     cards, lotto = [], []
     for group, heading, time_, place, when, spec in SPEC:
-        cards.append({"group": group, "heading": heading, "time": time_, "place": place, **when,
-                      "sources": sources(spec)})
-    for club, spec in LOTTO:
-        lotto.append({"club": club, "sources": sources(spec)})
+        card = {"group": group, "heading": heading, "time": time_, "place": place, **when,
+                "sources": sources(spec)}
+        if group == "church" and ("weekly" in when or "monthly" in when) and "course" not in heading:
+            card["prayer"] = True
+        if "Grave" in heading:
+            card["graves"] = True
+        cards.append(card)
+    for club, spec, *printed_bits in LOTTO:
+        lotto.append({"club": club, **dict(zip(LOTTO_PRINTED, printed_bits)), "sources": sources(spec)})
     for row in cards + lotto:
-        for field in ("heading", "time", "place", "club"):
-            if row.get(field) and not printed(row[field], row):
+        for field in ("heading", "time", "place", "club", *LOTTO_PRINTED):
+            if row.get(field) and row[field] != row.get("pdf_heading") and not printed(row[field], row):
                 skipped.add(f"{field} not printed: {row[field]!r}")
     if skipped:
         raise ValueError("\n".join(sorted(skipped)))
@@ -234,10 +248,12 @@ def _weekdays(days: list[str]) -> str:
 def when(card: dict, today: date) -> tuple[date | None, str] | None:
     """(sort date, words for the day). Date None is a regular item; nothing at all means it is over."""
     if "weekly" in card:
+        days = _weekdays(card["weekly"])
         back = card.get("from")  # printed as the day a paused item starts again
         if back and today < date.fromisoformat(back):
-            return None, f"{_weekdays(card['weekly'])}, from {_short(date.fromisoformat(back), today)}"
-        return None, _weekdays(card["weekly"])
+            start = _short(date.fromisoformat(back), today)
+            return None, f"{days}, from {start}" if days else f"Resumes {start}"
+        return None, days or "Day not printed"
     if "monthly" in card:
         which, weekday = card["monthly"]
         return None, f"{which.title()} {weekday.title()} of the month"
@@ -278,13 +294,28 @@ STYLE = """<style>
     .wo-body blockquote p { margin: 2px 0; }
     .wo-from { margin: 10px 0 0; font-size: .86rem; color: #44525e; }
     .wo-more > summary { padding: 8px 0 2px; font-size: .88rem; color: #1a6b6b; cursor: pointer; }
+    .wo-list { background: #fff; border: 1px solid #dfe9e7; border-radius: 10px; padding: 2px 14px 8px; }
+    .wo-list .wo-card { border: 0; border-bottom: 1px solid #e8efee; border-radius: 0; margin: 0; }
+    .wo-list .wo-card:last-child { border-bottom: 0; }
+    .wo-list h3 { margin: 10px 0 0; font-size: .95rem; color: #0f2f2f; }
+    .wo-list .wo-card > summary { padding: 6px 30px 6px 0; min-height: 44px; }
+    .wo-list .wo-card > summary::after { right: 2px; top: 6px; }
+    .wo-list .wo-head { font-size: .95rem; font-weight: 600; }
+    .wo-list .wo-when { font-size: .84rem; font-weight: 400; }
+    .wo-list .wo-body { padding: 0 0 8px; border: 0; }
+    .wo-list div[hidden] { display: none; }
+    .wo-services { display: block; font-size: .88rem; margin: 2px 0; }
+    .wo-services span { display: block; padding: 1px 0; }
+    #pp-share-here { margin: 18px 0 0; }
     .wo-lotto { background: #fff; border: 1px solid #dfe9e7; border-radius: 10px; padding: 8px 14px; margin: 26px 0 0;
                 font-size: .9rem; }
     .wo-lotto h2 { margin: 0 0 4px; font-size: 1.05rem; }
     .wo-lotto ul { margin: 0; padding: 0; list-style: none; }
     .wo-lotto li { padding: 5px 0; border-bottom: 1px solid #e8efee; }
     .wo-lotto li:last-child { border: 0; }
-    .wo-lotto small { display: block; color: #5b6a75; }
+    .wo-lotto li > span, .wo-lotto small { display: block; }
+    .wo-lotto small, .wo-none { color: #5b6a75; }
+    .wo-numbers { font-size: 1.15rem; font-weight: 700; letter-spacing: .03em; color: #0d5a4f; overflow-wrap: anywhere; }
   </style>
 """
 SCRIPT = """<script>(function(){
@@ -292,6 +323,7 @@ var bar=document.querySelector('.wo-filters');if(!bar)return;bar.hidden=false;
 bar.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var g=b.dataset.group;
 bar.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',String(x===b))});
 document.querySelectorAll('.wo-card').forEach(function(c){c.hidden=g!=='all'&&c.dataset.group!==g});
+document.querySelectorAll('.wo-parish').forEach(function(s){s.hidden=!s.querySelector('.wo-card:not([hidden])')});
 document.querySelectorAll('.wo-section').forEach(function(s){s.hidden=!s.querySelector('.wo-card:not([hidden])')});
 var l=document.querySelector('.wo-lotto');if(l)l.hidden=g!=='all'&&g!=='community'});
 })();</script>"""
@@ -308,25 +340,75 @@ def _quote(source: dict, parish: dict) -> str:
             f"<blockquote>{lines}</blockquote>")
 
 
+def _title(heading: str) -> str:
+    """A heading printed all in capitals, in ordinary letters."""
+    if heading.isupper():
+        heading = heading.capitalize()
+        for word in ("st", "pius", "x", "mary", "anthony", "raphoe", "trócaire", "dé", "san", "giovanni", "alba", "adriatic"):
+            heading = re.sub(rf"\b{word}(?!\w)", word.title(), heading)
+    return heading
+
+
+def _quotes(card: dict) -> str:
+    body = _quote(*card["shown"][0])
+    if rest := card["shown"][1:]:
+        label = "1 more newsletter" if len(rest) == 1 else f"{len(rest)} more newsletters"
+        body += f'<details class="wo-more"><summary>Also in {label}</summary>{"".join(_quote(*s) for s in rest)}</details>'
+    if card.get("pdf_heading"):
+        link = html.escape(card["shown"][0][1]["href"] + "#panel-pdf")
+        body += (f'<p class="wo-from">Heading in the original newsletter: {html.escape(card["pdf_heading"])} · '
+                 f'<a href="{link}">Original</a></p>')
+    return body
+
+
+def _row(card: dict, day: str) -> str:
+    """One line of the adoration and prayer list."""
+    facts = " · ".join(x for x in (day, card.get("time"), card.get("place")) if x)
+    return (f'<details class="wo-card" data-group="church"><summary><span class="wo-head">{html.escape(_title(card["heading"]))}</span> '
+            f'<span class="wo-when">{html.escape(facts)}</span></summary><div class="wo-body">{_quotes(card)}</div></details>')
+
+
+def _prayer_list(items: list[tuple]) -> str:
+    parishes: dict[str, list[str]] = {}
+    for _, words, card in items:
+        parishes.setdefault(card["shown"][0][1]["name"], []).append(_row(card, words))
+    return ('<section class="wo-section"><h2>Adoration and prayer</h2><div class="wo-list">'
+            + "".join(f'<div class="wo-parish"><h3>{html.escape(name)}</h3>{"".join(rows)}</div>'
+                      for name, rows in sorted(parishes.items(), key=lambda kv: kv[0].casefold()))
+            + "</div></section>")
+
+
+def _graves(items: list[tuple], today: date) -> tuple:
+    """The summer graveyard services, as one card that lists them."""
+    shown: dict[str, tuple[dict, dict]] = {}
+    lines = []
+    for day, _, card in items:
+        for source, parish in card["shown"]:
+            have = shown.setdefault(parish["key"], (dict(source, lines=[]), parish))[0]["lines"]
+            have += [line for line in source["lines"] if line not in have]
+        what = card.get("place") or card["heading"]
+        who = card["shown"][0][1]["name"]
+        lines.append(f'<span>{html.escape(" · ".join(x for x in (_short(day, today), card.get("time"), what, who) if x))}</span>')
+    first, last = items[0][0], items[-1][0]
+    words = _short(first, today) + (f" to {_short(last, today)}" if last != first else "")
+    return first, words, {"group": "church", "heading": "Graveyard Services", "shown": list(shown.values()),
+                          "services": "".join(lines)}
+
+
 def _card(card: dict, day: str) -> str:
     names = list(dict.fromkeys(p["name"] for _, p in card["shown"]))
     who = " and ".join(names) if len(names) <= 2 else f"{names[0]} and {len(names) - 1} more parishes"
     facts = " · ".join(x for x in (day, card.get("time")) if x)
     where = card.get("place") or ""
     where = f"{where} — {who}" if where and where != who else who
-    body = _quote(*card["shown"][0])
-    if rest := card["shown"][1:]:
-        label = "1 more newsletter" if len(rest) == 1 else f"{len(rest)} more newsletters"
-        body += f'<details class="wo-more"><summary>Also in {label}</summary>{"".join(_quote(*s) for s in rest)}</details>'
-    heading = card["heading"]
-    if heading.isupper():
-        heading = heading.capitalize()
-        for word in ("st", "pius", "x", "mary", "anthony", "raphoe", "trócaire", "dé", "san", "giovanni", "alba", "adriatic"):
-            heading = re.sub(rf"\b{word}(?!\w)", word.title(), heading)
+    if services := card.get("services"):  # each line of the list names its own place and parish
+        extra = f'<span class="wo-services">{services}</span>'
+    else:
+        extra = f'<span class="wo-where">{html.escape(where)}</span>'
     return (f'<details class="wo-card" data-group="{card["group"]}"><summary>'
-            f'<span class="wo-head">{html.escape(heading)}</span> '
+            f'<span class="wo-head">{html.escape(_title(card["heading"]))}</span> '
             + (f'<span class="wo-when">{html.escape(facts)}</span> ' if facts else "")
-            + f'<span class="wo-where">{html.escape(where)}</span></summary><div class="wo-body">{body}</div></details>')
+            + f'{extra}</summary><div class="wo-body">{_quotes(card)}</div></details>')
 
 
 def _shown(row: dict, covered: dict) -> list[tuple[dict, dict]]:
@@ -350,6 +432,34 @@ def _usual(event: dict, today: date) -> tuple[date | None, str, dict]:
     return day, _short(day, today) if day else "", {"group": "community", "heading": heading, "shown": shown}
 
 
+def _lotto_row(row: dict, parish: dict) -> str:
+    """Numbers, draw date and jackpot as printed. No winners' names."""
+    club = row["club"].title() if row["club"].isupper() else row["club"]
+    bits = [f'<span class="wo-numbers">{html.escape(row["numbers"])}</span>' if row.get("numbers")
+            else '<span class="wo-none">No numbers printed</span>']
+    if row.get("drawn"):
+        bits.append(f'<span>Draw: {html.escape(row["drawn"])}</span>')
+    if jackpot := row.get("jackpot"):
+        bits.append(f'<span>{html.escape(jackpot[0].upper() + jackpot[1:])}</span>')
+    return (f'<li><strong>{html.escape(club)}</strong>{"".join(bits)}'
+            f'<small>newsletter dated {html.escape(parish["date_uk"])} · '
+            f'<a href="{html.escape(parish["href"])}">{html.escape(parish["name"])}</a></small></li>')
+
+
+_LINK = re.compile(r'<a\b[^>]*?\bhref="(?:https?:)?//([^/"?#:]+)[^"]*"[^>]*>', re.I)
+
+
+def outside_links_in_new_tab(page_html: str) -> str:
+    """Every link that leaves parishpress.ie opens in a new tab. Links within the site are left alone."""
+    def fix(m: re.Match) -> str:
+        host = m[1].lower()
+        if host == "parishpress.ie" or host.endswith(".parishpress.ie"):
+            return m[0]
+        tag = re.sub(r'\s(?:target|rel)="[^"]*"', "", m[0])
+        return tag[:-1] + ' target="_blank" rel="noopener">'
+    return _LINK.sub(fix, page_html)
+
+
 def body(data: dict, covered: dict, usual: list[dict], today: date, top: str) -> str:
     """The page under ``top`` (back link, heading and notices). ``usual`` are the other method's items."""
     dated, weekly = [], []
@@ -366,6 +476,10 @@ def body(data: dict, covered: dict, usual: list[dict], today: date, top: str) ->
         day, words, card = _usual(event, today)
         (weekly if day is None else dated).append((day, words, card))
     dated.sort(key=lambda item: item[0])  # stable: the list's own order within a day
+    if graves := [item for item in dated if item[2].get("graves")]:
+        dated = [item for item in dated if not item[2].get("graves")]
+        dated.append(_graves(graves, today))
+        dated.sort(key=lambda item: item[0])
     order = {name: n for n, name in enumerate(WEEKDAYS)}
     weekly.sort(key=lambda item: ("monthly" in item[2], min((order[d] for d in item[2].get("weekly") or []), default=7)))
     have = {card["group"] for _, _, card in dated + weekly}
@@ -373,18 +487,21 @@ def body(data: dict, covered: dict, usual: list[dict], today: date, top: str) ->
         f'<button type="button" data-group="{g}" aria-pressed="{str(g == "all").lower()}">{label}</button>'
         for g, label in (("all", "All"), *GROUPS) if g == "all" or g in have)
     out = [top, f'<div class="wo-filters" role="group" aria-label="Show" hidden>{buttons}</div>']
+    prayer = [item for item in weekly if item[2].get("prayer")]
+    weekly = [item for item in weekly if not item[2].get("prayer")]
     for title, items in (("Coming up", dated), ("Every week", weekly)):
         if items:
             out.append(f'<section class="wo-section"><h2>{title}</h2>'
                        + "".join(_card(card, words) for _, words, card in items) + "</section>")
+    if prayer:
+        out.append(_prayer_list(prayer))
     rows = []
     for row in data["lotto"]:
-        for source, parish in _shown(row, covered)[:1]:
-            rows.append(f'<li><strong>{html.escape(row["club"].title() if row["club"].isupper() else row["club"])}</strong>'
-                        f'<small>newsletter dated {html.escape(parish["date_uk"])} · '
-                        f'<a href="{html.escape(source["url"])}">{html.escape(parish["name"])}</a></small></li>')
+        for _, parish in _shown(row, covered)[:1]:
+            rows.append(_lotto_row(row, parish))
     if rows:
         out.append(f'<aside class="wo-lotto"><h2>Lotto and club draws</h2><ul>{"".join(rows)}</ul></aside>')
+    out.append('<div id="pp-share-here"></div>')  # share.js puts its button here, not floating over entries
     return "".join(out) + SCRIPT
 
 

@@ -4391,9 +4391,11 @@ def build_events(site: Path, status: dict, today: date) -> int:
         out = site / "events" / slug / "index.html"
         out.parent.mkdir(parents=True, exist_ok=True)
         page = _whats_on_cards(data, name, slug, entry, today, title, desc) if slug == "raphoe" else ""
-        out.write_text(_add_share(page or _page_shell(title, desc, f"{BASE}/events/{slug}/",
-                                                      _events_body(name, slug, groups, weekly))),
-                       encoding="utf-8")
+        page = _add_share(page or _page_shell(title, desc, f"{BASE}/events/{slug}/",
+                                              _events_body(name, slug, groups, weekly)))
+        if slug == "raphoe":
+            page = whats_on_page.outside_links_in_new_tab(page)
+        out.write_text(page, encoding="utf-8")
         _write_events_broadcast(site, name, slug, groups, today, weekly)
         made[slug] = (name, len(entry["events"]) + len(weekly))
     if not made:
