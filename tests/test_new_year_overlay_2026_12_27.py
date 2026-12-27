@@ -20,6 +20,13 @@ def test_only_a_service_printed_again_is_left_out_of_the_older_entry():
     assert out["confessions"] == old["confessions"]
 
 
+def test_a_line_naming_no_church_never_replaces_a_named_one():
+    old = {"services": [_svc("2027-01-01", "09:30", "Cathedral")]}
+    new = {"services": [_svc("2027-01-01", "09:30"), _svc("2027-01-01", "11:00")]}
+    assert es.without_repeats(old, new)["services"] == old["services"]
+    assert es.only_new(new, old)["services"] == [new["services"][1]]
+
+
 def test_lines_are_listed_in_calendar_order():
     parts = {"items": ["b", "a"], "item_urls": ["2", "1"], "extra": [("Fri 1 Jan", "b", "2"), ("Thu 31 Dec", "a", "1")]}
     assert es._by_day(parts)["items"] == ["a", "b"]

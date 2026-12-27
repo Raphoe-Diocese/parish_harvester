@@ -1779,10 +1779,20 @@ def without_repeats(cur: dict, extra: dict) -> dict:
     Everything else stays, so adding the newer lines can never take a time off the site."""
     def again(old: dict) -> bool:
         mine = _church_words(old)
-        return any(old.get("date") == new.get("date") and old.get("time_24") == new.get("time_24")
-                   and (not mine or not _church_words(new) or mine & _church_words(new)) for new in extra.get("services") or [])
+        return any(_same_slot(old, new) and (not mine or mine & _church_words(new)) for new in extra.get("services") or [])
 
     return {**cur, "services": [s for s in cur.get("services") or [] if not again(s)]}
+
+
+def _same_slot(old: dict, new: dict) -> bool:
+    return old.get("date") == new.get("date") and old.get("time_24") == new.get("time_24")
+
+
+def only_new(extra: dict, cur: dict) -> dict:
+    """The newer lines, less any naming no church where the earlier entry already names one for that day and hour."""
+    kept = [new for new in extra.get("services") or [] if _church_words(new)
+            or not any(_same_slot(old, new) and _church_words(old) for old in cur.get("services") or [])]
+    return {**extra, "services": kept}
 
 
 def _by_day(parts: dict) -> dict:
@@ -2548,7 +2558,7 @@ def christmas_entries(site: Path, status: dict, today: date, *, link: bool = Tru
                     parts["times"][d], parts["time_urls"][d], parts["time_sources"][d] = [], [], []
             older_lines = bool(parts["items"])
             if later:  # added after the filter above: a newsletter's own lines are never judged against itself
-                added = curated_entry_parts(later, cite, folder, key)
+                added = curated_entry_parts(only_new(later, cur), cite, folder, key)
                 parts = _by_day({**parts, **{n: parts[n] + added[n] for n in ("items", "item_urls", "extra")}})
             if any(parts["times"].values()) or parts["items"]:
                 slug_for[diocese] = slug
