@@ -1,10 +1,10 @@
-# Run tests — run 52165389663
+# Run tests — run 52167438662
 
-- Title: Groq: drop retired models and used-up ones; stop passing keys we do n…
-- Event: push · branch main · commit 7076524e
-- Started: 2026-12-27T20:15:15Z · updated: 2026-12-27T20:21:07Z
+- Title: Remove readers that cannot run (Mistral, paid OpenAI, GitHub Models)
+- Event: pull_request · branch claude/remove-dead-readers · commit dc4900cb
+- Started: 2026-12-27T20:32:20Z · updated: 2026-12-27T20:38:13Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/52165389663
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/52167438662
 
 ## Jobs
 
@@ -13,4 +13,4 @@
 ## Warnings and errors (0)
 
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/52165389663) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/52167438662) for details.
