@@ -5,7 +5,8 @@ Every word of an event is copied from the newsletter by this file, the date
 or weekday must be printed in or beside those lines, and every dated line
 left over is listed. Nothing here writes to docs/ or changes the site.
 
-Usage: python scripts/whats_on.py OUT_DIR
+Usage: python scripts/whats_on.py OUT_DIR [SAVED_results.json]
+With a saved file the saved answers are checked again and nothing is called.
 """
 from __future__ import annotations
 
@@ -49,8 +50,9 @@ _MONTH_NAMES = {
 }
 _MONTH = "(?:" + "|".join(sorted(_MONTH_NAMES, key=len, reverse=True)) + ")"
 _ORD = r"(?:st|nd|rd|th|ú|adh|d)?"
-_DAY_MONTH = re.compile(
-    rf"(?<![\w.:/€£])(\d{{1,2}}){_ORD}(?:\s*(?:&|and|-|–)\s*(?:\w+day\s+)?(\d{{1,2}}){_ORD})?"
+_MORE = rf"(?:\s*(?:,|&|and|agus|to|-|–)\s*(?:(?:\w+day|d[ée]\s+\w+)\s+)?\d{{1,2}}{_ORD})"
+_DAY_MONTH = re.compile(  # "1st January", "Wednesday 30, Thursday 31 December"
+    rf"(?<![\w.:/€£])(\d{{1,2}}{_ORD}{_MORE}*)"
     rf"\s*(?:of\s+)?(?:mí\s+(?:na\s+)?)?({_MONTH})(?!\w)", re.I)
 _MONTH_DAY = re.compile(rf"(?<!\w)({_MONTH})\.?\s+(\d{{1,2}}){_ORD}(?![\w:]|\.\d)", re.I)
 _NUMERIC = re.compile(r"(?<![\w.:/€£])(\d{1,2})([./])(\d{1,2})(?:\2(20\d\d|\d\d))?(?![\w/]|\.\d)")
@@ -72,8 +74,8 @@ def _resolve(day: int, month: int, issue: date, year: int | None = None) -> date
 def dates_in(text: str, issue: date) -> set[date]:
     found = []
     for m in _DAY_MONTH.finditer(text):
-        month = _MONTH_NAMES[m[3].lower()]
-        found += [_resolve(int(d), month, issue) for d in (m[1], m[2]) if d]
+        month = _MONTH_NAMES[m[2].lower()]
+        found += [_resolve(int(d), month, issue) for d in re.findall(r"\d{1,2}", m[1])]
     for m in _MONTH_DAY.finditer(text):
         found.append(_resolve(int(m[2]), _MONTH_NAMES[m[1].lower()], issue))
     for m in _NUMERIC.finditer(text):
@@ -91,6 +93,52 @@ def weekdays_in(text: str) -> set[str]:
 
 def is_dated(text: str, issue: date) -> bool:
     return bool(weekdays_in(text) or dates_in(text, issue))
+
+
+# Worship is not a "What's on" item. A concert, carols, cribs or a play held with it still is.
+_RELIGIOUS = re.compile(
+    r"\b(holy hours?|rosary|adoration|devotions?|prayer (?:group|meeting|service|vigil)s?|baptism\w*|confessions?"
+    r"|novena|legion of mary|veneration|benediction|stations of the cross|paidr[íi]n|adhradh|faoistin|baisteadh)\b", re.I)
+_STILL_WELCOME = re.compile(
+    r"\b(carols?|concerts?|recital|cribs?|nativity|epiphany play|ceolchoirm|carúil|mainséar)\b", re.I)
+_MASS = re.compile(r"\b(mass|masses|aifreann|vigil)\b", re.I)
+_RECURS = re.compile(r"\b(every|each|weekly|gach|meets?|(?:mon|tues|wednes|thurs|fri|satur|sun)days)\b", re.I)
+_MONTHLY = re.compile(
+    r"\b(first|1st|second|2nd|third|3rd|fourth|4th|last)\s+(" + "|".join(WEEKDAYS) + r")\s+(?:night\s+|evening\s+)?"
+    r"(?:of|in)\s+(?:each|every|the)\s+month", re.I)
+# A reader's reason that is plainly worship or parish book-keeping is not asked about again.
+_SETTLED = re.compile(r"\b(mass|masses|confession|intention|anniversar|month'?s mind|rota|minister|reader|rosary|adoration"
+                      r"|death|deceased|funeral|baptism|prayer|collection|aifreann)", re.I)
+_PLACE = re.compile(r"\b(cent(?:re|er)|hall|halla|hotel|house|club|museum|library|theatre|ionad|teach|shed|cdp)\b", re.I)
+_CONTACT_ONLY = re.compile(r"^(?:tel\.?:?\s*)?[\d\s()+/-]{6,}$|^(?:www\.|https?://)\S+$|^\S+@\S+$", re.I)
+
+
+def religious(text: str) -> str:
+    """The word that makes it worship, or ''."""
+    found = _RELIGIOUS.search(text)
+    return found[1].lower() if found and not _STILL_WELCOME.search(text) else ""
+
+
+def monthly_dates(which: str, weekday: str) -> list[date]:
+    """Each "last Tuesday of the month" (and the like) inside the window."""
+    days = [WINDOW[0] + timedelta(n) for n in range((WINDOW[1] - WINDOW[0]).days + 1)]
+    nth = {"first": 1, "1st": 1, "second": 2, "2nd": 2, "third": 3, "3rd": 3, "fourth": 4, "4th": 4}.get(which)
+    return [d for d in days if WEEKDAYS[d.weekday()] == weekday
+            and ((d.day - 1) // 7 + 1 == nth if nth else (d + timedelta(7)).month != d.month)]
+
+
+def _with_place_heading(lines: list[str], start: int, end: int) -> int:
+    """Take in the venue heading above a notice that names no place of its own."""
+    if _PLACE.search(" ".join(lines[start - 1:end])):
+        return start
+    at = start - 1  # 1-based number of the line above
+    while at > 0 and _CONTACT_ONLY.search(lines[at - 1]):
+        at -= 1
+    above = lines[at - 1] if at > 0 else ""
+    if (len(above) <= 70 and _PLACE.search(above) and not re.search(r"[.!?]$", above)
+            and not weekdays_in(above) and not re.search(r"\d(?:[.:]\d\d|\s*[ap]\.?m\b)", above, re.I)):
+        return at
+    return start
 
 
 def numbered_lines(page_html: str) -> list[str]:
@@ -137,6 +185,7 @@ def verify(answer: dict, lines: list[str], issue: date, parish: str) -> tuple[li
         start, end = _whole_sentences(lines, start, end)
         words = lines[start - 1:end]
         inside = " \n".join(words)
+        head = _with_place_heading(lines, start, end)
         beside = " \n".join(lines[max(0, start - 1 - BESIDE):end + BESIDE])
         event = {"parish": parish, "start": start, "end": end, "lines": words,
                  "issue": issue.isoformat(), "date": None, "until": None, "weekly": []}
@@ -144,13 +193,28 @@ def verify(answer: dict, lines: list[str], issue: date, parish: str) -> tuple[li
         def hold(why: str) -> None:
             held.append({**event, "why": why})
 
+        def keep(**when_is) -> None:
+            good.append({**event, "start": head, "lines": lines[head - 1:end], **when_is})
+
+        if word := religious(inside):
+            hold(f"religious ({word})")
+            continue
+        if found := _MONTHLY.search(inside):
+            which, weekday = found[1].lower(), found[2].lower()
+            if days := monthly_dates(which, weekday):
+                keep(date=days[0].isoformat(), monthly=f"{which} {weekday} of the month")
+            continue
         weekly = [str(w).strip().lower() for w in item.get("weekly") or []]
+        printed_days = sorted(d for d in dates_in(inside, issue) if WINDOW[0] <= d <= WINDOW[1])
+        if weekly and printed_days and not _RECURS.search(inside) and not _UNTIL.search(inside):
+            keep(date=printed_days[0].isoformat(), dates=[d.isoformat() for d in printed_days])
+            continue
         if weekly:
             missing = [w for w in weekly if w not in weekdays_in(beside)]
             if missing:
                 hold(f"weekly day not printed there: {missing}")
             else:
-                good.append({**event, "weekly": weekly})
+                keep(weekly=weekly)
             continue
 
         when, until = _iso(item.get("date")), _iso(item.get("until"))
@@ -179,8 +243,19 @@ def verify(answer: dict, lines: list[str], issue: date, parish: str) -> tuple[li
         if (until or when) < WINDOW[0] or when > WINDOW[1]:
             hold(f"outside the window ({when})")
             continue
-        good.append({**event, "date": when.isoformat(), "until": until.isoformat() if until else None})
-    return good, held
+        keep(date=when.isoformat(), until=until.isoformat() if until else None)
+    return _once_each(good), held
+
+
+def _once_each(events: list[dict]) -> list[dict]:
+    """One entry per notice, however many days the reader gave for it."""
+    seen: dict[tuple, dict] = {}
+    for event in events:
+        first = seen.setdefault((event["start"], event["end"]), event)
+        if first is not event and event["date"] and first["date"] and event["date"] != first["date"]:
+            first["dates"] = sorted({*first.get("dates", [first["date"]]), event["date"]})
+            first["date"] = first["dates"][0]
+    return list(seen.values())
 
 
 def unaccounted(answer: dict, lines: list[str], issue: date, events: list[dict]) -> list[tuple[int, str]]:
@@ -196,6 +271,62 @@ def unaccounted(answer: dict, lines: list[str], issue: date, events: list[dict])
         except (AttributeError, TypeError, ValueError):
             continue
     return [(n, text) for n, text in enumerate(lines, 1) if n not in covered and is_dated(text, issue)]
+
+
+def turned_down(answer: dict, lines: list[str], issue: date, events: list[dict]) -> list[dict]:
+    """Every dated line the reader rejected, with its reason."""
+    in_events = {n for e in events if "start" in e for n in range(e["start"], e["end"] + 1)}
+    out = {}
+    for item in answer.get("rejected") or []:
+        try:
+            first = int(item.get("start", item.get("line")))
+            last = int(item.get("end", first))
+        except (AttributeError, TypeError, ValueError):
+            continue
+        for n in range(max(first, 1), min(last, len(lines)) + 1):
+            if n not in in_events and is_dated(lines[n - 1], issue):
+                out[n] = {"line": n, "text": lines[n - 1], "reason": str(item.get("reason", ""))[:80]}
+    return [out[n] for n in sorted(out)]
+
+
+def worth_a_second_look(rejected: list[dict], issue: date) -> list[int]:
+    """Turned-down lines that are not worship and not only about days gone by."""
+    out = []
+    for item in rejected:
+        text = item["text"]
+        days = dates_in(text, issue)
+        running = _UNTIL.search(text) and max(days, default=WINDOW[0] - timedelta(1)) >= WINDOW[0]
+        if not running and (religious(text) or _SETTLED.search(item["reason"])
+                            or (_MASS.search(text) and not _STILL_WELCOME.search(text))):
+            continue
+        if days and max(days) < WINDOW[0]:
+            continue
+        out.append(item["line"])
+    return out
+
+
+def second_prompt(lines: list[str], issue: date, numbers: list[int]) -> str:
+    near = sorted({m for n in numbers for m in range(n - 6, n + 7) if 1 <= m <= len(lines)})
+    return f"""{_rules(issue)}
+A first reader turned down lines {numbers}. Check each one again, using the lines around it.
+Return only events that include one of those lines. An empty list is a good answer if none is an event.
+Answer with JSON only:
+{{"events":[{{"start":12,"end":15,"date":"2027-01-06","until":null,"weekly":[]}}]}}
+
+PART OF THE NEWSLETTER
+""" + "\n".join(f"{m} {lines[m - 1]}" for m in near)
+
+
+def add_second(good: list[dict], answer: dict, lines: list[str], issue: date, parish: str,
+               numbers: list[int]) -> tuple[list[dict], list[dict]]:
+    found, held = verify(answer, lines, issue, parish)
+    taken = {n for e in good for n in range(e["start"], e["end"] + 1)}
+    for event in found:
+        span = set(range(event["start"], event["end"] + 1))
+        if span & set(numbers) and not span & taken:
+            good.append({**event, "second_look": True})
+            taken |= span
+    return good, held
 
 
 _COMMON = set("""the and for with from will all are our your you this that have has was were been being they their
@@ -232,22 +363,29 @@ def merge(events: list[dict]) -> list[dict]:
     return sorted(merged, key=lambda e: (e["date"] is None, e["date"] or "", e["parish"]))
 
 
+def _rules(issue: date) -> str:
+    return f"""This is an Irish parish newsletter dated {issue:%A %d %B %Y}, numbered one line each. English, Irish or both.
+Today is {WINDOW[0]:%A %d %B %Y}. We want every COMMUNITY EVENT a member of the public could attend or join, from today to {WINDOW[1]:%d %B %Y}:
+quizzes, bingo, coffee mornings, concerts, carol services, plays, cribs and nativity displays, courses, programmes,
+club and group meetings, walks, fundraisers, groups or classes starting back after Christmas, and weekly groups.
+- "until 6 January" means it is STILL RUNNING today, up to 6 January {WINDOW[0].year + 1}. Include it.
+- A group that meets every week (for example a Men's Shed) is an event, even with no calendar date.
+- "All groups start back week beginning 11 January" is an event, even inside a notice about holiday closures.
+NOT events: Masses, confessions, Holy Hour, adoration, rosary, devotions, prayer groups, baptism or baptism preparation,
+Mass intentions, anniversaries, deaths, rotas, office closures, collections, donations, results, thank-yous, things over.
+"""
+
+
 def build_prompt(lines: list[str], issue: date) -> str:
     dated = [n for n, text in enumerate(lines, 1) if is_dated(text, issue)]
-    return f"""Below is one Irish parish newsletter dated {issue:%A %d %B %Y}, one numbered line each. It may be in English, Irish or both.
-Find every COMMUNITY EVENT a member of the public could attend or join, from {WINDOW[0]:%d %B %Y} to {WINDOW[1]:%d %B %Y}:
-quizzes, bingo, coffee mornings, concerts, plays, displays and exhibitions (also ones already open that run "until" a date),
-courses, programmes, club and group meetings or restarts, walks, fundraisers, and things that happen every week.
-Irish-language notices count the same as English ones. Read every line to the end of the newsletter.
-NOT events: Masses, confessions, adoration, rosary, prayers, Mass intentions, anniversaries, deaths, baptisms, rotas,
-office closures, collections, donations, results, thank-yous and things already over.
-
-Do not write out any newsletter words. Answer with JSON only:
+    return f"""{_rules(issue)}
+Read every line to the end. Do not write out any newsletter words. Answer with JSON only:
 {{"events":[{{"start":12,"end":15,"date":"2027-01-06","until":null,"weekly":[]}}],
  "rejected":[{{"start":20,"end":48,"reason":"Mass times"}}]}}
 
 Rules for events:
-- start and end are the first and last line of the WHOLE notice: its heading, date, time, place and contact. One event each.
+- start and end are the first and last line of the WHOLE notice: its venue or group heading, date, time, place and
+  contact. One event each.
 - date is the day it happens (YYYY-MM-DD), only as printed. For something running until a day, give that day in "until".
 - For something every week, leave date null and give English weekday names in "weekly", e.g. ["tuesday"].
 
@@ -319,12 +457,12 @@ class Readers:
     def _wait(self, service: str, gap: float) -> None:
         time.sleep(max(0.0, self.last[service] + gap - time.monotonic()))
 
-    def read(self, prompt: str) -> tuple[dict | None, list[dict]]:
+    def read(self, prompt: str, attempts: int = ATTEMPTS) -> tuple[dict | None, list[dict]]:
         calls: list[dict] = []
         gemini_failed = 0
-        for attempt in range(ATTEMPTS):
+        for attempt in range(attempts):
             # The last attempt goes to Groq when there is one.
-            use_gemini = self.gemini and not (self.groq and (attempt == ATTEMPTS - 1 or gemini_failed >= 2))
+            use_gemini = self.gemini and not (self.groq and (attempt == attempts - 1 or gemini_failed >= 2))
             if use_gemini:
                 service, model, gap = "gemini", self.gemini[0], 6
             elif self.groq:
@@ -356,15 +494,23 @@ class Readers:
         return None, calls
 
 
+def _when(event: dict) -> str:
+    if event["weekly"]:
+        return "every " + ", ".join(event["weekly"])
+    if event.get("monthly"):
+        return f"{event['monthly']}, next {event['date']}"
+    if event.get("dates"):
+        return ", ".join(event["dates"])
+    return event["date"] + (f" until {event['until']}" if event["until"] else "")
+
+
 def report(results: dict) -> str:
     out = ["# What's on - TRIAL (not live)", "", f"Window {WINDOW[0]} to {WINDOW[1]}.", ""]
     for event in results["events"]:
-        when = ("every " + ", ".join(event["weekly"]) if event["weekly"]
-                else event["date"] + (f" until {event['until']}" if event["until"] else ""))
-        where = ", ".join(event["parishes"])
-        out += [f"## {when} - {where} (lines {event['start']}-{event['end']})", "",
+        look = ", found on second look" if event.get("second_look") else ""
+        out += [f"## {_when(event)} - {', '.join(event['parishes'])} (lines {event['start']}-{event['end']}{look})", "",
                 *[f"> {line}" for line in event["lines"]], ""]
-    out += ["## Held back by the checks", ""]
+    out += ["## Held back or left out by the checks", ""]
     out += [f"- {h['parish']} {h.get('start', '?')}-{h.get('end', '?')}: {h['why']} | "
             f"{' '.join(h.get('lines', []))[:200]}" for h in results["held"]]
     out += ["", "## Dated lines nobody accounted for", ""]
@@ -379,11 +525,27 @@ def report(results: dict) -> str:
     return "\n".join(out) + "\n"
 
 
-def main(out_dir: str) -> int:
+def rejected_report(results: dict) -> str:
+    out = ["# Dated lines the reader turned down", "",
+           "`*` = sent for a second look. `+` = listed as an event after that.", ""]
+    for key, info in results["parishes"].items():
+        listed = {n for e in results["events"] for s in [e, *e["also"]]
+                  if key == s.get("parish") for n in range(s["start"], s["end"] + 1)}
+        out += [f"## {key}", ""]
+        for item in info["rejected"]:
+            n = item["line"]
+            mark = "+" if n in listed else "*" if n in info["second_look"] else " "
+            out.append(f"- {mark} {n} [{item['reason']}] {item['text'][:200]}")
+        out.append("")
+    return "\n".join(out) + "\n"
+
+
+def main(out_dir: str, saved: str | None = None) -> int:
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
+    old = json.loads(Path(saved).read_text(encoding="utf-8"))["parishes"] if saved else {}
     readers = Readers()
-    if not (readers.gemini or readers.groq):
+    if not (saved or readers.gemini or readers.groq):
         print("No GEMINI_API_KEY or GROQ_API_KEY.")
         return 1
     events, held, parishes = [], [], {}
@@ -393,19 +555,34 @@ def main(out_dir: str) -> int:
         name, issue = page_meta(source)
         lines = numbered_lines(source)
         print(f"{key}: {len(lines)} lines", flush=True)
-        answer, calls = readers.read(build_prompt(lines, issue))
+        if saved:
+            answer, calls, again = old[key]["answer"], old[key]["calls"], old[key].get("second_answer")
+        else:
+            answer, calls = readers.read(build_prompt(lines, issue))
+            again = None
         good, back = verify(answer or {}, lines, issue, key)
+        rejected = turned_down(answer or {}, lines, issue, good + back)
+        look = worth_a_second_look(rejected, issue)
+        if look and not saved:
+            again, more = readers.read(second_prompt(lines, issue, look), attempts=2)
+            calls += [{**c, "second": True} for c in more]
+        if again:
+            good, also_back = add_second(good, again, lines, issue, key, look)
+            back += also_back
         parishes[key] = {"name": name, "issue": issue.isoformat(), "read": answer is not None,
-                         "calls": calls, "answer": answer,
+                         "calls": calls, "answer": answer, "second_answer": again, "rejected": rejected,
+                         "second_look": look,
                          "unaccounted": unaccounted(answer or {}, lines, issue, good + back)}
         events += good
         held += back
+    held = list({(h["parish"], h.get("start"), h.get("end"), h["why"]): h for h in held}.values())
     results = {"events": merge(events), "held": held, "parishes": parishes}
     (out / "results.json").write_text(json.dumps(results, ensure_ascii=False, indent=1), encoding="utf-8")
     (out / "report.md").write_text(report(results), encoding="utf-8")
+    (out / "rejected.md").write_text(rejected_report(results), encoding="utf-8")
     print(f"{len(results['events'])} events, {len(held)} held back")
     return 0 if any(p["read"] for p in parishes.values()) else 1
 
 
 if __name__ == "__main__":
-    sys.exit(main(sys.argv[1]))
+    sys.exit(main(*sys.argv[1:3]))

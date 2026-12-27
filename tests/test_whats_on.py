@@ -53,3 +53,28 @@ def test_same_event_in_two_parishes_is_merged_but_two_quizzes_are_not():
         event("c", "Inver Rowing Club quiz night on Tuesday in The Rising Tide Bar"),
     ])
     assert sorted(len(e["parishes"]) for e in merged) == [1, 2]
+
+
+def test_worship_is_left_out_but_cribs_and_carols_stay():
+    assert w.religious("Each Holy Hour will be at 7.30pm.") == "holy hour"
+    assert w.religious("Each Tuesday, concludes with Rosary") == "rosary"
+    assert not w.religious("Carol concert followed by Adoration")
+    assert not w.religious("Tea and chat after 10am Mass on Monday")
+
+
+def test_date_lists_monthly_and_venue_headings():
+    assert w.dates_in("Wednesday 30, Thursday 31 December & Friday 1 January", ISSUE) == {
+        date(2026, 12, 30), date(2026, 12, 31), date(2027, 1, 1)}
+    good, _ = w.verify({"events": [{"start": 1, "end": 1, "weekly": ["tuesday"]}]},
+                       ["The club meets on the last Tuesday of each month."], ISSUE, "a")
+    assert (good[0]["date"], good[0]["weekly"]) == ("2026-12-29", [])
+    lines = ["THE BLUESTACK CENTRE, DRIMARONE", "074 9735564", "BINGO Wednesday 6th January 2027 8:30pm."]
+    good, _ = w.verify({"events": [{"start": 3, "end": 3, "date": "2027-01-06"}]}, lines, ISSUE, "a")
+    assert good[0]["lines"] == lines
+
+
+def test_second_look_takes_running_and_restarting_items_only():
+    lines = ["Gates open daily until January 6th.", "Sunday 3rd January Mass 10am", "Walk on Saturday 26th December"]
+    rejected = w.turned_down({"rejected": [{"start": 1, "end": 3, "reason": "over"}]}, lines, ISSUE, [])
+    assert [r["line"] for r in rejected] == [1, 2, 3]
+    assert w.worth_a_second_look(rejected, ISSUE) == [1]
