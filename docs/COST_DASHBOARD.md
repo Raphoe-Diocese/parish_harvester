@@ -1,6 +1,6 @@
 # 💷 Cost Dashboard
 
-_Auto-generated at 2026-12-27T17:21:44Z UTC._
+_Auto-generated at 2026-12-27T22:17:53Z UTC._
 
 _This file is rewritten on every harvest and OCR run. Do not edit manually._
 
@@ -11,7 +11,7 @@ _Month 2026-12. Counted from billed Mistral / Gemini / OpenAI pages only. Tesser
 | Provider | Pages this month | Free ceiling | % used | At 26 dioceses |
 |---|---:|---:|---:|---:|
 | Mistral | 0 | 2500 | 0.0% | 0 |
-| Gemini | 2650 | unknown | unknown | 2650 |
+| Gemini | 2716 | unknown | unknown | 2716 |
 | Groq | 57 | unknown | unknown | 57 |
 | OpenAI | 0 | unknown | unknown | 0 |
 
@@ -22,8 +22,7 @@ Read the three **Pages this month** numbers. Red only if a known ceiling is set 
 - **GitHub Actions** — this public repo gets free minutes.
 - **GitHub Pages** — free hosting, 100 GB/month bandwidth.
 - **Gemini** — free tier, no card. The daily cap is in AI Studio. It is **not** a forever 1,500.
-- **Mistral** — Free plan is **$10 / month** API credits (about 2,500 OCR pages at $4 / 1,000). Not unlimited.
-- **Groq** — not used to read bulletins.
+- **Groq** — free tier. Reads pictures Gemini cannot, within its daily allowance.
 - **Repository storage** — 5 GB hard cap. Zip archives stay off.
 
 _Providers can change free tiers. Read the OCR table above for this month’s pages._
@@ -53,7 +52,7 @@ All AI providers used are **free tier**. This section is informational.
 - No AI call data recorded yet (Bulletins/ai_router_state.json not found).
 
 **What to do if a provider stops working:** The ai_router automatically falls back to
-the next provider (Gemini → Groq → Mistral). Events and summaries will degrade gracefully.
+the next provider (Gemini → Groq). Events will degrade gracefully.
 
 ## 🟢 GitHub Actions minutes
 
