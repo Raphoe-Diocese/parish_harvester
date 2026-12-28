@@ -480,6 +480,9 @@ jobs:
           fi
 
       - name: Add Christmas pages, page titles and share button
+        env:
+          # The PDF reader installed above: the What's on page reads the newsletter PDFs with it (28/12/2026).
+          PYTHONPATH: /tmp/parishpress-pdf
         run: python3 scripts/enrich_site.py _site /tmp/parishpress-public-status.json
 
       # Diocese page <-> parish page links (Frank 15/12/2026): "This week's newsletters"

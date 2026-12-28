@@ -2,6 +2,8 @@
 import json
 from datetime import date
 
+import pytest
+
 from scripts import enrich_site as es
 from scripts import whats_on as w
 
@@ -10,6 +12,13 @@ QUIZ = "TABLE QUIZ NIGHT in the hall on Tuesday 29th December 2026 at 9.00."
 CRIBS = "Cribs on display in the church. The display will end on 6 January."
 BINGO = "Bingo every Tuesday night in the Market Hall at 8.30pm."
 OTHER = "Coffee Morning on Wednesday 30th December 2026 at 11am in the parish hall. All welcome."
+
+
+@pytest.fixture(autouse=True)
+def usual_method(monkeypatch):
+    """These tests are about the usual method: every other diocese, and Raphoe if its cards cannot be made.
+    Raphoe's own cards are tested in test_whats_on_cards_2026_12_28.py."""
+    monkeypatch.setattr(es, "CARD_DIOCESES", ())
 
 
 def _site(root, ardara=(QUIZ, CRIBS, BINGO, OTHER)):
