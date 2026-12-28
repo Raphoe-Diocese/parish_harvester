@@ -159,3 +159,22 @@ def test_a_long_newsletter_goes_to_groq_in_parts_and_nothing_twice():
     assert all(len(auto.build_prompt(lines, ISSUE, *r)) <= auto.GROQ_ROOM for r in ranges)
     every = [{"events": [{"start": n} for n in range(first, last + 1)]} for first, last in ranges]
     assert [e["start"] for e in auto.join_parts(every, ranges)["events"]] == list(range(1, 151))
+
+
+def test_groq_alone_moves_to_its_second_model_when_the_day_is_used_up(monkeypatch):
+    from scripts import whats_on
+
+    asked = []
+
+    def ask(prompt, model, key):
+        asked.append(model)
+        if len(asked) == 1:
+            raise RuntimeError("429 Too Many Requests: tokens per day (TPD)")
+        return '{"events": []}', {}, "stop"
+
+    monkeypatch.setattr(whats_on, "ask_groq", ask)
+    monkeypatch.setattr(whats_on.time, "sleep", lambda seconds: None)
+    monkeypatch.setenv("GROQ_API_KEY", "x")
+    monkeypatch.delenv("GEMINI_API_KEY", raising=False)
+    answer, _ = whats_on.Readers().read("question", attempts=2)
+    assert answer == {"events": []} and asked == list(whats_on.GROQ_MODELS)

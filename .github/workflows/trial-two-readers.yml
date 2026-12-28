@@ -22,7 +22,7 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GROQ_API_KEY: ${{ secrets.GROQNOV2026 }}
-        run: python scripts/whats_on_auto.py "$RUNNER_TEMP/out" --two --pages trial/week2 --issues trial/week2/issues.json --previous ""
+        run: python scripts/whats_on_auto.py "$RUNNER_TEMP/out" --two --resume trial/week2/resume.json --pages trial/week2 --issues trial/week2/issues.json --previous ""
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -49,4 +49,4 @@ jobs:
           mkdir -p trial-results && cp "$RUNNER_TEMP"/out/* trial-results/
           git add trial-results
           git commit -qm "Trial two readers: results"
-          git push origin HEAD:claude/trial-two-readers-results
+          git push origin HEAD:claude/trial-two-readers-results-2
