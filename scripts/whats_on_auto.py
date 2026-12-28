@@ -542,7 +542,7 @@ def make_list(answers: dict, newsletters: dict, previous: dict | None = None) ->
 # Gemini and Groq each read every newsletter alone. Both go through the same checks; what they
 # do not agree on is listed for a person. The combined list is everything either one found;
 # where they give one notice different days or times, the first reader's card is shown.
-GROQ_ROOM = 13000  # characters in one question: Groq's free minute holds 8,000 tokens, answer included
+GROQ_ROOM = 12000  # characters in one question: Groq's free minute holds 8,000 tokens, answer included
 OVERLAP = 12
 
 
