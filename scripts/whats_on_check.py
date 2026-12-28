@@ -71,12 +71,13 @@ def right_time(card: dict, item: dict) -> bool | None:
     return cards.clock(card["time"]) in read if card["time"] and read else None
 
 
-def main(git: str = str(ROOT)) -> int:
+def main(git: str = str(ROOT), gate: str = "") -> int:
+    """gate: anything, to mark the way every other diocese's page is made (scripts/whats_on_gate.py)."""
     for path in sorted(GOLD.glob("2026-*.json")):
         week = path.stem
         with tempfile.TemporaryDirectory() as folder:
             read = read_week(week, git, Path(folder))
-        made = cards.build(read, date.fromisoformat(week))
+        made = cards.build(read, date.fromisoformat(week), gated=bool(gate))
         real = found = right = wrong = hours = 0
         for item in json.loads(path.read_text(encoding="utf-8")):
             if item["parish"] not in read or item["class"] != "R":
@@ -106,4 +107,4 @@ def main(git: str = str(ROOT)) -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(main(*sys.argv[1:2]))
+    sys.exit(main(*sys.argv[1:3]))

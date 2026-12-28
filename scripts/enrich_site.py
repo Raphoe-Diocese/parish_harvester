@@ -4108,7 +4108,7 @@ def _add_reviewed_web_events(site: Path, parishes: dict, by_slug: dict, today: d
 # A list picked by a reader and checked word for word (scripts/whats_on.py).
 WHATS_ON_DIR = Path(__file__).resolve().parent.parent / "parishes" / "whats_on"
 WHATS_ON_DIOCESES = ("raphoe",)
-CARD_DIOCESES = ("raphoe",)  # made straight from the newsletters: scripts/whats_on_cards.py
+CARD_DIOCESES: tuple | None = None  # made straight from the newsletters (scripts/whats_on_cards.py): None = every diocese (Frank 28/12/2026)
 
 
 def _load_picked_events(directory: Path) -> dict:
@@ -4348,13 +4348,31 @@ def write_events_review(review: list[dict], path: Path) -> None:
     path.write_text("\n".join(out), encoding="utf-8")
 
 
-def _whats_on(site: Path, covered: dict, name: str, slug: str, today: date) -> tuple[str, list, list] | None:
+def _hand_checked(events: list[dict], cards: list[dict], today: date, hrefs: dict) -> tuple[list[dict], list[dict]]:
+    """(coming events a person checked by hand in parishes/events_reviewed*.json, the cards without the same events again).
+
+    ``hrefs``: {parish key: its page}. A card goes only when it is about that one day in that one parish: never another event with it."""
+    checked = [ev for ev in events if ev["date"] >= today and any(p.get("reviewed") or p.get("official_event") for p in ev["parishes"])]
+
+    def again(card: dict) -> bool:
+        if not card["when"].get("date") or not card["when"].keys() <= {"date", "shown"}:
+            return False  # several days, a run of days, a change or a cancellation: it may say more
+        day = card["when"]["date"]
+        homes = {hrefs.get(k) for k in (card["parish"], *(a["parish"] for a in card["also"]))}
+        text = set(_words(" ".join(card["lines"])).split())
+        return any(ev["date"].isoformat() == day and homes <= {p["href"] for p in ev["parishes"]} and len(w & text) >= 0.7 * len(w)
+                   for ev in checked if (w := {x for x in _words(ev["text"]).split() if len(x) > 3}))
+    return checked, [c for c in cards if not again(c)]
+
+
+def _whats_on(site: Path, covered: dict, name: str, slug: str, today: date, known: list[dict] = ()) -> tuple[str, list, list] | None:
     """(page body, dated items, weekly items) made straight from the newsletters (scripts/whats_on_cards.py).
 
     None when nothing could be made: the usual page is then shown."""
     read, draws, unread = whats_on_cards.read_site(site, covered, _paragraphs)
-    cards = whats_on_cards.build(read, today)
-    if not cards:
+    cards = whats_on_cards.build(read, today, gated=slug != "raphoe")  # Raphoe was proven on five hand-read weeks without the gate
+    checked, cards = _hand_checked(known, cards, today, {k: parish["href"] for k, (parish, _) in covered.items()})
+    if not cards and not checked:
         return None
     top = (
         f'<p class="pp-back" style="margin:0 0 12px"><a href="/dioceses/{slug}/" style="color:#1a6b6b;font-weight:600;text-decoration:none">← Back to {html.escape(name)}</a></p>'
@@ -4365,8 +4383,14 @@ def _whats_on(site: Path, covered: dict, name: str, slug: str, today: date) -> t
         + _broadcast_link(f"/events/{slug}/broadcast/")
     )
     parishes = {key: parish for key, (parish, _) in covered.items()}
-    body = whats_on_page.body(cards, {k: (covered[k][1].isoformat(), words) for k, words in draws.items()}, parishes, today, top, unread)
-    return (body, *whats_on_cards.as_events(cards, covered))
+    also = "".join(
+        f'<li><strong>{_date_heading(ev["date"])}</strong>: {html.escape(ev["text"])} — '
+        + ", ".join(f'<a href="{html.escape(p["href"])}">{html.escape(p["name"])}</a>' for p in ev["parishes"])
+        + f'<details class="from-line"><summary>View sources ({len(ev["parishes"])})</summary>{_event_sources(ev)}</details></li>' for ev in checked)
+    body = whats_on_page.body(cards, {k: (covered[k][1].isoformat(), words) for k, words in draws.items()}, parishes, today, top, unread,
+                              f'<section class="wo-checked"><h2>Also coming up</h2><ul>{also}</ul></section>' if also else "")
+    dated, weekly = whats_on_cards.as_events(cards, covered)
+    return body, dated + checked, weekly
 
 
 def build_events(site: Path, status: dict, today: date) -> int:
@@ -4380,9 +4404,11 @@ def build_events(site: Path, status: dict, today: date) -> int:
     made = {}
     for slug, entry in by_slug.items():
         own_page = ""
-        if slug in CARD_DIOCESES:
+        if CARD_DIOCESES is None or slug in CARD_DIOCESES:
+            covered = {key: row for folder, rows in data["parishes_read"].items()
+                       if FOLDER_TO_DIOCESE_SLUG.get(folder, folder.replace("_", "-")) == slug for key, row in rows.items()}
             try:
-                if found := _whats_on(site, data["parishes_read"].get(slug, {}), entry["name"], slug, today):
+                if found := _whats_on(site, covered, entry["name"], slug, today, entry["events"]):
                     own_page, entry["events"], entry["weekly"] = found
             except Exception as error:  # it must never stop the build: the usual page is shown
                 print(f"::warning::What's on cards skipped: {type(error).__name__}: {error}")

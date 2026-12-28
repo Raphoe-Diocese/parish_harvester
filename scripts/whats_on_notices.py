@@ -22,19 +22,26 @@ WDX = r'(?:(?:mon|tues|wednes|thurs|fri|satur|sun)days?|mon|tues?|wed|thurs?|fri
 IWD = r'(?:d[ée] (?:luain|m[áa]irt|c[ée]adaoin|h?aoine|sathairn|satharn|domhnaigh)|d[ée]ardaoin|diardaoin|(?:(?:oíche|gach|achan) )?(?:luan|luain|mh?[áa]irt|ch?[ée]adaoine?|h?aoine|sh?atha(?:i)?rn|dh?omhnaigh|domhnach))'
 MON = r'(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sept?(?:ember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?|ean[áa]ir|feabhra|m[áa]rta|aibre[áa]n|bealtaine|meitheamh|i[úu]il|l[úu]nasa|me[áa]n f[óo]mhair|deireadh f[óo]mhair|samhain|mh?[íi] na samhna|nollaig|nollag)'
 R_WD = re.compile(rf'\b{WDX}\b|\b{IWD}\b', re.I)
-R_DM = re.compile(rf'\b\d{{1,2}}\s*(?:st|nd|rd|th|ú|adh)?\.?\s*(?:of\s+)?(?:[-–&,/]\s*\d{{1,2}}\s*(?:st|nd|rd|th|ú)?\s*)*{MON}\b|\b{MON}\.?\s+\d{{1,2}}(?:st|nd|rd|th)?\b|\b{MON}\s+20\d\d\b|\b{MON}\s+\d{{1,2}}ú?|(?<![\d€.])\d{{1,2}}[/.]\d{{1,2}}[/.](?:20)?\d\d\b', re.I)
-R_TIME = re.compile(r'(?<![\d€£.,])(?:[01]?\d|2[0-3])(?:[:.][0-5]\d)?\s*(?:a\.?\s?m\b|p\.?\s?m\b|noon|midnight|o.?clock|i\.?n\.?\b|r\.?n\.?\b)|(?<![\d€£.,/])(?:[01]?\d|2[0-3])[:.][0-5]\d(?!\d|%|\s*(?:euro|km))|\b12 noon\b', re.I)
+R_DM = re.compile(rf'\b\d{{1,2}}\s*(?:st|nd|rd|th|ú|adh)?\.?\s*(?:of\s+)?(?:[-–&,/]\s*\d{{1,2}}\s*(?:st|nd|rd|th|ú)?\s*)*{MON}\b|\b{MON}\.?\s*\d{{1,2}}(?:st|nd|rd|th)?\b|\b{MON}\s+20\d\d\b|\b{MON}\s+\d{{1,2}}ú?|(?<![\d€.])\d{{1,2}}[/.]\d{{1,2}}[/.](?:20)?\d\d\b', re.I)
+R_TIME = re.compile(r'(?<![\d€£.,])(?:[01]?\d|2[0-3])(?:[:.][0-5]\d)?\s*(?:a\.?\s?m\b|p\.?\s?m\b|noon|midnight|o.?clock|i\.\s?n\b\.?|r\.\s?n\b\.?)|(?<![\d€£.,/])(?:[01]?\d|2[0-3])[:.][0-5]\d(?!\d|%|\s*(?:euro|km))|\b12 noon\b', re.I)
 R_SOON = re.compile(r'\b(?:tonight|tomorrow|this (?:afternoon|evening|morning|weekend|week)|next (?:week|weekend|month)|weekly|every (?:week|month|night|day)|daily|anocht|amárach|st\.? stephen.?s day|new year.?s (?:eve|day)|christmas (?:eve|day)|good friday|easter (?:sunday|monday)|until further notice)\b', re.I)
 
 # joined letters that some PDF fonts give a wrong code for
 _JOINED = {'Ɵ': 'ti', 'Ʃ': 'tt', 'Į': 'fi', 'ī': 'ff', 'Ō': 'ft', 'ĸ': 'ffi', 'Þ': 'fi', 'Ý': 'fy', 'ﬁ': 'fi', 'ﬂ': 'fl', 'ﬀ': 'ff', 'ﬃ': 'ffi', 'ﬄ': 'ffl',
            '\u00ad': '', '\uf0b7': '• ', '\uf0a8': '• ', '\uf0de': ' ', '\u2011': '-'}
+def _spaced_time(m):
+    before = m.string[:m.start()].rstrip()
+    return m[0] if re.search(rf'(?:{WDX}|{MON}|the)\W*$', before, re.I) else f'{m[1]}.{m[2]}'
+
+
 def clean(t):
     if re.search(r'[\u4e00-\u9fff]{2}', t):  # two plain letters stored as one far-eastern one
         t = ''.join(chr(ord(c) >> 8) + chr(ord(c) & 255) if ord(c) > 0x1fff and 31 < ord(c) >> 8 < 127 and 31 < ord(c) & 255 < 127 and c not in '–—‘’“”•…€' else c for c in t)
     t = ''.join(_JOINED.get(c, c) for c in t)
+    t = re.sub(r'[\uf000-\uf0ff]', '• ', t)  # the bullets of a symbol font
     t = re.sub(r'\s+', ' ', re.sub(r'[\x00-\x1f\x7f-\x9f]', ' ', t)).strip()
     t = re.sub(r'(?<![\d.:€] )(?<![\d.:€])1 ([0-2])(?=\s?(?:[ap]\.?m\b|noon))', r'1\1', t)  # "(1 1am)"
+    t = re.sub(rf'(?<![\w.:€£/] )(?<![\w.:€£/-])(1?\d) ([0-5][05])(?=\s?[ap]\.?m\b)', _spaced_time, t)  # "7 30pm"
     return re.sub(r'(?<!\d)(\d{1,2}([:.])) ([0-5]\d)(?=\s*(?:[ap]\.?m|i\.?n|r\.?n|–|-))', r'\1\3', t)  # "9: 00 am"
 
 def _drop_guessed_spaces(line):
@@ -266,14 +273,14 @@ NOT = [(n, re.compile(p, re.I | re.S)) for n, p in [
     ('reflection', r"\b(?:gospel|thought for|hymn|chorus|psalm|amen|let us pray|o lord|jesus (?:said|christ)|holy father|intentions? of|pope (?:leo|francis)|encyclical)\b"),
 ]]
 # words that make it an event whatever else is said beside them
-STRONG = re.compile(r"""\b(?:confirmations?|first\s+(?:holy\s+)?communions?|bingo|depart(?:s|ing|ure)?|spiritual\s+director|extravaganza|oilithreacht|(?:groups?|classes|club)\s+(?:will\s+)?(?:start|resume|return)|will\s+resume|damhsa|ranganna?|aer[oó]b\w+|cuppa|conference(?!\s+will\s+hold)|grand\s+opening|opening\s+celebration|wellbeing|gather(?:ing)?|triduum|novena|(?:adult|folk|new|parish|community|children.s)\s+choir\s+(?:will|are|is)|seminar|weekend\s+(?:is|will|starts)|tea(?=,|\s+coffee|\s+with)|mince\s+pies|tea\s+(?:morning|evening|and|in)|christmas\s+(?:tea|event|day\s+dinner)|prayer\s+service|appreciation\s+evening|movie|film|quiz|concert|musical|carols?|carol\s+(?:service|singing)|fair|fayre|market|bazaar|car\s?boot|(?:bake|cake|jumble|plant|book|box)\s+sale|santa|grotto|switch(?:ing)?[\s-]?on|dance|dancing|c[eé]il[ií]|ceilidh|social|flower\s+club|demonstration|pilates|bowls|darts|badminton|yoga|zumba|coffee\s+(?:morning|evening)|tea\s+dance|breakfast|dinner|party|hooley
+STRONG = re.compile(r"""\b(?:confirmations?|first\s+(?:holy\s+)?communions?|bingo|depart(?:s|ing|ure)?|spiritual\s+director|extravaganza|oilithreacht|(?:groups?|classes|club)\s+(?:will\s+)?(?:start|resume|return)|will\s+resume|will\s+re-?commence|damhsa|ranganna?|aer[oó]b\w+|cuppa|conference(?!\s+will\s+hold)|grand\s+opening|opening\s+celebration|wellbeing|gather(?:ing)?|triduum|novena|(?:adult|folk|new|parish|community|children.s)\s+choir\s+(?:will|are|is)|seminar|weekend\s+(?:is|will|starts)|tea(?=,|\s+coffee|\s+with)|mince\s+pies|tea\s+(?:morning|evening|and|in)|christmas\s+(?:tea|event|day\s+dinner)|prayer\s+service|appreciation\s+evening|movie|film|quiz|concert|musical|carols?|carol\s+(?:service|singing)|fair|fayre|market|bazaar|car\s?boot|(?:bake|cake|jumble|plant|book|box)\s+sale|santa|grotto|switch(?:ing)?[\s-]?on|dance|dancing|c[eé]il[ií]|ceilidh|social|flower\s+club|demonstration|pilates|bowls|darts|badminton|yoga|zumba|coffee\s+(?:morning|evening)|tea\s+dance|breakfast|dinner|party|hooley
  |tractor|vintage|tournament|exhibition|nativity|cribs?|play|panto\w*|open\s+(?:day|night|evening)|festival|class|classes|(?<!golf\s)course|workshop|training|talk|information\s+(?:day|evening|night|session)|clinic|blood\s+donor|shed|active\s+(?:age\w*|seniors)|toddlers?|young\s+at\s+heart|book\s+(?:signing|launch)|crochet|knitting|walk|run|5k|10k|a\.?g\.?m\.?|meets|meeting
  |pilgrimages?|bus\s+will|retreat|adoration|exposition|holy\s+hour|rosary|devotions|prayer\s+(?:group|meeting|service)|taiz[eé]|alpha|cursillo|ultreya|legion\s+of\s+mary|cenacle|service\s+of\s+(?:remembrance|light)|(?:remembrance|ecumenical)\s+service|graveyards?|cemetery|healing|relic|blessing\s+of|marriage\s+encounter|witness|adhradh|paidr[ií]n|seirbh[ií]s|draw\s+(?:will|takes)|raffle\s+(?:will|on))\b""", re.I | re.X)
 WEAK_AFTER_ALL = {'thanks', 'collection', 'appeal', 'goods for sale', 'Mass times', 'confession', 'reflection', 'rota', 'webcam', 'school enrolment', 'booking a baptism', 'job', 'deaths', 'safeguarding'}
 
 def sentences(t):
     t = re.sub(r'(?<=[a-záéíóú])- (?=[a-záéíóú])', '', t)  # a word split over two lines
-    return [x for x in re.split(r'(?<=[.!?])(?<!\bSt\.)(?<!\bST\.)(?<!\bFr\.)(?<!\bFR\.)(?<!\bSr\.)(?<!\bDr\.)(?<!\bCo\.)(?<!\bMr\.)(?<!\bMrs\.)(?<!\bRev\.)(?<!\bNo\.)(?<!\bTel\.)(?<!\bMgr\.)(?<![ .][A-Z]\.)\s+(?=[A-ZÁÉÍÓÚ“"‘*•\d])|\s+[•·]\s+', t) if x.strip()]
+    return [x for x in re.split(r'(?<=[.!?])(?<!\bSt\.)(?<!\bST\.)(?<!\bSts\.)(?<!\bFr\.)(?<!\bFR\.)(?<!\bSr\.)(?<!\bDr\.)(?<!\bCo\.)(?<!\bMr\.)(?<!\bMrs\.)(?<!\bRev\.)(?<!\bNo\.)(?<!\bTel\.)(?<!\bMgr\.)(?<![ .][A-Z]\.)\s+(?=[A-ZÁÉÍÓÚ“"‘*•\d])|\s+[•·]\s+', t) if x.strip()]
 
 def is_mass_list(lines):
     """Day by day Masses and the names said at them."""
@@ -301,7 +308,7 @@ def names_and_times(t):
 
 def bad_topic(x):
     bad = next((name for name, rx in NOT if rx.search(x)), '')
-    if not bad and LOTTO.search(x): bad = 'lotto'
+    if not bad and LOTTO.search(x) and not re.search(r'\bbingo\b.{0,60}\b(?:will|returns?|resumes?|every|at \d)', x, re.I): bad = 'lotto'
     if not bad and PARISH_GROUP.search(x): bad = 'rota'
     if not bad and SUPPORT.search(x): bad = 'support group'
     return bad
@@ -314,7 +321,7 @@ def is_event_sentence(x, near):
     if bad == 'support group' or _OVER.search(x) and not re.search(r'\bwill\b', x): return False
     return bool((STRONG.search(x) or (INVITE.search(near) and EVENT.search(x) and bad in ('thanks', 'webcam', 'appeal', 'goods for sale')) if bad else EVENT.search(x) or STRONG.search(x)) and DATED(near))
 
-CHANGE = re.compile(r"\bno (?:\w+ ){0,2}(?:adoration|exposition|legion|rosary|bingo|class(?:es)?|healing service|devotions?|prayer (?:group|meeting))\b|\b(?:cancelled|postponed|taking a break|will not (?:be|take|meet|run)|not (?:be )?(?:on|taking place) this week|n[íi] bheidh)\b", re.I)
+CHANGE = re.compile(r"^\W*(?-i:NO [A-Z]{4,})|\b(?:is|are) (?:now )?finished until\b|\bno (?:\w+ ){0,4}or (?:\w+ )?adoration\b|\b(?:does|will|is|are) not (?:take|taking) place\b|\bthere (?:will be|is|are) no (?:\w+ ){0,2}(?:meetings?|coffee|café|choir|yoga|pilates|club|dancing|cards?|card game|bridge|bowls|walks?|training|lunch)\b|\bno (?:\w+ ){0,2}(?:adoration|exposition|legion|rosary|bingo|class(?:es)?|healing service|devotions?|prayer (?:group|meeting))\b|\b(?:cancelled|postponed|postponing|deferred|taking a break|will not (?:be|take|meet|run)|not (?:be )?(?:on|taking place) this week|n[íi] bheidh)\b", re.I)
 def kind_of(t):
     return 'prayer' if PRAYER.search(t) and not re.search(r'carol|concert|pilgrim|\bbus\b|bingo|quiz', t, re.I) else 'keep'
 
