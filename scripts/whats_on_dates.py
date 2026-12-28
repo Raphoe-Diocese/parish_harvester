@@ -27,14 +27,14 @@ NAMES = ("monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "su
 ORD = r"(?:\s?(?:st|nd|rd|th|ú|adh))?"
 _LINK = r"\s*(?:,|&|and|agus|or|to|till|until|go|-|–|—|/)\s*"
 D1 = rf"(?:(?P<w0>{WDW})\.?,?\s+(?:the\s+)?)?(?P<d0>\d{{1,2}}){ORD}"
-FULL = re.compile(rf"(?<![\w.:/€£-])(?P<days>(?:(?:{WDW})\.?,?\s+(?:the\s+)?)?\d{{1,2}}{ORD}(?:(?:{_LINK}|\s+(?={WDW}\b))(?:(?:{WDW})\.?,?\s+(?:the\s+)?)?\d{{1,2}}{ORD}){{0,8}})\s*(?:,\s*)?(?:of\s+)?(?:de\s+)?(?:mhí\s+(?:na\s+)?|mí\s+(?:na\s+)?)?(?P<m>{MONTH})(?!\w)\.?,?\s*(?P<y>20\d\d)?", re.I)
-MFIRST = re.compile(rf"(?:(?P<w>{WDW})\.?,?\s+)?(?<!\w)(?P<m>{MONTH})\.?\s+(?P<d>\d{{1,2}}){ORD}(?!\w|[.:]\d)(?:,?\s*(?P<y>20\d\d))?", re.I)
+FULL = re.compile(rf"(?<![\w:/€£-])(?<![\d€£]\.)(?P<days>(?:(?:{WDW})\.?,?\s+(?:the\s+)?)?\d{{1,2}}{ORD}(?:(?:{_LINK}|\s+(?={WDW}\b))(?:(?:{WDW})\.?,?\s+)?(?:the\s+)?\d{{1,2}}{ORD}){{0,8}})\s*(?:,\s*)?(?:of\s+)?(?:de\s+)?(?:mhí\s+(?:na\s+)?|mí\s+(?:na\s+)?)?(?P<m>{MONTH})(?!\w)\.?,?\s*(?P<y>20\d\d)?", re.I)
+MFIRST = re.compile(rf"(?:(?P<w>{WDW})\.?,?\s+)?(?<!\w)(?P<m>{MONTH})\.?\s*(?P<d>\d{{1,2}}){ORD}(?!\w|[.:]\d)(?:,?\s*(?P<y>20\d\d))?", re.I)
 NUM = re.compile(r"(?<![\w.:/€£])(?P<d>\d{1,2})[./](?P<m>\d{1,2})[./](?P<y>20\d\d|\d\d)(?![\w/])")
 WDD = re.compile(rf"(?<!\w)(?P<w>{WDW})\.?,?\s+(?:the\s+)?(?P<d>\d{{1,2}})\s?(?:st|nd|rd|th)(?!\w)(?!\s*(?:of\s+)?{MONTH})", re.I)
 DAYS = re.compile(rf"(?<!\w){WDW}\.?,? \d{{1,2}}(?:{_LINK}{WDW}\.?,? \d{{1,2}}){{1,6}}(?![\w:.]*\d|\s*(?:[ap]\.?m|{MONTH}))", re.I)  # "Wednesday 30, Thursday 31 and Friday 1"
 ONE = re.compile(rf"(?:(?P<w>{WDW})\.?,?\s+(?:the\s+)?)?(?P<d>\d{{1,2}}){ORD}", re.I)
-DEADLINE = re.compile(r"(?:closing date|deadline|before|\bby|no later than|not later than|received|paid in full|deposit|increas\w+(?: to €?\d+)? (?:after|from)|early bird|book (?:by|before)|closes?|applications?.{0,30}|bookings?.{0,20}by|names.{0,30}|after|return\w*)\W*(?:the |on |this |next |coming |midnight |noon |\d[\d.:]*\s?[ap]m\W*(?:on )?)*$", re.I)
-UNTIL = re.compile(r"(?:until|till|up to|ends?(?: on)?|continues? to|runs? to|remain\w*.{0,20})\W*(?:the |and including )*$", re.I)
+DEADLINE = re.compile(r"(?:closing date|deadline|before|\bby|no later than|not later than|received|paid in full|deposit|increas\w+(?: to €?\d+)? (?:after|from)|early bird|book (?:by|before)|closes?|applications?.{0,30}|bookings?.{0,20}by|names (?:in|into|to)\b.{0,25}|after\b|(?<!will )return\w*)\W*(?:the |on |this |next |coming |midnight |noon |\d[\d.:]*\s?[ap]m\W*(?:on )?)*$", re.I)
+UNTIL = re.compile(r"\b(?:until|till|up to|ends?(?: on)?|continues? to|runs? to|remain\w*.{0,20})\W*(?:the |and including )*$", re.I)
 SINCE = re.compile(r"(?:since|held on|took place on|last|recent\w*|drawn|results?.{0,20}|week ending|weekend)\W*(?:the )?$", re.I)
 
 def weekday(text: str) -> str:
@@ -81,10 +81,13 @@ def mentions(text, issue):
         if 1 <= int(m['m']) <= 12 and (f := _date(int(m['d']), int(m['m']), m['y'], issue)): out.append((f, role(m.start()), True)); taken.append(m.span())
     for m in FULL.finditer(text):
         month = _M[m['m'].lower()]; days = list(ONE.finditer(m['days'])); got = []
-        rng = re.search(r'\d\w*\s*(?:to|till|until|go|-|–|—)\s*(?:\w+\s+(?:the\s+)?)?\d', m['days'], re.I)
+        rng = re.search(r'\d\w*\s*(?:to|till|until|go|-|–|—)\s*(?:the\s+)?(?:\w+\s+(?:the\s+)?)?\d', m['days'], re.I)
         for d in days:
             f = _date(int(d['d']), month, m['y'], issue)
             if not f: continue
+            if m['y'] and -400 < (f - issue).days < -200 and (g := _date(int(d['d']), month, None, issue)) and g >= issue:  # last year's number, printed out of habit
+                got.append((g, 'range' if rng else role(m.start()), bool(d['w']) and g.weekday() == _WD[d['w'].lower()]))
+                continue
             got.append((f, 'range' if rng else role(m.start()), d['w'] is None or f.weekday() == _WD[d['w'].lower()]))
         if rng and len(got) == 2 and got[0][0] > got[1][0]:  # "30th to 2nd January"
             f = got[0][0]; f = (f.replace(day=1) - timedelta(1)).replace(day=f.day); got[0] = (f, 'range', got[0][2])
@@ -116,7 +119,7 @@ WEEKLY = re.compile(rf"\b(?:every|each|weekly|gach|achan)\b|\b(?:mon|tues|wednes
 LINKED = re.compile(  # a weekday that is plainly the day of something regular: "every Tuesday", "Tuesdays", "Tuesday 8pm"
     rf"\b(?:every|each|gach|achan)\s+(?:\w+\s+)?({WDW})(?!\w)|(?<!\w)((?:mon|tues|wednes|thurs|fri|satur|sun)days)(?!\w)"
     rf"|(?<!\w)({WDW})(?!\w)\W{{0,4}}(?:(?:nights?|evenings?|mornings?|afternoons?|at|from|@|-|:|~)\W*){{0,3}}\d{{1,2}}(?:[:.]\d\d)?\s*(?:[ap]\.?m|i\.?n|r\.?n|noon|o.?clock|-|–|to\b)", re.I)
-MONTHLY = re.compile(r"\b(first|1st|second|2nd|third|3rd|fourth|4th|last)\s+(\w+day)\s+(?:night\s+|evening\s+)?(?:of|in)\s+(?:each|every|the)\s+month|\b(first) (saturday|friday|sunday)\b.{0,60}\bevery month", re.I)
+MONTHLY = re.compile(r"\b(first|1st|second|2nd|third|3rd|fourth|4th|last)\s+(\w+day)\s+(?:night\s+|evening\s+)?(?:(?:of|in)\s+(?:each|every|the)\s+month|monthly\b)|\b(first) (saturday|friday|sunday)\b.{0,60}\bevery month", re.I)
 SOON = re.compile(r"\b(?:today|tonight|tomorrow|this (?:afternoon|evening|morning|weekend|week|coming)|this (?:\w+day)|next (?:week|weekend|\w+day)|anocht|inniu)\b", re.I)
 
 _WHAT = re.compile(r"\b(bingo|quiz|badminton|bowls|crochet|knitting|danc\w+|yoga|pilates|zumba|darts|whist|choir|adoration|exposition|confessions?|rosary|football|art|crafts?|toddlers?|lunch|aerobics?|carols?|bazaar|fair|fayre|market|concert|party|ultreya|cursillo|retreat|pilgrimage|draw|a\.?g\.?m|mass|baptisms?|workshop|exhibition|panto\w*|musical|santa\w*|tournament|communions?|confirmations?|graveyards?|novena|cenacle|legion|reflection|raffle)\b", re.I)
@@ -135,10 +138,24 @@ def different_things(text, days):
     return len(named) > 1
 
 
-def when(text, issue, today, scan=False):
+def first_day(text: str) -> int:
+    """Where the first printed date starts, or -1."""
+    return min((m.start() for rx in (NUM, FULL, MFIRST) for m in rx.finditer(text)), default=-1)
+
+
+def _season_over(text: str, today: date) -> bool:
+    """"Every Sunday in Advent", "each evening of October": finished with its season."""
+    if re.search(r"\b(?:(?:in|of|during|throughout|for) (?:the season of )?advent|(?:before|until|up to|coming to) christmas)\b", text, re.I) and (today.month, today.day) >= (12, 25) or today.month == 1 and re.search(r"\bof advent\b", text, re.I):
+        return True
+    months = {_M[m[1].lower()] for m in re.finditer(rf"\b(?:in|of|during|throughout|for)\s+(?:the month of\s+)?({MONTH})\b(?!\s*(?:\d|and|&|to|-|–))", text, re.I)}
+    return bool(months) and all((today.month - n) % 12 in (1, 2, 3) for n in months)
+
+
+def when(text, issue, today, scan=False, strict=False):
     """{'date'|'dates'|'until'|'weekly'|'monthly'|'note', 'at': day to sort by, 'days': all it names} or None when it is over."""
     text = day_off(re.sub(r'(?<=[a-záéíóú])- (?=[a-záéíóú])', '', text))
     text = re.sub(rf"\b({WDW}) \((\d{{1,2}}{ORD} {MONTH})\)", r"\1 \2", text, flags=re.I)  # "Wednesday (30 December)"
+    text = re.sub(rf"\b({WDW}) (?:morning|afternoon|evening|night),? (?=(?:the )?\d{{1,2}}(?:st|nd|rd|th)|(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.? \d{{1,2}}(?:st|nd|rd|th))", r"\1 ", text, flags=re.I)  # "Sunday afternoon 3rd January"
     found = mentions(text, issue)
     bare = text  # what is left when the printed dates are taken out
     for rx in (NUM, FULL, MFIRST, WDD, DAYS): bare = rx.sub(' ', bare)
@@ -153,8 +170,10 @@ def when(text, issue, today, scan=False):
     ahead = sorted({f for f, r, _ in found if r != 'deadline' and f >= today})
     m = MONTHLY.search(text)
     if not m and not ahead and re.search(rf'\b(?:1st|2nd|3rd|4th|first|second|third|fourth|last)\b(?:\s*(?:&|and)\s*\w+)?\s+(?:weekends?|{WDW})\b', bare, re.I): return {'note': 'see the notice for the days'}
-    if m and len(loose) > 1: return {'note': 'see the notice for the days'}
+    if m and (len(loose) > 1 or re.search(r'\b(?:first|1st|second|2nd|third|3rd|fourth|4th)\s*(?:&|and|,|/)\s*(?:the\s+)?(?:second|2nd|third|3rd|fourth|4th|last)\b', text, re.I)): return {'note': 'see the notice for the days'}
     if m: return {'monthly': (m[1] or m[3]).lower() + ' ' + (m[2] or m[4]).lower()}
+    if strict and found and not ahead and not regular and not any(r == 'deadline' for _, r, _ in found): return None
+    if strict and len(ahead) == 1 and (ahead[0] - issue).days > 240 and not re.search(r'20\d\d', text) and not loose and not re.search(rf'{WDW}\W+(?:the\s+)?\d', text, re.I): return None  # "the 4th October" was last October
     if found and not ahead and not (loose and R_TIME.search(bare)):
         if any(r == 'deadline' and f >= today for f, r, _ in found): return {'note': 'only a closing date is printed'}
         return None
@@ -171,24 +190,29 @@ def when(text, issue, today, scan=False):
     if ahead and any(not _nearest(m, issue) for m in WDD.finditer(left)): many = True  # one more day we cannot place
     if len(ahead) > 1 and (ahead[-1] - ahead[0]).days > 100 and not re.search(r'communion|confirmation|graveyard|cemeter|graves|until|till', text, re.I): many = True  # two different things
     if len(ahead) > 1 and re.search(r'\bmass times?\b', text, re.I): many = True  # the heading of a Mass list, not the days of the event
+    if until and len(ahead) == 2 and ahead[1] == until and set(loose) <= {ahead[0].weekday()} and len(text) <= 900 and len({f for f, *_ in found}) == 2: return {'date': ahead[0].isoformat(), 'until': until.isoformat()}  # "Tuesday evenings, beginning on 26th January until 16th March"
+    if len(ahead) == 1 and len(found) == 1 and set(loose) == {ahead[0].weekday()} and len(text) <= 350 and re.search(r'\b(?:resum\w+|re-?commenc\w+|start(?:s|ing)?|begin\w*|commenc\w+|returns?|back)\b[^.]{0,40}$', text[:first_day(text)] if first_day(text) > 0 else '', re.I): return {'date': ahead[0].isoformat()}  # "Bingo every Wednesday, resumes on 6th January"
     if ahead and (many or scan and len(ahead) > 1): return {'note': 'several dates', 'at': ahead[0].isoformat(), 'days': [f.isoformat() for f in ahead]}
     if until and until >= today and ahead == [until]:
         before = [f for f, r, _ in found if f < until and r in ('', 'range')]
         return {'date': (min(before) if before else today).isoformat(), 'until': until.isoformat()}
     if len(ahead) == 2 and re.search(rf'{MONTH}\.?,?\s*(?:20\d\d)?\s*(?:to|until|till|-|–)\s*(?:{WDW}\s+)?(?:the\s+)?\d{{1,2}}{ORD}\s*(?:of\s+)?{MONTH}', text, re.I): return {'date': ahead[0].isoformat(), 'until': ahead[1].isoformat()}
-    if ranges and len(ranges) == 2 and set(ahead) <= set(ranges): return {'date': ranges[0].isoformat(), 'until': ranges[1].isoformat()}
+    if ahead and ranges and len(ranges) == 2 and set(ahead) <= set(ranges): return {'date': ranges[0].isoformat(), 'until': ranges[1].isoformat()}
     run = re.search(rf'\d{{1,2}}{ORD}\s*(?:of\s+)?{MONTH}\.?,?\s*(?:20\d\d)?\s*(?:to|until|till|-|–)\s*(?:{WDW}\s+)?(?:the\s+)?\d{{1,2}}{ORD}\s*(?:of\s+)?{MONTH}', text, re.I)
     if len(ahead) == 1 and run and (began := [f for f, *_ in found if f < today]) and len({f for f, *_ in found}) == 2: return {'date': max(began).isoformat(), 'until': ahead[0].isoformat()}  # "16th November to 30th November", under way
     if len(ahead) == 1: return {'date': ahead[0].isoformat()}
     if ahead: return {'dates': [f.isoformat() for f in ahead]} if not ranges else {'note': 'several dates', 'at': ahead[0].isoformat(), 'days': [f.isoformat() for f in ahead]}
     named_days = [f for rx, (mo, da) in NAMED if rx.search(text) for f in [_date(da, mo, None, issue)] if f]
     if not found and named_days and max(named_days) < today and not regular: return None
+    if not found and not loose and not regular and len(set(named_days)) == 1 and named_days[0] >= today and R_TIME.search(text) and times == 1: return {'date': named_days[0].isoformat()}  # "New Year's Day Dip at 1pm"
+    if strict and issue < today and re.search(r'\b(?:today|tonight|this (?:afternoon|evening|morning)|anocht|inniu)\b', text, re.I) and not regular: return None
     if SOON.search(text) and not regular: return {'note': 'this week, see the notice'} if (today - issue).days < 6 else None
     # a bare weekday means that newsletter's own week, unless it is a thing that is on every week
     lasting = regular or re.search(r'\b(?:adoration|exposition|devotions|legion of mary|adhradh|paidr[ií]n)\b', text, re.I)
     if (today - issue).days >= 7 and not lasting: return None
     if loose and not named: return {'note': 'see the notice for the days'}
     if scan and len(text) > 350: return {'note': 'see the notice for the days'}
+    if named and _season_over(text, today): return None
     if named and regular: return {'weekly': named}
     if named and R_TIME.search(bare): return {'printed': named}
     return {'note': 'no day worked out'}

@@ -165,7 +165,7 @@ def _by_parish(items: list[tuple[dict, str]], parishes: dict) -> str:
         for name, rows in sorted(groups.items(), key=lambda kv: kv[0].casefold())) + "</div>"
 
 
-def body(cards: list[dict], draws: dict, parishes: dict, today: date, top: str, unread: list = ()) -> str:
+def body(cards: list[dict], draws: dict, parishes: dict, today: date, top: str, unread: list = (), checked: str = "") -> str:
     """The page under ``top``. ``parishes``: {key: {"name", "href"}}; ``draws``: {key: (newsletter date, lotto words)}."""
     dated, weekly, prayer, other = [], [], [], []
     for card in cards:
@@ -188,6 +188,8 @@ def body(cards: list[dict], draws: dict, parishes: dict, today: date, top: str, 
     for title, items in (("Coming up", dated), ("Every week", weekly)):
         if items:
             out.append(f'<section class="wo-section"><h2>{title}</h2>' + "".join(_card(c, d, parishes) for c, d in items) + "</section>")
+        if title == "Coming up" and checked:
+            out.append(checked)
     if prayer:
         out.append(f'<section class="wo-section"><h2>Adoration and prayer</h2>{_by_parish(prayer, parishes)}</section>')
     if other:
