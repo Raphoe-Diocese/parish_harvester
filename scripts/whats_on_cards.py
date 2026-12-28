@@ -201,7 +201,8 @@ def lotto(notices: list[dict]) -> list[str]:
         drawn = [n for n, p in enumerate(parts) if re.search(r"(?<!\d)\d{1,2}(?:\s*[-,]\s*\d{1,2}){2,}", p) and not re.search(r"[ap]\.?m\b", p)]
         if drawn and any(notices_.LOTTO.search(p) for p in parts):
             money = [n for n, p in enumerate(parts) if re.search(r"\bjackpot|\bpota\b", p, re.I) and "€" in p and not re.search(r"congrat|comhgh?airdeas|winner|won by", p, re.I)]
-            return [parts[n][:300] for n in sorted({drawn[0], *money[:1]})]
+            words = [re.sub(r"\s*(?:comhgh?a?irdeas|congratulations)\b.*", "", parts[n], flags=re.I | re.S) for n in sorted({drawn[0], *money[:1]})]
+            return [w[:m.end()] if (m := re.search(r"jackpot\D{0,40}€[\d,.]*\d", w, re.I)) else w[:300] for w in words if w]
     return []
 
 
