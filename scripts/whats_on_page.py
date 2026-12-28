@@ -133,7 +133,7 @@ def flowing(lines: list[str]) -> list[str]:
 
 def _quote(source: dict, parishes: dict) -> str:
     parish = parishes[source["parish"]]
-    lines = "".join(f"<p>{html.escape(line)}</p>" for line in flowing(source["lines"]))
+    lines = "".join(f"<p>{html.escape(line.strip(" *"))}</p>" for line in flowing(source["lines"]))
     return (f'<p class="wo-from"><a href="{html.escape(parish["href"])}">{html.escape(parish["name"])}</a> · '
             f'newsletter dated {_uk(source["issue"])}</p><blockquote>{lines}</blockquote>')
 

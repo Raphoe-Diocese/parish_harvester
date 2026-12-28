@@ -27,7 +27,7 @@ SPAN = re.compile(rf"(?<![\d€£.,/:-])(?:from\s+)?({_T}(?:{_AP})?\s*(?:-|–|�
 
 def one_time(text: str) -> str:
     """The time, only when a single one is printed."""
-    if len(text) > 600: return ''
+    if len(text) > 600 or len(set(notices_.R_WD.findall(text))) > 1 and re.search(rf"\({_T}{_AP}\)", text, re.I): return ''  # "every Tuesday-Friday & Sunday (11am)": 11am may be Sunday's alone
     found = []
     for m in SPAN.finditer(text):
         before = text[max(0, m.start() - 32):m.start()].lower()
@@ -155,6 +155,7 @@ def build(read: dict, today: date) -> list[dict]:
                     if not day or day < today: continue
                     w = {'date': day.isoformat()}
                 known = set(w)
+                if not notices[0].get('rows') and not re.search(r'[^\W\d_]{3,}', dates_bare(t[:60])): continue  # a scan's bits and pieces
                 title = table_heading(ls[0]) if why == 'in the Mass list' else heading(ls)
                 title = re.sub(r"\s*\b(?:(?:tel(?:ephone)?|phone|web(?:site)?|email)\b\W*)?(?:www\.\S+|\S+@\S+|\d{3} \d{6,7}|[A-Z]\d\d ?[A-Z0-9]{4})(?=\s|$)", "", title)
                 title = re.sub(r"\s*\b(?:tel(?:ephone)?|phone|web(?:site)?|email):(?=\s|$)", "", title, flags=re.I)

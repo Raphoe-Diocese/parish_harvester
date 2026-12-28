@@ -247,7 +247,7 @@ NOT = [(n, re.compile(p, re.I | re.S)) for n, p in [
     ('newsletter deadline', r"\bnewsletter (?:will|to be|next)|next (?:parish )?newsletter|no (?:new )?newsletter|items?\b.{0,30}\bsubmitted"),
     ('office hours', r"booking of the (?:pastoral|parish) cent|\bnew rate\b|\b(?:parish )?office (?:hours|is open|open(?:ing|ed)?\b|will (?:be )?clos)|office (?:in|:)|opening hours"),
     ('collection', r":\s*€\s?\d[\d,.]*\W*$|church.?gate coll|^\W*(?:\w+[ .]){0,4}collections?\b|collection (?:last|next|for the|will be taken|of|in aid|took|this)|\b(?:weekly|sunday|weekend|special|annual|retiring|homeless|monthly) collections?|offertory|bailiúchán|contributions?|donat(?:e|ions?)\b|envelopes?|iban|standing order|tax (?:back|relief)|dues|stipends"),
-    ('deaths', r"cuimhneach[áa]in b[áa]is|b[áa]s le gairid|pray for (?:the|our) dead|repose of|\d(?:st|nd|rd|th) anniversary\b|prayers for our dead|recent(?:ly)? (?:deaths?|deceased|died)|(?:pray|prayers) for (?:the )?(?:repose|souls?|dead|recently|deceased|:|those)|whose (?:funeral|anniversar)|\brest in peace\b|sympathy|condolence|funeral|eternal rest|buried|suaimhneas síoraí|bereaved families of"),
+    ('deaths', r"(?!.*if there is a funeral)(?:cuimhneach[áa]in b[áa]is|b[áa]s le gairid|pray for (?:the|our) dead|repose of|\d(?:st|nd|rd|th) anniversary\b|prayers for our dead|recent(?:ly)? (?:deaths?|deceased|died)|(?:pray|prayers) for (?:the )?(?:repose|souls?|dead|recently|deceased|:|those)|whose (?:funeral|anniversar)|\brest in peace\b|sympathy|condolence|funeral|eternal rest|buried|suaimhneas síoraí|bereaved families of)"),
     ('visits to the sick', r"daoine tinne|(?:calls?|visit\w*) (?:to|the|with|on)[^.]{0,40}(?:sick|housebound|communion|houses|homes)|first friday calls|visitation|communion (?:calls|visits)"),
     ('job', r"\bvacanc(?:y|ies)|\bjob\b|\bcv\b|recruit\w*|applications? (?:are )?(?:invited|to|for the (?:post|position))|closing date|part.?time|full.?time|employment opportunit|position of|mentors?\b|expressions? of interest"),
     ('school enrolment', r"\benrol(?:l?ment|ling|led|l)?\b"),
@@ -414,13 +414,13 @@ def plain_words(t):
     t = R_TIME.sub(' ', R_DM.sub(' ', R_WD.sub(' ', t)))
     return len([w for w in re.findall(r"[^\W\d_]+", t) if w[0].islower() and len(w) > 2 and w.lower() not in _JOIN_WORDS])
 MASTHEAD = re.compile(r"\b(?:parish priest|parochial house|p\.?p\.?|c\.?c\.?|administrator|director of music|parish (?:office|secretary|website|email)|e-?mail:|sacristy|webcam)\b", re.I)
-HARD = [('support group', SUPPORT), ('the week of Masses', re.compile(r"mass times and intentions|intentions for the week", re.I)), ('front page', re.compile(r"\bNEWSLETTER\s+(?:Sunday|\d)|\bPARISH NEWSLETTER\W*$")),
+HARD = [('support group', SUPPORT), ('the week of Masses', re.compile(r"mass times and intentions|intentions for the week", re.I)), ('Masses online', re.compile(r"view masses|weekly collection total", re.I)), ('front page', re.compile(r"\bNEWSLETTER\s+(?:Sunday|\d)|\bPARISH NEWSLETTER\W*$")),
         ('Mass cards', re.compile(r"christmas cards\b.{0,60}(?:available|on sale)|^\W*cards are €", re.I)), ('collection', re.compile(r"\b(?:annual|christmas) appeal\b|qr code.{0,60}collection", re.I)), ('tax', re.compile(r"tax back scheme|charitable donation scheme|\bchy ?3", re.I)), ('room hire', re.compile(r"meeting rooms? will be charged|room hire", re.I)),
         ('a note', re.compile(r"^\W*(?:please note if there is a funeral|from father.?s desk|fógraí don nuachtlitir)", re.I)), ('collection', re.compile(r"\bretiring collection\b\W{0,4}€", re.I)), ('office hours', re.compile(r"\boffice\b.{0,40}\b(?:open(?:ed|ing)?|hours|times|clos\w+)\b", re.I)),
         ('a day kept everywhere', re.compile(r"celebrated throughout the (?:church|world)", re.I)), ('grant', re.compile(r"\bapplications? (?:to|for) the\b.{0,40}\bfund\b|\bgrants? \(|\bfund 20\d\d\b", re.I)),
         ('rota', re.compile(r"^\W*(?:léitheoirí|cléirigh|ministrí|readers\b|ministers of|eucharistic ministers|collectors|altar servers)", re.I))]
 
-WHOLE = {'support group', 'tax', 'the week of Masses', 'Mass cards', 'front page', 'a note', 'a day kept everywhere', 'grant'}  # the whole notice goes
+WHOLE = {'Masses online', 'support group', 'tax', 'the week of Masses', 'Mass cards', 'front page', 'a note', 'a day kept everywhere', 'grant'}  # the whole notice goes
 
 
 def judge(notice, issue, day=''):
@@ -503,11 +503,12 @@ def text_notices(paras, heads=()):
         done = bool(re.search(r'[.!?)]\W*$', prev)) or len(prev) < 60
         carried = re.search(r'(?:\b(?:the|and|on|at|in|of|for|with|to|from|a|this|next|an|na|–|-)|,|&|-)$', prev, re.I) or re.match(r'[a-z(&]', l)
         subject = re.search(r'\b(?:will (?:be held|take place|run|host|hold|meet)|takes? place|is on\b|are (?:holding|hosting|running))', l) and DATED(' '.join(cur)) and re.search(r'[.!?]\W*$', prev)
+        with_it = re.match(r'\W*please note if there is a funeral', l, re.I) and PRAYER.search(' '.join(cur))  # belongs to the adoration above it
         capital = caps_start(l) and done and not re.match(r'\W*(?:EARLY|PLEASE|ALL|EVERYONE|TICKETS?|ADMISSION|DOORS|STARTING|NOTE|CLOSING|CONTACT|FREE|BOOKING|LIMITED)\b', l)
         fresh = done and len(prev) > 25 and not titled(cur) and not DAY.match(l) and not _MORE_OF_IT.match(l) and (re.match(r'[^.:!?]{4,70}:\s', l) or STRONG.search(l) and DATED(l))
         fresh = fresh or (len(prev) > 30 or people(prev)) and only_names(prev) and not only_names(l) and not l[:1].islower()
         week = DAY.match(l) and VENUE.search(cur[0] if cur else '') and not _MASS_WORD.search(l)  # the centre's next day
-        if cur and not carried and not week and not dayonly(prev) and (fresh or title and not titled(cur) or capital or subject or list_row(l) != list_row(prev) and not titled(cur)):
+        if cur and not carried and not week and not with_it and not dayonly(prev) and (fresh or title and not titled(cur) or capital or subject or list_row(l) != list_row(prev) and not titled(cur)):
             out.append(cur); cur = []
         cur.append(l)
     if cur: out.append(cur)
@@ -550,7 +551,7 @@ def trim(lines):
     parts = sentences(' '.join(lines[n:]))
     def off(x):
         b = bad_topic(x)
-        if b == 'thanks' and _OVER.search(x) and not re.search(r'\bwill\b', x): return 1
+        if (b == 'thanks' or re.match(r'\W*(?:a word of |sincere |many )?thank', x, re.I)) and _OVER.search(x) and not re.search(r'\bwill\b', x): return 1
         if b in NOT_SHOWN and not STRONG.search(x) and not INVITE.search(x): return 2
         return b in TRIM and not STRONG.search(x) and not INVITE.search(x) and (b == 'thanks' or b != 'appeal' and not (R_WD.search(x) and R_TIME.search(x)))
     a, b = 0, len(parts)
@@ -569,7 +570,7 @@ _MASS_WORD = re.compile(r"\b(?:mass|masses|aifreann|aifrinn|\d{1,2}(?:st|nd|rd|t
 _DEAD = re.compile(r"\br\.?\s?i\.?\s?p\b\.?|\b(?:\d{1,2}(?:st|nd|rd|th)\s+)?ann(?:iversary)?\b\.?|month.?s? mind|cuimh\w* m[íi]osa", re.I)
 
 
-_PRIVATE = re.compile(r"\((?:\d{1,2}(?:st|nd|rd|th) )?anniversary\)|deceased (?:family|members)|special intentions?\b|ar shl[íi] na f[íi]rinne|repose of the soul|deceased of the|anniversary mass|\bsympath(?:y|ies)\b|recent deaths?|recently deceased|whose funeral|funeral (?:takes|took|mass|will)|may (?:their|his|her) souls?", re.I)
+_PRIVATE = re.compile(r"\((?:\d{1,2}(?:st|nd|rd|th) )?anniversary\)|deceased (?:family|members)|special intentions?\b|ar shl[íi] na f[íi]rinne|repose of the soul|collections?\b[^.]{0,40}€\s?\d|\b(?-i:[Pp]ray for [A-Z][a-z]+ [A-Z])|deceased of the|anniversary mass|\bsympath(?:y|ies)\b|recent deaths?|recently deceased|whose funeral|funeral (?:takes|took|mass|will)|may (?:their|his|her) souls?", re.I)
 
 
 def without_names(lines):

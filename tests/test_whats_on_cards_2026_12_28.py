@@ -410,3 +410,30 @@ def test_one_bad_newsletter_does_not_cost_the_others(monkeypatch):
     assert len(cards.build({"b": (CHRISTMAS, good)}, CHRISTMAS)) == 1
     monkeypatch.setattr(notices, "ordinary_words", lambda n: set())
     assert len(cards.build({"a": (CHRISTMAS, "bad"), "b": (CHRISTMAS, good)}, CHRISTMAS)) == 1
+
+
+# ── Faults the third independent check found, 28/12/2026 ─────────────────
+
+def test_a_time_in_brackets_after_several_days_is_not_given_to_them_all():
+    (card,) = _one(["The Holy Rosary is prayed before Mass: every Tuesday-Friday & Sunday (11am)"])
+    assert card["time"] == "" and "(11am)" in card["lines"][0]  # still in the newsletter's own words
+
+
+def test_money_raised_at_the_last_quiz_is_cut_from_the_next():
+    (card,) = _one(["A word of Thanks to all who supported and donated", "to the recent QUIZ €900 was collected towards the party.", "The next QUIZ will be held on Friday 8th of January."])
+    assert "€900" not in " ".join(card["lines"]) and card["when"]["date"] == "2027-01-08"
+
+
+def test_the_funeral_note_stays_with_the_adoration():
+    found = notices.text_notices(["Adoration of the Blessed Sacrament in the Oratory", "Wednesdays 10 am - 1 pm", "*Please note if there is a funeral on a Wednesday morning there will be no adoration.*"])
+    (card,) = cards.build({"a": (CHRISTMAS, found)}, CHRISTMAS)
+    assert card["when"] == {"weekly": ["wednesday"]} and "funeral" in " ".join(card["lines"])
+
+
+def test_a_day_only_being_talked_about_is_not_shown():
+    text = "Adoration in the church. Fr. Test would be open to ideas regarding the time. The following options could be considered: 10:30am on Mondays or 3pm on Fridays."
+    assert "note" in dates.when(text, CHRISTMAS, CHRISTMAS)
+
+
+def test_an_exhibition_under_way_shows_its_last_day():
+    assert dates.when("Photography exhibition, dates: 20th December 2026 to 10th January 2027.", CHRISTMAS, CHRISTMAS) == {"date": "2026-12-20", "until": "2027-01-10"}

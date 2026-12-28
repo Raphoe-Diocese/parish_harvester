@@ -148,6 +148,7 @@ def when(text, issue, today, scan=False):
     runs = re.search(rf'\b({WDW})\b(?:\s*\d[\d.:]*\s*(?:[ap]\.?m\.?)?)?\s*(?:to|-|–)\s*({WDW})\b', bare, re.I)
     if runs and (a := _WD[runs[1].lower()]) != (b := _WD[runs[2].lower()]):
         named = [NAMES[n] for n in sorted(set(loose) | {(a + k) % 7 for k in range((b - a) % 7 + 1)})]
+    if re.search(r'open to ideas|options could be considered', text, re.I): return {'note': 'see the notice for the days'}  # only being talked about
     if CHANGE.search(re.sub(r'[^.]*\b(?:if there (?:is|are)|funeral)\b[^.]*', ' ', text)): return {'note': 'a change: read the notice'} if not found or max(f for f, *_ in found) >= today else ({'note': 'a change: read the notice'} if regular else None)
     ahead = sorted({f for f, r, _ in found if r != 'deadline' and f >= today})
     m = MONTHLY.search(text)
@@ -176,6 +177,8 @@ def when(text, issue, today, scan=False):
         return {'date': (min(before) if before else today).isoformat(), 'until': until.isoformat()}
     if len(ahead) == 2 and re.search(rf'{MONTH}\.?,?\s*(?:20\d\d)?\s*(?:to|until|till|-|–)\s*(?:{WDW}\s+)?(?:the\s+)?\d{{1,2}}{ORD}\s*(?:of\s+)?{MONTH}', text, re.I): return {'date': ahead[0].isoformat(), 'until': ahead[1].isoformat()}
     if ranges and len(ranges) == 2 and set(ahead) <= set(ranges): return {'date': ranges[0].isoformat(), 'until': ranges[1].isoformat()}
+    run = re.search(rf'\d{{1,2}}{ORD}\s*(?:of\s+)?{MONTH}\.?,?\s*(?:20\d\d)?\s*(?:to|until|till|-|–)\s*(?:{WDW}\s+)?(?:the\s+)?\d{{1,2}}{ORD}\s*(?:of\s+)?{MONTH}', text, re.I)
+    if len(ahead) == 1 and run and (began := [f for f, *_ in found if f < today]) and len({f for f, *_ in found}) == 2: return {'date': max(began).isoformat(), 'until': ahead[0].isoformat()}  # "16th November to 30th November", under way
     if len(ahead) == 1: return {'date': ahead[0].isoformat()}
     if ahead: return {'dates': [f.isoformat() for f in ahead]} if not ranges else {'note': 'several dates', 'at': ahead[0].isoformat(), 'days': [f.isoformat() for f in ahead]}
     named_days = [f for rx, (mo, da) in NAMED if rx.search(text) for f in [_date(da, mo, None, issue)] if f]
