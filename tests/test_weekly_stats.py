@@ -2,10 +2,123 @@
 from __future__ import annotations
 
 from datetime import date
+from urllib.parse import parse_qs, urlsplit
 
 from scripts import weekly_stats as ws
 
 END = date(2026, 12, 13)
+
+
+class Goat:
+    """GoatCounter as its source has it: 100 lines at most, "total" of the lines returned, events in the grand total."""
+
+    def __init__(self, rows: dict[str, int], more_paths: int = 0):
+        self.rows = [{"id": n, "path": p, "title": "", "event": not p.startswith("/")} for n, p in enumerate(rows, 1)]
+        self.count = {r["path"]: c for r, c in zip(self.rows, rows.values())}
+        self.urls: list[str] = []
+
+    def __call__(self, url: str, headers: dict) -> object:
+        self.urls.append(url)
+        what, q = urlsplit(url).path.split("/api/v0/")[1], parse_qs(urlsplit(url).query)
+        if what == "stats/total":
+            events = sum(c for p, c in self.count.items() if not p.startswith("/"))
+            return {"total": sum(self.count.values()), "total_events": events}
+        if what == "stats/hits":
+            rows = self.rows
+            if "include_paths" in q:
+                key = "path" if "path_by_name" in q else "id"
+                rows = [r for r in rows if str(r[key]) in q["include_paths"][0].split(",")]  # a second include_paths= is not read
+            if "exclude_paths" in q:
+                rows = [r for r in rows if str(r["id"]) not in q["exclude_paths"][0].split(",")]
+            rows = sorted((r for r in rows if self.count[r["path"]]), key=lambda r: -self.count[r["path"]])
+            size = min(100, int(q.get("limit", ["20"])[0]))
+            out = [{"path_id": r["id"], **{k: r[k] for k in ("path", "title", "event")}, "count": self.count[r["path"]]} for r in rows[:size]]
+            return {"hits": out, "total": sum(h["count"] for h in out), "more": len(rows) > size}
+        return {"stats": []}
+
+
+BUSY = {f"/parishes/raphoe/p{n}.html": 500 + n for n in range(950)}
+SMALL = {"signup/submit": 64, "signup-submit/raphoe": 50, "signup-submit/derry": 29, "pdf-open/ardara": 6, "pdf/docs/ardara.pdf": 8, "pdf-download/raphoe": 2, "text-version/ardara": 4,
+         "share/whatsapp": 3, "share/copy-link": 1, "search/christmas mass": 5, "engaged-30s": 9000, "scroll-50": 9500, "engaged-30s/parishes/raphoe/p1.html": 90,
+         "/parishes/cork_and_ross/a.html": 7, "/dioceses/cork-and-ross": 3, "/parishes/galway/a.html": 2, "/events/galway-kilmacduagh-and-kilfenora": 1}
+
+
+def _week(goat, start=date(2026, 12, 7), end=END, **more):
+    notes: list[str] = []
+    return ws.goatcounter_week("c", "t", start, end, goat, notes, [n for n in (*BUSY, *SMALL) if not n.startswith(("search/", "engaged", "scroll"))], **more), notes
+
+
+def test_small_numbers_are_counted_though_hundreds_of_pages_are_busier() -> None:
+    """Until 28/12/2026 only the 100 busiest lines were read: "sign-ups 0" in a week with 64."""
+    week, notes = _week(Goat({**BUSY, **SMALL}))
+    assert week["signups"] == 64 and week["text_versions"] == 4 and week["shares"] == 4
+    assert week["counted"] == 100.0 and notes == []
+
+
+def test_a_pdf_opened_once_is_counted_once() -> None:
+    week, _ = _week(Goat({**BUSY, **SMALL}))
+    assert (week["pdf_opens"], week["pdf_downloads"]) == (6, 2)  # "pdf/..." is sent for the same clicks
+
+
+def test_clicks_and_scrolls_are_not_page_visits() -> None:
+    week, _ = _week(Goat({**BUSY, **SMALL}))
+    assert week["pageviews"] == sum(BUSY.values()) + 7 + 3 + 2 + 1
+
+
+def test_every_page_of_a_diocese_is_added_up_under_one_name() -> None:
+    week, _ = _week(Goat({**BUSY, **SMALL}))
+    assert week["dioceses"] == [("raphoe", sum(BUSY.values())), ("cork-and-ross", 10), ("galway-kilmacduagh-and-kilfenora", 3)]
+    assert ws.diocese_name("cork_and_ross") == ws.diocese_name("cork-and-ross")
+
+
+def test_visitors_are_people_and_only_when_they_were_counted() -> None:
+    before, _ = _week(Goat({**BUSY, **SMALL}))
+    assert before["visitors"] is None and before["engaged_share"]["engaged-30s"] is None
+    week, _ = _week(Goat({**BUSY, **SMALL, "visitor": 18000}), date(2027, 1, 4), date(2027, 1, 10))
+    assert week["visitors"] == 18000 and week["visitors_whole"] and week["engaged_share"]["engaged-30s"] == 50.0
+    part, _ = _week(Goat({**BUSY, "visitor": 9000}), date(2026, 12, 28), date(2027, 1, 3))
+    assert part["visitors"] == 9000 and not part["visitors_whole"]
+
+
+def test_the_next_days_first_hour_is_not_in_the_week() -> None:
+    goat = Goat(BUSY)
+    _week(goat)
+    assert any("end=2026-12-13T23%3A00%3A00Z" in u for u in goat.urls) and not any("2026-12-14T00" in u for u in goat.urls)
+
+
+def test_a_list_not_read_is_said_out_loud() -> None:
+    goat = Goat({**BUSY, **SMALL})
+
+    def get(url: str, headers: dict) -> object:
+        if "path_by_name" in url and "signup-submit" in url:
+            raise RuntimeError("no")
+        return goat(url, headers)
+    week, notes = _week(get)
+    assert week["pageviews"] and any("too low" in n for n in notes)
+
+
+def test_our_own_names_are_the_real_pages_and_events() -> None:
+    names = ws.our_names()
+    assert {"/", "/dioceses/raphoe", "/events/cork-and-ross", "/christmas/dublin", "signup-submit/raphoe", "signup-submit/other", "pdf-download/derry", "share"} - set(names) == {"share"}
+    assert any(n.startswith("/parishes/raphoe/") for n in names) and any(n.startswith("pdf-open/") for n in names)
+
+
+def test_report_says_when_people_began_to_be_counted(tmp_path, monkeypatch) -> None:
+    monkeypatch.setenv("GOATCOUNTER_API_TOKEN", "t")
+    monkeypatch.delenv("GSC_SERVICE_ACCOUNT_JSON", raising=False)
+    monkeypatch.setattr(ws, "our_names", lambda: [*BUSY, *SMALL])
+    out = tmp_path / "s.md"
+    ws.main(["--end", END.isoformat(), "--out", str(out)], get=Goat({**BUSY, **SMALL}))
+    assert "**Visitors: at least 9,500, the people who read half a page or stayed 30 seconds (everybody is counted from 29/12/2026)**" in out.read_text()
+    ws.main(["--end", "2027-01-17", "--out", str(out)], get=Goat({**BUSY, **SMALL, "visitor": 18000}))
+    text = out.read_text()
+    assert "**Visitors: 18,000** (last week 18,000, +0%)" in text and "sign-ups sent in, before confirming 64" in text
+
+
+def test_the_site_counts_people_on_the_first_page_of_a_visit_only() -> None:
+    from pathlib import Path
+    script = (Path(ws.__file__).resolve().parents[1] / "docs/assets/site-stats.js").read_text(encoding="utf-8")
+    assert f'if (from !== location.host) send("{ws.VISITOR_EVENT}"' in script
 
 
 def fake_get(url: str, headers: dict) -> object:
@@ -34,11 +147,11 @@ def test_week_bounds_are_seven_days_ending_sunday() -> None:
 
 def test_goatcounter_week_counts_and_ranks() -> None:
     week = ws.goatcounter_week("parishpress", "t", date(2026, 12, 7), END, fake_get)
-    assert week["visitors"] == 300 and week["pageviews"] == 450
+    assert week["visitors"] is None and week["pageviews"] == 445  # 450 less our own 5 events
     assert week["top_pages"][0] == ("Home", "/", 90)
     assert [p for _t, p, _n in week["top_pages"]][:3] == ["/", "/parishes/derry/buncrana.html", "/parishes/raphoe/ardara.html"]
     assert week["top_refs"] == [("Google", 70), ("facebook.com", 20)]
-    assert week["pdf_opens"] == 9 and week["shares"] == 3
+    assert week["pdf_opens"] == 0 and week["shares"] == 3
     assert [t for t, _p, _n in week["top_parishes"]] == ["Buncrana", "Ardara"]
     assert week["top_searches"] == [("christmas mass", 12)]
 
@@ -51,10 +164,10 @@ def test_report_line_compares_with_last_week(tmp_path, monkeypatch, capsys) -> N
     assert ws.main(["--end", END.isoformat(), "--out", str(out)], get=fake_get) == 0
     text = out.read_text()
     assert "07/12/2026 to 13/12/2026" in text
-    assert "**Visitors: 300** (last week 200, +50%)" in text
+    assert "**Page visits: 445** (last week 245, +82%)" in text
     assert "1. Buncrana — 55" in text
-    assert "Pageviews: 450" in text and "1. / — 90" in text
-    assert "Top referrers (pageviews, not visitors): Google (70)" in text
+    assert "1. / — 90" in text
+    assert "(many do not): Google 78%, facebook.com 22%" in text
     assert "Search Console not read" in text
 
 
@@ -73,7 +186,7 @@ def test_extras_failing_does_not_lose_visitors() -> None:
         raise RuntimeError("boom")
 
     week = ws.goatcounter_week("c", "t", date(2026, 12, 7), END, get)
-    assert week["visitors"] == 7 and week["pageviews"] is None and week["top_refs"] == []
+    assert week["top_pages"][0][1:] == ("/a", 7) and week["pageviews"] is None and week["top_refs"] == []
 
 
 def test_404_note_explains_code_and_token(tmp_path, monkeypatch) -> None:
@@ -118,7 +231,8 @@ def rich_get(url: str, headers: dict) -> object:
             {"path": "pdf-open/ardara", "count": 7, "event": True},
             {"path": "pdf-download/raphoe", "count": 2, "event": True},
             {"path": "text-version/ardara", "count": 4, "event": True},
-            {"path": "signup-submit/raphoe", "count": 3, "event": True},
+            {"path": "signup/submit", "count": 3, "event": True},
+            {"path": "visitor", "count": 200, "event": True},
             {"path": "engaged-30s", "count": 80, "event": True},
             {"path": "engaged-2min", "count": 40, "event": True},
             {"path": "engaged-5min", "count": 10, "event": True},
@@ -141,6 +255,8 @@ def rich_get(url: str, headers: dict) -> object:
 def test_rich_report_and_json(tmp_path, monkeypatch) -> None:
     import json
 
+    monkeypatch.setattr(ws, "VISITOR_SINCE", date(2026, 11, 1))
+
     monkeypatch.setenv("GOATCOUNTER_API_TOKEN", "t")
     monkeypatch.delenv("GOATCOUNTER_CODE", raising=False)
     monkeypatch.delenv("GSC_SERVICE_ACCOUNT_JSON", raising=False)
@@ -149,12 +265,12 @@ def test_rich_report_and_json(tmp_path, monkeypatch) -> None:
     text = out.read_text()
     assert text.index("## Advertising numbers") < text.index("**Visitors: 200**")
     assert "Phone share of visits: **75%**" in text
-    assert "Visits staying 30 seconds or more: **40%**" in text
+    assert "Visitors staying 30 seconds or more: **40%**" in text
     assert "| Raphoe Diocese | 80 |" in text
-    assert "Top 5 dioceses by visitors: Raphoe Diocese (80), Derry Diocese (15)" in text
+    assert "Top 5 dioceses by page visits, at least: Raphoe Diocese (80), Derry Diocese (15)" in text
     assert "25 visits: raphoe-2026-12-06 (25)" in text
     assert "Scrolled to 90% of page | 20 | 10%" in text
-    assert "PDF opens 7" in text and "PDF downloads 2" in text and "text-version opens 4" in text and "sign-ups 3" in text
+    assert "PDFs opened 7" in text and "PDFs downloaded 2" in text and "text versions opened 4" in text and "sign-ups sent in, before confirming 3" in text
     data = json.loads((tmp_path / "2026-12-13.json").read_text())
     g = data["goatcounter"]
     assert g["visitors"] == 200 and g["email_visits"] == 25 and g["phone_share"] == 75.0
@@ -172,8 +288,8 @@ def test_monthly_report_uses_calendar_month(tmp_path, monkeypatch) -> None:
     monkeypatch.delenv("GSC_SERVICE_ACCOUNT_JSON", raising=False)
     out = tmp_path / "m.md"
     ws.main(["--end", "2026-11-30", "--period", "month", "--out", str(out)], get=get)
-    assert any("start=2026-11-01T00%3A00%3A00Z&end=2026-12-01" in u for u in urls)
-    assert any("start=2026-10-01T00%3A00%3A00Z&end=2026-11-01" in u for u in urls)
+    assert any("start=2026-11-01T00%3A00%3A00Z&end=2026-11-30T23" in u for u in urls)
+    assert any("start=2026-10-01T00%3A00%3A00Z&end=2026-10-31T23" in u for u in urls)
     assert "# Parish Press — month November 2026" in out.read_text()
     assert (tmp_path / "m.json").exists()
 
@@ -187,7 +303,7 @@ def test_hits_retries_with_plain_dates() -> None:
         return rich_get(url, headers)
 
     week = ws.goatcounter_week("parishpress", "t", date(2026, 12, 7), END, get)
-    assert week["visitors"] == 200
+    assert week["top_pages"][0][1:] == ("/", 100)
 
 
 def test_paths_merge_and_dioceses_get_names() -> None:
@@ -216,6 +332,8 @@ def test_phone_share_falls_back_to_systems_and_periods_are_labelled(tmp_path, mo
     def get(url: str, headers: dict) -> object:
         if "/stats/hits" in url and "start=2026-11-24" in url:
             return {"total": 0, "hits": []}
+        if "/stats/total" in url and "start=2026-11-24" in url:
+            return {"total": 0}
         if "/stats/sizes" in url:
             return {"stats": []}
         if "/stats/systems" in url:
@@ -250,13 +368,13 @@ def test_earlier_weeks_are_listed_and_zero_history_is_explained(tmp_path, monkey
     out = tmp_path / "s.md"
     ws.main(["--end", "2026-12-07", "--out", str(out)], get=get)
     text = out.read_text()
-    assert "Pageviews in the weeks before (oldest first): 20/10 0, 27/10 0" in text
-    assert "no pageviews in any of the 6 weeks before this one" in text
+    assert "Page visits in the weeks before (oldest first): 20/10 0, 27/10 0" in text
+    assert "no page visits in any of the 6 weeks before this one" in text
 
 
 def test_share_totals_include_exact_event_paths_outside_top_list() -> None:
     def get(url: str, headers: dict) -> object:
-        if "/stats/hits" in url and "include_paths=share/phone" in url:
+        if "/stats/hits" in url and ",share/phone," in url:
             return {"hits": [
                 {"path": "share/phone", "count": 4, "event": True},
                 {"path": "share/native", "count": 2, "event": True},

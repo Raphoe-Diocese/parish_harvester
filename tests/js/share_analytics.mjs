@@ -3,12 +3,12 @@ import { readFileSync } from "node:fs";
 import vm from "node:vm";
 
 const code = name => readFileSync(new URL("../../docs/assets/" + name + ".js", import.meta.url), "utf8");
-function setup({dnt = false, mobile = false, cancel = false} = {}) {
+function setup({dnt = false, mobile = false, cancel = false, referrer = ""} = {}) {
   const events = [], timers = [], captures = [], actions = {};
   const button = {addEventListener(_, fn) { actions.button = fn; }, setAttribute() {}};
   const box = {contains() { return false; }, classList: {remove() {}},querySelector() { return button; }, addEventListener(_, fn) { actions.menu = fn; }};
   const document = {
-    title: "Test", getElementById() { return null; },
+    title: "Test", referrer, getElementById() { return null; },
     createElement(tag) { return tag === "div" ? box : {}; },
     head: {appendChild() {}}, body: {appendChild() {}},
     addEventListener(kind, fn) { if (kind === "click") captures.push(fn); },
@@ -51,10 +51,18 @@ for (const options of [{mobile:true}, {mobile:true,cancel:true}, {mobile:true,dn
   env.connect();
   env.openPhone();
   await Promise.resolve();
-  assert.deepEqual(env.events, options.cancel || options.dnt ? [] : ["share/phone"]);
+  assert.deepEqual(env.events.filter(p => p.startsWith("share/")), options.cancel || options.dnt ? [] : ["share/phone"]);
 }
 const privateDesktop = setup({dnt:true});
 privateDesktop.connect();
 privateDesktop.click("whatsapp");
 assert.deepEqual(privateDesktop.events, []);
+// "visitor": once, on the first page of a visit only, also when the counter loads late, never with Do Not Track.
+for (const [options, sent] of [[{}, 1], [{referrer: "https://www.google.com/"}, 1], [{referrer: "not a url"}, 1],
+  [{referrer: "https://example.test/dioceses/raphoe/"}, 0], [{dnt: true}, 0]]) {
+  const env = setup(options);
+  env.connect();
+  env.click("whatsapp");
+  assert.equal(env.events.filter(p => p === "visitor").length, sent, JSON.stringify(options));
+}
 console.log("Share analytics: isolated checks passed");
