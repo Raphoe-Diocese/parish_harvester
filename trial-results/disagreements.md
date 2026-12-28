@@ -1,0 +1,353 @@
+# 171 things the two readers do not agree on
+
+- annagryparish: only gemini
+  - gemini: The AGM of The Rosses Credit Union Limited | community | 2026-11-30 | 6pm | Ionad Teampall Chróine, Dungloe
+- ardara: only gemini
+  - gemini: Ardara Hydro Electric Scheme | community | 2026-12-05 | 2.00-4.30pm | Parish Centre
+- ardara: only gemini
+  - gemini: Ceol na Míne | community | 2026-12-06 | 4.00pm | Ardara GAA Club House
+- ardara: only gemini
+  - gemini: Ardara Hydro Electric Scheme | church | 2026-12-04 | 7.00pm | Church of the Holy Family, Ardara
+- ardara: only groq
+  - groq: Ecumenical Celebration | community | 2026-12-04 | 7.00pm | Church of the Holy Family, Ardara
+- ardara: only groq
+  - groq: Saturday 5th between 2.00-4.30pm and | community | 2026-12-05 | 2.00-4.30pm | no place
+- ardara: only groq
+  - groq: Óiche Airneáil | community | 2026-12-05 | 8.30pm | Parish Centre
+- ardara: only groq
+  - groq: Sunday 6th December in the Ardara GAA Club House at 4.00pm. | community | 2026-12-06 | 4.00pm | Ardara GAA Club House
+- drive-14alaxt4mv: differ on time
+  - gemini: Fintown Harps Country Dance | community | 2026-12-18 | 8:30pm | Fintown Hall, F94 WP57
+  - groq: Fintown Harps Country Dance | community | 2026-12-18 | 9:30pm | Fintown Hall
+- drive-14alaxt4mv: only gemini
+  - gemini: AGM of The Rosses Credit Union Limited | community | 2026-11-30 | 6pm | Ionad Teampall Chróine, Dungloe
+- drive-14alaxt4mv: only gemini
+  - gemini: Employment Supports | community | 2026-12-01 | 10.00am to 12.00 p.m. | Áras Sheagháin Bháin, Fintown Library
+- drive-14alaxt4mv: only gemini
+  - gemini: Please bring a packed lunch. To book, please phone Michael | community | 2026-12-06 | no time | Ardara
+- drive-14alaxt4mv: only gemini
+  - gemini: Catholic Marriage Encounter Weekend | community | 2027-04-09 until 2027-04-11 | 7.30pm | St. Mary's, Knock, Co. Mayo
+- drive-14alaxt4mv: only gemini
+  - gemini: A Lay-Led Communion Service | church | 2026-11-30 | 7:30pm | St Connell's Church, Glenties
+- drive-14alaxt4mv: only gemini
+  - gemini: Confirmation | church | 2027-03-13 | 11am | St Connell's Church, Glenties
+- drive-14alaxt4mv: only gemini
+  - gemini: First Holy Communion | church | 2027-04-24 | 11am | St Connell's Church, Glenties
+- drive-14alaxt4mv: only gemini
+  - gemini: First Holy Communion | church | 2027-05-01 | 11am | Teach Pobail Cholmcille Naofa, Baile na Finne
+- drive-14alaxt4mv: only gemini
+  - gemini: San Giovanni and Alba Adriatica | trips | 2027-05-24 | no time | no place
+- drive-14alaxt4mv: only groq
+  - groq: Exhibition | community | 2026-12-06 | no time | no place
+- drive-14alaxt4mv: only groq
+  - groq: Friday 9th to | community | 2027-04-09, 2027-04-11 | no time | no place
+- drive-1hh7w-ew0v: differ on group
+  - gemini: ADVENT TAIZÉ SERVICE | church | 2026-11-29 | 7pm | St Patrick’s Church, Meenacross
+  - groq: ADVENT TAIZÉ SERVICE | community | 2026-11-29 | 7pm | St Patrick’s Church, Meenacross
+- drive-1hh7w-ew0v: only gemini
+  - gemini: CATHOLIC MARRIAGE ENCOUNTER WEEKEND | community | 2026-11-29 until 2027-04-11 | 7.30pm | St. Mary's, Knock, Co. Mayo
+- drive-1hh7w-ew0v: only gemini
+  - gemini: YOUTH 2000 CHRISTMAS RETREAT | community | 2026-11-29 until 2026-12-13 | no time | Newbridge College, Co. Kildare
+- drive-1hh7w-ew0v: only gemini
+  - gemini: ACTIVE SENIORS | community | 2026-12-01 | 1pm | Halla Naomh Bhride
+- drive-1hh7w-ew0v: only gemini
+  - gemini: BISHOP NIALL | community | 2026-12-06 | after 11am Mass | St. Chroine’s School
+- drive-1hh7w-ew0v: only gemini
+  - gemini: CAROL SINGING | community | 2026-12-13 | @5pm | Leitir Church of Ireland
+- drive-1hh7w-ew0v: only gemini
+  - gemini: A BUS | trips | 2026-12-07 | 6.30 pm | Cathedral Car Park, Letterkenny
+- drive-1hh7w-ew0v: only gemini
+  - gemini: SAN GIOVANNI AND ALBA ADRIATICA | trips | 2027-05-24 | no time | no place
+- drive-1hh7w-ew0v: only groq
+  - groq: Fr Kelly will do a book signing in St Paul’s, Main Street | community | 2026-12-07 | 11am | St Paul’s, Main Street Letterkenny
+- drive-1hh7w-ew0v: only groq
+  - groq: Knock Night Vigil | community | 2026-12-07 | 6.30 pm | Cathedral Car Park, Letterkenny
+- drive-1hh7w-ew0v: only groq
+  - groq: The Kilcar Singers | community | 2026-12-13 | 5pm | no place
+- drive-1kna8f6t54: only gemini
+  - gemini: St Columba's Church, Termon Christmas Children's Choir | community | 2026-11-30 | 7pm - 8pm | the Church
+- drive-1kna8f6t54: only gemini
+  - gemini: Young at Heart Kilmacrenan | community | 2026-12-01 | 10:30am | The Old School, Kilmacrenan
+- drive-1kna8f6t54: only groq
+  - groq: Tuesday 1st December in The Old School, Kilmacrenan at | community | 2026-12-01 | 10:30am | The Old School, Kilmacrenan
+- drive-1m6sogz3de: differ on group
+  - gemini: MEN’S ROSARY | church | 2026-12-05 | 1.00pm | Market Square, Letterkenny
+  - groq: MEN’S ROSARY | community | 2026-12-05 | 1.00pm | Market Square, Letterkenny
+- drive-1m6sogz3de: differ on group
+  - gemini: MOTHER’S PRAYERS | community | monday | 7pm – 8pm | Pastoral Centre, Letterkenny
+  - groq: MOTHER’S PRAYERS | church | monday | 7pm – 8pm | Pastoral Centre, Letterkenny
+- drive-1rjeey-ayy: only gemini
+  - gemini: DONEGAL ABBEY SINGERS | community | 2026-12-03 | 8pm | The Abbey Hotel
+- drive-1rjeey-ayy: only gemini
+  - gemini: Thursday 3rd December in The Abbey Hotel at 8pm. Admission | community | 2026-12-04 | 7pm | Clubhouse Páirc Naomh Ultan
+- drive-1rjeey-ayy: only gemini
+  - gemini: Please bring a packed lunch. To book, please phone Michael | community | 2026-12-10 | 7.30pm | Inishowen Gateway Hotel, Buncrana, Inishowen, Co Donegal, F93 PPH9
+- drive-1rjeey-ayy: only gemini
+  - gemini: An Evening of Carol Singing | community | 2026-12-21 | 6.30pm | Church of St Joseph and St Conal
+- drive-1rjeey-ayy: only gemini
+  - gemini: KNOCK NIGHT VIGIL | trips | 2026-12-07 | 6.30 pm | Cathedral Car Park, Letterkenny
+- drive-1rjeey-ayy: only groq
+  - groq: Light In The Darkness | community | 2026-12-05 | 8-10pm | St Eunan's Cathedral Letterkenny
+- drive-1rjeey-ayy: only groq
+  - groq: Inishowen Gateway Hotel | community | 2026-12-10 | 7.30pm | Inishowen Gateway Hotel, Buncrana
+- drumholm-parish: only gemini
+  - gemini: A WEEKEND LIKE NO OTHER | community | 2027-04-09 until 2027-04-11 | 7.30pm | St. Mary's, Knock, Co. Mayo
+- drumholm-parish: only gemini
+  - gemini: SAN GIOVANNI AND ALBA ADRIATICA PILGRIMAGE | trips | 2027-05-24 | no time | no place
+- glencolmcille: differ on group
+  - gemini: KNOCK NIGHT VIGIL | church | 2026-12-07 | 6.30 pm | Cathedral Car Park, Letterkenny
+  - groq: KNOCK NIGHT VIGIL | community | 2026-12-07 | 6.30 pm | Cathedral Car Park, Letterkenny
+- glencolmcille: only gemini
+  - gemini: COLÁISTE NA CARRAIGE: | community | 2026-12-01, 2026-12-04 | 8pm | School Gym
+- glencolmcille: only gemini
+  - gemini: THE COMING OF LIGHT TO ARDARA, 4TH TO 6TH DECEMBER | community | 2026-12-04, 2026-12-06 | no time | ARDARA
+- glencolmcille: only gemini
+  - gemini: CARRICK DAY CARE CENTRE | community | 2026-12-17 | 2pm | the Blue Haven Hotel
+- glencolmcille: only gemini
+  - gemini: A WEEKEND LIKE NO OTHER | community | 2027-04-09 until 2027-04-11 | 7.30pm | St. Mary's, Knock, Co. Mayo
+- glencolmcille: only groq
+  - groq: Good Morning Baltimore | community | 2026-12-01 until 2026-12-04 | no time | School Gym
+- glencolmcille: only groq
+  - groq: For a table, contact Ann Marie on 087 271 5913 . THE COMING | community | 2026-12-04, 2026-12-06 | 7.00pm | Church of the Holy Family
+- glencolmcille: only groq
+  - groq: Marriage Encounter Weekend | trips | 2027-04-09 until 2027-04-11 | 7.30pm | St. Mary's, Knock, Co. Mayo
+- glenfin-parish: only gemini
+  - gemini: Bord na nÓgAGM | community | 2026-12-01 | no time | no place
+- glenfin-parish: only gemini
+  - gemini: CLG Ghleann Fhinne A.G.M. | community | 2026-12-08 | 7pm | no place
+- glenfin-parish: only gemini
+  - gemini: Bord na nÓg Christmas Tractor Run | community | 2026-12-13 | no time | no place
+- glenfin-parish: only gemini
+  - gemini: Memory Bulbs | community | 2026-12-13 | 6pm | Community Christmas Tree
+- glenfin-parish: only gemini
+  - gemini: Seniors Christmas Party | community | 2026-12-13 | no time | Ionad Pobail Gleann Fhinne
+- glenfin-parish: only gemini
+  - gemini: LIGHT IN THE DARKNESS | church | 2026-12-05 | 8-10pm | St Eunan's Cathedral Letterkenny
+- glenfin-parish: only groq
+  - groq: Music Ses- sion on Tuesday night 1st from 8.30 in the Day | community | 2026-12-01 | 8.30 | no place
+- glenfin-parish: only groq
+  - groq: Eucharistic Adoration | community | 2026-12-05 | 8-10pm | St Eunan's Cathedral Letterkenny
+- inverparish: differ on group
+  - gemini: Fr Kelly will do a book signing | community | 2026-12-07 | 11am | St Paul’s, Main Street Letterkenny
+  - groq: book signing | trips | 2026-12-07 | 11am | St Paul’s, Main Street Letterkenny
+- inverparish: differ on group
+  - gemini: KNOCK NIGHT VIGIL | trips | 2026-12-07 | 6.30 pm | Cathedral Car Park, Letterkenny
+  - groq: KNOCK NIGHT VIGIL | church | 2026-12-07 | 6.30 pm | Cathedral Car Park, Letterkenny
+- inverparish: only gemini
+  - gemini: Active Age | community | 2026-11-29 | 11am–2pm | Inver Community Centre
+- inverparish: only gemini
+  - gemini: Art with Ana | community | 2026-11-29 | 11:30am | Inver Community Centre
+- inverparish: only gemini
+  - gemini: Darts | community | 2026-11-29 | 5:30 to 8:30pm | Inver Community Centre
+- inverparish: only gemini
+  - gemini: Keep Fit | community | 2026-11-29 | 6:30pm | Inver Community Centre
+- inverparish: only gemini
+  - gemini: Line Dancing | community | 2026-11-29 | 7:30pm–10pm | Inver Community Centre
+- inverparish: only gemini
+  - gemini: Little Kickers | community | 2026-11-29 | 6:00pm | Inver Community Centre
+- inverparish: only gemini
+  - gemini: Pilates with Physio Eireann | community | 2026-11-29 | 8pm–9pm | Inver Community Centre
+- inverparish: only gemini
+  - gemini: Stronger Her with Physio Eireann | community | 2026-11-29 | 10am | Inver Community Centre
+- inverparish: only gemini
+  - gemini: AGM | community | 2026-12-03 | 8.00pm | Clubhouse
+- inverparish: only gemini
+  - gemini: DONEGAL ABBEY SINGERS present their Annual Christmas Concert | community | 2026-12-03 | 8pm | Abbey Hotel, Donegal Town
+- inverparish: only gemini
+  - gemini: Friday 4th December from 1- 2pm. For more info see Fr | community | 2026-12-04 | 1- 2pm | no place
+- inverparish: only gemini
+  - gemini: Anam Cara's next Online Bereavement Information Evening | community | 2026-12-09 | 7pm | no place
+- inverparish: only gemini
+  - gemini: Wednesday 9th December 7pm Register using this link | community | 2026-12-10 | 7.30pm | Inishowen Gateway Hotel, Buncrana, F93 PPH9
+- inverparish: only gemini
+  - gemini: Christmas Craft Fair | community | 2026-12-13 | 2pm–5pm | St Peter’s National School, Mountcharles
+- inverparish: only gemini
+  - gemini: Indoor Bowls | community | tuesday | 8.00pm | no place
+- inverparish: only gemini
+  - gemini: Music & Moves | community | monday | 11am | no place
+- inverparish: only gemini
+  - gemini: Physio Eireann chair exercise class | community | tuesday | 12:00 to 1:00pm | no place
+- inverparish: only gemini
+  - gemini: Thursday Night Ceili dancing | community | thursday | 8:00pm to 9:15pm | no place
+- inverparish: only gemini
+  - gemini: LIGHT IN THE DARKNESS | church | 2026-12-05 | 8-10pm | St Eunan's Cathedral Letterkenny
+- inverparish: only gemini
+  - gemini: CAROLS by CANDLELIGHT | church | 2026-12-06 | 6pm | Sacred Heart Church, Mountcharles
+- inverparish: only groq
+  - groq: Eucharistic Adoration | community | 2026-12-05 | 8-10pm | St Eunan's Cathedral Letterkenny
+- kilbarron: only gemini
+  - gemini: Teas and coffee | community | 2026-11-29 | no time | Pastoral Centre
+- kilbarron: only gemini
+  - gemini: Christmas Craft Fair | community | 2026-12-02 | 10am till noon | FET Centre, College Street, Ballyshannon F94 DN30
+- kilbarron: only gemini
+  - gemini: Ballyshannon Agricultural Show | community | 2026-12-06 | no time | Dorrian's Hotel
+- kilbarron: only gemini
+  - gemini: A pre-Christmas deep clean | community | 2026-12-07 | 7pm | St. Mary's
+- kilbarron: only gemini
+  - gemini: Contemplative Prayer Sessions | church | saturday | 11 to 12 am | Franciscan Friary
+- milfordrathmullanparishes: differ on days
+  - gemini: Exposition & Reconciliation | church | friday | 7pm until 8pm | St Peter’s Church, Milford
+  - groq: Exposition & Reconciliation | church | 2026-12-04 until 2026-12-18 | 7pm | St Peter’s Church, Milford
+- milfordrathmullanparishes: only gemini
+  - gemini: Cleaning in Our Lady of Lourdes Church | community | 2026-12-02 | 6:30pm | Our Lady of Lourdes, Church, Kerrykeel
+- milfordrathmullanparishes: only gemini
+  - gemini: Exposition & Reconciliation | church | 2026-12-21 | 7pm until 8pm | Our Lady of Lourdes Church, Kerrykeel
+- milfordrathmullanparishes: only gemini
+  - gemini: Directed Holy Hour | church | second thursday | 9pm-10pm | St Peter’s Church, Milford
+- milfordrathmullanparishes: only gemini
+  - gemini: Our Lady of Lourdes Church, Kerrykeel: Wednesday 10am - 12 Noon | church | wednesday | 10am - 12 Noon | Our Lady of Lourdes Church, Kerrykeel
+- milfordrathmullanparishes: only gemini
+  - gemini: St Peter’s Church, Milford: Thursdays 10am—10pm | church | thursday | 10am—10pm | St Peter’s Church, Milford
+- naomhfionan: differ on group
+  - gemini: Service of Remembrance 2026 | church | 2026-12-08 | 8pm | Teach Pobail Cholmcille, Cnocfola, F92X348
+  - groq: Service of Remembrance | trips | 2026-12-08 | 8pm | Teach Pobail Cholmcille
+- naomhfionan: only gemini
+  - gemini: TINY TUNES | community | 2026-12-03 | no time | no place
+- naomhfionan: only gemini
+  - gemini: Tractor and Vintage Car Run | community | 2026-12-06 | 4pm | clubhouse
+- naomhfionan: only gemini
+  - gemini: Book Launch | community | 2026-12-07 | 11am | St Paul’s, Main Street Letterkenny
+- naomhfionan: only gemini
+  - gemini: Senior Citizen's Christmas Party | community | 2026-12-13 | no time | no place
+- naomhfionan: only gemini
+  - gemini: If anyone needs help please contact us on 085 7560177 or | community | thursday | 10am and 12pm | no place
+- naomhfionan: only gemini
+  - gemini: 1st Saturday Devotions | church | 2026-12-05 | 10:40am | no place
+- naomhfionan: only groq
+  - groq: Minor Board AGM | community | 2026-11-29 | 6pm | Clubhouse
+- naomhfionan: only groq
+  - groq: Rosary | church | thursday | 8:30pm | no place
+- st-carthas-church-kilcar-f94-h2y5: only gemini
+  - gemini: St Peregrine | church | friday | 10am | no place
+- st-carthas-church-kilcar-f94-h2y5: only gemini
+  - gemini: Pilgrimage to San Giovanni & Alba Adriatica | trips | 2027-05-24 | no time | no place
+- st-mary-of-the-visitation-church-killybegs: only gemini
+  - gemini: Killybegs Christmas Markets | community | 2026-11-29 | 3pm-6pm | Bay View Hotel
+- st-mary-of-the-visitation-church-killybegs: only gemini
+  - gemini: Sunday Social | community | 2026-11-29 | 8-10pm | Dunkineely Community Centre
+- st-mary-of-the-visitation-church-killybegs: only gemini
+  - gemini: The Christmas Lights Switch On | community | 2026-11-29 | 6pm | the Diamond
+- st-mary-of-the-visitation-church-killybegs: only gemini
+  - gemini: A Carers Clinic | community | 2026-11-30 | 11.30am-2.30pm | Killybegs Community Hospital
+- st-mary-of-the-visitation-church-killybegs: only gemini
+  - gemini: I.N.H.F.A.: South-West Donegal A.G.M. | community | 2026-12-03 | 7.30pm | Niall Mór Centre
+- st-mary-of-the-visitation-church-killybegs: only gemini
+  - gemini: The Commons N.S. Bake Sale | community | 2026-12-04 | 11am - 1pm | no place
+- st-mary-of-the-visitation-church-killybegs: only gemini
+  - gemini: Exhibition | community | 2026-12-05 | 2 - 4.30pm | Parish Centre
+- st-mary-of-the-visitation-church-killybegs: only gemini
+  - gemini: Oíche Airneáil | community | 2026-12-05 | 8.30pm | no place
+- st-mary-of-the-visitation-church-killybegs: only gemini
+  - gemini: Christmas Fair | community | 2026-12-06 | no time | no place
+- st-mary-of-the-visitation-church-killybegs: only gemini
+  - gemini: Santa’s Grotto | community | 2026-12-06 | 1-5pm | no place
+- st-mary-of-the-visitation-church-killybegs: only gemini
+  - gemini: Senior Citizen’s Party | community | 2026-12-06 | 12.30pm | Bay View Hotel
+- st-mary-of-the-visitation-church-killybegs: only gemini
+  - gemini: Carrick Day Care Centre Christmas Party | community | 2026-12-17 | 2pm | Blue Haven Hotel
+- st-mary-of-the-visitation-church-killybegs: only gemini
+  - gemini: First Holy Communion Grow In Love Celebration | church | 2026-11-29 | 11am | no place
+- st-mary-of-the-visitation-church-killybegs: only gemini
+  - gemini: Christmas Carol Service | church | 2026-12-02 | 07.00pm | no place
+- st-mary-of-the-visitation-church-killybegs: only gemini
+  - gemini: St Mary’s Christmas Carol Service | church | 2026-12-02 | 7.00pm | no place
+- st-mary-of-the-visitation-church-killybegs: only gemini
+  - gemini: Ecumenical Service | church | 2026-12-04 | 7pm | Church of the Holy Family
+- st-mary-of-the-visitation-church-killybegs: only gemini
+  - gemini: Knock Night Vigil | trips | 2026-12-07 | 6.30pm | Cathedral Car Park, Letterkenny
+- steunanscathedral: only gemini
+  - gemini: 40th Annual CLEANER COMMUNITY CAMPAIGN AWARDS | community | 2026-11-30 | 7 pm | Mount Errigal Hotel
+- steunanscathedral: only gemini
+  - gemini: CHRISTMAS TREE FESTIVAL | community | 2026-12-04 until 2026-12-06 | 1 pm | CONWAL PARISH CHURCH
+- steunanscathedral: only gemini
+  - gemini: DONEGAL PULMONARY FIBROSIS INFORMATION DAY | community | 2026-12-05 | 12 noon - 4 pm | Arena 7
+- steunanscathedral: only gemini
+  - gemini: BOOK SIGNING | community | 2026-12-07 | 11 am | St, Paul’s, Main Street, Letterkenny
+- steunanscathedral: only gemini
+  - gemini: COFFEE MORNING | community | 2026-12-08 | no time | Vestry/Carde Le Cheile
+- steunanscathedral: only gemini
+  - gemini: COLÁISTE AILIGH OPEN DAY & EVENING | community | 2026-12-09 | 6.30 pm | COLÁISTE AILIGH
+- steunanscathedral: only gemini
+  - gemini: YOUTH 2000 CHRISTMAS RETREAT | community | 2026-12-11 until 2026-12-13 | no time | Newbridge College, Co. Kildare
+- steunanscathedral: only gemini
+  - gemini: CHRISTMAS CONCERT | community | 2026-12-13 | no time | An Grianán Theatre, Port Road, Letterkenny
+- steunanscathedral: only gemini
+  - gemini: CATHEDRAL CLEANING IN PREPARATION FOR CHRISTMAS | community | 2026-12-14 | 4 pm - 8 pm | CATHEDRAL
+- steunanscathedral: only gemini
+  - gemini: LETTERKENNY CATHEDRAL QUARTER CAROL TRAIL | community | 2026-12-18 | 7.30 pm | Trinity Presbyterian Church, Main Street
+- steunanscathedral: only gemini
+  - gemini: CHRISTMAS DAY DINNER | community | 2026-12-25 | 1 pm | Conwal Parish Hall
+- steunanscathedral: only gemini
+  - gemini: PATIENT MOVING AND HANDLING COURSE FOR FAMILY CARERS | community | 2027-01-19 | 9.30 am - 4 pm | Donegal Centre for Independent Living CLG, Ballymacool House, Ballymacool, Letterkenny F92 YY01
+- steunanscathedral: only gemini
+  - gemini: INNER HEALING RETREAT (SILENT) | community | 2027-01-25 until 2027-01-29 | no time | Knock House Hotel and Blessed Sacrament Chapel
+- steunanscathedral: only gemini
+  - gemini: CATHOLIC MARRIAGE ENCOUNTER WEEKEND | community | 2027-04-09 until 2027-04-11 | 7.30 pm | St. Mary's, Knock, Co. Mayo
+- steunanscathedral: only gemini
+  - gemini: COMMEMORATION FOR ALL THE DECEASED LITTLE BLUE HEROES | church | 2026-11-29 | 3.30 pm | Cathedral
+- steunanscathedral: only gemini
+  - gemini: Rosary & Divine Mercy for the Holy Souls RIP | church | 2026-11-30 | 7 pm | no place
+- steunanscathedral: only gemini
+  - gemini: Legion of Mary Meeting | church | 2026-12-01 | 10.30 am | Pastoral Centre
+- steunanscathedral: only gemini
+  - gemini: Youth 2000 Prayer Group | church | 2026-12-02 | 8 pm | Cathedral
+- steunanscathedral: only gemini
+  - gemini: Charismatic Prayer Group | church | 2026-12-03 | 8 pm | Conference Room
+- steunanscathedral: only gemini
+  - gemini: MEN’S ROSARY | church | 2026-12-05 | 1 pm | Market Square, Letterkenny
+- steunanscathedral: only gemini
+  - gemini: CATHEDRAL CAROL SERVICE | church | 2026-12-20 | 7.30 pm | CATHEDRAL
+- steunanscathedral: only gemini
+  - gemini: FIRST SATURDAY ADORATION | church | first saturday | 7.30 pm | CHURCH OF THE IRISH MARTYRS
+- steunanscathedral: only gemini
+  - gemini: KNOCK NIGHT VIGIL | trips | 2026-12-07 | 6.30 pm | Cathedral Car Park, Letterkenny
+- steunanscathedral: only gemini
+  - gemini: SAN GIOVANNI AND ALBA ADRIATICA | trips | 2027-05-24 | no time | no place
+- stranorlarparish: only gemini
+  - gemini: Safeguarding Training | community | 2026-11-30 | 7.30pm to 9pm | Parish Centre
+- stranorlarparish: only gemini
+  - gemini: Christmas Crib in a Shoebox | community | 2026-12-05 | 3pm | Parish Centre
+- stranorlarparish: only gemini
+  - gemini: Twin Towns Concern Bazaar | community | 2026-12-06 | 3pm | Finn Suite, Jackson’s Hotel, Ballybofey
+- stranorlarparish: only gemini
+  - gemini: Carol Service | community | 2026-12-10 | 11am | Church of Ireland, Stranorlar
+- stranorlarparish: only gemini
+  - gemini: Carol Sing- ing | community | 2026-12-19 | 11am to 1pm | McElhinney’s
+- stranorlarparish: only gemini
+  - gemini: Adoration | church | 2026-12-08 | 10.30am to 7.30pm | chapel
+- stranorlarparish: only gemini
+  - gemini: ADORATION | church | thursday | 10.30am - 10.00pm | no place
+- stranorlarparish: only gemini
+  - gemini: Knock Night Vigil | trips | 2026-12-07 | 6.30pm | Cathedral Car Park, Letterkenny
+- tawnawillyparish: only gemini
+  - gemini: Christmas & Songs of Faith | community | 2026-11-29 | 6pm | St Anne’s Church Ballyshannon
+- tawnawillyparish: only gemini
+  - gemini: Information Evening | community | 2026-12-01 | 7.30pm | Townawilly Community Centre
+- tawnawillyparish: only gemini
+  - gemini: Donegal Abbey Singers Annual Christmas Concert | community | 2026-12-03 | 8pm | Abbey Hotel
+- tawnawillyparish: only gemini
+  - gemini: Coffee Morning | community | 2026-12-04 | after Mass | St. Patricks Parish Centre
+- tawnawillyparish: only gemini
+  - gemini: Christmas Concert! | community | 2026-12-06 | 3.30pm | McGrory's, Culdaff
+- tawnawillyparish: only gemini
+  - gemini: Senior Citizens Christmas Party 2026 | community | 2026-12-07 | 11am – 4pm | Central Hotel, Donegal Town
+- tawnawillyparish: only gemini
+  - gemini: Christmas Hooley | community | 2026-12-09 | 8.30-10.30pm | no place
+- tawnawillyparish: only gemini
+  - gemini: New Parkrun Location | community | 2026-12-09 | 7pm | Hub Leghowney Hall
+- tawnawillyparish: only gemini
+  - gemini: Youth 2000 Christmas Retreat | community | 2026-12-11 until 2026-12-13 | no time | Newbridge College, Co Kildare
+- tawnawillyparish: only gemini
+  - gemini: Christmas Community Breakfast | community | 2026-12-12 | 10am-12noon | Leghowney Hall
+- tawnawillyparish: only gemini
+  - gemini: Catholic Marriage Encounter Weekend | community | 2027-04-09 until 2027-04-11 | 7.30pm | St. Mary’s Knock, Co. Mayo
+- tawnawillyparish: only gemini
+  - gemini: The Children’s Rosary | community | wednesday | 7pm | St. Patrick’s Church
+- tawnawillyparish: only gemini
+  - gemini: Adoration | church | thursday | 2.00 pm – 8.00 pm | St. Patrick’s Church
+- tawnawillyparish: only gemini
+  - gemini: St. Agatha’s Church Adoration | church | tuesday | 3pm – 6pm | St. Agatha’s Church
+- tawnawillyparish: only gemini
+  - gemini: KNOCK NIGHT VIGIL | trips | 2026-12-07 | 6.30 pm | Cathedral Car Park, Letterkenny
+- tawnawillyparish: only gemini
+  - gemini: San Giovanni and Alba Adriatica | trips | 2027-05-24 | no time | no place

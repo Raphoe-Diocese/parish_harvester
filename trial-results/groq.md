@@ -1,0 +1,82 @@
+groq: 73 cards, 2 draws from 16 of 19 newsletters; 19 calls, 57919 tokens
+
+- annagryparish: openai/gpt-oss-120b 3015 tokens 
+- ardara: openai/gpt-oss-120b 2360 tokens 
+- drive-14alaxt4mv: openai/gpt-oss-120b 5168 tokens 
+- drive-1hh7w-ew0v: openai/gpt-oss-120b 4062 tokens 
+- drive-1kna8f6t54: openai/gpt-oss-120b 3231 tokens 
+- drive-1m6sogz3de: openai/gpt-oss-120b 3578 tokens 
+- drive-1rjeey-ayy: openai/gpt-oss-120b 0 tokens RuntimeError: 429 Too Many Requests: {"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m694we8neb3t70bjtmjpt92c` service tier `on_demand` on tokens per day
+- drive-1rjeey-ayy: openai/gpt-oss-20b 5239 tokens 
+- drumholm-parish: openai/gpt-oss-20b 2815 tokens 
+- glencolmcille: openai/gpt-oss-20b 2910 tokens 
+- glenfin-parish: openai/gpt-oss-20b 2725 tokens 
+- inverparish: openai/gpt-oss-20b 4292 tokens 
+- inverparish: openai/gpt-oss-20b 1989 tokens 
+- kilbarron: openai/gpt-oss-20b 3822 tokens 
+- milfordrathmullanparishes: openai/gpt-oss-20b 3192 tokens 
+- naomhfionan: openai/gpt-oss-20b 4483 tokens 
+- st-carthas-church-kilcar-f94-h2y5: openai/gpt-oss-20b 2490 tokens 
+- st-mary-of-the-visitation-church-killybegs: openai/gpt-oss-20b 2548 tokens 
+- steunanscathedral: openai/gpt-oss-20b 0 tokens RuntimeError: 429 Too Many Requests: {"error":{"message":"Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m694we8neb3t70bjtmjpt92c` service tier `on_demand` on tokens per day 
+
+## Dropped, marked or changed by the checks
+
+- ardara 20-20: title 'Exhibition' not printed there, dropped
+- ardara 20-20: place 'Parish Centre' not printed there, dropped
+- ardara 25-25: title 'CD launch' not printed there, dropped
+- ardara 34-34: left out (collection or appeal): Friday 4th December between 9.30am and 4.30pm.
+- drive-14alaxt4mv 17-19: time '8pm-10pm' not printed there, dropped
+- drive-14alaxt4mv 37-38: title 'Catholic Marriage Encounter Weekend' not printed there, dropped
+- drive-14alaxt4mv 68-70: time '6:30pm' not printed there, dropped
+- drive-14alaxt4mv 73-73: time '2pm-4.30pm' not printed there, dropped
+- drive-14alaxt4mv 74-74: time '12pm-2pm' not printed there, dropped
+- drive-14alaxt4mv 74-74: place 'Parish Centre' not printed there, dropped
+- drive-1hh7w-ew0v 52-53: title 'FR EAMONN KELLY’S NEW BOOK' not printed there, dropped
+- drive-1hh7w-ew0v 66-66: date 2026-12-01 not printed there: ACTIVE SENIORS Lunch
+- drive-1kna8f6t54 32-32: title 'Young at Heart' not printed there, dropped
+- drive-1kna8f6t54 48-51: place 'Glenswilly GAA Clubhouse' not printed there, dropped
+- drive-1m6sogz3de 5-6: left out (parish group meeting): WELCOME TEA
+- drive-1rjeey-ayy 27-29: time '11.30am – 2.30pm' not printed there, dropped
+- drive-1rjeey-ayy 30-32: time '8pm – 10pm' not printed there, dropped
+- drive-1rjeey-ayy 40-40: title 'Anam Cara Bereavement Evening' not printed there, dropped
+- drive-1rjeey-ayy 40-40: date 2026-11-29 not printed there: Please bring a packed lunch. To book, please phone Michael
+- drive-1rjeey-ayy 41-41: place '?' not printed there, dropped
+- drive-1rjeey-ayy 47-47: time '?' not printed there, dropped
+- drumholm-parish 27-31: place "St Bridget's Community Centre, Ballintra" not printed there, dropped
+- drumholm-parish 35-36: end date 2026-05-31 not printed there: SAN GIOVANNI AND ALBA ADRIATICA PILGRIMAGE
+- glencolmcille 38-41: time '8pm' not printed there, dropped
+- glencolmcille 47-51: title 'Ardara Light Events' not printed there, dropped
+- glenfin-parish 9-10: date 2026-11-29 not printed there: Adoration
+- glenfin-parish 9-10: date 2026-11-29 not printed there: Adoration
+- glenfin-parish 52-53: title 'Music Session' not printed there, dropped
+- glenfin-parish 52-53: place 'Day Centre' not printed there, dropped
+- glenfin-parish 54-55: date 2026-12-08 not printed there: Quiz
+- inverparish 17-20: date 2027-12-04 not printed there: Music & Moves
+- inverparish 20-23: title 'Physio Eireann chair exercise class' not printed there, dropped
+- inverparish 20-23: date 2027-12-05 not printed there: New members welcome. From 12:00 to 1:00pm. Indoor Bowls
+- inverparish 20-23: date 2027-12-05 not printed there: Indoor Bowls
+- inverparish 21-21: date 2027-12-07 not printed there: Thursday Night Ceili dancing
+- inverparish 22-23: date 2027-12-04 not printed there: Pilates with Physio Eireann
+- inverparish 22-23: date 2027-12-05 not printed there: Active Age
+- inverparish 22-23: date 2027-12-06 not printed there: Keep Fit
+- inverparish 22-23: date 2027-12-07 not printed there: Stronger Her with Physio Eireann
+- inverparish 22-23: date 2027-12-08 not printed there: Line Dancing
+- inverparish 22-23: date 2027-12-09 not printed there: Keep Fit
+- inverparish 22-23: date 2027-12-10 not printed there: Little Kickers
+- inverparish 22-23: date 2027-12-11 not printed there: Art with Ana
+- inverparish 22-23: date 2027-12-12 not printed there: Darts
+- inverparish 22-23: date 2027-12-04 not printed there: MAGIC MINDS
+- inverparish 22-23: title 'Carols by Candlelight' not printed there, dropped
+- inverparish 22-23: date 2026-12-06 not printed there: Christmas Fayre, Sunday, November 29th, 11:00am to 5 pm.
+- milfordrathmullanparishes 29-30: no date, end date or weekly day: Directed Holy Hour
+- naomhfionan 63-64: date 2026-11-29 not printed there: Falcarragh Food Bank
+- naomhfionan 65-67: date 2026-11-29 not printed there: Falcarragh Folk Choir
+- naomhfionan 87-88: title 'Santa Stop' not printed there, dropped
+- naomhfionan 87-88: time '2-5pm' not printed there, dropped
+- naomhfionan 72-73: end date 2027-09-15 not printed there: Pilgrimage to Medjugorje
+- naomhfionan 73-73: no date, end date or weekly day: Easter pilgrimage to Medjugorje
+- st-carthas-church-kilcar-f94-h2y5 15-15: date 2026-11-25 not printed there: Live Streaming
+- steunanscathedral: NOT READ; 0 old cards kept, otherwise shown the usual way
+- stranorlarparish: NOT READ; 0 old cards kept, otherwise shown the usual way
+- tawnawillyparish: NOT READ; 0 old cards kept, otherwise shown the usual way
