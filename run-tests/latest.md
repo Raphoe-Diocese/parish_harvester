@@ -1,10 +1,10 @@
-# Run tests — run 52170955244
+# Run tests — run 52309853113
 
-- Title: What's on for Raphoe: reader-picked list with the old method as fallback
-- Event: pull_request · branch claude/whats-on · commit 34400e24
-- Started: 2026-12-27T21:02:02Z · updated: 2026-12-27T21:08:00Z
+- Title: What's on (Raphoe): made straight from the newsletters, free, no AI
+- Event: pull_request · branch claude/whats-on-plain · commit 808be4d5
+- Started: 2026-12-28T13:57:36Z · updated: 2026-12-28T14:02:48Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/52170955244
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/52309853113
 
 ## Jobs
 
@@ -13,4 +13,4 @@
 ## Warnings and errors (0)
 
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/52170955244) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/52309853113) for details.
