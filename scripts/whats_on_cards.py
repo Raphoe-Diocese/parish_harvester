@@ -138,6 +138,8 @@ def own_part(text: str) -> str:
 def _cards_of(key: str, issue: date, notices: list[dict], v: str, why: str, lines: list[str], today: date, gated: bool) -> list[dict]:
     """The cards of one notice: one, or one for each thing in its box, or none."""
     made: list[dict] = []
+    second, turned = v == 'drop', why  # turned down as a whole: only a thing in it that names itself
+    if second: v, why = 'keep', ''
     rows = [[l] for l in lines] if why == 'in the Mass list' else [lines]
     if gated and why != 'in the Mass list': rows = [x for ls in gate_.apart(lines) if (x := gate_.without_names(ls))]
     last = None
@@ -163,7 +165,7 @@ def _cards_of(key: str, issue: date, notices: list[dict], v: str, why: str, line
         if 'dates' in w and (re.match(r'(?:important )?dates? for\b', title, re.I) or (at := t.find(title[:25])) > 0 and dates_.mentions(t[:at], issue) and dates_.mentions(t[at:], issue)): w, known = {'note': 'several dates', 'at': w['dates'][0]}, {'note'}  # the first dates are for something else
         things = [(title, t, w, ls)]
         if gated and why != 'in the Mass list':
-            things = gate_.split(title, ls, w, lambda x: dates_.when(x, issue, today, strict=True))
+            things = gate_.split('' if second else title, ls, w, lambda x: dates_.when(x, issue, today, strict=True))
         for title, about, w, ls in things:
             t = ' '.join(ls)
             if len(things) > 1 or about != t: known = set(w)
@@ -175,7 +177,7 @@ def _cards_of(key: str, issue: date, notices: list[dict], v: str, why: str, line
                 title = gate_.tidy(gate_.without_time(title), t)
                 if w.get('note', '').startswith('a change'): title = gate_.with_its_no(title, t)
                 if re.search(r'^\W*N[oO]\b|\b(?:NO|No) (?=[A-Z][A-Za-z]{3})(?!Other|OTHER|Mass|MASS|Need|NEED|Charge|CHARGE|Cost|COST|Booking|BOOKING|Entry|ENTRY)', title) and 'note' not in w: w, known = {'note': 'a change: read the notice', 'at': w.get('date') or w.get('dates', [''])[0]}, {'note'}
-                if not title or gate_.refuse(title, ls, w, why == 'in the Mass list'): continue
+                if not title or gate_.refuse(title, ls, w, why == 'in the Mass list') or second and not gate_.second_look(title, t, w, turned): continue
             if 'date' in w: w['shown'] = max(date.fromisoformat(w['date']), today).isoformat()
             elif 'dates' in w: w['shown'] = w['dates'][0]
             made.append(dict(parish=key, issue=issue.isoformat(), kind=v, group=group(t, v), when=w, heading=title, time=one_time(about) if known in ({'date'}, {'dates'}, {'weekly'}, {'date', 'until'}, {'printed'}, {'monthly'}) and len(about) <= (600 if notices[0].get('rows') else 350) else '', sure=(v != 'more' or gated and 'note' not in w and bool(gate_._act(title)) and not gate_._LORE.search(title)) and not re.match(r'(?:will|which|is|are|and|or|that)\b|\W*\d[\d.:]*\s*[ap]\.?m\W*$', title, re.I) and re.search(r'[^\W\d_]{3,}', dates_bare(title)), **({'in_list': 1} if why == 'in the Mass list' else {}), lines=ls, words=keywords(t)))
@@ -188,13 +190,15 @@ def build(read: dict, today: date, gated: bool = False) -> list[dict]:
     out = []
     ordinary = {w for _, notices in read.values() for w in notices_.ordinary_words(notices)}
     for key, (issue, notices) in read.items():
+        if gated:
+            notices = gate_.joined(notices)
         try:
             picked = list(notices_.pick(notices, issue, ordinary))
         except Exception as error:  # noqa: BLE001 - one newsletter must not cost the others their cards
             print(f"::warning::What's on: {key} left out: {type(error).__name__}")
             continue
         for v, why, lines, _ in picked:
-            if v == 'drop' or not lines: continue
+            if not lines or v == 'drop' and not gated: continue
             try:
                 out += _cards_of(key, issue, notices, v, why, lines, today, gated)
             except Exception as error:  # noqa: BLE001 - nor one notice the others in its newsletter
