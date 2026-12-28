@@ -696,16 +696,21 @@ def disagreements(check: list[dict], names: tuple[str, str] = ("gemini", "groq")
     return "\n".join(out) + "\n"
 
 
-def read_twice(out: Path, newsletters: dict) -> dict:
-    """{"gemini": {"answers", "calls"}, "groq": {...}}, saved as it goes."""
-    saved = {}
+def read_twice(out: Path, newsletters: dict, saved: dict | None = None) -> dict:
+    """{"gemini": {"answers", "calls"}, "groq": {...}}, saved as it goes.
+
+    ``saved`` from a run that stopped: only what was not read is asked for.
+    """
+    saved = saved or {}
     for name in ("gemini", "groq"):
         readers = reader.Readers()
         setattr(readers, "groq" if name == "gemini" else "gemini", [])
         if not getattr(readers, name):
             raise SystemExit(f"No key for {name}: nothing made.")
-        side = saved[name] = {"answers": {}, "calls": {}}
+        side = saved.setdefault(name, {"answers": {}, "calls": {}})
         for key, (lines, issue) in newsletters.items():
+            if side["answers"].get(key) is not None:
+                continue
             print(f"{name} {key}: {len(lines)} lines, {issue}", flush=True)
             side["answers"][key], side["calls"][key] = read_alone(readers, lines, issue, name == "groq")
             (out / "answers.json").write_text(json.dumps(saved, ensure_ascii=False, indent=1), encoding="utf-8")
@@ -759,6 +764,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--pages", default=str(ROOT / "docs/parishes/raphoe"))
     ap.add_argument("--issues", help="JSON {parish: YYYY-MM-DD}; default: parish_status.json")
     ap.add_argument("--two", action="store_true", help="Gemini and Groq each read every newsletter; combine")
+    ap.add_argument("--resume", help="answers.json from a --two run that stopped: read only what is missing")
     ap.add_argument("--saved", help="answers.json from an earlier run: check again, call nothing")
     ap.add_argument("--previous", default=str(ROOT / "parishes/whats_on" / page.FILE_NAME))
     args = ap.parse_args(argv)
@@ -767,8 +773,10 @@ def main(argv: list[str] | None = None) -> int:
     issues = json.loads(Path(args.issues).read_text(encoding="utf-8")) if args.issues else status_issues()
     newsletters = read_newsletters(Path(args.pages), issues)
     if args.two:
-        saved = (json.loads(Path(args.saved).read_text(encoding="utf-8")) if args.saved
-                 else read_twice(out, newsletters))
+        earlier = args.saved or args.resume
+        saved = json.loads(Path(earlier).read_text(encoding="utf-8")) if earlier else None
+        if not args.saved:
+            saved = read_twice(out, newsletters, saved)
         return two_readers(out, newsletters, saved)
     calls: dict = {}
     if args.saved:

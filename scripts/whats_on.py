@@ -474,7 +474,7 @@ class Readers:
         gemini_failed = 0
         for attempt in range(attempts):
             # The last attempt goes to Groq when there is one.
-            use_gemini = self.gemini and not (self.groq and (attempt == attempts - 1 or gemini_failed >= 2))
+            use_gemini = bool(self.gemini) and not (self.groq and (attempt == attempts - 1 or gemini_failed >= 2))
             if use_gemini:
                 service, model, gap = "gemini", self.gemini[0], 6
             elif self.groq:
