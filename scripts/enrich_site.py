@@ -4401,7 +4401,12 @@ def build_events(site: Path, status: dict, today: date) -> int:
         page = _add_share(_page_shell(title, desc, f"{BASE}/events/{slug}/", own_page or _events_body(name, slug, groups, weekly),
                                       whats_on_page.STYLE if own_page else ""))
         out.write_text(whats_on_page.outside_links_in_new_tab(page) if own_page else page, encoding="utf-8")
-        _write_events_broadcast(site, name, slug, groups, today, weekly)
+        try:
+            _write_events_broadcast(site, name, slug, groups, today, weekly)
+        except Exception as error:
+            if not own_page:
+                raise
+            print(f"::warning::What's on radio page skipped: {type(error).__name__}: {error}")
         made[slug] = (name, len(entry["events"]) + len(weekly))
     if not made:
         return 0

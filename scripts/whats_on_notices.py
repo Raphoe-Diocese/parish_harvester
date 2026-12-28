@@ -221,7 +221,7 @@ def text_lines(paras, heads=()):
 EVENT = re.compile(r"""\b(bingo|quiz\w*|concerts?|recitals?|musical|panto\w*|drama|theatre|carols?|car[uú][ií]?l|fairs?|fayre|markets?|bazaar|car\s?boot|jumble|(?:bake|cake|plant|book|table\s?top|jumble|box|agricultural|show)\s+sales?|bakes?|santa|grotto
  |switch(?:ing)?[\s-]?on|lights|dance|dancing|c[eé]il[ií]\w*|ceilidh|music|singing|singers|social|disco|zumba|yoga|pilates|bowls|bowling|darts|badminton|cards?\s+(?:night|drive|game|evening)|whist|fifteens
  |coffee|tea|breakfast|lunch(?:eon)?|dinner|supper|barbecue|bbq|walk|run|\d{1,2}k|cycle|swim|marathon|hike|climb|tractor|vintage|truck|rally|tournament|match|blitz|race\s?night|races|show|toyshow|exhibition|display|cribs?|nativity|play|open\s+(?:day|night|evening)|festival|f[eé]ile|parade|gala
- |class(?:es)?|courses?|workshops?|training|programme|talks?|lecture|seminar|webinar|conference|information\s+(?:day|evening|night|session)|clinic|screening|blood\s+donor|first\s+aid|defibrillator|cpr|meet(?:s|ing|ings|up)?|a\.?g\.?m\.?|shed|active\s+age\w*|active\s+retire\w*|toddlers?|playgroup|youth|young\s+at\s+heart|senior\s+citizens?|seniors|day\s+centre|ladies|i\.?c\.?a|club|group|book\s+(?:signing|launch)|launch\w*|art|crafts?|knitting|crochet|choir|registration
+ |class(?:es)?|(?<!golf\s)courses?|workshops?|training|programme|talks?|lecture|seminar|webinar|conference|information\s+(?:day|evening|night|session)|clinic|screening|blood\s+donor|first\s+aid|defibrillator|cpr|meet(?:s|ing|ings|up)?|a\.?g\.?m\.?|shed|active\s+age\w*|active\s+retire\w*|toddlers?|playgroup|youth|young\s+at\s+heart|senior\s+citizens?|seniors|day\s+centre|ladies|i\.?c\.?a|club|group|book\s+(?:signing|launch)|launch\w*|art|crafts?|knitting|crochet|choir|registration
  |pilgrimages?|bus|coach|retreat|novena|mission|vigil|adoration|exposition|holy\s+hour|rosary|devotions?|divine\s+mercy|prayers?|taiz[eé]|alpha|cursillo|ultreya|legion|cenacle|charismatic|healing|blessing|relics?|remembrance|graveyards?|cemeter(?:y|ies)|services?|procession|stations|lough\s+derg|knock|lourdes|medjugorje|fatima|witness|reflection|celebrat\w+|events?|fundrais\w*|raffle|draw|gathering|reunion|ceremony|party|hooley|swap
  |aer[oó]b\w+|rang(?:anna)?|c[uú]rsa|ceolchoirm|ceol|comhr[aá]|cruinni[uú]|oilithreacht|adhradh|paidr[ií]n|margadh|aonach|si[uú]l[oó]id|seisi[uú]n|oscailt|dr[aá]ma[ií]?|seirbh[ií]s|c[oó]isir|tae|all\s+welcome|everyone\s+(?:is\s+)?welcome|f[aá]ilte\s+roimh\w*|join\s+us|come\s+along|admission|tickets?|will\s+(?:be\s+held|take\s+place)|takes\s+place|resum\w+|start(?:s|ing)?\s+back)\b""", re.I | re.X)
 R_IN = re.compile(rf'\b(?:in|during|for the month of|early|late|mid)[ -](?:{MON})\b', re.I)
@@ -267,7 +267,7 @@ NOT = [(n, re.compile(p, re.I | re.S)) for n, p in [
 ]]
 # words that make it an event whatever else is said beside them
 STRONG = re.compile(r"""\b(?:confirmations?|first\s+(?:holy\s+)?communions?|bingo|depart(?:s|ing|ure)?|spiritual\s+director|extravaganza|oilithreacht|(?:groups?|classes|club)\s+(?:will\s+)?(?:start|resume|return)|will\s+resume|damhsa|ranganna?|aer[oó]b\w+|cuppa|conference(?!\s+will\s+hold)|grand\s+opening|opening\s+celebration|wellbeing|gather(?:ing)?|triduum|novena|(?:adult|folk|new|parish|community|children.s)\s+choir\s+(?:will|are|is)|seminar|weekend\s+(?:is|will|starts)|tea(?=,|\s+coffee|\s+with)|mince\s+pies|tea\s+(?:morning|evening|and|in)|christmas\s+(?:tea|event|day\s+dinner)|prayer\s+service|appreciation\s+evening|movie|film|quiz|concert|musical|carols?|carol\s+(?:service|singing)|fair|fayre|market|bazaar|car\s?boot|(?:bake|cake|jumble|plant|book|box)\s+sale|santa|grotto|switch(?:ing)?[\s-]?on|dance|dancing|c[eé]il[ií]|ceilidh|social|flower\s+club|demonstration|pilates|bowls|darts|badminton|yoga|zumba|coffee\s+(?:morning|evening)|tea\s+dance|breakfast|dinner|party|hooley
- |tractor|vintage|tournament|exhibition|nativity|cribs?|play|panto\w*|open\s+(?:day|night|evening)|festival|class|classes|course|workshop|training|talk|information\s+(?:day|evening|night|session)|clinic|blood\s+donor|shed|active\s+(?:age\w*|seniors)|toddlers?|young\s+at\s+heart|book\s+(?:signing|launch)|crochet|knitting|walk|run|5k|10k|a\.?g\.?m\.?|meets|meeting
+ |tractor|vintage|tournament|exhibition|nativity|cribs?|play|panto\w*|open\s+(?:day|night|evening)|festival|class|classes|(?<!golf\s)course|workshop|training|talk|information\s+(?:day|evening|night|session)|clinic|blood\s+donor|shed|active\s+(?:age\w*|seniors)|toddlers?|young\s+at\s+heart|book\s+(?:signing|launch)|crochet|knitting|walk|run|5k|10k|a\.?g\.?m\.?|meets|meeting
  |pilgrimages?|bus\s+will|retreat|adoration|exposition|holy\s+hour|rosary|devotions|prayer\s+(?:group|meeting|service)|taiz[eé]|alpha|cursillo|ultreya|legion\s+of\s+mary|cenacle|service\s+of\s+(?:remembrance|light)|(?:remembrance|ecumenical)\s+service|graveyards?|cemetery|healing|relic|blessing\s+of|marriage\s+encounter|witness|adhradh|paidr[ií]n|seirbh[ií]s|draw\s+(?:will|takes)|raffle\s+(?:will|on))\b""", re.I | re.X)
 WEAK_AFTER_ALL = {'thanks', 'collection', 'appeal', 'goods for sale', 'Mass times', 'confession', 'reflection', 'rota', 'webcam', 'school enrolment', 'booking a baptism', 'job', 'deaths', 'safeguarding'}
 
@@ -414,8 +414,8 @@ def plain_words(t):
     t = R_TIME.sub(' ', R_DM.sub(' ', R_WD.sub(' ', t)))
     return len([w for w in re.findall(r"[^\W\d_]+", t) if w[0].islower() and len(w) > 2 and w.lower() not in _JOIN_WORDS])
 MASTHEAD = re.compile(r"\b(?:parish priest|parochial house|p\.?p\.?|c\.?c\.?|administrator|director of music|parish (?:office|secretary|website|email)|e-?mail:|sacristy|webcam)\b", re.I)
-HARD = [('support group', SUPPORT), ('the week of Masses', re.compile(r"mass times and intentions|intentions for the week", re.I)), ('front page', re.compile(r"\bNEWSLETTER\s+(?:Sunday|\d)")),
-        ('Mass cards', re.compile(r"christmas cards\b.{0,60}(?:available|on sale)|^\W*cards are €", re.I)), ('collection', re.compile(r"\bannual appeal\b|qr code.{0,60}collection", re.I)), ('tax', re.compile(r"tax back scheme|charitable donation scheme|\bchy ?3", re.I)), ('room hire', re.compile(r"meeting rooms? will be charged|room hire", re.I)),
+HARD = [('support group', SUPPORT), ('the week of Masses', re.compile(r"mass times and intentions|intentions for the week", re.I)), ('front page', re.compile(r"\bNEWSLETTER\s+(?:Sunday|\d)|\bPARISH NEWSLETTER\W*$")),
+        ('Mass cards', re.compile(r"christmas cards\b.{0,60}(?:available|on sale)|^\W*cards are €", re.I)), ('collection', re.compile(r"\b(?:annual|christmas) appeal\b|qr code.{0,60}collection", re.I)), ('tax', re.compile(r"tax back scheme|charitable donation scheme|\bchy ?3", re.I)), ('room hire', re.compile(r"meeting rooms? will be charged|room hire", re.I)),
         ('a note', re.compile(r"^\W*(?:please note if there is a funeral|from father.?s desk|fógraí don nuachtlitir)", re.I)), ('collection', re.compile(r"\bretiring collection\b\W{0,4}€", re.I)), ('office hours', re.compile(r"\boffice\b.{0,40}\b(?:open(?:ed|ing)?|hours|times|clos\w+)\b", re.I)),
         ('a day kept everywhere', re.compile(r"celebrated throughout the (?:church|world)", re.I)), ('grant', re.compile(r"\bapplications? (?:to|for) the\b.{0,40}\bfund\b|\bgrants? \(|\bfund 20\d\d\b", re.I)),
         ('rota', re.compile(r"^\W*(?:léitheoirí|cléirigh|ministrí|readers\b|ministers of|eucharistic ministers|collectors|altar servers)", re.I))]
@@ -431,7 +431,7 @@ def judge(notice, issue, day=''):
         lines = lines[:-1]  # the next day's heading, not part of this notice
     t = ' '.join(lines)
     notice['day'] = day
-    if not notice.get('rows') and names_and_times(t):
+    if (not notice.get('rows') or len(R_TIME.findall(t)) >= 3) and names_and_times(re.sub(r'\bnativity of (?:our|the) lord\b', ' ', t, flags=re.I)):
         return 'drop', 'names', lines
     own = PRAYER.search(t[:70]) and len(t) < 700 and not re.search(r'r\.?i\.?p\b|intention|anniversary\)|month.?s? mind', t, re.I)
     if VENUE.search(lines[0]) and not DATED(lines[0]) and R_WD.search(t) and R_TIME.search(t) and not _MASS_WORD.search(t) and not re.search(r'\boffice\b|\boifig\b|teach pobail|church', lines[0], re.I) and not any(rx.search(t) for _, rx in HARD):
@@ -443,7 +443,7 @@ def judge(notice, issue, day=''):
             if PRAYER.search(l) and not re.search(r'r\.?i\.?p\b|anniversary', PRAYER.split(l)[-1], re.I): shown.append(l if d else f'{on} {l}')
         shown = [re.sub(rf"({R_TIME.pattern})\s+.*?\s[–-]\s+(?={PRAYER.pattern})", r'\1 ', l, flags=re.I) for l in shown]  # without the Mass intention
         return ('prayer', 'in the Mass list', shown) if shown else ('drop', 'Mass list', lines)
-    if (is_mass_list(lines) and not own) or (not DATED(t) and PRAYER.search(t) and len(R_MASS.findall(t)) >= 1) \
+    if (is_mass_list(lines) and not own) or (not DATED(t) and PRAYER.search(t) and len(R_MASS.findall(t)) >= 1 and plain_words(t) <= 12) \
             or (notice.get('rows') and PRAYER.search(t) and len(t) < 140 and not R_WD.search(t) and not R_DM.search(t) and not re.search(r'\b(?:will|every|from|this|takes)\b', t, re.I)):
         out, notice['day'] = from_mass_list(notice, day)
         return ('prayer', 'in the Mass list', out) if out else ('drop', 'Mass list', lines)
@@ -484,6 +484,13 @@ def badly_read(lines):
     return len(words) > 40 and sum(bool(_MISREAD.fullmatch(w)) for w in words) >= 0.03 * len(words)
 
 
+def gibberish(lines):
+    """One notice of a fair scan that was itself not read."""
+    words = ' '.join(lines).split()
+    bad = sum(bool(_MISREAD.fullmatch(w)) for w in words if not re.search(r'https?:|www\.|@|#', w))
+    return bad >= 2 and bad >= 0.03 * len(words)
+
+
 def text_notices(paras, heads=()):
     """A scanned newsletter cut into notices at its headings and where a new subject starts."""
     rows = text_lines(paras, heads); out = []; cur = []
@@ -504,7 +511,7 @@ def text_notices(paras, heads=()):
             out.append(cur); cur = []
         cur.append(l)
     if cur: out.append(cur)
-    return [dict(page=0, lines=c, bold=False) for c in out]
+    return [dict(page=0, lines=c, bold=False) for c in out if not gibberish(c)]
 
 def list_row(l):
     return bool(re.search(r"r\.?\s?i\.?\s?p\b|anniversar|month.?s? mind|intention|pro populo", l, re.I) or re.fullmatch(rf'\W*(?:(?:{WDX}|{IWD})\W*)?(?:{R_TIME.pattern})\W*(?:mass\W*)?', l, re.I))
@@ -562,11 +569,12 @@ _MASS_WORD = re.compile(r"\b(?:mass|masses|aifreann|aifrinn|\d{1,2}(?:st|nd|rd|t
 _DEAD = re.compile(r"\br\.?\s?i\.?\s?p\b\.?|\b(?:\d{1,2}(?:st|nd|rd|th)\s+)?ann(?:iversary)?\b\.?|month.?s? mind|cuimh\w* m[íi]osa", re.I)
 
 
-_PRIVATE = re.compile(r"\((?:\d{1,2}(?:st|nd|rd|th) )?anniversary\)|deceased (?:family|members)|special intentions?\b|ar shl[íi] na f[íi]rinne|repose of the soul", re.I)
+_PRIVATE = re.compile(r"\((?:\d{1,2}(?:st|nd|rd|th) )?anniversary\)|deceased (?:family|members)|special intentions?\b|ar shl[íi] na f[íi]rinne|repose of the soul|deceased of the|anniversary mass|\bsympath(?:y|ies)\b|recent deaths?|recently deceased|whose funeral|funeral (?:takes|took|mass|will)|may (?:their|his|her) souls?", re.I)
 
 
 def without_names(lines):
     """A notice without the names a Mass is offered for, where some were printed in the same box."""
+    lines = [l for l in lines if not (R_TIME.search(l) and people(R_TIME.sub(' ', R_DM.sub(' ', R_WD.sub(' ', l))).strip(' -–:~.')))]  # "9.30 am: Mary Boyle, Main Street"
     if not (_DEAD.search(' '.join(lines)) or re.search(r'people of the parish|intentions?\b', ' '.join(lines), re.I)):
         last = len(lines) > 2 and PRAYER.search(lines[-2]) and people(lines[-1]) and R_TIME.search(' '.join(lines[:-1])) and not re.search(r'\b(?:Fr|Sr|Rev|Bishop|by|with)\b', ' '.join(lines[-2:]))
         return lines[:-1] if last else lines  # "10:00am / Blessing of Crib / Mary Boyle, Main Street"
@@ -619,10 +627,14 @@ def pick(notices, issue, ordinary=None):
                             or why == 'Mass list' and not _MASS_WORD.search(' '.join(l))):
             again, words = maybe(l, ordinary)
             if again: v, l = again, in_lines(l, words)
+        bare = re.sub(r'\bnativity of (?:our|the) lord\b', 'Mass', ' '.join(l), flags=re.I)
+        if v != 'drop' and why != 'in the Mass list' and not STRONG.search(bare) and (not R_TIME.search(bare) or re.search(r'\b(?:church|chapel|cathedral|mass|holy family)\b', bare, re.I)) \
+                and only_names(R_TIME.sub(' ', R_DM.sub(' ', R_WD.sub(' ', re.sub(r'\b\d{1,2}(?:st|nd|rd|th)\b|\bat\b', ' ', bare))))):
+            v, why = 'drop', 'names'  # "Thursday 10th Afternoon / Old Golf Course Rd., Main Street", or a church and its Mass time
         if v != 'drop' and why != 'in the Mass list':
             l = without_names(l)
             if _PRIVATE.search(' '.join(l)):
-                kept = [x for x in sentences(' '.join(l)) if not _PRIVATE.search(x)]
+                kept = [x for y in sentences(' '.join(l)) for x in re.split(r'\s+(?=(?:Please )?Pray for\b|Recent(?:ly)? (?:Deaths?|Deceased)\b|We offer\b)', y) if not _PRIVATE.search(x)]
                 l = in_lines(l, kept) if STRONG.search(' '.join(kept)) else []
             if not l or sum(map(people, l)) >= 2 and not STRONG.search(' '.join(l)): v, why = 'drop', 'names'
         yield v, why, l, n

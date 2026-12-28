@@ -350,3 +350,63 @@ def test_a_time_the_scan_split_is_mended():
 def test_two_far_apart_dates_in_one_notice_are_not_both_its_own():
     text = "Choir practice Friday 1st January at 8pm. Pilgrimage to Medjugorje departs on September 8th 2027 for 8 nights."
     assert dates.when(text, CHRISTMAS, CHRISTMAS)["note"] == "several dates"
+
+
+# ── Days that belong to something else, 28/12/2026 ───────────────────────
+
+@pytest.mark.parametrize("text", [
+    "CROCHET Crochet class is every Wednesday morning 11am. ADULT BADMINTON Adult badminton is every Monday evening at 7pm.",
+    "Test Concern Bazaar will take place on Sunday January 3rd at 3pm and our annual Carol Singing is on Saturday January 9th & Sunday 10th from 11am.",
+    "There will be an Ultreya on Wed Jan 6th at 7:30pm. Then come join us on Sun Jan 10th at 3.00pm for 30 min Adoration.",
+])
+def test_days_of_two_different_things_are_not_given_to_the_first(text):
+    (card,) = _one([text])
+    assert "note" in card["when"] and not card["time"]
+
+
+@pytest.mark.parametrize("text, days", [
+    ("EUCHARISTIC ADORATION Tuesdays Frosses 10:30am Thursdays Ardaghey 7:00pm Confession available on request. Fridays Mountcharles 3:00pm", ["tuesday", "thursday", "friday"]),
+    ("Adoration of the Blessed Sacrament every Wednesday 10 am - 1 pm. Confessions after the 10am Mass every Saturday in the Side Chapel.", ["wednesday"]),
+])
+def test_adoration_keeps_its_own_days(text, days):
+    (card,) = _one([text])
+    assert card["when"]["weekly"] == days
+
+
+def test_an_undated_appeal_for_volunteers_borrows_no_day():
+    notice = {"page": 1, "bold": True, "lines": ["Volunteers requested for a Bereavement Group who could provide help to people who suffer bereavements, to say the",
+              "Rosary at the wake or assist in picking readings for the requiem mass. A meeting will be held in due course for all volunteers."]}
+    assert notices.judge(notice, CHRISTMAS, "Thursday 10th")[1] != "in the Mass list"
+
+
+@pytest.mark.parametrize("lines", [
+    ["Thursday 7th January Afternoon", "Old Golf Course Rd.,", "The Glebe, Main Street & Castle Street."],
+    ["Our Lady of Test Church, Testtown", "Sunday 3rd January at 9:30am"],
+    ["Christmas Day Friday 1st January", "11:00am The Nativity of the Lord"],
+    ["ST VINCENT DE PAUL CHRISTMAS APPEAL, Saturday 2nd & Sunday 3rd January.", "Envelopes will be handed out. Please give generously."],
+])
+def test_streets_called_to_mass_times_and_appeals_are_not_events(lines):
+    assert _one(lines) == []
+
+
+def test_a_name_beside_a_time_is_cut_from_a_scanned_day():
+    (card,) = cards.build({"a": (CHRISTMAS, [{"page": 0, "bold": False, "lines": ["Monday 28th", "- 9.30 am: John Test, Testtown", "- 7 pm: Carol Service"]}])}, CHRISTMAS)
+    assert "Testtown" not in str(card["lines"]) and card["time"] == "7 pm"
+
+
+def test_deaths_run_on_after_adoration_are_cut():
+    out = _one(["ADORATION: Thursday 10.30am - 10.00pm.", "Recent Deaths: We offer sympathy to the family of Ann Test, Test Tce., Testtown, whose funeral takes place on Sunday."])
+    assert "Ann Test" not in str(out) and "10.30am - 10.00pm" in str(out)
+
+
+def test_before_this_wednesday_is_a_closing_date():
+    assert "date" not in dates.when("Please leave food items in the Prayer Room before this Wednesday 6th January.", CHRISTMAS, CHRISTMAS)
+
+
+def test_one_bad_newsletter_does_not_cost_the_others(monkeypatch):
+    real = notices.pick
+    monkeypatch.setattr(notices, "pick", lambda n, *a: 1 / 0 if n == "bad" else real(n, *a))
+    good = [{"page": 1, "bold": True, "lines": ["Bingo every Tuesday in the hall at 8pm. All welcome."], "rows": []}]
+    assert len(cards.build({"b": (CHRISTMAS, good)}, CHRISTMAS)) == 1
+    monkeypatch.setattr(notices, "ordinary_words", lambda n: set())
+    assert len(cards.build({"a": (CHRISTMAS, "bad"), "b": (CHRISTMAS, good)}, CHRISTMAS)) == 1

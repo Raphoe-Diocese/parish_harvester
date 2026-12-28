@@ -33,7 +33,7 @@ NUM = re.compile(r"(?<![\w.:/€£])(?P<d>\d{1,2})[./](?P<m>\d{1,2})[./](?P<y>20
 WDD = re.compile(rf"(?<!\w)(?P<w>{WDW})\.?,?\s+(?:the\s+)?(?P<d>\d{{1,2}})\s?(?:st|nd|rd|th)(?!\w)(?!\s*(?:of\s+)?{MONTH})", re.I)
 DAYS = re.compile(rf"(?<!\w){WDW}\.?,? \d{{1,2}}(?:{_LINK}{WDW}\.?,? \d{{1,2}}){{1,6}}(?![\w:.]*\d|\s*(?:[ap]\.?m|{MONTH}))", re.I)  # "Wednesday 30, Thursday 31 and Friday 1"
 ONE = re.compile(rf"(?:(?P<w>{WDW})\.?,?\s+(?:the\s+)?)?(?P<d>\d{{1,2}}){ORD}", re.I)
-DEADLINE = re.compile(r"(?:closing date|deadline|before|\bby|no later than|not later than|received|paid in full|deposit|increas\w+(?: to €?\d+)? (?:after|from)|early bird|book (?:by|before)|closes?|applications?.{0,30}|bookings?.{0,20}by|names.{0,30}|after)\W*(?:the |on |midnight |noon |\d[\d.:]*\s?[ap]m\W*(?:on )?)*$", re.I)
+DEADLINE = re.compile(r"(?:closing date|deadline|before|\bby|no later than|not later than|received|paid in full|deposit|increas\w+(?: to €?\d+)? (?:after|from)|early bird|book (?:by|before)|closes?|applications?.{0,30}|bookings?.{0,20}by|names.{0,30}|after|return\w*)\W*(?:the |on |this |next |coming |midnight |noon |\d[\d.:]*\s?[ap]m\W*(?:on )?)*$", re.I)
 UNTIL = re.compile(r"(?:until|till|up to|ends?(?: on)?|continues? to|runs? to|remain\w*.{0,20})\W*(?:the |and including )*$", re.I)
 SINCE = re.compile(r"(?:since|held on|took place on|last|recent\w*|drawn|results?.{0,20}|week ending|weekend)\W*(?:the )?$", re.I)
 
@@ -118,6 +118,22 @@ LINKED = re.compile(  # a weekday that is plainly the day of something regular: 
     rf"|(?<!\w)({WDW})(?!\w)\W{{0,4}}(?:(?:nights?|evenings?|mornings?|afternoons?|at|from|@|-|:|~)\W*){{0,3}}\d{{1,2}}(?:[:.]\d\d)?\s*(?:[ap]\.?m|i\.?n|r\.?n|noon|o.?clock|-|–|to\b)", re.I)
 MONTHLY = re.compile(r"\b(first|1st|second|2nd|third|3rd|fourth|4th|last)\s+(\w+day)\s+(?:night\s+|evening\s+)?(?:of|in)\s+(?:each|every|the)\s+month|\b(first) (saturday|friday|sunday)\b.{0,60}\bevery month", re.I)
 SOON = re.compile(r"\b(?:today|tonight|tomorrow|this (?:afternoon|evening|morning|weekend|week|coming)|this (?:\w+day)|next (?:week|weekend|\w+day)|anocht|inniu)\b", re.I)
+
+_WHAT = re.compile(r"\b(bingo|quiz|badminton|bowls|crochet|knitting|danc\w+|yoga|pilates|zumba|darts|whist|choir|adoration|exposition|confessions?|rosary|football|art|crafts?|toddlers?|lunch|aerobics?|carols?|bazaar|fair|fayre|market|concert|party|ultreya|cursillo|retreat|pilgrimage|draw|a\.?g\.?m|mass|baptisms?|workshop|exhibition|panto\w*|musical|santa\w*|tournament|communions?|confirmations?|graveyards?|novena|cenacle|legion|reflection|raffle)\b", re.I)
+_ASIDE = re.compile(r"\b(?:after|before|following)\b[^.;]{0,22}\bmass|confessions? (?:is |are )?(?:available|on request|upon)", re.I)  # "Rosary after the 7 pm Mass"
+_ALIKE = {'fayr': 'fair', 'expo': 'ador', 'comm': 'mass'}
+
+
+def different_things(text, days):
+    """Do the days belong to different things? "Crochet is on a Wednesday. Badminton is on a Monday." The last thing named before each day tells."""
+    if len(days) < 2:
+        return False
+    named = set()
+    for m in re.finditer(rf"(?<!\w)(?:{WDW}|\d{{1,2}}{ORD}\s+(?:of\s+)?{MONTH}|{MONTH}\s+\d{{1,2}}{ORD})(?!\w)", text, re.I):
+        if before := [w[1].lower().replace('.', '')[:4] for w in _WHAT.finditer(text[:m.start()]) if not _ASIDE.search(text[max(0, w.start() - 30):w.end() + 12])]:
+            named.add(_ALIKE.get(before[-1], before[-1]))
+    return len(named) > 1
+
 
 def when(text, issue, today, scan=False):
     """{'date'|'dates'|'until'|'weekly'|'monthly'|'note', 'at': day to sort by, 'days': all it names} or None when it is over."""
