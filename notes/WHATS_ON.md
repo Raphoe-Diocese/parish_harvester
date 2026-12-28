@@ -19,3 +19,6 @@ Before changing a rule run it, change the rule, run it again: no week may drop.
 - A scanned newsletter (Annagry, Gortahork, Dunfanaghy, Kilbarron) is cut less cleanly than a PDF.
 - About one card in six is not really an event (kept because in doubt); most of those are in the last section.
 - Other dioceses still use the usual method.
+
+## The PDF reader's version matters
+The build uses `pymupdf==2.3` for this page only (deploy step "Add Christmas pages"). With 1.28 two real events of 27/12/2026 were lost. Before changing it, build with both and compare the cards.

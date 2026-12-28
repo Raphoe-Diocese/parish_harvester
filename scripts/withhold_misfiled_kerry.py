@@ -196,7 +196,8 @@ INCIDENTS = (
     Incident("down_and_connor", {"st-colmcilles": "St Colmcille's"}, "", _signature("holy week at st colmcille s"),
              {"st-colmcilles": "https://st-colmcilles.net/weekly-bulletins/past-weeks-bulletins/"}),
     Incident("raphoe", {"drive-1jmslbrliw": "Raphoe"}, "",
-             _signature("parishofraphoe ie bulletin raphoe test parish"),
+             # That address is also stamped on top of the real newsletter (27/12/2026 was held back by mistake).
+             _own_issue_excluded(_signature("parishofraphoe ie bulletin raphoe test parish"), "raphoe parish newsletter"),
              {"drive-1jmslbrliw": "https://parishofraphoe.ie/"}),
     Incident("derry", {"staroftheseacatholic": "Star of the Sea (Magilligan)"}, "",
              _signature("404 that s an error", "requested url was not found"),

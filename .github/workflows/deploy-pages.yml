@@ -481,9 +481,12 @@ jobs:
 
       - name: Add Christmas pages, page titles and share button
         env:
-          # The PDF reader installed above: the What's on page reads the newsletter PDFs with it (28/12/2026).
-          PYTHONPATH: /tmp/parishpress-pdf
-        run: python3 scripts/enrich_site.py _site /tmp/parishpress-public-status.json
+          # The What's on page reads the newsletter PDFs (28/12/2026). It is tested with version 2 of the reader;
+          # version 1, installed above for the other steps, joins boxes differently and lost two events. It is the spare.
+          PYTHONPATH: /tmp/parishpress-whatson:/tmp/parishpress-pdf
+        run: |
+          python3 -m pip install --quiet --target /tmp/parishpress-whatson "pymupdf==2.3" || echo "::warning::What's on: the newer PDF reader was not installed, the older one is used"
+          python3 scripts/enrich_site.py _site /tmp/parishpress-public-status.json
 
       # Diocese page <-> parish page links (Frank 15/12/2026): "This week's newsletters"
       # at the top of each diocese page, "No newsletter this week" at the bottom,

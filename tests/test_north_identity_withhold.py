@@ -63,3 +63,12 @@ def test_ashbourne_scrape_date_uses_year_in_file_name():
     from harvester.replay import _http_scrape_item_date
     url = "https://ashbourneparish.ie/wp-content/uploads/2025/08/2nd-sunday-advent-b-2026.pdf"
     assert _http_scrape_item_date(url, date(2026, 12, 6)) == date(2026, 12, 6)
+
+
+def test_raphoes_real_newsletter_is_not_held_for_the_address_stamped_on_it(tmp_path):
+    """Our own page header prints the newsletter's address, which has "test-parish" in it (27/12/2026)."""
+    page = _write(tmp_path, "raphoe", "drive-1jmslbrliw", "Raphoe https://parishofraphoe.ie/bulletin/raphoe/test-parish "
+                  "WEBSITE parishofraphoe.ie Sunday 27 December 2026 RAPHOE PARISH NEWSLETTER Monday 28 Raphoe: 11am: Mass")
+    status = {"parishes": {"drive-1jmslbrliw": {"outcome": "ok"}}}
+    assert "drive-1jmslbrliw" not in apply(tmp_path, status)
+    assert page.is_file() and status["parishes"]["drive-1jmslbrliw"]["outcome"] == "ok"
