@@ -479,8 +479,20 @@ jobs:
             sudo apt-get install -y --no-install-recommends poppler-utils
           fi
 
+      # What the small AI reader found in each newsletter (whats-on-reader.yml, Frank 28/12/2026). Without it the free rules make the cards.
+      - name: Fetch the reader's answers for What's on
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for go in 1 2 3; do  # the file is away for a moment while the reader puts up a new one
+            gh release download whats-on-readings --pattern readings.json --dir /tmp/whats-on --clobber && exit 0
+            sleep 20
+          done
+          echo "::warning::What's on: the reader's answers could not be fetched, the rules make every card"
+
       - name: Add Christmas pages, page titles and share button
         env:
+          WHATS_ON_READINGS: /tmp/whats-on/readings.json
           # The What's on page reads the newsletter PDFs (28/12/2026). It is tested with version 2 of the reader;
           # version 1, installed above for the other steps, joins boxes differently and lost two events. It is the spare.
           PYTHONPATH: /tmp/parishpress-whatson:/tmp/parishpress-pdf

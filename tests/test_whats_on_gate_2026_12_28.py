@@ -207,7 +207,7 @@ def test_the_same_line_printed_twice_is_one_card():
 def test_every_diocese_has_the_new_page_and_only_raphoe_goes_without_the_gate(tmp_path, monkeypatch):
     seen = []
     monkeypatch.setattr(es.whats_on_cards, "read_site", lambda site, covered, para: ({}, {}, []))
-    monkeypatch.setattr(es.whats_on_cards, "build", lambda read, today, gated=False: seen.append(gated) or [])
+    monkeypatch.setattr(es.whats_on_cards, "build", lambda read, today, gated=False, answers=None: seen.append(gated) or [])
     for slug in ("raphoe", "derry"):
         assert es._whats_on(tmp_path, {}, slug.title(), slug, TODAY) is None
     assert seen == [False, True] and es.CARD_DIOCESES is None

@@ -4370,7 +4370,11 @@ def _whats_on(site: Path, covered: dict, name: str, slug: str, today: date, know
 
     None when nothing could be made: the usual page is then shown."""
     read, draws, unread = whats_on_cards.read_site(site, covered, _paragraphs)
-    cards = whats_on_cards.build(read, today, gated=slug != "raphoe")  # Raphoe was proven on five hand-read weeks without the gate
+    gated = slug != "raphoe"  # Raphoe was proven on five hand-read weeks without the gate and without the reader
+    answers = {k: a for k, (issue, _) in read.items() if (a := whats_on_cards.reader_.saved(k, issue)) is not None} if gated else {}
+    if gated:
+        print(f"What's on in {name}: {len(answers)} of {len(read)} newsletters by the reader, the others by the rules")
+    cards = whats_on_cards.build(read, today, gated=gated, answers=answers)
     checked, cards = _hand_checked(known, cards, today, {k: parish["href"] for k, (parish, _) in covered.items()})
     if not cards and not checked:
         return None

@@ -192,9 +192,10 @@ def build(read: dict, today: date, gated: bool = False, answers: dict | None = N
     out = []
     ordinary = {w for _, notices in read.values() for w in notices_.ordinary_words(notices)}
     for key, (issue, notices) in read.items():
-        if answers and answers.get(key):
+        if answers and answers.get(key) is not None:
             try:
-                if made := reader_.cards(key, issue, notices, answers[key], today):
+                made = reader_.cards(key, issue, notices, answers[key], today)
+                if made or not reader_.rows(answers[key]):  # it may have found nothing on; when it named things and none is printed, the rules are asked
                     out += made
                     continue
             except Exception as error:  # noqa: BLE001 - then the rules make its cards

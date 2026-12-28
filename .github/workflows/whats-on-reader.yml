@@ -1,0 +1,78 @@
+name: Read new newsletters for What's on
+
+# A small AI (Claude Haiku 5.5, half-price batches) reads each new newsletter once and points at what is on; scripts/whats_on_reader.py
+# checks every word and day against the print. At most 50 cents for one week's newsletters (Frank, 28/12/2026): the script stops there and
+# the free rules make the rest. Runs after every deploy; when there is nothing new it asks nothing and costs nothing.
+# The answers are kept in the release "whats-on-readings", not in git. New answers start one deploy, which shows them.
+on:
+  workflow_run:
+    workflows: ["Deploy Parish Press to GitHub Pages"]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: write   # the release that holds the answers, and the spend row on ops-reports
+  actions: write    # starts the deploy that shows them
+
+concurrency:
+  group: whats-on-reader
+  cancel-in-progress: false
+
+jobs:
+  read:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main')
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+          sparse-checkout: |
+            docs/parishes
+            docs/dioceses
+            harvester
+            parishes
+            scripts
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+
+      # The PDF reader must be the one the deploy uses for this page (pymupdf 2.3): the boxes must be the same.
+      - run: pip install -q "pymupdf==2.3" "anthropic==2.21.0"
+
+      - name: Fetch the answers there are
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if gh release view whats-on-readings >/dev/null 2>&1; then
+            gh release download whats-on-readings --pattern readings.json --clobber   # a failure stops here: starting empty would pay twice
+          else
+            echo '{}' > readings.json
+          fi
+
+      - name: Read what is new
+        id: read
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          GH_TOKEN: ${{ github.token }}
+        run: python scripts/whats_on_reader.py docs parishes/parish_status.json readings.json
+
+      - name: Keep the answers
+        if: always() && steps.read.outputs.asked == 'yes'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh release view whats-on-readings >/dev/null 2>&1 || gh release create whats-on-readings --latest=false --title "What's on: the reader's answers" \
+            --notes "What a small AI reader pointed at in this week's newsletters, for the What's on pages. Rewritten by whats-on-reader.yml. Not a download for readers."
+          gh release upload whats-on-readings readings.json --clobber
+
+      - name: Show them on the site
+        if: steps.read.outputs.new != '' && steps.read.outputs.new != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run deploy-pages.yml --ref main
