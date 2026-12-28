@@ -1,0 +1,90 @@
+126 cards, 5 draws from 24 of 24 newsletters
+
+- annagryparish: gemini-flash-lite-latest 2457 tokens 
+- ardara: gemini-flash-lite-latest 1283 tokens 
+- drive-14alaxt4mv: gemini-flash-lite-latest 3788 tokens 
+- drive-1hh7w-ew0v: gemini-flash-lite-latest 3008 tokens 
+- drive-1jmslbrliw: gemini-flash-lite-latest 4077 tokens 
+- drive-1kna8f6t54: gemini-flash-lite-latest 3200 tokens 
+- drive-1m6sogz3de: gemini-flash-lite-latest 2924 tokens 
+- drive-1rjeey-ayy: gemini-flash-lite-latest 2535 tokens 
+- drumholm-parish: gemini-flash-lite-latest 5779 tokens 
+- glencolmcille: gemini-flash-lite-latest 2832 tokens 
+- glenfin-parish: gemini-flash-lite-latest 2952 tokens 
+- gort-a-choirce: gemini-flash-lite-latest 5754 tokens 
+- holy-cross-church: gemini-flash-lite-latest 1719 tokens 
+- inverparish: gemini-flash-lite-latest 4703 tokens 
+- kilbarron: gemini-flash-lite-latest 3230 tokens 
+- kincasslagh: gemini-flash-lite-latest 3897 tokens 
+- milfordrathmullanparishes: gemini-flash-lite-latest 3561 tokens 
+- naomhfionan: gemini-flash-lite-latest 0 tokens RuntimeError: 503 Service Unavailable: {
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
+- naomhfionan: gemini-flash-lite-latest 4919 tokens 
+- newtownkilleaparish: gemini-flash-lite-latest 3233 tokens 
+- st-carthas-church-kilcar-f94-h2y5: gemini-flash-lite-latest 2105 tokens 
+- st-mary-of-the-visitation-church-killybegs: gemini-flash-lite-latest 3168 tokens 
+- steunanscathedral: gemini-flash-lite-latest 3962 tokens 
+- stranorlarparish: gemini-flash-lite-latest 2417 tokens 
+- tawnawillyparish: gemini-flash-lite-latest 5235 tokens 
+
+## Dropped, marked or changed by the checks
+
+- drive-14alaxt4mv 36-36: date 2025-12-23 not printed there: Adoration (1 Hour)
+- drive-14alaxt4mv 133-144: date 2026-12-26 not printed there: WALK-WITH-ME 2026
+- drive-1hh7w-ew0v 88-93: date 2026-12-24 not printed there: Children’s Christmas Eve
+- drive-1hh7w-ew0v 123-127: date 2026-12-24 not printed there: JOIN US
+- drive-1jmslbrliw 64-76: no date, end date or weekly day: HOLY HOURS
+- drive-1m6sogz3de 32-37: date 2025-12-25 not printed there: COMMUNITY CHRISTMAS DINNER
+- drive-1rjeey-ayy 93-96: end date 2026-09-02 not printed there: 2027 Totus Tuus Pilgrimage to Fatima, Pontevedra, Balasar &
+- drumholm-parish 89-90: place "ST BRIDGET'S CHURCH" not printed there, dropped
+- drumholm-parish 93-94: left out (Mass or confession): MASS
+- glencolmcille 87-95: date 2026-12-26 not printed there: WALK-WITH-ME 2026
+- glencolmcille 96-101: no date, end date or weekly day: MEMORY TREE
+- glenfin-parish 29-34: weekly day not printed there: ['monday']: Adoration
+- gort-a-choirce 36-36: weekly day not printed there: ['tuesday']: Paidrín
+- gort-a-choirce 38-38: title 'Paidrín' not printed there, dropped
+- gort-a-choirce 74-74: weekly day not printed there: ['monday']: Jeighbheáil
+- gort-a-choirce 75-75: weekly day not printed there: ['monday']: Ranganna Comhaltas (Ceol uirlise traidisiúnta)
+- gort-a-choirce 76-76: place 'HALLA NA PARÓISTE' not printed there, dropped
+- gort-a-choirce 77-77: place 'HALLA NA PARÓISTE' not printed there, dropped
+- gort-a-choirce 78-78: place 'HALLA NA PARÓISTE' not printed there, dropped
+- gort-a-choirce 79-79: place 'HALLA NA PARÓISTE' not printed there, dropped
+- gort-a-choirce 105-106: place 'IONAD POBAIL MHACHAIRE RABHARTAIGH' not printed there, dropped
+- gort-a-choirce 107-108: place 'IONAD POBAIL MHACHAIRE RABHARTAIGH' not printed there, dropped
+- gort-a-choirce 107-109: place 'IONAD POBAIL MHACHAIRE RABHARTAIGH' not printed there, dropped
+- gort-a-choirce 110-111: place 'IONAD POBAIL MHACHAIRE RABHARTAIGH' not printed there, dropped
+- gort-a-choirce 110-111: place 'IONAD POBAIL MHACHAIRE RABHARTAIGH' not printed there, dropped
+- gort-a-choirce 110-112: place 'IONAD POBAIL MHACHAIRE RABHARTAIGH' not printed there, dropped
+- gort-a-choirce 113-113: place 'IONAD POBAIL MHACHAIRE RABHARTAIGH' not printed there, dropped
+- inverparish 90-93: date 2026-12-26 not printed there: Annual St. Stephen’s Day Walk/ Run
+- inverparish 98-101: over or too far off (2026-12-12): OUR CLUB IS HOSTING A TABLE QUIZ
+- kilbarron 93-96: time '6.30pm and 8pm' not printed there, dropped
+- kilbarron 46: cancellation applied to Adoration of Blessed Sacrament in St. Barron's Oratory
+- kincasslagh 101-101: date 2026-12-20 not printed there: St Mary’s
+- kincasslagh 180-180: date 2026-12-20 not printed there: St. Mary’s
+- milfordrathmullanparishes 33-35: place 'St Peter’s Church, Milford' not printed there, dropped
+- milfordrathmullanparishes 112-114: title 'Advent Exposition & Reconciliation' not printed there, dropped
+- milfordrathmullanparishes 146-150: left out (Mass or confession): Service of Reconciliation & Confessions
+- naomhfionan 43-47: title 'Confessions' not printed there, dropped
+- naomhfionan 43-47: place 'Falcarragh Church' not printed there, dropped
+- naomhfionan 45-46: place 'Falcarragh Church' not printed there, dropped
+- naomhfionan 47-51: place 'Falcarragh Church' not printed there, dropped
+- naomhfionan 124-129: no date, end date or weekly day: Falcarragh Folk Choir
+- naomhfionan 149-151: date 2027-03-01 not printed there: Easter pilgrimage to Medjugorje
+- naomhfionan 169-171: title 'Cloughaneely Junior Band' not printed there, dropped
+- newtownkilleaparish 127-129: date 2026-12-24 not printed there: Eucharistic Adoration
+- newtownkilleaparish 156-161: date 2026-12-25 not printed there: Free Community Christmas Dinner
+- st-carthas-church-kilcar-f94-h2y5 68-69: place 'grotto' not printed there, dropped
+- st-carthas-church-kilcar-f94-h2y5 88-101: end date 2026-09-02 not printed there: 2027 Totus Tuus Pilgrimage to
+- st-mary-of-the-visitation-church-killybegs 116-116: date 2026-12-25 not printed there: Rosary at the Crib
+- steunanscathedral 92-97: date 2023-12-23 not printed there: ALL DAY CAROL SINGING
+- steunanscathedral 132-132: date 2022-12-22 not printed there: Holy Face Prayer Group
+- stranorlarparish 53-57: end date 2026-06-30 not printed there: Medjugorje Pilgrimages
+- tawnawillyparish 95-96: title 'Adoration' not printed there, dropped
+- tawnawillyparish 113-119: left out (Mass or confession): Christmas Mass Times
+- tawnawillyparish 124-125: left out (Mass or confession): Tuesday 22nd After the 10:00am Mass in
+- tawnawillyparish 126-127: left out (Mass or confession): Wednesday 23rd After the 10:00am Mass in
+- tawnawillyparish 128-130: title 'Services of Reconciliation for Christmas' not printed there, dropped
+- tawnawillyparish 226-227: title 'Christmas Carol Service' not printed there, dropped
