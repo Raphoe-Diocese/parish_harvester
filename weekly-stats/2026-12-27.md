@@ -14,10 +14,29 @@ _Last 30 days (28/11/2026 to 27/12/2026) GoatCounter only started counting on 01
 **Visitors: not counted (the count of people began on 29/12/2026; see page visits)**
 **Page visits: 21,489** (last week 9,795, +119%)
 Page visits in the weeks before (oldest first): 09/11 0, 16/11 0, 23/11 0, 30/11 2,037, 07/12 6,780, 14/12 9,795
-Actions: sign-up forms sent 0 · PDFs opened 0 · PDFs downloaded 0 · text versions opened 0 · shares 0 · Find-your-parish uses 122 · parish outreach clicks 0
+Actions: sign-up forms sent 0 · PDFs opened 0 · PDFs downloaded 0 · text versions opened 0 · shares 20 · Find-your-parish uses 122 · parish outreach clicks 0
 
 Top 20 pages (page visits):
 1. / — 141
+2. /bulletins/dublin-2026-12-06-ocr.html — 17
+3. /bulletins/galway-2026-12-20.html — 14
+4. /bulletins/dublin-2026-12-20-ocr.html — 13
+5. /bulletins/dublin-2026-12-20.html — 12
+6. /bulletins/cork_and_ross-2026-12-06-ocr.html — 11
+7. /bulletins/down_and_connor-2026-12-06-ocr.html — 11
+8. /bulletins/armagh-2026-12-06-ocr.html — 9
+9. /bulletins/kerry-2026-12-13.html — 9
+10. /bulletins/derry-2026-12-13.html — 8
+11. /bulletins/clogher-2026-12-06.html — 8
+12. /bulletins/down_and_connor-2026-12-20-ocr.html — 8
+13. /bulletins/cloyne-2026-12-13.html — 7
+14. /bulletins/elphin-2026-12-20.html — 7
+15. /bulletins/galway-2026-12-20-ocr.html — 7
+16. /bulletins/armagh-2026-12-13.html — 6
+17. /bulletins/cork_and_ross-2026-12-13.html — 6
+18. /bulletins/clogher-2026-12-06-ocr.html — 6
+19. /bulletins/elphin-2026-12-20-ocr.html — 6
+20. /bulletins/dublin-2026-12-13.html — 6
 
 Where people come from: Google 93%, duckduckgo.com 2%, www.bing.com 2%, Yahoo under 1%, chatgpt.com under 1%, www.ecosia.org under 1%, Email under 1%, milfordrathmullanparishes.ie under 1%, email under 1%, www.facebook.com under 1%, parishofraphoe.ie under 1%, www.qwant.com under 1%
 
