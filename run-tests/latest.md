@@ -1,10 +1,10 @@
-# Run tests — run 52323508535
+# Run tests — run 52324826436
 
-- Title: What's on: tested PDF reader in the build; Raphoe's real newsletter no longer held back
-- Event: pull_request · branch claude/whats-on-live-fix · commit 0309c432
-- Started: 2026-12-28T15:14:03Z · updated: 2026-12-28T15:20:42Z
+- Title: What's on: tested PDF reader in the build; Raphoe's real newsletter n…
+- Event: push · branch main · commit 23edd481
+- Started: 2026-12-28T15:21:12Z · updated: 2026-12-28T15:27:49Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/52323508535
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/52324826436
 
 ## Jobs
 
@@ -13,4 +13,4 @@
 ## Warnings and errors (0)
 
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/52323508535) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/52324826436) for details.
