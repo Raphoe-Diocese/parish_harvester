@@ -1,0 +1,94 @@
+"""The card list made from the newsletters (scripts/whats_on_auto.py). Nothing is called."""
+from datetime import date
+
+from scripts import whats_on_auto as auto
+from scripts import whats_on_page as page
+
+ISSUE = date(2026, 12, 20)
+LINES = [
+    "Table Quiz Night",                                                   # 1
+    "Tuesday 29th December in the Viking House at 9.00pm.",               # 2
+    "Eucharistic Adoration",                                              # 3
+    "Frosses: Every Tuesday 10am to 11am",                                # 4
+    "No Adoration on Tuesday 29th December.",                             # 5
+    "Parents' Liturgy Group meets Thursday 7th January at 8pm.",          # 6
+    "St Naul's Lotto numbers 1-4-7-2-5 drawn 13 December jackpot €500",   # 7
+    "Monday 28",                                                          # 8
+    "Raphoe: 7pm: Divine Mercy Holy Hour",                                # 9
+]
+
+
+def _item(start, end, kind="community", **more):
+    return {"kind": kind, "start": start, "end": end, **more}
+
+
+def _make(*items, lines=LINES):
+    return auto.make_list({"a": {"events": list(items)}}, {"a": (lines, ISSUE)})
+
+
+def test_shown_words_are_cut_from_the_newsletter():
+    data, _ = _make(_item(1, 2, title="table quiz night", time="9.00pm", place="the viking house", date="2026-12-29"))
+    card = data["cards"][0]
+    assert (card["heading"], card["place"], card["date"]) == ("Table Quiz Night", "the Viking House", "2026-12-29")
+    assert card["sources"][0]["lines"] == LINES[:2]
+    page._check(data)
+
+
+def test_what_is_not_printed_is_dropped_and_noted():
+    data, notes = _make(_item(1, 2, title="Grand Quiz", time="8pm", place="Town Hall", date="2026-12-29"),
+                        _item(1, 2, title="Table Quiz Night", date="2027-01-05"),
+                        _item(3, 4, "prayer", title="Eucharistic Adoration", weekly=["friday"]))
+    assert len(data["cards"]) == 1
+    card = data["cards"][0]
+    assert (card["heading"], card["time"], card["place"]) == ("Table Quiz Night", "", "")
+    said = " | ".join(notes)
+    assert "Town Hall" in said and "2027-01-05 not printed" in said and "weekly day not printed" in said
+
+
+def test_a_time_is_not_found_inside_a_longer_time():
+    assert not auto.printed_span("1pm", ["at 11pm"]) and not auto.printed_span("30", ["at 7.30"])
+    assert auto.printed_span("7.30 pm", ["at 7.30pm sharp"]) == "7.30pm"
+
+
+def test_lotto_numbers_must_be_printed():
+    data, _ = _make(_item(7, 7, "lotto", title="St Naul's", numbers="1-4-7-2-5", drawn="13 December",
+                          jackpot="jackpot €500"))
+    assert data["lotto"][0]["drawn_on"] == "2026-12-13" and data["cards"] == []
+    data, _ = _make(_item(7, 7, "lotto", title="St Naul's", numbers="1-4-7-2-6"))
+    assert data["lotto"] == []
+
+
+def test_cancelled_day_is_taken_off():
+    data, _ = _make(_item(3, 4, "prayer", title="Eucharistic Adoration", weekly=["tuesday"]))
+    card = data["cards"][0]
+    assert card["off"] == ["2026-12-29"] and LINES[4] in card["sources"][0]["lines"] and card["prayer"]
+
+
+def test_parish_groups_are_left_out_but_devotions_stay():
+    data, _ = _make(_item(6, 6, title="Liturgy Group", date="2027-01-07"),
+                    _item(9, 9, "church", title="Divine Mercy Holy Hour", time="7pm", date="2026-12-28"))
+    assert [c["heading"] for c in data["cards"]] == ["Divine Mercy Holy Hour"]
+    assert data["cards"][0]["sources"][0]["lines"] == ["Monday 28", "Raphoe: 7pm: Divine Mercy Holy Hour"]
+
+
+def test_repeats_across_parishes_are_one_card():
+    lines = ["There are over seventy Cribs on display in St Eunan's Church, Raphoe.",
+             "The display will end on 6 January. All are welcome."]
+    item = _item(1, 2, "church", title="Cribs on display", place="St Eunan's Church", until="2027-01-06")
+    data, _ = auto.make_list({"a": {"events": [item]}, "b": {"events": [item]}},
+                             {"a": (lines, ISSUE), "b": (lines, ISSUE)})
+    assert len(data["cards"]) == 1 and [s["parish"] for s in data["cards"][0]["sources"]] == ["a", "b"]
+
+
+def test_a_parish_that_could_not_be_read_keeps_its_old_cards_only_for_the_same_newsletter():
+    old, _ = _make(_item(1, 2, title="Table Quiz Night", date="2026-12-29"))
+    data, notes = auto.make_list({"a": None}, {"a": (LINES, ISSUE)}, old)
+    assert len(data["cards"]) == 1 and "NOT READ" in notes[0]
+    data, _ = auto.make_list({"a": None}, {"a": (LINES, date(2026, 12, 27))}, old)
+    assert data["cards"] == [] and data["newsletters"] == {}  # so the page shows it the usual way
+
+
+def test_the_parents_liturgy_group_is_off_the_list():
+    import json
+    from scripts import enrich_site as es
+    assert "Liturgy Group" not in (es.WHATS_ON_DIR / page.FILE_NAME).read_text(encoding="utf-8")

@@ -80,7 +80,6 @@ SPEC = [
     ("church", "Men’s Rosary", "1.00pm", "Market Square, Letterkenny", _on("2027-01-02"),
      "im:6;nk:25-26;se:16-17"),
     ("church", "EPIPHANY PLAY", "5 pm", "St. Eunan’s Cathedral", _on("2027-01-03"), "se:@EPIPHANY PLAY"),
-    ("church", "Parents’ Liturgy Group", "8pm", "Parish Office", _on("2027-01-07"), "ky:53-54"),
     ("church", "Confession and Holy Hour", "7:30pm", "Mountcharles", _on("2027-01-08"), "in:83-84"),
     ("church", "Baptism Service", "3pm", "", _on("2027-01-10"), "st:26-27"),
     ("church", "Healing Service", "", "Franciscan Friary Rossnowlagh", _on("2027-02-07"), "kb:104-105"),
@@ -550,8 +549,10 @@ def body(data: dict, covered: dict, usual: list[dict], today: date, top: str) ->
         day, words = found
         (weekly if day is None else dated).append((day, words, dict(card, shown=shown)))
     for event in usual:
-        if any(p["key"] in covered for p in event["parishes"]):
+        rest = [p for p in event["parishes"] if p["key"] not in covered]
+        if not rest:
             continue
+        event = dict(event, parishes=rest)  # shared with a parish on the list: the others still show
         day, words, card = _usual(event, today)
         (weekly if day is None else dated).append((day, words, card))
     dated.sort(key=lambda item: item[0])  # stable: the list's own order within a day
