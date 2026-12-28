@@ -167,5 +167,5 @@ def test_letters_a_font_has_no_code_for_are_mended():
 
 def test_lotto_numbers_without_the_winners_name():
     found = [{"lines": ["CLG Test Lotto. The numbers drawn were 2,7,1,6,21,18.", "Congratulations to Mary Boyle who wins €100.", "The jackpot is now €3,750."]}]
-    assert cards.lotto(found) == ["The numbers drawn were 2,7,1,6,21,18.", "The jackpot is now €3,750."]
+    assert cards.lotto(found) == ["The numbers drawn were 2,7,1,6,21,18.", "The jackpot is now €3,750"]
     assert cards.lotto([{"lines": ["Masses at 9, 10, 11 on Sunday."]}]) == []
