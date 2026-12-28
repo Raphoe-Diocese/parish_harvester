@@ -1,10 +1,10 @@
-# Run tests — run 52313259586
+# Run tests — run 52316259892
 
 - Title: What's on (Raphoe): made straight from the newsletters, free, no AI
-- Event: pull_request · branch claude/whats-on-plain · commit 9746b1de
-- Started: 2026-12-28T14:16:45Z · updated: 2026-12-28T14:23:38Z
+- Event: pull_request · branch claude/whats-on-plain · commit 4a064b88
+- Started: 2026-12-28T14:33:28Z · updated: 2026-12-28T14:40:31Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/52313259586
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/52316259892
 
 ## Jobs
 
@@ -13,4 +13,4 @@
 ## Warnings and errors (0)
 
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/52313259586) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/52316259892) for details.
