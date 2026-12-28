@@ -1,10 +1,10 @@
-# Run tests — run 52375586465
+# Run tests — run 52377072709
 
-- Title: What's on: every diocese gets the new page (free, from the newsletters)
-- Event: pull_request · branch claude/whats-on-all-dioceses · commit 325d5609
-- Started: 2026-12-28T20:07:46Z · updated: 2026-12-28T20:15:07Z
+- Title: What's on: every diocese gets the new page, free, from the newsletter…
+- Event: push · branch main · commit 37c17f7b
+- Started: 2026-12-28T20:16:08Z · updated: 2026-12-28T20:23:20Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/52375586465
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/52377072709
 
 ## Jobs
 
@@ -13,4 +13,4 @@
 ## Warnings and errors (0)
 
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/52375586465) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/52377072709) for details.
