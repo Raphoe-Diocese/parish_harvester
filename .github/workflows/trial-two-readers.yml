@@ -1,0 +1,52 @@
+# TEMPORARY, one-off: Gemini and Groq (both free) each read the 29/11 Raphoe newsletters for the What's on list.
+# Reads only. Results go to claude/trial-two-readers-results. No harvest, no deploy, nothing to main.
+name: Trial two readers (temporary)
+on:
+  push:
+    branches: [claude/trial-two-readers]
+permissions:
+  contents: read
+jobs:
+  read:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - name: Each reader reads every newsletter
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQNOV2026 }}
+        run: python scripts/whats_on_auto.py "$RUNNER_TEMP/out" --two --pages trial/week2 --issues trial/week2/issues.json --previous ""
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: trial-two-readers
+          path: ${{ runner.temp }}/out
+  save:
+    needs: read
+    if: always()
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: trial-two-readers
+          path: ${{ runner.temp }}/out
+      - name: Save the results on their own branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout --orphan trial-out
+          git rm -rfq .
+          mkdir -p trial-results && cp "$RUNNER_TEMP"/out/* trial-results/
+          git add trial-results
+          git commit -qm "Trial two readers: results"
+          git push origin HEAD:claude/trial-two-readers-results
