@@ -10,7 +10,10 @@ usual way; if its newsletter has not changed, its old cards are kept.
     python scripts/whats_on_auto.py OUT_DIR [--pages DIR] [--issues FILE]
         [--saved answers.json] [--previous raphoe_page.json]
 
-Writes OUT_DIR/raphoe_page.json, answers.json and report.md. Nothing else is
+With --two, Gemini and Groq each read every newsletter and OUT_DIR gets gemini_page.json,
+groq_page.json, combined_page.json, agreed_page.json and disagreements.md.
+
+Otherwise writes OUT_DIR/raphoe_page.json, answers.json and report.md. Nothing else is
 written and nothing is published. No schedule runs this.
 """
 from __future__ import annotations
@@ -35,7 +38,7 @@ FAR = timedelta(days=330)  # a graveyard Sunday or pilgrimage can be most of a y
 
 
 # ── The question ─────────────────────────────────────────────────────────
-def build_prompt(lines: list[str], issue: date) -> str:
+def build_prompt(lines: list[str], issue: date, first: int = 1, last: int | None = None) -> str:
     return f"""This is an Irish parish newsletter dated {issue:%A %d %B %Y}, numbered one line each. English, Irish or both.
 List everything for a "What's on" page, from that day forward. Read every line to the end.
 
@@ -71,7 +74,7 @@ Rules:
 - A day or time printed for something else must not be borrowed.
 
 NEWSLETTER
-""" + "\n".join(f"{n} {text}" for n, text in enumerate(lines, 1))
+""" + "\n".join(f"{n} {text}" for n, text in enumerate(lines[first - 1:last], first))
 
 
 # ── Checking ─────────────────────────────────────────────────────────────
@@ -535,6 +538,206 @@ def make_list(answers: dict, newsletters: dict, previous: dict | None = None) ->
             "cards": cards, "lotto": lotto}, notes
 
 
+# ── Two readers ──────────────────────────────────────────────────────────
+# Gemini and Groq each read every newsletter alone. Both go through the same checks; what they
+# do not agree on is listed for a person. The combined list is everything either one found;
+# where they give one notice different days or times, the first reader's card is shown.
+GROQ_ROOM = 13000  # characters in one question: Groq's free minute holds 8,000 tokens, answer included
+OVERLAP = 12
+
+
+def parts(lines: list[str], issue: date) -> list[tuple[int, int]]:
+    """Line ranges, each small enough for one Groq question, overlapping by a whole notice."""
+    out, first = [], 1
+    while True:
+        last = len(lines)
+        while last - first > 2 * OVERLAP and len(build_prompt(lines, issue, first, last)) > GROQ_ROOM:
+            last -= 1
+        out.append((first, last))
+        if last == len(lines):
+            return out
+        first = last - OVERLAP + 1
+
+
+def join_parts(answers: list[dict], ranges: list[tuple[int, int]]) -> dict:
+    """One answer from several. An item in an overlap is taken from one side only."""
+    events = []
+    for n, (answer, (first, last)) in enumerate(zip(answers, ranges)):
+        low = 0 if n == 0 else ranges[n - 1][1] - OVERLAP // 2
+        high = 10**9 if n == len(ranges) - 1 else last - OVERLAP // 2
+        for item in answer.get("events") or []:
+            try:
+                start = int(item["start"])
+            except (KeyError, TypeError, ValueError):
+                start = high
+            if low < start <= high:
+                events.append(item)
+    return {"events": events}
+
+
+def read_alone(readers, lines: list[str], issue: date, split: bool) -> tuple[dict | None, list[dict]]:
+    """One reader's answer; one retry for each question. A part not read means not read."""
+    ranges = parts(lines, issue) if split else [(1, len(lines))]
+    answers, calls = [], []
+    for first, last in ranges:
+        answer, made = readers.read(build_prompt(lines, issue, first, last), attempts=2)
+        calls += made
+        if answer is None:
+            return None, calls
+        answers.append(answer)
+    return join_parts(answers, ranges), calls
+
+
+def _title_match(a: dict, b: dict) -> float:
+    one, two = _words(a["heading"]), _words(b["heading"])
+    return len(one & two) / min(len(one), len(two)) if one and two else 0.0
+
+
+def _line_match(a: dict, b: dict) -> float:
+    one, two = set(a["sources"][0]["lines"]), set(b["sources"][0]["lines"])
+    return len(one & two) / len(one | two)
+
+
+def _facts(card: dict) -> dict:
+    """What a reader would be misled by if it were wrong."""
+    found = {"group": card["group"], "days": _days(card), "time": _clock(card["time"])}
+    if "weekly" not in card and "monthly" not in card and "until" not in card:
+        found["dates"] = card.get("dates") or [card["date"]]
+    return found
+
+
+def differences(a: dict, b: dict) -> list[str]:
+    one, two = _facts(a), _facts(b)
+    out = [name for name in ("group", "days") if one[name] != two[name]]
+    if "days" not in out and one.get("dates") != two.get("dates"):
+        out.append("days")
+    if one["time"] and two["time"] and one["time"] != two["time"]:
+        out.append("time")
+    place_a, place_b = _words(a["place"]), _words(b["place"])
+    if place_a and place_b and not place_a & place_b:
+        out.append("place")
+    return out
+
+
+def pair(a: list[dict], b: list[dict]) -> tuple[list[tuple], list[dict], list[dict]]:
+    """One parish's two lists: ([(a, b, what differs)], only in a, only in b)."""
+    scored = []
+    for i, one in enumerate(a):
+        for j, two in enumerate(b):
+            lines, title = _line_match(one, two), _title_match(one, two)
+            if not lines or (title < 0.5 and lines < 0.5):
+                continue
+            differ = differences(one, two)
+            if title < 0.5 and differ:
+                continue  # two things printed close together, not one thing read two ways
+            scored.append((-len(differ), title + lines, -i, -j, differ))
+    pairs, used_a, used_b = [], set(), set()
+    for _, _, i, j, differ in sorted(scored, reverse=True, key=lambda s: (s[0], s[1], s[2], s[3])):
+        if -i not in used_a and -j not in used_b:
+            used_a.add(-i)
+            used_b.add(-j)
+            pairs.append((a[-i], b[-j], differ))
+    return (pairs, [c for i, c in enumerate(a) if i not in used_a], [c for j, c in enumerate(b) if j not in used_b])
+
+
+def combine(first: dict, second: dict, newsletters: dict,
+            names: tuple[str, str] = ("gemini", "groq")) -> tuple[dict, dict, list[dict]]:
+    """(combined list, the same with only what both found, what a person would have to look at)."""
+    both, either, lotto, agreed_lotto, check = [], [], [], [], []
+    for parish, (lines, issue) in sorted(newsletters.items()):
+        made = [check_answer(side.get(parish) or {}, lines, issue, parish) for side in (first, second)]
+        one, two = (merge(fold_days(cards)) for cards, _, _ in made)
+        pairs, only_one, only_two = pair(one, two)
+        for a, b, differ in pairs:
+            if differ:
+                either.append(a)
+                check.append({"parish": parish, "why": "differ on " + ", ".join(differ), names[0]: a, names[1]: b})
+                continue
+            card = {**a, "time": a["time"] or b["time"], "place": a["place"] or b["place"]}
+            both.append(card)
+            either.append(card)
+        for name, cards in zip(names, (only_one, only_two)):
+            either += cards
+            check += [{"parish": parish, "why": f"only {name}", name: card} for card in cards]
+        rows = [{re.sub(r"\D+", "-", row["numbers"]): row for row in draws} for _, draws, _ in made]
+        for key in sorted(set(rows[0]) | set(rows[1])):
+            lotto.append(rows[0].get(key) or rows[1][key])
+            if key in rows[0] and key in rows[1]:
+                agreed_lotto.append(rows[0][key])
+            else:
+                name = names[0] if key in rows[0] else names[1]
+                check.append({"parish": parish, "why": f"only {name}", name: lotto[-1]})
+
+    def as_list(cards: list[dict], draws: list[dict]) -> dict:
+        cards = merge(fold_days([json.loads(json.dumps(card)) for card in cards]))
+        draws = list({re.sub(r"\D+", "-", row["numbers"]): row for row in draws}.values())
+        used = {s["parish"] for row in cards + draws for s in row["sources"]}
+        return {"schema_version": 1, "diocese": "raphoe",
+                "newsletters": {k: newsletters[k][1].isoformat() for k in sorted(used)},
+                "cards": cards, "lotto": draws}
+
+    return as_list(either, lotto), as_list(both, agreed_lotto), check
+
+
+def _said(row: dict) -> str:
+    if "numbers" in row:
+        return f"lotto {row['club']} {row['numbers']}"
+    day = _days(row)
+    when = (", ".join(day[1]) if day[0] == "weekly" else " ".join(day[1]) if day[0] == "monthly"
+            else ", ".join(row.get("dates") or [row["date"]]) + (f" until {row['until']}" if "until" in row else ""))
+    return f"{row['heading']} | {row['group']} | {when or 'no day'} | {row['time'] or 'no time'} | {row['place'] or 'no place'}"
+
+
+def disagreements(check: list[dict], names: tuple[str, str] = ("gemini", "groq")) -> str:
+    out = [f"# {len(check)} things the two readers do not agree on", ""]
+    for item in check:
+        out.append(f"- {item['parish']}: {item['why']}")
+        out += [f"  - {name}: {_said(item[name])}" for name in names if name in item]
+    return "\n".join(out) + "\n"
+
+
+def read_twice(out: Path, newsletters: dict) -> dict:
+    """{"gemini": {"answers", "calls"}, "groq": {...}}, saved as it goes."""
+    saved = {}
+    for name in ("gemini", "groq"):
+        readers = reader.Readers()
+        setattr(readers, "groq" if name == "gemini" else "gemini", [])
+        if not getattr(readers, name):
+            raise SystemExit(f"No key for {name}: nothing made.")
+        side = saved[name] = {"answers": {}, "calls": {}}
+        for key, (lines, issue) in newsletters.items():
+            print(f"{name} {key}: {len(lines)} lines, {issue}", flush=True)
+            side["answers"][key], side["calls"][key] = read_alone(readers, lines, issue, name == "groq")
+            (out / "answers.json").write_text(json.dumps(saved, ensure_ascii=False, indent=1), encoding="utf-8")
+    return saved
+
+
+def two_readers(out: Path, newsletters: dict, saved: dict) -> int:
+    lists = {}
+    for name in ("gemini", "groq"):
+        side = saved[name]
+        lists[name], notes = make_list(side["answers"], newsletters)
+        calls = [c for made in side["calls"].values() for c in made]
+        report = [f"{name}: {len(lists[name]['cards'])} cards, {len(lists[name]['lotto'])} draws from "
+                  f"{sum(a is not None for a in side['answers'].values())} of {len(newsletters)} newsletters; "
+                  f"{len(calls)} calls, {sum(c['total'] for c in calls)} tokens", ""]
+        report += [f"- {key}: {c['model']} {c['total']} tokens {c['error'][:200]}"
+                   for key, made in side["calls"].items() for c in made]
+        report += ["", "## Dropped, marked or changed by the checks", ""] + [f"- {note}" for note in notes]
+        (out / f"{name}.md").write_text("\n".join(report) + "\n", encoding="utf-8")
+        print(report[0])
+    lists["combined"], lists["agreed"], check = combine(saved["gemini"]["answers"], saved["groq"]["answers"],
+                                                        newsletters)
+    for name, data in lists.items():
+        page._check(data)
+        (out / f"{name}_page.json").write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    (out / "disagreements.md").write_text(disagreements(check), encoding="utf-8")
+    print(f"combined: {len(lists['combined']['cards'])} cards; both agree on {len(lists['agreed']['cards'])}; "
+          f"{len(check)} to look at")
+    read = all(any(a is not None for a in saved[n]["answers"].values()) for n in ("gemini", "groq"))
+    return 0 if read else 1
+
+
 def read_newsletters(pages: Path, issues: dict) -> dict:
     out = {}
     for path in sorted(pages.glob("*-ocr.html")):
@@ -555,6 +758,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("out")
     ap.add_argument("--pages", default=str(ROOT / "docs/parishes/raphoe"))
     ap.add_argument("--issues", help="JSON {parish: YYYY-MM-DD}; default: parish_status.json")
+    ap.add_argument("--two", action="store_true", help="Gemini and Groq each read every newsletter; combine")
     ap.add_argument("--saved", help="answers.json from an earlier run: check again, call nothing")
     ap.add_argument("--previous", default=str(ROOT / "parishes/whats_on" / page.FILE_NAME))
     args = ap.parse_args(argv)
@@ -562,6 +766,10 @@ def main(argv: list[str] | None = None) -> int:
     out.mkdir(parents=True, exist_ok=True)
     issues = json.loads(Path(args.issues).read_text(encoding="utf-8")) if args.issues else status_issues()
     newsletters = read_newsletters(Path(args.pages), issues)
+    if args.two:
+        saved = (json.loads(Path(args.saved).read_text(encoding="utf-8")) if args.saved
+                 else read_twice(out, newsletters))
+        return two_readers(out, newsletters, saved)
     calls: dict = {}
     if args.saved:
         saved = json.loads(Path(args.saved).read_text(encoding="utf-8"))

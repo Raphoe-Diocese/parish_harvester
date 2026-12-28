@@ -124,3 +124,38 @@ def test_the_same_prayer_under_several_day_headings_is_one_card():
     data, _ = _make(_item(1, 2, "prayer", title="Morning Prayer", time="7.30am", place="Raphoe", date="2026-12-21"),
                     _item(3, 4, "prayer", title="Morning Prayer", time="7.30am", place="Raphoe", date="2026-12-22"), lines=lines)
     assert [c["dates"] for c in data["cards"]] == [["2026-12-21", "2026-12-22"]]
+
+
+def test_two_readers_agree_differ_and_find_alone():
+    quiz = _item(1, 2, title="Table Quiz Night", time="9.00pm", date="2026-12-29")
+    adoration = _item(3, 4, "prayer", title="Eucharistic Adoration", weekly=["tuesday"])
+    moved = _item(8, 9, "church", title="Divine Mercy Holy Hour", time="7pm", date="2026-12-28")
+    read = {"a": (LINES, ISSUE)}
+    every, both, check = auto.combine({"a": {"events": [quiz, adoration]}},
+                                      {"a": {"events": [{**quiz, "time": ""}, moved]}}, read)
+    assert [c["heading"] for c in both["cards"]] == ["Table Quiz Night"] and both["cards"][0]["time"] == "9.00pm"
+    assert len(every["cards"]) == 3
+    assert sorted(item["why"] for item in check) == ["only gemini", "only groq"]
+    assert "Holy Hour" in auto.disagreements(check)
+
+
+def test_two_readers_with_different_times_is_a_disagreement():
+    quiz = _item(1, 2, title="Table Quiz Night", time="9.00pm", date="2026-12-29")
+    every, both, check = auto.combine({"a": {"events": [quiz]}},
+                                      {"a": {"events": [{**quiz, "date": "2027-01-05", "time": ""}]}},
+                                      {"a": (LINES, ISSUE)})
+    assert len(every["cards"]) == 1 and len(check) == 1  # the second reader's unprinted date was never a card
+    lines = ["Table Quiz Night", "Tuesday 29th December at 9pm or 8pm."]
+    every, both, check = auto.combine({"a": {"events": [{**quiz, "time": "9pm"}]}},
+                                      {"a": {"events": [{**quiz, "time": "8pm"}]}}, {"a": (lines, ISSUE)})
+    assert both["cards"] == [] and check[0]["why"] == "differ on time" and every["cards"][0]["time"] == "9pm"
+
+
+def test_a_long_newsletter_goes_to_groq_in_parts_and_nothing_twice():
+    lines = [f"Line {n} " + "word " * 30 for n in range(1, 151)]
+    ranges = auto.parts(lines, ISSUE)
+    assert len(ranges) > 1 and ranges[0][0] == 1 and ranges[-1][1] == 150
+    assert all(b[0] <= a[1] for a, b in zip(ranges, ranges[1:]))
+    assert all(len(auto.build_prompt(lines, ISSUE, *r)) <= auto.GROQ_ROOM for r in ranges)
+    every = [{"events": [{"start": n} for n in range(first, last + 1)]} for first, last in ranges]
+    assert [e["start"] for e in auto.join_parts(every, ranges)["events"]] == list(range(1, 151))
