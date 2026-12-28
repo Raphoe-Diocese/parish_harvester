@@ -513,6 +513,7 @@ def tidy(title: str, text: str) -> str:
             whole = short if len(short) > 24 and (_act(short) or not _act(whole)) else whole
         if len(whole) > len(title):
             title = whole if len(whole) <= 120 else whole[:120].rsplit(" ", 1)[0].rstrip(" ,.;:-–&") + "…"
+    title = re.sub(r"(?<=[A-Za-z])\s+(?:th|nd|rd)$", "", title)  # what is left of a date set in small raised letters
     if not title.endswith("…"):
         for _ in range(6):
             cut = _LOOSE_END.sub("", title)
@@ -572,6 +573,15 @@ def _near(title: str, n: int, said: list[str]) -> bool:
     return any(title.strip("…")[:12] in p for p in said[max(0, n - 1):n + 1])
 
 
+_ASIDE = re.compile(r"^\W*(?:(?:all )?(?:the )?(?:money|monies|funds|proceeds)\b|(?:guided|orientation) tour of (?:the )?sanctuary|the first training session|principal.s address|will have\b)", re.I)
+
+
+def _not_on(text: str) -> bool:
+    """"There will be no adoration on Tuesday 29th", and nothing about when it is on."""
+    said = [x for x in notices_.sentences(text) if _act(x) or notices_.DAY.search(x)]
+    return bool(said) and bool(_NONE_ON.search(said[0])) and all(_NONE_ON.search(x) for x in said) and not _AGAIN.search(text)
+
+
 def refuse(title: str, lines: list[str], when: dict, listed: bool) -> str:
     """Why this must not be a card, or '' when it may be."""
     text = " ".join(lines); head = title[:110]
@@ -611,8 +621,10 @@ def refuse(title: str, lines: list[str], when: dict, listed: bool) -> str:
             return "reflection"
     if when.get("note", "").startswith("a change") and re.match(r"\W*NO\b", head) and not _act(head[:45]):
         return "not an event"
-    if _TALK.match(head) or re.match(r"\s*[£€]", head):
+    if _TALK.match(head) or _ASIDE.match(head) or re.match(r"\s*[£€]", head):
         return "small print"
+    if "note" in when and _not_on(text):
+        return "not on"
     if not re.search(r"[^\W\d_]{3,}", notices_.R_TIME.sub(" ", notices_.R_DM.sub(" ", notices_.R_WD.sub(" ", re.sub(r"\d+(?:st|nd|rd|th)\b|\b(?:after|before|from|vigil|mass|evening)\b", " ", head, flags=re.I))))):
         return "only a day"
     if _ADMIN.search(head) and not _act(_ADMIN.sub(" ", head)):

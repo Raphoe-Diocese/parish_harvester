@@ -14,11 +14,12 @@ from datetime import date, timedelta
 from pathlib import Path
 
 try:
-    from scripts import whats_on_dates as dates_, whats_on_gate as gate_, whats_on_notices as notices_
+    from scripts import whats_on_dates as dates_, whats_on_gate as gate_, whats_on_notices as notices_, whats_on_reader as reader_
 except ModuleNotFoundError:  # direct script invocation
     import whats_on_dates as dates_
     import whats_on_gate as gate_
     import whats_on_notices as notices_
+    import whats_on_reader as reader_
 
 IWD, WDX, R_TIME = notices_.IWD, notices_.WDX, notices_.R_TIME
 _T = r"(?:[01]?\d|2[0-3])(?:[:.][0-5]\d)?"
@@ -185,11 +186,19 @@ def _cards_of(key: str, issue: date, notices: list[dict], v: str, why: str, line
     return made
 
 
-def build(read: dict, today: date, gated: bool = False) -> list[dict]:
-    """read: {parish key: (newsletter date, its notices)}. gated: only what plainly names an activity (whats_on_gate.py)."""
+def build(read: dict, today: date, gated: bool = False, answers: dict | None = None) -> list[dict]:
+    """read: {parish key: (newsletter date, its notices)}. gated: only what plainly names an activity (whats_on_gate.py).
+    answers: {parish key: what the AI reader pointed at} (whats_on_reader.py); a newsletter without one goes by the rules alone."""
     out = []
     ordinary = {w for _, notices in read.values() for w in notices_.ordinary_words(notices)}
     for key, (issue, notices) in read.items():
+        if answers and answers.get(key):
+            try:
+                if made := reader_.cards(key, issue, notices, answers[key], today):
+                    out += made
+                    continue
+            except Exception as error:  # noqa: BLE001 - then the rules make its cards
+                print(f"::warning::What's on: the reader's answer for {key} not used: {type(error).__name__}")
         if gated:
             notices = gate_.joined(notices)
         try:
