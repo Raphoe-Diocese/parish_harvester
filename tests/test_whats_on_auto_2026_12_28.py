@@ -178,3 +178,36 @@ def test_groq_alone_moves_to_its_second_model_when_the_day_is_used_up(monkeypatc
     monkeypatch.delenv("GEMINI_API_KEY", raising=False)
     answer, _ = whats_on.Readers().read("question", attempts=2)
     assert answer == {"events": []} and asked == list(whats_on.GROQ_MODELS)
+
+
+def test_a_date_that_does_not_fit_its_printed_weekday_is_never_shown():
+    lines = ["Table Quiz Friday 5th January in the Viking House."]  # 5 January 2027 is a Tuesday
+    data, _ = _make(_item(1, 1, title="Table Quiz", date="2027-01-05"), lines=lines)
+    card = data["cards"][0]
+    assert "date" not in card and card["weekday"] == "friday"
+    page._check(data)
+    assert page.when(card, ISSUE) == (None, "Friday")
+
+
+def test_a_weekly_day_is_not_turned_into_a_date_printed_elsewhere():
+    lines = ["Bingo Tuesday nights at 8pm.", "Entries close 1st January."]  # a Friday
+    for item in (_item(1, 2, title="Bingo", weekly=["tuesday"]), _item(1, 2, title="Bingo", date="2027-01-01")):
+        card = _make(item, lines=lines)[0]["cards"][0]
+        assert "date" not in card and card.get("weekly") != ["friday"], card
+        assert card.get("weekly") == ["tuesday"] or card.get("undated"), card
+
+
+def test_weekdays_that_fit_keep_their_dates():
+    for text, day in (("Walk on Wednesday 30, Thursday 31 December", "2026-12-31"),
+                      ("Quiz 29th December (Tuesday) at 9pm", "2026-12-29"),
+                      ("Concert 3rd January. Tickets from Monday 28th December.", "2027-01-03"),
+                      ("Coffee morning Saturday, January 2nd", "2027-01-02")):
+        assert auto.weekday_clash(date.fromisoformat(day), text)[0] == "", text
+
+
+def test_one_event_under_two_names_is_one_card():
+    lines = ["Christmas concert at the Abbey Hotel, 3rd January at 8pm with the Abbey Singers."]
+    data, _ = _make(_item(1, 1, title="Christmas concert", time="8pm", place="the Abbey Hotel", date="2027-01-03"),
+                    _item(1, 1, title="Abbey Singers", time="8pm", place="Abbey Hotel", date="2027-01-03"),
+                    lines=lines)
+    assert len(data["cards"]) == 1

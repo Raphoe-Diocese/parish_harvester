@@ -19,7 +19,7 @@ import whats_on_auto as auto
 reader, page = auto.reader, auto.page
 
 MODEL = "claude-haiku-5-5"
-MAX_TOKENS = 16000  # thinking counts toward it
+MAX_TOKENS = 64000  # thinking counts toward it; the Cathedral's newsletter needs more than 16,000
 # US dollars per million tokens, prompts up to 100,000 tokens (platform.claude.com pricing, 28/12/2026)
 PRICE_IN, PRICE_OUT = 0.10, 0.50
 CAP_USD = 0.50
@@ -36,7 +36,7 @@ def cost(calls: list[dict]) -> float:
 def ask(prompt: str, key: str, call: dict) -> dict:
     data = reader._post("https://api.anthropic.com/v1/messages", {
         "model": MODEL, "max_tokens": MAX_TOKENS, "messages": [{"role": "user", "content": prompt}],
-    }, {"x-api-key": key, "anthropic-version": "2023-06-01"})
+    }, {"x-api-key": key, "anthropic-version": "2023-06-01"}, timeout=900)
     used = data.get("usage") or {}
     call["input"] = sum(used.get(k) or 0 for k in
                         ("input_tokens", "cache_creation_input_tokens", "cache_read_input_tokens"))

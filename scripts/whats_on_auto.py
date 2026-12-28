@@ -136,6 +136,59 @@ def days_printed(text: str) -> set[str]:
     return found
 
 
+# ── A weekday and a date that do not belong together ─────────────────────
+_ANY_DAY = "|".join(f"(?P<d{n}>{reader._WD_RE[n].pattern[7:-6]}|{_IRISH_DAYS[n]})" for n in range(7))
+_GAP = r"[\s,./'’()\[\]–-]{0,4}(?:(?:the|an)\s+)?"
+_NUMBER = r"(?<![\d.:])(?P<num>\d{1,2})(?:st|nd|rd|th|ú|adh)?(?![\d:]|\.\d|\s*(?:[ap]\.?m\b|[ap]\.n|i\.n|r\.n|o['’]?clock))"
+_MONTH_TOO = rf"(?:\s+(?:of\s+)?(?:mí\s+(?:na\s+)?)?(?P<month>{reader._MONTH})(?!\w))?"
+_PAIRS = tuple(re.compile(p, re.I) for p in (
+    # "Friday 4th January", "Wed 30", "Thursday the 31st"
+    rf"(?<!\w)(?:{_ANY_DAY})(?!\w){_GAP}{_NUMBER}{_MONTH_TOO}",
+    # "Friday, January 4th"
+    rf"(?<!\w)(?:{_ANY_DAY})(?!\w){_GAP}(?P<month>{reader._MONTH})\.?\s+{_NUMBER}",
+    # "4th January (Friday)"; not "... 28 December, Tuesday 29th", where the day belongs to what follows
+    rf"{_NUMBER}\s+(?:of\s+)?(?P<month>{reader._MONTH})\s*[,(–-]?\s*(?:{_ANY_DAY})(?!\w)(?!{_GAP}\d)",
+))
+
+
+def weekday_pairs(text: str) -> tuple[list[tuple], str]:
+    """([(weekday, day of month, month or None)], the text with those weekdays blanked out)."""
+    pairs, blank = [], list(text)
+    for pattern in _PAIRS:
+        for m in pattern.finditer(text):
+            name = next(k for k, v in m.groupdict().items() if v and re.fullmatch(r"d[0-6]", k))
+            month = m.groupdict().get("month")
+            pairs.append((WEEKDAYS[int(name[1])], int(m["num"]), reader._MONTH_NAMES[month.lower()] if month else None))
+            blank[m.start(name):m.end(name)] = " " * (m.end(name) - m.start(name))
+    return pairs, "".join(blank)
+
+
+def weekday_clash(day: date, text: str) -> tuple[str, set[str]]:
+    """('', set()) when ``day`` agrees with the weekdays printed, else (why, the weekdays printed for it).
+
+    "printed": a weekday stands beside this very date and is another one.
+    "free": the notice prints weekdays of its own, none of them this date's.
+    """
+    pairs, rest = weekday_pairs(text)
+    own = WEEKDAYS[day.weekday()]
+    beside = {w for w, number, month in pairs if number == day.day and month in (None, day.month)}
+    if beside:
+        return ("", set()) if own in beside else ("printed", beside)
+    free = days_printed(rest)
+    return ("", set()) if not free or own in free else ("free", free)
+
+
+_REGULAR = re.compile(rf"\b(?:every|each|gach)\s+(?:{_DAY_WORD})|\b(?:{_DAY_WORD})s\b", re.I)
+
+
+def _no_date(text: str, why: str, days: set[str]) -> dict:
+    """What a card says when its date cannot be trusted: a printed weekday, or nothing."""
+    names = [d for d in WEEKDAYS if d in days]
+    if why == "free" and 0 < len(names) < 7 and _REGULAR.search(text):
+        return {"weekly": names}
+    return {"weekly": [], **({"weekday": names[0]} if len(names) == 1 and why == "printed" else {"undated": True})}
+
+
 _ORDINALS = {"first": r"first|1st|ch[ée]ad", "second": r"second|2nd|dara", "third": r"third|3rd|tr[íi][úu]",
              "fourth": r"fourth|4th|ceathr[úu]", "last": r"last|deireanach|deiridh"}
 _PRAYER_WORD = re.compile(
@@ -210,15 +263,17 @@ def when_of(item: dict, lines: list[str], issue: date) -> tuple[dict | None, str
 
     weekly = [str(w).strip().lower().removesuffix("s") for w in item.get("weekly") or []]
     back = as_printed(item.get("from"), printed)
-    back = back if back in printed else None
+    back = back if back in printed and weekday_clash(back, text)[0] != "printed" else None
     # "beginning on Wednesday 13th January and will run for several weeks" has not started yet.
     starts = sorted(d for d in printed if issue < d <= horizon)
-    if weekly and len(starts) == 1 and re.search(r"\b(?:begin\w*|commenc\w*)\b", text, re.I):
+    if weekly and len(starts) == 1 and re.search(r"\b(?:begin\w*|commenc\w*)\b", text, re.I) \
+            and not weekday_clash(starts[0], text)[0]:
         return {"date": starts[0].isoformat()}, ""
     if weekly or item.get("from"):
         single = sorted(d for d in printed if issue <= d <= horizon)
         if weekly and single and not reader._RECURS.search(text) and not reader._UNTIL.search(text) \
-                and not _DAY_RANGE.search(text) and not back:
+                and not _DAY_RANGE.search(text) and not back \
+                and all(WEEKDAYS[d.weekday()] in weekly and not weekday_clash(d, text)[0] for d in single):
             found = {"date": single[0].isoformat()}
             return ({**found, "dates": [d.isoformat() for d in single]} if len(single) > 1 else found), ""
         keep = [d for d in WEEKDAYS if d in weekly and d in days]
@@ -229,7 +284,7 @@ def when_of(item: dict, lines: list[str], issue: date) -> tuple[dict | None, str
 
     several = sorted({d for v in item.get("dates") or [] if (d := as_printed(v, printed)) in printed
                       and issue <= d <= horizon})
-    if len(several) > 1:
+    if len(several) > 1 and not any(weekday_clash(d, text)[0] == "printed" for d in several):
         return {"date": several[0].isoformat(), "dates": [d.isoformat() for d in several]}, ""
     when, until = as_printed(item.get("date"), printed), as_printed(item.get("until"), printed)
     ends = {d for m in reader._UNTIL.finditer(text) for d in dates_printed(m[1], issue)}
@@ -240,6 +295,9 @@ def when_of(item: dict, lines: list[str], issue: date) -> tuple[dict | None, str
             return None, f"end date {until} not printed there"
         if until < issue:
             return None, f"over ({until})"
+        if weekday_clash(until, text)[0] == "printed":
+            why, names = weekday_clash(until, text)
+            return _no_date(text, why, names), ""
         first = when if when in printed and issue <= when < until else issue
         return {"date": first.isoformat(), "until": until.isoformat()}, ""
     if not when:
@@ -256,6 +314,14 @@ def when_of(item: dict, lines: list[str], issue: date) -> tuple[dict | None, str
         return None, f"date {when} not printed there"
     if not issue <= when <= horizon:
         return None, f"over or too far off ({when})"
+    clash, names = weekday_clash(when, text)
+    if clash:
+        return _no_date(text, clash, names), ""
+    # "Every Tuesday ... closing date 5th January": the date is not the day of a weekly thing.
+    if not weekday_pairs(text)[0] and (regular := days_printed(text)) and len(regular) < 7 \
+            and _REGULAR.search(text) \
+            and not re.search(r"\b(?:begin\w*|commenc\w*|start\w*|resum\w*)\b", text, re.I):
+        return {"weekly": [d for d in WEEKDAYS if d in regular]}, ""
     found = {"date": when.isoformat()}
     if re.search(r"week (?:beginning|commencing|of)", text, re.I):
         found["week"] = True
@@ -335,6 +401,14 @@ def check_item(item: dict, lines: list[str], issue: date, parish: str) -> tuple[
         when = {"weekly": []}
     if when is None:
         return None, [*notes, f"{where}: {why}: {title}"]
+    if kind == "prayer" and "date" in when and "dates" not in when and "until" not in when \
+            and not days_printed(" ".join(chosen)) and (above := _day_heading(lines, start)) and start - above <= 6:
+        headed = days_printed(lines[above - 1])
+        if WEEKDAYS[date.fromisoformat(when["date"]).weekday()] not in headed:
+            when, chosen = _no_date(" ".join(chosen), "printed", headed), [lines[above - 1], *chosen]
+            source["lines"] = chosen
+    if "weekday" in when or "undated" in when:
+        notes.append(f"{where}: weekday and date do not agree, date not shown: {title}")
     time_ = field("time")
     if time_ and not re.search(r"\d|noon|midnight|mass|aifreann", time_, re.I):
         time_ = ""
@@ -433,13 +507,40 @@ def _clock(time_: str) -> str:
 
 def _days(card: dict) -> tuple:
     if "weekly" in card:
-        return ("weekly", tuple(card["weekly"]), card.get("from"))
+        return ("weekly", tuple(card["weekly"]), card.get("from"), card.get("weekday"))
     if "monthly" in card:
         return ("monthly", tuple(card["monthly"]))
     return ("dated", card.get("until") or "", card.get("date") if not card.get("until") else "")
 
 
+def _same_occasion(a: dict, b: dict) -> bool:
+    """One dated thing under two names or in two groups: a bus to a vigil, a choir's Christmas concert."""
+    if "date" not in a or "date" not in b or _days(a) != _days(b) or a.get("prayer") or b.get("prayer"):
+        return False
+    one_time, two_time = _clock(a["time"]), _clock(b["time"])
+    if one_time and two_time and one_time != two_time:
+        return False
+    at_one_time = bool(one_time) and one_time == two_time
+    place_a, place_b = _words(a["place"]), _words(b["place"])
+    if place_a and place_b and not place_a & place_b:
+        return False
+    same_place = bool(place_a & place_b) and len(place_a & place_b) * 2 >= min(len(place_a), len(place_b))
+    title_a, title_b = _words(a["heading"]), _words(b["heading"])
+    # The very same name, with the time or the place to back it.
+    if title_a == title_b and len(title_a) > 1 and (at_one_time or same_place):
+        return True
+    if not at_one_time:
+        return False
+    text = lambda c: {"lines": [line for s in c["sources"][:1] for line in s["lines"]]}  # noqa: E731
+    shared = len(reader._keywords(text(a)) & reader._keywords(text(b)))
+    if len(title_a & title_b) > 1 and len(title_a & title_b) == min(len(title_a), len(title_b)):
+        return True
+    return same_place and shared >= 2
+
+
 def same_card(a: dict, b: dict) -> bool:
+    if _same_occasion(a, b):
+        return True
     if a["group"] != b["group"] or _days(a) != _days(b):
         return False
     one_time, two_time = _clock(a["time"]), _clock(b["time"])

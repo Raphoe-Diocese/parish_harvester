@@ -417,13 +417,13 @@ def parse_answer(text: str) -> dict:
     return answer
 
 
-def _post(url: str, body: dict, headers: dict) -> dict:
+def _post(url: str, body: dict, headers: dict, timeout: int = 180) -> dict:
     request = urllib.request.Request(
         url, data=json.dumps(body).encode("utf-8"), method="POST",
         headers={"Content-Type": "application/json",
                  "User-Agent": "parishpress-harvester/1.0 (+https://www.parishpress.ie/)", **headers})
     try:
-        with urllib.request.urlopen(request, timeout=180) as response:
+        with urllib.request.urlopen(request, timeout=timeout) as response:
             return json.loads(response.read().decode("utf-8"))
     except urllib.error.HTTPError as exc:
         raise RuntimeError(f"{exc.code} {exc.reason}: {exc.read().decode('utf-8', 'replace')[:700]}") from None

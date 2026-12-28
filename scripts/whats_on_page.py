@@ -267,6 +267,7 @@ def _check(data: dict) -> None:
         need(card.get("group") in dict(GROUPS), "group")
         if "weekly" in card:
             need(all(d in WEEKDAYS for d in card["weekly"]), "weekly")
+            need(card.get("weekday") is None or card["weekday"] in WEEKDAYS, "weekday")
         elif "monthly" in card:
             need(len(card["monthly"]) == 2, "monthly")
         elif "dates" not in card:
@@ -308,6 +309,10 @@ def when(card: dict, today: date) -> tuple[date | None, str] | None:
             start = _short(date.fromisoformat(back), today)
             return None, f"{days}, from {start}" if days else f"Resumes {start}"
         if not days:
+            if card.get("weekday"):  # a printed weekday whose date could not be trusted
+                return None, card["weekday"].title()
+            if card.get("undated"):
+                return None, ""
             if back:
                 return None, f"Resumed {_short(date.fromisoformat(back), today)}"
             return None, "" if "resume" in card.get("time", "") else "Day not printed"
