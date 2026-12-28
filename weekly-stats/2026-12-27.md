@@ -15,7 +15,7 @@ _Last 30 days (28/11/2026 to 27/12/2026) GoatCounter only started counting on 01
 **Visitors: not counted (the count of people began on 29/12/2026; see page visits)**
 **Page visits: 21,489** (last week 9,795, +119%)
 Page visits in the weeks before (oldest first): 09/11 0, 16/11 0, 23/11 0, 30/11 2,037, 07/12 6,780, 14/12 9,795
-Actions: sign-up forms sent 79 · PDFs opened 756 · PDFs downloaded 582 · text versions opened 352 · shares 20 · Find-your-parish uses 122 · parish outreach clicks 0
+Actions: sign-ups sent in, before confirming 65 · PDFs opened 756 · PDFs downloaded 582 · text versions opened 352 · shares 20 · Find-your-parish uses 122 · parish outreach clicks 0
 
 Top 20 pages (page visits):
 1. /christmas/dublin — 1,980
@@ -39,7 +39,9 @@ Top 20 pages (page visits):
 19. /parishes/tuam/annaghdowncorrandulla.html — 94
 20. /parishes/clogher/magheracloone.html — 90
 
-## By diocese (page visits): 79.7% of all page visits are in these lists
+## By diocese (page visits)
+
+_At least this many: 20% of this week's page visits were to pages seen by very few people, which could not be looked up one by one._
 
 | Diocese | Page visits |
 |---|---|
@@ -71,7 +73,7 @@ Top parish pages:
 9. Dunmanway Parish Newsletter – 29/11/2026 | Cork and Ross | Parish Press — 58
 10. Douglas & Rochestown Parish Newsletter | Cork and Ross | Parish Press — 57
 
-Where people come from: Google 93%, duckduckgo.com 2%, www.bing.com 2%, Yahoo under 1%, chatgpt.com under 1%, www.ecosia.org under 1%, Email under 1%, milfordrathmullanparishes.ie under 1%, email under 1%, www.facebook.com under 1%, parishofraphoe.ie under 1%, www.qwant.com under 1%
+Where people come from, when their browser says (many do not): Google 93%, duckduckgo.com 2%, www.bing.com 2%, Yahoo under 1%, chatgpt.com under 1%, www.ecosia.org under 1%, Email under 1%, milfordrathmullanparishes.ie under 1%, email under 1%, www.facebook.com under 1%, parishofraphoe.ie under 1%, www.qwant.com under 1%
 
 Countries: Ireland 85%, United Kingdom 14%, United States under 1%, Australia under 1%, Netherlands under 1%, Canada under 1%, Spain under 1%, Germany under 1%, France under 1%, Turkey under 1%
 
@@ -83,9 +85,9 @@ Systems: Android 47%, iOS 42%, Windows 6%, macOS 4%, Linux under 1%, Chrome OS u
 
 104 visits: raphoe-2026-12-20 (49), raphoe-2026-12-27 (48), raphoe-relaunch (2), waterford-and-lismore-2026-12-27 (2), dublin-2026-12-20 (1), clogher-2026-12-27 (1), ossory-2026-12-27 (1)
 
-## Engagement (share of visitors; GoatCounter gives buckets, not exact time on page)
+## How long people stay (each person once per visit; steps, not exact times)
 
-| Stayed / scrolled | Visitors | Share |
+| Stayed / scrolled | People | Share of visitors |
 |---|---|---|
 | 30 seconds | 8,993 | n/a |
 | 2 minutes | 2,385 | n/a |
