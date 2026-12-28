@@ -38,8 +38,8 @@ def test_what_is_not_printed_is_dropped_and_noted():
     data, notes = _make(_item(1, 2, title="Grand Quiz", time="8pm", place="Town Hall", date="2026-12-29"),
                         _item(1, 2, title="Table Quiz Night", date="2027-01-05"),
                         _item(3, 4, "prayer", title="Eucharistic Adoration", weekly=["friday"]))
-    assert len(data["cards"]) == 1
-    card = data["cards"][0]
+    card, adoration = data["cards"]  # the adoration is kept, without the Friday that is not printed
+    assert adoration["weekly"] == [] and len(data["cards"]) == 2
     assert (card["heading"], card["time"], card["place"]) == ("Table Quiz Night", "", "")
     said = " | ".join(notes)
     assert "Town Hall" in said and "2027-01-05 not printed" in said and "weekly day not printed" in said
@@ -92,3 +92,35 @@ def test_the_parents_liturgy_group_is_off_the_list():
     import json
     from scripts import enrich_site as es
     assert "Liturgy Group" not in (es.WHATS_ON_DIR / page.FILE_NAME).read_text(encoding="utf-8")
+
+
+def test_dates_as_newsletters_print_them():
+    for text, days in (("Walk on Boxing Day at 12 noon", {26}), ("On Wed 30, Thurs 31 December", {30, 31}),
+                       ("On Wednesday 30th/Thursday 31st December", {30, 31})):
+        assert {d.day for d in auto.dates_printed(text, ISSUE)} == days, text
+    assert {"monday", "tuesday"} <= auto.days_printed("achan Luan agus achan Mháirt")
+
+
+def test_a_wrong_year_from_the_reader_does_not_lose_the_item():
+    data, _ = _make(_item(1, 2, title="Table Quiz Night", date="2025-12-29"))
+    assert data["cards"][0]["date"] == "2026-12-29"
+
+
+def test_if_there_is_a_funeral_cancels_nothing():
+    lines = ["Adoration every Wednesday 10am", "Please note if there is a funeral there will be no adoration"]
+    data, _ = _make(_item(1, 1, "prayer", title="Adoration", weekly=["wednesday"]), lines=lines)
+    assert "off" not in data["cards"][0]
+
+
+def test_confessions_and_appeals_are_left_out_even_when_the_heading_is_a_picture():
+    lines = ["6:15pm to 6:45pm Saturdays", "Mary's Meals donations doubled until 11th January"]
+    data, _ = _make(_item(1, 1, "prayer", title="Confessions", weekly=["saturday"]),
+                    _item(2, 2, title="Mary's Meals", until="2027-01-11"), lines=lines)
+    assert data["cards"] == []
+
+
+def test_the_same_prayer_under_several_day_headings_is_one_card():
+    lines = ["Monday 21", "Raphoe: 7.30am: Morning Prayer", "Tuesday 22", "Raphoe: 7.30am: Morning Prayer"]
+    data, _ = _make(_item(1, 2, "prayer", title="Morning Prayer", time="7.30am", place="Raphoe", date="2026-12-21"),
+                    _item(3, 4, "prayer", title="Morning Prayer", time="7.30am", place="Raphoe", date="2026-12-22"), lines=lines)
+    assert [c["dates"] for c in data["cards"]] == [["2026-12-21", "2026-12-22"]]

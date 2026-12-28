@@ -94,11 +94,39 @@ _DAY_RANGE = re.compile(rf"\b({_DAY_WORD})s?\b[^.;]{{0,25}}?(?:\bto\b|-|–)\s*(
 _EVERY_DAY = re.compile(r"\b(?:every ?day|daily|each day|gach l[áa])\b", re.I)
 
 
+# Forms scripts/whats_on.py does not know: "Dé Luain" is there, "achan Luan" and "achan Mháirt" are not.
+_IRISH_DAYS = (r"luan", r"mh[áa]irt", r"ch[ée]adaoine?|c[ée]adaoin", r"dh?[ée]ardaoin", r"haoine", r"tsatharn",
+               r"dhomhnaigh")
+_NAMED = ((r"christmas eve|oíche nollag", 12, 24), (r"christmas day|l[áa] nollag", 12, 25),
+          (r"(?:st\.?|saint) stephen['’]?s day|boxing day", 12, 26), (r"new year['’]?s eve", 12, 31),
+          (r"new year['’]?s day", 1, 1))
+
+
+def dates_printed(text: str, issue: date) -> set[date]:
+    """Dates printed, counting "Wed 30, Thurs 31 December", "30th/Thursday 31st" and "St Stephen's Day"."""
+    plain = re.sub(r"/(?=\s*[A-Za-z])|\b(?:mon|tues?|wed|thu(?:rs?)?|fri|sat|sun)\b\.?\s*(?=\d)", ", ", text, flags=re.I)
+    plain = re.sub(r"(?:\s*,){2,}", ",", plain)
+    found = reader.dates_in(text, issue) | reader.dates_in(plain, issue)
+    for words, month, day in _NAMED:
+        if re.search(rf"(?<!\w)(?:{words})(?!\w)", text, re.I):
+            found.add(reader._resolve(day, month, issue))
+    return found
+
+
+def as_printed(value, printed: set[date]) -> date | None:
+    """The reader's date. It often puts the wrong year on a day printed without one: the printed one counts."""
+    day = reader._iso(value)
+    if day is None or day in printed:
+        return day
+    return next((d for d in sorted(printed) if (d.month, d.day) == (day.month, day.day)), day)
+
+
 def days_printed(text: str) -> set[str]:
     """Weekdays printed, counting "Monday to Friday" and "daily"."""
     if _EVERY_DAY.search(text):
         return set(WEEKDAYS)
     found = reader.weekdays_in(text)
+    found |= {day for day, words in zip(WEEKDAYS, _IRISH_DAYS) if re.search(rf"(?<!\w)(?:{words})(?!\w)", text, re.I)}
     for m in _DAY_RANGE.finditer(text):
         first, last = WEEKDAYS.index(m[1].lower()), WEEKDAYS.index(m[2].lower())
         found |= {WEEKDAYS[(first + n) % 7] for n in range((last - first) % 7 + 1)}
@@ -123,16 +151,31 @@ def left_out(kind: str, title: str, lines: list[str], issue: date) -> str:
             why = "choir practice for past Christmas Masses"
     if not why and _SERVICE_ONLY.search(title) and not _PRAYER_WORD.search(title):
         why = "Mass or confession"
+    if not why and re.search(r"reconciliation|penitential", title, re.I) and not re.search(r"adoration|exposition", title, re.I):
+        why = "Mass or confession"
+    if not why and re.search(r"liturgy of the word|choir practice", title, re.I):
+        why = "parish group meeting"
+    if not why and re.search(r"\bappeal\b|\bcollection\b|mary['’]?s meals|envelopes", title, re.I):
+        why = "collection or appeal"
     if not why and kind in ("community", "church") and reader._SUPPORT_GROUP.search(title):
         why = "support group"
     return why
 
 
 def _day_heading(lines: list[str], start: int) -> int | None:
-    """The day heading above a line in a timetable ("Monday 28")."""
+    """The day heading above a line in a timetable ("Monday 28", or "Wednesday" over "23rd December")."""
     for number in range(start - 1, max(0, start - 13), -1):
         text = lines[number - 1]
-        if len(text) <= 40 and reader.weekdays_in(text):
+        if len(text) <= 40 and days_printed(text):
+            return number
+    return None
+
+
+def _heading_above(phrase: str, lines: list[str], start: int) -> int | None:
+    """A heading line a little above the notice that is little more than ``phrase``."""
+    for number in range(start - 1, max(0, start - 9), -1):
+        text = lines[number - 1]
+        if len(text) <= len(phrase) + 20 and printed_span(phrase, [text]):
             return number
     return None
 
@@ -142,14 +185,10 @@ def _clip(line: str) -> str:
     return line if len(line) <= 60 else line[:60].rsplit(" ", 1)[0]
 
 
-def _iso_in(values, printed: set[date]) -> list[date]:
-    return sorted({d for d in map(reader._iso, values or []) if d in printed})
-
-
 def when_of(item: dict, lines: list[str], issue: date) -> tuple[dict | None, str]:
     """(the card's day fields, '') or (None, why). Only what is printed in ``lines``."""
     text = " \n".join(lines)
-    printed = reader.dates_in(text, issue)
+    printed = dates_printed(text, issue)
     days = days_printed(text)
     horizon = issue + FAR
 
@@ -167,8 +206,12 @@ def when_of(item: dict, lines: list[str], issue: date) -> tuple[dict | None, str
         return None, f"monthly {which} {weekday} not printed there"
 
     weekly = [str(w).strip().lower().removesuffix("s") for w in item.get("weekly") or []]
-    back = reader._iso(item.get("from"))
+    back = as_printed(item.get("from"), printed)
     back = back if back in printed else None
+    # "beginning on Wednesday 13th January and will run for several weeks" has not started yet.
+    starts = sorted(d for d in printed if issue < d <= horizon)
+    if weekly and len(starts) == 1 and re.search(r"\b(?:begin\w*|commenc\w*)\b", text, re.I):
+        return {"date": starts[0].isoformat()}, ""
     if weekly or item.get("from"):
         single = sorted(d for d in printed if issue <= d <= horizon)
         if weekly and single and not reader._RECURS.search(text) and not reader._UNTIL.search(text) \
@@ -181,11 +224,12 @@ def when_of(item: dict, lines: list[str], issue: date) -> tuple[dict | None, str
         if weekly:
             return None, f"weekly day not printed there: {weekly}"
 
-    several = [d for d in _iso_in(item.get("dates"), printed) if issue <= d <= horizon]
+    several = sorted({d for v in item.get("dates") or [] if (d := as_printed(v, printed)) in printed
+                      and issue <= d <= horizon})
     if len(several) > 1:
         return {"date": several[0].isoformat(), "dates": [d.isoformat() for d in several]}, ""
-    when, until = reader._iso(item.get("date")), reader._iso(item.get("until"))
-    ends = {d for m in reader._UNTIL.finditer(text) for d in reader.dates_in(m[1], issue)}
+    when, until = as_printed(item.get("date"), printed), as_printed(item.get("until"), printed)
+    ends = {d for m in reader._UNTIL.finditer(text) for d in dates_printed(m[1], issue)}
     if ends:
         until = max(ends)
     if until:
@@ -240,6 +284,13 @@ def check_item(item: dict, lines: list[str], issue: date, parish: str) -> tuple[
     source = {"parish": parish, "newsletter": issue.isoformat(), "lines": chosen}
     notes: list[str] = []
 
+    # A club, place or title that is a heading just above the chosen lines: quote that heading too.
+    headings = {_heading_above(value, lines, start) for name in ("title", "place")
+                if (value := str(item.get(name) or "").strip()) and not printed_span(value, chosen)}
+    if headings := sorted(n for n in headings if n):
+        chosen = [lines[n - 1] for n in headings] + chosen
+        source["lines"] = chosen
+
     def field(name: str) -> str:
         value = str(item.get(name) or "").strip()
         found = printed_span(value, chosen)
@@ -261,17 +312,24 @@ def check_item(item: dict, lines: list[str], issue: date, parish: str) -> tuple[
             row["drawn_on"] = drawn[0].isoformat()
         return row, notes
 
-    if why := left_out(kind, title, chosen, issue):
+    # The reader's own name for it counts too: "Confessions" may be a picture heading we cannot quote.
+    if why := left_out(kind, title, chosen, issue) or left_out(kind, str(item.get("title") or ""), chosen, issue):
         return None, [f"{where}: left out ({why}): {title}"]
     when, why = when_of(item, chosen, issue)
     if when is None and why.startswith(("no date", "date ", "weekly day", "end date")):
         above = _day_heading(lines, start)
         if above:
             with_day = [lines[above - 1], *chosen]
+            if above < start - 1 and len(lines[above]) <= 40 and dates_printed(lines[above], issue):
+                with_day = [lines[above - 1], lines[above], *chosen]
             again, _ = when_of(item, with_day, issue)
             if again is not None:
                 when, chosen = again, with_day
                 source["lines"] = chosen
+    if when is None and kind == "prayer" and why.startswith("weekly day"):
+        # The prayer time is real, the day is not printed beside it: list it and say so.
+        notes.append(f"{where}: {why}; listed with no day: {title}")
+        when = {"weekly": []}
     if when is None:
         return None, [*notes, f"{where}: {why}: {title}"]
     time_ = field("time")
@@ -304,8 +362,8 @@ def apply_cancellations(cards: list[dict], lines: list[str], issue: date, parish
     notes = []
     for number, line in enumerate(lines, 1):
         found = _CANCELLED.search(line)
-        if not found:
-            continue
+        if not found or re.search(r"\bif\b|\bm[áa]\b", line, re.I):
+            continue  # "if there is a funeral there will be no adoration" cancels nothing by itself
         subject = (found["a"] or found["b"]).lower().rstrip("s")
         sentence = line
         if not re.search(r"[.!?]\W*$", line) and number < len(lines) and lines[number][:1].islower():
@@ -397,6 +455,34 @@ def same_card(a: dict, b: dict) -> bool:
     return same_title and shared >= 3 and shared / min(len(one), len(two)) >= 0.5
 
 
+def fold_days(cards: list[dict]) -> list[dict]:
+    """A timetable's "Morning Prayer" under seven day headings is one card with seven days."""
+    seen: dict[tuple, dict] = {}
+    out = []
+    for card in cards:
+        # Only the church timetable repeats a thing under day headings. Two pilgrimages are two pilgrimages.
+        # Without a printed place, two churches' services could pass for one: leave them apart.
+        if card["group"] != "church" or "date" not in card or "until" in card or "week" in card or not card["place"]:
+            out.append(card)
+            continue
+        key = (card["sources"][0]["parish"], card["group"], _norm_title(card["heading"]), _clock(card["time"]), card["place"].lower())
+        first = seen.setdefault(key, card)
+        if first is card:
+            out.append(card)
+            continue
+        days = sorted({*first.get("dates", [first["date"]]), *card.get("dates", [card["date"]])})
+        first["date"] = days[0]
+        if len(days) > 1:
+            first["dates"] = days
+        have = first["sources"][0]["lines"]
+        have += [line for line in card["sources"][0]["lines"] if line not in have]
+    return out
+
+
+def _norm_title(text: str) -> str:
+    return " ".join(sorted(_words(text)))
+
+
 def merge(cards: list[dict]) -> list[dict]:
     """One card per thing; the fullest newsletter's words first, the others behind them."""
     merged: list[dict] = []
@@ -442,7 +528,7 @@ def make_list(answers: dict, newsletters: dict, previous: dict | None = None) ->
         lotto += draws
         notes += said
     lotto = list({(re.sub(r"\D+", "-", row["numbers"])): row for row in lotto}.values())
-    cards = merge(cards)
+    cards = merge(fold_days(cards))
     used = {s["parish"] for row in cards + lotto for s in row["sources"]}
     return {"schema_version": 1, "diocese": "raphoe",
             "newsletters": {k: newsletters[k][1].isoformat() for k in sorted(used)},
