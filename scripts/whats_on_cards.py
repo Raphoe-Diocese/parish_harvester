@@ -31,12 +31,12 @@ def one_time(text: str) -> str:
     found = []
     for m in SPAN.finditer(text):
         before = text[max(0, m.start() - 32):m.start()].lower()
-        if re.search(r'€\s*$|\b(?:until|till|up to)\s*$|\bafter\b|\bbefore\b|\bfollowing\b|doors|by\s*$|deadline|closing|contact|phone|ring|call', before): return ''
+        if re.search(r'€\s*$|\b(?:until|till|up to)\s*$|doors|by\s*$|deadline|closing|contact|phone|ring|call', before) or re.search(r'\b(?:after|before|following)\s+(?:the\s+)?$', before): return ''
         found.append(re.sub(r'\s+', ' ', m[1]).strip())
     keys = {re.sub(r'[^0-9apinr]', '', f.lower().replace('noon', 'pm')) for f in found}
     return found[0].rstrip('.') if len(keys) == 1 else ''
 
-_WEAK_HEAD = re.compile(rf"^\W*(?:join us|please note|note|all welcome|everyone|advance notice|parish notices?|fógraí|notices?|on|the|a|an|this|we|there|reminder|coming up|events?|diary|dates?.{{0,20}}|(?:{WDX}|{IWD}).*|\d.*)\W*$", re.I)
+_WEAK_HEAD = re.compile(rf"^\W*(?:join us|please note|note|all welcome|everyone|advance notice|parish notices?|fógraí|notices?|on|the|a|an|this|we|there|reminder|coming up|events?|diary|dates?.{{0,20}}|(?:on )?(?:{WDX}|{IWD}).*|\d.*)\W*$", re.I)
 
 
 def _short(text, room=110):
@@ -52,8 +52,11 @@ def heading(lines: list[str]) -> str:
     if not own and (m := re.match(r"([^.:~!?]{4,60}?)\s*(?::| ~ | – | - )\s*\S", text)) and len(m[1].split()) >= 2 and not _WEAK_HEAD.match(m[1]) and not re.search(r'\d{5}|@|www|\d$', m[1]): own = m[1].strip()
     if not own and (m := re.match(r"((?:[A-ZÁÉÍÓÚ&][A-ZÁÉÍÓÚ’'&.,-]*\s+){2,10})(?=[a-záéíóú(]|[A-Z][a-z]|\d)", text)) and not _WEAK_HEAD.match(m[1]) and len(m[1]) <= 80: own = m[1].strip(' ,-')
     if own and (notices_.STRONG.search(own) or not any(notices_.STRONG.search(p) for p in parts)): return own
-    parts = [p for p in parts if notices_.bad_topic(p) not in notices_.TRIM or notices_.STRONG.search(p) and notices_.bad_topic(p) != 'thanks'] or parts
+    if re.match(r'(?:important )?dates? for\b.{8,50}$', first, re.I) and len(lines) > 2: return first.rstrip('.: ')
+    parts = [p for p in parts if not (notices_._OVER.search(p) and not re.search(r'\bwill\b', p))] or parts
+    parts = [p for p in parts if notices_.bad_topic(p) not in notices_.TRIM or notices_.STRONG.search(p) and not re.match(r'\W*(?:a word of |sincere |many |our )*thank', p, re.I)] or parts
     says = next((p for p in parts[:1] if notices_.EVENT.search(p)), '') or next((p for p in parts if notices_.STRONG.search(p)), parts[0] if parts else text)
+    if says != parts[0] and len(parts[0]) < 70 and notices_.DATED(parts[0]): says = f'{parts[0]} {says}'  # "Each Tuesday in the Oratory. Concludes with Rosary"
     said = _short(says, 110 - (len(own) + 2 if own and len(own) < 40 else 0))
     return f'{own}: {said}' if own and len(own) < 40 and not said.startswith(own) else said
 
@@ -84,16 +87,20 @@ def same(a: dict, b: dict) -> bool:
         if not ('note' in a['when'] and 'note' in b['when']): return False
     if a['time'] and b['time'] and a['time'] != b['time'] and clock(a['time']) != clock(b['time']): return False
     x, y = a['words'], b['words']; n = len(x & y)
+    if a['kind'] == b['kind'] == 'prayer' and a['parish'] != b['parish'] and 'note' in a['when']:
+        return n >= 8 and n / max(1, len(x | y)) >= 0.8  # each parish has its own adoration
+    if a['when'] == b['when'] and len(a['when'].get('dates') or []) > 1 and a['time'] and b['time']: return n >= 5  # the same run of days at the same hour
     return n >= 4 and n / max(1, min(len(x), len(y))) >= (0.6 if a['when'] == b['when'] and 'note' not in a['when'] or n >= 8 else 0.8)
 
 def _same_line(cards: list[dict]) -> list[dict]:
     """A prayer printed under several days of one timetable is one card with its days."""
     out, seen = [], {}
     for card in cards:
-        if 'printed' in card['when'] and card['kind'] == 'prayer' and 'in_list' in card:
+        if 'in_list' in card:
             first = seen.setdefault((card['parish'], card['heading'], card['time']), card)
             if first is not card:
-                first['when']['printed'] = sorted({*first['when']['printed'], *card['when']['printed']}, key=dates_.NAMES.index)
+                days = sorted({*(first['when'].get('dates') or [first['when']['date']]), card['when']['date']})
+                first['when'] = {'dates': days, 'shown': days[0]} if len(days) > 1 else first['when']
                 first['lines'] = first['lines'] + card['lines']
                 continue
         out.append(card)
@@ -111,15 +118,19 @@ def build(read: dict, today: date) -> list[dict]:
             for ls in rows:
                 t = ' '.join(ls); w = dates_.when(t, issue, today, scan=not notices[0].get('rows'))
                 if w is None: continue
-                if why == 'in the Mass list' and 'note' in w and (m := notices_.DAY.match(t)) and (d := dates_.weekday(m[0])): w = {'printed': [d]}
+                if why == 'in the Mass list' and notices_.DAY.match(t.lstrip(' *•')):  # that week's Masses: one day, not every week
+                    day = dates_.in_that_week(t, issue)
+                    if not day or day < today: continue
+                    w = {'date': day.isoformat()}
                 known = set(w)
                 title = table_heading(ls[0]) if why == 'in the Mass list' else heading(ls)
                 title = re.sub(r"\s*\b(?:(?:tel(?:ephone)?|phone|web(?:site)?|email)\b\W*)?(?:www\.\S+|\S+@\S+|\d{3} \d{6,7}|[A-Z]\d\d ?[A-Z0-9]{4})(?=\s|$)", "", title)
                 title = re.sub(r"\s*\b(?:tel(?:ephone)?|phone|web(?:site)?|email):(?=\s|$)", "", title, flags=re.I)
+                if 'dates' in w and (re.match(r'(?:important )?dates? for\b', title, re.I) or (at := t.find(title[:25])) > 0 and dates_.mentions(t[:at], issue) and dates_.mentions(t[at:], issue)): w = {'note': 'several dates', 'at': w['dates'][0]}  # the first dates are for something else
                 if 'note' not in w: title = without_day(title)
                 if 'date' in w: w['shown'] = max(date.fromisoformat(w['date']), today).isoformat()
                 elif 'dates' in w: w['shown'] = w['dates'][0]
-                out.append(dict(parish=key, issue=issue.isoformat(), kind=v, group=group(t, v), when=w, heading=title, time=one_time(t) if known in ({'date'}, {'weekly'}, {'date', 'until'}, {'printed'}, {'monthly'}) and len(t) <= (600 if notices[0].get('rows') else 350) else '', sure=v != 'more', **({'in_list': 1} if why == 'in the Mass list' else {}), lines=ls, words=keywords(t)))
+                out.append(dict(parish=key, issue=issue.isoformat(), kind=v, group=group(t, v), when=w, heading=title, time=one_time(t) if known in ({'date'}, {'dates'}, {'weekly'}, {'date', 'until'}, {'printed'}, {'monthly'}) and len(t) <= (600 if notices[0].get('rows') else 350) else '', sure=v != 'more', **({'in_list': 1} if why == 'in the Mass list' else {}), lines=ls, words=keywords(t)))
     out = _same_line(out)
     merged = []
     for c in sorted(out, key=lambda c: -len(' '.join(c['lines']))):
@@ -134,7 +145,7 @@ def build(read: dict, today: date) -> list[dict]:
     return merged
 
 
-_FROM_DAY = re.compile(rf"[\s,:~–-]+(?:(?:this|next|on|from|for|coming)\s+)*(?:the\s+)?(?:{notices_.DAY.pattern}|{notices_.R_DM.pattern}|\d{{1,2}}(?:st|nd|rd|th)\b)", re.I)
+_FROM_DAY = re.compile(rf"[\s,:~–-]+(?:(?:this|next|on|from|for|coming|every|each)\s+)*(?:the\s+)?(?:{notices_.DAY.pattern}|{notices_.R_DM.pattern}|\d{{1,2}}(?:st|nd|rd|th)\b)", re.I)
 
 
 def without_day(title: str) -> str:

@@ -102,7 +102,10 @@ def day_words(card: dict, today: date) -> tuple[str, str]:
     if "weekly" in when or "printed" in when:
         return "weekly", _weekdays(when.get("weekly") or when["printed"], "weekly" in when)
     if "dates" in when:
-        return "dated", " · ".join(_short(date.fromisoformat(d), today) for d in when["dates"])
+        days = [date.fromisoformat(d) for d in when["dates"] if d >= today.isoformat()] or [today]
+        if len(days) > 3 and (days[-1] - days[0]).days == len(days) - 1:
+            return "dated", f"{_short(days[0], today)} to {_short(days[-1], today)}"
+        return "dated", " · ".join(_short(d, today) for d in days)
     first = date.fromisoformat(when["date"])
     if until := when.get("until"):
         end = _short(date.fromisoformat(until), today)
@@ -114,9 +117,23 @@ def _uk(iso: str) -> str:
     return date.fromisoformat(iso).strftime("%d/%m/%Y")
 
 
+def flowing(lines: list[str]) -> list[str]:
+    """The printed lines as paragraphs: a line that only broke at the edge of its box runs on."""
+    longest = max(map(len, lines), default=0)
+    out: list[str] = []
+    for n, line in enumerate(lines):
+        before = lines[n - 1] if n else ""
+        if out and (re.match(r"[a-z(&]", line) or len(before) >= 0.75 * longest and longest > 30 and not re.search(r"[.!?:]$", before)):
+            joined = out[-1][:-1] + line if re.search(r"[a-z]-$", out[-1]) and line[:1].islower() else f"{out[-1]} {line}"
+            out[-1] = joined
+        else:
+            out.append(line)
+    return out
+
+
 def _quote(source: dict, parishes: dict) -> str:
     parish = parishes[source["parish"]]
-    lines = "".join(f"<p>{html.escape(line)}</p>" for line in source["lines"])
+    lines = "".join(f"<p>{html.escape(line)}</p>" for line in flowing(source["lines"]))
     return (f'<p class="wo-from"><a href="{html.escape(parish["href"])}">{html.escape(parish["name"])}</a> · '
             f'newsletter dated {_uk(source["issue"])}</p><blockquote>{lines}</blockquote>')
 
@@ -125,7 +142,7 @@ def _card(card: dict, day: str, parishes: dict, alone: bool = True) -> str:
     names = list(dict.fromkeys(parishes[s["parish"]]["name"] for s in [card, *card["also"]]))
     who = " and ".join(names) if len(names) <= 2 else f"{names[0]} and {len(names) - 1} more parishes"
     facts = " · ".join(x for x in (day, card["time"]) if x)
-    note = NOTES.get(card["when"].get("note", ""), "Tap to read when it is on" if "note" in card["when"] else "")
+    note = NOTES.get(card["when"].get("note", ""), "Tap to read when it is on" if "note" in card["when"] else "" if facts else "Tap to read")
     more = "".join(_quote(s, parishes) for s in card["also"])
     if more:
         label = "1 more newsletter" if len(card["also"]) == 1 else f"{len(card['also'])} more newsletters"
@@ -153,10 +170,10 @@ def body(cards: list[dict], draws: dict, parishes: dict, today: date, top: str) 
     for card in cards:
         section, day = day_words(card, today)
         if not card["sure"]:
-            other.append((card, day))
-        elif section == "dated":
+            other.append((card, ""))  # not sure what it is: the newsletter's words only
+        elif section == "dated" and not card.get("in_list"):
             dated.append((card, day))
-        elif card["kind"] == "prayer":
+        elif card["kind"] == "prayer" or card.get("in_list"):
             prayer.append((card, day))
         else:
             (weekly if section == "weekly" else other).append((card, day))

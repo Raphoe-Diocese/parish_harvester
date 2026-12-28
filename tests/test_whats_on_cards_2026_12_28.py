@@ -7,6 +7,7 @@ from scripts import enrich_site as es
 from scripts import whats_on_cards as cards
 from scripts import whats_on_dates as dates
 from scripts import whats_on_notices as notices
+from scripts import whats_on_page as layout
 
 pymupdf = pytest.importorskip("pymupdf")
 SUNDAY = date(2026, 11, 29)
@@ -169,3 +170,77 @@ def test_lotto_numbers_without_the_winners_name():
     found = [{"lines": ["CLG Test Lotto. The numbers drawn were 2,7,1,6,21,18.", "Congratulations to Mary Boyle who wins €100.", "The jackpot is now €3,750."]}]
     assert cards.lotto(found) == ["The numbers drawn were 2,7,1,6,21,18.", "The jackpot is now €3,750"]
     assert cards.lotto([{"lines": ["Masses at 9, 10, 11 on Sunday."]}]) == []
+
+
+def test_a_line_broken_at_the_edge_of_its_box_runs_on():
+    assert layout.flowing(["TABLE QUIZ NIGHT at the Viking House,", "Kincasslagh on Tuesday 29th Decem-", "ber at 9.00.", "Monday 8pm: Bowls", "Tuesday 7pm: Darts"]) == [
+        "TABLE QUIZ NIGHT at the Viking House, Kincasslagh on Tuesday 29th December at 9.00.", "Monday 8pm: Bowls", "Tuesday 7pm: Darts"]
+
+
+# ── Faults the independent check found, 28/12/2026 ───────────────────────
+CHRISTMAS = date(2026, 12, 27)
+
+
+@pytest.mark.parametrize("text", [
+    "Wed. 30th Thurs 31st & Fri 1st Jan 2027 a Holy Hour will be held at 7.30pm.",
+    "ON WEDNESDAY 30, THURSDAY 31 AND FRIDAY 1, WE WILL HAVE THREE HOLY HOURS AT 7.30PM.",
+    "On Wednesday (30 December), Thursday (31 December) and Friday (1 January) we will have a Holy Hour at 7.30pm.",
+])
+def test_a_run_of_days_over_the_new_year(text):
+    assert dates.when(text, CHRISTMAS, CHRISTMAS)["dates"] == ["2026-12-30", "2026-12-31", "2027-01-01"]
+
+
+def _one(lines, today=CHRISTMAS, issue=CHRISTMAS):
+    return cards.build({"a": (issue, [{"page": 1, "bold": True, "lines": lines, "rows": [], "every": [], "rules": []}])}, today)
+
+
+def test_names_of_the_dead_and_collections_are_not_shown_over_a_notice():
+    (card,) = _one(["Recent Deaths:", "John Boyle, Main Street", "Sunday Collection €932 Shrines €556",
+                    "There will be no Legion of Mary meeting or Exposition until further notice."])
+    assert "Boyle" not in " ".join(card["lines"]) and "€" not in " ".join(card["lines"])
+    assert "a change" in card["when"]["note"]
+
+
+def test_private_mass_intentions_are_left_out():
+    assert _one(["11 am: Mary Boyle, Main Street", "9.30 am: John Boyle, Main Street"]) == []
+
+
+def test_support_group_meetings_are_left_out():
+    assert _one(["Test Friary: Fridays 8.30pm; or visit www.alcoholicsanonymous.ie"]) == []
+
+
+def test_a_list_of_different_dates_gets_no_date_of_its_own():
+    (card,) = _one(["Dates for the Year Ahead in 2027.", "Ash Wednesday", "February 10th", "Easter Sunday:", "Sunday 28th March.",
+                    "Confirmation: Test Church,", "Saturday 10th April: 11:00am"])
+    assert card["heading"] == "Dates for the Year Ahead in 2027" and card["when"]["note"] == "several dates"
+
+
+def test_a_meeting_already_held_is_not_shown():
+    assert _one(["The club held its AGM on Tuesday evening in the centre. Thank you to all who helped at the party last week, which raised €200."]) == []
+
+
+def test_two_notices_printed_as_one_paragraph_are_two():
+    cribs = "There are over seventy cribs on display in the church hall this Christmas, from every part of the world. The display will end on 6 January. All are very welcome at any time."
+    hours = "On Wednesday 30, Thursday 31 December and Friday 1 January we will have a Holy Hour in the church asking for help for all who want it. Each Holy Hour will be at 7.30pm."
+    assert notices.two_in_one(f"{cribs} {hours}") == [cribs, hours]
+    assert notices.two_in_one("Bingo on Tuesday 5 January. All welcome. Tea after.") == []
+
+
+def test_dates_of_one_list_stay_together(tmp_path):
+    rows = ["CONFIRMATION DATES", "Saturday 16th January: 11 am - Test School", "Saturday 13th February: 3 pm - Second School"]
+    _pdf(tmp_path / "a.pdf", [(30, 40, rows[:2]), (30, 68, rows[2:])])
+    assert [n["lines"] for n in notices.pdf_notices(tmp_path / "a.pdf")] == [rows]
+
+
+def test_an_old_newsletters_one_off_is_dropped_after_a_week():
+    words = ["Blessing of Crib and Tree on Thursday at 9 p.m. All welcome."]
+    assert _one(words, today=date(2027, 1, 4)) == []
+
+
+def test_long_awkward_lines_do_not_hold_up_the_site():
+    import time
+    start = time.time()
+    for text in ("Mon 1st " * 300, "1 & 2 " * 400, "Wednesday 30, " * 200, "a, " * 800, "MARY " * 500, "All welcome. " * 300, "10 am - " * 300):
+        _one([text])
+        notices.pick([{"page": 1, "bold": False, "lines": [text]}], CHRISTMAS)
+    assert time.time() - start < 5
