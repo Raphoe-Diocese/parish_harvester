@@ -1,10 +1,10 @@
-# Deploy Parish Press to GitHub Pages — run 52321804380
+# Deploy Parish Press to GitHub Pages — run 52324826407
 
-- Title: What's on (Raphoe): made straight from the newsletters, free, no AI (…
-- Event: push · branch main · commit d925a630
-- Started: 2026-12-28T15:04:55Z · updated: 2026-12-28T15:11:36Z
+- Title: What's on: tested PDF reader in the build; Raphoe's real newsletter n…
+- Event: push · branch main · commit 23edd481
+- Started: 2026-12-28T15:21:12Z · updated: 2026-12-28T15:28:30Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/52321804380
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/52324826407
 
 ## Jobs
 
@@ -15,4 +15,4 @@
 
 - warning: 1
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/52321804380) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/52324826407) for details.
