@@ -28,7 +28,7 @@ ORD = r"(?:\s?(?:st|nd|rd|th|ú|adh))?"
 _LINK = r"\s*(?:,|&|and|agus|or|to|till|until|go|-|–|—|/)\s*"
 D1 = rf"(?:(?P<w0>{WDW})\.?,?\s+(?:the\s+)?)?(?P<d0>\d{{1,2}}){ORD}"
 FULL = re.compile(rf"(?<![\w.:/€£-])(?P<days>(?:(?:{WDW})\.?,?\s+(?:the\s+)?)?\d{{1,2}}{ORD}(?:(?:{_LINK}|\s+(?={WDW}\b))(?:(?:{WDW})\.?,?\s+(?:the\s+)?)?\d{{1,2}}{ORD}){{0,8}})\s*(?:,\s*)?(?:of\s+)?(?:de\s+)?(?:mhí\s+(?:na\s+)?|mí\s+(?:na\s+)?)?(?P<m>{MONTH})(?!\w)\.?,?\s*(?P<y>20\d\d)?", re.I)
-MFIRST = re.compile(rf"(?:(?P<w>{WDW})\.?,?\s+)?(?<!\w)(?P<m>{MONTH})\.?\s+(?P<d>\d{{1,2}}){ORD}(?![\w:]|\.\d)(?:,?\s*(?P<y>20\d\d))?", re.I)
+MFIRST = re.compile(rf"(?:(?P<w>{WDW})\.?,?\s+)?(?<!\w)(?P<m>{MONTH})\.?\s+(?P<d>\d{{1,2}}){ORD}(?!\w|[.:]\d)(?:,?\s*(?P<y>20\d\d))?", re.I)
 NUM = re.compile(r"(?<![\w.:/€£])(?P<d>\d{1,2})[./](?P<m>\d{1,2})[./](?P<y>20\d\d|\d\d)(?![\w/])")
 WDD = re.compile(rf"(?<!\w)(?P<w>{WDW})\.?,?\s+(?:the\s+)?(?P<d>\d{{1,2}})\s?(?:st|nd|rd|th)(?!\w)(?!\s*(?:of\s+)?{MONTH})", re.I)
 DAYS = re.compile(rf"(?<!\w){WDW}\.?,? \d{{1,2}}(?:{_LINK}{WDW}\.?,? \d{{1,2}}){{1,6}}(?![\w:.]*\d|\s*(?:[ap]\.?m|{MONTH}))", re.I)  # "Wednesday 30, Thursday 31 and Friday 1"
@@ -120,7 +120,7 @@ MONTHLY = re.compile(r"\b(first|1st|second|2nd|third|3rd|fourth|4th|last)\s+(\w+
 SOON = re.compile(r"\b(?:today|tonight|tomorrow|this (?:afternoon|evening|morning|weekend|week|coming)|this (?:\w+day)|next (?:week|weekend|\w+day)|anocht|inniu)\b", re.I)
 
 def when(text, issue, today, scan=False):
-    """{'date'|'dates'|'until'|'weekly'|'monthly'|'note', 'at': day to sort by} or None when it is over."""
+    """{'date'|'dates'|'until'|'weekly'|'monthly'|'note', 'at': day to sort by, 'days': all it names} or None when it is over."""
     text = day_off(re.sub(r'(?<=[a-záéíóú])- (?=[a-záéíóú])', '', text))
     text = re.sub(rf"\b({WDW}) \((\d{{1,2}}{ORD} {MONTH})\)", r"\1 \2", text, flags=re.I)  # "Wednesday (30 December)"
     found = mentions(text, issue)
@@ -152,15 +152,16 @@ def when(text, issue, today, scan=False):
     left = text
     for rx in (NUM, FULL, MFIRST): left = rx.sub(' ', left)
     if ahead and any(not _nearest(m, issue) for m in WDD.finditer(left)): many = True  # one more day we cannot place
+    if len(ahead) > 1 and (ahead[-1] - ahead[0]).days > 100 and not re.search(r'communion|confirmation|graveyard|cemeter|graves|until|till', text, re.I): many = True  # two different things
     if len(ahead) > 1 and re.search(r'\bmass times?\b', text, re.I): many = True  # the heading of a Mass list, not the days of the event
-    if ahead and (many or scan and len(ahead) > 1): return {'note': 'several dates', 'at': ahead[0].isoformat()}
+    if ahead and (many or scan and len(ahead) > 1): return {'note': 'several dates', 'at': ahead[0].isoformat(), 'days': [f.isoformat() for f in ahead]}
     if until and until >= today and ahead == [until]:
         before = [f for f, r, _ in found if f < until and r in ('', 'range')]
         return {'date': (min(before) if before else today).isoformat(), 'until': until.isoformat()}
     if len(ahead) == 2 and re.search(rf'{MONTH}\.?,?\s*(?:20\d\d)?\s*(?:to|until|till|-|–)\s*(?:{WDW}\s+)?(?:the\s+)?\d{{1,2}}{ORD}\s*(?:of\s+)?{MONTH}', text, re.I): return {'date': ahead[0].isoformat(), 'until': ahead[1].isoformat()}
     if ranges and len(ranges) == 2 and set(ahead) <= set(ranges): return {'date': ranges[0].isoformat(), 'until': ranges[1].isoformat()}
     if len(ahead) == 1: return {'date': ahead[0].isoformat()}
-    if ahead: return {'dates': [f.isoformat() for f in ahead]} if not ranges else {'note': 'several dates', 'at': ahead[0].isoformat()}
+    if ahead: return {'dates': [f.isoformat() for f in ahead]} if not ranges else {'note': 'several dates', 'at': ahead[0].isoformat(), 'days': [f.isoformat() for f in ahead]}
     named_days = [f for rx, (mo, da) in NAMED if rx.search(text) for f in [_date(da, mo, None, issue)] if f]
     if not found and named_days and max(named_days) < today and not regular: return None
     if SOON.search(text) and not regular: return {'note': 'this week, see the notice'} if (today - issue).days < 6 else None

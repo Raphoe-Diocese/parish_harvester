@@ -10,7 +10,7 @@ from __future__ import annotations
 import html
 import re
 import sys
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 
 try:
@@ -22,7 +22,7 @@ except ModuleNotFoundError:  # direct script invocation
 IWD, WDX, R_TIME = notices_.IWD, notices_.WDX, notices_.R_TIME
 _T = r"(?:[01]?\d|2[0-3])(?:[:.][0-5]\d)?"
 _AP = r"\s*(?:a\.?\s?m\b\.?|p\.?\s?m\b\.?|noon|midnight|o.?clock|i\.?\s?n\b\.?|r\.?\s?n\b\.?)"
-SPAN = re.compile(rf"(?<![\d€£.,/:-])(?:from\s+)?({_T}(?:{_AP})?\s*(?:-|–|—|to|till|until|go dtí)\s*{_T}{_AP}|{_T}{_AP}|(?<!\d)(?:[01]?\d|2[0-3])[:.][0-5]\d(?!\d|%|\s*(?:euro|km|m\b)))", re.I)
+SPAN = re.compile(rf"(?<![\d€£.,/:-])(?:from\s+)?({_T}(?:{_AP})?\s*(?:-|–|—|to|till|until|go dtí)\s*(?:{_T}{_AP}|midnight\b|noon\b)|{_T}{_AP}|(?<!\d)(?:[01]?\d|2[0-3])[:.][0-5]\d(?!\d|%|\s*(?:euro|km|m\b)))", re.I)
 
 
 def one_time(text: str) -> str:
@@ -34,6 +34,7 @@ def one_time(text: str) -> str:
         if re.search(r'€\s*$|\b(?:until|till|up to)\s*$|doors|by\s*$|deadline|closing|contact|phone|ring|call', before) or re.search(r'\b(?:after|before|following)\s+(?:the\s+)?$', before): return ''
         found.append(re.sub(r'\s+', ' ', m[1]).strip())
     keys = {re.sub(r'[^0-9apinr]', '', f.lower().replace('noon', 'pm')) for f in found}
+    if len(keys) == 2 and len({clock(f) for f in found}) == 1 and len(spans := [f for f in found if re.search(r'-|–|—|to|till|until|dtí', f)]) == 1: return spans[0].rstrip('.')  # "9:00pm Vigil, 9pm till Midnight"
     return found[0].rstrip('.') if len(keys) == 1 else ''
 
 _WEAK_HEAD = re.compile(rf"^\W*(?:join us|please note|note|all welcome|everyone|advance notice|parish notices?|fógraí|notices?|on|the|a|an|this|we|there|reminder|coming up|events?|diary|dates?.{{0,20}}|(?:on )?(?:{WDX}|{IWD}).*|\d.*)\W*$", re.I)
@@ -46,6 +47,8 @@ def _short(text, room=110):
 
 def heading(lines: list[str]) -> str:
     """The notice's own heading, or its first words. Never anything the newsletter does not say."""
+    lines = [re.sub(r'^\W*\d{1,2}[.)]\s+(?=[A-Z])', '', lines[0]), *lines[1:]]
+    lines = [x for x in (re.sub(r'https?://\S+', '', l).strip() for l in lines) if x] or lines
     first = lines[0].strip(' *•-–~'); parts = notices_.sentences(' '.join(lines)); text = ' '.join(lines).strip(' *•-–~'); own = ''
     if len(first) <= 70 and len(first.split()) >= 2 and len(lines) > 1 and not re.search(r'[.,;]$', first) and not re.search(r'\b(?:the|and|on|at|in|of|for|with|to|from|a|an|will|is|are|our|their|your|St\.|Fr\.|&)$', first, re.I) \
             and (not lines[1][:1].islower()) and not _WEAK_HEAD.match(first) and not re.search(r'\d{5}|@|www', first): own = first.rstrip(':–-~ ')
@@ -84,6 +87,8 @@ def clock(t):
 def same(a: dict, b: dict) -> bool:
     """One event printed in two newsletters."""
     if a['when'] != b['when'] and not ({*(a['when'].get('dates') or [a['when'].get('date')])} & {*(b['when'].get('dates') or [b['when'].get('date')])} - {None}): 
+        x, y = a['words'], b['words']
+        if a['parish'] != b['parish'] and len(b['when'].get('days', [])) > 1 and {*b['when']['days']} <= {*a['when'].get('dates', []), a['when'].get('date'), a['when'].get('until')} and len(x & y) >= 9 and len(x & y) >= 0.6 * min(len(x), len(y)): return True  # the same thing at more length
         if not ('note' in a['when'] and 'note' in b['when']): return False
     if a['time'] and b['time'] and a['time'] != b['time'] and clock(a['time']) != clock(b['time']): return False
     x, y = a['words'], b['words']; n = len(x & y)
@@ -96,8 +101,9 @@ def _same_line(cards: list[dict]) -> list[dict]:
     """A prayer printed under several days of one timetable is one card with its days."""
     out, seen = [], {}
     for card in cards:
-        if 'in_list' in card:
-            first = seen.setdefault((card['parish'], card['heading'], card['time']), card)
+        if 'in_list' in card and 'date' in card['when']:
+            first = seen.setdefault((card['parish'], card['heading'].rstrip(' .'), card['time']), card)
+            first.setdefault('by_day', {})[card['when']['date']] = card['lines']
             if first is not card:
                 days = sorted({*(first['when'].get('dates') or [first['when']['date']]), card['when']['date']})
                 first['when'] = {'dates': days, 'shown': days[0]} if len(days) > 1 else first['when']
@@ -115,25 +121,28 @@ def build(read: dict, today: date) -> list[dict]:
         for v, why, lines, _ in notices_.pick(notices, issue, ordinary):
             if v == 'drop' or not lines: continue
             rows = [[l] for l in lines] if why == 'in the Mass list' else [lines]
+            last = None
             for ls in rows:
                 t = ' '.join(ls); w = dates_.when(t, issue, today, scan=not notices[0].get('rows'))
                 if w is None: continue
                 if why == 'in the Mass list' and notices_.DAY.match(t.lstrip(' *•')):  # that week's Masses: one day, not every week
                     day = dates_.in_that_week(t, issue)
+                    if day and last and day < last <= issue + timedelta(7) and not dates_.mentions(t, issue): day += timedelta(7)  # the Sunday after the Saturday above it
+                    last = day or last
                     if not day or day < today: continue
                     w = {'date': day.isoformat()}
                 known = set(w)
                 title = table_heading(ls[0]) if why == 'in the Mass list' else heading(ls)
                 title = re.sub(r"\s*\b(?:(?:tel(?:ephone)?|phone|web(?:site)?|email)\b\W*)?(?:www\.\S+|\S+@\S+|\d{3} \d{6,7}|[A-Z]\d\d ?[A-Z0-9]{4})(?=\s|$)", "", title)
                 title = re.sub(r"\s*\b(?:tel(?:ephone)?|phone|web(?:site)?|email):(?=\s|$)", "", title, flags=re.I)
-                if 'dates' in w and (re.match(r'(?:important )?dates? for\b', title, re.I) or (at := t.find(title[:25])) > 0 and dates_.mentions(t[:at], issue) and dates_.mentions(t[at:], issue)): w = {'note': 'several dates', 'at': w['dates'][0]}  # the first dates are for something else
+                if 'dates' in w and (re.match(r'(?:important )?dates? for\b', title, re.I) or (at := t.find(title[:25])) > 0 and dates_.mentions(t[:at], issue) and dates_.mentions(t[at:], issue)): w, known = {'note': 'several dates', 'at': w['dates'][0]}, {'note'}  # the first dates are for something else
                 if 'note' not in w: title = without_day(title)
                 if 'date' in w: w['shown'] = max(date.fromisoformat(w['date']), today).isoformat()
                 elif 'dates' in w: w['shown'] = w['dates'][0]
                 out.append(dict(parish=key, issue=issue.isoformat(), kind=v, group=group(t, v), when=w, heading=title, time=one_time(t) if known in ({'date'}, {'dates'}, {'weekly'}, {'date', 'until'}, {'printed'}, {'monthly'}) and len(t) <= (600 if notices[0].get('rows') else 350) else '', sure=v != 'more', **({'in_list': 1} if why == 'in the Mass list' else {}), lines=ls, words=keywords(t)))
     out = _same_line(out)
     merged = []
-    for c in sorted(out, key=lambda c: -len(' '.join(c['lines']))):
+    for c in sorted(out, key=lambda c: ('note' in c['when'], -len(' '.join(c['lines'])))):
         for k in merged:
             if same(k, c):
                 if c['parish'] == k['parish'] and len(k['words'] & c['words']) < 0.9 * len(c['words']):
@@ -150,6 +159,7 @@ _FROM_DAY = re.compile(rf"[\s,:~–-]+(?:(?:this|next|on|from|for|coming|every|e
 
 def without_day(title: str) -> str:
     """The heading up to its date, which is shown on the line below; a heading that opens with its day loses it."""
+    title = re.sub(r"\s+", " ", title)[:160]
     if (m := notices_.DAY.match(title.lstrip(' •*'))) and re.search(r'\d', m[0]):
         rest = table_heading(title)
         title = rest if len(rest) >= 12 and rest[0].isupper() else title
@@ -185,6 +195,15 @@ def _word_set(text: str) -> set[str]:
     return set(re.findall(r"[^\W\d_]{3,}", text.lower()))
 
 
+_PRINTED = re.compile(r'<(p|h3|h4)(?: id="pp-source-\d+"| class="b-(?:head|sub)")?>(.*?)</\1>', re.S)
+
+
+def with_headings(page_html: str) -> list[str]:
+    """A text page's paragraphs and the newsletter's own headings, in order."""
+    found = (re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", m[2]))).strip() for m in _PRINTED.finditer(page_html))
+    return [t for t in found if t and not re.fullmatch(r"Page \d+", t)]
+
+
 def parish_notices(pdf: Path, page_html: str, paragraphs: list[str], known: set[str]) -> list[dict]:
     """The PDF's own boxes when it is the newsletter on the text page; else the text page."""
     if notices_.pymupdf and pdf.is_file():
@@ -193,16 +212,26 @@ def parish_notices(pdf: Path, page_html: str, paragraphs: list[str], known: set[
         except Exception as error:  # noqa: BLE001 - a damaged PDF: the text page still has the words
             print(f"::warning::What's on: {pdf.name} not read: {type(error).__name__}")
             found = []
+        printed = "".join("".join(n["lines"]) for n in found)
+        unreadable = printed.count("\ufffd") > 0.03 * len(printed)  # a font whose letters have no codes at all
         for notice in found:
             notice["lines"] = [_mend(line, known) for line in notice["lines"]]
             for row in notice["rows"]:
                 row["t"] = _mend(row["t"], known)
         inside, page = _word_set(" ".join(" ".join(n["lines"]) for n in found)), _word_set(" ".join(paragraphs))
-        if len(inside) > 100 and (not page or len(inside & page) > 0.6 * len(inside)):
+        if unreadable:
+            print(f"::warning::What's on: the letters in {pdf.name} cannot be read")
+            if len(inside & page) > 0.5 * len(inside):
+                return []  # its text page was made from the same letters
+        elif len(inside) > 100 and (not page or len(inside & page) > 0.6 * len(inside)):
             return found
     heads = {html.unescape(re.sub("<[^>]+>", "", h)).strip()
              for h in re.findall(r'<h[34][^>]*class="b-(?:head|sub)"[^>]*>(.*?)</h[34]>', page_html, re.S)}
-    return notices_.text_notices(paragraphs, heads)
+    printed = with_headings(page_html) or paragraphs
+    if notices_.badly_read(printed):
+        print(f"::warning::What's on: the scan of {pdf.stem} was not read well enough to use")
+        return []
+    return notices_.text_notices(printed, heads)
 
 
 def lotto(notices: list[dict]) -> list[str]:
@@ -217,22 +246,23 @@ def lotto(notices: list[dict]) -> list[str]:
     return []
 
 
-def read_site(site: Path, covered: dict, paragraphs) -> tuple[dict, dict]:
-    """({key: (newsletter date, notices)}, {key: lotto words}). covered: {key: (parish, newsletter date)}."""
+def read_site(site: Path, covered: dict, paragraphs) -> tuple[dict, dict, list]:
+    """({key: (newsletter date, notices)}, {key: lotto words}, [keys whose newsletter could not be read]). covered: {key: (parish, newsletter date)}."""
     folder = site / "parishes" / "raphoe"
     pages = {key: (folder / f"{key}-ocr.html").read_text(encoding="utf-8", errors="replace")
              for key in covered if (folder / f"{key}-ocr.html").is_file()}
     lines = {key: [str(p) for p in paragraphs(page, fix=False)] for key, page in pages.items()}
     known = {w for rows in lines.values() for w in re.findall(r"\w{3,}", " ".join(rows).lower())}
-    read, draws = {}, {}
+    read, draws, unread = {}, {}, []
     for key, (_, issue) in covered.items():
         found = parish_notices(folder / f"{key}.pdf", pages.get(key, ""), lines.get(key, []), known)
         if not found:
+            unread.append(key)
             continue
         read[key] = (issue, found)
         if words := lotto(found):
             draws[key] = words
-    return read, draws
+    return read, draws, unread
 
 
 def as_events(cards: list[dict], covered: dict) -> tuple[list[dict], list[dict]]:
@@ -244,9 +274,10 @@ def as_events(cards: list[dict], covered: dict) -> tuple[list[dict], list[dict]]
             continue
         sources = [dict(covered[s["parish"]][0], url=covered[s["parish"]][0]["href"], citation_label="Newsletter",
                         source=" ".join(s["lines"])) for s in [card, *card["also"]]]
+        sources = list({s["url"]: s for s in reversed(sources)}.values())[::-1]  # a newsletter that says it twice is named once
         event = {"text": " ".join(card["lines"]), "parishes": sources}
         if "date" in when or "dates" in when:
-            dated.append({**event, "date": date.fromisoformat(when["shown"])})
+            dated += [{**event, "date": date.fromisoformat(d), "text": " ".join(card.get("by_day", {}).get(d, card["lines"]))} for d in when.get("dates") or [when["shown"]]]
         elif "weekly" in when:
             weekly.append(event)
     return dated, weekly
@@ -262,7 +293,7 @@ def main(site: str, today: str = "") -> int:
     covered = {p.name[:-9]: ({"href": ""}, enrich_site.newsletter_date(rows.get(p.name[:-9]) or {}))
                for p in sorted(folder.glob("*-ocr.html"))}
     covered = {k: v for k, v in covered.items() if v[1] and not enrich_site.newsletter_problem(rows[k], day)}
-    read, _ = read_site(Path(site), covered, enrich_site._paragraphs)
+    read, _, _ = read_site(Path(site), covered, enrich_site._paragraphs)
     for card in build(read, day):
         print(card["when"], "|", card["time"], "|", card["heading"], "|", card["parish"], [a["parish"] for a in card["also"]])
     return 0

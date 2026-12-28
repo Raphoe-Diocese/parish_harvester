@@ -145,7 +145,8 @@ def _card(card: dict, day: str, parishes: dict, alone: bool = True) -> str:
     note = NOTES.get(card["when"].get("note", ""), "Tap to read when it is on" if "note" in card["when"] else "" if facts else "Tap to read")
     more = "".join(_quote(s, parishes) for s in card["also"])
     if more:
-        label = "1 more newsletter" if len(card["also"]) == 1 else f"{len(card['also'])} more newsletters"
+        others = len({s["parish"] for s in card["also"]})
+        label = "1 more newsletter" if others == 1 else f"{others} more newsletters"
         more = f'<details class="wo-more"><summary>Also in {label}</summary>{more}</details>'
     return (f'<details class="wo-card" data-group="{card["group"]}"><summary>'
             f'<span class="wo-head">{html.escape(card["heading"])}</span> '
@@ -164,7 +165,7 @@ def _by_parish(items: list[tuple[dict, str]], parishes: dict) -> str:
         for name, rows in sorted(groups.items(), key=lambda kv: kv[0].casefold())) + "</div>"
 
 
-def body(cards: list[dict], draws: dict, parishes: dict, today: date, top: str) -> str:
+def body(cards: list[dict], draws: dict, parishes: dict, today: date, top: str, unread: list = ()) -> str:
     """The page under ``top``. ``parishes``: {key: {"name", "href"}}; ``draws``: {key: (newsletter date, lotto words)}."""
     dated, weekly, prayer, other = [], [], [], []
     for card in cards:
@@ -197,6 +198,9 @@ def body(cards: list[dict], draws: dict, parishes: dict, today: date, top: str) 
                        + "".join(f"<p>{html.escape(line)}</p>" for line in lines) + "</li>"
                        for key, (issue, lines) in sorted(draws.items(), key=lambda kv: parishes[kv[0]]["name"].casefold()))
         out.append(f'<aside class="wo-lotto"><h2>Lotto and club draws</h2><ul>{rows}</ul></aside>')
+    if unread:
+        links = ", ".join(f'<a href="{html.escape(parishes[k]["href"])}">{html.escape(parishes[k]["name"])}</a>' for k in sorted(unread, key=lambda k: parishes[k]["name"].casefold()))
+        out.append(f'<p class="lede wo-unread">This week’s newsletter could not be read clearly enough to list here. Please open it: {links}.</p>')
     out.append('<div id="pp-share-here"></div>')  # share.js puts its button here, not floating over entries
     return "".join(out) + SCRIPT
 

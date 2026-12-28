@@ -12,7 +12,7 @@ Free and automatic. No AI, no list kept by hand. Made again every time the site 
 
 ## Marks against hand readings (answer keys written by helpers who had not seen the method)
 Honest first tries on weeks never seen before: 25/10: 90%; 06/09: 90%; 11/10: 96.8% (152 of 157).
-Now, all five weeks together: 98.1% (710 of 724), no wrong day or time found. Check any time, free: `python scripts/whats_on_check.py` (needs the full git history).
+Now, all five weeks together: 97.9% (709 of 724), no wrong day or time found. A scan that cannot be read clearly is left out, and the page says so with a link. Check any time, free: `python scripts/whats_on_check.py` (needs the full git history).
 Before changing a rule run it, change the rule, run it again: no week may drop.
 
 ## Not perfect

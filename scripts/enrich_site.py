@@ -4352,7 +4352,7 @@ def _whats_on(site: Path, covered: dict, name: str, slug: str, today: date) -> t
     """(page body, dated items, weekly items) made straight from the newsletters (scripts/whats_on_cards.py).
 
     None when nothing could be made: the usual page is then shown."""
-    read, draws = whats_on_cards.read_site(site, covered, _paragraphs)
+    read, draws, unread = whats_on_cards.read_site(site, covered, _paragraphs)
     cards = whats_on_cards.build(read, today)
     if not cards:
         return None
@@ -4365,7 +4365,7 @@ def _whats_on(site: Path, covered: dict, name: str, slug: str, today: date) -> t
         + _broadcast_link(f"/events/{slug}/broadcast/")
     )
     parishes = {key: parish for key, (parish, _) in covered.items()}
-    body = whats_on_page.body(cards, {k: (covered[k][1].isoformat(), words) for k, words in draws.items()}, parishes, today, top)
+    body = whats_on_page.body(cards, {k: (covered[k][1].isoformat(), words) for k, words in draws.items()}, parishes, today, top, unread)
     return (body, *whats_on_cards.as_events(cards, covered))
 
 

@@ -244,3 +244,109 @@ def test_long_awkward_lines_do_not_hold_up_the_site():
         _one([text])
         notices.pick([{"page": 1, "bold": False, "lines": [text]}], CHRISTMAS)
     assert time.time() - start < 5
+
+
+# ── Faults the second independent check found, 28/12/2026 ────────────────
+
+def test_names_printed_over_a_notice_with_no_heading_are_not_shown():
+    assert notices.trim(["Mary Test Boyle, Glasgow. Ann Test Gallagher, Loch Test. The Holy Rosary is prayed before Mass: every Tuesday (11am)"]) == \
+        ["The Holy Rosary is prayed before Mass: every Tuesday (11am)"]
+    found = notices.text_notices(["Mary Test Boyle, Glasgow. Ann Test Gallagher, Loch Test.", "The Holy Rosary is prayed before Mass: every Tuesday (11am)"])
+    assert "Boyle" not in " ".join(found[-1]["lines"])
+
+
+@pytest.mark.parametrize("lines", [
+    ["Sunday October 25th 11 a.m.", "Mary Boyle (44th anniversary) + her", "parents and her late brothers", "Thursday 29th 7 p.m."],
+    ["John James & Susan Test,", "Upper Main Street", "Mary Boyle, Test Road", "John Boyle, Chapel Road", "Sun 8th 11am.", "Ann Test Quay Rd. 1st Ann."],
+    ["Month’s Mind Mass", "The Month’s Mind Mass for Mary Test will take place in the church on", "Saturday 31st October at 12 Noon."],
+])
+def test_lists_of_mass_names_never_make_a_card(lines):
+    assert _one(lines, today=date(2026, 10, 25), issue=date(2026, 10, 25)) == []
+
+
+def test_a_name_with_its_anniversary_is_cut_from_a_rosary_notice():
+    (card,) = _one(["Mary Test R.I.P.", "Droim Test, 9th Anniversary", "The rosary will be recited every Monday at the Grotto at 7pm."])
+    assert "Mary" not in " ".join(card["lines"]) and "Anniversary" not in card["heading"]
+
+
+def test_one_row_of_a_mass_timetable_keeps_its_church_and_drops_the_intention():
+    (card,) = _one(["Friday 8th Jan Frosses 10:00am Holy Mass", "Mountcharles 7:30pm Confession and Holy Hour"])
+    assert card["lines"] == ["Friday 8th Jan Mountcharles 7:30pm Confession and Holy Hour"] and card["time"] == "7:30pm"
+    (card,) = _one(["Tuesday 5th Jan Frosses 10:00am Mary Boyle RIP – Adoration after Mass to 11:30am"])
+    assert "Boyle" not in card["lines"][0] and "Adoration" in card["lines"][0]
+
+
+def test_a_label_and_date_list_is_cut_and_schools_stay_with_first_communion(tmp_path):
+    doc = pymupdf.open(); page = doc.new_page(width=842, height=595)
+    for n, (line, font) in enumerate([("First Communions:", "hebo"), ("Gaelscoil: Saturday, 8th May: 11:00 am", "hebo"), ("Scoil Test Naofa:", "hebo"), ("Saturday. 22nd May: 11:00am", "helv"),
+                                      ("Graveyard Sunday:", "hebo"), ("Sunday, July 4th: 1:00pm", "helv")]):
+        page.insert_text((30, 40 + 11 * n), line, fontsize=9, fontname=font)
+    doc.save(tmp_path / "a.pdf")
+    found = cards.build({"a": (CHRISTMAS, notices.pdf_notices(tmp_path / "a.pdf"))}, CHRISTMAS)
+    assert {c["heading"].rstrip(":"): c["when"].get("dates") or [c["when"].get("date")] for c in found} == {
+        "First Communions": ["2027-05-08", "2027-05-22"], "Graveyard Sunday": ["2027-07-04"]}
+
+
+def test_every_day_of_a_run_is_on_the_radio_page_with_its_own_line():
+    rows = [{"page": 1, "bold": False, "lines": ["Monday 28 10 am Mass John Test RIP", "8am: Rosary and Benediction", "Tuesday 29 10 am Mass Mary Test RIP", "8am: Rosary and Benediction"], "rows": []}]
+    made = cards.build({"a": (CHRISTMAS, rows)}, CHRISTMAS)
+    dated, _ = cards.as_events(made, {"a": ({"href": "/a.html"}, CHRISTMAS)})
+    assert [(e["date"].day, e["text"].split()[1]) for e in dated] == [(28, "28"), (29, "29")]
+
+
+def test_headings_of_a_scanned_newsletter_are_kept():
+    page = '<p>Mary Boyle, Main Street</p><h3 class="b-head">Eucharistic Adoration</h3><p>Each Tuesday from 7.30pm - 8.45pm. All welcome.</p>'
+    found = cards.parish_notices(notices_path := __import__("pathlib").Path("none.pdf"), page, [], set())
+    assert found[-1]["lines"][0] == "Eucharistic Adoration" and not notices_path.exists()
+
+
+def test_same_start_printed_twice_is_one_time():
+    assert cards.one_time("Ardaghey 9:00pm VIGIL 9pm till Midnight") == "9pm till Midnight"
+    assert cards.one_time("Mass at 7pm, bingo 8pm") == ""
+
+
+# ── Faults seen on weeks the method had never met, 28/12/2026 ────────────
+
+def test_a_scan_that_was_not_read_is_left_out_and_said_so(tmp_path):
+    good = ["Bingo every Tuesday night in the hall at 8.30pm. Everyone is welcome to come along and join us."] * 5
+    bad = ["Bingo | e k e r «every» Tuesday “ ” night t h in the h ha|l at 8.30pm. = Everyone ~is w [come"] * 5
+    assert not notices.badly_read(good) and notices.badly_read(bad)
+    status = _site(tmp_path, [(440, 40, QUIZ), (30, 200, PADDING)])
+    folder = tmp_path / "parishes/raphoe"
+    (folder / "test-ocr.html").write_text("".join(f"<p>{x}</p>" for x in bad), encoding="utf-8")
+    status["parishes"]["test"] = {**status["parishes"]["ardara"], "display_name": "Test Parish"}
+    es.build_events(tmp_path, status, SUNDAY)
+    page = (tmp_path / "events/raphoe/index.html").read_text(encoding="utf-8")
+    assert "could not be read clearly enough" in page and "Test Parish</a>" in page and "ha|l" not in page and "TABLE QUIZ NIGHT" in page
+
+
+def test_one_line_of_a_scanned_mass_list_is_left_out():
+    line = "Sat 05 Dec 6.30pm Mary, John & Ann Test Boyle, Loch na Test Ann & John Boyle, Test East Mary & Sarah Test Boyle Eddie Test, Annagry"
+    assert cards.build({"a": (CHRISTMAS, [{"page": 0, "bold": False, "lines": [line]}])}, date(2026, 12, 1)) == []
+
+
+def test_adoration_run_on_after_the_mass_names_keeps_only_itself():
+    lines = ["Saturday 21st November : 07.00pm - John Test (5th Anniversary) Ann Test (24th Anniversary)",
+             "Sunday 22nd November : 09.00am - Special Intentions 11.00am - John Test (Anniversary) & deceased family members Adoration of the Blessed Sacrament on Monday 11am - 7pm Final Hymn: Test"]
+    (card,) = cards.build({"a": (date(2026, 11, 22), [{"page": 0, "bold": False, "lines": lines}])}, date(2026, 11, 22))
+    assert card["lines"] == ["Adoration of the Blessed Sacrament on Monday 11am - 7pm"] and card["when"] == {"printed": ["monday"]}
+
+
+def test_a_private_anniversary_mass_is_cut_from_a_notice():
+    out = _one(["ADORATION: No Adoration on Wednesday 30th December.", "1st Anniversary: The 7.30pm mass on Wednesday December 30th will be offered for the repose of the soul of Mary Test, Testtown."])
+    assert "Mary" not in str(out)
+
+
+def test_mass_cards_for_sale_are_not_an_event():
+    assert _one(["PARISH CHRISTMAS CARDS - Are now available! A pack of five are €5. The Recipient’s intentions are included in all Masses from 25th December until 1st January. The cards are ON SALE in the Sacristy."],
+                today=date(2026, 12, 1), issue=date(2026, 11, 29)) == []
+
+
+def test_a_time_the_scan_split_is_mended():
+    assert notices.clean("before Mass: every Sunday (1 1am)") == "before Mass: every Sunday (11am)"
+    assert notices.clean("Rooms 1 2 and 3 at 9: 30 am") == "Rooms 1 2 and 3 at 9:30 am"
+
+
+def test_two_far_apart_dates_in_one_notice_are_not_both_its_own():
+    text = "Choir practice Friday 1st January at 8pm. Pilgrimage to Medjugorje departs on September 8th 2027 for 8 nights."
+    assert dates.when(text, CHRISTMAS, CHRISTMAS)["note"] == "several dates"
