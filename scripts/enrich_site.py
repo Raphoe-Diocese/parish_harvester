@@ -32,10 +32,12 @@ except ModuleNotFoundError:  # direct script invocation
     from christmas_publisher_schedules import archive_path, publisher_schedules, review_text, reviewed_listing_identity, reviewed_venue
 
 try:
-    from scripts import changed_days, mass_times_page
+    from scripts import changed_days, mass_times_page, whats_on_cards, whats_on_page
 except ModuleNotFoundError:  # direct script invocation
     import changed_days
     import mass_times_page
+    import whats_on_cards
+    import whats_on_page
 
 try:
     from harvester.reader_notice import NOTICE, add_notice, notice_html
@@ -4106,6 +4108,7 @@ def _add_reviewed_web_events(site: Path, parishes: dict, by_slug: dict, today: d
 # A list picked by a reader and checked word for word (scripts/whats_on.py).
 WHATS_ON_DIR = Path(__file__).resolve().parent.parent / "parishes" / "whats_on"
 WHATS_ON_DIOCESES = ("raphoe",)
+CARD_DIOCESES = ("raphoe",)  # made straight from the newsletters: scripts/whats_on_cards.py
 
 
 def _load_picked_events(directory: Path) -> dict:
@@ -4179,6 +4182,7 @@ def event_entries(site: Path, status: dict, today: date, *, link: bool = True,
     reviewed = _load_reviewed_events(REVIEWED_EVENTS_PATH if reviewed_path is None else reviewed_path)
     picked = _load_picked_events(WHATS_ON_DIR if picked_dir is None else picked_dir)
     covered: dict[str, dict] = {}
+    parishes_read: dict[str, dict] = {}  # {folder: {key: (parish, newsletter date)}} fit to be quoted
     for key, row in parishes.items():
         record = reviewed.get(key)
         if not record or (record.get("issue") != row.get("last_pdf_week")
@@ -4217,6 +4221,7 @@ def event_entries(site: Path, status: dict, today: date, *, link: bool = True,
         cite = _citation_source(pages[key], page_html, write=link)[1] if key in pages and (link or record) else None
         entry = by_slug.setdefault(slug, {"name": diocese, "events": []})
         parish = {"name": name, "key": key, "href": f"/parishes/{folder}/{key}.html", "date_uk": _date_uk(row)}
+        parishes_read.setdefault(folder, {})[key] = (parish, newsletter_date(row))
         if folder in picked and _picked_covers(picked[folder], key, row, plain):
             covered.setdefault(folder, {})[key] = (parish, cite, plain)
             continue
@@ -4249,7 +4254,7 @@ def event_entries(site: Path, status: dict, today: date, *, link: bool = True,
     _add_picked_events(picked, covered, by_slug, today)
     for entry in by_slug.values():
         entry["events"] = _merge_published_notices(entry["events"])
-    return {"by_slug": by_slug, "review": review}
+    return {"by_slug": by_slug, "review": review, "parishes_read": parishes_read}
 
 
 def _event_origin(p: dict) -> str:
@@ -4343,6 +4348,27 @@ def write_events_review(review: list[dict], path: Path) -> None:
     path.write_text("\n".join(out), encoding="utf-8")
 
 
+def _whats_on(site: Path, covered: dict, name: str, slug: str, today: date) -> tuple[str, list, list] | None:
+    """(page body, dated items, weekly items) made straight from the newsletters (scripts/whats_on_cards.py).
+
+    None when nothing could be made: the usual page is then shown."""
+    read, draws = whats_on_cards.read_site(site, covered, _paragraphs)
+    cards = whats_on_cards.build(read, today)
+    if not cards:
+        return None
+    top = (
+        f'<p class="pp-back" style="margin:0 0 12px"><a href="/dioceses/{slug}/" style="color:#1a6b6b;font-weight:600;text-decoration:none">← Back to {html.escape(name)}</a></p>'
+        f"<h1>What's on in {html.escape(name)} parishes</h1>"
+        f"{_accuracy_box()}"
+        '<p class="lede">From recent parish newsletters, in their own words. Tap one to read it. '
+        '<a href="/events/">All dioceses</a></p>'
+        + _broadcast_link(f"/events/{slug}/broadcast/")
+    )
+    parishes = {key: parish for key, (parish, _) in covered.items()}
+    body = whats_on_page.body(cards, {k: (covered[k][1].isoformat(), words) for k, words in draws.items()}, parishes, today, top)
+    return (body, *whats_on_cards.as_events(cards, covered))
+
+
 def build_events(site: Path, status: dict, today: date) -> int:
     """/events/<diocese>/ pages of dated community events (EVENT_DIOCESES), plus /events/."""
     data = event_entries(site, status, today)
@@ -4353,8 +4379,15 @@ def build_events(site: Path, status: dict, today: date) -> int:
         pass
     made = {}
     for slug, entry in by_slug.items():
+        own_page = ""
+        if slug in CARD_DIOCESES:
+            try:
+                if found := _whats_on(site, data["parishes_read"].get(slug, {}), entry["name"], slug, today):
+                    own_page, entry["events"], entry["weekly"] = found
+            except Exception as error:  # it must never stop the build: the usual page is shown
+                print(f"::warning::What's on cards skipped: {type(error).__name__}: {error}")
         weekly = sorted(entry.get("weekly", []), key=lambda e: e["parishes"][0]["name"].lower())
-        if not (entry["events"] or weekly):
+        if not (own_page or entry["events"] or weekly):
             continue
         groups: dict[date, list[dict]] = {}
         for ev in sorted(entry["events"], key=lambda e: (e["date"], e["parishes"][0]["name"].lower())):
@@ -4365,8 +4398,9 @@ def build_events(site: Path, status: dict, today: date) -> int:
                 "dances, coffee mornings, courses and concerts.")
         out = site / "events" / slug / "index.html"
         out.parent.mkdir(parents=True, exist_ok=True)
-        out.write_text(_add_share(_page_shell(title, desc, f"{BASE}/events/{slug}/", _events_body(name, slug, groups, weekly))),
-                       encoding="utf-8")
+        page = _add_share(_page_shell(title, desc, f"{BASE}/events/{slug}/", own_page or _events_body(name, slug, groups, weekly),
+                                      whats_on_page.STYLE if own_page else ""))
+        out.write_text(whats_on_page.outside_links_in_new_tab(page) if own_page else page, encoding="utf-8")
         _write_events_broadcast(site, name, slug, groups, today, weekly)
         made[slug] = (name, len(entry["events"]) + len(weekly))
     if not made:

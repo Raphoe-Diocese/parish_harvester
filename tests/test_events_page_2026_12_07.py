@@ -1,9 +1,18 @@
 import json
 from datetime import date
 
+import pytest
+
 from scripts import enrich_site as es
 
 TODAY = date(2026, 12, 7)
+
+
+@pytest.fixture(autouse=True)
+def usual_method(monkeypatch):
+    """These tests are about the usual method: every other diocese, and Raphoe if its cards cannot be made.
+    Raphoe's own cards are tested in test_whats_on_cards_2026_12_28.py."""
+    monkeypatch.setattr(es, "CARD_DIOCESES", ())
 
 
 def _page(*paras):
