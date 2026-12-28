@@ -1,10 +1,10 @@
-# Run tests — run 52383951079
+# Run tests — run 52385033809
 
-- Title: Counters: read every page and event, leave our own events out of page visits, count people
-- Event: pull_request · branch claude/fix-counters · commit 710e140e
-- Started: 2026-12-28T20:56:40Z · updated: 2026-12-28T21:02:27Z
+- Title: Counters: every page and event is read, page visits leave our own eve…
+- Event: push · branch main · commit 3a9d79c4
+- Started: 2026-12-28T21:03:08Z · updated: 2026-12-28T21:09:55Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/52383951079
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/52385033809
 
 ## Jobs
 
@@ -13,4 +13,4 @@
 ## Warnings and errors (0)
 
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/52383951079) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/52385033809) for details.
