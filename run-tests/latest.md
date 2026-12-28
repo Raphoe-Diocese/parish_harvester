@@ -1,18 +1,16 @@
-# Run tests — run 52408218385
+# Run tests — run 52408363144
 
 - Title: Gameplan: one job at a time, and today's requests in order
-- Event: pull_request · branch claude/gameplan-order · commit aea31c42
-- Started: 2026-12-28T23:26:29Z · updated: 2026-12-28T23:27:30Z
-- Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/52408218385
+- Event: pull_request · branch claude/gameplan-order · commit 874ab19f
+- Started: 2026-12-28T23:27:28Z · updated: 2026-12-28T23:33:47Z
+- Result: **success**
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/52408363144
 
 ## Jobs
 
-- test: cancelled
-    - step 'Run actions/checkout@v5': cancelled
+- test: success
 
-## Warnings and errors (2)
+## Warnings and errors (0)
 
-- failure: 2
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/52408218385) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/52408363144) for details.
