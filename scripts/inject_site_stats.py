@@ -15,7 +15,7 @@ from pathlib import Path
 _CODE = re.compile(r"^[a-z0-9][a-z0-9-]{1,48}$")
 MARKER = "data-goatcounter="
 CODE_FILE = "goatcounter-code.txt"
-_STATS_URL = "/assets/site-stats.js?v=20261217-share-count"
+_STATS_URL = "/assets/site-stats.js?v=20261228-visitors"
 _STATS_TAG = re.compile(r"""(<script\b[^>]*?\s+src=["'])/assets/site-stats\.js(?:\?[^"']*)?(["'])""", re.I)
 
 

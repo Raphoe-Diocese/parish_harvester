@@ -6,8 +6,9 @@
  * In-depth events (all cookie-free, no personal data, skipped on Do Not Track):
  *   pdf-open/<parish>  pdf-download/<diocese>  text-version/<page>
  *   share/<channel>  find-parish  signup-submit/<diocese>  outreach-click
- *   engaged-30s|2min|5min  (and /<path>)  visible-tab time on a page
- *   scroll-50 | scroll-90  (and /<path>)  how far down a page was read
+ *   visitor         sent on the first page of a visit; GoatCounter counts it once per person per visit
+ *   engaged-30s|2min|5min  visible-tab time on a page
+ *   scroll-50 | scroll-90  how far down a page was read
  * Does nothing if count.js is missing or blocked.
  */
 (function () {
@@ -36,6 +37,11 @@
   window.ppCount = dnt ? function () {} : send;
   if (dnt) return;
 
+  // How many people: GoatCounter's own total counts a person again on every page.
+  var from = "";
+  try { from = document.referrer ? new URL(document.referrer).host : ""; } catch (e) { /* no referrer */ }
+  if (from !== location.host) send("visitor", "Visitor");
+
   var PATH = location.pathname.replace(/\/index\.html$/, "/").slice(0, 80);
   function slug(s) { return String(s || "").toLowerCase().replace(/\.[a-z0-9]+$/, "").replace(/[^a-z0-9_-]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 60) || "other"; }
   function dioceseOf(pathname) {
@@ -48,10 +54,6 @@
     var parts = String(pathname || "").split("/").filter(Boolean);
     return slug(parts[parts.length - 1] || "other");
   }
-  // Both the total and the per-page variant, so the report has exact totals
-  // and the pages behind them.
-  function sendBoth(name, title) { send(name, title); send(name + PATH, title + " " + PATH); }
-
   var fromOutreach = window.__ppOutreach || (/[?&]from=parish-email\b/.test(location.search) ? "1" : "");
   if (fromOutreach) send("outreach-click", "Parish opened the outreach email link");
 
@@ -132,7 +134,7 @@
     if (document.visibilityState !== "visible") return;
     visible += 1;
     STEPS.forEach(function (st) {
-      if (visible >= st[0] && !fired[st[1]]) { fired[st[1]] = true; sendBoth(st[1], "Engaged " + st[1].slice(8)); }
+      if (visible >= st[0] && !fired[st[1]]) { fired[st[1]] = true; send(st[1], "Engaged " + st[1].slice(8)); }
     });
     if (visible >= 300 && tick) { clearInterval(tick); tick = null; }
   }
@@ -145,7 +147,7 @@
     var seen = (window.pageYOffset || document.documentElement.scrollTop || 0) + (window.innerHeight || 0);
     if (h < (window.innerHeight || 0) * 1.3) return; // short page: nothing to scroll
     [[0.5, "scroll-50"], [0.9, "scroll-90"]].forEach(function (d) {
-      if (!depth[d[1]] && seen / h >= d[0]) { depth[d[1]] = true; sendBoth(d[1], "Scrolled " + d[1].slice(7) + "%"); }
+      if (!depth[d[1]] && seen / h >= d[0]) { depth[d[1]] = true; send(d[1], "Scrolled " + d[1].slice(7) + "%"); }
     });
     if (depth["scroll-50"] && depth["scroll-90"]) window.removeEventListener("scroll", onScroll);
   }

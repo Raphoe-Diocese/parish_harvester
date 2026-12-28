@@ -15,6 +15,14 @@ Environment (all optional; a missing one just leaves its part out):
   GSC_SITE                   Search Console property, default https://www.parishpress.ie/
 
 Free: GoatCounter's API and the Search Console API cost nothing.
+
+What GoatCounter's numbers are (its own source, handlers/api.go; put right here on 28/12/2026):
+  * every count is people, once for each page they open: a reload does not count again;
+  * "total" of stats/total takes in our own events (30 seconds on the page, scrolled, PDF opened ...), so
+    page visits = total - total_events;
+  * "total" of stats/hits is only for the lines returned, 100 at most, events too: it is not the visitors;
+  * include_paths is one list with commas: when it is repeated, only one of them is read;
+  * people are counted by the "visitor" event of docs/assets/site-stats.js: once for each person in each visit.
 """
 from __future__ import annotations
 
@@ -87,10 +95,12 @@ def _pct(now: int, before: int) -> str:
     return f"{change:+.0f}%"
 
 
+VISITOR_EVENT = "visitor"
+VISITOR_SINCE = date(2026, 12, 29)  # the first whole day with the event
 DIOCESE_PREFIXES = ("dioceses", "parishes", "christmas", "events")
 ENGAGE = (("engaged-30s", "30 seconds"), ("engaged-2min", "2 minutes"), ("engaged-5min", "5 minutes"))
 SCROLL = (("scroll-50", "50% of page"), ("scroll-90", "90% of page"))
-EVENT_NAMES = [n for n, _ in ENGAGE + SCROLL] + [
+EVENT_NAMES = [VISITOR_EVENT, "signup/submit", "signup/box-seen"] + [n for n, _ in ENGAGE + SCROLL] + [
     "find-parish", "outreach-click", "share/native", "share/phone",
     "share/whatsapp", "share/facebook", "share/email", "share/copy", "share/copy-link", "share/x",
 ]
@@ -116,7 +126,8 @@ def normalize_path(path: str) -> str:
 def diocese_of(path: str) -> str:
     parts = [p for p in normalize_path(path).split("/") if p]
     if len(parts) >= 2 and parts[0] in DIOCESE_PREFIXES:
-        return parts[1]
+        name = parts[1].replace("_", "-")  # /parishes/cork_and_ross/ and /dioceses/cork-and-ross/ are one diocese
+        return {"galway": "galway-kilmacduagh-and-kilfenora", "ardagh": "ardagh-and-clonmacnoise"}.get(name, name)
     return ""
 
 
@@ -151,11 +162,8 @@ def merge_pages(pages: list[dict]) -> list[dict]:
 def _span(start: date, end: date, fmt: str = "full") -> str:
     if fmt == "date":
         return urlencode({"start": start.isoformat(), "end": (end + timedelta(days=1)).isoformat()})
-    # The API wants date-times; end is the exclusive midnight after the last day.
-    return urlencode({
-        "start": f"{start.isoformat()}T00:00:00Z",
-        "end": f"{(end + timedelta(days=1)).isoformat()}T00:00:00Z",
-    })
+    # The API wants date-times and takes in the whole hour of "end": 23:00 on the last day.
+    return urlencode({"start": f"{start.isoformat()}T00:00:00Z", "end": f"{end.isoformat()}T23:00:00Z"})
 
 
 class Reader:
@@ -173,7 +181,8 @@ class Reader:
         try:
             return self.get(url, self.headers)
         except Exception as exc:
-            note = f"GET {self.host}/api/v0/{path}?{query} failed: {_why(exc)}"
+            asked = query if len(query) <= 200 else query[:200] + "..."
+            note = f"GET {self.host}/api/v0/{path}?{asked} failed: {_why(exc)}"
             if note not in self.notes:
                 self.notes.append(note)
             if required:
@@ -181,10 +190,65 @@ class Reader:
             return None
 
 
+ROOT = Path(__file__).resolve().parent.parent
+
+
+def our_names(root: Path = ROOT) -> list[str]:
+    """Every page of the site and every small event it can send, by name: GoatCounter's own list of pages cannot be read
+    past its first 200 (it is put in order by name but paged by number)."""
+    docs = root / "docs"
+    pages = {f"/{p.relative_to(docs).as_posix()}" for folder in ("parishes", "bulletins") for p in (docs / folder).rglob("*.html")}
+    slugs = {diocese_of(f"/parishes/{p.name}/x") for p in (docs / "parishes").glob("*") if p.is_dir()} - {""}
+    slugs |= {p.name for p in (docs / "dioceses").glob("*") if p.is_dir()}
+    pages |= {f"/{part}{tail}" for part in ("dioceses", "christmas", "events", "new-year") for tail in ("", *(f"/{s}{x}" for s in slugs for x in ("", "/broadcast")))}
+    pages |= {"/", "/email", "/directory", "/upload", "/about", "/contacts"}
+    folders = {p.name for p in (docs / "parishes").glob("*") if p.is_dir()}
+    places = slugs | folders | {"other"}
+    parishes = {re.sub(r"(?:-ocr)?\.html$", "", p.rsplit("/", 1)[1]) for p in pages if p.startswith("/parishes/")} | {"other"}
+    events = {f"{kind}/{d}" for kind in ("signup-submit", "pdf-download") for d in places} | {f"{kind}/{k}" for kind in ("pdf-open", "text-version") for k in (*parishes, *places)}
+    return sorted(n for n in pages | events if "," not in n)
+
+
+def every_line(rd: "Reader", span: str, names: list[str]) -> tuple[list[dict], bool]:
+    """(the counts of the 800 busiest pages and events, and of all of ours by name, was everything asked for read)."""
+    got: dict[str, dict] = {}
+    whole = True
+
+    def add(payload: object) -> bool:
+        for h in (payload.get("hits") or []) if isinstance(payload, dict) else []:
+            if isinstance(h, dict) and h.get("path"):
+                got[str(h["path"])] = h
+        return isinstance(payload, dict)
+    for _ in range(8):
+        seen = ",".join(str(h["path_id"]) for h in got.values() if h.get("path_id"))
+        payload = rd.call("stats/hits", f"{span}&limit=100" + (f"&exclude_paths={seen}" if seen else ""))
+        before = len(got)
+        if not add(payload) or not payload.get("more") or len(got) == before:
+            break
+    batch: list[str] = []
+    for name in [*names, ""]:
+        if batch and (not name or len(batch) == 100 or sum(map(len, batch)) + len(name) > 5000):
+            whole &= add(rd.call("stats/hits", f"{span}&limit=100&path_by_name=true&include_paths=" + quote(",".join(batch), safe=",/")))
+            batch = []
+        batch.append(name)
+    return list(got.values()), whole
+
+
+def page_visits(total: object) -> int | None:
+    """Page visits without our own events, from stats/total."""
+    if not isinstance(total, dict) or total.get("total") is None:
+        return None
+    return max(0, int(total.get("total") or 0) - int(total.get("total_events") or 0))
+
+
+_SIZE_NAMES = {"phone": "Phones", "largephone": "Large phones, small tablets", "tablet": "Tablets and small laptops",
+               "desktop": "Computer monitors", "desktophd": "Computer monitors larger than HD", "unknown": "Unknown size"}
+
+
 def _named(payload: object) -> list[tuple[str, int]]:
     out: list[tuple[str, int]] = []
     for r in (payload.get("stats", []) if isinstance(payload, dict) else []):
-        name = str(r.get("name") or "").strip() if isinstance(r, dict) else ""
+        name = str(r.get("name") or _SIZE_NAMES.get(str(r.get("id") or ""), "")).strip() if isinstance(r, dict) else ""
         if name:
             out.append((name, _count(r)))
     return out
@@ -193,7 +257,7 @@ def _named(payload: object) -> list[tuple[str, int]]:
 def first_data_day(rd: "Reader", end: date, days: int = 120) -> str | None:
     """Earliest day in the last *days* days with any pageviews (None if unknown)."""
     saved = len(rd.notes)
-    payload = rd.call("stats/total", _span(end - timedelta(days=days), end) + "&daily=true")
+    payload = rd.call("stats/total", _span(end - timedelta(days=days), end))
     del rd.notes[saved:]  # optional probe: an unsupported option is not news
     rows = payload.get("stats", []) if isinstance(payload, dict) else []
     seen = sorted(str(r.get("day"))[:10] for r in rows if isinstance(r, dict) and r.get("day") and _count_daily(r) > 0)
@@ -201,14 +265,14 @@ def first_data_day(rd: "Reader", end: date, days: int = 120) -> str | None:
 
 
 def earlier_weeks(code: str, token: str, start: date, get: GetJson, notes: list[str], n: int = 6) -> list[tuple[str, str, int | None]]:
-    """Pageviews in each of the n 7-day windows before *start* (None = could not be read)."""
+    """Page visits in each of the n 7-day windows before *start* (None = could not be read)."""
     rd = Reader(code, token, get, notes)
     out = []
     for i in range(1, n + 1):
         e = start - timedelta(days=7 * (i - 1) + 1)
         s = e - timedelta(days=6)
         total = rd.call("stats/total", _span(s, e))
-        out.append((s.isoformat(), e.isoformat(), int(total.get("total") or 0) if isinstance(total, dict) and total.get("total") is not None else None))
+        out.append((s.isoformat(), e.isoformat(), page_visits(total)))
     return out
 
 
@@ -219,13 +283,16 @@ def _count_daily(row: dict) -> int:
         return 0
 
 
-def goatcounter_week(code: str, token: str, start: date, end: date, get: GetJson, notes: list[str] | None = None) -> dict:
-    """All GoatCounter numbers for start..end (any length of period)."""
+def goatcounter_week(code: str, token: str, start: date, end: date, get: GetJson, notes: list[str] | None = None,
+                     names: list[str] | None = None) -> dict:
+    """All GoatCounter numbers for start..end (any length of period).
+
+    ``names``: from our_names(); without them only the 100 busiest lines are read, enough for the totals."""
     notes = notes if notes is not None else []
     rd = Reader(code, token, get, notes)
     span = _span(start, end)
 
-    # Per-path visitors first: it also carries the period's visitor total. A 404 here
+    # The 100 busiest lines first: enough to go on with if the full list cannot be read. A 404 here
     # is retried with plain dates and no limit, then surfaced with the exact URL.
     hits_payload = None
     tries = [f"{span}&limit=100", f"{_span(start, end, 'date')}&limit=100", span]
@@ -238,6 +305,10 @@ def goatcounter_week(code: str, token: str, start: date, end: date, get: GetJson
     if not isinstance(hits_payload, dict):
         raise RuntimeError("the visitor list (stats/hits) could not be read")
     hits = hits_payload.get("hits", [])
+    if names:
+        hits, whole = every_line(rd, span, names)
+        if not whole:
+            notes.append("Not every page and event could be read: the smaller numbers are too low")
     pages = merge_pages([h for h in hits if isinstance(h, dict) and not h.get("event")])
     events = [h for h in hits if isinstance(h, dict) and h.get("event")]
 
@@ -245,15 +316,14 @@ def goatcounter_week(code: str, token: str, start: date, end: date, get: GetJson
     fixed = {}
     for h in events:
         fixed[str(h.get("path"))] = _count(h)
-    extra = rd.call("stats/hits", f"{span}&limit=100&path_by_name=true&" + "&".join(f"include_paths={n}" for n in EVENT_NAMES))
+    extra = rd.call("stats/hits", f"{span}&limit=100&path_by_name=true&include_paths=" + ",".join(EVENT_NAMES))
     for h in (extra.get("hits", []) if isinstance(extra, dict) else []):
         if isinstance(h, dict) and str(h.get("path")) in EVENT_NAMES:
             fixed[str(h.get("path"))] = max(fixed.get(str(h.get("path")), 0), _count(h))
 
-    pageviews = None
-    total = rd.call("stats/total", span)
-    if isinstance(total, dict) and total.get("total") is not None:
-        pageviews = int(total.get("total") or 0)
+    pageviews = page_visits(rd.call("stats/total", span))
+    visitors = fixed.get(VISITOR_EVENT) or None  # None: not counted in this period
+    visitors_whole = bool(visitors) and start >= VISITOR_SINCE
 
     top_refs = _named(rd.call("stats/toprefs", f"{span}&limit=20"))
     browsers = _named(rd.call("stats/browsers", f"{span}&limit=10"))
@@ -269,10 +339,6 @@ def goatcounter_week(code: str, token: str, start: date, end: date, get: GetJson
         return sum(_count(h) for h in events if str(h.get("path") or "").startswith(prefix))
 
     top_pages = sorted(pages, key=_count, reverse=True)
-    visitors = hits_payload.get("total") if isinstance(hits_payload, dict) else None
-    if visitors is None:  # older payloads: fall back to the sum over paths
-        visitors = sum(_count(h) for h in pages)
-    visitors = int(visitors or 0)
 
     dioceses: dict[str, int] = {}
     for h in pages:
@@ -296,7 +362,7 @@ def goatcounter_week(code: str, token: str, start: date, end: date, get: GetJson
     scroll = {name: fixed.get(name, 0) for name, _ in SCROLL}
 
     def share_of(n: int) -> float | None:
-        return round(min(n, visitors) / visitors * 100, 1) if visitors else None
+        return round(min(n, visitors) / visitors * 100, 1) if visitors and visitors_whole else None
 
     def title_pairs(items: list[dict], n: int) -> list[tuple[str, str, int]]:
         return [(str(h.get("title") or h.get("path")), str(h.get("path")), _count(h)) for h in items[:n]]
@@ -304,14 +370,18 @@ def goatcounter_week(code: str, token: str, start: date, end: date, get: GetJson
     return {
         "first_data_day": first_data_day(rd, end),
         "visitors": visitors,
+        "visitors_whole": visitors_whole,
+        "visitors_due": start >= VISITOR_SINCE,
         "pageviews": pageviews,
+        "counted": round(min(1.0, sum(map(_count, pages)) / pageviews) * 100, 1) if pageviews and names else None,
         "top_pages": title_pairs(top_pages, 20),
         "top_refs": top_refs[:15],
-        "pdf_opens": ev_sum("pdf/") + ev_sum("pdf-open/"),
+        "pdf_opens": ev_sum("pdf-open/"),  # not "pdf/" as well: that is the same click again
         "pdf_downloads": ev_sum("pdf-download/"),
         "text_versions": ev_sum("text-version/"),
-        "shares": sum(count for name, count in fixed.items() if name.startswith("share/")),
-        "signups": ev_sum("signup-submit/"),
+        "shares": sum({**{str(h.get("path")): _count(h) for h in events if str(h.get("path") or "").startswith("share/")},
+                       **{name: count for name, count in fixed.items() if name.startswith("share/")}}.values()),
+        "signups": fixed.get("signup/submit", 0),  # really sent; "signup-submit/" is every press of the button, mistakes too
         "find_parish": fixed.get("find-parish", 0),
         "outreach_clicks": fixed.get("outreach-click", 0),
         "top_parishes": title_pairs(ranked("/parishes/"), 10),
@@ -394,17 +464,34 @@ def _since(first: str | None, start: date, end: date) -> str:
     return ""
 
 
+def _people(gc: dict) -> str:
+    """The number of visitors, or why there is none."""
+    since = f"{VISITOR_SINCE.strftime('%d/%m/%Y')}"
+    if not gc.get("visitors"):
+        if gc.get("visitors_due"):
+            return "could not be read"
+        least = max([0, *gc.get("engaged", {}).values(), *gc.get("scroll", {}).values()])
+        return f"at least {least:,}, the people who read half a page or stayed 30 seconds (everybody is counted from {since})" if least else f"not counted before {since}"
+    return f"{gc['visitors']:,}" + ("" if gc.get("visitors_whole", True) else f" since {since}, when the count of people began")
+
+
+def _parts(rows: list[tuple[str, int]], n: int) -> str:
+    """"Ireland 85%, United Kingdom 14%": these lists mix pages and events, so only the shares mean anything."""
+    whole = sum(c for _name, c in rows) or 1
+    return ", ".join(f"{name} {c / whole * 100:.0f}%" if c / whole >= 0.01 else f"{name} under 1%" for name, c in rows[:n])
+
+
 def advertising_section(ads: dict | None, label: str, note: str = "") -> list[str]:
     if not ads:
         return []
     eng = ads.get("engaged_share", {}).get("engaged-30s")
     lines = ["## Advertising numbers", f"_{label}{note}_", "",
-             f"- Unique visitors: **{ads['visitors']:,}**",
-             f"- Pageviews: **{ads['pageviews']:,}**" if ads.get("pageviews") is not None else "- Pageviews: not available",
-             f"- Visits staying 30 seconds or more: **{_share(eng)}**",
+             f"- Visitors: **{_people(ads)}**",
+             f"- Page visits: **{ads['pageviews']:,}**" if ads.get("pageviews") is not None else "- Page visits: not available",
+             f"- Visitors staying 30 seconds or more: **{_share(eng)}**",
              f"- Phone share of visits: **{_share(ads.get('phone_share'))}** (from {ads.get('phone_share_source', 'screen sizes')})"]
     if ads.get("dioceses"):
-        lines.append("- Top 5 dioceses by visitors: " + ", ".join(f"{diocese_name(d)} ({n:,})" for d, n in ads["dioceses"][:5]))
+        lines.append("- Top 5 dioceses by page visits, at least: " + ", ".join(f"{diocese_name(d)} ({n:,})" for d, n in ads["dioceses"][:5]))
     if ads.get("email_visits"):
         lines.append(f"- Visits from the Sunday email: {ads['email_visits']:,}")
     return lines + [""]
@@ -431,9 +518,9 @@ def render(end: date, gc_now: dict | None, gc_before: dict | None, gsc: dict | N
     if gc_now is not None:
         first = gc_now.get("first_data_day")
         lines += advertising_section(ads if ads is not None else gc_now, ads_label, _since(first, ads_start, ads_end))
-        before = (gc_before or {}).get("visitors", 0)
-        prev_text = f"{prev} {before:,}, {_pct(gc_now['visitors'], before)}"
-        if gc_before is None:
+        now, before = gc_now.get("pageviews"), (gc_before or {}).get("pageviews")
+        prev_text = f"{prev} {before or 0:,}, {_pct(now or 0, before or 0)}"
+        if gc_before is None or before is None:
             prev_text = f"{prev} could not be read"
         elif not before and first and date.fromisoformat(first) > prev_end:
             prev_text = f"{prev} {_dm(prev_start)} to {_dm(prev_end)}: no data, counting began {_dm(date.fromisoformat(first))}"
@@ -441,57 +528,57 @@ def render(end: date, gc_now: dict | None, gc_before: dict | None, gsc: dict | N
         if weeks and not first:
             known = [w for w in weeks if w[2] is not None]
             if known and not any(w[2] for w in known):
-                prev_text = f"{prev}: GoatCounter recorded no pageviews in any of the {len(known)} weeks before this one"
+                prev_text = f"{prev}: GoatCounter recorded no page visits in any of the {len(known)} weeks before this one"
         lines.append(f"## {span_label}")
         lines.append("")
-        lines.append(
-            f"**Visitors: {gc_now['visitors']:,}** ({prev_text}) · "
-            f"PDF opens {gc_now['pdf_opens']:,} · shares {gc_now['shares']:,}"
-        )
+        people = (gc_before or {}).get("visitors") if (gc_before or {}).get("visitors_whole") else None
+        lines.append(f"**Visitors: {_people(gc_now)}**" + (f" ({prev} {people:,}, {_pct(gc_now['visitors'], people)})" if people and gc_now.get("visitors_whole") else ""))
+        lines.append(f"**Page visits: {now:,}** ({prev_text})" if now is not None else "Page visits: could not be read")
         if weeks:
-            lines.append("Pageviews in the weeks before (oldest first): " + ", ".join(
+            lines.append("Page visits in the weeks before (oldest first): " + ", ".join(
                 f"{_dm(date.fromisoformat(s))[:5]} {'?' if n is None else f'{n:,}'}" for s, _e, n in reversed(weeks)))
-        if gc_now.get("pageviews") is not None:
-            pb = (gc_before or {}).get("pageviews")
-            lines.append(f"Pageviews: {gc_now['pageviews']:,}" + (f" ({prev} {pb:,}, {_pct(gc_now['pageviews'], pb)})" if pb is not None else ""))
         lines.append(
-            f"Actions: PDF downloads {gc_now.get('pdf_downloads', 0):,} · text-version opens {gc_now.get('text_versions', 0):,} · "
-            f"sign-ups {gc_now.get('signups', 0):,} · Find-your-parish uses {gc_now.get('find_parish', 0):,} · "
+            f"Actions: sign-ups sent in, before confirming {gc_now.get('signups', 0):,} · PDFs opened {gc_now['pdf_opens']:,} · PDFs downloaded {gc_now.get('pdf_downloads', 0):,} · "
+            f"text versions opened {gc_now.get('text_versions', 0):,} · shares {gc_now['shares']:,} · Find-your-parish uses {gc_now.get('find_parish', 0):,} · "
             f"parish outreach clicks {gc_now.get('outreach_clicks', 0):,}")
         if gc_now.get("top_pages"):
-            lines += ["", "Top 20 pages (visitors):"]
+            lines += ["", "Top 20 pages (page visits):"]
             lines += [f"{i}. {path} — {n:,}" for i, (_t, path, n) in enumerate(gc_now["top_pages"], 1)]
         if gc_now.get("dioceses"):
-            lines += ["", "## By diocese (visitors per page, added up; a visitor who reads two pages counts twice)", ""]
-            lines += _table(["Diocese", "Visitors"], [[diocese_name(d), n] for d, n in gc_now["dioceses"][:15]])
+            lines += ["", "## By diocese (page visits)", ""]
+            if (gc_now.get("counted") or 100) < 99:
+                lines += [f"_At least this many: {100 - gc_now['counted']:.0f}% of this period's page visits could not be matched to a page, nearly all of them pages opened by very few people._", ""]
+            lines += _table(["Diocese", "Page visits"], [[diocese_name(d), n] for d, n in gc_now["dioceses"][:15]])
         if gc_now["top_parishes"]:
             lines += ["", "Top parish pages:"]
             lines += [f"{i}. {title_} — {n:,}" for i, (title_, _path, n) in enumerate(gc_now["top_parishes"], 1)]
         if gc_now.get("top_refs"):
-            lines += ["", "Top referrers (pageviews, not visitors): " + ", ".join(f"{name} ({n})" for name, n in gc_now["top_refs"])]
+            lines += ["", "Where people come from, when their browser says (many do not): " + _parts(gc_now["top_refs"], 12)]
         if gc_now.get("countries"):
-            lines += ["", "Countries (hits): " + ", ".join(f"{name} ({n})" for name, n in gc_now["countries"])]
+            lines += ["", "Countries: " + _parts(gc_now["countries"], 10)]
         if gc_now.get("sizes"):
-            lines += ["", f"Devices, hits (phone share {_share(gc_now.get('phone_share'))}): " + ", ".join(f"{name} ({n})" for name, n in gc_now["sizes"])]
+            lines += ["", f"Screens (phone share {_share(gc_now.get('phone_share'))}): " + _parts(gc_now["sizes"], 6)]
         if gc_now.get("browsers"):
-            lines.append("Browsers (hits): " + ", ".join(f"{name} ({n})" for name, n in gc_now["browsers"][:8]))
+            lines.append("Browsers: " + _parts(gc_now["browsers"], 8))
         if gc_now.get("systems"):
-            lines.append("Systems (hits): " + ", ".join(f"{name} ({n})" for name, n in gc_now["systems"][:8]))
+            lines.append("Systems: " + _parts(gc_now["systems"], 8))
         lines += ["", "## Visits from the Sunday email", ""]
         if gc_now.get("email_campaigns"):
             lines.append(f"{gc_now['email_visits']:,} visits: " + ", ".join(f"{n} ({c})" for n, c in gc_now["email_campaigns"][:10]))
         else:
             lines.append("None recorded in this period.")
-        lines += ["", "## Engagement (share of visitors; GoatCounter gives buckets, not exact time on page)", ""]
+        lines += ["", "## How long people stay (each person once per visit; steps, not exact times)", ""]
         rows = [[lbl, gc_now["engaged"][k], _share(gc_now["engaged_share"][k])] for k, lbl in ENGAGE]
         rows += [[f"Scrolled to {lbl}", gc_now["scroll"][k], _share(gc_now["scroll_share"][k])] for k, lbl in SCROLL]
-        lines += _table(["Stayed / scrolled", "Visitors", "Share"], rows)
+        lines += _table(["Stayed / scrolled", "People", "Share of visitors"], rows)
         if gc_now["top_searches"]:
             lines += ["", "Top searches: " + ", ".join(f"{term} ({n})" for term, n in gc_now["top_searches"])]
     if gc_now is not None:
-        lines += ["", "_How to read GoatCounter: it counts only people whose browser runs the page's counter script, so it misses visitors with ad or tracker blockers, "
+        lines += ["", "_How to read this: a visitor is one person in one visit, however many pages they read. A page visit is one person opening one page; reloading it does not count again. "
+                  "GoatCounter counts only people whose browser runs the page's counter script, so it misses visitors with ad or tracker blockers, "
                   "people who leave before the page loads, and PDFs opened directly from Google or from the files site (those never run a page script). "
-                  "Google Search Console counts every click, so its number is always higher. Referrer, country, browser and system lists count pageviews, not visitors._"]
+                  "People whose browser asks not to be tracked are in the page visits but not in the visitors. Reports made before 28/12/2026 called the 100 busiest lines 'visitors', "
+                  "with our own clicks and scrolls added in: those numbers were wrong and must not be used._"]
     if gsc is not None:
         lines += ["", f"**Google search, same period ({_dm(start)} to {_dm(end)}): {gsc['clicks']:,} clicks, {gsc['impressions']:,} impressions**"]
         if gsc["top_queries"]:
@@ -501,11 +588,11 @@ def render(end: date, gc_now: dict | None, gc_before: dict | None, gsc: dict | N
     return "\n".join(lines) + "\n"
 
 
-def _read_goatcounter(code, token, start, end, get, notes):
+def _read_goatcounter(code, token, start, end, get, notes, names=None):
     """None (with a note) if even the main call failed; else the numbers."""
     local: list[str] = []
     try:
-        data = goatcounter_week(code, token, start, end, get, local)
+        data = goatcounter_week(code, token, start, end, get, local, names)
     except Exception as exc:  # pragma: no cover - defensive
         local.insert(0, "GoatCounter not read: " + str(exc))
         data = None
@@ -535,7 +622,8 @@ def main(argv: list[str] | None = None, get: GetJson = http_get_json) -> int:
     code = os.environ.get("GOATCOUNTER_CODE", "").strip() or "parishpress"
     token = os.environ.get("GOATCOUNTER_API_TOKEN", "").strip()
     if token:
-        gc_now = _read_goatcounter(code, token, start, end, get, notes)
+        names = our_names()
+        gc_now = _read_goatcounter(code, token, start, end, get, notes, names)
         if gc_now is not None:
             gc_before = _read_goatcounter(code, token, prev_start, prev_end, get, notes)
             try:
@@ -543,7 +631,7 @@ def main(argv: list[str] | None = None, get: GetJson = http_get_json) -> int:
             except Exception:  # pragma: no cover - optional context
                 pass
             if args.period == "week":  # advertisers ask for monthly figures
-                ads = _read_goatcounter(code, token, end - timedelta(days=29), end, get, notes)
+                ads = _read_goatcounter(code, token, end - timedelta(days=29), end, get, notes, [n for n in names if n.startswith("/")])
         if gc_now is None and any(" 404" in n for n in notes):
             notes.append(f"A 404 means GoatCounter found no such site or path: check the site code '{code}' "
                          f"and that the API token was made on {code}.goatcounter.com")
