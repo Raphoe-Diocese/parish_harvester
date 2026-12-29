@@ -1,10 +1,10 @@
-# Run tests — run 52561806660
+# Run tests — run 52570655118
 
-- Title: What's On for every diocese: a small AI reader points, the code check…
-- Event: push · branch main · commit f479286d
-- Started: 2026-12-29T16:17:13Z · updated: 2026-12-29T16:25:03Z
+- Title: Handover for the overseer, and the gameplan brought up to date
+- Event: pull_request · branch claude/handover-2912 · commit be19723d
+- Started: 2026-12-29T17:04:58Z · updated: 2026-12-29T17:11:28Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/52561806660
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/52570655118
 
 ## Jobs
 
@@ -13,4 +13,4 @@
 ## Warnings and errors (0)
 
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/52561806660) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/52570655118) for details.
