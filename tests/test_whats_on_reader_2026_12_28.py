@@ -490,6 +490,9 @@ def test_a_day_under_a_saints_name_heads_what_is_printed_under_it():
     ("ADORATION / The Adoration Chapel will be closed from Wednesday 23rd December and will reopen on Monday, 4th January. / Adoration on Sunday in St Olaf's Church will continue as normal.", "Adoration in St Olaf's Church",
      "Adoration on Sunday in St Olaf's Church will continue as normal", "every sunday", {"weekly": ["sunday"]}),
     ("Contact Quill: 01 2345678 / Relax Yoga: Thursday 7.00pm - 8.00pm. / T.L.C. / We return with our wool and needles on / Wednesday 6th January", "Relax Yoga", "Thursday 7.00pm - 8.00pm", "every thursday", {"weekly": ["thursday"]}),
+    *((f"YOGA / Mondays at 7pm in Fernhill Hall. {more}", "Yoga", "Mondays at 7pm", "every monday", {"weekly": ["monday"], **also}) for more, also in (
+        ("Yoga continues as usual. No Yoga on Monday 11th January.", {"but": True}), ("Yoga continues as usual. No class on Monday 4th January.", {"but": True}), ("/ PILATES / 10-week course from 18th January, Mondays 8pm.", {}),
+        ("Our 6-week Art course starts Thursday 14th January.", {}), ("The Youth Club resumes on Friday 15th January.", {}), ("Bowls resumes Monday 18th January.", {}), ("The class resumes on Monday 18th January.", {"from": "2027-01-18"}))),
     ("YOGA / Thursday 7.00pm - 8.00pm. / Classes resume on Monday 4th January.", "Yoga", "Thursday 7.00pm - 8.00pm", "every thursday", {"weekly": ["thursday"], "from": "2027-01-04"}),
     ("SET DANCING / Fridays in November and December, 8pm.", "Set Dancing", "Fridays in November and December, 8pm", "every friday", "note"),
     ("SENIORS CLUB / The first Friday of each month, 2pm.", "Seniors Club", "Friday of each month, 2pm", "every friday", {"monthly": "first friday"}),
@@ -555,7 +558,7 @@ def test_a_date_for_something_else_is_not_the_day_it_is_on(notice, name, quote, 
     ("Moving Parents And Children Together (M-PACT)", "Moving Parents And Children Together (M-PACT) every Friday 8pm.", False), ("Separated and Divorced Group", "Separated and Divorced Group every Friday 8pm.", False),
     *((name, f"{name} every Friday 8pm in the Centre.", False) for name in (
         "Parish Pastoral Council", "Finance Committee AGM", "PPC Meeting", "Hall Committee Meeting", "Liturgy Group meets", "Christmas Raffle", "Monster Draw Night", "Weekly 50/50", "Club Lotto Draw",
-        "Vigil Mass", "First Friday Mass", "Sunday Mass", "New Year's Day Mass", "Christmas Novena Mass", "Parish Assembly Core Group", "Parish Pastoral Area Council", "Cemetery Committee", "Board of Management", "PPC will meet", "Synodal Core Team", "Christmas Hamper Draw", "200 Club", "Church Cleaning", "Readers Meeting")),
+        "Mass in St Pio Church", "Vigil Mass", "First Friday Mass", "Sunday Mass", "New Year's Day Mass", "Christmas Novena Mass", "Parish Assembly Core Group", "Parish Pastoral Area Council", "Cemetery Committee", "Board of Management", "PPC will meet", "Synodal Core Team", "Christmas Hamper Draw", "200 Club", "Church Cleaning", "Readers Meeting")),
     *((name, f"{name} every Friday 8pm in the Centre.", True) for name in (
         "Mass with Bishop Plume", "Mass of Thanksgiving", "Mass of Appreciation for Parish Volunteers", "Taizé Mass", "Sensory Friendly Mass", "Mass for the Sick", "First Holy Communion Mass", "Confirmation Mass", "Mass in Portuguese",
         "Midnight Mass to welcome the New Year", "St Padre Pio Mass", "Teas after 10am Mass", "Active Retired Group party and Mass", "Family Meditation, Children's Liturgy Group", "Morning Prayer before Mass", "Bingo and Raffle Night", "Table Quiz and Draw", "Carol Service & Parish Raffle", "Community Council Coffee Morning", "Prize Bingo")),
@@ -606,6 +609,8 @@ def test_last_weeks_timetable_and_a_trip_that_has_left_are_not_shown():
 
 def test_what_belongs_to_the_mass_lists_or_only_fills_a_line_is_cut():
     assert _shown("Thu 31st December 9.30 am - Thanksgiving Mass to End the Year / Plume & McTallow families", "Thanksgiving Mass to End the Year", "Thu 31st December 9.30 am", "2026-12-31")[1].count("Tallow") == 0
+    assert "With the Tallow and Fennel families" in _shown("CONCERT / Friday 8th January 8pm after the vigil Mass. / With the Tallow and Fennel families", "Concert", "Friday 8th January 8pm", "2027-01-08")[1]
+    assert "Oakhill Church" in _shown("NOVENA / Friday 8th January 8pm. Mass intentions may be left in the basket. Oakhill Church.", "Novena", "Friday 8th January 8pm", "2027-01-08")[1]
     assert "*" not in _shown("******************** / Friday 8th January 8pm Bingo in the Hall ----------", "Bingo", "Friday 8th January 8pm", "2027-01-08")[1]
     assert _shown("Morning Prayer & Holy Hour / Mass Intentions for week commencing 21st December", "Morning Prayer & Holy Hour", "Mass Intentions for week commencing 21st December", "?")[0] is None
 
@@ -627,6 +632,7 @@ def test_the_end_of_another_notice_is_cut_and_the_events_own_words_are_not():
         assert said("Bingo in the Hall, Friday 8th January 8pm.", business, "Thanks to all.") == "Bingo Bingo in the Hall, Friday 8th January 8pm."
         assert said(f"{business} Thanks to all who help us with that.", "Bingo in the Hall, Friday 8th January 8pm.") == "Bingo Bingo in the Hall, Friday 8th January 8pm."
     for its in ("Bingo dues can be paid at the door.", "Join us in person or by webcam.", "The money goes to the", "Thanks to all who help us with that."):
+        assert "Fernhill Hall" in said("Bingo, Friday 8th January 8pm.", "Contacts", "Quill 087 1234567", "Fernhill Hall.")
         assert "Venue Fernhill Hall" in said("Bingo, Friday 8th January 8pm.", "Contact", "Quill 087 1234567", "Venue Fernhill Hall.")
         assert "Admission 10 euro" in said("Bingo, Friday 8th January 8pm.", "Weekly collection boxes for the hospice will be there.", "Venue: Fernhill Hall. Admission 10 euro.")
         assert its in said("Bingo in the Hall, Friday 8th January 8pm.", *([its] if its != "The money goes to the" else [its, "Society of St Vincent de Paul."]))

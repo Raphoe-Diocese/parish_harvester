@@ -75,7 +75,8 @@ The other dioceses' sets together (A to F, 144 newsletters): 710 of 729 events =
 | 4 (29/12) | 100 | 4: weekly things that had not begun again ("resumes on 14 January", further down the notice or in another box) |
 | 5 (29/12) | 140 | 3: two said "from" a day that belonged to the thing beside them, one had its date printed two ways |
 
-So expect one or two in a hundred, not none. The last lot's faults are mended too (not the one that the newsletter prints two ways). Reviewers also tried some 300 awkward notices
+The last two lots were drawn at random: 7 wrong in 240, about 3 in a hundred. Six of the seven are mended (not the one that the newsletter prints two ways), but nothing was measured after that,
+so reckon with 2 or 3 in a hundred, most of them a weekly thing shown a week too early or too late. Reviewers also tried some 300 awkward notices
 (cancelled, moved, "week from Friday", closing dates, names, support groups ...): what came out wrong was mended and is a test now, but for a few that are far-fetched or left on purpose.
 The marks miss a little on both sides: some "missed" ones are on the page in other words, and support groups and draws are left out on purpose.
 

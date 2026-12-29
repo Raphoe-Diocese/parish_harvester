@@ -414,7 +414,7 @@ def _without_others(lines: list[str], at: int, name: str, day: str, quote: str, 
         if _NEW_NOTICE.match(lines[n]) and not (what and what in _squeeze(lines[n])) and over.search(lines[n - 1]) and whole(starts[n]):
             end = starts[n]
             break
-        if m := _BUSINESS.search(lines[n]):
+        if (m := _BUSINESS.search(lines[n])) and (not re.match(r"\W*contacts\W*$", lines[n], re.I) or re.search(r"\b(?:Fr|Rev|Canon|Deacon|P\.?P|C\.?C|[Pp]arish|[Ss]acrist\w+|[Pp]riest)\b", " ".join(lines[n + 1:n + 2]))):
             opens = max(c for c in cuts if c <= starts[n] + m.start())  # where that sentence begins: here, or on a line above
             fresh = re.match(r"\W*[A-ZÁÉÍÓÚ]", lines[n]) and not re.search(r"(?:,|\b(?:the|and|or|of|to|at|in|on|for|with|by|from|an?|our|your|their|is|are|will|be|via|happy))\s*$", lines[n - 1], re.I)
             cut = opens if opens >= starts[n] or not fresh else starts[n]
@@ -670,7 +670,7 @@ def _as_printed(when: dict, name: str, day: str, quote: str, text: str, issue: d
 
 
 _AS_USUAL = re.compile(r"\b(?:continu\w+|remains?|go(?:es)? ahead|is on|be on|on) (?:on )?as (?:normal|usual)\b", re.I)
-_OF_IT = re.compile(r"\W*(?:it|this|the|these|all|our|we (?:will|are|resume|return|start|begin|meet)\b(?! with)|class(?:es)?|sessions?|group|will|next|now|resum\w*|re-?start\w*|return\w*|back|start\w*|begin\w*|commenc\w*|re-?open\w*|first|please note|note)\b", re.I)  # a sentence that goes on about the thing just named
+_OF_IT = re.compile(r"\W*(?:it|(?:this|the|these|all|our)(?: (?:new|next|first|weekly))? (?:class(?:es)?|sessions?|group|club|course|programme|activities|season|term)|we (?:will|are|resume|return|start|begin|meet)\b(?! with)|class(?:es)?|sessions?|group|will|next|now|resum\w*|re-?start\w*|return\w*|back|start\w*|begin\w*|commenc\w*|re-?open\w*|first|please note|note)\b", re.I)  # a sentence that goes on about the thing just named
 _CLASSES = re.compile(r"\b(?:courses?|class(?:es)?|programmes?|series|terms?|lessons?|lectures?|workshops?|seasons?)\b", re.I)
 
 
@@ -680,11 +680,12 @@ def _with_its_breaks(when: dict, name: str, day: str, text: str, issue: date, to
     said = _sentences(text)
     its = [n for n, x in enumerate(said) if what and what in _squeeze(x) or day and printed(day, x)]
     begins, off, asked = [], False, {dates_.NAMES.index(d) for d in when["weekly"]}
-    if any(_AS_USUAL.search(said[n]) for n in its):
-        return when  # "Adoration on Sunday in St Olaf's will continue as normal", though the chapel is closed
+    usual = any(_AS_USUAL.search(said[n]) for n in its)  # "Adoration on Sunday in St Olaf's will continue as normal", though the chapel is closed
+    akin = lambda x: any(_squeeze(w)[:4] in _squeeze(name) for w in _acts(x))  # "Card Drive ... No cards on Friday"
     for n, x in enumerate(said):
-        near = n in its or n - 1 in its or bool(_ALL_OF_IT.search(x))
-        if not near and about_another(x):
+        all_of_it = bool(_ALL_OF_IT.search(x)) and (not _acts(x) - _acts(name) or akin(x))
+        near = n in its or n - 1 in its and (not about_another(x) or akin(x)) or all_of_it
+        if not near and about_another(x) or usual and all_of_it:
             continue  # another thing in the same notice
         if (m := _COURSE.search(x)) and (days := [d for d, _, ok in dates_.mentions(x[m.start():m.end() + 60], issue) if ok and d.weekday() in asked]):
             begins.append(days[0])  # "8-Week Training Programme 4th January, every Monday 7pm"
@@ -912,7 +913,7 @@ def owner_leaves_out(name: str, text: str) -> bool:
     own = next((x for x in notices_.sentences(text) if printed(name, x)), name)
     help_ = lambda words: notices_.SUPPORT.search(words) or gate_._HELP.search(words) or _SUPPORT.search(words)
     return bool(help_(name) or _AFFECTED.search(own) or help_(own) and not (gate_._act(name) and not re.search(r"\b(?:meetings?|groups?)\W*$", name, re.I)) or (gate_._GROUPS.search(re.sub(r"\bchildren.s liturgy(?: group)?\b", " ", name, flags=re.I)) or _COMMITTEE.search(name)) and not gate_._INVITED.search(text)
-                or gate_.NAMES.search(name) or _for_whom(name, set()) != name and _LATE.search(own) and (_MASS.search(name) or _PRAYED.search(name)) or _MASS.search(name) and not _MORE_THAN_MASS.search(name) or _NOT_ONE.search(name) and not (_MASS.search(name) and re.search(r"\b(?:thanksgiving|appreciation)\b", name, re.I))
+                or gate_.NAMES.search(name) or _for_whom(name, set()) != name and _LATE.search(own) and (_MASS.search(name) or _PRAYED.search(name)) or _MASS.search(name) and not _MORE_THAN_MASS.search(re.sub(r"\bst\.? \w+(?:.s)? (?:church|chapel|cathedral|oratory)\b", " ", name, flags=re.I)) or _NOT_ONE.search(name) and not (_MASS.search(name) and re.search(r"\b(?:thanksgiving|appreciation)\b", name, re.I))
                 or (gate_._DRAW.search(name) or _A_DRAW.search(name)) and not _MORE_THAN_A_DRAW.search(name))
 
 
@@ -1063,7 +1064,7 @@ def _one_card(made: list[dict]) -> list[dict]:
     return out
 
 
-_TWO = re.compile(rf"\b(1st|first|2nd|second|3rd|third)\s*(?:,|&|and|\+|/)\s*(2nd|second|3rd|third|4th|fourth|last)\s+({dates_.WDW})(?![a-rt-z])", re.I)
+_TWO = re.compile(rf"\b(1st|first|2nd|second|3rd|third|4th|fourth|last)\s*(?:,|&|and|\+|/)\s*(2nd|second|3rd|third|4th|fourth|last)\s+({dates_.WDW})(?![a-rt-z])", re.I)
 
 
 def _monthly(which: str, weekday: str, text: str) -> str | None:
@@ -1075,8 +1076,8 @@ def _monthly(which: str, weekday: str, text: str) -> str | None:
     return f"{which} {weekday}" if which else None
 
 
-_FAMILIES = re.compile(r"(?:^|[\s,;:–-]+)(?:[A-ZÁÉÍÓÚ][\w’'-]+, )*[A-ZÁÉÍÓÚ][\w’'-]+ (?:&|and) [A-ZÁÉÍÓÚ][\w’'-]+ [Ff]amil(?:y|ies)\W*$")
-_INTENTIONS = re.compile(r"\bmass intentions\b", re.I)
+_FAMILIES = re.compile(r"(?:^|(?<!\bthe)(?<!\bThe)(?<!\bwith)(?<!\bby)[\s,;:–-]+)(?:[A-ZÁÉÍÓÚ][\w’'-]+, )*[A-ZÁÉÍÓÚ][\w’'-]+ (?:&|and) [A-ZÁÉÍÓÚ][\w’'-]+ [Ff]amil(?:y|ies)\W*$")
+_INTENTIONS = re.compile(r"\bmass intentions?(?: (?:for|of|this|next|week)\b|\W*$)", re.I)
 _STARS = re.compile(r"[*_=~•·.…-]{6,}")
 
 
@@ -1087,7 +1088,7 @@ def _clean(name: str, lines: list[str], quote: str, prayer: bool, listed: bool, 
     name = _MEMORY.sub("", name).strip(" ,;:") or name
     quote = "" if _INTENTIONS.search(quote) else quote
     asked = bool(quote) and _said(quote, " ".join(lines))
-    lines = [_STARS.sub(" ", _FAMILIES.sub("", l) if of_a_mass else l).strip() for l in lines if not _INTENTIONS.search(l)]
+    lines = [_STARS.sub(" ", _FAMILIES.sub("", l) if prayer or _MASS.search(name) else l).strip() for l in lines if not _INTENTIONS.search(l)]
     lines = [x for l in lines if l and not (of_a_mass and _names_only(l)) if (x := _no_support(l)) and not (_SUPPORT.search(x) and len(x) < 60)]
     lines = [x for l in _MEMORY.sub("", "\n".join(lines)).split("\n") if (x := re.sub(r"^\W*[,.]\s*", "", l)).strip()]
     lines = gate_.without_names(lines)
