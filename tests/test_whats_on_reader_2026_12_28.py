@@ -130,6 +130,12 @@ def test_a_day_is_not_borrowed_across_another_days_heading():
     ("2026-12-31", "Wed 30 Thu 31 + 6.30pm", "", {"note": reader.SEE}),  # the head of two columns
     ("2026-12-31,2027-01-01", "11.30 on New Year's Eve and conclude at 12.05 on New Year's Day", "", {"date": "2026-12-31"}),
     ("2027-12-26", "St. Stephen's Day at 11am", "", None),  # the one just gone, not next year's
+    ("2027-01-01", "12.30pm", "New Year's Day Swim, 12.30pm", {"date": "2027-01-01"}),  # the day is in its name
+    ("2026-12-31", "11:30pm", "A ceremony will begin at 11:30pm on New Year's Eve and conclude at 12:05am on New Year's Day", {"date": "2026-12-31"}),
+    ("2026-12-31", "8pm", "New Year's Eve dance. New Year's Day swim. 8pm", {"note": reader.SEE}),  # which of the two?
+    ("2027-07-17", "Saturday 17th July at 5pm", "Graveyard Masses 2027", {"date": "2027-07-17"}),
+    ("2026-12-31", "Thu 31 Dec 3pm", "", {"date": "2026-12-31"}),
+    ("every wednesday,thursday", "Weds and Thu 7pm", "", {"weekly": ["wednesday", "thursday"]}),
 ])
 def test_the_day(say, quote, about, when):
     assert reader.day_of(say, quote, about, ISSUE, TODAY) == when
@@ -162,6 +168,15 @@ def test_in_a_timetable_a_day_stands_over_its_things():
     assert _one([["Sunday 9.30am", "Prayer Service", "Tuesday 10am"]], "Prayer", "Prayer Service | Sunday 9.30am | every sunday") == "?"
 
 
+def test_an_hour_under_one_day_is_not_the_next_days():
+    list_ = [["6th December", "7pm Evening Prayer", "13th December", "Children's Mass at noon", "7pm Advent Song, with the school choir", "20th December", "7pm Carols by candlelight"]]
+    found = _found(*list_)
+    made = _made(found, "1 | Advent Song | 7pm + 20th December | 2026-12-20", date(2026, 11, 29), date(2026, 11, 30))
+    assert "note" in made[0]["when"] and "20th" not in " ".join(made[0]["lines"])  # nor is the day we turned down printed under its name
+    made = _made(found, "1 | Advent Song | 13th December + 7pm | 2026-12-13", date(2026, 11, 29), date(2026, 11, 30))
+    assert made[0]["when"]["date"] == "2026-12-13"
+
+
 def test_a_line_that_names_the_church_settles_it():
     boxes = [["ADORATION", "OAKHILL: Monday 5pm to 6pm", "OAKHILL: Tuesday 8pm to 9pm", "ELMFIELD: Wednesday 8pm to 9pm"]]
     assert _one(boxes, "ADORATION", "Adoration, Elmfield | Wednesday 8pm to 9pm | every wednesday") == {"weekly": ["wednesday"]}
@@ -188,6 +203,36 @@ def test_one_thing_on_several_days_is_one_card():
     assert card["when"] == {"weekly": ["monday", "friday"]} and not card["time"] and "Friday 7pm" in " ".join(card["lines"])
 
 
+def _words(boxes, word, line):
+    found = _found(*boxes)
+    (card,) = _made(found, f"{_box(found, word)} | {line}")
+    return card["lines"]
+
+
+def test_out_of_a_weeks_masses_only_its_own_line_is_shown():
+    week = [["Sunday 27th December", "11am Quill Plume, Fern Road", "Monday 28th December", "10am Ivy Plume", "Thursday 31st December", "10am", "5pm New Year's Eve Sunset Service", "Friday 1st January", "12 noon Joe Plume"]]
+    assert _words(week, "Sunset", "New Year's Eve Sunset Service | Thursday 31st December + 5pm | 2026-12-31") == ["Thursday 31st December", "5pm New Year's Eve Sunset Service"]
+
+
+def test_a_day_that_stands_apart_is_shown_where_it_stands():
+    cribs = [["NOVENA OF THE CRIBS", "3 pm each day"], ["Wed 30 Dec: Fernhill (St. Ivy's)", "Thu 31 Dec: Oakhill (St. Quill's)"], ["The office is closed on Thursday 31st December."]]
+    assert _words(cribs, "CRIBS", "Novena of the Cribs, Oakhill | Thu 31 Dec + 3 pm each day | 2026-12-31") == ["NOVENA OF THE CRIBS", "3 pm each day", "Thu 31 Dec: Oakhill (St. Quill's)"]
+    shows = [["LIVE MUSIC", "The Quill Band", "Friday 19 February 8pm"], ["The Plume Band sings the old songs.", "Saturday 20 March 8pm"]]
+    assert "19 February" not in " ".join(_words(shows, "Plume", "The Plume Band | Saturday 20 March + 8pm | 2027-03-20"))
+
+
+def test_who_reads_and_who_does_the_flowers_is_not_the_events():
+    box = [["Liturgy Reader: Quill Plume", "Church Flower Rota: Ivy Plume", "NEW YEAR GATHERING", "Thursday 31st December at 11pm in the church. All welcome."]]
+    assert _words(box, "GATHERING", "New Year Gathering | Thursday 31st December at 11pm | 2026-12-31") == ["NEW YEAR GATHERING", "Thursday 31st December at 11pm in the church. All welcome."]
+    assert _words([["TUESDAY: Line Dance 5.45pm in the hall; Closed AA"]], "Line", "Line Dance | TUESDAY + 5.45pm | every tuesday") == ["TUESDAY: Line Dance 5.45pm in the hall"]
+
+
+def test_a_card_with_no_day_that_only_says_its_heading_again_is_left_out():
+    found = _found(["Painting for Wellness", "www.example.com"], ["Baking for Beginners", "Starts in the new year. Ring the centre to book a place."])
+    made = _made(found, "1 | Painting for Wellness | ? | ?\n2 | Baking for Beginners | ? | ?")
+    assert [c["heading"] for c in made] == ["Baking for Beginners"]
+
+
 def test_easter_and_the_days_that_hang_on_it():
     assert [reader.easter(y).isoformat() for y in (2025, 2026, 2027, 2028)] == ["2025-04-20", "2026-04-05", "2027-03-28", "2028-04-16"]
 
@@ -205,6 +250,7 @@ def test_a_day_in_the_notice_itself_counts_when_the_reader_gives_no_words_for_it
     ("Vigil Mass", "Vigil Mass Saturday 7pm"), ("Parish Pastoral Council", "Parish Pastoral Council, Tuesday 8pm"), ("Confessions", "Confessions Saturday 6pm"),
     ("Parish Council Meeting", "Parish Council Meeting Tuesday 8pm"), ("Finance Meeting", "Finance Meeting Tuesday 8pm"), ("Safety Committee Meeting", "Safety Committee Meeting"),
     ("Sacrament of Baptism", "Sacrament of Baptism, first Saturday 12 noon"), ("Dates for your Diary", "Dates for your Diary: 12th January"), ("Preparation meeting obligatory", "Preparation meeting obligatory for the parents"),
+    ("New Servers", "New Servers Please be in the church at 10:30am. Quill Plume, Ivy Plume"), ("Altar Society", "Altar Society: January, Team 2"),
     ("Adoration for Quill Plume", "Adoration for Quill Plume, late of Fern Road, Friday 7pm."), ("Family programme", "Family programme for those affected by substance misuse."),
     ("Communion Service", "Communion Service Monday 10am"), ("Morning Prayer with Communion", "Morning Prayer with Communion, Tuesday 10am"),
 ])
@@ -244,6 +290,20 @@ def test_nobody_prayed_for_is_named_on_a_card():
     found = _found(["FIRST FRIDAY", "Friday 8th January 7pm Mass for Quill Plume followed by Adoration in the Oratory"])
     (card,) = _made(found, "1 | Mass for Quill Plume followed by Adoration | Friday 8th January 7pm | 2027-01-08")
     assert "Plume" not in card["heading"] + " ".join(card["lines"])
+    found = _found(["Weekday Masses", "Tuesday 7.00pm: Novena Joseph Plume", "Wednesday 10.00am"])  # a name straight after it
+    (card,) = _made(found, "1 | Novena Joseph Plume | Tuesday 7.00pm | every tuesday")
+    assert card["heading"] == "Novena" and "Plume" not in " ".join(card["lines"])
+    found = _found(["7pm Mass", "Penitential Service in Fernhill Church", "Saturday 9th January 6.30pm", "* Joseph Plume and his son Tom, Fern Road", "* Mary Plume, Oak Road"])
+    (card,) = _made(found, "1 | Penitential Service | Saturday 9th January 6.30pm | 2027-01-09")
+    assert "Plume" not in " ".join(card["lines"]) and "Fernhill Church" in " ".join(card["lines"])
+
+
+@pytest.mark.parametrize("text, people", [
+    ("Novena Joseph Plume", 1), ("John & Mary Plume", 1), ("Pádraig Plume, Fern Road", 1), ("Contact Mary Plume 087", 0), ("Fr Joseph Plume", 0), ("Sts Mary & Peter Fernhill", 0),
+    ("Legion of Mary First Saturday", 0), ("St Joseph Church", 0), ("Mary Mother of God", 0), ("the Birth of Mary God Our Father", 0), ("Adoration Edward Street", 0), ("Peter Street and Oliver Plunkett Park", 0),
+])
+def test_a_person_is_told_from_a_place_and_from_a_saint(text, people):
+    assert len(reader._persons(text)) == people
 
 
 def test_a_heading_holds_only_printed_words():

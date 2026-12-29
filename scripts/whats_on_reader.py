@@ -713,7 +713,7 @@ def cards(key: str, issue: date, notices: list[dict], answer: str, today: date, 
             when["shown"] = max(when["date"], today.isoformat())
         elif "dates" in when:
             when["shown"] = when["dates"][0]
-        title = re.sub(r"(?:\s+(?:of|the|and|at|in|on|for|with|to|from|&))+$", "", gate_.without_time(name).strip(" ,;:.–-"), flags=re.I) or name
+        title = re.sub(r"(?:,?\s+(?:of|the|and|at|in|on|for|with|to|from|&|until|till|followed by))+$", "", gate_.without_time(name).strip(" ,;:.–-"), flags=re.I) or name
         if _only_a_church(title, ordinary):
             if what := _what_for(e["over"]):
                 title, lines = f"{what}, {title}", lines if what in " ".join(lines) else [what, *lines]
