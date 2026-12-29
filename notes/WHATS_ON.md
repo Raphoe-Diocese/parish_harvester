@@ -53,6 +53,8 @@ The number of the batch is put away too: when a run is cut off, or a batch takes
 If GitHub or the API breaks at the very moment of asking and nobody can tell whether the batch was made, or the batch is gone, the most it could cost stays counted: then there may be no money left that week, and the free rules do the rest.
 If both copies are spoilt or gone, that week's money is taken as spent, good copies are put up at once, and the next week goes on as always.
 When the money is used up the log says so ("::warning::What's on"). A row in `api-spend.csv` on `ops-reports` is written by the run that fetches a portion's answers (a run that finds nothing new writes none).
+**First real run, 29/12/2026:** 444 newsletters in 16 minutes, 27 cents; the second look at 27 of them was refused because the API credit had run out ("credit balance is too low", free). Without credit nothing breaks: the answers there are stay in use, and new newsletters get the free rules' cards.
+The live pages then were the same as the practice copy, card for card: 1,397 cards on 25 pages.
 Raphoe is not sent through it: the rules alone were proven there, with no wrong day. (Tried 28/12: the reader would add 1 event in 100 there, and a wrong day now and then.)
 
 Marks. Helpers read the newsletters by hand without seeing the method; "first" = the first time that set was ever used:
