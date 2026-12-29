@@ -169,7 +169,7 @@ _HOURS = re.compile(r"\d{1,2}(?:[:.]\d\d)?\s*(?:[ap]\.?\s?m\.?\s*)?(?:-|–|—|
 
 
 def _weekdays(text: str) -> set[int]:
-    text = re.sub(r"\bwed?n?e?sday\b", "Wednesday", re.sub(r"\bthurday\b|\bthusday\b", "Thursday", text, flags=re.I), flags=re.I)
+    text = re.sub(r"\bwed?n?e?sday\b|\bweds\b", "Wednesday", re.sub(r"\bthurday\b|\bthusday\b", "Thursday", text, flags=re.I), flags=re.I)
     if re.search(r"\bevery weekday\b|\bweekdays\b", text, re.I):
         return set(range(5))
     found = {dates_._WD[w.lower()] for w in re.findall(rf"(?<!\w)({dates_.WDW})(?!\w)", text, re.I)}
@@ -264,10 +264,12 @@ def _line_of(name: str, lines: list[str], quote: str = "") -> int:
     words = [w for w in map(_squeeze, name.split()) if len(w) > 1]
     what = _squeeze(m[0]) if (m := gate_._act(name)) else next((w for w in words if len(w) > 3), "")
     day = next((p for p in _pieces(quote) if _weekdays(p) or re.search(r"\d(?:st|nd|rd|th)", p)), "")
-    having = [n for n, l in enumerate(lines) if what and what in _squeeze(l)]
-    under = next((told for up in range(5) if day and (told := [n for n in having if printed(day, " ".join(lines[max(0, n - up):n + 1]))])), having)
-    if under:
-        lines = [l if n in under else "" for n, l in enumerate(lines)]
+    having = [n for n, l in enumerate(lines) if what and what in _squeeze(gate_._CHURCH.sub(" ", l))]  # "Holy Rosary Church" is not a rosary
+    days = [n for n, l in enumerate(lines) if day and printed(day, l)] or [n for n in range(len(lines)) if day and printed(day, " ".join(lines[n:n + 2]))]
+    if having and days:  # "BINGO / Friday 8pm", or under the day when that stands alone as a heading
+        having = [min(having, key=lambda n: min(abs(n - d) - 0.5 * ((n > d) == bool(_BARE_DAY.fullmatch(lines[d]))) for d in days))]
+    if having:
+        lines = [l if n in having else "" for n, l in enumerate(lines)]
     share = [sum(w in _squeeze(" ".join(lines[n:n + 2])) for w in words) + (sum(w in _squeeze(l) for w in words)) + (0.5 if words and words[0] in _squeeze(l) else 0) for n, l in enumerate(lines)]
     return share.index(max(share)) if share else 0
 
@@ -304,9 +306,14 @@ def _place(n: int, name: str, quote: str, found: list[list[str]]) -> tuple[int, 
     said = re.split(r",?\s+", name)
     short = next((" ".join(said[:k]) for k in range(len(said) - 1, 0, -1) if printed(" ".join(said[:k]), here, 1) and gate_._act(" ".join(said[:k]))), "")  # "Yoga" in the box, "Enterprise Centre" over the whole table
     forms, pieces = [w for w in dict.fromkeys((name, re.split(r",\s", name)[0], short)) if len(_squeeze(w)) > 3], _pieces(quote)
+    act = [what[0]] if (what := gate_._act(name)) else []
     for m in (n, n - 1, n + 1):  # the box the reader gave has both, or its neighbour the name: "Adoration" and its hours, with the church's name in the box above
-        if pieces and 1 <= m <= len(found) and any(printed(w, texts[m - 1]) for w in forms) and all(printed(p, " ".join(texts[min(m, n) - 1:max(m, n)])) for p in pieces):
+        if pieces and 1 <= m <= len(found) and any(printed(w, texts[m - 1]) for w in (forms + act if m == n else forms)) and all(printed(p, " ".join(texts[min(m, n) - 1:max(m, n)])) for p in pieces):
             return m, found[m - 1], name
+    both = [m for m, t in enumerate(texts, 1) if pieces and printed(pieces[0], t) and any(printed(w, t) for w in forms if w != short or abs(m - n) < 4)]
+    if both:  # the reader's numbers can be out by many
+        m = min(both, key=lambda m: abs(m - n))
+        return m, found[m - 1], name
     for words in forms:
         there = [m for m, t in enumerate(texts, 1) if printed(words, t)]
         if there:
@@ -349,13 +356,16 @@ def _anothers_day(when: dict, day: str, name: str, top: int, at: int, end: int, 
     ranges = [bool(ds) and min(ds) <= min(said or ds) <= max(ds) for ds in dated]
     other = lambda n: bool(dated[n]) and not dated[n] & said and not ranges[n] if said and dated[n] else bool(plain[n]) and not plain[n] & weekdays
     told = [n for n in range(len(lines)) if dated[n] & said or not dated[n] and plain[n] & weekdays or not (dated[n] or plain[n]) and {d for d, _, ok in dates_.mentions(" ".join(lines[n:n + 2]), issue) if ok} & said]
-    quoted = {n for n in range(len(lines)) if printed(day, lines[n])}
-    told = sorted(quoted | {n for n in told if quoted or printed(day, " ".join(lines[max(0, n - 1):n + 3]))}) or told
+    quoted = {n for n in range(len(lines)) if (dated[n] or _weekdays(lines[n])) and (printed(day, lines[n]) or printed(day, " ".join(lines[n:n + 2])) and n in told)}
+    its_own = [n for n in told if at <= n < min(end, at + 4)]
+    told = sorted(quoted) or [n for n in told if printed(day, " ".join(lines[max(0, n - 1):n + 3]))] or told
     if not told:
         return False
-    its_words = {w for w in map(_squeeze, name.split()) if len(w) > 3 and w not in _squeeze(room[at]) and not _ANY_PLACE.search(w) and sum(w in _squeeze(l) for l in room) < 4}
-    names_it = lambda n: any(w in _squeeze(lines[n]) or n and w in _squeeze(re.split(r"[.!?]\s", lines[n - 1])[-1]) for w in its_words)
-    j = min(told, key=lambda n: (not names_it(n), abs(n - at) - 2 * (n in quoted), n < at))
+    its_words = {w for w in map(_squeeze, re.sub(r"\b(?:sts?|ss|saint)\b\.?\s+\S+", " ", name, flags=re.I).split()) if len(w) > 3 and w not in _squeeze(room[at]) and not _ANY_PLACE.search(w)}
+    rare = {w for w in its_words if sum(w in _squeeze(l) for l in room) < 4}
+    names_it = lambda n: (n in quoted or not quoted) and (any(w in _squeeze(lines[n]) for w in its_words) or bool(n) and any(w in _squeeze(re.split(r"[.!?]\s", lines[n - 1])[-1]) for w in rare))
+    j = min(told, key=lambda n: (not names_it(n), abs(n - at), n < at))
+    j = its_own[0] if its_own and not at <= j < end and abs(j - at) > 3 else j
     bare = [bool(_BARE_DAY.fullmatch(l)) for l in lines]
     if j > at:  # in a week's timetable a day stands over its own things, not under them
         heads = lambda n: not notices_.R_TIME.search(lines[n]) and notices_.DAY.match(lines[n].lstrip(" *•")) and (dated[n] or bare[n] and n + 1 < len(lines) and bare[n + 1] and dated[n + 1]) or set()
@@ -418,7 +428,8 @@ def events(notices: list[dict], issue: date, answer: str, today: date) -> list[d
         placed = _with_second(placed, pointed) if turn else pointed
     for n, lines, name, quote, say in placed:
         first = max(0, n - 9)
-        room = [l for b in found[first:n + 4] for l in b]
+        after = found[n:n + 4] if lines is found[n - 1] else [b for b in found[n:n + 4] if not all(l in lines for l in b)]  # _place put two boxes together
+        room = [l for b in (*found[first:n - 1], lines, *after) for l in b]
         pieces = _pieces(quote)
         real = bool(pieces) and all(printed(p, " ".join(room)) or printed(p, " ".join(whole)) and _weekdays(p) or len(_squeeze(p)) < 3 for p in pieces)
         others = sorted({_line_of(x[2], lines, x[3]) for x in placed if x[0] == n})
@@ -436,6 +447,9 @@ def events(notices: list[dict], issue: date, answer: str, today: date) -> list[d
             when = {"note": SEE}
         if real and not printed(quote, " ".join(own)):
             own = own + [l for l in room if l not in own and re.search(r"\w", l) and printed(l, quote)][:2]
+            line = min((k for k, l in enumerate(room) if day and printed(day, l)), key=lambda k: abs(k - len(above)), default=None)
+            if line is not None and not printed(day, " ".join(own)):
+                own = own + [room[line]]
         out.append(dict(name=name, when=when, quote=" ".join(pieces) if real else "", lines=own, over=above[-8:], box=n))
     return out
 
