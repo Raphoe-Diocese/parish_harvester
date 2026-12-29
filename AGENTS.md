@@ -22,9 +22,9 @@ Collated Bulletin (mega PDF) stitching is **core production behaviour, not optio
 
 **Website / OCR backlog:** before any viewer, OCR, or `docs/` page work, read and update [`docs/WEBSITE_OCR_BACKLOG.md`](docs/WEBSITE_OCR_BACKLOG.md). That file is the living checklist (A4-shaped PDF/text boxes since 11/12/2026, was 850px desktop / 450px mobile, parish OCR headers, new-tab links, mega PDF stays on). Do not start a second competing list.
 
-**New here?** Read [`STATUS.md`](STATUS.md) first. It is one page: what's live, what's open, the rules in force and the next action. At the end of every run, edit STATUS.md in place so it stays one page. Never append a running log to it or to any other note. Old handovers and audits are in [`notes/archive/`](notes/archive/): read them only when a task needs the history.
+**New here?** Read [`HANDOVER.md`](HANDOVER.md) first (29/12/2026; where it and this page disagree, it is the newer one). [`STATUS.md`](STATUS.md) was the page to start with until 19/12; it is left alone until the draft #833, which changes it too, is settled. Never append a running log to a note. Old handovers and audits are in [`notes/archive/`](notes/archive/): read them only when a task needs the history.
 
-**Working rules (Frank, 14/12/2026):** one writer at a time (Claude as overseer, with its helpers). Other AIs review only. Every change goes on its own branch and PR, with the tests and the live-site scoreboard before and after. Frank says yes before anything changes the live site.
+**Working rules (Frank, 14/12/2026):** one writer at a time (Claude as overseer, with its helpers). Other AIs review only. Every change goes on its own branch and PR, with the tests and the live-site scoreboard before and after. Website fixes that have passed every check below may go live, and Frank is told then (Frank, 22/12/2026); what needs his yes first is listed in [`HANDOVER.md`](HANDOVER.md).
 
 **Referees: when a change counts as done (Frank, 14/12/2026).** Readers must get the right newsletter, on time, every time. A change is done only when every referee below has passed. Report each one with its evidence (run ID, numbers, link). If a referee hasn't run, the change is "not done yet", never "done".
 1. **Tests:** the full Python suite and the extension JS tests pass on the PR in CI.
@@ -146,9 +146,9 @@ Extension Send & test
 3. Update extension only if new fields are user-visible.
 4. Add/update tests in `tests/test_parish_status.py` and `tests/test_patch_report.py`.
 
-## Locked fix order (do not divert)
+## Locked fix order (replaced)
 
-Until this list is finished, do **not** start other work. Park new ideas for a later list.
+Since 28/12/2026 the order of the work is the table at the top of [`GAMEPLAN.md`](GAMEPLAN.md): one job at a time. The list below is kept for the history.
 
 1. **OCR reader** — prefer embedded PDF text on born-digital pages; vision only for image/banner pages; one pass per diocese (max ~26) then split. Reader UI live.
 2. **Problems console** — full work-queue polish
