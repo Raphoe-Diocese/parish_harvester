@@ -1,10 +1,10 @@
-# Deploy Parish Press to GitHub Pages — run 52385033975
+# Deploy Parish Press to GitHub Pages — run 52444785631
 
-- Title: Counters: every page and event is read, page visits leave our own eve…
-- Event: push · branch main · commit 3a9d79c4
-- Started: 2026-12-28T21:03:08Z · updated: 2026-12-28T21:11:01Z
+- Title: Deploy Parish Press to GitHub Pages
+- Event: workflow_run · branch main · commit f4c77d0c
+- Started: 2026-12-29T03:56:08Z · updated: 2026-12-29T04:04:28Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/52385033975
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/52444785631
 
 ## Jobs
 
@@ -15,4 +15,4 @@
 
 - warning: 2
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/52385033975) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/52444785631) for details.
