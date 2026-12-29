@@ -760,6 +760,7 @@ def test_one_good_copy_is_always_in_the_release(tmp_path, monkeypatch):
         return type("Done", (), {"returncode": int(calls[-1] in fails)})
     monkeypatch.setattr(reader.subprocess, "run", gh)
     monkeypatch.setattr(reader.time, "sleep", lambda s: None)
+    monkeypatch.delenv("GITHUB_ACTIONS", raising=False)
     reader.put_up(path)
     assert not calls  # only on GitHub
     monkeypatch.setenv("GITHUB_ACTIONS", "true")
