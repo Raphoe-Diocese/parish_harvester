@@ -1,10 +1,10 @@
-# Run tests — run 52570655118
+# Run tests — run 52571936380
 
-- Title: Handover for the overseer, and the gameplan brought up to date
-- Event: pull_request · branch claude/handover-2912 · commit be19723d
-- Started: 2026-12-29T17:04:58Z · updated: 2026-12-29T17:11:28Z
+- Title: Handover for the overseer, and the gameplan brought up to date (#885)
+- Event: push · branch main · commit 78f55de8
+- Started: 2026-12-29T17:11:48Z · updated: 2026-12-29T17:17:46Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/52570655118
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/52571936380
 
 ## Jobs
 
@@ -13,4 +13,4 @@
 ## Warnings and errors (0)
 
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/52570655118) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/52571936380) for details.
