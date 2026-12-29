@@ -2,7 +2,8 @@ name: Read new newsletters for What's on
 
 # A small AI (Claude Haiku 5.5, half-price batches) reads each new newsletter once and points at what is on; scripts/whats_on_reader.py
 # checks every word and day against the print. At most 50 cents in one week (Frank, 28/12/2026): the script sets the most a portion can cost
-# aside before it asks, and the free rules make the rest. Runs after every deploy; when there is nothing new it asks nothing and costs nothing.
+# aside before it asks, and the free rules make the rest. Runs after every deploy (after one that GitHub's own token started, deploy-pages.yml starts it);
+# when there is nothing new it asks nothing and costs nothing.
 # The answers are kept in the release "whats-on-readings", not in git, and put there after every portion. New answers start one deploy, which shows them.
 on:
   workflow_run:
@@ -56,18 +57,16 @@ jobs:
                 sleep 10
               done
             done
-          elif grep -q 'HTTP 404' <<<"$there"; then  # the very first run
-            there=""
+          elif grep -q 'HTTP 404' <<<"$there"; then  # the very first run: nothing was ever asked
             gh release create "$tag" --latest=false --title "What's on: the reader's answers" \
               --notes "What a small AI reader pointed at in this week's newsletters, for the What's on pages. Rewritten by whats-on-reader.yml. Not a download for readers."
+            echo '{"answers": {}, "spent": {}}' > readings.json
           else  # GitHub did not answer: to start empty would be to pay twice
             echo "$there"
             exit 1
           fi
-          if [ -z "$there" ]; then  # nothing was ever put away, so nothing was asked
-            echo '{"answers": {}, "spent": {}}' > readings.json
-          fi
-          [ -s readings.json ] || [ -s readings-spare.json ] || { echo "::warning::What's on: the answers there are could not be fetched, the next run tries again"; exit 1; }
+          # A release without files has lost both: the script then takes this week's money as spent. Files that cannot be had now: the next run.
+          [ -z "$there" ] || [ -s readings.json ] || [ -s readings-spare.json ] || { echo "::warning::What's on: the answers there are could not be fetched, the next run tries again"; exit 1; }
 
       - name: Read what is new
         id: read

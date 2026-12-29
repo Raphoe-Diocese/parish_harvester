@@ -1215,18 +1215,20 @@ def spare_of(path: Path) -> Path:
     return path.with_name(f"{path.stem}-spare{path.suffix}")
 
 
+def _whole(one: Path) -> dict | None:
+    """This copy, when it is as main() puts it away: not cut short, empty or missing."""
+    try:
+        store = json.loads(one.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+    return store if isinstance(store, dict) and all(isinstance(store.get(part), dict) for part in ("answers", "spent")) else None
+
+
 def load(path: str | Path) -> dict:
     """{"answers": {parish key: {"stamp", "issue", "text", "asked"}}, "spent": {Sunday: dollars}, "waiting": the portion that was asked and not yet answered,
     "written": when}. "tried": a print that could not be read. The file and its spare are both looked at: of those that are whole the newest counts.
     When neither is, "lost" says so."""
-    whole = []
-    for one in (Path(path), spare_of(Path(path))):
-        try:
-            store = json.loads(one.read_text(encoding="utf-8"))
-        except (OSError, ValueError):
-            continue
-        if isinstance(store, dict) and all(isinstance(store.get(part), dict) for part in ("answers", "spent")):
-            whole.append(store)
+    whole = [store for one in (Path(path), spare_of(Path(path))) if (store := _whole(one))]
     return max(whole, key=lambda store: str(store.get("written", ""))) if whole else {"answers": {}, "spent": {}, "lost": True}
 
 
@@ -1261,16 +1263,16 @@ def week_of(day: date) -> str:
     return (day + timedelta((6 - day.weekday()) % 7)).isoformat()
 
 
-def _claude():
+def _claude(retries: int = 3):
     import anthropic
-    return anthropic.Anthropic(max_retries=3)
+    return anthropic.Anthropic(max_retries=retries)
 
 
 def ask_claude(asked: dict[str, str]) -> str | None:
     """The number of a new half-price batch with these questions. "": none was made, so nothing was spent. None: it is not known."""
     began = datetime.now(timezone.utc) - timedelta(minutes=2)
-    try:
-        return _claude().messages.batches.create(requests=[{"custom_id": n, "params": {
+    try:  # asked once: when only the reply is lost, the client would make the batch again, and nobody would count the first one
+        return _claude(0).messages.batches.create(requests=[{"custom_id": n, "params": {
             "model": MODEL, "max_tokens": ANSWER, "system": RULES, "thinking": {"type": "adaptive"}, "output_config": {"effort": EFFORT},
             "messages": [{"role": "user", "content": text}]}} for n, text in asked.items()]).id
     except Exception as error:  # noqa: BLE001 - the site must be made without the reader too
@@ -1318,15 +1320,16 @@ def _now() -> date:
     return date.today()
 
 
-def read_new(newsletters: dict, store: dict, today: date, ask, fetch, keep=lambda: None) -> int:
+def read_new(newsletters: dict, store: dict, today: date, ask, fetch, keep=lambda: None, calendar: str = "") -> int:
     """Ask about every newsletter not asked about before. newsletters: {parish key: (newsletter date, its notices)}. How many answers are new.
     ask({number: question}) gives a batch, "" or None, fetch(batch, until when) its answers, as above; keep() puts the store away.
 
     What a portion can cost at the most is set aside, and put away, before it is asked; what it did cost takes its place. So the week's limit
-    holds even when a run is cut off, the next one fetches the answers that were paid for, and nothing is asked while the store cannot be written."""
+    holds even when a run is cut off, the next one fetches the answers that were paid for, and nothing is asked while the store cannot be written.
+    calendar: the week it was when "today" was taken: past Sunday midnight nothing is asked."""
     questions = {key: question(found, issue) for key, (issue, notices) in newsletters.items() if (found := boxes(notices))}
     answers, spent, new, began, week = store["answers"], store["spent"], set(), time.monotonic(), week_of(today)
-    calendar = week_of(_now())
+    calendar = calendar or week_of(_now())
 
     def fetched() -> bool:
         """Put the answers to the portion that is out into the store. False: nothing more can be asked now."""
@@ -1394,7 +1397,11 @@ def read_new(newsletters: dict, store: dict, today: date, ask, fetch, keep=lambd
 
     def again(k: str) -> bool:
         row = answers.get(k) or {}
-        return row.get("stamp") == stamp(questions[k]) and row["asked"] == 1 and overlooked(k, *newsletters[k], row["text"], today)
+        try:
+            return row.get("stamp") == stamp(questions[k]) and row["asked"] == 1 and overlooked(k, *newsletters[k], row["text"], today)
+        except Exception as error:  # noqa: BLE001 - one odd newsletter must not stop the others
+            print(f"::warning::What's on: {k} could not be looked at again: {type(error).__name__}: {error}"[:300])
+            return False
 
     if ("waiting" not in store or fetched()) and turn([k for k in questions if unread(k)], False):
         turn([k for k in questions if again(k)], True)
@@ -1417,13 +1424,14 @@ def note_spend(dollars: float) -> None:
         print(f"::warning::What's on: the spend row was not written: {type(error).__name__}")
 
 
-def put_up(path: Path) -> None:
-    """The answers into the release. A new file takes the old one away first, so the spare goes up before it: one good copy is always there."""
+def put_up(path: Path, lost: bool = False) -> None:
+    """The answers into the release. A new file takes the old one away first, so the spare goes up before it: one good copy is always there.
+    lost: the file itself is gone or spoilt there, so it goes up first, and the spare is not touched while it is the only good one."""
     if os.environ.get("GITHUB_ACTIONS") != "true":
         return
     spare = spare_of(path)
     spare.write_bytes(path.read_bytes())
-    for one in (spare, path):
+    for one in (path, spare) if lost else (spare, path):
         for go in range(3):
             if subprocess.run(["gh", "release", "upload", RELEASE, str(one), "--clobber"]).returncode == 0:
                 break
@@ -1438,7 +1446,8 @@ def main(site: str, status: str, readings: str, day: str = "") -> int:
     except ModuleNotFoundError:
         import enrich_site
         import whats_on_cards
-    today, store = date.fromisoformat(day) if day else date.today(), load(readings)
+    now, store, lost = _now(), load(readings), [_whole(Path(readings)) is None]
+    today = date.fromisoformat(day) if day else now
     covered = enrich_site.event_entries(Path(site), json.loads(Path(status).read_text(encoding="utf-8")), today, link=False)["parishes_read"]
     newsletters = {}
     for folder, parishes in covered.items():
@@ -1448,14 +1457,15 @@ def main(site: str, status: str, readings: str, day: str = "") -> int:
     def keep() -> None:
         store["written"] = datetime.now(timezone.utc).isoformat()
         Path(readings).write_text(json.dumps(store, ensure_ascii=False, indent=0, sort_keys=True), encoding="utf-8")
-        put_up(Path(readings))
+        put_up(Path(readings), lost[0])
+        lost[0] = False
 
     if store.pop("lost", False):  # nobody knows what was spent this week. Good copies are put up, so next week goes on as always
         print("::warning::What's on: neither copy of the answers can be read: this week's money is taken as spent, and the free rules make the cards till Monday")
         store["spent"][week_of(today)] = LIMIT
         keep()
     try:
-        new = read_new(newsletters, store, today, ask_claude, fetch_claude, keep)
+        new = read_new(newsletters, store, today, ask_claude, fetch_claude, keep, week_of(now))
     finally:
         if _USED["asked"]:
             note_spend(_USED["dollars"])

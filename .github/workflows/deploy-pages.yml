@@ -662,3 +662,18 @@ jobs:
         run: |
           echo "Mega PDFs stay in docs/mega_pdf — they are the public diocese files."
           echo "Do not delete docs/mega_pdf/*.pdf after Pages deploy."
+
+  # The reader for What's on starts by itself after a deploy (whats-on-reader.yml). But GitHub starts nothing after a run that its own token
+  # started (the OCR queue, late pickups, the reader itself): seen on 27/12/2026, run 52180251255. So after those it is started from here.
+  # With nothing new it asks nothing and starts no deploy, so the two do not go round.
+  start-whats-on-reader:
+    needs: deploy
+    if: ${{ needs.deploy.result == 'success' && github.triggering_actor == 'github-actions[bot]' }}
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh workflow run whats-on-reader.yml --ref main -R "$GITHUB_REPOSITORY" || echo "::warning::What's on: the reader could not be started"

@@ -835,8 +835,21 @@ def test_nothing_is_asked_when_the_answers_cannot_be_put_away_or_the_time_is_up_
     with monkeypatch.context() as m:
         m.setattr(reader, "_now", lambda: next(days))
         assert _read(_papers("abc"), _store(), asker) == 0
+    monkeypatch.setattr(reader, "_now", lambda: date(2027, 1, 4))  # it was Sunday when the run began, and Monday when the newsletters had been read
+    asker.store = _store()
+    assert reader.read_new(_papers("abc"), asker.store, date(2027, 1, 3), asker.ask, asker.fetch, calendar=reader.week_of(date(2027, 1, 3))) == 0
     monkeypatch.setattr(reader, "TIME", -1)
     assert _read(_papers("abc"), _store(), asker) == 0 and not asker.calls
+
+
+def test_one_newsletter_that_breaks_the_second_look_does_not_stop_the_others(monkeypatch, capsys):
+    def overlooked(key, *more):
+        if key == "a":
+            raise ValueError("odd")
+        return True
+    monkeypatch.setattr(reader, "overlooked", overlooked)
+    asker = _Asker("1 | QUIZ | ? | ?", 0.01)
+    assert _read(_papers("ab"), _store(), asker) == 2 and asker.calls == [["a", "b"], ["b"]] and "a could not be looked at again" in capsys.readouterr().out
 
 
 def test_a_batch_without_answers_stops_the_run_and_is_nobodys_fault(monkeypatch):
@@ -891,10 +904,11 @@ def test_the_newest_whole_copy_counts_and_without_one_nothing_is_spent_that_week
     from scripts import enrich_site
     (tmp_path / "status.json").write_text("{}")
     monkeypatch.setattr(enrich_site, "event_entries", lambda *a, **k: {"parishes_read": {}})
-    monkeypatch.setattr(reader, "put_up", lambda path: reader.spare_of(path).write_bytes(path.read_bytes()))
+    order = []
+    monkeypatch.setattr(reader, "put_up", lambda path, lost=False: order.append(lost) or reader.spare_of(path).write_bytes(path.read_bytes()))
     if spent == "lost":  # good copies are put up at once, so next week has its own money again
         assert reader.main(str(tmp_path), str(tmp_path / "status.json"), str(path), TODAY.isoformat()) == 0
-        assert reader.load(path)["spent"] == {WEEK: reader.LIMIT} and "lost" not in reader.load(path)
+        assert reader.load(path)["spent"] == {WEEK: reader.LIMIT} and "lost" not in reader.load(path) and order == [True]
         asker = _Asker("1 | QUIZ | ? | ?", 0.01)
         _read(_papers("a"), reader.load(path), asker)
         assert not asker.calls
@@ -941,9 +955,9 @@ def _error(code=None):
     (_error(529), [2], ""), (_error(529), [0], None), (_error(), None, None),  # was it made all the same?
 ])
 def test_a_batch_that_was_not_made_costs_nothing(monkeypatch, error, hours_ago, batch):
-    client = _Batches(error, None if hours_ago is None else [datetime.now(timezone.utc) - timedelta(hours=h) for h in hours_ago])
-    monkeypatch.setattr(reader, "_claude", lambda: client)
-    assert reader.ask_claude({"n0": "the question"}) == batch
+    client, tries = _Batches(error, None if hours_ago is None else [datetime.now(timezone.utc) - timedelta(hours=h) for h in hours_ago]), []
+    monkeypatch.setattr(reader, "_claude", lambda retries=3: tries.append(retries) or client)
+    assert reader.ask_claude({"n0": "the question"}) == batch and tries[0] == 0  # never asked twice by the client itself: a lost reply would make a second batch
     (one,) = client.sent
     assert one["custom_id"] == "n0" and one["params"]["model"] == reader.MODEL and one["params"]["max_tokens"] == reader.ANSWER and one["params"]["messages"][0]["content"] == "the question"
 
@@ -957,7 +971,7 @@ def test_the_answers_are_fetched_and_their_price_is_added_up(monkeypatch):
     monkeypatch.setattr(reader, "_USED", used)
     monkeypatch.setattr(reader.time, "sleep", lambda s: None)
     client = _Batches(status=[_error(), "in_progress", "ended"], results=results)
-    monkeypatch.setattr(reader, "_claude", lambda: client)
+    monkeypatch.setattr(reader, "_claude", lambda retries=3: client)
     got, dollars = reader.fetch_claude("b1", reader.time.monotonic() + 60)
     assert got == {"n0": "1 | Quiz | ? | ?", "n3": ""} and used["input_tokens"] == 3000  # nothing on is an answer too, one that was cut short is not
     assert dollars == pytest.approx(3 * reader._api().cost(reader.MODEL, 1000, 2000, batch=True))
@@ -970,7 +984,7 @@ def test_a_batch_that_cannot_be_had_is_not_waited_for(monkeypatch, error, waits,
     slept, clock = [], [0]
     monkeypatch.setattr(reader.time, "sleep", lambda s: (slept.append(s), clock.append(clock[-1] + s)))
     monkeypatch.setattr(reader.time, "monotonic", lambda: clock[-1])
-    monkeypatch.setattr(reader, "_claude", lambda: _Batches(status=[error]))
+    monkeypatch.setattr(reader, "_claude", lambda retries=3: _Batches(status=[error]))
     assert reader.fetch_claude("b1", 250) == came and len(slept) == waits
 
 
@@ -995,11 +1009,15 @@ def test_one_good_copy_is_always_in_the_release(tmp_path, monkeypatch):
     with pytest.raises(SystemExit):
         reader.put_up(path)
     assert "readings.json" not in calls  # the spare could not go up: the good one is not touched
+    calls.clear()
+    fails.clear()
+    reader.put_up(path, lost=True)
+    assert calls == ["readings.json", "readings-spare.json"]  # the file itself was gone there: the spare is not touched while it is the only one
 
 
 @pytest.mark.parametrize("workflow, step", [("whats-on-reader", "Fetch the answers there are"), ("deploy-pages", "Fetch the reader's answers for What's on")])
 @pytest.mark.parametrize("release, had", [
-    ("both", "readings-spare.json readings.json"), ("no main", "readings-spare.json"), ("no spare", "readings.json"), ("neither", ""), ("GitHub is down", ""), ("empty", "new"), ("none", "new"),
+    ("both", "readings-spare.json readings.json"), ("no main", "readings-spare.json"), ("no spare", "readings.json"), ("neither", ""), ("GitHub is down", ""), ("empty", "lost"), ("none", "new"),
 ])
 def test_both_copies_are_fetched_and_a_new_start_is_made_only_when_nothing_was_ever_put_away(tmp_path, workflow, step, release, had):
     yaml = pytest.importorskip("yaml")
@@ -1021,7 +1039,9 @@ def test_both_copies_are_fetched_and_a_new_start_is_made_only_when_nothing_was_e
                           env={"PATH": f"{tmp_path / 'bin'}:{os.environ['PATH']}", "RELEASE": release, "GITHUB_REPOSITORY": "a/b"})
     here = sorted(f.name for f in (tmp_path / "work").iterdir())
     if workflow == "deploy-pages":  # the pages are made whatever happens
-        assert done.returncode == 0 and " ".join(here) == had.replace("new", "") and ("::warning::" in done.stdout) == (not here)
+        assert done.returncode == 0 and " ".join(here) == had.replace("new", "").replace("lost", "") and ("::warning::" in done.stdout) == (not here)
+    elif had == "lost":  # a release without files has lost them: the script goes on with nothing, and takes this week's money as spent
+        assert done.returncode == 0 and not here
     elif had == "new":
         assert done.returncode == 0 and here == ["readings.json"] and json.loads((tmp_path / "work/readings.json").read_text()) == {"answers": {}, "spent": {}}
     else:  # when nothing could be had it stops: to start empty would be to pay twice
