@@ -109,20 +109,23 @@ def same(a: dict, b: dict) -> bool:
     return n >= 4 and n / max(1, min(len(x), len(y))) >= (0.6 if a['when'] == b['when'] and 'note' not in a['when'] or n >= 8 else 0.8)
 
 _SAINTS = set("mary joseph patrick brigid john peter paul michael james anne teresa therese francis columba colmcille anthony martin matthew mark luke andrew thomas philip pio fatima lourdes".split())
-_ANY_PLACE = set("""monday tuesday wednesday thursday friday saturday sunday january february march april june july august september october november december college school grammar academy primary secondary church chapel cathedral parish centre hall community club christmas easter advent epiphany baptism feast lord lady jesus christ god holy sacred heart immaculate
+_ANY_PLACE = set("""open day evening night morning afternoon weekly monthly annual prize year monday tuesday wednesday thursday friday saturday sunday january february march april june july august september october november december college school grammar academy primary secondary church chapel cathedral parish centre hall community club christmas easter advent epiphany baptism feast lord lady jesus christ god holy sacred heart immaculate
     mercy divine chaplet perpetual miraculous medal eucharistic adoration exposition benediction rosary novena devotion blessed sacrament mass principal pastoral diocesan""".split())
 
 
 def _each_its_own(a: dict, b: dict, ordinary: set[str]) -> bool:
     """Adoration in two parishes, or the open days of two schools, on one day: alike in words, but the same only when both name the same place."""
-    x, y = a['words'], b['words']
-    if a['parish'] == b['parish'] or a['lines'] == b['lines'] or len(x & y) >= 8 and len(x & y) >= 0.8 * len(x | y):
+    if a['parish'] == b['parish']:
         return False
+    x, y = a['words'], b['words']
     own = lambda words: {one for w in words if len(one := w.rstrip("s")) > 3 and w not in ordinary and not {one, w} & _ANY_PLACE}
-    if 'prayer' in (a['kind'], b['kind']):
-        return not own((x & y) - _SAINTS)
-    p, q = own(keywords(a['heading'])), own(keywords(b['heading']))
-    return bool(p and q) and not p & q and not (p & own(y) and q & own(x))
+    named = lambda c: own(keywords(c['heading']) - {w for act in gate_.acts(c['heading']) for w in keywords(act)})
+    p, q = named(a), named(b)
+    if p and q and not p & q and not (p & own(y) and q & own(x)):
+        return True  # "Quill College Open Day", "Plume College Open Day"
+    if a['lines'] == b['lines'] or len(x & y) >= 8 and len(x & y) >= 0.8 * len(x | y):
+        return False
+    return 'prayer' in (a['kind'], b['kind']) and not own((x & y) - _SAINTS)
 
 
 def _same_line(cards: list[dict]) -> list[dict]:

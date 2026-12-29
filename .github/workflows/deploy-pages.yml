@@ -486,13 +486,14 @@ jobs:
         timeout-minutes: 4
         continue-on-error: true
         run: |
-          for go in 1 2 3; do  # a file is away for a moment while the reader puts up a new one: then the spare is there
+          for go in 1 2 3; do  # a file is away for a moment while the reader puts up a new one. The page takes the newest of the two that is whole
             for name in readings readings-spare; do
-              timeout 30 gh release download whats-on-readings --pattern "$name.json" --output /tmp/readings.json --clobber && exit 0
+              [ -s "/tmp/$name.json" ] || timeout 30 gh release download whats-on-readings --pattern "$name.json" --output "/tmp/$name.json" --clobber || true
             done
+            [ -s /tmp/readings.json ] && [ -s /tmp/readings-spare.json ] && exit 0
             sleep 15
           done
-          echo "::warning::What's on: the reader's answers could not be fetched, the rules make every card"
+          [ -s /tmp/readings.json ] || [ -s /tmp/readings-spare.json ] || echo "::warning::What's on: the reader's answers could not be fetched, the rules make every card"
 
       - name: Add Christmas pages, page titles and share button
         env:

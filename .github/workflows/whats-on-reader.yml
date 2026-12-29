@@ -50,17 +50,24 @@ jobs:
           set -euo pipefail
           tag=whats-on-readings
           if there=$(gh api "repos/$GITHUB_REPOSITORY/releases/tags/$tag" --jq '.assets[].name' 2>&1); then
-            if [ -n "$there" ]; then
-              gh release download "$tag" --pattern readings.json --clobber || gh release download "$tag" --pattern readings-spare.json --output readings.json --clobber
-            fi
+            for name in $there; do  # the file and its spare: the script takes the newest one that is whole
+              for go in 1 2 3; do
+                gh release download "$tag" --pattern "$name" --output "$name" --clobber && break
+                sleep 10
+              done
+            done
           elif grep -q 'HTTP 404' <<<"$there"; then  # the very first run
+            there=""
             gh release create "$tag" --latest=false --title "What's on: the reader's answers" \
               --notes "What a small AI reader pointed at in this week's newsletters, for the What's on pages. Rewritten by whats-on-reader.yml. Not a download for readers."
           else  # GitHub did not answer: to start empty would be to pay twice
             echo "$there"
             exit 1
           fi
-          [ -s readings.json ] || echo '{}' > readings.json
+          if [ -z "$there" ]; then  # nothing was ever put away, so nothing was asked
+            echo '{"answers": {}, "spent": {}}' > readings.json
+          fi
+          [ -s readings.json ] || [ -s readings-spare.json ] || { echo "::warning::What's on: the answers there are could not be fetched, the next run tries again"; exit 1; }
 
       - name: Read what is new
         id: read

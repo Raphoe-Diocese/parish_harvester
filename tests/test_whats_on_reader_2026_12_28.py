@@ -2,8 +2,11 @@
 
 No test asks a real reader: its answers are written here by hand. All names are invented."""
 import json
+import os
+import subprocess
 import tempfile
 from datetime import date, datetime, timedelta, timezone
+from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
@@ -337,9 +340,10 @@ def test_a_reader_that_corrects_itself_is_taken_at_its_last_word():
     assert reader.rows("4 | Bowls | ? | ?\nCorrection: box 1 is only a website.") == [(4, "Bowls", "?", "?")]
 
 
-# ── Attacks: what two reviewers tried (29/12/2026). "note" is "see the notice", None is no card ──
+# ── Attacks: what three reviewers tried (29/12/2026). "note" is "see the notice", None is no card ──
 def _shown(notice, name, quote, say, issue=ISSUE, today=TODAY):
-    made = cards.build({"a": (issue, _found(notice.split(" / ")))}, today, gated=True, answers={"a": f"1 | {name} | {quote} | {say}"})
+    """" / " between the lines of a notice, " // " between two notices."""
+    made = cards.build({"a": (issue, _found(*(box.split(" / ") for box in notice.split(" // "))))}, today, gated=True, answers={"a": f"1 | {name} | {quote} | {say}"})
     if not made:
         return None, ""
     when = {k: v for k, v in made[0]["when"].items() if k != "shown"}
@@ -363,9 +367,67 @@ def _shown(notice, name, quote, say, issue=ISSUE, today=TODAY):
     ("COFFEE MORNING / Friday 8th January 11am. No charge, all welcome.", "Coffee Morning", "Friday 8th January 11am", "2027-01-08", "2027-01-08"),
     ("CONCERT / Friday 8th January 8pm. There will be no Mass that evening.", "Concert", "Friday 8th January 8pm", "2027-01-08", "2027-01-08"),
     ("ACTIVE AGE / Yoga on Wednesday 6th January at 11am. No monthly meeting until 13th January.", "Yoga", "Wednesday 6th January at 11am", "2027-01-06", "2027-01-06"),
+    *((f"BINGO / Friday 8th January 8pm.{more}", "Bingo", "Friday 8th January 8pm", "2027-01-08", "note") for more in (
+        " / Due to the forecast it will now be on the following week.", " / Unfortunately we have had to pull the plug on this one.", " Put back to a later date.", " / Now not taking place.", " CANCELLED", " / CANCELLED.",
+        " / Cancelled due to the weather.", " / Please note: now postponed.", " / Regretfully this has been cancelled.", " / Bingo is cancelled.")),
+    ("BINGO / No bingo this Friday, 1st January.", "Bingo", "Friday, 1st January", "2027-01-01", "note"),
+    ("COFFEE MORNING / The coffee morning on Friday 8th January will not now happen.", "Coffee Morning", "Friday 8th January", "2027-01-08", "note"),
+    ("TABLE QUIZ / Friday 8th January - OFF due to illness. New date to follow.", "Table Quiz", "Friday 8th January", "2027-01-08", "note"),
+    ("CARD DRIVE / Friday 8th January at 8pm is deferred.", "Card Drive", "Friday 8th January at 8pm", "2027-01-08", "note"),
+    ("YOUTH DISCO / Friday 8th January changed to Friday 15th January.", "Youth Disco", "Friday 8th January", "2027-01-08", "note"),
+    ("BINGO - CANCELLED / Friday 8th January 8pm", "Bingo", "Friday 8th January 8pm", "2027-01-08", "note"),
+    ("BINGO / Friday 8th January 8pm (Cancelled)", "Bingo", "Friday 8th January 8pm", "2027-01-08", "note"),
 ])
 def test_something_called_off_or_moved_is_not_shown_on_its_old_day(notice, name, quote, say, shown):
     assert _shown(notice, name, quote, say)[0] == shown
+
+
+BUT, HOLY, ADORE = {"weekly": ["thursday"], "but": True}, ("Holy Hour", "Thursday 31st December 7pm", "2026-12-31"), ("Adoration", "Every Thursday 10am", "every thursday")
+
+
+@pytest.mark.parametrize("notice, about, shown, told", [
+    ("HOLY HOUR / Thursday 31st December 7pm // Please note: there is no Holy Hour this week.", HOLY, "note", "there is no Holy Hour this week"),
+    ("HOLY HOUR / Thursday 31st December 7pm // There will be no Holy Hour on Thursday 31st December.", HOLY, "note", "There will be no Holy Hour"),
+    ("HOLY HOUR / Thursday 31st December 7pm // No Holy Hour until Friday 8th January.", HOLY, "note", "No Holy Hour until"),
+    ("HOLY HOUR / Thursday 31st December 7pm // There was no Holy Hour on Thursday 24th December.", HOLY, "2026-12-31", ""),
+    ("HOLY HOUR / Thursday 31st December 7pm // No Holy Hour on Thursday 24th December, postponed until Thursday 31st December.", HOLY, "2026-12-31", ""),
+    ("HOLY HOUR / Thursday 31st December 7pm // No Holy Hour on Thursday 7th January. Back in February.", HOLY, "2026-12-31", ""),
+    ("HOLY HOUR / Thursday 31st December 7pm // There is no charge for the Holy Hour tea this week.", HOLY, "2026-12-31", ""),
+    ("ADORATION / Every Thursday 10am // Please note: There will be NO Adoration in any of our churches this coming week.", ADORE, BUT, "NO Adoration in any of our churches"),
+    ("ADORATION / Every Thursday 10am // There will be no morning Mass or Eucharistic Adoration on Thursday 31st December.", ADORE, BUT, "no morning Mass or Eucharistic Adoration"),
+    ("ADORATION / Every Thursday 10am // Thurs 31st December / No Adoration. / Fri 1st January", ADORE, BUT, "Thurs 31st December No Adoration."),
+    ("ADORATION / Every Thursday 10am // Adoration is cancelled this Thursday.", ADORE, BUT, "Adoration is cancelled"),
+    ("ADORATION / Every Thursday 10am // The adoration closed on Thursday 17th December and resumes on Thursday 7th January.", ADORE, {"weekly": ["thursday"], "from": "2027-01-07"}, "resumes on Thursday 7th January"),
+    ("Every Thursday 10am: rota for the Adoration, names to the sacristy. // Adoration: - No Adoration on Thursday. / ....................", ADORE, BUT, "No Adoration on Thursday."),
+    ("ADORATION / Every Thursday 10am // No Adoration on Monday.", ADORE, {"weekly": ["thursday"]}, ""),
+    ("ADORATION / Every Thursday 10am // There will be no evening Adoration this Thursday.", ADORE, {"weekly": ["thursday"]}, ""),
+    ("ADORATION / Every Thursday 10am // There was no Adoration on Thursday 24th December.", ADORE, {"weekly": ["thursday"]}, ""),
+    ("ADORATION IN OAKHILL CHURCH / Every Thursday 10am // No Adoration in Fernhill until the New Year.", ("Adoration in Oakhill Church", *ADORE[1:]), {"weekly": ["thursday"]}, ""),
+    ("ADORATION IN OAKHILL CHURCH / Every Thursday 10am // No Adoration in Oakhill until the New Year.", ("Adoration in Oakhill Church", *ADORE[1:]), BUT, "No Adoration in Oakhill"),
+])
+def test_what_another_notice_calls_off_is_told_on_the_card(notice, about, shown, told):
+    """In 9 of 444 newsletters that Christmas week the card said "every Thursday" and another box "no Adoration this week"."""
+    when, words = _shown(notice, *about)
+    assert when == shown and told in words and (told or "no" not in words.lower().split())
+
+
+@pytest.mark.parametrize("notice, about, shown", [
+    ("YOGA / Every Thursday 10am in the Parish Centre. // The Parish Centre will reopen on Monday 4th January 2027.", "Yoga", BUT),
+    ("YOGA / Every Thursday 10am in the Parish Centre. // The Parish Office and Parish Centre remain closed until Monday 4th January.", "Yoga", BUT),
+    ("FERNHILL BINGO / Every Thursday 10am in FCC. // FERNHILL COMMUNITY CENTRE / The centre will be closed until Tuesday 5th January.", "Fernhill Bingo", BUT),
+    ("The Parish Centre will reopen on Monday 4th January. / WHAT'S ON IN THE CENTRE? / Every Thursday 10am: YOGA", "Yoga", {"weekly": ["thursday"], "from": "2027-01-04"}),
+    ("YOGA / Every Thursday 10am in the Parish Centre. // The Community Hall is closed until Monday 4th January.", "Yoga", {"weekly": ["thursday"]}),
+    ("YOGA / Every Thursday 10am in the Parish Centre. // The Parish Centre was closed until Monday 21st December.", "Yoga", {"weekly": ["thursday"]}),
+])
+def test_a_weekly_thing_in_a_hall_that_is_closed_for_now_says_so(notice, about, shown):
+    when, words = _shown(notice, about, "Every Thursday 10am", "every thursday")
+    assert when == shown and ("January" in words) == (len(shown) > 1)
+
+
+def test_a_day_under_a_saints_name_heads_what_is_printed_under_it():
+    """In a week's timetable the next day's heading can stand at the foot of the box above."""
+    week = "Monday 28th December / 10am Mass // Tuesday 29th December / Legion of Mary ~ 10.30 am in the Centre / Wednesday 30th December ~ St. Olaf, bishop // 8 am 10 am / 7 pm / 8 pm ~ Youth Prayer Group in the Cathedral // Thursday 31st December / 10am Mass"
+    assert _shown(week, "Youth Prayer Group", "Wednesday 30th December + 8 pm", "2026-12-30")[0] == "2026-12-30"
 
 
 @pytest.mark.parametrize("notice, name, quote, say, shown", [
@@ -391,6 +453,14 @@ def test_something_called_off_or_moved_is_not_shown_on_its_old_day(notice, name,
     ("YOGA / Tuesdays 7pm, starting 2nd week of January.", "Yoga", "Tuesdays 7pm", "every tuesday", {"weekly": ["tuesday"], "but": True}),
     ("YOGA / Tuesdays 7pm, classes begin in January.", "Yoga", "Tuesdays 7pm", "every tuesday", {"weekly": ["tuesday"], "but": True}),
     ("ADORATION / Every Friday 9am to 10am. First Friday Mass 7pm.", "Adoration", "Every Friday 9am to 10am", "every friday", {"weekly": ["friday"]}),
+    *((f"SET DANCING / Fridays 8pm{more}", "Set Dancing", "Fridays 8pm", "every friday", shown) for more, shown in (
+        (", last Friday only.", "note"), (", every 2nd week.", "note"), (". Meets twice monthly.", "note"), (" (weeks 1 and 3).", "note"), (" in Lent.", "note"), (". It has been discontinued.", "note"),
+        (". Our final session was before Christmas.", "note"), (". The course is now complete.", "note"), (". Suspended until further notice.", "note"), (" up to Christmas.", None),
+        *((more, {"weekly": ["friday"], "but": True}) for more in (". We are off for January.", ". Back in February.", ". Closed for the festive season.", ". No session 1 January.", ", apart from bank holidays.", ". None for the month of January.")),
+        (". First class 15th January.", {"weekly": ["friday"], "from": "2027-01-15"}), (". New six week course starts 5th February.", {"weekly": ["friday"], "from": "2027-02-05"}))),
+    ("SET DANCING / Fridays in November and December, 8pm.", "Set Dancing", "Fridays in November and December, 8pm", "every friday", "note"),
+    ("SENIORS CLUB / The first Friday of each month, 2pm.", "Seniors Club", "Friday of each month, 2pm", "every friday", {"monthly": "first friday"}),
+    ("DROP IN / Monday - Friday 10am to 1pm.", "Drop In", "Monday - Friday 10am to 1pm", "every monday,tuesday,wednesday,thursday,friday", {"weekly": ["monday", "tuesday", "wednesday", "thursday", "friday"]}),
 ])
 def test_a_weekly_thing_is_only_weekly_when_the_notice_says_no_more(notice, name, quote, say, shown):
     assert _shown(notice, name, quote, say)[0] == shown
@@ -418,6 +488,22 @@ def test_a_weekly_thing_is_only_weekly_when_the_notice_says_no_more(notice, name
     ("COFFEE MORNING / Before Christmas we met. On Friday 8th January we meet again at 11am.", "Coffee Morning", "Friday 8th January", "2027-01-08", "2027-01-08"),
     ("CARD DRIVE / Tomorrow (Monday) at 8pm.", "Card Drive", "Tomorrow (Monday) at 8pm", "2027-01-04", "note"),
     ("WALK / Meet by the bridge, Friday 8th January 2pm.", "Walk", "Friday 8th January 2pm", "2027-01-08", "2027-01-08"),
+    *((f"DINNER DANCE / {words}", "Dinner Dance", "Friday 8th January", "2027-01-08", "note") for words in (
+        "Final payment Friday 8th January.", "Closing Friday 8th January.", "Tickets available from Friday 8th January at the shop.", "RSVP Friday 8th January.", "Applications accepted up to Friday 8th January.",
+        "Applications close Friday 8th January.", "Places must be confirmed Friday 8th January.", "Tables to register Friday 8th January. Date to follow.", "Sponsorship cards to be returned on Friday 8th January.",
+        "Booking line open Friday 8th January.", "Saturday 30th January 8pm. / Ticket sales begin Friday 8th January in the shop.")),
+    ("WOMEN'S CHRISTMAS DINNER / Nollaig na mBan, 7pm in the Fernhill Arms.", "Women's Christmas Dinner", "Nollaig na mBan, 7pm", "2027-01-06", "2027-01-06"),
+    ("TABLE QUIZ / Friday 8th January 2026 at 8pm.", "Table Quiz", "Friday 8th January 2026 at 8pm", "2027-01-08", "2027-01-08"),  # last year's number, printed out of habit
+    ("TABLE QUIZ / Friday 9th January at 8pm.", "Table Quiz", "Friday 9th January at 8pm", "2027-01-09", "note"),  # there is no such day
+    # the day of the thing above, or of the one below
+    ("QUIZ / Friday 8th January // COFFEE MORNING / All welcome, tea and scones.", "Coffee Morning", "Friday 8th January", "2027-01-08", "note"),
+    ("CONCERT / Friday 8th January 3pm. // SALE OF WORK / Date to be announced.", "Sale of Work", "Friday 8th January 3pm", "2027-01-08", None),
+    ("SALE OF WORK / More details soon. // CONCERT / Friday 8th January 3pm.", "Sale of Work", "Friday 8th January 3pm", "2027-01-08", None),
+    ("WHAT IS ON / Table Quiz - Friday 8th January / Cake Sale - details next week / Coffee Morning - Saturday 16th January", "Cake Sale", "Friday 8th January", "2027-01-08", "note"),
+    ("WHAT IS ON / Table Quiz - Friday 8th January / Cake Sale - details next week / Coffee Morning - Saturday 16th January", "Cake Sale", "Saturday 16th January", "2027-01-16", "note"),
+    ("DIARY / Friday 8th January / Bowls 2pm / Saturday 9th January / Chess 11am", "Chess", "Friday 8th January + 11am", "2027-01-08", "note"),
+    ("DIARY / Friday 8th January / Bowls 2pm / Saturday 9th January / Chess 11am", "Bowls", "Saturday 9th January + 2pm", "2027-01-09", "note"),
+    ("NOTICES / Youth Club resumes soon. The Men's Shed meets on Friday 8th January at 10am.", "Youth Club", "Friday 8th January at 10am", "2027-01-08", "note"),
 ])
 def test_a_date_for_something_else_is_not_the_day_it_is_on(notice, name, quote, say, shown):
     assert _shown(notice, name, quote, say)[0] == shown
@@ -429,8 +515,12 @@ def test_a_date_for_something_else_is_not_the_day_it_is_on(notice, name, quote, 
     ("Living Sober", "Living Sober: every Friday 8pm, for anyone with a drink problem.", False), ("Coffee and Chat", "Coffee and Chat for the bereaved, every Friday 11am.", False),
     ("Carers Support", "Carers Support meets every Friday 11am.", False), ("LifeRing", "LifeRing, for people with an alcohol addiction, every Friday 8pm", False),
     ("Christmas Concert", "Christmas Concert by the Fernhill Cancer Support Centre Choir, every Friday 8pm", True), ("Bingo", "Bingo every Friday 8pm in the AA Roadside Hall", True),
+    ("Fresh Start", "Fresh Start meets every Friday 8pm for people in recovery from alcohol.", False), ("Rainbows", "Rainbows programme for children who have suffered loss, every Friday 4pm.", False),
+    ("Solas", "Solas, for families bereaved by suicide, every Friday 8pm.", False), ("Bethany", "Bethany every Friday 8pm for those who grieve.", False), ("SMART Recovery", "SMART Recovery every Friday 8pm.", False),
+    ("Moving Parents And Children Together (M-PACT)", "Moving Parents And Children Together (M-PACT) every Friday 8pm.", False), ("Separated and Divorced Group", "Separated and Divorced Group every Friday 8pm.", False),
     *((name, f"{name} every Friday 8pm in the Centre.", False) for name in (
-        "Parish Pastoral Council", "Finance Committee AGM", "PPC Meeting", "Hall Committee Meeting", "Liturgy Group meets", "Christmas Raffle", "Monster Draw Night", "Weekly 50/50", "Club Lotto Draw")),
+        "Parish Pastoral Council", "Finance Committee AGM", "PPC Meeting", "Hall Committee Meeting", "Liturgy Group meets", "Christmas Raffle", "Monster Draw Night", "Weekly 50/50", "Club Lotto Draw",
+        "Parish Assembly Core Group", "Parish Pastoral Area Council", "Cemetery Committee", "Board of Management", "PPC will meet", "Synodal Core Team", "Christmas Hamper Draw", "200 Club", "Church Cleaning", "Readers Meeting")),
     *((name, f"{name} every Friday 8pm in the Centre.", True) for name in (
         "Mass with Bishop Plume", "Morning Prayer before Mass", "Bingo and Raffle Night", "Table Quiz and Draw", "Carol Service & Parish Raffle", "Community Council Coffee Morning", "Prize Bingo")),
 ])
@@ -454,6 +544,15 @@ def test_what_frank_leaves_out_and_what_only_looks_like_it(name, text, is_shown)
     ("BINGO / Friday 8th January 7pm in the hall. / Last week's winners: John Plume 50 euro, Mary Tallow, Fernhill, 1000 euro.", "Bingo", True),
     ("CHRISTMAS PARTY / Friday 8th January 7pm in the hall. / Oakhill Cards 1st John Plume, 2nd shared by Mary Tallow, Tom Quill. Spots Kate Fennel.", "Christmas Party", True),
     ("Adoration for Vocations, Friday 8th January 7pm in the Oratory", "Adoration for Vocations", True),
+    *((f"BINGO / Friday 8th January 7pm in the Hall. / {words}", "Bingo", True) for words in (
+        "Please keep Mary Plume in your prayers.", "Get well soon to John Plume and Kate Fennel.", "Our thoughts are with Seamus Plume in hospital.", "Sympathy to the Plume family on the death of John.", "Winner: Mary Plume €50.",
+        "This month we honour the memory of John Plume of Fernhill, who sadly", "The £1000 prize was won by / Pauline Plume, Fernhill.", "Last week's jackpot went to John Plume.", "Snowball scooped by Mrs Tallow of Oakhill.",
+        "Well done Mary Plume on taking the £200.", "Altar servers: John Plume, Kate Fennel.", "Readers 10am John Plume; 12 noon Kate Fennel.", "Next week: M. Plume, J. Fennel, K. Tallow (collectors)",
+        "Special prayers for little Sean Plume (6) who is very ill.", "Our run remembers our friend Tom Tallow, taken from us last May.", "Deepest sympathy to Ann Tallow on the loss of her husband Tom.")),
+    *((f"Friday 8th January 7pm {name}", name, True) for name in (
+        "Novena for the intentions of Mary Plume", "Holy Hour offered for John Plume", "Rosary at the grave of John Plume", "Vigil for missing man John Plume", "Healing Service for little Plume")),
+    ("ADORATION / Friday 8th January 7pm / for the recovery of Niamh Plume", "Adoration", True), ("ADORATION / Friday 8th January 7pm / R.I.P. John Tallow, Mary Fennel", "Adoration", True),
+    ("TRACTOR RUN IN MEMORY OF TOM TALLOW / Friday 8th January 7pm", "Tractor Run in memory of Tom Tallow", True), ("MEMORIAL ROSARY FOR JOHN PLUME / Friday 8th January 7pm", "Memorial Rosary for John Plume", True),
 ])
 def test_no_names_of_the_dead_of_the_sick_or_of_winners(notice, name, is_shown):
     day, words = _shown(notice, name, "Friday 8th January 7pm", "2027-01-08")
@@ -465,6 +564,11 @@ def test_the_end_of_another_notice_is_cut_and_the_events_own_words_are_not():
     assert said("Help with forms is there for all. Ring the Centre on 01-2345678", "Bingo in the Hall, Friday 8th January 8pm. All welcome.") == "Bingo Bingo in the Hall, Friday 8th January 8pm. All welcome."
     assert "Doors open at 7pm" in said("Our Bingo is back after two years away. Doors open at 7pm.", "Friday 8th January 8pm in the Hall.", "This big night is for the roof.")
     assert said("Bingo in the Hall, Friday 8th January 8pm. All welcome.", "Fernhill Lunch Club: meets on Tuesdays in the Centre.") == "Bingo Bingo in the Hall, Friday 8th January 8pm. All welcome."
+    for business in ("Christmas dues can be left in the box.", "Baptisms: Saturday 3.30pm", "Catholic newspapers are on sale after Mass.", "Notices for the newsletter are to be in by Wednesday."):  # what a parish says beside its events
+        assert said("Bingo in the Hall, Friday 8th January 8pm.", business, "Thanks to all.") == "Bingo Bingo in the Hall, Friday 8th January 8pm."
+        assert said(f"{business} Thanks to all who help us with that.", "Bingo in the Hall, Friday 8th January 8pm.") == "Bingo Bingo in the Hall, Friday 8th January 8pm."
+    for its in ("Bingo dues can be paid at the door.", "Join us in person or by webcam.", "The money goes to the", "Thanks to all who help us with that."):
+        assert its in said("Bingo in the Hall, Friday 8th January 8pm.", *([its] if its != "The money goes to the" else [its, "Society of St Vincent de Paul."]))
 
 
 @pytest.mark.parametrize("line, sent", [
@@ -622,7 +726,7 @@ class _CutOff(_Asker):
 
 
 @pytest.mark.parametrize("at, new, calls, spent, then", [
-    ("fetch", 2, [["a", "b", "c"], ["c"]], 0.02, [["c"]]),  # the next run fetches those answers, and asks only for what is still wanting
+    ("fetch", 2, [["a", "b", "c"], ["c"]], 0.01, [["c"]]),  # the next run fetches those answers, and asks only for what is still wanting
     ("ask", 0, [["a", "b", "c"]], 0.3, [["a", "b"], ["c"]]),  # nobody knows if it was asked: 30 cents stay counted, so only two more fit
 ])
 def test_what_a_run_that_was_cut_off_paid_for_is_not_lost(monkeypatch, at, new, calls, spent, then):
@@ -632,7 +736,7 @@ def test_what_a_run_that_was_cut_off_paid_for_is_not_lost(monkeypatch, at, new, 
     asker.silent = "c"
     with pytest.raises(KeyboardInterrupt):
         _read(_papers("abc"), store, asker, lambda: put_away.append(json.dumps(store)))
-    store, asker.at = json.loads(put_away[-1]), ""
+    store, asker.at, asker.dollars = json.loads(put_away[-1]), "", 0.0  # what comes back empty and free is nobody's fault
     assert _read(_papers("abc"), store, asker) == new and asker.calls == calls and store["spent"] == {WEEK: spent} and "waiting" not in store
     asker.silent = ""
     _read(_papers("abc"), store, asker)
@@ -685,6 +789,52 @@ def test_a_reading_that_failed_is_tried_once_more_and_keeps_what_was_known(monke
     assert sum("a" in c for c in silent.calls) == 2 and store["answers"]["a"]["text"] == "2 | TABLE QUIZ | ? | ?"
 
 
+def test_an_answer_that_is_always_cut_short_is_paid_for_twice_at_most(monkeypatch):
+    store, asker = _store(), _Asker(dollars=0.004, silent="a")
+    for _ in range(5):
+        _read(_papers("a"), store, asker)
+    assert len(asker.calls) == 2 and store["spent"] == {WEEK: 0.008}
+
+
+def test_the_answers_are_fetched_even_when_the_number_of_the_batch_cannot_be_put_away(monkeypatch):
+    monkeypatch.setattr(reader, "overlooked", lambda *a: False)
+    store, asker, goes = _store(), _Asker("1 | QUIZ | ? | ?", 0.01), []
+
+    def keep():
+        goes.append(json.loads(json.dumps(store)))
+        if len(goes) == 2:
+            raise SystemExit("GitHub did not take it")
+    assert _read(_papers("ab"), store, asker, keep) == 2 and len(asker.calls) == 1 and goes[-1]["spent"] == {WEEK: 0.01} and "waiting" not in goes[-1]
+
+
+WHOLE = {"answers": {"a": {"issue": "2026-12-27", "text": "1 | Quiz | ? | ?"}}, "spent": {WEEK: 0.4}, "written": "2026-12-28T10:00"}
+OLDER = {"answers": {}, "spent": {}, "written": "2026-12-28T09:00"}
+
+
+@pytest.mark.parametrize("main, spare, spent", [
+    (WHOLE, OLDER, 0.4), (OLDER, WHOLE, 0.4), (WHOLE, None, 0.4), (None, WHOLE, 0.4), ("", WHOLE, 0.4), (json.dumps(WHOLE)[:40], OLDER, None), ([], WHOLE, 0.4), ({}, WHOLE, 0.4), (OLDER, {}, None),
+    (None, None, "lost"), ("", "", "lost"), ("[]", json.dumps(WHOLE)[:90], "lost"), ({}, {"answers": {}}, "lost"),
+])
+def test_the_newest_whole_copy_counts_and_without_one_nothing_is_spent_that_week(tmp_path, monkeypatch, main, spare, spent):
+    path = tmp_path / "readings.json"
+    for one, what in ((path, main), (reader.spare_of(path), spare)):
+        if what is not None:
+            one.write_text(what if isinstance(what, str) else json.dumps(what))
+    assert reader.load(path)["spent"].get(WEEK) == (None if spent == "lost" else spent) and ("lost" in reader.load(path)) == (spent == "lost")
+    from scripts import enrich_site
+    (tmp_path / "status.json").write_text("{}")
+    monkeypatch.setattr(enrich_site, "event_entries", lambda *a, **k: {"parishes_read": {}})
+    monkeypatch.setattr(reader, "put_up", lambda path: reader.spare_of(path).write_bytes(path.read_bytes()))
+    if spent == "lost":  # good copies are put up at once, so next week has its own money again
+        assert reader.main(str(tmp_path), str(tmp_path / "status.json"), str(path), TODAY.isoformat()) == 0
+        assert reader.load(path)["spent"] == {WEEK: reader.LIMIT} and "lost" not in reader.load(path)
+        asker = _Asker("1 | QUIZ | ? | ?", 0.01)
+        _read(_papers("a"), reader.load(path), asker)
+        assert not asker.calls
+        _read(_papers("a"), reader.load(path), asker, day=TODAY + timedelta(days=7))
+        assert asker.calls
+
+
 class _Batches:
     """The part of Anthropic's own client that is used."""
 
@@ -719,15 +869,12 @@ def _error(code=None):
     return error
 
 
-NOW = datetime.now(timezone.utc)
-
-
-@pytest.mark.parametrize("error, listed, batch", [
-    (None, [], "b1"), (_error(400), [NOW], ""), (_error(429), [NOW], ""), (TypeError("no key"), [NOW], ""),  # refused: nothing was spent
-    (_error(529), [NOW - timedelta(hours=2)], ""), (_error(529), [NOW], None), (_error(), None, None),  # was it made all the same?
+@pytest.mark.parametrize("error, hours_ago, batch", [
+    (None, [], "b1"), (_error(400), [0], ""), (_error(429), [0], ""), (TypeError("no key"), [0], ""),  # refused: nothing was spent
+    (_error(529), [2], ""), (_error(529), [0], None), (_error(), None, None),  # was it made all the same?
 ])
-def test_a_batch_that_was_not_made_costs_nothing(monkeypatch, error, listed, batch):
-    client = _Batches(error, listed)
+def test_a_batch_that_was_not_made_costs_nothing(monkeypatch, error, hours_ago, batch):
+    client = _Batches(error, None if hours_ago is None else [datetime.now(timezone.utc) - timedelta(hours=h) for h in hours_ago])
     monkeypatch.setattr(reader, "_claude", lambda: client)
     assert reader.ask_claude({"n0": "the question"}) == batch
     (one,) = client.sent
@@ -749,6 +896,15 @@ def test_the_answers_are_fetched_and_their_price_is_added_up(monkeypatch):
     assert dollars == pytest.approx(3 * reader._api().cost(reader.MODEL, 1000, 2000, batch=True))
     client.status = ["in_progress"]
     assert reader.fetch_claude("b1", reader.time.monotonic() - 1) is None
+
+
+@pytest.mark.parametrize("error, waits, came", [(_error(404), 2, ({}, None)), (_error(401), 0, None), (_error(403), 0, None), (TypeError("no key"), 0, None), (_error(529), 9, None)])
+def test_a_batch_that_cannot_be_had_is_not_waited_for(monkeypatch, error, waits, came):
+    slept, clock = [], [0]
+    monkeypatch.setattr(reader.time, "sleep", lambda s: (slept.append(s), clock.append(clock[-1] + s)))
+    monkeypatch.setattr(reader.time, "monotonic", lambda: clock[-1])
+    monkeypatch.setattr(reader, "_claude", lambda: _Batches(status=[error]))
+    assert reader.fetch_claude("b1", 250) == came and len(slept) == waits
 
 
 def test_one_good_copy_is_always_in_the_release(tmp_path, monkeypatch):
@@ -774,9 +930,40 @@ def test_one_good_copy_is_always_in_the_release(tmp_path, monkeypatch):
     assert "readings.json" not in calls  # the spare could not go up: the good one is not touched
 
 
+@pytest.mark.parametrize("workflow, step", [("whats-on-reader", "Fetch the answers there are"), ("deploy-pages", "Fetch the reader's answers for What's on")])
+@pytest.mark.parametrize("release, had", [
+    ("both", "readings-spare.json readings.json"), ("no main", "readings-spare.json"), ("no spare", "readings.json"), ("neither", ""), ("GitHub is down", ""), ("empty", "new"), ("none", "new"),
+])
+def test_both_copies_are_fetched_and_a_new_start_is_made_only_when_nothing_was_ever_put_away(tmp_path, workflow, step, release, had):
+    yaml = pytest.importorskip("yaml")
+    jobs = yaml.safe_load((Path(__file__).resolve().parent.parent / f".github/workflows/{workflow}.yml").read_text(encoding="utf-8"))["jobs"]
+    (script,) = [s["run"] for job in jobs.values() for s in job["steps"] if s.get("name") == step]
+    (tmp_path / "bin").mkdir()
+    (tmp_path / "work").mkdir()
+    (tmp_path / "bin/sleep").write_text("#!/bin/bash\n")
+    (tmp_path / "bin/gh").write_text("""#!/bin/bash
+        [ "$RELEASE" = "GitHub is down" ] && { echo "HTTP 502" >&2; exit 1; }
+        [ "$1" = api ] && { case "$RELEASE" in none) echo "HTTP 404" >&2; exit 1;; empty) ;; *) printf "readings.json\\nreadings-spare.json\\n";; esac; exit 0; }
+        [ "$2" = create ] && exit 0
+        while [ $# -gt 0 ]; do case "$1" in --pattern) name="$2";; --output) out="$2";; esac; shift; done
+        case "$RELEASE $name" in "both "*|"no main readings-spare.json"|"no spare readings.json") echo "$name" > "$out";; *) exit 1;; esac
+    """)
+    for tool in ("gh", "sleep"):
+        (tmp_path / "bin" / tool).chmod(0o755)
+    done = subprocess.run(["bash", "-e", "-c", script.replace("/tmp/", f"{tmp_path}/work/")], cwd=tmp_path / "work", capture_output=True, text=True,
+                          env={"PATH": f"{tmp_path / 'bin'}:{os.environ['PATH']}", "RELEASE": release, "GITHUB_REPOSITORY": "a/b"})
+    here = sorted(f.name for f in (tmp_path / "work").iterdir())
+    if workflow == "deploy-pages":  # the pages are made whatever happens
+        assert done.returncode == 0 and " ".join(here) == had.replace("new", "") and ("::warning::" in done.stdout) == (not here)
+    elif had == "new":
+        assert done.returncode == 0 and here == ["readings.json"] and json.loads((tmp_path / "work/readings.json").read_text()) == {"answers": {}, "spent": {}}
+    else:  # when nothing could be had it stops: to start empty would be to pay twice
+        assert done.returncode == (0 if had else 1) and " ".join(here) == had
+
+
 def test_the_page_uses_the_answer_of_that_issue_only(tmp_path, monkeypatch):
     path = tmp_path / "readings.json"
-    path.write_text(json.dumps({"answers": {"a": {"issue": "2026-12-27", "text": "1 | Quiz | ? | ?"}, "b": {"issue": "2026-12-27", "tried": "x", "tries": 2}}}))
+    path.write_text(json.dumps({"spent": {}, "answers": {"a": {"issue": "2026-12-27", "text": "1 | Quiz | ? | ?"}, "b": {"issue": "2026-12-27", "tried": "x", "tries": 2}}}))
     monkeypatch.setattr(reader, "READINGS", str(path))
     monkeypatch.setattr(reader, "_STORE", None)
     assert reader.saved("a", ISSUE) == "1 | Quiz | ? | ?"

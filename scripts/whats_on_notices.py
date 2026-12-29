@@ -278,9 +278,10 @@ STRONG = re.compile(r"""\b(?:confirmations?|first\s+(?:holy\s+)?communions?|bing
  |pilgrimages?|bus\s+will|retreat|adoration|exposition|holy\s+hour|rosary|devotions|prayer\s+(?:group|meeting|service)|taiz[eé]|alpha|cursillo|ultreya|legion\s+of\s+mary|cenacle|service\s+of\s+(?:remembrance|light)|(?:remembrance|ecumenical)\s+service|graveyards?|cemetery|healing|relic|blessing\s+of|marriage\s+encounter|witness|adhradh|paidr[ií]n|seirbh[ií]s|draw\s+(?:will|takes)|raffle\s+(?:will|on))\b""", re.I | re.X)
 WEAK_AFTER_ALL = {'thanks', 'collection', 'appeal', 'goods for sale', 'Mass times', 'confession', 'reflection', 'rota', 'webcam', 'school enrolment', 'booking a baptism', 'job', 'deaths', 'safeguarding'}
 
+ENDS = re.compile(r'(?<=[.!?])(?<!\bSt\.)(?<!\bST\.)(?<!\bSts\.)(?<!\bFr\.)(?<!\bFR\.)(?<!\bSr\.)(?<!\bDr\.)(?<!\bCo\.)(?<!\bMr\.)(?<!\bMrs\.)(?<!\bRev\.)(?<!\bNo\.)(?<!\bTel\.)(?<!\bMgr\.)(?<![ .][A-Z]\.)\s+(?=[A-ZÁÉÍÓÚ“"‘*•\d])|\s+[•·]\s+')
 def sentences(t):
     t = re.sub(r'(?<=[a-záéíóú])- (?=[a-záéíóú])', '', t)  # a word split over two lines
-    return [x for x in re.split(r'(?<=[.!?])(?<!\bSt\.)(?<!\bST\.)(?<!\bSts\.)(?<!\bFr\.)(?<!\bFR\.)(?<!\bSr\.)(?<!\bDr\.)(?<!\bCo\.)(?<!\bMr\.)(?<!\bMrs\.)(?<!\bRev\.)(?<!\bNo\.)(?<!\bTel\.)(?<!\bMgr\.)(?<![ .][A-Z]\.)\s+(?=[A-ZÁÉÍÓÚ“"‘*•\d])|\s+[•·]\s+', t) if x.strip()]
+    return [x for x in ENDS.split(t) if x.strip()]
 
 def is_mass_list(lines):
     """Day by day Masses and the names said at them."""
