@@ -1,0 +1,358 @@
+"""Phone numbers and emails read from a parish newsletter PDF, box by box (29/12/2026).
+
+Free rules only: no AI, no network. The boxes of print come from
+``whats_on_notices.pdf_notices``. What a contact is for is only ever words printed
+in its own line or box; when they do not say, we say just that it is printed.
+"""
+from __future__ import annotations
+
+import re
+from pathlib import Path
+
+try:
+    import whats_on_notices as notices_
+except ImportError:
+    from scripts import whats_on_notices as notices_
+
+UNNAMED = {"phone": "Number printed in the newsletter", "email": "Email address printed in the newsletter"}
+
+
+def available() -> bool:
+    return notices_.pymupdf is not None
+
+
+# ---------------------------------------------------------------- numbers and addresses
+# Northern Ireland numbers printed without 028 ("9000 0123"), and the short emergency lines beside their words.
+_EIGHT = re.compile(r"(?<![\d€£/.,])(?<!\d[ \-])[2379]\d{3}[ \-]\d{4}(?![\d/]|[.,]\d|[ \-]\d)")
+_SHORT = re.compile(r"(?<![\d€£/.,:\-])(?:999|112|101|111)(?![\d/%]|[.,:]\d| ?[ap]\.?m)")
+_SHORT_CUE = re.compile(r"police|psni|garda|emergenc|ambulance|defib", re.I)
+EMAIL_RE = re.compile(
+    r"[A-Za-z0-9][A-Za-z0-9._%+\-]*[ \n]?@[ \n]?[A-Za-z0-9][A-Za-z0-9\-]*"
+    r"(?:(?:\.[A-Za-z0-9\-]+)*\.[A-Za-z]{2,10}|(?:\.[ \n]?|[ \n]\.)(?:com|ie|net|org|co\.uk|uk|eu)\b)")
+# where a number can start: +353, 00353, (353), a leading 0, or a freephone
+_START = re.compile(r"(?<![\d€£$/])(?<!\d[.,])(?:\(\s?)?(?:\+\s?(?:353|44)|00[ \-]?(?:353|44)(?!\d\d\d\d\d\d\d\d\d\d)|"
+                    r"\(\+?(?:353|44)\)|0|1[ \-]?8(?:00|50|90)|116[ \-]?(?=\d{3}(?!\d)))")
+_GROUP = re.compile(r"([ \t\-.–()\n]{0,3})(\d+)")
+_NOT_A_PHONE = re.compile(r"(?:\b(?:chy|rcn|cro|charity|registered|reg\.?|iban|bic|sort ?code|account|a/c|vat|roll)\b"
+                          r"[^\n]{0,25}|[€£]\s?[\d,. ]*)$", re.I)
+_CUE = re.compile(r"\b(?:tel|telephone|phone|ph|fón|fon|mob|mobile)\b\.?\s*(?:no\.?|number)?\s*[:.\-–]?\s*$", re.I)
+_LOCAL = re.compile(r"(?<![\d€£/.,])\d{3}[ \-]?\d{4}(?![\d/]|[.,]\d)|(?<![\d€£/.,])\d{5}(?![\d/]|[.,]\d)")
+
+
+def _limits(d: str) -> tuple[int, int]:
+    """(fewest, most) digits for a number that begins like this."""
+    if d.startswith(("00353", "353")):
+        lead = 5 if d.startswith("00") else 3
+        return lead + 7, lead + 10                       # one more than usual: "+353 (0)74 ..."
+    if d.startswith(("0044", "44")):
+        lead = 4 if d.startswith("00") else 2
+        return lead + 10, lead + 11
+    if d.startswith("116"):
+        return 6, 6
+    if d.startswith("080") or d.startswith("03"):
+        return 10, 11                                    # UK freephone and 03 lines have eleven
+    if d.startswith(("18", "08")):
+        return 10, 10
+    if d.startswith(("028", "048")):
+        return 11 if d.startswith("048") else 8, 11      # 048 is also an area of the Republic
+    if d.startswith("01"):
+        return 9, 9
+    if d.startswith("07"):
+        return 10, 11
+    return 8, 10
+
+
+def key_of(digits: str, plus: bool = False) -> str | None:
+    d = digits
+    if d.startswith("00"):
+        d, plus = d[2:], True
+    if plus or d.startswith(("353", "44")):
+        for code in ("353", "44"):
+            if d.startswith(code):
+                rest = d[len(code):].lstrip("0")
+                return f"+{code}{rest}" if 7 <= len(rest) <= 10 else None
+        return None
+    if d.startswith(("116", "18")):
+        return d
+    if d.startswith(("028", "048")) and len(d) == 11:
+        return "+4428" + d[3:]
+    if d.startswith(("07", "03", "080")) and len(d) == 11:
+        return "+44" + d[1:]
+    return "+353" + d[1:] if 8 <= len(d) <= 10 else None
+
+
+def phones_in(text: str) -> list[tuple[int, int, str, str]]:
+    """[(start, end, key, as printed)]"""
+    out: list[tuple[int, int, str, str]] = []
+    done = 0
+    for m in _START.finditer(text):
+        if m.start() < done:
+            continue
+        if _NOT_A_PHONE.search(text[max(0, m.start() - 40):m.start()]):
+            continue
+        digits = re.sub(r"\D", "", m.group(0))
+        pos = m.end()
+        while True:
+            g = _GROUP.match(text, pos)
+            if not g:
+                break
+            sep, more = g.group(1), g.group(2)
+            low, high = _limits(digits + more)           # "0" then "7700 900123": the kind shows with the next digits
+            full = len(digits) >= low
+            if len(digits) + len(more) > high or full and ("\n" in sep or more.startswith("0") and len(more) > 2):
+                break
+            digits += more
+            pos = g.end()
+        low, high = _limits(digits)
+        if not low <= len(digits) <= high or re.match(r"\d|[.,:]\d\d|\s?(?:euro|[ap]\.?m\b)", text[pos:pos + 6], re.I):
+            continue
+        key = key_of(digits, "+" in m.group(0))
+        if not key:
+            continue
+        raw = " ".join(text[m.start():pos].split())
+        if raw.count("(") != raw.count(")"):
+            raw = raw.replace("(", "").replace(")", "")
+        out.append((m.start(), pos, key, raw))
+        done = pos
+        # "094 9000123 / 9000456": the second has the area code of the first
+        second = re.compile(r"\s*(?:/|,|&|or)\s*(\d{3}[ \-]?\d{4})(?![\d/])").match(text, pos)
+        area = re.match(r"\(?\s?(0\d{1,3})\)?[ \-.]", raw)
+        if second and area and not area[1].startswith("08"):
+            k = key_of(area[1] + re.sub(r"\D", "", second[1]))
+            if k:
+                out.append((second.start(1), second.end(1), k, second[1]))
+                done = second.end(1)
+    for m in _LOCAL.finditer(text):                      # "Tel: 9000123", no area code printed
+        if _CUE.search(text[max(0, m.start() - 20):m.start()]) and \
+                all(m.end() <= s or m.start() >= e for s, e, _, _ in out):
+            out.append((m.start(), m.end(), re.sub(r"\D", "", m.group(0)), m.group(0)))
+    for rx in (_EIGHT, _SHORT):
+        for m in rx.finditer(text):
+            before = text[max(0, m.start() - 40):m.start()]
+            if _NOT_A_PHONE.search(before) or any(not (m.end() <= s or m.start() >= e) for s, e, _, _ in out):
+                continue
+            if rx is _SHORT and not _SHORT_CUE.search(before):
+                continue
+            out.append((m.start(), m.end(), re.sub(r"\D", "", m.group(0)), m.group(0)))
+    return sorted(out)
+
+
+def contacts_in(text: str) -> list[tuple[int, int, str, str, str]]:
+    """[(start, end, kind, key, as printed)] in printed order."""
+    mails = []
+    for m in EMAIL_RE.finditer(text):
+        addr = re.sub(r"\s", "", m.group(0)).rstrip(".")
+        mails.append((m.start(), m.end(), "email", addr.lower(), addr))
+    phones = [(s, e, "phone", k, raw) for s, e, k, raw in phones_in(text)
+              if all(e <= a or s >= b for a, b, *_ in mails)]
+    return sorted(mails + phones)
+
+
+# ---------------------------------------------------------------- what it is for
+_EMPTY_WORDS = set("tel telephone phone ph mob mobile m t e w email mail fax fón fon r post ríomhphost riomhphost contact call "
+                   "ring text whatsapp or and at on us our number no by to please the a an for more info information "
+                   "details further is in of from with via you can be web website www ie com nó no ar ag glaoigh".split())
+_TRAIL = re.compile(r"(?:[\s,;:.\-–—(/|@•*]|\b(?:tel|telephone|phone|ph|mob|mobile|m|t|e|email|e-mail|mail|fón|on|at|or|and|call|"
+                    r"ring|text|via|is|by|to|number|no|address)\b\.?)+$", re.I)
+
+
+def meaningful(words: str) -> bool:
+    return any(w not in _EMPTY_WORDS and len(w) > 1 for w in re.findall(r"[^\W\d_]+", words.lower()))
+
+
+def _tidy(words: str) -> str:
+    words = re.sub(r"(?:https?://|www\.)\S+", " ", words)
+    words = " ".join(words.split())
+    words = _TRAIL.sub("", words).strip(" ,;:.-–—|•*/")
+    words = re.sub(r"^(?:(?:and|or|agus|nó)\b\s*)+", "", words, flags=re.I)
+    if words.count("(") < words.count(")"):
+        words = words.lstrip(") ")
+    elif words.count("(") > words.count(")"):
+        words = " ".join(words.rsplit("(", 1))
+    return " ".join(words.split()).strip(" ,;:.-–—|•*/")
+
+
+def _shorten(words: str, room: int = 140) -> str:
+    if len(words) <= room:
+        return words
+    cut = words[-room:]
+    return "…" + cut[cut.find(" ") + 1:]
+
+
+def _sentence_start(text: str, pos: int) -> int:
+    start = 0
+    for m in notices_.ENDS.finditer(text, 0, pos):
+        start = m.end()
+    return start
+
+
+def _runs_on(above: str, below: str, width: int) -> bool:
+    """True when the line below carries on the sentence of the line above."""
+    above, below = above.rstrip(), below.lstrip()
+    if not above or re.search(r"[.!?]\W?$", above):
+        return False
+    return bool(re.match(r"[a-z(&]", below) or re.search(r"(?:,|\b(?:to|on|at|or|and|contact|call|phone|ring|text|email|the|a|"
+                                                         r"of|for|with|from|by|please|our|your))$", above, re.I)
+                or len(above) >= 0.8 * width)
+
+
+def words_for(lines: list[str], found: list, n: int, labels: list[str]) -> str:
+    """The printed words that say what contact n of this box is for, or ""."""
+    text = "\n".join(lines)
+    starts = [0]
+    for line in lines[:-1]:
+        starts.append(starts[-1] + len(line) + 1)
+    s, e = found[n][0], found[n][1]
+    at = max(i for i, x in enumerate(starts) if x <= s)
+    width = max(len(x) for x in lines)
+    prev_end = found[n - 1][1] if n else 0
+    taken = {max(i for i, x in enumerate(starts) if x <= f[0]) for f in found}
+
+    def upwards(i: int) -> int:
+        k = 0
+        while i > 0 and k < 2 and i - 1 not in taken and starts[i] >= prev_end and _runs_on(lines[i - 1], lines[i], width):
+            i, k = i - 1, k + 1
+        return i
+
+    begin = max(starts[at], prev_end)
+    own = text[begin:s]
+    if meaningful(own):
+        if begin == starts[at]:
+            begin = max(starts[upwards(at)], prev_end)
+        begin = max(begin, _sentence_start(text, s))
+        words = _tidy(text[begin:s])
+        if meaningful(words):
+            return words
+    elif n and at - max(i for i, x in enumerate(starts) if x <= found[n - 1][0]) <= 1 and labels[n - 1]:
+        return labels[n - 1]                             # "Email:" under a named number, or "... or 087 ..."
+    elif at and at - 1 not in taken:
+        above = upwards(at - 1)
+        begin = max(starts[above], prev_end, _sentence_start(text, starts[at] - 1))
+        words = _tidy(text[begin:starts[at]])
+        if meaningful(words):
+            return words
+    after = text[e:found[n + 1][0] if n + 1 < len(found) else len(text)].split("\n")[0]
+    if re.match(r"\s*[(\-–—,]", after):
+        words = _tidy(re.split(r"[.!?](?:\s|$)", after.strip(" (-–—,"))[0])
+        if meaningful(words) and len(words) <= 60:
+            return words
+    return ""
+
+
+def heading_of(lines: list[str], bold: bool) -> str:
+    """The box's own heading: a short first line in bold or capitals."""
+    first = lines[0].strip(" :-–") if len(lines) > 1 else ""
+    if not (3 <= len(first) <= 50) or contacts_in(first) or re.search(r"[.!?,]$", first) or not meaningful(first):
+        return ""
+    return first if bold or first.isupper() or lines[0].rstrip().endswith(":") else ""
+
+
+# ---------------------------------------------------------------- what is left out (Frank)
+_KEPT = re.compile(r"parish (?:office|secretary|priest|e-?mail|phone|cent(?:re|er)|safeguard)|\boffice\b|\bfr\b\.?|\brev\b|\bpriest|"
+                   r"\bcurate|sacrist|safeguard|designated|liaison|vincent de paul|\bsvp\b|helpline|samaritans|dioces|baptism|"
+                   r"mass(?:es)? (?:booking|intention|card)|hall booking|bereavement|oifig|sagart", re.I)
+_LEFT_OUT = re.compile(
+    # tickets and trips
+    r"\btickets?\b|\bbook(?:ing)? (?:your |a |my |the )?(?:seats?|places?)\b|\bseats? (?:on|for)\b|\bpilgrimage|\btrip\b|\btour\b|"
+    r"\bholiday to\b|\btravel|\bcoach (?:leaves|departs)|\bbus (?:leaves|departs|to (?:knock|lough|lourdes))|\bdeposit\b|"
+    # businesses and adverts
+    r"\bltd\b|\bgarages?\b|\btyres\b|heating oil|for sale|to let\b|for rent|free (?:quote|estimate)|plumb|electrician|roofing|paving|painter|decorator|landscap|"
+    r"grass cutting|tree surge|window cleaning|\bgrinds\b|tuition|childminder|physio|chiropod|reflexology|\bsalon\b|"
+    r"solicitor|accountant|auctioneer|funeral directors?|undertaker|\bhotel\b|restaurant|takeaway|oil (?:prices|delivery)|"
+    r"\btutor\b|for (?:an )?appointments?\b|sponsored by|fully (?:insured|qualified)|call[- ]?out|"
+    # jobs
+    r"\bvacanc|\bjob\b|\bcv\b|apply (?:to|by|in writing)|applications? (?:to|by|are|should|for)|closing date|salary|"
+    r"(?:part|full)[- ]time (?:position|post|role)", re.I)
+
+
+def left_out(label: str, around: str) -> bool:
+    return not _KEPT.search(label) and bool(_LEFT_OUT.search(f"{label} {around}"))
+
+
+# ---------------------------------------------------------------- the newsletter
+# a word, a number or a time as print has them; scrambled text layers are mostly something else
+_WORD = re.compile(r"\W*(?:[A-ZÁÉÍÓÚ]?[a-záéíóú]+(?:['’\-][A-Za-zÁÉÍÓÚáéíóú]+)*|[A-ZÁÉÍÓÚ’']{2,}|[\d.:/€,\-]+(?:am|pm|st|nd|rd|th)?)\W*$")
+_VOWEL = re.compile(r"[aeiouáéíóú\d]", re.I)
+
+
+def unreadable_pages(path: Path) -> tuple[list[int], int]:
+    """([pages that are a picture or scrambled], number of pages)"""
+    bad = []
+    with notices_.pymupdf.open(path) as doc:
+        for n, page in enumerate(doc, 1):
+            text = notices_.clean(page.get_text())
+            tokens = [t for t in text.split() if re.search(r"[^\W_]", t) and not re.fullmatch(r"[^\W\d_]", t)]  # spaced-out titles are not scramble
+            if len(text) < 120:
+                if page.get_images() or len(page.get_drawings()) > 60:
+                    bad.append(n)
+            elif len(tokens) >= 30 and \
+                    sum(bool(_WORD.match(t) and _VOWEL.search(t)) for t in tokens) < 0.55 * len(tokens):
+                bad.append(n)
+        return bad, doc.page_count
+
+
+def _side_label(rows: list[dict], every: list[dict]) -> str:
+    """A number alone in its box: the short label beside it on the same line, or plainly attached just above."""
+    row = rows[0]
+    size = row["size"]
+    beside, above = [], []
+    for r in every:
+        if r is row or len(r["t"]) > 50 or contacts_in(r["t"]) or not meaningful(r["t"]):
+            continue
+        if notices_._same_row(r, row) and 0 <= row["x0"] - r["x1"] < 6 * size:
+            beside.append((row["x0"] - r["x1"], r["t"]))
+        elif 0 <= row["y0"] - r["y1"] + 1 < 0.6 * size and min(r["x1"], row["x1"]) - max(r["x0"], row["x0"]) > 0 \
+                and abs((r["x0"] + r["x1"]) - (row["x0"] + row["x1"])) / 2 < 4 * size \
+                and not re.search(r"[.!?]$", r["t"]):
+            above.append((row["y0"] - r["y1"], r["t"]))
+    near = min(beside, default=None) or min(above, default=None)
+    return _tidy(near[1]) if near else ""
+
+
+def from_notices(notices: list[dict]) -> tuple[list[dict], int]:
+    """(contacts, how many were left out). One entry per number or address."""
+    best: dict[str, tuple[int, int, dict]] = {}
+    dropped: set[str] = set()
+    for order, notice in enumerate(notices):
+        # "name@gmail.co / m.": an address broken inside its ending
+        lines = re.sub(r"(@[\w.\-]+\.c)\n(om)\b|(@[\w.\-]+\.co)\n(m)\b", lambda m: "".join(x for x in m.groups() if x),
+                       "\n".join(notice["lines"])).split("\n")
+        text = "\n".join(lines)
+        found = contacts_in(text)
+        if not found:
+            continue
+        heading = heading_of(lines, notice.get("bold", False))
+        labels: list[str] = []
+        for n, (s, e, kind, key, raw) in enumerate(found):
+            words = words_for(lines, found, n, labels)
+            if not words and notice["rows"] and len(lines) <= 2 and not meaningful(EMAIL_RE.sub(" ", text)):
+                words = _side_label(notice["rows"], notice.get("every") or [])
+            if heading and heading.lower() not in words.lower():
+                words = _tidy(f"{heading}: {words}" if words else heading)
+            labels.append(words)
+            end = notices_.ENDS.search(text, e)
+            around = f"{heading} {text[_sentence_start(text, s):end.start() if end else len(text)]}"
+            if left_out(words, " ".join(around.split())):
+                dropped.add(key)
+                continue
+            row = {"kind": kind, "key": key, "value": raw, "label": _shorten(words) or UNNAMED[kind],
+                   "href": ("mailto:" if kind == "email" else "tel:") + (raw if kind == "email" else key),
+                   "page": notice["page"]}
+            score = 2 if _KEPT.search(words) else 1 if words else 0
+            if key not in best or score > best[key][0]:
+                best[key] = (score, order, row)
+    rows = [r for _, _, r in sorted(best.values(), key=lambda b: b[1])]
+    return rows, len(dropped - set(best))
+
+
+def read(path: Path) -> dict:
+    """{"state": "read" | "partly" | "unreadable", "rows": [...], "left_out": n, "bad_pages": [...]}"""
+    try:
+        bad, pages = unreadable_pages(path)
+        rows, out = ([], 0) if len(bad) == pages else from_notices(
+            [n for n in notices_.pdf_notices(path) if n["page"] not in bad])
+    except Exception as exc:  # one broken PDF must not stop the directory
+        print(f"::warning::Contacts: could not read {path.name}: {type(exc).__name__}")
+        return {"state": "unreadable", "rows": [], "left_out": 0, "bad_pages": []}
+    state = "read" if not bad else "partly" if rows else "unreadable"
+    return {"state": state, "rows": rows, "left_out": out, "bad_pages": bad}
