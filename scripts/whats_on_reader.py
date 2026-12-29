@@ -179,14 +179,30 @@ def _weekdays(text: str) -> set[int]:
     return set(range(7)) if re.search(r"\b(?:daily|(?:every|each) ?(?:day|morning|evening|night)|gach l[áa])\b", text, re.I) else found
 
 
+_A_DATE = rf"(?:(?:{dates_.WDW})\.?,?\s+)?(?:the\s+)?(?:\d{{1,2}}(?:st|nd|rd|th)?(?:\s+(?:of\s+)?(?:{dates_.MONTH}))?|(?:{dates_.MONTH})\s+\d{{1,2}}(?:st|nd|rd|th)?)(?!\w|[.:]\d|\s*[ap]\.?m)|(?:{dates_.WDW})(?!\w)(?!\W*(?:\d|mass|vigil|morning|evening|night))"
+_DUE = re.compile(rf"\b(?:by|before|(?:no|not) later than|closing date(?: is)?|deadline(?: is)?|closes?(?: on)?)\W+(?:(?:on|the|this|next|noon|midnight|\d[\d.:]*\s?[ap]\.?m\.?)\W+)*(?:{_A_DATE})", re.I)  # "names in by 4th January"
+_NOT_EACH = re.compile(rf"\b(?:1st|2nd|3rd|4th|first|second|third|fourth|last|alternate|other)\b\W+(?:(?:&|and|or)\W+\w+\W+)?(?:{dates_.WDW})(?!\w)|\bfortnight|\balternate\b|\bevery (?:second|other|two|three)\b", re.I)
+_WEEK_ON = re.compile(rf"(?<!\w)(?:{dates_.WDW})\s+(week|fortnight)\b", re.I)  # "Friday week"
+_WEEK_OF = re.compile(rf"\bweek (?:beginning|commencing|starting)\b|\bweek of (?:the )?(?:{dates_.WDW}|\d)|\bw/[cb]\b", re.I)
+
+
+def _undated(text: str) -> str:
+    for rx in (dates_.NUM, dates_.FULL, dates_.MFIRST, dates_.WDD, dates_.DAYS):
+        text = rx.sub(" ", text)
+    return text
+
+
 def day_of(say: str, quote: str, about: str, issue: date, today: date) -> dict | None:
     """The reader's day in the page's own form, when the printed words agree; a note when they do not; None when it is over.
     quote: the day as printed. about: the event's own lines up to and with it, for a day that stands in the heading over it."""
-    spaced = lambda text: re.sub(r"(?<=[a-zé])(?=\d)", " ", text)
-    say, quote, about = say.lower().strip(), spaced(quote), spaced(about)
-    named, over = _weekdays(quote), _weekdays(quote) or _weekdays(about)
+    plain_text = lambda text: _DUE.sub(" ", re.sub(r"(?<=[a-zé])(?=\d)", " ", text))
+    say, quote, about = say.lower().strip(), plain_text(quote), plain_text(about)
+    named, over = _weekdays(quote), _weekdays(quote) or _weekdays(_undated(about))
     days = sorted({d for d in map(_iso, re.findall(r"\d{4}-\d\d-\d\d", say)) if d})
+    if days and _WEEK_OF.search(quote) and len(days) == 1:
+        return {"note": SEE} if days[0] >= today - timedelta(6) else None  # some day of that week
     if days:
+        later = {"week": 7, "fortnight": 14}[m[1].lower()] if (m := _WEEK_ON.search(quote)) else 0
         full = {d for d, _, ok in dates_.mentions(quote, issue) if ok}
         clash = {d for d, _, ok in dates_.mentions(quote, issue) if not ok}
         above = {d for d, _, ok in dates_.mentions(about, issue) if ok}
@@ -204,7 +220,7 @@ def day_of(say: str, quote: str, about: str, issue: date, today: date) -> dict |
                 return False
             if d.day in numbers and named:  # "Sat 12th", "13t Dec"; "Friday 11th" in a list under "June 2027"
                 return abs((d - issue).days) < 40 or not months and d.month in months_above
-            return d in above and abs((d - issue).days) < 300 or not numbers and bool(named) and 0 <= (d - issue).days <= 7  # "Tuesday 7.30pm"
+            return d in above and abs((d - issue).days) < 300 or not numbers and bool(named) and 0 <= (d - issue).days - later <= 7  # "Tuesday 7.30pm"
         first, last = days[0], days[-1]
         run = ".." in say and len(days) == 2 or len(days) > 2 and (last - first).days == len(days) - 1 and not all(map(holds, days))  # "11th - 13th December"
         if run:
@@ -228,6 +244,14 @@ def day_of(say: str, quote: str, about: str, issue: date, today: date) -> dict |
         return {"monthly": f"{m[1]} {m[2]}"} if re.search(rf"\b(?:{_ORDER[m[1]]})\b", where, re.I) and dates_.NAMES.index(m[2]) in _weekdays(where) else {"note": SEE}
     if say.startswith("every"):
         asked = set(range(7)) if re.search(r"every ?day|daily", say) else {n for n, d in enumerate(dates_.NAMES) if d in say}
+        months = {dates_._M[m.lower()] for m in re.findall(rf"(?<!\w)({dates_.MONTH})(?!\w)", _undated(quote), re.I)}
+        if (ends := [d for d, role, _ in dates_.mentions(quote, issue) if role == "until"]) and max(ends) < today:
+            return None
+        season = re.search(r"\b(?:(advent)|lent|lenten)\b", quote, re.I)
+        off = season and not (date(today.year, 11, 27) <= today <= date(today.year, 12, 24) if season[1] else easter(today.year) - timedelta(46) <= today <= easter(today.year))
+        if _NOT_EACH.search(quote) or off or months and today.month not in months:  # "first Tuesday of every month", "Tuesdays in February"
+            plain = dates_.when(quote, issue, today, strict=True)
+            return plain if plain and "monthly" in plain else {"note": SEE}
         if (starts := [d for d in {d for d, _, ok in dates_.mentions(quote, issue) if ok} if d > today]) and len(starts) == 1 and asked == {starts[0].weekday()}:
             return {"date": starts[0].isoformat()}  # "every Tuesday from 12th January"
         return {"weekly": [dates_.NAMES[n] for n in sorted(asked)]} if asked and asked <= over else {"note": SEE}
@@ -235,17 +259,29 @@ def day_of(say: str, quote: str, about: str, issue: date, today: date) -> dict |
 
 
 # ── Cards ────────────────────────────────────────────────────────────────
-def _line_of(name: str, lines: list[str]) -> int:
-    """The line where the event's name begins."""
+def _line_of(name: str, lines: list[str], quote: str = "") -> int:
+    """The line where the event's name begins; in a timetable, the one under or beside its day: "WEDNESDAY Bootcamp 6am"."""
     words = [w for w in map(_squeeze, name.split()) if len(w) > 1]
+    what = _squeeze(m[0]) if (m := gate_._act(name)) else next((w for w in words if len(w) > 3), "")
+    day = next((p for p in _pieces(quote) if _weekdays(p) or re.search(r"\d(?:st|nd|rd|th)", p)), "")
+    having = [n for n, l in enumerate(lines) if what and what in _squeeze(l)]
+    under = next((told for up in range(5) if day and (told := [n for n in having if printed(day, " ".join(lines[max(0, n - up):n + 1]))])), having)
+    if under:
+        lines = [l if n in under else "" for n, l in enumerate(lines)]
     share = [sum(w in _squeeze(" ".join(lines[n:n + 2])) for w in words) + (sum(w in _squeeze(l) for w in words)) + (0.5 if words and words[0] in _squeeze(l) else 0) for n, l in enumerate(lines)]
     return share.index(max(share)) if share else 0
 
 
 def _own_lines(name: str, quote: str, lines: list[str], starts: list[int], room: list[str]) -> list[str]:
     """The lines about this one thing in a box that tells of several."""
-    at = _line_of(name, lines)
+    at = _line_of(name, lines, quote)
     end = min((s for s in starts if s > at), default=len(lines))
+    goes_on = lambda n: 0 < n < len(lines) and bool(gate_._GOES_ON_BELOW.search(lines[n - 1]) or re.match(r"[a-záéíóú]", lines[n]))  # line n is the rest of a sentence
+    words = [w for w in map(_squeeze, name.split()) if len(w) > 3]
+    while goes_on(at) or at - 1 > max((s for s in starts if s < at), default=-1) and any(w in _squeeze(lines[at - 1]) and w not in _squeeze(lines[at]) for w in words):  # the church's name over it
+        at -= 1
+    while goes_on(end):
+        end += 1
     own = lines[at:end]
     if at and not any(s < at for s in starts) and len(" ".join(lines[:at])) < 160:
         own = lines[:at] + own  # the heading over the first of them
@@ -267,12 +303,13 @@ def _place(n: int, name: str, quote: str, found: list[list[str]]) -> tuple[int, 
                      and (gate_._act(words) or day_here and len(_squeeze(words)) > 6 and words[:1].isupper() and not re.match(r"(?:the|parish|st|saint|our|christmas|first|annual|community)\W*$", words, re.I))), "")
     said = re.split(r",?\s+", name)
     short = next((" ".join(said[:k]) for k in range(len(said) - 1, 0, -1) if printed(" ".join(said[:k]), here, 1) and gate_._act(" ".join(said[:k]))), "")  # "Yoga" in the box, "Enterprise Centre" over the whole table
-    for words in dict.fromkeys((name, re.split(r",\s", name)[0], short)):
-        if len(_squeeze(words)) < 4:
-            continue
+    forms, pieces = [w for w in dict.fromkeys((name, re.split(r",\s", name)[0], short)) if len(_squeeze(w)) > 3], _pieces(quote)
+    for m in (n, n - 1, n + 1):  # the box the reader gave has both, or its neighbour the name: "Adoration" and its hours, with the church's name in the box above
+        if pieces and 1 <= m <= len(found) and any(printed(w, texts[m - 1]) for w in forms) and all(printed(p, " ".join(texts[min(m, n) - 1:max(m, n)])) for p in pieces):
+            return m, found[m - 1], name
+    for words in forms:
         there = [m for m, t in enumerate(texts, 1) if printed(words, t)]
         if there:
-            pieces = _pieces(quote)
             m = min(there, key=lambda m: (abs(m - n) > 2, not (pieces and printed(pieces[0], texts[m - 1])), abs(m - n)))
             return m, found[m - 1], name
         for at in sorted(range(max(1, n - 3), min(len(found), n + 3) + 1), key=lambda m: abs(m - n)):  # over two boxes, or two rows of a table
@@ -284,16 +321,64 @@ def _place(n: int, name: str, quote: str, found: list[list[str]]) -> tuple[int, 
 
 
 def _pieces(quote: str) -> list[str]:
-    return [p.strip() for p in re.split(r"\.{3}|…|\s\+\s|\|", quote) if re.search(r"\w", p)]
+    return [p.strip() for p in re.split(r"\.{3}|…|\s\+\s|\||;", quote) if re.search(r"\w", p)]
 
 
-def _other_day_between(when: dict, above: list[str], issue: date) -> bool:
-    """The day was taken from a heading further up. Is there another day's heading nearer to the event?"""
+_BARE_DAY = re.compile(rf"\W*(?:(?:every|each|on)\s+)?(?:{notices_.DAY.pattern})(?:\W*20\d\d)?\W*", re.I)
+
+
+_ANY_PLACE = re.compile(r"^(?:church|hall|parish|centre|center|school|community|club|meetings?|groups?|class(?:es)?|evening|night|morning|mass(?:es)?|prayers?|room|cathedral|chapel|oratory|weekly|parochial|annual|christmas|blessed|sacrament|eucharist\w*|saint|lady|our)$")
+
+
+def _opens_at(line: str) -> int | None:
+    """The hour a line begins with, in minutes: "5.45pm Adoration"."""
+    m = re.match(r"\W*(\d{1,2})(?:[:.](\d\d))?\s*([ap])\.?\s?m\b", line, re.I)
+    return (int(m[1]) % 12 + 12 * (m[3].lower() == "p")) * 60 + int(m[2] or 0) if m else None
+
+
+def _anothers_day(when: dict, day: str, name: str, top: int, at: int, end: int, room: list[str], issue: date) -> bool:
+    """Is the day the reader gave the day of something else? room: the print around the event, line by line in reading order;
+    top: where its box begins; at: the line with its name; end: where its own lines stop. day: the piece of the quote that says the day."""
     said = {date.fromisoformat(d) for d in when.get("dates") or [when.get("date")] if d}
-    for line in reversed(above):
-        if notices_.DAY.match(line.lstrip(" *•")) and (days := {d for d, _, ok in dates_.mentions(line[:60], issue) if ok}):
-            return bool(said) and not said & days
-    return False
+    weekdays = {d.weekday() for d in said} | {dates_.NAMES.index(d) for d in when.get("weekly", ())}
+    if not weekdays or "until" in when:
+        return False
+    lines = [_DUE.sub(" ", l) for l in room]
+    dated = [{d for d, _, ok in dates_.mentions(l, issue) if ok and d >= issue} for l in lines]
+    plain = [_weekdays(_undated(l)) for l in lines]
+    ranges = [bool(ds) and min(ds) <= min(said or ds) <= max(ds) for ds in dated]
+    other = lambda n: bool(dated[n]) and not dated[n] & said and not ranges[n] if said and dated[n] else bool(plain[n]) and not plain[n] & weekdays
+    told = [n for n in range(len(lines)) if dated[n] & said or not dated[n] and plain[n] & weekdays or not (dated[n] or plain[n]) and {d for d, _, ok in dates_.mentions(" ".join(lines[n:n + 2]), issue) if ok} & said]
+    quoted = {n for n in range(len(lines)) if printed(day, lines[n])}
+    told = sorted(quoted | {n for n in told if quoted or printed(day, " ".join(lines[max(0, n - 1):n + 3]))}) or told
+    if not told:
+        return False
+    its_words = {w for w in map(_squeeze, name.split()) if len(w) > 3 and w not in _squeeze(room[at]) and not _ANY_PLACE.search(w) and sum(w in _squeeze(l) for l in room) < 4}
+    names_it = lambda n: any(w in _squeeze(lines[n]) or n and w in _squeeze(re.split(r"[.!?]\s", lines[n - 1])[-1]) for w in its_words)
+    j = min(told, key=lambda n: (not names_it(n), abs(n - at) - 2 * (n in quoted), n < at))
+    bare = [bool(_BARE_DAY.fullmatch(l)) for l in lines]
+    if j > at:  # in a week's timetable a day stands over its own things, not under them
+        heads = lambda n: not notices_.R_TIME.search(lines[n]) and notices_.DAY.match(lines[n].lstrip(" *•")) and (dated[n] or bare[n] and n + 1 < len(lines) and bare[n + 1] and dated[n + 1]) or set()
+        over = next((d for n in range(at, max(at - 10, -1), -1) if (d := heads(n))), set())
+        below = next((l for n, l in enumerate(lines) if n > j and not bare[n]), "")
+        if over and heads(j) and _opens_at(below) is not None and 0 < (min(heads(j)) - max(over)).days < 3:
+            return True
+    if j == at or printed(day, " ".join(lines[at:at + 2])) or names_it(j) or at < j < at + 6 and gate_._AGAIN.search(lines[j]):
+        return False  # a line that names it: "HORSELEAP: Tuesday 8pm", "Meeting will resume on Thursday 7th January"
+    if j > at:
+        only_hours = lambda l: not re.search(r"\b(?:every|each|nights|evenings|mornings)\b", l, re.I) and len(re.findall(r"[^\W\d_]{3,}", re.sub(rf"(?<!\w)(?:{dates_.WDW}|{dates_.MONTH})(?!\w)", " ", notices_.R_TIME.sub(" ", _undated(l)), flags=re.I))) < 4
+        if bare[j] and j - at > 2 and j + 1 < len(lines) and gate_._act(lines[j + 1]) and notices_.R_TIME.search(lines[j + 1]) and not (dated[j + 1] or plain[j + 1]):
+            return True  # "Every Monday" at the foot of a notice heads what is printed under it
+        return j >= end and any(other(n) and not only_hours(lines[n]) for n in range(at + 1, j))
+    end = next((n for n in range(at + 1, end) if bare[n]), end) if bare[j] else end  # "Monday / Bowls 8pm / Tuesday / Yoga 7pm"
+    column = [n for n in range(next((n + 1 for n in range(j, -1, -1) if not bare[n]), 0), next((n for n in range(j, len(lines)) if not bare[n]), len(lines)))]
+    column = [n for n in column if not (n + 1 in column and plain[n] and {d.weekday() for d in dated[n + 1]} & plain[n])]  # "Wednesday / 16th December" is one day
+    if len(column) > 2 or len(column) == 2 and j < column[1]:
+        return True  # a column of days beside a column of events: which goes with which is a guess
+    hours = [h for n in range(j + 1, at + 1) if (h := _opens_at(lines[n])) is not None]
+    if any(b < a for a, b in zip(hours, hours[1:])):
+        return True  # 11am, 6pm, 9.30am: another day has begun since that heading
+    return j < top and any(other(n) for n in range(at, min(end, at + 3))) or any(other(n) and notices_.DAY.match(lines[n].lstrip(" *•")) for n in range(j + 1, at))
 
 
 AGAIN = "\n----\n"  # between a first and a second reading of one newsletter
@@ -314,8 +399,9 @@ def _with_second(first: list[tuple], second: list[tuple]) -> list[tuple]:
             m, box, other, said, day = out[k]
             hours, told = clock(quote), clock(said)
             if len(words & there) >= 0.6 * min(len(words), len(there)) and (say == day or "?" in (say, day)) and not (hours and told and not hours & told):
-                if day == "?" and say != "?":
-                    out[k] = (m, box, other, quote, say)
+                if gate_._act(name) and not gate_._act(other):  # "St Brendan's Church" the first time, "Adoration, St Brendan's Church" the second
+                    m, box, other = n, lines, name
+                out[k] = (m, box, other, quote, say) if day == "?" and say != "?" else (m, box, other, said, day)
                 break
         else:
             out.append((n, lines, name, quote, say))
@@ -323,7 +409,7 @@ def _with_second(first: list[tuple], second: list[tuple]) -> list[tuple]:
 
 
 def events(notices: list[dict], issue: date, answer: str, today: date) -> list[dict]:
-    """[{name, when, quote, lines}] for each thing the reader pointed at whose name is really printed there."""
+    """[{name, when, quote, lines, over: the lines above it}] for each thing the reader pointed at whose name is really printed there."""
     found, out = boxes(notices), []
     whole = [" ".join(b) for b in found]
     placed: list[tuple] = []
@@ -331,77 +417,162 @@ def events(notices: list[dict], issue: date, answer: str, today: date) -> list[d
         pointed = [(*at, quote, say) for n, name, quote, say in rows(reading) if (at := _place(n, name, quote, found))]
         placed = _with_second(placed, pointed) if turn else pointed
     for n, lines, name, quote, say in placed:
-        room = [l for b in found[max(0, n - 9):n + 4] for l in b]
+        first = max(0, n - 9)
+        room = [l for b in found[first:n + 4] for l in b]
         pieces = _pieces(quote)
         real = bool(pieces) and all(printed(p, " ".join(room)) or printed(p, " ".join(whole)) and _weekdays(p) or len(_squeeze(p)) < 3 for p in pieces)
-        others = sorted({_line_of(x[2], lines) for x in placed if x[0] == n})
+        others = sorted({_line_of(x[2], lines, x[3]) for x in placed if x[0] == n})
         own = lines if len(others) < 2 else _own_lines(name, quote if real else "", lines, others, room)
-        at = _line_of(name, lines)
-        above = [l for b in found[max(0, n - 9):n - 1] for l in b] + lines[:at]
+        at = _line_of(name, lines, quote)
+        above = [l for b in found[first:n - 1] for l in b] + lines[:at]
         month = next((l for l in reversed(above) if len(l.split()) < 9 and re.search(rf"(?<!\w){dates_.MONTH}(?!\w)", l, re.I)), "")  # "Cemetery Masses, June 2027" over a list
         about = " ".join([*lines[:at], *own]) if len(others) < 2 else " ".join(lines[:at + 1])[-250:]
         when = day_of(say, " ".join(pieces) if real else "", f"{re.sub(r'[0-9]+', ' ', month)} {about}", issue, today)
         if when is None:
             continue
-        beside = " ".join(own + [l for b in found[max(0, n - 2):n + 1] for l in b if len(others) < 2])
-        if "note" not in when and len(pieces) > 1 and not any(printed(p, beside) for p in pieces if _weekdays(p) or dates_.mentions(p, issue)) \
-                and _other_day_between(when, above, issue):
+        day = next((p for p in pieces if _weekdays(p) or dates_.mentions(p, issue)), "")
+        end = len(above) - at + min((o for o in others if o > at), default=len(lines))
+        if real and day and "note" not in when and _anothers_day(when, day, name, len(above) - at, len(above), end, room, issue):
             when = {"note": SEE}
         if real and not printed(quote, " ".join(own)):
             own = own + [l for l in room if l not in own and re.search(r"\w", l) and printed(l, quote)][:2]
-        out.append(dict(name=name, when=when, quote=" ".join(pieces) if real else "", lines=own))
+        out.append(dict(name=name, when=when, quote=" ".join(pieces) if real else "", lines=own, over=above[-8:], box=n))
     return out
 
 
 _MASS = re.compile(r"\bmass(?:es)?\b(?! (?:& |and )?(?:rocks?|bouquets?|\w+ blessing))|\blay.?led\b|\bliturgy of the word\b|\baifreann\b", re.I)
 _MORE_THAN_MASS = re.compile(r"\b(?:graveyards?|cemetery|graves|healing|anointing|remembrance|memorial|memory|relics?|blessing|outdoor|mass rock|jubilee|youth|children.?s|famil\w+|famil(?:y|ies)|students?|teenage\w*|special needs|gospel|carols?|choir|crib|nativity|"
                              r"rosary|adoration|exposition|novena|triduum|devotion|benediction|holy hour|reconciliation|penitential|tea|coffee|breakfast|refreshments|latin|syro|malabar|polish|filipino|ordination|launch|opening|centenary|anniversary of)\b", re.I)
-_NOT_ONE = re.compile(r"^\W*(?:christmas |parish |general |polish )?(?:confessions?|reconciliation)\b(?!.*\bservice)|\b(?:mass intentions?|visitation of (?:the )?sick|sick calls|(?:first )?(?:friday|thursday) calls|altar ?serve\w*|volunteers?\W*$|(?:bucket|church gate) collection|communion service|with (?:holy )?communion|collection\W*$|envelopes?|open for (?:private )?prayer|bookstand)\b", re.I)
+_NOT_ONE = re.compile(r"^\W*(?:christmas |parish |general |polish )?(?:confessions?|reconciliation)\b(?!.*\bservice)|^\W*(?:sacrament of )?bapti[sz]ms?\b(?!.*(?:meeting|course|class|preparation|talk|celebration|evening|night|information|programme))"
+                      r"|^\W*(?:(?:important|upcoming|other) )?(?:dates? for (?:the|your) diar\w+|events?|notices?|dates?)(?: events?)?\W*$|\btime ?tables?\b|\bobligatory\b|\bchristmas (?:mass novenas?|novena mass(?:es)?)\b|\b(?:mass intentions?|visitation of (?:the )?sick|sick calls|(?:first )?(?:friday|thursday) calls|altar ?serve\w*|volunteers?\W*$|(?:bucket|church gate) collection|communion service|with (?:holy )?communion|collection\W*$|envelopes?|open for (?:private )?prayer|bookstand)\b", re.I)
 
 
-_SUPPORT = re.compile(r"(?i:\bal[ -]?anon\b)|\b(?:AA|GA|NA|OA)\b(?=\W+(?:\w+\W+){0,2}(?:meetings?|groups?)\b)")
+_COMMITTEE = re.compile(r"\b(?:parish|pastoral|finance|liturgy|safety|safeguarding|fundraising|building|cemetery|graveyard)\b[\w\s&-]{0,24}\b(?:council|committee|planning|team)\b(?:[\w\s&-]{0,16}\bmeetings?\b|\W*$)|\b(?:committee|finance|trustees.?) meetings?\b|\bmeetings? of (?:the )?(?:parish|pastoral|finance|liturgy)[\w\s]{0,24}\b(?:council|committee)\b", re.I)
+_LATE = re.compile(r"\b(?:the late|late of|anniversary|r\.?i\.?p|month.?s (?:mind|memory)|deceased|repose)\b", re.I)
+_SUPPORT = re.compile(r"\b(?i:(?:substance|drug|alcohol) (?:misuse|abuse))\b|(?i:\bal[ -]?anon\b)|\b(?:AA|GA|NA|OA)\b(?=\W+(?:\w+\W+){0,2}(?:meetings?|groups?)\b)")
 
 
 def owner_leaves_out(name: str, text: str) -> bool:
     """Frank's list: support groups, the parish's own committees, draws and lotto, ordinary Masses, names of the dead."""
     own = next((x for x in notices_.sentences(text) if printed(name, x)), name)
     help_ = lambda words: notices_.SUPPORT.search(words) or gate_._HELP.search(words) or _SUPPORT.search(words)
-    return bool(help_(name) or help_(own) and not (gate_._act(name) and not re.search(r"\b(?:meetings?|groups?)\W*$", name, re.I)) or gate_._GROUPS.search(name) and not gate_._INVITED.search(text) or gate_.NAMES.search(name) or _MASS.search(name) and not _MORE_THAN_MASS.search(name) or _NOT_ONE.search(name)
+    return bool(help_(name) or help_(own) and not (gate_._act(name) and not re.search(r"\b(?:meetings?|groups?)\W*$", name, re.I)) or (gate_._GROUPS.search(name) or _COMMITTEE.search(name)) and not gate_._INVITED.search(text)
+                or gate_.NAMES.search(name) or _for_whom(name, set()) != name and _LATE.search(own) and (_MASS.search(name) or _PRAYED.search(name)) or _MASS.search(name) and not _MORE_THAN_MASS.search(name) or _NOT_ONE.search(name)
                 or gate_._DRAW.search(name) and not re.search(r"\b(?:bingo|quiz|dance|concert|party|night)\b", name, re.I))
 
 
-def cards(key: str, issue: date, notices: list[dict], answer: str, today: date) -> list[dict]:
+_JOINS = {"and", "&", "of", "the", "at", "in", "on", "for", "with", "to", "from", "a", "an", "by", "or"}
+_SMALL = {"christian", "unity", "peace", "memory", "tree", "deceased", "members", "families", "vocations", "holy", "souls", "faithful", "departed", "new", "year"}  # not names, though printed with a capital
+_PAIR = re.compile(r"(?<![\w’'.])[A-ZÁÉÍÓÚ][a-záéíóú’']+ (?:&|and) [A-ZÁÉÍÓÚ][a-záéíóú’']+ (?:(?:Mc|Mac|O[’'.]?|Ní|Ó) ?)?[A-ZÁÉÍÓÚ][\w’'-]+")
+_NOT_PEOPLE = re.compile(r"\b(?:sts?|ss|saint|our|lady|holy|church\w*|parish\w*|dioceses?|communit\w+|chapel|school|centre|hall|office|chaplet|rosary|communion|confessions?|adoration|exposition|benediction|mass|hour|prayers?|new year|council\w*|mercy|blessed|sacrament|society|\w+day)\b", re.I)
+_DEAD = re.compile(r"\blate of\b|\bdeceased also\b|\balso remember\b|\bR/D\b|\basked to pray for\b|\brest in (?:the )?peace\b", re.I)
+_KIN = re.compile(r"\b(?:his|her|their) (?:late )?(?:wife|husband|parents|sons?|daughters?|brothers?|sisters?|mother|father)\b", re.I)
+_CHURCH_WORDS = {"church", "cathedral", "chapel", "oratory", "st", "sts", "ss", "saint", "our", "lady", "blessed", "sacrament", "sacred", "heart", "immaculate", "conception", "parish", "side", *_JOINS}
+
+
+def _people(text: str) -> bool:
+    return bool(_DEAD.search(text) or _KIN.search(text)) or any(not _NOT_PEOPLE.search(m[0]) for m in _PAIR.finditer(text))
+
+
+def _for_whom(text: str, ordinary: set[str]) -> str:
+    """"Mass for Quill Plume followed by Adoration" without the name."""
+    names = lambda said: len(w := re.findall(r"[^\W\d_]{3,}", said)) > 1 and not any(x.lower() in ordinary or x.lower() in _SMALL for x in w)
+    return re.sub(r"\s+for (?:the late )?((?:[A-ZÁÉÍÓÚ][\w’'.]*\s+(?:(?:&|and)\s+)?){1,5}[A-ZÁÉÍÓÚ][\w’']+)", lambda m: "" if names(m[1]) else m[0], text)
+
+
+def _only_a_church(name: str, ordinary: set[str]) -> bool:
+    others = [w for w in re.findall(r"[^\W\d_]{2,}", re.sub(r"[’']s\b", "", name.lower())) if w not in _CHURCH_WORDS]
+    return bool(re.search(r"\b(?:church|cathedral|chapel|oratory)\b|^\W*(?:sts?|ss|saint)\b", name, re.I)) and not gate_._act(name) and not _MASS.search(name) \
+        and not _PRAYED.search(name) and len(others) < 3 and not any(w in ordinary for w in others)
+
+
+def _what_for(over: list[str]) -> str:
+    """The heading over a list of churches: "EUCHARISTIC ADORATION"."""
+    for line in reversed(over):
+        if len(line.split()) < 8 and not notices_.DATED(line) and re.search(r"\b(?:confessions?|reconciliation|mass(?:es)?|baptisms?)\b", line, re.I):
+            break
+        if len(line.split()) < 8 and _PRAYED.search(line):
+            return line.strip(" :.–-*•")
+    return ""
+
+
+def _one_card(made: list[dict]) -> list[dict]:
+    """"Adoration: Mondays 10am, Fridays 7pm" is one card with both days, not two."""
+    out: list[dict] = []
+    for c in sorted(made, key=lambda c: (c["when"].get("shown", ""), min(map(dates_.NAMES.index, c["when"].get("weekly", ())), default=0))):
+        shape = lambda x: "weekly" if "weekly" in x["when"] else "dates" if x["when"].keys() & {"date", "dates"} and "until" not in x["when"] and "note" not in x["when"] else ""
+        same = next((k for k in out if shape(c) and shape(k) == shape(c) and _squeeze(k["heading"]) == _squeeze(c["heading"])
+                     and (k["box"] == c["box"] or k["lines"] == c["lines"] or k["told"] and c["told"] and abs(k["box"] - c["box"]) < 3)), None)
+        if not same:
+            out.append(c)
+            continue
+        if shape(c) == "weekly":
+            same["when"] = {"weekly": [d for d in dates_.NAMES if d in same["when"]["weekly"] or d in c["when"]["weekly"]]}
+        else:
+            days = sorted({d for x in (same, c) for d in x["when"].get("dates") or [x["when"]["date"]]})
+            same["when"] = {"dates": days, "shown": days[0]} if len(days) > 1 else same["when"]
+        if same["time"] != c["time"]:
+            same["time"] = ""
+        if same["told"] and c["told"]:  # "Adoration: Mon 10am" and "Adoration: Fri 7pm"
+            same["lines"], same["told"] = [f"{same['lines'][0]}; {c['told']}"] if c["told"] not in same["lines"][0] else same["lines"], c["told"]
+        else:
+            same["lines"] = same["lines"] + [l for l in c["lines"] if l not in same["lines"]]
+        same["words"] = same["words"] | c["words"]
+    return out
+
+
+def cards(key: str, issue: date, notices: list[dict], answer: str, today: date, ordinary: set[str] | None = None) -> list[dict]:
     """The events as cards for scripts/whats_on_cards.py: the newsletter's own words, heading and all."""
     try:
         from scripts import whats_on_cards as cards_
     except ModuleNotFoundError:
         import whats_on_cards as cards_
-    made: list[dict] = []
+    ordinary = ordinary or notices_.ordinary_words(notices)
+    whole = " ".join(l for n in notices for l in n["lines"])
+    inside, made = _squeeze(whole), []
     for e in events(notices, issue, answer, today):
         text = " ".join(e["lines"])
         if owner_leaves_out(e["name"], text):
             continue
-        lines = gate_.without_names(e["lines"])
-        if not lines or not printed(e["name"], " ".join(lines)) or gate_.NAMES.search(" ".join(lines)):
-            lines = [f"{e['name']}: {e['quote']}" if e["quote"] else e["name"]]
-        when, about = dict(e["when"]), " ".join(lines)
-        near = next((x for x in notices_.sentences(about) if e["quote"] and printed(e["quote"], x)), "")
+        prayer = bool(notices_.PRAYER.search(e["name"]) or _MASS.search(e["name"]))
+        name = _for_whom(e["name"], ordinary) if prayer else e["name"]
+        kept = [w.lower() in _JOINS or len(_squeeze(w)) < 3 or _squeeze(w) in inside or printed(w, whole) for w in name.split()]
+        if not all(kept):  # only what is printed: the name stops at the first word that is not, or goes on after it
+            first = kept.index(False)
+            name = (" ".join(name.split()[:first]) if first > 1 else " ".join(w for w, ok in zip(name.split(), kept) if ok)).strip(" ,;:")
+        lines, quote, told, when = gate_.without_names(e["lines"]), e["quote"], "", dict(e["when"])
+        if any(map(_DEAD.search, lines)):
+            lines = [x for x in notices_.sentences(" ".join(lines)) if not _DEAD.search(x)]
+        about = " ".join(lines)
+        near = next((x for x in notices_.sentences(about) if quote and printed(quote, x)), "")
         if "note" not in when and gate_._NONE_ON.search(near) and not gate_._AGAIN.search(about):
             when = {"note": "a change: read the notice", **({"at": when["date"]} if "date" in when else {})}  # "There will be no bingo on Friday 1st January"
+        if not lines or not printed(name, about, 0.5) or gate_.NAMES.search(about) or prayer and (_people(about) or any(map(gate_.names_row, lines))):
+            told = quote  # out of a Mass list: its own words are clearer, and they name nobody
+            lines = [f"{name}: {quote}" if quote else name]
+        elif prayer:
+            lines = [_for_whom(l, ordinary) for l in lines]
+        about = " ".join(lines)
         if "date" in when:
             when["shown"] = max(when["date"], today.isoformat())
         elif "dates" in when:
             when["shown"] = when["dates"][0]
-        title = re.sub(r"(?:\s+(?:of|the|and|at|in|on|for|with|to|from|&))+$", "", gate_.without_time(e["name"]).strip(" ,;:.–-"), flags=re.I) or e["name"]
+        title = re.sub(r"(?:\s+(?:of|the|and|at|in|on|for|with|to|from|&))+$", "", gate_.without_time(name).strip(" ,;:.–-"), flags=re.I) or name
+        if _only_a_church(title, ordinary) and not gate_._act(about) and not re.search(r"\badorers?\b", about, re.I):
+            if not (what := _what_for(e["over"])):
+                continue  # "St Mary's Church, Tuesdays 11am": for what?
+            title, lines = f"{what}, {title}", [what, *lines]
         title = title[:1].upper() + title[1:]
         kind = "prayer" if notices_.PRAYER.search(title) else "keep"
         made.append(dict(parish=key, issue=issue.isoformat(), kind=kind, group=cards_.group(f"{title} {about}", kind), when=when, heading=title,
-                         time=cards_.one_time(e["quote"]) if "note" not in when else "", sure=True, lines=lines, words=cards_.keywords(f"{title} {about}")))
+                         time=cards_.one_time(quote) if "note" not in when else "", sure=True, lines=lines, words=cards_.keywords(f"{title} {about}"), told=told, box=e["box"], quote=quote))
     out: list[dict] = []
-    for c in sorted(made, key=lambda c: ("note" in c["when"], -len(" ".join(c["lines"])))):  # the same thing told twice in one newsletter
+    for c in sorted(_one_card(made), key=lambda c: ("note" in c["when"], -len(" ".join(c["lines"])))):  # the same thing told twice in one newsletter
         alike = lambda k: len(a & b) >= 0.7 * min(len(a), len(b)) if (a := cards_.keywords(k["heading"])) and (b := cards_.keywords(c["heading"])) else k["heading"] == c["heading"]
-        if not any(alike(k) and (k["when"] == c["when"] and (not k["time"] or not c["time"] or k["time"] == c["time"]) or "note" in c["when"] and k["lines"] == c["lines"]) for k in out):
+        if not any(alike(k) and (k["when"] == c["when"] and (not k["time"] or not c["time"] or k["time"] == c["time"]) or "note" in c["when"] and k["box"] == c["box"]) or "note" in c["when"] and "note" in k["when"] and k["box"] == c["box"] and c["quote"] and k["quote"] == c["quote"] for k in out):
             out.append(c)
+    for c in out:
+        del c["box"], c["told"], c["quote"]
     return out
 
 

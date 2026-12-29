@@ -195,8 +195,7 @@ def build(read: dict, today: date, gated: bool = False, answers: dict | None = N
     for key, (issue, notices) in read.items():
         if answers and answers.get(key) is not None:
             try:
-                made = reader_.cards(key, issue, notices, answers[key], today)
-                if made or not reader_.rows(answers[key]):  # it may have found nothing on; when it named things and none is printed, the rules are asked
+                if made := reader_.cards(key, issue, notices, answers[key], today, ordinary):  # nothing found, or an answer that cannot be used: the rules are asked
                     out += made
                     continue
             except Exception as error:  # noqa: BLE001 - then the rules make its cards
