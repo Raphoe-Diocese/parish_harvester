@@ -1,10 +1,10 @@
-# Run tests — run 52560346208
+# Run tests — run 52561806660
 
-- Title: What's On for every diocese: a small AI reader points, the code checks every word and day
-- Event: pull_request · branch claude/whats-on-better · commit 9cdb8598
-- Started: 2026-12-29T16:09:36Z · updated: 2026-12-29T16:16:15Z
+- Title: What's On for every diocese: a small AI reader points, the code check…
+- Event: push · branch main · commit f479286d
+- Started: 2026-12-29T16:17:13Z · updated: 2026-12-29T16:25:03Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/52560346208
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/52561806660
 
 ## Jobs
 
@@ -13,4 +13,4 @@
 ## Warnings and errors (0)
 
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/52560346208) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/52561806660) for details.
