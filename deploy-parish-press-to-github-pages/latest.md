@@ -1,18 +1,19 @@
-# Deploy Parish Press to GitHub Pages — run 52444785631
+# Deploy Parish Press to GitHub Pages — run 52561806703
 
-- Title: Deploy Parish Press to GitHub Pages
-- Event: workflow_run · branch main · commit f4c77d0c
-- Started: 2026-12-29T03:56:08Z · updated: 2026-12-29T04:04:28Z
+- Title: What's On for every diocese: a small AI reader points, the code check…
+- Event: push · branch main · commit f479286d
+- Started: 2026-12-29T16:17:13Z · updated: 2026-12-29T16:26:54Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/52444785631
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/52561806703
 
 ## Jobs
 
 - gate: success
 - deploy: success
+- start-whats-on-reader: skipped
 
-## Warnings and errors (2)
+## Warnings and errors (3)
 
-- warning: 2
+- warning: 3
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/52444785631) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/52561806703) for details.
