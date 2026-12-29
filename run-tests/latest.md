@@ -1,10 +1,10 @@
-# Run tests — run 52469097605
+# Run tests — run 52470626666
 
 - Title: What's on, every diocese: a small AI reader points, the code checks (71% to 95% on newsletters never seen)
-- Event: pull_request · branch claude/whats-on-better · commit 7ee03a3a
-- Started: 2026-12-29T07:00:54Z · updated: 2026-12-29T07:07:04Z
+- Event: pull_request · branch claude/whats-on-better · commit cf059f4d
+- Started: 2026-12-29T07:11:36Z · updated: 2026-12-29T07:18:13Z
 - Result: **failure**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/52469097605
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/52470626666
 
 ## Jobs
 
@@ -15,4 +15,4 @@
 
 - failure: 1
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/52469097605) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/52470626666) for details.
