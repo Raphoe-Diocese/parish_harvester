@@ -134,6 +134,7 @@ def test_a_day_in_the_notice_itself_counts_when_the_reader_gives_no_words_for_it
     ("Al Anon Family Group", "Al Anon Family Group meets every Monday"), ("GA meeting", "GA meeting every Monday 8pm"), ("AA Open Meeting", "AA Open Meeting, Friday 8pm"),
     ("Monday meeting", "Monday meeting of Gamblers Anonymous at 8pm."), ("Bereavement support group", "Bereavement support group, Tuesday 7pm"),
     ("Vigil Mass", "Vigil Mass Saturday 7pm"), ("Parish Pastoral Council", "Parish Pastoral Council, Tuesday 8pm"), ("Confessions", "Confessions Saturday 6pm"),
+    ("Communion Service", "Communion Service Monday 10am"), ("Morning Prayer with Communion", "Morning Prayer with Communion, Tuesday 10am"),
 ])
 def test_what_frank_wants_left_out(name, text):
     assert reader.owner_leaves_out(name, text)

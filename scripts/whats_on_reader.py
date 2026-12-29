@@ -356,7 +356,7 @@ def events(notices: list[dict], issue: date, answer: str, today: date) -> list[d
 _MASS = re.compile(r"\bmass(?:es)?\b(?! (?:& |and )?(?:rocks?|bouquets?|\w+ blessing))|\blay.?led\b|\bliturgy of the word\b|\baifreann\b", re.I)
 _MORE_THAN_MASS = re.compile(r"\b(?:graveyards?|cemetery|graves|healing|anointing|remembrance|memorial|memory|relics?|blessing|outdoor|mass rock|jubilee|youth|children.?s|famil\w+|famil(?:y|ies)|students?|teenage\w*|special needs|gospel|carols?|choir|crib|nativity|"
                              r"rosary|adoration|exposition|novena|triduum|devotion|benediction|holy hour|reconciliation|penitential|tea|coffee|breakfast|refreshments|latin|syro|malabar|polish|filipino|ordination|launch|opening|centenary|anniversary of)\b", re.I)
-_NOT_ONE = re.compile(r"^\W*(?:christmas |parish |general |polish )?(?:confessions?|reconciliation)\b(?!.*\bservice)|\b(?:mass intentions?|visitation of (?:the )?sick|sick calls|(?:first )?(?:friday|thursday) calls|altar ?serve\w*|volunteers?\W*$|(?:bucket|church gate) collection|collection\W*$|envelopes?|open for (?:private )?prayer|bookstand)\b", re.I)
+_NOT_ONE = re.compile(r"^\W*(?:christmas |parish |general |polish )?(?:confessions?|reconciliation)\b(?!.*\bservice)|\b(?:mass intentions?|visitation of (?:the )?sick|sick calls|(?:first )?(?:friday|thursday) calls|altar ?serve\w*|volunteers?\W*$|(?:bucket|church gate) collection|communion service|with (?:holy )?communion|collection\W*$|envelopes?|open for (?:private )?prayer|bookstand)\b", re.I)
 
 
 _SUPPORT = re.compile(r"(?i:\bal[ -]?anon\b)|\b(?:AA|GA|NA|OA)\b(?=\W+(?:\w+\W+){0,2}(?:meetings?|groups?)\b)")
@@ -392,7 +392,7 @@ def cards(key: str, issue: date, notices: list[dict], answer: str, today: date) 
             when["shown"] = max(when["date"], today.isoformat())
         elif "dates" in when:
             when["shown"] = when["dates"][0]
-        title = gate_.without_time(e["name"]).strip(" ,;:.–-") or e["name"]
+        title = re.sub(r"(?:\s+(?:of|the|and|at|in|on|for|with|to|from|&))+$", "", gate_.without_time(e["name"]).strip(" ,;:.–-"), flags=re.I) or e["name"]
         title = title[:1].upper() + title[1:]
         kind = "prayer" if notices_.PRAYER.search(title) else "keep"
         made.append(dict(parish=key, issue=issue.isoformat(), kind=kind, group=cards_.group(f"{title} {about}", kind), when=when, heading=title,
