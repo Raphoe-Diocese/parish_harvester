@@ -87,7 +87,8 @@ def boxes(notices: list[dict]) -> list[list[str]]:
 
 def question(found: list[list[str]], issue: date) -> str:
     clean = lambda line: re.sub(r"\s+", " ", _PHONE.sub("[phone]", _MAIL.sub("[email]", line))).strip()
-    return f"Newsletter dated {issue:%A %d %B %Y}\n" + "\n".join(f"[{n}] " + " / ".join(map(clean, b)) for n, b in enumerate(found, 1))
+    asked = f"Newsletter dated {issue:%A %d %B %Y}\n" + "\n".join(f"[{n}] " + " / ".join(map(clean, b)) for n, b in enumerate(found, 1))
+    return asked[:LONGEST]
 
 
 def stamp(asked: str) -> str:
@@ -201,7 +202,12 @@ def day_of(say: str, quote: str, about: str, issue: date, today: date) -> dict |
     days = sorted({d for d in map(_iso, re.findall(r"\d{4}-\d\d-\d\d", say)) if d})
     if days and _WEEK_OF.search(quote) and len(days) == 1:
         return {"note": SEE} if days[0] >= today - timedelta(6) else None  # some day of that week
+    if len(days) == 2 and (days[1] - days[0]).days == 1 and re.search(r"\b(?:conclud\w+|end(?:s|ing)|finish\w*)\b", quote, re.I):
+        days = days[:1]  # "11.30 on New Year's Eve and conclude at 12.05 on New Year's Day"
     if days:
+        both = {d for d, role, ok in dates_.mentions(re.sub(r"\bnot\b[^).;]{0,24}", " ", quote, flags=re.I), issue) if ok and not role and d >= today}
+        if len(days) == 1 and len(both) > 1 and days[0] in both:
+            return {"note": SEE}  # "Wed 30 Thu 31" over two columns
         later = {"week": 7, "fortnight": 14}[m[1].lower()] if (m := _WEEK_ON.search(quote)) else 0
         full = {d for d, _, ok in dates_.mentions(quote, issue) if ok}
         clash = {d for d, _, ok in dates_.mentions(quote, issue) if not ok}
@@ -214,7 +220,7 @@ def day_of(say: str, quote: str, about: str, issue: date, today: date) -> dict |
         months_above = {dates_._M[m.lower()] for m in re.findall(rf"(?<!\w)({dates_.MONTH})(?!\w)", about, re.I)}
 
         def holds(d: date) -> bool:
-            if d in full or d in moving or (d.month, d.day) in feasts or d.day in numbers and d.month in months and (not named or d.weekday() in named):
+            if d in full or d in moving or (d.month, d.day) in feasts and (d - issue).days < 300 or d.day in numbers and d.month in months and (not named or d.weekday() in named):
                 return True
             if d in clash or full or named and d.weekday() not in named:
                 return False
@@ -233,7 +239,7 @@ def day_of(say: str, quote: str, about: str, issue: date, today: date) -> dict |
             return None if not days else {"date": days[0].isoformat()} if len(days) == 1 else {"dates": [d.isoformat() for d in days]}
         if holds(first) and first >= today:  # a course: "Monday 11th January, for six weeks"
             return {"date": first.isoformat()}
-        if days[-1] < today:
+        if days[-1] < today or feasts and (days[0] - issue).days >= 300:  # St Stephen's Day, in the newsletter of 27th December
             return None
         if clash:
             return {"note": "the day and the date printed do not match"}
@@ -388,7 +394,40 @@ def _anothers_day(when: dict, day: str, name: str, top: int, at: int, end: int, 
     hours = [h for n in range(j + 1, at + 1) if (h := _opens_at(lines[n])) is not None]
     if any(b < a for a, b in zip(hours, hours[1:])):
         return True  # 11am, 6pm, 9.30am: another day has begun since that heading
+    timed = lambda n: n < len(lines) and bool(notices_.R_TIME.search(lines[n]))
+    if not bare[j] and timed(j) and not timed(at) and timed(at + 1) and other(at + 1) and notices_.DAY.match(lines[at + 1].lstrip(" *•")):
+        return True  # "Sunday 9.30am / Service of the Word / Tuesday 10am": the day under a heading is its own
     return j < top and any(other(n) for n in range(at, min(end, at + 3))) or any(other(n) and notices_.DAY.match(lines[n].lstrip(" *•")) for n in range(j + 1, at))
+
+
+_BEGINS = re.compile(r"\b(?:start\w*|commenc\w*|begin\w*|resum\w*|re-?start\w*|return\w*|back|re-?open\w*|from)\b", re.I)
+_OFF = re.compile(r"\bno\b[^.;]{0,40}\b(?:on|this|until|over|during|next)\b|\bexcept\w*|\bcancel\w*|\bwill not (?:be|take)\b|\bnot be (?:on|open)\b|\b(?:will be |is |are )closed\b|\bwill close\b|\b(?:on|taking) (?:a |their |our )?(?:christmas |winter )?break\b", re.I)
+_ALL_OF_IT = re.compile(r"\b(?:centre|hall|chapel|church|club|class(?:es)?|groups?|activities)\b.{0,60}\b(?:re-?open\w*|closed|resum\w*|return\w*|restart\w*)\b", re.I)
+
+
+def _with_its_breaks(when: dict, name: str, day: str, text: str, issue: date, today: date) -> dict:
+    """"Every Tuesday from 26th January" is not on yet; "no cards on Friday 1st January" is a week without it. Says so beside the day."""
+    if "weekly" not in when:
+        return when
+    what = _squeeze(m[0]) if (m := gate_._act(name)) else next((w for w in map(_squeeze, name.split()) if len(w) > 4), "")
+    said = notices_.sentences(text)
+    its = [n for n, x in enumerate(said) if what and what in _squeeze(x) or day and printed(day, x)]
+    begins, off, asked = [], False, {dates_.NAMES.index(d) for d in when["weekly"]}
+    for n, x in enumerate(said):
+        if n not in its and n - 1 not in its and not _ALL_OF_IT.search(x):
+            continue  # another thing in the same notice
+        off = off or bool(_OFF.search(x))
+        for m in _BEGINS.finditer(x):
+            after = x[m.end():m.end() + 60]
+            if m[0].lower() == "from" and not (day and printed(day, x)):
+                continue  # "envelopes for 2027 from 3rd January"
+            if days := [d for d, _, ok in dates_.mentions(after, issue) if ok]:
+                begins.append(days[0])
+            elif m[0].lower() != "from" and (month := re.match(rf"\W*(?:\w+\W+){{0,3}}?({dates_.MONTH})(?!\w)", after, re.I)):
+                off = off or dates_._M[month[1].lower()] != today.month  # "Resumes January 2027"
+    if begins := [d for d in begins if d > today]:
+        return {**when, "from": next((d for d in begins if d.weekday() in asked), begins[0]).isoformat()}
+    return {**when, "but": True} if off else when
 
 
 AGAIN = "\n----\n"  # between a first and a second reading of one newsletter
@@ -450,6 +489,9 @@ def events(notices: list[dict], issue: date, answer: str, today: date) -> list[d
             line = min((k for k, l in enumerate(room) if day and printed(day, l)), key=lambda k: abs(k - len(above)), default=None)
             if line is not None and not printed(day, " ".join(own)):
                 own = own + [room[line]]
+        what = _squeeze(m[0]) if (m := gate_._act(name)) else ""
+        more = " ".join(found[n]) if n < len(found) and what and what in _squeeze(whole[n]) and own and own[-1] in lines[-1:] else ""  # "The adoration will close on Monday 21st December", in the box under it
+        when = _with_its_breaks(when, name, day if real else "", f"{' '.join(own)} . {more}" if printed(quote, " ".join(own)) else f"{quote} . {' '.join(own)} . {more}", issue, today)
         out.append(dict(name=name, when=when, quote=" ".join(pieces) if real else "", lines=own, over=above[-8:], box=n))
     return out
 
@@ -521,7 +563,8 @@ def _one_card(made: list[dict]) -> list[dict]:
             out.append(c)
             continue
         if shape(c) == "weekly":
-            same["when"] = {"weekly": [d for d in dates_.NAMES if d in same["when"]["weekly"] or d in c["when"]["weekly"]]}
+            breaks = [{k: v for k, v in x["when"].items() if k != "weekly"} for x in (same, c)]
+            same["when"] = {"weekly": [d for d in dates_.NAMES if d in same["when"]["weekly"] or d in c["when"]["weekly"]], **(breaks[0] if breaks[0] == breaks[1] else {"but": True})}
         else:
             days = sorted({d for x in (same, c) for d in x["when"].get("dates") or [x["when"]["date"]]})
             same["when"] = {"dates": days, "shown": days[0]} if len(days) > 1 else same["when"]
@@ -592,12 +635,27 @@ def cards(key: str, issue: date, notices: list[dict], answer: str, today: date, 
 
 # ── Reading, once for each newsletter ────────────────────────────────────
 MODEL, EFFORT = "claude-haiku-5-5", "low"
-LIMIT = 0.50  # dollars for one week's newsletters (Frank, 28/12/2026)
-EACH = 0.0009  # dollars one reading costs: 0.00081 on 191 newsletters, 28/12/2026
-PORTION = 120  # newsletters asked about at a time: the money is counted after each
+LIMIT = 0.50  # dollars in one week, Monday to Sunday (Frank, 28/12/2026). 444 newsletters cost 0.31 that day
+ANSWER = 16000  # the longest an answer may be, thinking included: the money is set aside for that, and what was not used comes back
+LONGEST = 40000  # characters of one newsletter that are read: the longest ordinary one had 23,000, a yearbook 182,000
+TIME = 35 * 60  # no new portion after this: a batch may take 80 minutes, and the job stops at 120
 KEEP = timedelta(days=21)
 READINGS = os.environ.get("WHATS_ON_READINGS", "")
+RELEASE = "whats-on-readings"
 _USED = {"input_tokens": 0, "output_tokens": 0, "asked": 0, "dollars": 0.0}  # this run, for the spend list
+
+
+def _api():
+    try:
+        from scripts import api_worker  # the batch call and the prices are kept there
+    except ModuleNotFoundError:
+        import api_worker
+    return api_worker
+
+
+def dearest(asked: str) -> float:
+    """The most one reading can cost, in dollars."""
+    return _api().cost(MODEL, (len(asked) + len(RULES)) / 2, ANSWER, batch=True)
 
 
 def load(path: str | Path) -> dict:
@@ -613,7 +671,8 @@ _STORE: dict | None = None
 
 
 def saved(key: str, issue: date) -> str | None:
-    """The reader's answer about this newsletter, or None when it has not read it."""
+    """The reader's answer about this newsletter, or None when it has not read it. An answer about an earlier print of the same date
+    is used until the new print is read: cards() checks every word and day of it against the print there is now."""
     global _STORE
     if _STORE is None:
         _STORE = load(READINGS) if READINGS else {"answers": {}, "spent": {}}
@@ -634,69 +693,86 @@ def overlooked(key: str, issue: date, notices: list[dict], answer: str, today: d
                for c in cards_.build({key: (issue, notices)}, today, gated=True))
 
 
-def week_of(issue: date) -> str:
-    """The Sunday a newsletter belongs to."""
-    return (issue + timedelta((6 - issue.weekday()) % 7)).isoformat()
+def week_of(day: date) -> str:
+    """The Sunday that ends the week."""
+    return (day + timedelta((6 - day.weekday()) % 7)).isoformat()
 
 
-def ask_claude(asked: dict[str, str]) -> tuple[dict[str, str], float]:
-    """({id: answer}, dollars) from one half-price batch. An id without an answer was not read."""
-    import api_worker  # scripts/api_worker.py: the batch call and the prices are kept there
-
+def ask_claude(asked: dict[str, str], most: float) -> tuple[dict[str, str], float | None]:
+    """({id: answer}, dollars) from one half-price batch that may cost no more than most. None: what it cost is not known."""
     with tempfile.TemporaryDirectory() as folder:
         questions, answers = Path(folder) / "questions.jsonl", Path(folder) / "answers.jsonl"
         ids = {f"n{n}": key for n, key in enumerate(asked)}
         questions.write_text("".join(json.dumps({"custom_id": i, "text": asked[key]}) + "\n" for i, key in ids.items()), encoding="utf-8")
-        result = api_worker.run_batch({"input": str(questions), "output": str(answers), "max_output_tokens": "16000", "thinking": "adaptive"},
-                                      RULES, MODEL, EFFORT, 0.005 * len(asked))
-        print(f"{len(asked)} newsletters asked: {result['status']}, ${result.get('cost_usd') or 0:.4f}", flush=True)
-        _USED["asked"] += len(asked)
-        for kind in ("input_tokens", "output_tokens"):
-            _USED[kind] += result.get(kind) or 0
+        try:
+            result = _api().run_batch({"input": str(questions), "output": str(answers), "max_output_tokens": str(ANSWER), "thinking": "adaptive"}, RULES, MODEL, EFFORT, most)
+        except Exception as error:  # noqa: BLE001 - an answer with a status code is a refusal, and that costs nothing
+            result = {"status": f"error: {type(error).__name__}: {error}"[:300], "cost_usd": 0.0 if getattr(error, "status_code", 0) else None}
         got = [json.loads(line) for line in answers.read_text(encoding="utf-8").splitlines()] if answers.exists() else []
-    dollars = result["cost_usd"] if result.get("cost_usd") is not None else 2 * EACH * len(asked)
-    _USED["dollars"] += dollars
+    dollars = result.get("cost_usd")
+    print(f"{len(asked)} newsletters asked: {result['status']}, {'cost not known' if dollars is None else f'${dollars:.4f}'}", flush=True)
+    _USED["asked"] += len(asked)
+    for kind in ("input_tokens", "output_tokens"):
+        _USED[kind] += result.get(kind) or 0
     return {ids[r["custom_id"]]: r.get("text", "").strip() for r in got if r.get("stop_reason") == "end_turn"}, dollars
 
 
 def read_new(newsletters: dict, store: dict, today: date, ask, keep=lambda: None) -> int:
     """Ask about every newsletter not asked about before. newsletters: {parish key: (newsletter date, its notices)}.
-    ask({key: question}) gives ({key: answer}, dollars); keep() is called whenever something was paid for. How many are new."""
-    questions = {key: question(found, issue) for key, (issue, notices) in newsletters.items() if (found := boxes(notices))}
-    answers, new = store["answers"], set()
+    ask({key: question}, most dollars) gives ({key: answer}, dollars or None); keep() puts the store away. How many are new.
 
-    def turn(keys: list[str], again: bool) -> None:
-        for week in sorted({week_of(newsletters[k][0]) for k in keys}, reverse=True):
-            left = [k for k in keys if week_of(newsletters[k][0]) == week]
-            while left:
-                part, left = left[:PORTION], left[PORTION:]
-                if store["spent"].get(week, 0) + EACH * len(part) > LIMIT:
-                    print(f"::warning::What's on: {len(part) + len(left)} newsletters of {week} not read{' again' if again else ''}: the week's {LIMIT:.2f} dollars are used up")
-                    break
-                got, dollars = ask({k: questions[k] for k in part})
-                store["spent"][week] = round(store["spent"].get(week, 0) + dollars, 4)
-                for k in part:
-                    row, mark, issue = answers.get(k) or {}, stamp(questions[k]), newsletters[k][0].isoformat()
-                    if k in got:  # a second reading is added to the first
-                        first = row if row.get("stamp") == mark else {}
-                        answers[k] = {"stamp": mark, "issue": issue, "asked": first.get("asked", 0) + 1, "text": AGAIN.join(t for t in (first.get("text"), got[k]) if t)}
-                        new.add(k)
-                    elif row.get("stamp") == mark:
-                        row["asked"] += 1
-                    else:  # not read: what is known of the print before it stays, and it is tried once more
-                        answers[k] = {"issue": issue, **row, "tried": mark, "tries": row.get("tries", 0) + 1 if row.get("tried") == mark else 1}
-                keep()
+    The most a portion can cost is set aside, and put away, before it is asked; what it did cost takes its place. So the week's limit
+    holds even when a run is cut off, and nothing is asked while the store cannot be written."""
+    questions = {key: question(found, issue) for key, (issue, notices) in newsletters.items() if (found := boxes(notices))}
+    answers, spent, week, new, began = store["answers"], store["spent"], week_of(today), set(), time.monotonic()
+
+    def turn(left: list[str], again: bool) -> bool:
+        left = sorted(left, key=lambda k: newsletters[k][0], reverse=True)
+        while left:
+            purse, part, most = LIMIT - spent.get(week, 0), [], 0.0
+            while left and most + dearest(questions[left[0]]) <= purse:
+                most += dearest(questions[left[0]])
+                part.append(left.pop(0))
+            late = time.monotonic() - began > TIME
+            if not part or late:
+                print(f"::warning::What's on: {len(part) + len(left)} newsletters not read{' again' if again else ''}: {'the time is up, the next run goes on' if late else f'the {LIMIT:.2f} dollars of this week are used up'}")
+                return False
+            before = spent.get(week, 0)
+            spent[week] = round(before + most, 4)
+            keep()
+            got, dollars = ask({k: questions[k] for k in part}, most)
+            spent[week] = round(before + (most if dollars is None else dollars), 4)
+            _USED["dollars"] += spent[week] - before
+            for k in part if got else []:
+                row, mark, issue = answers.get(k) or {}, stamp(questions[k]), newsletters[k][0].isoformat()
+                if k in got:  # a second reading is added to the first
+                    first = row if row.get("stamp") == mark else {}
+                    answers[k] = {"stamp": mark, "issue": issue, "asked": first.get("asked", 0) + 1, "text": AGAIN.join(t for t in (first.get("text"), got[k]) if t)}
+                    new.add(k)
+                elif row.get("stamp") == mark:
+                    row["asked"] += 1
+                else:  # not read: what is known of the print before it stays, and it is tried once more
+                    answers[k] = {"issue": issue, **row, "tried": mark, "tries": row.get("tries", 0) + 1 if row.get("tried") == mark else 1}
+            keep()
+            if not got:
+                print("::warning::What's on: no answers came back, so nothing more is asked in this run")
+                return False
+        return True
 
     def unread(k: str) -> bool:
         row, mark = answers.get(k) or {}, stamp(questions[k])
         return row.get("stamp") != mark and not (row.get("tried") == mark and row["tries"] > 1)
 
-    turn([k for k in questions if unread(k)], False)
-    turn([k for k in questions if (row := answers.get(k) or {}).get("stamp") == stamp(questions[k]) and row["asked"] == 1
-          and overlooked(k, *newsletters[k], row["text"], today)], True)
+    def again(k: str) -> bool:
+        row = answers.get(k) or {}
+        return row.get("stamp") == stamp(questions[k]) and row["asked"] == 1 and overlooked(k, *newsletters[k], row["text"], today)
+
+    if turn([k for k in questions if unread(k)], False):
+        turn([k for k in questions if again(k)], True)
     for k in [k for k, row in answers.items() if date.fromisoformat(row["issue"]) < today - KEEP]:
         del answers[k]
-    store["spent"] = {week: dollars for week, dollars in store["spent"].items() if date.fromisoformat(week) > today - 4 * KEEP}
+    for w in [w for w in spent if w < (today - KEEP).isoformat()]:
+        del spent[w]
     return len(new)
 
 
@@ -704,20 +780,27 @@ def note_spend(dollars: float) -> None:
     """A row in api-spend.csv on ops-reports, where all API spending is listed."""
     if not os.environ.get("GH_TOKEN") or not os.environ.get("GITHUB_REPOSITORY"):
         return
-    import api_worker
-
     row = [datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M"), os.environ.get("GITHUB_RUN_ID", ""), "whats-on-reader", "batch", MODEL, EFFORT, "ok",
            _USED["asked"], _USED["input_tokens"], _USED["output_tokens"], 0, 0, f"{dollars:.4f}"]
     try:
-        api_worker.update_ops_file("api-spend.csv", lambda old: old.rstrip("\n") + "\n" + ",".join(map(str, row)) + "\n", f"api-spend: whats-on-reader ${dollars:.4f} [skip ci]")
+        _api().update_ops_file("api-spend.csv", lambda old: old.rstrip("\n") + "\n" + ",".join(map(str, row)) + "\n", f"api-spend: whats-on-reader ${dollars:.4f} [skip ci]")
     except (Exception, SystemExit) as error:  # noqa: BLE001 - the answers are paid for: they must still be kept
         print(f"::warning::What's on: the spend row was not written: {type(error).__name__}")
 
 
-def _tell(name: str, value) -> None:
-    if os.environ.get("GITHUB_OUTPUT"):
-        with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
-            out.write(f"{name}={value}\n")
+def put_up(path: Path) -> None:
+    """The answers into the release. A new file takes the old one away first, so the spare goes up before it: one good copy is always there."""
+    if os.environ.get("GITHUB_ACTIONS") != "true":
+        return
+    spare = path.with_name(f"{path.stem}-spare{path.suffix}")
+    spare.write_bytes(path.read_bytes())
+    for one in (spare, path):
+        for go in range(3):
+            if subprocess.run(["gh", "release", "upload", RELEASE, str(one), "--clobber"]).returncode == 0:
+                break
+            time.sleep(15 * (go + 1))
+        else:
+            raise SystemExit(f"What's on: {one.name} could not be put into the release {RELEASE}: nothing more is asked")
 
 
 def main(site: str, status: str, readings: str, day: str = "") -> int:
@@ -735,18 +818,20 @@ def main(site: str, status: str, readings: str, day: str = "") -> int:
 
     def keep() -> None:
         Path(readings).write_text(json.dumps(store, ensure_ascii=False, indent=0, sort_keys=True), encoding="utf-8")
-        _tell("asked", "yes")
+        put_up(Path(readings))
 
-    new = read_new(newsletters, store, today, ask_claude, keep)
+    try:
+        new = read_new(newsletters, store, today, ask_claude, keep)
+    finally:
+        if _USED["asked"]:
+            note_spend(_USED["dollars"])
     have = sum(isinstance((store["answers"].get(k) or {}).get("text"), str) for k in newsletters)
     print(f"What's on: {have} of {len(newsletters)} newsletters read by the reader, {new} answers new; dollars by week {store['spent']}")
-    _tell("new", new)
-    if _USED["asked"]:
-        keep()
-        note_spend(_USED["dollars"])
+    if os.environ.get("GITHUB_OUTPUT"):
+        with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
+            out.write(f"new={new}\n")
     return 0
 
 
 if __name__ == "__main__":
-    sys.path[:0] = [str(Path(__file__).resolve().parent.parent), str(Path(__file__).resolve().parent)]
-    raise SystemExit(main(*sys.argv[1:5]))
+    raise SystemExit(main(*sys.argv[1:]))

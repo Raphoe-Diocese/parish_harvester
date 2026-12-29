@@ -100,7 +100,8 @@ def day_words(card: dict, today: date) -> tuple[str, str]:
     if "printed" in when and card["kind"] != "prayer" and len(when["printed"]) == 1:
         return "other", when["printed"][0].title()  # one weekday, nothing to say it is on every week
     if "weekly" in when or "printed" in when:
-        return "weekly", _weekdays(when.get("weekly") or when["printed"], "weekly" in when)
+        begins = f", from {_short(date.fromisoformat(when['from']), today)}" if when.get("from", "") > today.isoformat() else ", but not always: read the notice" if when.get("but") else ""
+        return "weekly", _weekdays(when.get("weekly") or when["printed"], "weekly" in when) + begins
     if "dates" in when:
         days = [date.fromisoformat(d) for d in when["dates"] if d >= today.isoformat()] or [today]
         if len(days) > 3 and (days[-1] - days[0]).days == len(days) - 1:
