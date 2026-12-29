@@ -43,7 +43,7 @@ finding, and nothing else:
    (`_each_its_own` in `scripts/whats_on_cards.py`: another school's open day or another parish's adoration is another event). Two parishes that print the very same general words
    ("Parish Hall Bingo, Friday 8pm") share one card, which names both.
 
-**It runs by itself**: `.github/workflows/whats-on-reader.yml` after every deploy. It reads only newsletters it has not read, keeps the answers in the
+**It runs by itself**: `.github/workflows/whats-on-reader.yml` after every deploy. (GitHub starts nothing after a run that its own token started, seen 27/12/2026; after those the last job of `deploy-pages.yml` starts it.) It reads only newsletters it has not read, keeps the answers in the
 release `whats-on-readings` (not in git; two copies, the newest one that is whole counts), and starts one deploy when there is something new.
 **Cost**: about 0.07 cents a newsletter, 30 to 35 cents a week.
 **The limit is 50 cents a week, Monday to Sunday** (Frank, 28/12/2026; `LIMIT`): before a portion is asked, the most it could cost (0.42 cents a newsletter) is set aside and put
@@ -51,7 +51,7 @@ away in the release; what it did cost takes its place. Nothing is asked while th
 The number of the batch is put away too: when a run is cut off, or a batch takes over 80 minutes, the next run fetches those answers instead of paying again
 (unless GitHub refused the number at that very moment: then that portion is paid for twice, inside the limit).
 If GitHub or the API breaks at the very moment of asking and nobody can tell whether the batch was made, or the batch is gone, the most it could cost stays counted: then there may be no money left that week, and the free rules do the rest.
-If both copies are spoilt, that week's money is taken as spent, good copies are put up at once, and the next week goes on as always.
+If both copies are spoilt or gone, that week's money is taken as spent, good copies are put up at once, and the next week goes on as always.
 When the money is used up the log says so ("::warning::What's on"). A row in `api-spend.csv` on `ops-reports` is written by the run that fetches a portion's answers (a run that finds nothing new writes none).
 Raphoe is not sent through it: the rules alone were proven there, with no wrong day. (Tried 28/12: the reader would add 1 event in 100 there, and a wrong day now and then.)
 
