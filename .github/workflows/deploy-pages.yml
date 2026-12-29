@@ -479,8 +479,25 @@ jobs:
             sudo apt-get install -y --no-install-recommends poppler-utils
           fi
 
+      # What the small AI reader found in each newsletter (whats-on-reader.yml, Frank 28/12/2026). Without it the free rules make the cards.
+      - name: Fetch the reader's answers for What's on
+        env:
+          GH_TOKEN: ${{ github.token }}
+        timeout-minutes: 4
+        continue-on-error: true
+        run: |
+          for go in 1 2 3; do  # a file is away for a moment while the reader puts up a new one. The page takes the newest of the two that is whole
+            for name in readings readings-spare; do
+              [ -s "/tmp/$name.json" ] || timeout 30 gh release download whats-on-readings --pattern "$name.json" --output "/tmp/$name.json" --clobber || true
+            done
+            [ -s /tmp/readings.json ] && [ -s /tmp/readings-spare.json ] && exit 0
+            sleep 15
+          done
+          [ -s /tmp/readings.json ] || [ -s /tmp/readings-spare.json ] || echo "::warning::What's on: the reader's answers could not be fetched, the rules make every card"
+
       - name: Add Christmas pages, page titles and share button
         env:
+          WHATS_ON_READINGS: /tmp/readings.json
           # The What's on page reads the newsletter PDFs (28/12/2026). It is tested with version 2 of the reader;
           # version 1, installed above for the other steps, joins boxes differently and lost two events. It is the spare.
           PYTHONPATH: /tmp/parishpress-whatson:/tmp/parishpress-pdf
@@ -645,3 +662,18 @@ jobs:
         run: |
           echo "Mega PDFs stay in docs/mega_pdf — they are the public diocese files."
           echo "Do not delete docs/mega_pdf/*.pdf after Pages deploy."
+
+  # The reader for What's on starts by itself after a deploy (whats-on-reader.yml). But GitHub starts nothing after a run that its own token
+  # started (the OCR queue, late pickups, the reader itself): seen on 27/12/2026, run 52180251255. So after those it is started from here.
+  # With nothing new it asks nothing and starts no deploy, so the two do not go round.
+  start-whats-on-reader:
+    needs: deploy
+    if: ${{ needs.deploy.result == 'success' && github.triggering_actor == 'github-actions[bot]' }}
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh workflow run whats-on-reader.yml --ref main -R "$GITHUB_REPOSITORY" || echo "::warning::What's on: the reader could not be started"

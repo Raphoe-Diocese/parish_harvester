@@ -19,7 +19,7 @@ for n, names in enumerate(("jan january eanáir eanair", "feb february feabhra",
     for w in names.split(): _M[w] = n
 MONTH = "(?:" + "|".join(sorted(_M, key=len, reverse=True)) + ")"
 _WD = {}
-for n, names in enumerate(("mon monday mondays luan luain", "tue tues tuesday tuesdays máirt mairt mháirt", "wed wednesday wednesdays céadaoin ceadaoin céadaoine chéadaoin gceadaoin", "thu thur thurs thursday thursdays déardaoin",
+for n, names in enumerate(("mon monday mondays luan luain", "tue tues tuesday tuesdays máirt mairt mháirt", "wed weds wednesday wednesdays céadaoin ceadaoin céadaoine chéadaoin gceadaoin", "thu thur thurs thursday thursdays déardaoin",
                            "fri friday fridays aoine haoine", "sat saturday saturdays satharn sathairn", "sun sunday sundays domhnach domhnaigh"), 0):
     for w in names.split(): _WD[w] = n
 WDW = "(?:" + "|".join(sorted(_WD, key=len, reverse=True)) + ")"
@@ -185,6 +185,7 @@ def when(text, issue, today, scan=False, strict=False):
     many = len(text) > (350 if scan else 900) or len(ahead) > (5 if len(text) < 300 else 3) or (times > 4 and len(text) > 500) or (len(ahead) > 1 and len(text) > 450) or bool(ahead and loose and (linked or set(loose) - {f.weekday() for f in ahead}))
     ranges = sorted({f for f, r, _ in found if r == 'range'})
     until = max((f for f, r, _ in found if r == 'until'), default=None)
+    if until and until < today and not ahead and not re.search(r"\b(?:no|not|n[’']t|closed|break|cancel\w*|holidays?|suspended)\b[^.;]{0,70}\b(?:until|till|up to)\b", text, re.I): return None  # "every Tuesday until 15th December"; "no bowls until 4th January" is on again
     left = text
     for rx in (NUM, FULL, MFIRST): left = rx.sub(' ', left)
     if ahead and any(not _nearest(m, issue) for m in WDD.finditer(left)): many = True  # one more day we cannot place

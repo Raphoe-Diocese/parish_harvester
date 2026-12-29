@@ -3,7 +3,7 @@
 whats_on_notices.py takes out what is clearly not an event. Raphoe's newsletters needed no more, but
 470 newsletters from 25 dioceses hold far more that is neither: Mass names in a dozen shorthands, feast days,
 reflections, office and bulletin notices. So a card must also SAY what is on: the heading, or the sentence with
-the day, has to name an activity. Free, no AI. How it was tested: notes/WHATS_ON.md.
+the day, has to name an activity. Free, no AI. Since 28/12/2026 it is the spare for newsletters the reader (whats_on_reader.py) has not read. How it was tested: notes/WHATS_ON.md.
 """
 from __future__ import annotations
 
@@ -18,7 +18,7 @@ except ImportError:
 ACTIVITY = re.compile(r"""\b(?:bingo|quiz\w*|concerts?|coirm|ceolchoirm|recitals?|gala|ball|musicals?|panto\w*|drama|theatre|comedy|performances?|performing|festival|fleadh|f[ée]ile|
     c[ée]il[ií]\w*|danc\w+|disco|damhsa|social|soc[ií]al|part(?:y|ies)|cóisir|get[- ]together|gathering|homecoming|reunion|celebration\ (?:night|evening)|little\ christmas|nollaig\ na\ mban|
     lunch\w*|dinner|breakfasts?|supper|afternoon\ tea|coffee|cuppa|cupán|tea\ (?:dance|party|and|&)|teas|caf[eé]s?|(?:card|25|45|twenty.?five|forty.?five|whist|poker)\s?(?:drives?|games?|nights?|cards|classic)|
-    progressive\ \d\d|(?<!mass\ )(?<!bouquet\ )(?<!christmas\ )(?<!greeting\ )(?<!memorial\ )cards(?!\ (?:are|available|can|for|from))|whist|poker|bridge|chess|bowls|bowling|badminton|pickleball|table\ tennis|basketball|yoga|pilates|zumba|kettlebells?|aerobics|aer[oó]b\w+|exercises?|excercises?|fitness|keep\ fit|bootcamp|
+    progressive\ \d\d|(?<!mass\ )(?<!bouquet\ )(?<!christmas\ )(?<!greeting\ )(?<!memorial\ )cards(?!\ (?:are|available|can|for|from))|whist|poker|bridge|chess|bowls|bowling|badminton|pickleball|table\ tennis|basketball|yoga|pilates|chairobics|zumba|kettlebells?|aerobics|aer[oó]b\w+|exercises?|excercises?|fitness|keep\ fit|bootcamp|
     walk(?:s|ers)?(?!\W+in\b)|walking\ (?:group|club|tours?|football|day)|(?:fun|charity|day|tractor|truck|vintage|memorial|santa|park|night|5k|10k|car|bike|road|annual)\ run|run\ (?:in\ (?:aid|memory)|for)|5k\w*|10k\w*|parkrun|swims?|dip|cycle|golf|tournament|presentations?|awards?|fun\ day|sports\ day|
     young\ adults|solstice|ann?ointing\ (?:of|service|mass)|aisteoirí|gníomhaíocht\w*|inspiration\ evening|gospel\ (?:night|evening|choir|concert)|(?:christmas|school)\ nativity|markets|fairs?|fayres?|market(?!\ (?:drayton|street|square|place|house|hill))|bazaar|auction|(?<!for\ )(?<!on\ )sale|christmas\ experience|jumble|car\ boot|exhibitions?|launch|open\ (?:days?|nights?|evenings?|mornings?)|information\ (?:evening|night|session|meeting|day)|parents.{0,3}\ information|
     class(?:es)?|(?<!golf\ )courses?|c[uú]rsa[ií]?|rang(?:anna)?|workshops?|ceardlann|(?<!tv\ )programmes?|training|talks?|caint|lectures?|seminars?|conference|webinar|discussion|demonstration|lessons|tuition|academy|camps?|
@@ -29,7 +29,7 @@ ACTIVITY = re.compile(r"""\b(?:bingo|quiz\w*|concerts?|coirm|ceolchoirm|recitals
     pre-?\s?marriage|marriage\ encounter|cribs?|carols?|tree\ of\ (?:light|hope|remembrance)|santa\w*|light(?:s|ing)\ up|relics?|mission|catechesis|film|movie|screening|drop[- ]in|raffle|sessions?|seisiún|trad|rambling\ house|
     table\ (?:quiz|top)|mart|show|circus|flag\ day|fundraiser|fundraising|tractor|truck|vintage|rally|swap|sing\w*|music|ceol|ladies.{0,2}\ night|women.{0,3}\ night|night\ out|variety|scór|drumming|line\ up|legion\ of\ mary|
     (?:enrichment|encounter|marriage|healing|prayer|activity)\ weekend|(?:afternoon|evening|morning|night|day)\ of\ (?!the\b)\w+|(?:monastic|living|wellness|wellbeing|appreciation|sensory|taster|heritage|culture|discovery|experience|craic)\ (?:experience\ )?(?:day|evening|night|morning|weekend)|
-    move\ to\ the|tutoring|clean[- ]?up|cleaning\ (?:day|night|evening)|(?:church|chapel|cathedral|graveyard)\ cleaning|o[íi]che\ ch?eoil|blood\ drive|showcase|recycling\ day|consultation|(?:live|animal|school|children.?s)\ nativity|nativity\ (?:play|display|pageant|show|concert|scene)|pole\ walking|wreath\ making|tree\ lighting|
+    move\ to\ the|tutoring|sunday\ school|depart(?:s|ing|ure)?(?=.{0,30}\d)|(?:cllr|councillor|senator)\b(?=.{0,60}\b(?:office|available|clinic|surgery))|clean[- ]?up|cleaning\ (?:day|night|evening)|(?:church|chapel|cathedral|graveyard)\ cleaning|o[íi]che\ ch?eoil|blood\ drive|showcase|recycling\ day|consultation|(?:live|animal|school|children.?s)\ nativity|nativity\ (?:play|display|pageant|show|concert|scene)|pole\ walking|wreath\ making|tree\ lighting|
     kickers|darts|triduum|pilgrim\ statue|recollection|commemoration|patr[uú]n|evening\ with|enrichment|memory\ bulbs|toy\ appeal\ night|regatta|races|derby|match|league|open\ mic|storytelling|sc[ée]ala[ií]ocht|farming\ for|get-?togethers?|divine\ mercy|stations\ of\ the\ cross|astro|gymnastics|ballet|hip\ hop|tai\ chi|karate|judo|taekwon\w*|boxing|martial\ arts|slimming\ world|unislim|weight\ watchers|jiving|mindfulness|swimming|players|comed(?:y|ies)|card\ playing|hospitality\ morning|principal.?s\ address|over.?\ ?(?:50|55|60|65).?s|activity\ hub|community\ celebration|comhr[áa]|residential\ weekend|pilgrim\ route|
     (?:one|1)\ hour\ with|medjugorje|special\ mass|mass\ of\ thanksgiving|midnight\ mass|(?:liturgy\ of\ the\ word\ for\ children|children.?s\ liturgy)|toast\ to\ the|tea\ (?:and|&)|refreshments|memories)\b""", re.I | re.X)
 
@@ -45,7 +45,7 @@ _LORE = re.compile(r"""\b(?:wor?l?d\ day\ (?:of|for)\ (?:prayer\ for\ )?peace|th
     holy\ innocents|feast\ days?\ (?:this|for|during|week|of)|feasts?\ (?:during|this|of\ the\ week)|saints?\ of\ the\ (?:day|week)|(?:first|second)\ reading|readings\ (?:for|of)|responsorial|gospel\ (?:reading|reflection)|thought\ for|reflection\ for|message\ (?:for|from)|christmas\ message|
     invocation|litany|a\ prayer\ (?:for|to)|prayer\ for\ (?:our|the|peace|families)|did\ you\ know|holy\ day\ of\ obligation|sunday\ (?:after|of|in)\ (?:christmas|advent|ordinary)|baptism\ of\ (?:the|our)\ lord)\b""", re.I | re.X)
 _FEAST = re.compile(r"^\W*(?:(?:\w+day|the|vigil(?: of)?|\d{1,2}(?:st|nd|rd|th)?|\w+)[\s,:–-]+){0,5}(?:feast|solemnity|epiphany|holy family|mary,? (?:the )?(?:holy )?mother|new year.?s (?:day|eve)\W*$|st\.? \w+\W*$)\b", re.I)
-_HELP = re.compile(r"""\b(?:bereave\w*\ (?:support|drop)|grief|anam\ cara|seniorline|senior\ line|rape\ crisis|domestic\ (?:abuse|violence)|counselling|listening\ service|nar-?anon|cocaine\ anonymous|\bC\.?A\.?\ meet|(?:new\ )?recovery\ (?:ireland|group|meeting)|grow\ (?:meetings?|mental|in\ your|is\ a)|self[-\ ]?help|
+_HELP = re.compile(r"""\b(?:bereave\w*\ (?:support|drop)|grief|anam\ cara|seniorline|senior\ line|rape\ crisis|domestic\ (?:abuse|violence)|counselling|listening\ service|nar-?anon|(?:cocaine|narcotics|gamblers|overeaters|alcoholics)\ anonymous|\bC\.?A\.?\ meet|(?:new\ )?recovery\ (?:ireland|group|meeting)|grow\ (?:meetings?|mental|in\ your|is\ a)|self[-\ ]?help|
     peer\ support|support\ (?:group|service|line)|helpline|freephone|samaritans|pieta|stop\ (?:gambling|drinking)|addiction\ (?:support|service|counsel\w*)|family\ support\ drop|suicide|grieving|bethany\ (?:session|group|support)|rainbows\ (?:group|programme)|(?-i:\bNA:)|mindspace|mental\ health\ (?:service|support)|recovery\s?ireland(?:\.org)?|AA\ meet\w*)\b""", re.I | re.X)
 _DRAW = re.compile(r"\b(?:next week £|no £|flyover|50/50|split the|lotto|jackpot|split the pot|(?:parish|weekly|monthly|next|first|december|january|silver circle)\W+(?:\w+\W+){0,2}draw|draw (?:will )?(?:takes?|take) place|numbers? drawn|winning numbers|lucky dip|play on-?line|bonus ball|winners?\b.{0,20}€|lines? for)\b", re.I)
 _GROUPS = re.compile(r"\b(?:s\.?v\.?d?\.?p\.?|vincent de paul|pastoral (?:council|area council)|finance (?:committee|council)|parish finance|liturgy (?:group|committee)|baptism team|choir practice|rehearsals?|parish assembly committee)\b", re.I)
@@ -84,9 +84,12 @@ def _whose(name: str) -> bool:
     return notices_.only_names(name) and not (re.search(r"\bmass\b", name, re.I) or notices_.R_WD.search(name) or _act(name) or notices_._PLACE.search(name) or notices_.PRAYER.search(name))
 
 
+_SCHOOL = re.compile(r"\b(?:college|academy|grammar|grammer|c\.?b\.?s|gaa|gaelscoil|playschool|cr[eè]che)\b", re.I)
+
+
 def names_row(line: str) -> bool:
     """"6pm John & Mary Boyle", "Sat 2nd 6pm Vigil Pat Duffy, Ann Boylan": a Mass and whom it is for."""
-    if ACTIVITY.search(_CAROL.sub(" ", line)) or notices_._PLACE.search(line) or not (notices_.R_TIME.search(line) or notices_.DAY.match(line)):
+    if ACTIVITY.search(_CAROL.sub(" ", line)) or notices_._PLACE.search(line) or _SCHOOL.search(line) or not (notices_.R_TIME.search(line) or notices_.DAY.match(line)):
         return False
     line = re.sub(r"\([^)]*\)|\b\w+ week (?:in|of) (?:advent|lent|easter|ordinary time)\b|\b(?:her|his|their|father|mother|parents|husband|wife|sons?|daughters?|brothers?|sisters?|grandparents|grand(?:son|daughter|children)|baby|infant|uncle|aunt|late)\b", " ", line, flags=re.I)
     rest = re.sub(r"\b(?:\d+(?:st|nd|rd|th)?|vigil|mass|20\d\d|[ap]\.?m|at|on|the|month.s memory)\b", " ", notices_.R_TIME.sub(" ", notices_.R_DM.sub(" ", notices_.R_WD.sub(" ", line))), flags=re.I)
@@ -105,6 +108,58 @@ def _act(text: str):
     return ACTIVITY.search(_CAROL.sub(" ", _CHURCH.sub(" ", text)))
 
 
+def acts(text: str) -> list[str]:
+    """Everything to go to that it names: "Friday Rosary and Adoration" is two."""
+    return [m[0] for m in ACTIVITY.finditer(_CAROL.sub(" ", _CHURCH.sub(" ", text)))]
+
+
+def _firm(text: str) -> bool:
+    return bool(notices_.R_DM.search(text) or notices_.R_WD.search(text) or notices_.R_TIME.search(text))
+
+
+_OPENS_WITH_DAY = re.compile(rf"\W*(?:(?:every|each|on|this|next|starting|starts|from|resum\w+|returns?|date|when|time)\W+){{0,2}}(?:the\s+)?(?:{notices_.WDX}s?\b|\d{{1,2}}(?:st|nd|rd|th)?\s+(?:of\s+)?{notices_.MON}\b|{notices_.R_TIME.pattern})", re.I)
+_GOES_ON_BELOW = re.compile(r"(?:\b(?:the|and|on|at|in|of|for|with|to|from|a|an|our|your|their|is|are|will|be|by|invites?|presents?)|[,&–-])\s*$", re.I)
+
+
+def joined(found: list[dict]) -> list[dict]:
+    """A heading in one box of print and its day in the box under it, put together: "Over 55's" / "Every Wednesday 11.30am"."""
+    if not found or not found[0].get("rows"):
+        return found
+    boxes = [dict(n, lines=list(n["lines"]), at=(min(r["x0"] for r in n["rows"]), min(r["y0"] for r in n["rows"]), max(r["x1"] for r in n["rows"]), max(r["y1"] for r in n["rows"])),
+                  size=max(r["size"] for r in n["rows"])) for n in found]
+
+    def under(a: dict) -> dict | None:
+        """The box straight under it, if near and in the same column or centred on the same line."""
+        x0, y0, x1, y1 = a["at"]
+        near = [b for b in boxes if b is not a and b["page"] == a["page"] and -4 <= b["at"][1] - y1 < 2.2 * max(a["size"], b["size"])
+                and (min(x1, b["at"][2]) - max(x0, b["at"][0]) > 0.5 * min(x1 - x0, b["at"][2] - b["at"][0]) or abs((x0 + x1) - (b["at"][0] + b["at"][2])) < 40)]
+        return min(near, key=lambda b: b["at"][1], default=None)
+    for a in list(boxes):
+        if a not in boxes:
+            continue
+        for _ in range(3):
+            b, text = under(a), " ".join(a["lines"])
+            if b is None or len(text) > 700:
+                break
+            below = " ".join(b["lines"])
+            if len(text.split()) == 1 and len(text) > 5 and text.isalpha() and text[0].isupper() and len(b["lines"]) == 1 and b["at"][1] - a["at"][3] < 0.8 * a["size"] and _act(f"{text} {below}") and not _firm(below):
+                a["lines"] = [f"{text} {below}"]; a["at"] = (min(a["at"][0], b["at"][0]), a["at"][1], max(a["at"][2], b["at"][2]), b["at"][3]); boxes.remove(b)
+                continue  # "Eucharistic" / "Adoration", each word in a box of its own
+            head = not _firm(text) and len(text.split()) <= 30 and not re.search(r"[.!?]\W*$", text) and (_act(text) or _GOES_ON_BELOW.search(text)) and not NAMES.search(text)
+            if not (head and (_OPENS_WITH_DAY.match(below) or len(b["lines"]) > 1 and len(b["lines"][0].split()) < 4 and not _act(b["lines"][0]) and _OPENS_WITH_DAY.match(b["lines"][1]) or _GOES_ON_BELOW.search(text) or not _firm(below) and len(below.split()) <= 12 and not _act(below))) or NAMES.search(below) or _MASS_TIMES.search(below[:70]) or names_row(b["lines"][0]):
+                break
+            a["lines"] += b["lines"]
+            a["at"] = (min(a["at"][0], b["at"][0]), a["at"][1], max(a["at"][2], b["at"][2]), b["at"][3])
+            boxes.remove(b)
+        b = under(a)
+        last = a["lines"][-1]
+        if b and len(a["lines"]) > 1 and _firm(" ".join(a["lines"][:-1])) and not _firm(last) and 8 < len(last) < 70 and last[:1].isupper() and not re.search(r"[.!?,]$", last) \
+                and notices_.DAY.match(b["lines"][0]) and not _act(b["lines"][0]) and (_SCHOOL.search(last) or notices_._PLACE.search(last) or not notices_.only_names(last)) and not _CONTACT.search(last):
+            b["lines"].insert(0, last); a["lines"].pop()  # "St Dominic's School" at the foot of one box, its open day in the next
+    return boxes
+
+
+_CONTACT = re.compile(r"\b(?:contact|phone|tel|email|admission|tickets?|refreshments|welcome|info\w*)\b", re.I)
 _MASTHEAD = re.compile(r"\W*(?!no\b)(?:[\w’'.&-]+\s+){0,6}(?:newsletter|bulletin)\b(?:\W*\d{1,2}(?:st|nd|rd|th)?\W+\w+\W+20\d\d)?\W*", re.I)
 
 
@@ -171,7 +226,7 @@ def dated_early(text: str) -> bool:
 _MORE = r"(?:venue|when|where|time|times|date|dates|day|days|cost|price|contact|tel|phone|email|e-mail|web|website|admission|tickets?|booking|bookings|doors|music|details|info|information|note|please note|eircode|entry|starting|speaker|theme|title|topic|registration|facebook)"
 _LABEL = re.compile(rf"(?<![\w,’'-])(?!(?i:{_MORE}|(?:{notices_.WDX}|{notices_.MON})\b[^:]*)\s*:)(?:(?:St|Fr|Sr)\.\s)?[A-ZÁÉÍÓÚ][\w’'&-]*(?:\s+(?:of|the|and|&|for|in|to|St\.|Fr\.|[A-ZÁÉÍÓÚ(][\w’')&-]*)){{0,7}}\s?:\s")
 _EVERY_DAY = re.compile(r"(?<!meal )(?<!meals )(?<!food )\b(?:daily|(?:every|each) (?:day|morning|afternoon|evening|night))\b(?! (?:for \d|life|lives))", re.I)
-_OTHER = re.compile(r"\b(?:mass(?:es)?|office|collectors?|readers?|ministers?|baptisms?|confessions?|repairs|closed?|closes|re-?opens?|applications?|funeral)\b", re.I)
+_OTHER = re.compile(r"\b(?:mass(?:es)?|office|newsletter items?|mass bookings?|rota|lotto|collectors?|readers?|ministers?|baptisms?|confessions?|repairs|closed?|closes|re-?opens?|applications?|funeral)\b", re.I)
 _SHUT = re.compile(r"\b(?:closed?|closes|closing (?!with|prayer|rosary|benediction|mass|hymn|date)|re-?open\w*|opening (?:hours|times))\b", re.I)
 _ON_AGAIN = re.compile(r"\b(?:resum\w+|re-?commenc\w+|returns?|back|starts?|class\w*|bingo|adoration (?:from|at|on|will|every|each|in)|coffee morning|danc\w+|quiz|concert|party|open (?:day|night|evening|morning))\b", re.I)
 
@@ -185,6 +240,9 @@ _GOES_WITH = re.compile(r"\b(?:no|overnight|weekly|monthly|daily|all[- ]day|euch
 
 def _labels(text: str) -> list[str]:
     """"Novena: Wednesday 7pm Divine Mercy: Friday 3pm": cut where another "Label:" starts."""
+    text = re.sub(r"(?<=[a-z]) (?=[A-ZÁÉÍÓÚ]{5,}(?: [A-ZÁÉÍÓÚ]{2,}){0,4}: )", " \n", text)
+    if "\n" in text:
+        return [x for part in text.split("\n") for x in _labels(part.strip()) if x]
     cuts = [0, *(m.start() for m in _LABEL.finditer(text) if m.start() and not text[:m.start()].rstrip().endswith((",", ":", "-", "–", "&", "(")) and not _GOES_WITH.search(text[:m.start()])), len(text)]
     return [text[x:y].strip() for x, y in zip(cuts, cuts[1:])]
 
@@ -269,7 +327,7 @@ def window(title: str, parts: list[str], later: bool = False) -> tuple[str, int,
         there = _things(parts[end])
         if (label := _LABEL.match(parts[end])) and _act(label[0]) and not _things(label[0]) & about:
             break  # "Pre-Marriage Course: ... Reconciliation Service: First Saturday"
-        if above and header(parts[end]) or later and _dated(parts[end]) and not _GOES_ON.match(parts[end]) or there and about and not there & about or _other(parts[end]) and not there & about:
+        if above and header(parts[end]) or later and _dated(parts[end]) and not _GOES_ON.match(parts[end]) and not (_TRIP.search(own) and notices_.R_DM.search(parts[end])) or there and about and not there & about or _other(parts[end]) and not there & about:
             break
         own = f"{own} {parts[end]}"; end += 1
     while end < len(parts) and not _dated(parts[end]) and notices_.R_TIME.search(parts[end]) and not notices_.R_TIME.search(own) and not _other(parts[end]) and not (_things(parts[end]) - about):
@@ -324,6 +382,17 @@ def _day(own: str, text: str, when: dict, day_of) -> dict | None:
     return found
 
 
+_VAGUE = re.compile(r"\W*(?:the|this|these|there|we|our|why|join|after\w*|at|it|everyone|will|an?|suggestions|music|name|on|in|as|with|please|money|from|all)\b", re.I)
+_AGAIN = re.compile(r"\b(?:resum\w+|re-?commenc\w+|re-?starts?|returns?|back|again)\b", re.I)
+_WITH_MASS = re.compile(r"\b(?:after|before|during|following)\s+(?:\S+\s+){0,4}?mass(?:es)?\b", re.I)
+
+
+def _untimed(unit: str, day: dict) -> bool:
+    """"Port Road Campus Open Evening, 6pm": something to go to, at an hour, whose day stands elsewhere: shown without a day."""
+    strong = next((m for m in notices_.STRONG.finditer(_CHURCH.sub(" ", unit)) if not _SOFT.match(m[0])), None)
+    return bool(day.get("note") == "no day worked out" and strong and len(unit) < 260 and not re.search(r"(?:rosary|prayers?|adoration|novena|confessions?)\W+(?:before|after|following|\d+ min\w*)\W", unit, re.I) and (notices_.R_TIME.search(unit) or _WITH_MASS.search(unit)))
+
+
 def split(title: str, lines: list[str], when: dict, day_of) -> list[tuple[str, str, dict, list[str]]]:
     """(heading, its own words, its day, its lines) for each thing in the box. A day must stand in the words about that thing."""
     whole = " ".join(lines); parts = units(lines); clean = [u for u in parts if not (names_row(u) and re.search(r"&|\band (?:her|his|their)\b|\bfamily\b", u))]
@@ -348,7 +417,7 @@ def split(title: str, lines: list[str], when: dict, day_of) -> list[tuple[str, s
             if not day or refuse(name, [words], day, False):
                 continue
             fresh = squeeze(unit) in begins or bool(_NEW_ONE.match(unit))
-            if (any(k in day for k in _SURE) or fresh and day["note"] != "no day worked out" and _things(unit) - seen) and (fresh or "printed" not in day) and (fresh or not out or day != out[-1][2]) or day.get("note", "").startswith("this week") and _things(unit) - seen:
+            if (any(k in day for k in _SURE) or _TRIP.search(unit[:60]) or not out and _FUN.search(unit[:70]) and not _VAGUE.match(unit) or _untimed(unit, day) or fresh and day["note"] != "no day worked out" and _things(unit) - seen) and (fresh or "printed" not in day) and (fresh or not out or day != out[-1][2]) or day.get("note", "").startswith("this week") and _things(unit) - seen:
                 return name, n
         return "", len(parts)
 
@@ -399,7 +468,11 @@ def split(title: str, lines: list[str], when: dict, day_of) -> list[tuple[str, s
         if found:
             out.append((title, own, found, pos + at))
         elif found is None:
-            gone += range(pos + at, pos + end)
+            again = next((n for n in range(pos + end, min(len(parts), pos + end + 3)) if (_AGAIN.search(parts[n]) or _things(parts[n]) & _things(title)) and not _other(parts[n]) and (day_of(parts[n]) or {}).keys() & set(_SURE)), None)
+            if again is not None:
+                out.append((title, parts[again], day_of(parts[again]), pos + at)); seen |= _things(title); pos, end = again, 1
+            else:
+                gone += range(pos + at, pos + end)
         title, pos = next_one(pos + end)
     if len(out) == 1 and not gone:
         return [(out[0][0], out[0][1], out[0][2], lines)]
@@ -445,6 +518,7 @@ def tidy(title: str, text: str) -> str:
             whole = short if len(short) > 24 and (_act(short) or not _act(whole)) else whole
         if len(whole) > len(title):
             title = whole if len(whole) <= 120 else whole[:120].rsplit(" ", 1)[0].rstrip(" ,.;:-–&") + "…"
+    title = re.sub(r"(?<=[A-Za-z])\s+(?:th|nd|rd)$", "", title)  # what is left of a date set in small raised letters
     if not title.endswith("…"):
         for _ in range(6):
             cut = _LOOSE_END.sub("", title)
@@ -504,12 +578,21 @@ def _near(title: str, n: int, said: list[str]) -> bool:
     return any(title.strip("…")[:12] in p for p in said[max(0, n - 1):n + 1])
 
 
+_ASIDE = re.compile(r"^\W*(?:(?:all )?(?:the )?(?:money|monies|funds|proceeds)\b|(?:guided|orientation) tour of (?:the )?sanctuary|the first training session|principal.s address|will have\b)", re.I)
+
+
+def _not_on(text: str) -> bool:
+    """"There will be no adoration on Tuesday 29th", and nothing about when it is on."""
+    said = [x for x in notices_.sentences(text) if _act(x) or notices_.DAY.search(x)]
+    return bool(said) and bool(_NONE_ON.search(said[0])) and all(_NONE_ON.search(x) for x in said) and not _AGAIN.search(text)
+
+
 def refuse(title: str, lines: list[str], when: dict, listed: bool) -> str:
     """Why this must not be a card, or '' when it may be."""
     text = " ".join(lines); head = title[:110]
     if _MISSED.search(text) or _ROLL.search(text):
         return "names"
-    own = _act(head)
+    own = _act(head) or title.endswith("…") and next((_act(x) for x in notices_.sentences(text) if x.startswith(title[:-1]) and notices_.DAY.search(x)), None)
     if listed and (re.search(r"\bweekend\b", text, re.I) or not notices_.PRAYER.search(_CHURCH.sub(" ", text))):
         return "Mass times"
     if listed and (re.match(r"[a-z]", head) or re.search(r"\bof the blessed\W*$", text, re.I) or head.count(")") > head.count("(") and len(head) < 20):
@@ -520,6 +603,8 @@ def refuse(title: str, lines: list[str], when: dict, listed: bool) -> str:
         return "not an event" if _NEVER.search(head) else "names" if NAMES.search(text) or names_row(text) or re.search(r"[A-Z][\w’']+ famil(?:y|ies)\b", text) else "a tail" if re.match(r"(?:" + notices_.MON + r")\b(?!\s+\d{1,2}(?![\d.:]|\s*[ap]\.?m))", head, re.I) else ""
     if re.search(r"\(\s*novena\s*\)|(?<!\()\bno mass\W*$", head, re.I) or _MASS_TIMES.search(head[:70]) or _MASS_TIMES.search(text[:50]) and len(head) < 40 and re.search(r"\(\W*\w+\W*\)", head) or re.search(r"\bmass(?:es)?\b", head, re.I) and len(notices_.R_TIME.findall(head)) > 1 and len(notices_.R_WD.findall(head)) and not re.search(r"\b(?:followed|with|(?:before|after|until|following)\s(?:\S+\s){0,4}?mass)\b", head, re.I):
         return "Mass times"
+    if (m := _act(text)) and "&" in (rest := text[m.end():]) and len(rest.split()) > 3 and notices_.only_names(rest) and not notices_._PLACE.search(rest) and not _act(rest) and not re.search(r"[A-ZÁÉÍÓÚ]{4,}|\d", rest):
+        return "names"  # "Novena, Quill & Fern Plume, Rowan Tallow"
     if sum(_whose(m[1]) for m in _AT_NAME.finditer(text)) > 1 or re.search(r"\b(?:mass(?:es)?|vigil|reconciliation|christmas eve|choir)\b", text, re.I) and any(_whose(m[1]) for m in _AT_NAME.finditer(text)):
         return "names"
     if re.match(r"(?:hall|church|centre|street|school|cathedral|chapel|parish|university)\s*,|(?:church|parish) (?:devotion|on \w+day)\b", head, re.I):
@@ -541,8 +626,10 @@ def refuse(title: str, lines: list[str], when: dict, listed: bool) -> str:
             return "reflection"
     if when.get("note", "").startswith("a change") and re.match(r"\W*NO\b", head) and not _act(head[:45]):
         return "not an event"
-    if _TALK.match(head) or re.match(r"\s*[£€]", head):
+    if _TALK.match(head) or _ASIDE.match(head) or re.match(r"\s*[£€]", head):
         return "small print"
+    if "note" in when and _not_on(text):
+        return "not on"
     if not re.search(r"[^\W\d_]{3,}", notices_.R_TIME.sub(" ", notices_.R_DM.sub(" ", notices_.R_WD.sub(" ", re.sub(r"\d+(?:st|nd|rd|th)\b|\b(?:after|before|from|vigil|mass|evening)\b", " ", head, flags=re.I))))):
         return "only a day"
     if _ADMIN.search(head) and not _act(_ADMIN.sub(" ", head)):
@@ -568,10 +655,28 @@ def refuse(title: str, lines: list[str], when: dict, listed: bool) -> str:
         return "a sentence about something else"
     if not own and not strong and notices_.only_names(title) and len(title.split()) > 5:
         return "names"
-    if when.get("note") == "no day worked out" and not (notices_.R_DM.search(text) or notices_.R_WD.search(text) or notices_.R_SOON.search(text)) and not _TRIP.search(head):
+    if when.get("note") == "no day worked out" and not _untimed(text, when) and not (_FUN.search(head) and not _VAGUE.match(title) and _TO_COME.search(text) and len(text) < 500) and not any(_untimed(x, when) for x in said) and not (notices_.R_DM.search(text) or notices_.R_WD.search(text) or notices_.R_SOON.search(text)) and not _TRIP.search(head):
         return "no day printed"
     if when.get("note") and not (own or strong) and not (notices_.VENUE.search(lines[0]) and len({m.lower() for m in ACTIVITY.findall(near)}) > 2):  # a centre and its week
         return "neither day nor activity"  # neither the day nor the thing is plain
     if re.match(r"[a-z(&]|(?:" + notices_.MON + r")\b(?!\s+\d{1,2}(?![\d.:]|\s*[ap]\.?m))", title.strip(" *•")) and not (not re.match(notices_.MON + r"\b", title.strip(" *•"), re.I) and title.strip(" *•") == lines[0].strip(" *•") and (own or still or _act(near)) and len(lines) > 1 and lines[1][:1].isupper()):
         return "a tail"  # the end of a notice whose start was not found
     return ""
+
+
+_SECOND = {"only names and times", "Mass list", "support group", "confession", "office hours", "reflection", "rota", "no day or time", "no event word"}
+_NOT_AGAIN = re.compile(r"\b(?:mission sunday|shrines?|cycle [abc]\b|blessing\)|novena mass|collection|communion service|liturgy of the word)|^\W*(?:music|organist|readers?|ministers?|doors)\b", re.I)
+
+
+_FUN = re.compile(r"\b(?:bingo|quiz|concert|(?:bake|cake|craft|jumble|table.?top) sales?|(?:charity|christmas|craft|country|farmers) (?:market|fair)|coffee mornings?|card (?:game|drive)s?|whist|(?:tea )?dance|(?:conversation|exercise|irish|dancing|yoga|pilates|art|computer|language) class(?:es)?|open (?:day|night|evening)|bazaar|c[ée]il[ií]|pantomime|book club|men.?s shed|coffee|carol service|pilgrimage)\b", re.I)
+
+
+def second_look(title: str, text: str, when: dict, turned: str) -> bool:
+    """A notice first turned down as a whole ("Mass list", "only names and times" ...): only what plainly names itself and its own day."""
+    head = title[:70]
+    strong = next((m for m in notices_.STRONG.finditer(_CHURCH.sub(" ", head)) if not _SOFT.match(m[0])), None)
+    if when.get("note") == "no day worked out" and turned in _SECOND and len(text) < 500 and len(head.split()) > 2 and _FUN.search(head) and not _VAGUE.match(title) and (_TO_COME.search(text) or _WITH_MASS.search(text)) and title[:1].isupper() \
+            and not _THANKS.search(text) and not notices_._OVER.search(text) and not re.search(r"[€£]\s?\d{3}", text) and not _HELP.search(text) and not NAMES.search(text) and not _DRAW.search(text) and not _NOT_AGAIN.search(title):
+        return True  # "Weekly card game in the Community Centre": its day is printed nowhere near it
+    return bool(turned in _SECOND and "note" not in when and _act(head) and (strong or not notices_.only_names(title)) and len(re.findall(r"[^\W\d_]{3,}", head)) > 1
+                and not _NOT_AGAIN.search(title) and not _HELP.search(text) and not NAMES.search(text) and not _ADMIN.search(head))
