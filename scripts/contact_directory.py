@@ -30,6 +30,7 @@ built from the stored data as before.
 """
 from __future__ import annotations
 
+import difflib
 import html
 import json
 import re
@@ -1344,6 +1345,60 @@ def _newsletter_rows(readings: list[dict]) -> list[dict]:
     return list(rows.values())
 
 
+def _same_paper(a: dict, b: dict) -> bool:
+    """One newsletter saved under two parishes: the same contacts in the same words."""
+    x, y = a.get("words") or [], b.get("words") or []
+    if len(x) < 100 or len(y) < 100 or {r["key"] for r in a["contacts"]} != {r["key"] for r in b["contacts"]}:
+        return False
+    return difflib.SequenceMatcher(None, x, y, autojunk=False).quick_ratio() >= 0.98 \
+        and difflib.SequenceMatcher(None, x, y, autojunk=False).ratio() >= 0.97
+
+
+def _listed_inside(a: dict, b: dict) -> bool:
+    """a has no newsletter of its own and is named as part of b: "Streete (bulletin with Rathowen)" in
+    "Rathowen & Streete", "Rathmullan" in "Milford, Rathmullan & Kerrykeel"."""
+    if a.get("newsletters") or not b.get("newsletters"):
+        return False
+    words = lambda n: _norm(re.sub(r"\bparish\b", "", n, flags=re.I))  # noqa: E731
+    own = words(re.sub(r"\(.*?\)", "", a["name"]))
+    parts = [words(x) for x in re.split(r"&|,|/|\band\b", re.sub(r"\(.*?\)", "", b["name"]))]
+    host = re.search(r"\(bulletin with (.*?)\)", a["name"])
+    return bool(own) and (len(parts) > 1 and own in parts or bool(host) and words(host[1]) == words(b["name"]))
+
+
+def join_same(plist: list[dict]) -> list[dict]:
+    """One section for a parish (or a set of parishes) that would otherwise be shown twice."""
+    groups: list[list[dict]] = []
+    for p in sorted(plist, key=lambda p: not p.get("newsletters")):
+        home = [g for g in groups if _same_paper(p, g[0]) or _listed_inside(p, g[0])]
+        if len(home) == 1:
+            home[0].append(p)
+        else:
+            groups.append([p])
+    out = []
+    for g in groups:
+        if len(g) == 1:
+            out.append(g[0])
+            continue
+        g = sorted(g, key=lambda p: (not p.get("newsletters"), _norm(p["name"])))
+        one = dict(g[0])
+        inside = [p for p in g[1:] if _listed_inside(p, g[0])]
+        one["name"] = " / ".join(p["name"] for p in g if p not in inside)
+        for field, key in (("contacts", "key"), ("official", "key"), ("svp", "key")):
+            rows: dict = {}
+            for p in g:
+                for r in p[field]:
+                    rows.setdefault(r[key], r)
+            one[field] = list(rows.values())
+        one["svp_local"] = any(p["svp_local"] for p in g)
+        if one["svp_local"]:
+            one["svp"] = []
+        links = [(f"{p['name']} page", p["page"]) for p in g if p["page"]] + [x for p in g for x in p["links"]]
+        one["links"] = list({u: (lab, u) for lab, u in links}.values())
+        out.append(one)
+    return sorted(out, key=lambda p: _norm(p["name"]))
+
+
 def build_model(data: dict, site: Path | None = None, office: dict | None = None,
                 newsletters: dict | None = None) -> dict:
     """Decide which contacts are national, diocese-wide or parish-only. Each contact listed once.
@@ -1539,8 +1594,9 @@ def build_model(data: dict, site: Path | None = None, office: dict | None = None
             if readings:
                 states = {n["state"] for n in readings}
                 state = "unreadable" if states == {"unreadable"} else "partly" if states != {"read"} else "read"
-                if state != "unreadable":       # the new reading replaces the old rows (they stay in the data)
-                    contacts = [r for r in contacts if (r["kind"], r["key"]) in VERIFIED_PUBLIC_CONTACTS]
+                # the new reading replaces the old newsletter rows, and an unread paper's are not shown as current
+                # (they all stay in the data)
+                contacts = [r for r in contacts if (r["kind"], r["key"]) in VERIFIED_PUBLIC_CONTACTS]
                 found = _newsletter_rows(readings)
                 keys = {r["key"] for r in found}
                 contacts = found + [r for r in contacts if r["key"] not in keys]
@@ -1593,7 +1649,9 @@ def build_model(data: dict, site: Path | None = None, office: dict | None = None
                           "newsletters": [(n["url"], n["date"]) for n in readings],
                           "bad_pages": sorted({p for n in readings for p in n["bad_pages"]}),
                           "left_out": sum(n["left_out"] for n in readings),
-                          "latest": max((r["last"] for r in contacts), default="")})
+                          "latest": max((r["last"] for r in contacts), default=""),
+                          "words": next((n.get("words") or [] for n in readings), [])})
+        plist = join_same(plist)
         model["dioceses"][dio] = {"slug": DIOCESES[dio][0], "name": DIOCESES[dio][1], "latest": dio_latest,
                                   "wide": list(dio_rows.values()), "parishes": plist, "regions": regions,
                                   "read": bool(read)}

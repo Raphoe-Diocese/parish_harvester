@@ -109,3 +109,28 @@ def test_no_pdf_reader_keeps_the_old_page(tmp_path, monkeypatch):
     from scripts import contact_newsletters
     monkeypatch.setattr(contact_newsletters.notices_, "pymupdf", None)
     assert cd.read_newsletters(tmp_path) == {}
+
+
+def test_adverts_say_so_higher_up_the_box():
+    rows, out = cn.from_notices([_box("Plume Pilgrimage, September.", "Enquiries to Tallow at 087 000 0011.")])
+    assert rows == [] and out == 1
+
+
+def test_letter_swapped_text_is_unreadable(tmp_path):
+    _pdf(tmp_path / "s.pdf", *["Wkh sdulvk zloo kdyh lwv Pdvv lq wkh fkxufk rq Vxqgdb dv lv xvxdo iru doo"] * 8)
+    assert cn.read(tmp_path / "s.pdf")["state"] == "unreadable"
+
+
+def test_unread_newsletter_hides_old_rows_and_shared_ones_are_one_section():
+    old = {"kind": "phone", "value": "087 000 0012", "href": "tel:+353870000012", "label": "Parish Office",
+           "context": "", "about": "", "first": "2026-12-20", "last": "2026-12-20", "issues": ["2026-12-20"]}
+    data = {"pages_seen": {}, "dioceses": {"raphoe": {"Quill": {"+353870000012": old}}}}
+    news = {"raphoe": {"quill": {"state": "unreadable", "left_out": 0, "bad_pages": [1], "rows": [],
+                                 "url": "/parishes/raphoe/quill.pdf", "date": "27/12/2026", "name": "Quill"}}}
+    page = cd.render_diocese(cd.build_model(data, office={}, newsletters=news)["dioceses"]["raphoe"], "2026-12-29")
+    assert "could not be read" in page and "087 000 0012" not in page
+    paper = {"contacts": [], "official": [], "svp": [], "svp_local": False, "links": [], "page": None,
+             "newsletters": [("/x.pdf", "")], "words": [str(n) for n in range(200)]}
+    joined = cd.join_same([dict(paper, name="Fernhill"), dict(paper, name="Oakhill"),
+                           dict(paper, name="Tallow", words=["a"] * 200)])
+    assert [p["name"] for p in joined] == ["Fernhill / Oakhill", "Tallow"]

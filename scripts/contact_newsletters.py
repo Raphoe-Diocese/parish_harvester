@@ -254,7 +254,7 @@ _KEPT = re.compile(r"parish (?:office|secretary|priest|e-?mail|phone|cent(?:re|e
 _LEFT_OUT = re.compile(
     # tickets and trips
     r"\btickets?\b|\bbook(?:ing)? (?:your |a |my |the )?(?:seats?|places?)\b|\bseats? (?:on|for)\b|\bpilgrimage|\btrip\b|\btour\b|"
-    r"\bholiday to\b|\btravel|\bcoach (?:leaves|departs)|\bbus (?:leaves|departs|to (?:knock|lough|lourdes))|\bdeposit\b|"
+    r"\bholiday to\b|\btravel|\bacademy\b|\bjoin our\b[^.]{0,25}\bteam\b|\blooking for\b[^.]{0,40}\bwork\b|"
     # businesses and adverts
     r"\bltd\b|\bgarages?\b|\btyres\b|heating oil|for sale|to let\b|for rent|free (?:quote|estimate)|plumb|electrician|roofing|paving|painter|decorator|landscap|"
     r"grass cutting|tree surge|window cleaning|\bgrinds\b|tuition|childminder|physio|chiropod|reflexology|\bsalon\b|"
@@ -275,6 +275,16 @@ _WORD = re.compile(r"\W*(?:[A-ZÁÉÍÓÚ]?[a-záéíóú]+(?:['’\-][A-Za-zÁ�
 _VOWEL = re.compile(r"[aeiouáéíóú\d]", re.I)
 
 
+_EVERYDAY = set("the and of to in for on at is be will all please our this from with are we you mass parish church "
+                "an na ar go agus aifreann le do".split())
+
+
+def _no_everyday_words(text: str) -> bool:
+    """A font with its letters swapped gives words, but never "the" or "agus"."""
+    words = re.findall(r"[^\W\d_]{2,}", text.lower())
+    return len(words) >= 60 and sum(w in _EVERYDAY for w in words) < 0.02 * len(words)
+
+
 def unreadable_pages(path: Path) -> tuple[list[int], int]:
     """([pages that are a picture or scrambled], number of pages)"""
     bad = []
@@ -286,7 +296,8 @@ def unreadable_pages(path: Path) -> tuple[list[int], int]:
                 if page.get_images() or len(page.get_drawings()) > 60:
                     bad.append(n)
             elif len(tokens) >= 30 and \
-                    sum(bool(_WORD.match(t) and _VOWEL.search(t)) for t in tokens) < 0.55 * len(tokens):
+                    sum(bool(_WORD.match(t) and _VOWEL.search(t)) for t in tokens) < 0.55 * len(tokens) \
+                    or _no_everyday_words(text):
                 bad.append(n)
         return bad, doc.page_count
 
@@ -331,7 +342,8 @@ def from_notices(notices: list[dict]) -> tuple[list[dict], int]:
                 words = _tidy(f"{heading}: {words}" if words else heading)
             labels.append(words)
             end = notices_.ENDS.search(text, e)
-            around = f"{heading} {text[_sentence_start(text, s):end.start() if end else len(text)]}"
+            # an advert or a trip says so higher up its box, and its number comes at the foot
+            around = f"{heading} {text[max(0, s - 700):end.start() if end else len(text)]}"
             if left_out(words, " ".join(around.split())):
                 dropped.add(key)
                 continue
@@ -349,10 +361,12 @@ def read(path: Path) -> dict:
     """{"state": "read" | "partly" | "unreadable", "rows": [...], "left_out": n, "bad_pages": [...]}"""
     try:
         bad, pages = unreadable_pages(path)
+        with notices_.pymupdf.open(path) as doc:
+            words = " ".join(page.get_text() for page in doc).lower().split()
         rows, out = ([], 0) if len(bad) == pages else from_notices(
             [n for n in notices_.pdf_notices(path) if n["page"] not in bad])
     except Exception as exc:  # one broken PDF must not stop the directory
         print(f"::warning::Contacts: could not read {path.name}: {type(exc).__name__}")
         return {"state": "unreadable", "rows": [], "left_out": 0, "bad_pages": []}
     state = "read" if not bad else "partly" if rows else "unreadable"
-    return {"state": state, "rows": rows, "left_out": out, "bad_pages": bad}
+    return {"state": state, "rows": rows, "left_out": out, "bad_pages": bad, "words": words}
