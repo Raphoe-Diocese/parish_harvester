@@ -246,9 +246,9 @@ def says(words: str) -> bool:
 
 
 def _tidy(words: str) -> str:
-    words = re.sub(r"\b([^\W\d_]{3,})(?: \1\b)+", r"\1", words)      # print laid over itself: "Quill Quill Quill"
     words = re.sub(r"(?:https?://|www\.)\S+", " ", words)
     words = " ".join(words.split())
+    words = re.sub(r"\b([^\W\d_]{3,})(?::? \1\b)+", r"\1", words)     # print laid over itself: "Quill Quill Quill"
     words = _TRAIL.sub("", words).strip(" ,;:.-–—|•*/")
     words = re.sub(r"^(?:(?:and|or|agus|nó)\b\s*)+", "", words, flags=re.I)
     if words.count("(") < words.count(")"):
@@ -558,6 +558,7 @@ def from_notices(notices: list[dict], confirmed: set[str] | None = None, magazin
             sentence = text[_sentence_start(text, s):last.start() if last else len(text)]
             if advert or left_out(words, " ".join(around.split())) \
                     or event_only(words, " ".join(sentence.split()), " ".join(f"{above} {text}".split())) \
+                    or re.search(r"\b[A-ZÁÉÍÓÚ]\w+ (?:Tours|Travel)\b", own) \
                     or magazine and not ours(f"{words} {heading} {own} {raw}"):
                 dropped.add(key)
                 continue
@@ -733,6 +734,9 @@ def superseded(old: dict, newer: list[dict]) -> bool:
                for r in newer)
 
 
+_PASSING = re.compile(r"\bthis (?:coming )?(?:(?:mon|tues|wednes|thurs|fri|satur|sun)day|week(?:end)?)\b|pilgrimage|closing date", re.I)
+
+
 def merge(versions: list[tuple[date, list[dict], bool]]) -> tuple[list[dict], Counter]:
     """One parish's copies, [(date of the newsletter, rows, is it the one up now)], into one list: the newest print wins.
 
@@ -746,13 +750,17 @@ def merge(versions: list[tuple[date, list[dict], bool]]) -> tuple[list[dict], Co
                 continue
             kept = best[r["key"]]
             kept["seen"].add(when)
-            if kept["label"] in UNNAMED.values() and r["label"] not in UNNAMED.values():
+            if kept["label"] in UNNAMED.values() and r["label"] not in UNNAMED.values() \
+                    and not (kept.get("how") == "picture" and re.search(r"\d", r["label"])):
                 kept.update(label=r["label"])
     out, counts = [], Counter()
     for r in best.values():
         if not r["current"]:
             if superseded(r, list(best.values())):
                 counts["superseded"] += 1
+                continue
+            if _PASSING.search(f"{r['label']} {r.get('line', '')}"):        # a notice for that week only
+                counts["passing"] += 1
                 continue
             if len(r["seen"]) < 2 and not _KEPT.search(r["label"]):
                 counts["seen_once"] += 1

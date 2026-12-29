@@ -336,3 +336,20 @@ def test_the_newsletter_up_now_wins_even_with_an_earlier_date():
     rows, _ = cn.merge([(date(2026, 12, 13), [_row("087 000 0521")], True),
                         (date(2026, 12, 20), [_row("087 000 0522", "Men's Shed")], False)])
     assert [r["value"] for r in rows] == ["087 000 0521"]
+
+
+def test_tour_firms_go_even_beside_the_diocese():
+    rows, out = cn.from_notices([_box("Diocese of Fern: Contact Quill Tours 087 000 0531")])
+    assert rows == [] and out == 1
+
+
+def test_old_notice_for_one_week_only_is_not_brought_back():
+    from datetime import date
+    old = _row("087 000 0532", "Send a photo by this Thursday")
+    rows, counts = cn.merge([(date(2026, 11, 1), [old], False), (date(2026, 11, 8), [old], False),
+                             (date(2026, 12, 27), [], True)])
+    assert rows == [] and counts["passing"] == 1
+
+
+def test_word_repeated_across_heading_and_line_is_said_once():
+    assert cn._tidy("Fernhill: Fernhill Fr Quill") == "Fernhill Fr Quill"
