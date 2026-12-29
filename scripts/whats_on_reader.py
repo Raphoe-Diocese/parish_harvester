@@ -223,8 +223,11 @@ def day_of(say: str, quote: str, about: str, issue: date, today: date) -> dict |
         months = {dates_._M[m.lower()] for m in re.findall(rf"(?<!\w)({dates_.MONTH})(?!\w)", quote, re.I)}
         feasts = {md for rx, md in _FEASTS if rx.search(quote)}
         moving = {easter(d.year) + timedelta(n) for d in days for rx, n in _BY_EASTER if rx.search(quote)}
-        if not (feasts or moving or named or numbers or full) and len(its := {md for rx, md in _FEASTS if rx.search(about)}) == 1:
-            feasts = its  # "Christmas Day Swim, 12.30pm"
+        if not (feasts or moving or named or numbers or full):  # "Christmas Day Swim, 12.30pm"; "11.30pm on New Year's Eve to 12.05am on New Year's Day"
+            there = about.lower().find(quote.lower()) if quote else -1
+            its = {md for rx, md in _FEASTS if there >= 0 and rx.search(about[max(0, there - 30):there + len(quote) + 30])}
+            its = its if len(its) == 1 else {md for rx, md in _FEASTS if rx.search(about)}
+            feasts = its if len(its) == 1 else set()
         months_above = {dates_._M[m.lower()] for m in re.findall(rf"(?<!\w)({dates_.MONTH})(?!\w)", about, re.I)}
 
         def holds(d: date) -> bool:
@@ -375,6 +378,7 @@ _BARE_DAY = re.compile(rf"\W*(?:(?:every|each|on)\s+)?(?:{notices_.DAY.pattern})
 _ANY_PLACE = re.compile(r"^(?:church|hall|parish|centre|center|school|community|club|meetings?|groups?|class(?:es)?|evening|night|morning|mass(?:es)?|prayers?|room|cathedral|chapel|oratory|weekly|parochial|annual|christmas|blessed|sacrament|eucharist\w*|saint|lady|our)$")
 
 
+_ROTA = re.compile(r"\b(?:flower|cleaning|collectors?|counters?|readers?|ministers?|weekend mass) rota\b|^\W*(?:eucharist\w* ministers?|(?:liturgy )?readers?|lectors?|ministers? of (?:the )?(?:word|eucharist|communion)|altar (?:servers?|society)|collectors?|counters?|sacristans?)\b\W*[:–-]", re.I)
 _FEAST_OPENS = re.compile(r"\W*(?:christmas|new year.?s|st\.? (?:stephen|patrick).?s) (?:eve|day)\b", re.I)
 
 
@@ -518,6 +522,9 @@ def events(notices: list[dict], issue: date, answer: str, today: date) -> list[d
             continue
         day = next((p for p in pieces if _weekdays(p) or dates_.mentions(p, issue)), "")
         end = len(above) - at + min((o for o in others if o > at), default=len(lines))
+        rota = [k for k, l in enumerate(lines) if _ROTA.search(l)]
+        if rota and own is lines and not any(k == at for k in rota):  # who reads and who does the flowers, in the same box
+            own = lines[max((k + 1 for k in rota if k < at), default=0):min((k for k in rota if k > at), default=len(lines))]
         borrowed = bool(real and day and "note" not in when and _anothers_day(when, day, name, len(above) - at, len(above), end, room, issue))
         if borrowed:
             when = {"note": SEE}
@@ -544,6 +551,7 @@ _NOT_ONE = re.compile(r"^\W*(?:christmas |parish |general |polish )?(?:confessio
 _COMMITTEE = re.compile(r"\b(?:parish|pastoral|finance|liturgy|safety|safeguarding|fundraising|building|cemetery|graveyard)\b[\w\s&-]{0,24}\b(?:council|committee|planning|team)\b(?:[\w\s&-]{0,16}\bmeetings?\b|\W*$)|\b(?:committee|finance|trustees.?) meetings?\b|\bmeetings? of (?:the )?(?:parish|pastoral|finance|liturgy)[\w\s]{0,24}\b(?:council|committee)\b", re.I)
 _LATE = re.compile(r"\b(?:the late|late of|anniversary|r\.?i\.?p|month.?s (?:mind|memory)|deceased|repose)\b", re.I)
 _AFFECTED = re.compile(r"\baffected by [\w\s’']{0,40}\b(?:misuse|abuse|addict\w*|suicide|bereavement)\b", re.I)
+_GROUP_CLOSED = re.compile(r"\b(?:[Cc]losed|[Oo]pen) (?:AA|GA|NA|OA)\b")
 _SUPPORT = re.compile(r"(?i:\bal[ -]?anon\b)|\b(?:AA|GA|NA|OA)\b(?=\W+(?:\w+\W+){0,2}(?:meetings?|groups?)\b)")
 
 
@@ -590,6 +598,13 @@ def _persons(text: str) -> list[re.Match]:
 
 def _people(text: str) -> bool:
     return bool(_DEAD.search(text) or _KIN.search(text) or _persons(text)) or any(not _NOT_PEOPLE.search(m[0]) for m in _PAIR.finditer(text))
+
+
+def _no_support(line: str) -> str:
+    """"Line dance 5.45pm; Closed AA" without the support group."""
+    parts = line.split(";")
+    left = [p for p in parts if not (_SUPPORT.search(p) or _GROUP_CLOSED.search(p))]
+    return ";".join(left) if 0 < len(left) < len(parts) else line
 
 
 def _names_only(line: str) -> bool:
@@ -676,7 +691,7 @@ def cards(key: str, issue: date, notices: list[dict], answer: str, today: date, 
             first = kept.index(False)
             name = (" ".join(name.split()[:first]) if first > 1 else " ".join(w for w, ok in zip(name.split(), kept) if ok)).strip(" ,;:")
         of_a_mass = re.search(r"\b(?:mass(?:es)?|vigil|intentions?)\b", text, re.I)
-        lines = gate_.without_names([l for l in e["lines"] if not (of_a_mass and _names_only(l))])
+        lines = gate_.without_names([_no_support(l) for l in e["lines"] if not (of_a_mass and _names_only(l))])
         quote, told, when = e["quote"], "", dict(e["when"])
         if any(map(_DEAD.search, lines)):
             lines = [x for x in notices_.sentences(" ".join(lines)) if not _DEAD.search(x)]
@@ -797,8 +812,9 @@ def ask_claude(asked: dict[str, str], most: float) -> tuple[dict[str, str], floa
         questions.write_text("".join(json.dumps({"custom_id": i, "text": asked[key]}) + "\n" for i, key in ids.items()), encoding="utf-8")
         try:
             result = _api().run_batch({"input": str(questions), "output": str(answers), "max_output_tokens": str(ANSWER), "thinking": "adaptive"}, RULES, MODEL, EFFORT, most)
-        except Exception as error:  # noqa: BLE001 - an answer with a status code is a refusal, and that costs nothing
-            result = {"status": f"error: {type(error).__name__}: {error}"[:300], "cost_usd": 0.0 if getattr(error, "status_code", 0) else None}
+        except Exception as error:  # noqa: BLE001 - a refusal has a status code, and without a key nothing was sent: neither costs anything
+            free = getattr(error, "status_code", 0) or isinstance(error, (TypeError, ImportError))
+            result = {"status": f"error: {type(error).__name__}: {error}"[:300], "cost_usd": 0.0 if free else None}
         got = [json.loads(line) for line in answers.read_text(encoding="utf-8").splitlines()] if answers.exists() else []
     dollars = result.get("cost_usd")
     print(f"{len(asked)} newsletters asked: {result['status']}, {'cost not known' if dollars is None else f'${dollars:.4f}'}", flush=True)
