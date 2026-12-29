@@ -19,7 +19,7 @@ for n, names in enumerate(("jan january eanáir eanair", "feb february feabhra",
     for w in names.split(): _M[w] = n
 MONTH = "(?:" + "|".join(sorted(_M, key=len, reverse=True)) + ")"
 _WD = {}
-for n, names in enumerate(("mon monday mondays luan luain", "tue tues tuesday tuesdays máirt mairt mháirt", "wed wednesday wednesdays céadaoin ceadaoin céadaoine chéadaoin gceadaoin", "thu thur thurs thursday thursdays déardaoin",
+for n, names in enumerate(("mon monday mondays luan luain", "tue tues tuesday tuesdays máirt mairt mháirt", "wed weds wednesday wednesdays céadaoin ceadaoin céadaoine chéadaoin gceadaoin", "thu thur thurs thursday thursdays déardaoin",
                            "fri friday fridays aoine haoine", "sat saturday saturdays satharn sathairn", "sun sunday sundays domhnach domhnaigh"), 0):
     for w in names.split(): _WD[w] = n
 WDW = "(?:" + "|".join(sorted(_WD, key=len, reverse=True)) + ")"

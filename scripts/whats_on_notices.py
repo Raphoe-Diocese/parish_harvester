@@ -18,7 +18,7 @@ except ImportError:  # the text page is read instead
     pymupdf = None
 BOLD = re.compile(r'bold|black|demi|heavy', re.I)
 
-WDX = r'(?:(?:mon|tues|wednes|thurs|fri|satur|sun)days?|mon|tues?|wed|thurs?|fri|sat|sun)'
+WDX = r'(?:(?:mon|tues|wednes|thurs|fri|satur|sun)days?|mon|tues?|weds?|thu(?:rs?)?|fri|sat|sun)'
 IWD = r'(?:d[ée] (?:luain|m[áa]irt|c[ée]adaoin|h?aoine|sathairn|satharn|domhnaigh)|d[ée]ardaoin|diardaoin|(?:(?:oíche|gach|achan) )?(?:luan|luain|mh?[áa]irt|ch?[ée]adaoine?|h?aoine|sh?atha(?:i)?rn|dh?omhnaigh|domhnach))'
 MON = r'(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sept?(?:ember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?|ean[áa]ir|feabhra|m[áa]rta|aibre[áa]n|bealtaine|meitheamh|i[úu]il|l[úu]nasa|me[áa]n f[óo]mhair|deireadh f[óo]mhair|samhain|mh?[íi] na samhna|nollaig|nollag)'
 R_WD = re.compile(rf'\b{WDX}\b|\b{IWD}\b', re.I)

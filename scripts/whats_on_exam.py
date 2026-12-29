@@ -126,7 +126,7 @@ def _line(name: str, t: Counter) -> str:
 
 def _write(path: str, rows: list[dict]) -> int:
     Path(path).write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows), encoding="utf-8")
-    print(f"{len(rows)} questions in {path}; about {len(rows) * reader.EACH:.2f} dollars to ask")
+    print(f"{len(rows)} questions in {path}; about {len(rows) * 0.0007:.2f} dollars to ask, at most {sum(reader.dearest(r["text"]) for r in rows):.2f}")
     return 0
 
 
