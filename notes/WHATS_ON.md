@@ -30,10 +30,11 @@ finding, and nothing else:
    bear it out: day, date and weekday agree, and as far as the rules can tell it is not another thing's by where it stands (a column of days, the next day's heading) or by what
    it is for (a deadline, tickets on sale, "cancelled", "moved to"). Otherwise the card says to read the notice. These are rules about words: a way of saying it that nobody has met yet can get past them.
 3. A weekly thing says "from ..." or "but not always: read the notice" when the notice says so in words the code knows (resumes, no bingo on, 1st and 3rd Monday, school term ...).
-   The rest of the newsletter is looked at too: "There will be NO Adoration in any of our churches this coming week" or "The Parish Centre will reopen on 4th January" in another box
-   is put on the card (`_told_off`, `_hall_shut`; 17 cards in 11 newsletters of the week of 27/12/2026).
+   What the rest of the newsletter says of it is looked for as well: "There will be NO Adoration in any of our churches this coming week" or "The Parish Centre will reopen on 4th January" in another box
+   goes on the card when it is put in words the code knows (`_told_off`, `_hall_shut`; 20 cards in 14 newsletters of the week of 27/12/2026). Another place, another weekday or another kind ("Chair Yoga") is not taken for it.
 4. A second reading only where the free rules saw an activity on a certain day that the reader did not list (about 1 newsletter in 12).
-5. Frank's rules hold here too, and for the free rules' cards as well (`owner_leaves_out`, `tidied`): support groups, parish and finance committees, draws, rotas and ordinary Masses are left out;
+5. Frank's rules hold here too, and for the free rules' cards as well (`owner_leaves_out`, `tidied`): support groups, parish and finance committees, draws, rotas and ordinary Masses are left out
+   (a Mass that is more than the usual one stays: thanksgiving, First Communion, Taizé, for the sick, sensory friendly, with the bishop ...: `_MORE_THAN_MASS`);
    names of the dead, of the sick, of people prayed for and of winners are cut (`_clean`; `_FIRST` is a list of first names, to tell a person from a place).
    A walk or run named after somebody ("the Plume Memorial Walk") is kept. This is done by rules, so now and then one can slip through: when Frank or a reader sees one, make it a test and mend it.
 6. No answer, or one with nothing in it that is printed? `scripts/whats_on_gate.py`'s free rules make that parish's cards, as before 29/12. A corrected newsletter
@@ -47,7 +48,8 @@ release `whats-on-readings` (not in git; two copies, the newest one that is whol
 **Cost**: about 0.07 cents a newsletter, 30 to 35 cents a week.
 **The limit is 50 cents a week, Monday to Sunday** (Frank, 28/12/2026; `LIMIT`): before a portion is asked, the most it could cost (0.42 cents a newsletter) is set aside and put
 away in the release; what it did cost takes its place. Nothing is asked while the answers cannot be kept, nor after Sunday midnight by a run that began before it.
-The number of the batch is put away too: when a run is cut off, or a batch takes over 80 minutes, the next run fetches those answers instead of paying again.
+The number of the batch is put away too: when a run is cut off, or a batch takes over 80 minutes, the next run fetches those answers instead of paying again
+(unless GitHub refused the number at that very moment: then that portion is paid for twice, inside the limit).
 If GitHub or the API breaks at the very moment of asking and nobody can tell whether the batch was made, or the batch is gone, the most it could cost stays counted: then there may be no money left that week, and the free rules do the rest.
 If both copies are spoilt, that week's money is taken as spent, good copies are put up at once, and the next week goes on as always.
 When the money is used up the log says so ("::warning::What's on"). A row in `api-spend.csv` on `ops-reports` is written by the run that fetches a portion's answers (a run that finds nothing new writes none).
@@ -64,10 +66,17 @@ Marks. Helpers read the newsletters by hand without seeing the method; "first" =
 | Raphoe, five weeks (not used on the site) | 98.3% | 98.2% now |
 The other dioceses' sets together (A to F, 144 newsletters): 710 of 729 events = 97.4% now; for 639 of them (88%) the right day is shown, 48 say "read the notice", 23 a person would have to look at.
 **"First" is the honest mark: "now" is after mending what that set showed.**
-**Wrong days.** Of the week of 27/12/2026 a helper checked 373 dated cards against the print (every one not plain from its own words, and 120 others) and found 3 wrong; on set F, all 181 cards read by eye, 1 wrong;
-a third helper read 143 other dated cards and found none. All were mended. The helpers looked at the notice itself: looking over the whole newsletters showed 15 cards, in 9 of them, that did not say what another box said
-("no Adoration this week"); that is told now. Two reviewers also tried some 250 awkward notices (cancelled, moved, "week from Friday", closing dates, names, support groups ...): nearly all that came out wrong were mended and are tests now.
-So expect one wrong day now and then, not none.
+**Wrong days.** Helpers who had not written the code read the dated cards of the week of 27/12/2026 against the print, a new lot each time; what they found was mended before the next lot:
+| Lot | Dated cards read | Certainly wrong |
+|---|---|---|
+| 1 (28/12): every one not plain from its own words, and 120 others | 373 | 3 |
+| 2: set F, every card | 181 | 1 |
+| 3 (29/12) | 143 | 0 |
+| 4 (29/12) | 100 | 4: weekly things that had not begun again ("resumes on 14 January", further down the notice or in another box) |
+| 5 (29/12) | 140 | 3: two said "from" a day that belonged to the thing beside them, one had its date printed two ways |
+
+So expect one or two in a hundred, not none. The last lot's faults are mended too (not the one that the newsletter prints two ways). Reviewers also tried some 300 awkward notices
+(cancelled, moved, "week from Friday", closing dates, names, support groups ...): what came out wrong was mended and is a test now, but for a few that are far-fetched or left on purpose.
 The marks miss a little on both sides: some "missed" ones are on the page in other words, and support groups and draws are left out on purpose.
 
 **To test**: `scripts/whats_on_exam.py` (its first lines say how). It takes the newsletters out of git's history, so it needs a clone with the whole history. The questions go to

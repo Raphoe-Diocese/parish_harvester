@@ -669,6 +669,8 @@ def _as_printed(when: dict, name: str, day: str, quote: str, text: str, issue: d
     return _with_its_breaks(when, name, day, text, issue, today, about_another)
 
 
+_AS_USUAL = re.compile(r"\b(?:continu\w+|remains?|go(?:es)? ahead|is on|be on|on) (?:on )?as (?:normal|usual)\b", re.I)
+_OF_IT = re.compile(r"\W*(?:it|this|the|these|all|our|we (?:will|are|resume|return|start|begin|meet)\b(?! with)|class(?:es)?|sessions?|group|will|next|now|resum\w*|re-?start\w*|return\w*|back|start\w*|begin\w*|commenc\w*|re-?open\w*|first|please note|note)\b", re.I)  # a sentence that goes on about the thing just named
 _CLASSES = re.compile(r"\b(?:courses?|class(?:es)?|programmes?|series|terms?|lessons?|lectures?|workshops?|seasons?)\b", re.I)
 
 
@@ -678,6 +680,8 @@ def _with_its_breaks(when: dict, name: str, day: str, text: str, issue: date, to
     said = _sentences(text)
     its = [n for n, x in enumerate(said) if what and what in _squeeze(x) or day and printed(day, x)]
     begins, off, asked = [], False, {dates_.NAMES.index(d) for d in when["weekly"]}
+    if any(_AS_USUAL.search(said[n]) for n in its):
+        return when  # "Adoration on Sunday in St Olaf's will continue as normal", though the chapel is closed
     for n, x in enumerate(said):
         near = n in its or n - 1 in its or bool(_ALL_OF_IT.search(x))
         if not near and about_another(x):
@@ -691,7 +695,7 @@ def _with_its_breaks(when: dict, name: str, day: str, text: str, issue: date, to
                 continue  # "envelopes for 2027 from 3rd January"
             told = dates_.mentions(after, issue)
             if days := [d for d, _, ok in told if ok]:
-                begins += days[:1] if near or days[0].weekday() in asked else []
+                begins += days[:1] if days[0].weekday() in asked or near and (n in its or _ALL_OF_IT.search(x) or _OF_IT.match(x)) else []
             elif not near:
                 continue
             elif told and m[0].lower() != "from":
@@ -708,7 +712,7 @@ _ITSELF = (r"(?=\W*$|\W*[,.;:/&()–-]|\W+(?:in|on|at|this|next|until|till|over|
            rf"|{dates_.WDW}|{dates_.MONTH}|\d)(?![a-z]))")  # "no Yoga mats" and "no Adoration rota" are not "no Yoga"
 _NEAR_NOW = re.compile(rf"\b(?:this|next|coming|following)\b[^.;]{{0,20}}\b(?:weeks?|weekend|fortnight|month|{dates_.WDW})\b|\bfor the (?:next|moment|time being)\b|\btomorrow\b", re.I)
 _TILL = re.compile(r"\b(?:until|till|over|during|throughout|resum\w+|re-?commenc\w+|for the (?:christmas|holidays?|summer|season))\b", re.I)
-_PAUSE = r"(?:will close|closes|closed|resum\w+|re-?commenc\w+|re-?starts?|returns|will be back|(?:on|taking|having) (?:an?|its|their|our) (?:\w+ )?break)\b"
+_PAUSE = r"(?:will close|closes|closed|resum\w+|re-?commenc\w+|re-?starts?|returns|will be back|(?:on|takes?|taking|taken|having) (?:an?|its|their|our) (?:\w+ )?break)\b"
 _IN_A_PLACE = re.compile(r"\b(?:in|at)\s+((?:(?:St\.?|SS\.?|Our|Holy|the|[A-ZÁÉÍÓÚ][\w’'-]*)\s*){1,4})")
 
 
@@ -739,8 +743,8 @@ def _told_off(name: str, when: dict, own: list[str], found: list[list[str]], iss
             if len(x) > 260 or _squeeze(x) in here:
                 continue
             called_off = off.search(x) or (m := _CHANGED.search(x)) and (any(abs(m.start() - k.start()) < 80 for k in its.finditer(x)) or not on and mine and not _acts(x) and bool(that_day.search(x)))
-            if not called_off and (on or not stops.search(x) or its_place and not any(w in _squeeze(x) for w in its_place)):
-                continue  # "Adoration resumes on 11th January" is about the weekly one, and in that church
+            if not called_off and (on or not stops.search(x) or its_place and not any(w in _squeeze(x) for w in its_place) and not any(ok and d.weekday() in mine for d, _, ok in dates_.mentions(x, issue))):
+                continue  # "Adoration resumes on Monday 11th January" is about the weekly one, in that church or on that weekday
             m = off.search(x)
             of = re.split(r"\b(?:no|or|and|nor)\b|[,/&]", m[0], flags=re.I)[-1].split()[:-1] if m else [w for k in list(its.finditer(x))[:1] for w in re.split(r"[.,;:/&()–-]|\b(?:no|or|and|nor)\b", x[:k.start()], flags=re.I)[-1].split()[-2:]]
             if any(w and w not in here and w not in _squeeze(name) and not usual.fullmatch(w) for w in map(_squeeze, of)):
