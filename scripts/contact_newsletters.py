@@ -1,5 +1,9 @@
 """Phone numbers and emails read from a parish newsletter PDF, box by box (29/12/2026).
 
+Run by hand every few months: ``python3 scripts/contact_newsletters.py freeze`` reads every
+newsletter PDF here, and the last weeks' copies in git, and saves the list in
+``parishes/contact_newsletters.json``. The site build only shows that file.
+
 Free rules only: no AI calls, no network. The boxes of print come from
 ``whats_on_notices.pdf_notices``. What a contact is for is only ever words printed
 in its own line or box; when they do not say, we say just that it is printed.
@@ -11,6 +15,7 @@ version already in the repo (``<parish>-ocr.html``).
 """
 from __future__ import annotations
 
+import argparse
 import hashlib
 import html
 import json
@@ -18,7 +23,12 @@ import os
 import re
 import shutil
 import subprocess
+import sys
 import tempfile
+from collections import Counter
+from concurrent.futures import ProcessPoolExecutor
+from datetime import date, timedelta
+from difflib import SequenceMatcher
 from pathlib import Path
 
 try:
@@ -41,6 +51,37 @@ _SHORT_CUE = re.compile(r"police|psni|garda|emergenc|ambulance|defib", re.I)
 EMAIL_RE = re.compile(
     r"[A-Za-z0-9][A-Za-z0-9._%+\-]*[ \n]?@[ \n]?[A-Za-z0-9][A-Za-z0-9\-]*"
     r"(?:(?:\.[A-Za-z0-9\-]+)*\.[A-Za-z]{2,10}|(?:\.[ \n]?|[ \n]\.)(?:com|ie|net|org|co\.uk|uk|eu)\b)")
+_TLDS = {"com", "ie", "net", "org", "uk", "eu", "info", "church", "irish", "galway", "scot", "london", "cymru", "tv", "me",
+         "co", "biz"}
+
+
+def email_of(text: str, start: int, end: int) -> str | None:
+    """The address printed at text[start:end], or None when it is a time, or is cut off or run into other words."""
+    addr = re.sub(r"\s", "", text[start:end]).rstrip(".")
+    addr = re.sub(r"^e-?mail[.:\-]+", "", addr, flags=re.I).lstrip(".-")
+    local, _, domain = addr.partition("@")
+    if not local or ".." in addr:
+        return None
+    cut = re.search(r"([^\W_]+)[._\-]\n ?$", text[max(0, start - 30):start])      # "quill-\nfern@": half a name
+    if cut and not re.fullmatch(r"e-?mail|mail", cut[1], re.I):
+        return None
+    labels = domain.split(".")
+    tld = labels[-1].lower()
+    if tld not in _TLDS:                                    # "…ie.comand", "….COMTEL": the next word ran into it
+        run_on = re.match(r"(com|ie|net|org|uk)(?=(?:and|or|tel|web|website|phone|ph|mob|email|to|for)$)", tld)
+        if not run_on:
+            return None
+        addr = addr[:len(addr) - len(tld) + len(run_on[1])]
+        tld = run_on[1]
+    if not re.search(r"[^\W\d_]", labels[0]):
+        return None
+    if re.match(r"(?:gmail|yahoo|hotmail|outlook|eircom|icloud)\.", domain, re.I) and tld not in ("com", "ie", "net", "uk"):
+        return None
+    if tld not in ("com", "ie", "net", "org", "uk") and re.match(r"\n ?[a-z\-]+\.(?:ie|com)\b", text[end:end + 40]):
+        return None                                         # "@parishes.galway\ndiocese.ie": the end is on the next line
+    return addr
+
+
 # where a number can start: +353, 00353, (353), a leading 0, or a freephone
 _START = re.compile(r"(?<![\d€£$/])(?<!\d[.,])(?:\(\s?)?(?:\+\s?(?:353|44)|00[ \-]?(?:353|44)(?!\d\d\d\d\d\d\d\d\d\d)|"
                     r"\(\+?(?:353|44)\)|0|1[ \-]?8(?:00|50|90)|116[ \-]?(?=\d{3}(?!\d)))")
@@ -121,7 +162,8 @@ def phones_in(text: str, directory: bool = False) -> list[tuple[int, int, str, s
                 break
             digits += more
             pos = g.end()
-        if re.match(r"(?:\d\d-){3}", text[m.start():pos]):      # "01-02-03-04": lotto numbers
+        groups = re.findall(r"\d+", text[m.start():pos])       # "01 - 02 - 03": lotto numbers, no phone is all pairs
+        if len(groups) >= 3 and max(map(len, groups)) <= 2:
             done = pos
             continue
         low, high = _limits(digits)
@@ -172,8 +214,9 @@ def contacts_in(text: str, directory: bool = False) -> list[tuple[int, int, str,
         text = re.sub(r"(?<=\d{5})/(?=0\d)", " ", text)     # "00000/087 000 0000": two numbers
     mails = []
     for m in EMAIL_RE.finditer(text):
-        addr = re.sub(r"\s", "", m.group(0)).rstrip(".")
-        mails.append((m.start(), m.end(), "email", addr.lower(), addr))
+        addr = email_of(text, m.start(), m.end())
+        if addr:
+            mails.append((m.start(), m.end(), "email", addr.lower(), addr))
     phones = [(s, e, "phone", k, raw) for s, e, k, raw in phones_in(text, directory)
               if all(e <= a or s >= b for a, b, *_ in mails)]
     return sorted(mails + phones)
@@ -191,7 +234,19 @@ def meaningful(words: str) -> bool:
     return any(w not in _EMPTY_WORDS and len(w) > 1 for w in re.findall(r"[^\W\d_]+", words.lower()))
 
 
+_MEASURE = set("per hour hours week weeks day days month months year years daily weekly monthly am pm noon mon monday tue tues "
+               "tuesday wed wednesday thu thur thurs thursday fri friday sat saturday sun sunday only from until till "
+               "open opening".split())
+_EIRCODE = re.compile(r"\b(?:[AC-FHKNPRTV-Y]\d{2}|D6W) ?(?=[AC-FHKNPRTV-Y0-9]*\d)[AC-FHKNPRTV-Y0-9]{4}\b")
+
+
+def says(words: str) -> bool:
+    """The words name somebody or something: not only times and amounts ("1 hour per week")."""
+    return meaningful(" ".join(w for w in re.findall(r"[^\W\d_]+", words) if w.lower() not in _MEASURE))
+
+
 def _tidy(words: str) -> str:
+    words = re.sub(r"\b([^\W\d_]{3,})(?: \1\b)+", r"\1", words)      # print laid over itself: "Quill Quill Quill"
     words = re.sub(r"(?:https?://|www\.)\S+", " ", words)
     words = " ".join(words.split())
     words = _TRAIL.sub("", words).strip(" ,;:.-–—|•*/")
@@ -229,7 +284,7 @@ def _runs_on(above: str, below: str, width: int) -> bool:
 
 def words_for(lines: list[str], found: list, n: int, labels: list[str]) -> str:
     """The printed words that say what contact n of this box is for, or ""."""
-    text = "\n".join(lines)
+    text = _EIRCODE.sub(lambda m: " " * len(m[0]), "\n".join(lines))      # a postcode says nothing
     starts = [0]
     for line in lines[:-1]:
         starts.append(starts[-1] + len(line) + 1)
@@ -241,7 +296,8 @@ def words_for(lines: list[str], found: list, n: int, labels: list[str]) -> str:
 
     def upwards(i: int) -> int:
         k = 0
-        while i > 0 and k < 2 and i - 1 not in taken and starts[i] >= prev_end and _runs_on(lines[i - 1], lines[i], width):
+        while i > 0 and k < 2 and i - 1 not in taken and starts[i] >= prev_end and _runs_on(lines[i - 1], lines[i], width) \
+                and not (re.search(r"\b20\d\d\b", lines[i - 1]) and notices_.R_DM.search(lines[i - 1])):    # a masthead date
             i, k = i - 1, k + 1
         return i
 
@@ -252,20 +308,29 @@ def words_for(lines: list[str], found: list, n: int, labels: list[str]) -> str:
             begin = max(starts[upwards(at)], prev_end)
         begin = max(begin, _sentence_start(text, s))
         words = _tidy(text[begin:s])
-        if meaningful(words):
+        if says(words):
             return words
-    elif n and at - max(i for i, x in enumerate(starts) if x <= found[n - 1][0]) <= 1 and labels[n - 1]:
-        return labels[n - 1]                             # "Email:" under a named number, or "... or 087 ..."
+    elif n and at - max(i for i, x in enumerate(starts) if x <= found[n - 1][0]) <= 1:
+        # a new name printed since the last number ("…; Fr Quill,\n087 …") is this one's
+        since = text[prev_end:s]
+        words = _tidy(re.split(r";", since)[-1])
+        if "\n" in since and says(words) and any(w[0].isupper() and w.lower() not in _EMPTY_WORDS | _MEASURE
+                                                 for w in re.findall(r"[^\W\d_]{2,}", words)):
+            return words
+        if labels[n - 1]:
+            return labels[n - 1]                         # "Email:" under a named number, or "... or 087 ..."
     elif at and at - 1 not in taken:
         above = upwards(at - 1)
         begin = max(starts[above], prev_end, _sentence_start(text, starts[at] - 1))
         words = _tidy(text[begin:starts[at]])
-        if meaningful(words):
+        if not says(words) and _EIRCODE.search(lines[at - 1]):      # "Quill Hall, Fern. A00 AA00": the whole address line
+            words = _tidy(text[max(starts[above], prev_end):starts[at]])
+        if says(words):
             return words
     after = text[e:found[n + 1][0] if n + 1 < len(found) else len(text)].split("\n")[0]
     if re.match(r"\s*[(\-–—,]", after):
         words = _tidy(re.split(r"[.!?](?:\s|$)", after.strip(" (-–—,"))[0])
-        if meaningful(words) and len(words) <= 60:
+        if says(words) and len(words) <= 60:
             return words
     return ""
 
@@ -275,6 +340,8 @@ def heading_of(lines: list[str], bold: bool) -> str:
     first = lines[0].strip(" :-–") if len(lines) > 1 else ""
     if not (3 <= len(first) <= 50) or contacts_in(first) or re.search(r"[.!?,]$", first) or not meaningful(first):
         return ""
+    if notices_.R_DM.search(first) or re.search(r"\d ?[ap]\.?m\b|\d[:.]\d\d|[€£]|\bcollection\b", first, re.I):
+        return ""                                       # a date, opening hours or a collection is no heading
     return first if bold or first.isupper() or lines[0].rstrip().endswith(":") else ""
 
 
@@ -291,6 +358,7 @@ _LEFT_OUT = re.compile(
     r"grass cutting|tree surge|window cleaning|\bgrinds\b|tuition|childminder|physio|chiropod|reflexology|\bsalon\b|"
     r"solicitor|accountant|auctioneer|funeral directors?|undertaker|\bhotel\b|restaurant|takeaway|oil (?:prices|delivery)|"
     r"\btutor\b|for (?:an )?appointments?\b|sponsored by|\bpublished by\b|\bto advertise\b|\bpurchas(?:e|ing)\b|"
+    r"\btenders?\b|advertis(?:e|ing) (?:board|space|sign)|"
     r"\bcalendars?\b(?=[^.]{0,80}(?:\bsale\b|available|purchas|[€£]))|fully (?:insured|qualified)|call[- ]?out|"
     # jobs
     r"\bvacanc|\bjob\b|\bcv\b|apply (?:to|by|in writing)|applications? (?:to|by|are|should|for)|closing date|salary|"
@@ -340,6 +408,26 @@ def event_only(words: str, sentence: str, box: str) -> bool:
     if not any(notices_.is_event_sentence(x, box) for x in notices_.sentences(box)):
         return False
     return bool(_ONE_OFF.search(box) or notices_.R_DM.search(box) and not _REGULAR.search(box))
+
+
+_PLAIN_WORD = re.compile(r"(?:[A-ZÁÉÍÓÚ]?[a-záéíóú]+|[A-ZÁÉÍÓÚ]+|(?:Mc|Mac|O['’])[A-ZÁÉÍÓÚ][a-záéíóú]+)"
+                         r"(?:['’\-](?:[A-ZÁÉÍÓÚ]?[a-záéíóú]+|[A-ZÁÉÍÓÚ]+))*$")
+
+
+def plain_label(words: str, vocab: set[str] | None = None) -> bool:
+    """A label read off a picture is shown only when it is plain words: no digits, no scraps of letters.
+
+    ``vocab``: the words newsletters print as text; with it, every word must be one of them."""
+    tokens = [t.strip(".,:;()[]\"“”‘’'!?…") for t in words.split()]
+    tokens = [t for t in tokens if t and t not in ("&", "-", "–", "—", "/")]
+    parts = [x for t in tokens for x in t.split("/")]
+    if not parts or len(parts) > 14 or re.search(r"\d|[@|_=<>{}\\~^*+#€£$%]", words):
+        return False
+    if not all(_PLAIN_WORD.match(x) and (len(x) > 1 or x in "aAI" or x.isupper() and f"{x}." in words) for x in parts):
+        return False
+    if any(len(x) > 3 and not _VOWEL.search(x) and "y" not in x.lower() for x in parts):
+        return False
+    return meaningful(words) and (vocab is None or all(x.lower() in vocab for x in parts if len(x) > 1))
 
 
 def left_out(label: str, around: str) -> bool:
@@ -393,7 +481,7 @@ def _side_label(rows: list[dict], every: list[dict]) -> str:
     size = row["size"]
     beside, above = [], []
     for r in every:
-        if r is row or len(r["t"]) > 50 or contacts_in(r["t"]) or not meaningful(r["t"]):
+        if r is row or len(r["t"]) > 50 or contacts_in(r["t"]) or not says(r["t"]) or re.match(r"\W*[a-z]", r["t"]):
             continue
         if notices_._same_row(r, row) and 0 <= row["x0"] - r["x1"] < 6 * size:
             beside.append((row["x0"] - r["x1"], r["t"]))
@@ -409,7 +497,20 @@ def _side_label(rows: list[dict], every: list[dict]) -> str:
 _FOLLOWS = re.compile(r"\b(?:further|more) (?:information|details|info)\b|^\W*(?:to book\b|booking)", re.I)
 
 
-def from_notices(notices: list[dict], confirmed: set[str] | None = None) -> tuple[list[dict], int]:
+MAGAZINE = 12        # more pages than this: a magazine, mostly adverts
+# what a number in a magazine must show to be kept
+_OURS = re.compile(r"\bparish|church|dioces|\bsvp|every (?:mon|tues|wednes|thurs|fri|satur|sun)day|new members|\bgroup\b|"
+                   r"\bchoir\b|ministr|\bcommittee\b", re.I)
+_POLITICS = re.compile(r"councillor|\bcllr\b|\bt\.?d\b|oireachtas|senator|fianna|fine gael|sinn f|non[- ]party", re.I)
+
+
+def ours(said: str) -> bool:
+    return not _POLITICS.search(said) and any(rx.search(said) for rx in (
+        _OURS, _KEPT, _STANDING, _COMMUNITY, notices_.SUPPORT, notices_.PARISH_GROUP))
+
+
+def from_notices(notices: list[dict], confirmed: set[str] | None = None, magazine: bool = False,
+                 vocab: set[str] | None = None) -> tuple[list[dict], int]:
     """(contacts, how many were left out). One entry per number or address.
 
     From a box read off a picture (``ocr``) only the ``confirmed`` numbers and addresses are taken."""
@@ -456,12 +557,17 @@ def from_notices(notices: list[dict], confirmed: set[str] | None = None) -> tupl
             last = notices_.ENDS.search(text, e)
             sentence = text[_sentence_start(text, s):last.start() if last else len(text)]
             if advert or left_out(words, " ".join(around.split())) \
-                    or event_only(words, " ".join(sentence.split()), " ".join(f"{above} {text}".split())):
+                    or event_only(words, " ".join(sentence.split()), " ".join(f"{above} {text}".split())) \
+                    or magazine and not ours(f"{words} {heading} {own} {raw}"):
                 dropped.add(key)
                 continue
-            row = {"kind": kind, "key": key, "value": raw, "label": _shorten(words) or UNNAMED[kind],
+            pictured = bool(notice.get("ocr"))
+            label = words if not pictured or plain_label(words, vocab) else ""
+            row = {"kind": kind, "key": key, "value": raw, "label": _shorten(label) or UNNAMED[kind],
                    "href": ("mailto:" if kind == "email" else "tel:") + (raw if kind == "email" else key),
-                   "page": notice["page"]}
+                   "page": notice["page"], "how": "picture" if pictured else "text",
+                   # the line as printed; from a picture it is not reliable enough to show
+                   "line": "" if pictured else _shorten(" ".join(own.split()), 160)}
             score = 2 if _KEPT.search(words) else 1 if words else 0
             if key not in best or score > best[key][0]:
                 best[key] = (score, order, row)
@@ -573,7 +679,7 @@ def ocr_notices(path: Path, bad: list[int], text_keys: set[str]) -> tuple[list[d
     return notices, agreed
 
 
-def read(path: Path, text_page: Path | None = None) -> dict:
+def read(path: Path, text_page: Path | None = None, vocab: set[str] | None = None) -> dict:
     """{"state": "read" | "partly" | "unreadable", "rows": [...], "left_out": n, "bad_pages": [...]}"""
     try:
         bad, pages = unreadable_pages(path)
@@ -586,9 +692,270 @@ def read(path: Path, text_page: Path | None = None) -> dict:
         except Exception as exc:  # the text pages are still read
             print(f"::warning::Contacts: could not read the pictures of {path.name}: {type(exc).__name__}")
             pictured, agreed = [], set()
-        rows, out = from_notices(sorted(printed + pictured, key=lambda n: n["page"]), agreed)
+        rows, out = from_notices(sorted(printed + pictured, key=lambda n: n["page"]), agreed, pages > MAGAZINE, vocab)
     except Exception as exc:  # one broken PDF must not stop the directory
         print(f"::warning::Contacts: could not read {path.name}: {type(exc).__name__}")
         return {"state": "unreadable", "rows": [], "left_out": 0, "bad_pages": []}
     state = "read" if not bad else "partly" if rows else "unreadable"
     return {"state": state, "pictures": any(r["page"] in bad for r in rows), "rows": rows, "left_out": out, "bad_pages": bad, "words": words}
+
+
+# ---------------------------------------------------------------- freeze: read once, save, show the saved list
+WEEKS = 12          # how far back in git the newsletters are read
+_ROLES = [("office", r"parish (?:office|secretary|e-?mail|phone)|(?<!box )\boffice\b"),
+          ("parish priest", r"parish priest|\bP\.?P\b|\badministrator\b|\bmoderator\b"),
+          ("curate", r"\bcurate\b|\bC\.?C\b"), ("sacristan", r"sacrist"),
+          ("safeguarding", r"safeguard|designated liaison|\bDLP\b"), ("svp", r"vincent de paul|\bSVP\b|\bSVDP\b")]
+_PERSON = re.compile(r"\b(?:Fr|Sr|Deacon|Rev)\b\.? +((?:[A-ZÁÉÍÓÚ][\w'’]+)(?: +[A-ZÁÉÍÓÚ][\w'’]+)?)")
+
+
+def roles(label: str) -> set[str]:
+    """The jobs and priests a label names."""
+    if label in UNNAMED.values():
+        return set()
+    got = {name for name, rx in _ROLES if re.search(rx, label, re.I)}
+    return got | {m[1].split()[-1].lower() for m in _PERSON.finditer(label)}
+
+
+def _near(a: str, b: str) -> bool:
+    return a != b and (_one_off(a, b) or "@" in a and len(a) > 8 and SequenceMatcher(None, a, b).ratio() >= 0.93
+                       and abs(len(a) - len(b)) <= 1)
+
+
+def superseded(old: dict, newer: list[dict]) -> bool:
+    """A newer week prints another number or address for the same job or person."""
+    name = lambda r: "" if r["label"] in UNNAMED.values() else " ".join(re.findall(r"[^\W\d_]+", r["label"].lower()))
+    mine = roles(old["label"])
+    after = lambda r: r.get("current") and not old.get("current") or r["when"] > old["when"]  # noqa: E731
+    return any(r["kind"] == old["kind"] and r["key"] != old["key"] and after(r)
+               and (name(old) and name(old) == name(r) or mine & roles(r["label"])
+                    or _near(old["key"], r["key"]) and (not name(old) or not name(r)))
+               for r in newer)
+
+
+def merge(versions: list[tuple[date, list[dict], bool]]) -> tuple[list[dict], Counter]:
+    """One parish's copies, [(date of the newsletter, rows, is it the one up now)], into one list: the newest print wins.
+
+    The newsletter up now is the newest whatever date it is given. A contact missing from it is kept only if nothing newer
+    has taken its place, and it was printed in two weeks or says it is a parish job (_KEPT)."""
+    best: dict[str, dict] = {}
+    for when, rows, current in sorted(versions, key=lambda v: (v[2], v[0]), reverse=True):
+        for r in rows:
+            if r["key"] not in best:
+                best[r["key"]] = dict(r, when=when, seen={when}, current=current)
+                continue
+            kept = best[r["key"]]
+            kept["seen"].add(when)
+            if kept["label"] in UNNAMED.values() and r["label"] not in UNNAMED.values():
+                kept.update(label=r["label"])
+    out, counts = [], Counter()
+    for r in best.values():
+        if not r["current"]:
+            if superseded(r, list(best.values())):
+                counts["superseded"] += 1
+                continue
+            if len(r["seen"]) < 2 and not _KEPT.search(r["label"]):
+                counts["seen_once"] += 1
+                continue
+            counts["from_history"] += 1
+        row = dict(r, seen=len(r["seen"]), date=f"{r['when']:%d/%m/%Y}")
+        del row["when"], row["current"]
+        out.append(row)
+    return out, counts
+
+
+def words_of(pdf: Path) -> set[str]:
+    """The words in the newsletter's text."""
+    try:
+        with notices_.pymupdf.open(pdf) as doc:
+            text = notices_.clean(" ".join(page.get_text() for page in doc))
+    except Exception:
+        return set()
+    return set(re.findall(r"[^\W\d_]{2,}", text.lower()))
+
+
+def _git(root: Path, *args: str, stdin: bytes | None = None) -> bytes:
+    try:
+        return subprocess.run(["git", "-C", str(root), *args], input=stdin, capture_output=True, check=True,
+                              timeout=600).stdout
+    except (OSError, subprocess.SubprocessError):
+        return b""
+
+
+def history(root: Path, site: Path, weeks: int) -> dict[tuple[str, str], list[tuple[str, str, str]]]:
+    """{(diocese, parish key): [(PDF blob, page blob, date committed)]}, the last copy of each week in git.
+
+    Dated copies ("<parish>-issue-2026-12-13.pdf") are the same parish's. In a shallow clone run first:
+    git fetch --shallow-since="13 weeks ago" origin main"""
+    try:
+        folder = (site / "parishes").resolve().relative_to(root.resolve()).as_posix()
+    except ValueError:
+        return {}
+    since = (date.today() - timedelta(weeks=weeks)).isoformat()
+    log = _git(root, "log", "--no-renames", "--raw", "--no-abbrev", f"--since={since}", "--format=@%cs", "--", folder)
+    blobs: dict[tuple, str] = {}
+    for line in log.decode("utf-8", "replace").splitlines():
+        if line.startswith("@"):
+            when = line[1:]
+        elif line.startswith(":"):
+            meta, name = line.split("\t", 1)
+            blob = meta.split()[3]
+            if set(blob) != {"0"}:
+                blobs.setdefault((name, date.fromisoformat(when).isocalendar()[:2]), (blob, when))
+    out: dict[tuple, list] = {}
+    for (name, week), (blob, when) in blobs.items():
+        parts = name[len(folder) + 1:].split("/")
+        if len(parts) == 2 and parts[1].endswith(".pdf"):
+            key = re.sub(r"-issue-\d{4}-\d{2}-\d{2}$", "", parts[1][:-4])
+            page = blobs.get((name[:-4] + ".html", week), ("", ""))[0]
+            out.setdefault((parts[0], key), []).append((blob, page, when))
+    return out
+
+
+def _holding(page: Path) -> bool:
+    return page.exists() and bool(re.search(r'name="pp-holding-page"|\sdata-no-bulletin\s*=\s*["\']1',
+                                            page.read_text(encoding="utf-8", errors="replace")))
+
+
+def _same_series(readings: list[tuple[date, dict, bool]], common: set[str]) -> list[tuple[date, list[dict], bool]]:
+    """Leaves out an old copy that is another parish's paper: it shares no number of its own with the other weeks."""
+    keys = [{r["key"] for r in reading["rows"]} - common for _, reading, _ in readings]
+    now = set().union(set(), *(k for k, (_, _, current) in zip(keys, readings) if current))
+    out = []
+    for i, (when, reading, current) in enumerate(readings):
+        others = now or set().union(set(), *(k for j, k in enumerate(keys) if j != i))
+        if current or keys[i] & others:
+            out.append((when, reading["rows"], current))
+    return out
+
+
+def freeze(site: Path, out: Path, weeks: int = WEEKS, status_path: Path | None = None, root: Path | None = None) -> dict:
+    """Read every newsletter under site/parishes, and its last weeks in git, and save the list to ``out``."""
+    try:
+        from scripts import contact_directory as directory
+    except ImportError:
+        import contact_directory as directory
+    if not available():
+        raise SystemExit("No PDF reader (pip install pymupdf): nothing saved.")
+    if not ocr_available():
+        raise SystemExit("No Tesseract: newsletters that are pictures could not be read. Nothing saved.")
+    root = root or directory.ROOT
+    try:
+        status = json.loads((status_path or directory.STATUS_PATH).read_text(encoding="utf-8")).get("parishes") or {}
+    except (OSError, ValueError):
+        status = {}
+    now: dict[tuple, Path] = {}
+    for dio in directory.DIOCESES:
+        for pdf in sorted((site / "parishes" / dio).glob("*.pdf")):
+            if not re.search(r"-issue-\d{4}-\d{2}-\d{2}$", pdf.stem) and not _holding(pdf.with_suffix(".html")):
+                now[dio, pdf.stem] = pdf
+    past: dict[tuple, list] = {}
+    for (dio, key), versions in (history(root, site, weeks) if weeks > 1 else {}).items():
+        k = (dio, f"{key}-full") if (dio, f"{key}-full") in now else (dio, key)     # one parish, one list
+        # an old copy under a name that is no parish's now is not used
+        if dio in directory.DIOCESES and (k in now or (status.get(key) or {}).get("display_name")):
+            past.setdefault(k, []).extend(versions)
+    papers = sorted(set(now) | set(past))
+    if not papers:
+        raise SystemExit(f"No newsletters under {site / 'parishes'}: nothing saved.")
+    dioceses: dict[str, dict] = {}
+    counts: Counter = Counter()
+    with tempfile.TemporaryDirectory() as folder, ProcessPoolExecutor() as pool:
+        jobs: list[tuple[tuple, Path, Path | None, date | None]] = []       # (paper, pdf, text version, None = current)
+        current_bytes = {k: hashlib.sha256(p.read_bytes()).digest() for k, p in now.items()}
+        for k, pdf in now.items():
+            jobs.append((k, pdf, pdf.with_name(pdf.stem + "-ocr.html"), None))
+        dates = {k: set() for k in past}                  # one copy of each dated newsletter is enough
+        for k, pdf in now.items():
+            if k in dates:
+                dates[k].add(directory._newsletter_date(status.get(k[1]) or {}, pdf.with_suffix(".html")))
+        for k, versions in past.items():
+            for i, (blob, page_blob, committed) in enumerate(sorted(versions, key=lambda v: v[2], reverse=True)):
+                raw = _git(root, "cat-file", "blob", blob)
+                if not raw or hashlib.sha256(raw).digest() == current_bytes.get(k):
+                    continue
+                old = Path(folder) / f"{k[0]}-{k[1]}-{i}.pdf"
+                old.write_bytes(raw)
+                page = old.with_suffix(".html")
+                page.write_bytes(_git(root, "cat-file", "blob", page_blob) if page_blob else b"")
+                if _holding(page):
+                    continue
+                printed = directory._newsletter_date({}, page)
+                if (printed or committed) in dates[k]:
+                    continue
+                dates[k].add(printed or committed)
+                d, m, y = (printed or "/".join(reversed(committed.split("-")))).split("/")
+                jobs.append((k, old, None, date(int(y), int(m), int(d))))
+        vocab_counts = Counter(w for words in pool.map(words_of, list(now.values())) for w in words)
+        vocab = {w for w, n in vocab_counts.items() if n >= 3}
+        print(f"Reading {len(jobs)} newsletters…", flush=True)
+        readings = list(pool.map(read, [j[1] for j in jobs], [j[2] for j in jobs], [vocab] * len(jobs), chunksize=4))
+    weeks_of: dict[tuple, list] = {}
+    latest: dict[tuple, dict] = {}
+    for (k, pdf, _, when), reading in zip(jobs, readings):
+        if when is None:
+            latest[k] = reading
+            row = status.get(k[1]) or {}
+            printed = directory._newsletter_date(row, pdf.with_suffix(".html"))
+            d, m, y = (printed or f"{date.today():%d/%m/%Y}").split("/")
+            when, current = date(int(y), int(m), int(d)), True
+        else:
+            current = False
+        weeks_of.setdefault(k, []).append((when, reading, current))
+    used = Counter(key for v in weeks_of.values() for key in {r["key"] for _, n, _ in v for r in n["rows"]})
+    common = {key for key, n in used.items() if n > 3}          # diocese and national numbers prove nothing
+    words_by: dict[str, list[tuple[str, list[str]]]] = {}
+    for k in papers:
+        if k not in weeks_of:
+            continue
+        dio, key = k
+        base = re.sub(r"-full$", "", key)
+        row = status.get(key) or {}
+        named = row.get("display_name") or (status.get(base) or {}).get("display_name")
+        kept = _same_series(weeks_of[k], common)
+        counts["other_papers_skipped"] += len(weeks_of[k]) - len(kept)
+        rows, got = merge(kept)
+        counts.update(got)
+        reading = latest.get(k)
+        if reading is None and not rows:
+            continue
+        when = next((w for w, _, current in weeks_of[k] if current), max(w for w, _, _ in weeks_of[k]))
+        reading = reading or {"state": "read", "bad_pages": [], "left_out": 0}
+        # one newsletter saved under two parishes gets one "paper" name, so it is shown once
+        words = reading.get("words") or []
+        paper = next((other_key for other_key, other in words_by.get(dio, []) if same_words(words, other)), key)
+        words_by.setdefault(dio, []).append((key, words))
+        dioceses.setdefault(dio, {})[key] = {
+            "name": html.unescape(str(named or base.replace("-", " ").title())), "base": base, "date": f"{when:%d/%m/%Y}",
+            "paper": paper, "state": reading["state"], "pictures": bool(reading.get("pictures")),
+            "bad_pages": reading["bad_pages"], "left_out": reading["left_out"], "rows": rows}
+    data = {"version": 1, "frozen": date.today().isoformat(),
+            "note": "Made by: python3 scripts/contact_newsletters.py freeze", "dioceses": dioceses}
+    part = out.with_suffix(".part")
+    part.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    part.replace(out)
+    return dict(counts, papers=sum(map(len, dioceses.values())), older_versions=sum(j[3] is not None for j in jobs),
+                contacts=sum(len(n["rows"]) for d in dioceses.values() for n in d.values()))
+
+
+def same_words(a: list[str], b: list[str]) -> bool:
+    if len(a) < 100 or len(b) < 100:
+        return False
+    m = SequenceMatcher(None, a, b, autojunk=False)
+    return m.quick_ratio() >= 0.98 and m.ratio() >= 0.97
+
+
+def main(argv: list[str]) -> int:
+    root = Path(__file__).resolve().parent.parent
+    ap = argparse.ArgumentParser(description="Read the newsletters' contacts once and save them.")
+    ap.add_argument("command", choices=["freeze"])
+    ap.add_argument("--weeks", type=int, default=WEEKS, help="weeks of each PDF to read from git history (1: none)")
+    ap.add_argument("--site", type=Path, default=root / "docs")
+    ap.add_argument("--out", type=Path, default=root / "parishes" / "contact_newsletters.json")
+    args = ap.parse_args(argv[1:])
+    print(json.dumps(freeze(args.site, args.out, args.weeks)))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv))

@@ -26,6 +26,7 @@ on:
       - harvester/parish_links.py
       - harvester/reader_notice.py
       - parishes/*contacts.json
+      - parishes/contact_newsletters.json
       - parishes/recipes/**
       - parishes/neighbour_newsletters.json
       - parishes/parish_links.json
@@ -516,32 +517,11 @@ jobs:
       - name: Refresh the uploader's parish list
         run: python3 scripts/build_upload_parish_list.py _site /tmp/parishpress-public-status.json
 
-      # Contacts from newsletters that are pictures are read with Tesseract (free). Pages already read are kept in the
-      # cache, so only new newsletters take time. Without Tesseract those newsletters stay "could not be read".
-      - name: Keep the picture pages already read
-        uses: actions/cache@v4
-        continue-on-error: true
-        with:
-          path: /tmp/contacts-ocr
-          key: contacts-ocr-${{ hashFiles('_site/parishes/*/*.pdf') }}
-          restore-keys: contacts-ocr-
-
-      - name: Install the free picture reader (Tesseract)
-        continue-on-error: true
-        timeout-minutes: 4
-        run: |
-          if ! command -v tesseract >/dev/null; then
-            sudo apt-get update -qq
-            sudo apt-get install -y --no-install-recommends tesseract-ocr tesseract-ocr-eng
-          fi
-
+      # Newsletter contacts come from parishes/contact_newsletters.json (made by hand every few months:
+      # python3 scripts/contact_newsletters.py freeze). No PDF is read here.
       - name: Parish contacts directory (Frank 11/12/2026)
-        timeout-minutes: 25
         continue-on-error: true
-        env:
-          PYTHONPATH: /tmp/parishpress-whatson:/tmp/parishpress-pdf  # reads the newsletter PDFs; without it the old page is built
-          CONTACTS_OCR_CACHE: /tmp/contacts-ocr
-        run: python3 scripts/contact_directory.py build _site parishes/contact_directory.json /tmp/parishpress-public-status.json || echo "::warning::Contacts directory step failed; site published without it"
+        run: python3 scripts/contact_directory.py build _site parishes/contact_directory.json || echo "::warning::Contacts directory step failed; site published without it"
 
       - name: One footer on every page (no GitHub or Donate link)
         run: python3 scripts/tidy_footer.py _site || echo "::warning::Footer step failed"

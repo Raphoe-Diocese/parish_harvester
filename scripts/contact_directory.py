@@ -25,19 +25,18 @@ Usage::
     python scripts/contact_directory.py build _site [parishes/contact_directory.json [status.json]]
 
 Since 29/12/2026 each parish's phone numbers and emails come from its own newsletter
-PDF, box by box (scripts/contact_newsletters.py). Without a PDF reader the page is
+PDF, box by box (scripts/contact_newsletters.py freeze, saved in
+``parishes/contact_newsletters.json``). Without that file the page is
 built from the stored data as before.
 """
 from __future__ import annotations
 
-import difflib
 import html
 import json
 import re
 import sys
 import unicodedata
 from collections import defaultdict
-from concurrent.futures import ProcessPoolExecutor
 from datetime import date
 from pathlib import Path
 
@@ -1277,8 +1276,9 @@ def newsletter_here(site: Path | None, page: str | None) -> tuple[str, str] | No
     return None
 
 
-# ---------------------------------------------------------------- this week's newsletters, read from the PDFs (29/12/2026)
+# ---------------------------------------------------------------- newsletter contacts, saved by contact_newsletters.py freeze
 STATUS_PATH = ROOT / "parishes" / "parish_status.json"
+FROZEN_PATH = ROOT / "parishes" / "contact_newsletters.json"
 
 
 def _newsletter_date(row: dict, page: Path) -> str:
@@ -1295,53 +1295,36 @@ def _newsletter_date(row: dict, page: Path) -> str:
     return m[1] if m else ""
 
 
-def read_newsletters(site: Path, status_path: Path | None = None) -> dict[str, dict]:
-    """{diocese: {parish key: reading}} from site/parishes/<diocese>/<parish>.pdf.
+def read_newsletters(site: Path | None = None, path: Path | None = None) -> dict[str, dict]:
+    """{diocese: {parish key: reading}} from the saved list. No PDF is read here.
 
-    Empty when the PDFs cannot be read here: the directory is then built as before."""
+    Empty when the file is missing or broken: the directory is then built as before."""
     try:
-        from scripts import contact_newsletters
-        if not contact_newsletters.available():
-            print("::warning::Contacts: no PDF reader, newsletters not read; the old directory is built")
-            return {}
-        try:
-            status = json.loads((status_path or STATUS_PATH).read_text(encoding="utf-8")).get("parishes") or {}
-        except (OSError, ValueError):
-            status = {}
+        data = json.loads((path or FROZEN_PATH).read_text(encoding="utf-8"))
+        if data["version"] != 1:
+            raise ValueError("unknown version")
         out: dict[str, dict] = {}
-        papers: list[tuple] = []
-        for dio in DIOCESES:
-            for pdf in sorted((site / "parishes" / dio).glob("*.pdf")):
-                key = pdf.stem
-                if re.search(r"-issue-\d{4}-\d{2}-\d{2}$", key):
-                    continue
-                # "parishoflisburn-full.pdf" is Lisburn's; any other PDF of a parish not on the list still gets a section
-                base = re.sub(r"-full$", "", key)
-                row = status.get(key) or {}
-                page = pdf.with_suffix(".html")
-                if page.exists() and re.search(r'name="pp-holding-page"|\sdata-no-bulletin\s*=\s*["\']1',
-                                               page.read_text(encoding="utf-8", errors="replace")):
-                    continue
-                papers.append((dio, pdf, page, row, base))
-        if not contact_newsletters.ocr_available():
-            print("::warning::Contacts: no Tesseract, newsletters that are pictures are not read")
-        pdfs = [p[1] for p in papers]
-        texts = [p[1].with_name(p[1].stem + "-ocr.html") for p in papers]
-        try:                                       # several at once: reading pictures takes a while
-            with ProcessPoolExecutor() as pool:
-                readings = list(pool.map(contact_newsletters.read, pdfs, texts))
-        except Exception as exc:
-            print(f"::warning::Contacts: reading one at a time ({type(exc).__name__})")
-            readings = [contact_newsletters.read(*pair) for pair in zip(pdfs, texts)]
-        for (dio, pdf, page, row, base), reading in zip(papers, readings):
-                key = pdf.stem
-                named = row.get("display_name") or (status.get(base) or {}).get("display_name")
-                reading.update(url=f"/parishes/{dio}/{key}.pdf", date=_newsletter_date(row, page), base=base,
-                               name=html.unescape(str(named or base.replace("-", " ").title())))
-                out.setdefault(dio, {})[key] = reading
+        for dio, readings in data["dioceses"].items():
+            for key, n in readings.items():
+                rows = [{f: r[f] for f in ("kind", "key", "value", "href", "label", "page", "how", "line", "date", "seen")}
+                        for r in n["rows"]]
+                if dio not in DIOCESES or n["state"] not in ("read", "partly", "unreadable") \
+                        or not re.fullmatch(r"[\w\-]+", key + str(n["base"])) or any(
+                            r["kind"] not in ("phone", "email") or not r["href"].startswith(("tel:", "mailto:"))
+                            or not all(isinstance(r[f], str) for f in ("key", "value", "label", "how", "line", "date"))
+                            for r in rows):
+                    raise ValueError("not as freeze writes it")
+                # the newsletter's PDF is overwritten every week: link to the parish's newsletter page
+                pages = [f"/parishes/{dio}/{stem}.html" for stem in (key, str(n["base"]))]
+                link = next((p for p in pages if site is None or (site / p.lstrip("/")).exists()),
+                            f"/dioceses/{DIOCESES[dio][0]}/")
+                out.setdefault(dio, {})[key] = {
+                    "url": link, "rows": rows, "name": str(n["name"]), "base": str(n["base"]), "date": str(n["date"]),
+                    "paper": str(n["paper"]), "state": n["state"], "pictures": bool(n["pictures"]),
+                    "bad_pages": [int(x) for x in n["bad_pages"]], "left_out": int(n["left_out"])}
         return out
     except Exception as exc:  # the old page stays
-        print(f"::warning::Contacts: newsletters not read ({type(exc).__name__}: {exc}); the old directory is built")
+        print(f"::warning::Contacts: saved newsletter list not used ({type(exc).__name__}: {exc}); the old directory is built")
         return {}
 
 
@@ -1355,18 +1338,14 @@ def _newsletter_rows(readings: list[dict]) -> list[dict]:
             category = category_for(about, "")
             if a_schools_mail(c) and category in ("office", "priests", "other"):
                 category = "other"
-            rows[c["key"]] = dict(c, category=category, newsletter=f'{n["url"]}#page={c["page"]}',
-                                  date=n["date"], last="", weeks=1)
+            rows[c["key"]] = dict(c, category=category, newsletter=n["url"], last="", weeks=1)
     return list(rows.values())
 
 
 def _same_paper(a: dict, b: dict) -> bool:
-    """One newsletter saved under two parishes: the same contacts in the same words."""
-    x, y = a.get("words") or [], b.get("words") or []
-    if len(x) < 100 or len(y) < 100 or {r["key"] for r in a["contacts"]} != {r["key"] for r in b["contacts"]}:
-        return False
-    return difflib.SequenceMatcher(None, x, y, autojunk=False).quick_ratio() >= 0.98 \
-        and difflib.SequenceMatcher(None, x, y, autojunk=False).ratio() >= 0.97
+    """One newsletter saved under two parishes: the same newsletter and the same contacts."""
+    return bool(a.get("paper")) and a["paper"] == b.get("paper") \
+        and {r["key"] for r in a["contacts"]} == {r["key"] for r in b["contacts"]}
 
 
 def _listed_inside(a: dict, b: dict) -> bool:
@@ -1666,7 +1645,7 @@ def build_model(data: dict, site: Path | None = None, office: dict | None = None
                           "bad_pages": sorted({p for n in readings for p in n["bad_pages"]}),
                           "left_out": sum(n["left_out"] for n in readings),
                           "latest": max((r["last"] for r in contacts), default=""),
-                          "words": next((n.get("words") or [] for n in readings), [])})
+                          "paper": next((n.get("paper") for n in readings), None)})
         plist = join_same(plist)
         model["dioceses"][dio] = {"slug": DIOCESES[dio][0], "name": DIOCESES[dio][1], "latest": dio_latest,
                                   "wide": list(dio_rows.values()), "parishes": plist, "regions": regions,
@@ -1739,7 +1718,7 @@ def _group_rows(rows: list[dict], by_notice: bool = False) -> list[tuple[str, li
         lab = r.get("label") or ""
         k = _norm(lab) or f"__{r['key']}"
         if r.get("newsletter"):
-            k += "|" + r["newsletter"]
+            k += f"|{r['newsletter']}|{r.get('page')}|{r.get('date')}"
         if by_notice and k and not r.get("official"):
             k += "|" + (_sentence_key(r) or r["key"])
         if k not in groups:
@@ -1764,7 +1743,10 @@ def _source(g: list[dict], page: str | None, show_count: str) -> str:
         return f"Source: {_a(r['source'], text) if r.get('source') else esc(text)}{when}"
     if g[0].get("newsletter"):
         r = g[0]
-        return "printed in the " + _a(r["newsletter"], f"newsletter of {r['date']}" if r["date"] else "current newsletter")
+        # the printed line is kept here because next week's newsletter replaces this one
+        lines = list(dict.fromkeys(x["line"] for x in g if x.get("line")))
+        printed = "".join(f"<q>{esc(x)}</q> " for x in lines) or ("Read from a picture. " if r.get("how") == "picture" else "")
+        return f"{printed}Last printed {r['date']}, page {r['page']} · " + _a(r["newsletter"], "Newsletter page")
     sources = sorted({r["provider_source"] for r in g if r.get("provider_source")})
     last = max(r.get("last") or "" for r in g)
     proof = " · " + _a(sources[0], "Official source") if sources else ""
@@ -1919,10 +1901,11 @@ def _basic_html(p: dict, d: dict) -> str:
 
 def _status(p: dict) -> str:
     if p.get("state"):
-        links = " · ".join(_a(u, f"newsletter of {d}" if d else "current newsletter") for u, d in p["newsletters"])
+        links = " · ".join(_a(u, f"newsletter of {d}" if d else "newsletter page") for u, d in p["newsletters"])
         if p["state"] == "unreadable":
+            earlier = " The contacts below are from earlier weeks." if any(r.get("newsletter") for r in p["contacts"]) else ""
             return ('<p class="p-status basic">Their newsletter could not be read (it is a picture or its text is '
-                    f'scrambled). Please open the {links}.</p>')
+                    f'scrambled). Please open the {links}.{earlier}</p>')
         part = ""
         if p["state"] == "partly":
             pages = ", ".join(str(n) for n in p["bad_pages"])
@@ -1931,7 +1914,8 @@ def _status(p: dict) -> str:
                 part = (f" Part of it is a picture{' (page ' + pages + ')' if pages else ''}: from that part only what was "
                         "read the same way twice is shown, so please check the newsletter too.")
         if any(r.get("newsletter") for r in p["contacts"]):
-            return f'<p class="p-status ok">Contacts from the {links}.{part}</p>'
+            return ('<p class="p-status ok">Contacts from their newsletters; each shows when it was last printed. '
+                    f'Newest: {links}.{part}</p>')
         said = ("No parish or community contact found" if p["left_out"] else "No phone number or email found")
         return f'<p class="p-status basic">{said} in the text of the {links}.{part}</p>'
     if p["contacts"]:
@@ -1950,7 +1934,7 @@ def render_diocese(d: dict, today: str) -> str:
     parts = [
         '<header class="top">',
         f'<a href="/directory/">&larr; All dioceses</a>',
-        f'<h1>{esc(d["name"])} contacts directory</h1>',
+        f'<h1>{esc(d["name"])} directory</h1>',
         f'<p class="lead">Parish offices, priests, St Vincent de Paul, food banks, clubs and groups across the '
         f'Diocese of {esc(d["name"])}. '
         + ('Each newsletter contact is shown under the parish that printed it.</p>' if d.get("read") else
@@ -1983,7 +1967,7 @@ def render_diocese(d: dict, today: str) -> str:
                      f'{_status(p)}<div class="p-links">{" · ".join(links)}</div>{_basic_html(p, d)}{more}</section>')
     parts.append(f'<p><small>Updated {uk(today)}. Wrong or missing? Email '
                  '<a href="mailto:bulletins@parishpress.ie">bulletins@parishpress.ie</a>.</small></p>')
-    return _page(f"{d['name']} parish contacts directory",
+    return _page(f"{d['name']} parish directory",
                  f"Phone numbers, emails and websites for parishes, St Vincent de Paul, food banks and groups in the "
                  f"Diocese of {d['name']}.", "\n".join(parts), f"/directory/{d['slug']}/")
 
@@ -1997,7 +1981,7 @@ def render_index(model: dict, today: str) -> str:
     nat = model["national"]
     parts = [
         '<header class="top">',
-        '<h1>Parish contacts directory</h1>',
+        '<h1>Parish directory</h1>',
         '<p class="lead">Parish offices, priests, St Vincent de Paul, food banks, Men’s Sheds, bingo, bowls, choirs, '
         'support groups and more, for every parish in Ireland. Pick a diocese.</p>',
         f'<p class="note">{esc(NOTE)}</p>',
@@ -2014,7 +1998,7 @@ def render_index(model: dict, today: str) -> str:
                      '<p class="lead">Printed by parishes in three or more dioceses, so listed here once.</p>'
                      + _by_category(nat, "parish newsletters") + "</section>")
     parts.append(f'<p><small>Updated {uk(today)}.</small></p>')
-    return _page("Parish contacts directory",
+    return _page("Parish directory",
                  "Phone numbers, emails and websites for parishes, St Vincent de Paul, food banks, clubs and "
                  "groups in every Irish diocese.", "\n".join(parts), "/directory/")
 
@@ -2052,7 +2036,7 @@ def main(argv: list[str]) -> int:
     path = Path(argv[3]) if len(argv) > 3 else DATA_PATH
     data = load_data(path)
     pages, _ = ingest_paths(data, [site / "bulletins"])   # this week's text, not saved back
-    newsletters = read_newsletters(site, Path(argv[4]) if len(argv) > 4 else None)
+    newsletters = read_newsletters(site)
     model = build_model(data, site, newsletters=newsletters)
     n = write_site(site, model, date.today().isoformat())
     print(f"Contacts directory: {n} pages ({pages} current OCR pages added).")
