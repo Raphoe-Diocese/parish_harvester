@@ -3,7 +3,8 @@
 No test asks a real reader: its answers are written here by hand. All names are invented."""
 import json
 import tempfile
-from datetime import date
+from datetime import date, datetime, timedelta, timezone
+from types import SimpleNamespace
 
 import pytest
 
@@ -336,15 +337,226 @@ def test_a_reader_that_corrects_itself_is_taken_at_its_last_word():
     assert reader.rows("4 | Bowls | ? | ?\nCorrection: box 1 is only a website.") == [(4, "Bowls", "?", "?")]
 
 
+# ── Attacks: what two reviewers tried (29/12/2026). "note" is "see the notice", None is no card ──
+def _shown(notice, name, quote, say, issue=ISSUE, today=TODAY):
+    made = cards.build({"a": (issue, _found(notice.split(" / ")))}, today, gated=True, answers={"a": f"1 | {name} | {quote} | {say}"})
+    if not made:
+        return None, ""
+    when = {k: v for k, v in made[0]["when"].items() if k != "shown"}
+    return "note" if "note" in when else when["date"] if set(when) == {"date"} else when, " ".join([made[0]["heading"], *made[0]["lines"]])
+
+
+@pytest.mark.parametrize("notice, name, quote, say, shown", [
+    ("BINGO / There will be no bingo on Friday 1st January.", "Bingo", "Friday 1st January", "2027-01-01", "note"),
+    ("BINGO / No Bingo on Friday 1st January.", "Bingo", "Friday 1st January", "2027-01-01", "note"),
+    ("ADORATION / No Adoration on Thursday 31st December.", "Adoration", "Thursday 31st December", "2026-12-31", "note"),
+    ("TABLE QUIZ / The Table Quiz on Friday 8th January is cancelled.", "Table Quiz", "Friday 8th January", "2027-01-08", "note"),
+    ("TABLE QUIZ / Friday 8th January 8pm in the Hall. / This has been cancelled.", "Table Quiz", "Friday 8th January 8pm", "2027-01-08", "note"),
+    ("TABLE QUIZ / The quiz will not go ahead on Friday 8th January.", "Table Quiz", "Friday 8th January", "2027-01-08", "note"),
+    ("TABLE QUIZ / The quiz of Friday 8th January is postponed.", "Table Quiz", "Friday 8th January", "2027-01-08", "note"),
+    ("TABLE QUIZ / The quiz on Friday 8th January has been called off.", "Table Quiz", "Friday 8th January", "2027-01-08", "note"),
+    ("TABLE QUIZ / Friday 8th January CANCELLED, now Friday 15th January 8pm.", "Table Quiz", "Friday 8th January", "2027-01-08", "note"),
+    ("TABLE QUIZ / The quiz has moved from Friday 8th January to Friday 15th January.", "Table Quiz", "Friday 8th January", "2027-01-08", "note"),
+    ("TABLE QUIZ / The quiz has moved from Friday 8th January to Friday 15th January.", "Table Quiz", "Friday 15th January", "2027-01-15", "2027-01-15"),
+    ("BINGO / Bingo moves from Friday to Saturday 9th January at 8pm.", "Bingo", "Friday 8pm", "every friday", "note"),
+    ("PARTY / Due to the match on 10th January we are postponing the party until 17th January.", "Party", "17th January", "2027-01-17", "2027-01-17"),
+    ("COFFEE MORNING / Friday 8th January 11am. No charge, all welcome.", "Coffee Morning", "Friday 8th January 11am", "2027-01-08", "2027-01-08"),
+    ("CONCERT / Friday 8th January 8pm. There will be no Mass that evening.", "Concert", "Friday 8th January 8pm", "2027-01-08", "2027-01-08"),
+    ("ACTIVE AGE / Yoga on Wednesday 6th January at 11am. No monthly meeting until 13th January.", "Yoga", "Wednesday 6th January at 11am", "2027-01-06", "2027-01-06"),
+])
+def test_something_called_off_or_moved_is_not_shown_on_its_old_day(notice, name, quote, say, shown):
+    assert _shown(notice, name, quote, say)[0] == shown
+
+
+@pytest.mark.parametrize("notice, name, quote, say, shown", [
+    ("ACTIVE AGE / Meets on the 1st and 3rd Monday of each month at 2pm.", "Active Age", "Monday of each month at 2pm", "every monday", "note"),
+    ("ACTIVE AGE / 2nd Tuesday of the month, 2pm.", "Active Age", "Tuesday of the month, 2pm", "every tuesday", {"monthly": "2nd tuesday"}),
+    ("CARDS / 1st and 3rd Monday 8pm.", "Cards", "Monday 8pm", "every monday", "note"),
+    ("CARDS / Mondays (1st & 3rd of the month) 8pm.", "Cards", "Mondays 8pm", "every monday", "note"),
+    ("CARDS / Mondays 8pm, every other week.", "Cards", "Mondays 8pm", "every monday", "note"),
+    ("CARDS / Meets once a month on a Monday at 8pm.", "Cards", "Monday at 8pm", "every monday", "note"),
+    ("CARDS / Monthly meeting, Monday 8pm.", "Cards", "Monday 8pm", "every monday", "note"),
+    ("BINGO / Fridays 8pm until the 18th December.", "Bingo", "Fridays 8pm", "every friday", None),
+    ("BINGO / Bingo has finished for the season. It was on Fridays at 8pm.", "Bingo", "Fridays at 8pm", "every friday", "note"),
+    ("BINGO / Last bingo of the season was Thursday 17th December. Thursdays 8pm.", "Bingo", "Thursdays 8pm", "every thursday", "note"),
+    ("BINGO / Thursdays 8pm. / Now on Christmas holidays.", "Bingo", "Thursdays 8pm", "every thursday", {"weekly": ["thursday"], "but": True}),
+    ("BINGO / Fridays 8pm. Will resume after Christmas.", "Bingo", "Fridays 8pm", "every friday", {"weekly": ["friday"], "but": True}),
+    ("BINGO / Fridays 8pm. Taking a break for January.", "Bingo", "Fridays 8pm", "every friday", {"weekly": ["friday"], "but": True}),
+    ("BINGO / Fridays 8pm. Resumes Friday 15th January.", "Bingo", "Fridays 8pm", "every friday", {"weekly": ["friday"], "from": "2027-01-15"}),
+    ("BINGO / Fridays 8pm. Resumes Sunday 11 January 2026.", "Bingo", "Fridays 8pm", "every friday", {"weekly": ["friday"], "but": True}),  # last year's date
+    ("ADORATION / Wednesdays 6pm. Adoration resumes: St. Olaf's: Thurs. 14 January.", "Adoration", "Wednesdays 6pm", "every wednesday", {"weekly": ["wednesday"], "from": "2027-01-14"}),
+    ("BINGO / Every Thursday 8pm. No Bingo New Year's Eve.", "Bingo", "Every Thursday 8pm", "every thursday", {"weekly": ["thursday"], "but": True}),
+    ("YOUTH CLUB / Fridays 7pm during school term.", "Youth Club", "Fridays 7pm", "every friday", {"weekly": ["friday"], "but": True}),
+    ("WALKING CLUB / Thursdays 7pm during summer.", "Walking Club", "Thursdays 7pm", "every thursday", "note"),
+    ("YOGA / Tuesdays 7pm, starting 2nd week of January.", "Yoga", "Tuesdays 7pm", "every tuesday", {"weekly": ["tuesday"], "but": True}),
+    ("YOGA / Tuesdays 7pm, classes begin in January.", "Yoga", "Tuesdays 7pm", "every tuesday", {"weekly": ["tuesday"], "but": True}),
+    ("ADORATION / Every Friday 9am to 10am. First Friday Mass 7pm.", "Adoration", "Every Friday 9am to 10am", "every friday", {"weekly": ["friday"]}),
+])
+def test_a_weekly_thing_is_only_weekly_when_the_notice_says_no_more(notice, name, quote, say, shown):
+    assert _shown(notice, name, quote, say)[0] == shown
+
+
+@pytest.mark.parametrize("notice, name, quote, say, shown", [
+    ("BINGO NIGHT / A week from Friday at 8pm in the Hall.", "Bingo Night", "Friday at 8pm", "2027-01-01", "note"),
+    ("BINGO / Friday week, 8pm in the Hall.", "Bingo", "Friday week, 8pm", "2027-01-01", "note"),
+    ("BINGO / Friday of next week at 8pm in the Hall.", "Bingo", "Friday of next week at 8pm", "2027-01-01", "note"),
+    ("CONCERT / Tickets on sale from Monday 4th January. Concert on 12th February.", "Concert", "Monday 4th January", "2027-01-04", "note"),
+    ("CONCERT / Friday 8th January 8pm. Tickets on sale from Monday 4th January.", "Concert", "Friday 8th January 8pm", "2027-01-08", "2027-01-08"),
+    ("PANTOMIME / Booking opens Monday 4th January at the box office.", "Pantomime", "Monday 4th January", "2027-01-04", "note"),
+    ("PILGRIMAGE TO KNOCK / Bookings close on Friday 8th January.", "Pilgrimage to Knock", "Friday 8th January", "2027-01-08", "note"),
+    ("PILGRIMAGE TO KNOCK / Names to be given in no later than Friday 8th January.", "Pilgrimage to Knock", "Friday 8th January", "2027-01-08", "note"),
+    ("PILGRIMAGE / Leaving Friday 8th January. Bookings close on Monday 4th January.", "Pilgrimage", "Friday 8th January", "2027-01-08", "2027-01-08"),
+    ("ART COMPETITION / Entries to be returned by Friday 15th January.", "Art Competition", "Friday 15th January", "2027-01-15", "note"),
+    ("ART COMPETITION / Entries due Friday 15th January.", "Art Competition", "Friday 15th January", "2027-01-15", "note"),
+    ("ART COMPETITION / Closing date is Friday 15th January.", "Art Competition", "Friday 15th January", "2027-01-15", "note"),
+    ("CAMINO / Deposit of 100 euro due on or before 15th January.", "Camino", "15th January", "2027-01-15", "note"),
+    ("YOGA / Register before Monday 11th January. Classes Wednesdays 7pm.", "Yoga", "Monday 11th January", "2027-01-11", "note"),
+    ("SCHOOL ENROLMENT / Forms must be in by Friday 15th January.", "School Enrolment", "Friday 15th January", "2027-01-15", "note"),
+    ("LOURDES PILGRIMAGE / Option 1: 8 - 13 July. Option 2: 7 - 14 July.", "Lourdes Pilgrimage", "8 - 13 July + 7 - 14 July", "2027-07-07,2027-07-08,2027-07-13,2027-07-14", "note"),
+    ("LOURDES PILGRIMAGE / 8 - 13 July, 5 nights.", "Lourdes Pilgrimage", "8 - 13 July", "2027-07-08,2027-07-13", {"date": "2027-07-08", "until": "2027-07-13"}),
+    ("COFFEE MORNING / Thank you all who came on Saturday 19th December. Next one Saturday 30th January.", "Coffee Morning", "Saturday 19th December", "2027-12-19", "note"),
+    ("COFFEE MORNING / Before Christmas we met. On Friday 8th January we meet again at 11am.", "Coffee Morning", "Friday 8th January", "2027-01-08", "2027-01-08"),
+    ("CARD DRIVE / Tomorrow (Monday) at 8pm.", "Card Drive", "Tomorrow (Monday) at 8pm", "2027-01-04", "note"),
+    ("WALK / Meet by the bridge, Friday 8th January 2pm.", "Walk", "Friday 8th January 2pm", "2027-01-08", "2027-01-08"),
+])
+def test_a_date_for_something_else_is_not_the_day_it_is_on(notice, name, quote, say, shown):
+    assert _shown(notice, name, quote, say)[0] == shown
+
+
+@pytest.mark.parametrize("name, text, is_shown", [
+    ("AA", "AA every Friday 8pm in the Parish Centre.", False), ("Men's Meeting", "AA Men's Meeting every Friday 8pm.", False),
+    ("Friday Night Meeting", "Friday Night Meeting of A.A. every Friday 8pm in the Centre.", False), ("Parish Centre Friday", "Parish Centre Friday: AA 8pm every week.", False),
+    ("Living Sober", "Living Sober: every Friday 8pm, for anyone with a drink problem.", False), ("Coffee and Chat", "Coffee and Chat for the bereaved, every Friday 11am.", False),
+    ("Carers Support", "Carers Support meets every Friday 11am.", False), ("LifeRing", "LifeRing, for people with an alcohol addiction, every Friday 8pm", False),
+    ("Christmas Concert", "Christmas Concert by the Fernhill Cancer Support Centre Choir, every Friday 8pm", True), ("Bingo", "Bingo every Friday 8pm in the AA Roadside Hall", True),
+    *((name, f"{name} every Friday 8pm in the Centre.", False) for name in (
+        "Parish Pastoral Council", "Finance Committee AGM", "PPC Meeting", "Hall Committee Meeting", "Liturgy Group meets", "Christmas Raffle", "Monster Draw Night", "Weekly 50/50", "Club Lotto Draw")),
+    *((name, f"{name} every Friday 8pm in the Centre.", True) for name in (
+        "Mass with Bishop Plume", "Morning Prayer before Mass", "Bingo and Raffle Night", "Table Quiz and Draw", "Carol Service & Parish Raffle", "Community Council Coffee Morning", "Prize Bingo")),
+])
+def test_what_frank_leaves_out_and_what_only_looks_like_it(name, text, is_shown):
+    assert (_shown(f"THIS WEEK / {text}", name, "every Friday", "every friday")[0] is not None) == is_shown
+
+
+@pytest.mark.parametrize("notice, name, is_shown", [
+    ("Adoration for Quill Plume, late of Fern Road, Friday 8th January 7pm", "Adoration for Quill Plume", False),
+    *((f"Adoration for {who}, late of Fern Road, Friday 8th January 7pm", f"Adoration for {who}", False) for who in (
+        "J. Plume", "Mrs Plume", "Seán Ó Plume", "Baby Robin Plume", "little Robin Plume", "Mary Plume (nee Tallow)", "John Plume Snr")),
+    ("Rosary for the repose of the soul of Quill Plume, Friday 8th January 7pm", "Rosary for the repose of the soul of Quill Plume", False),
+    ("Friday 8th January 7pm Mass for John Plume followed by Adoration", "Mass for John Plume followed by Adoration", True),
+    ("Healing Mass for John Plume, Friday 8th January 7pm in Oakhill Church", "Healing Mass for John Plume", True),
+    ("COFFEE MORNING / In memory of John Plume, Friday 8th January 7pm in the Hall.", "Coffee Morning in memory of John Plume", True),
+    ("QUIZ NIGHT / Friday 8th January 7pm in memory of John / Plume, in the Hall.", "Quiz Night", True),
+    ("Holy Hour / Friday 8th January 7pm / Month's Mind: John Plume, Mary Tallow", "Holy Hour", True),
+    ("PRAYER GROUP / Friday 8th January 7pm in the Centre. We remember Fionnuala Tallow who died this week.", "Prayer Group", True),
+    ("PRAYER GROUP / Friday 8th January 7pm in the Centre. Please pray for John Plume who is ill, and for Mary Tallow, recently deceased.", "Prayer Group", True),
+    ("SUNDAY SCHOOL / Friday 8th January 7pm in the Hall. / We welcome baby Mary Tallow and Tom Plume who were baptised last week.", "Sunday School", True),
+    ("BINGO / Friday 8th January 7pm in the hall. / Last week's winners: John Plume 50 euro, Mary Tallow, Fernhill, 1000 euro.", "Bingo", True),
+    ("CHRISTMAS PARTY / Friday 8th January 7pm in the hall. / Oakhill Cards 1st John Plume, 2nd shared by Mary Tallow, Tom Quill. Spots Kate Fennel.", "Christmas Party", True),
+    ("Adoration for Vocations, Friday 8th January 7pm in the Oratory", "Adoration for Vocations", True),
+])
+def test_no_names_of_the_dead_of_the_sick_or_of_winners(notice, name, is_shown):
+    day, words = _shown(notice, name, "Friday 8th January 7pm", "2027-01-08")
+    assert day == ("2027-01-08" if is_shown else None) and not any(who in words for who in ("Plume", "Tallow", "Fennel")) and "January 8th January" not in words
+
+
+def test_the_end_of_another_notice_is_cut_and_the_events_own_words_are_not():
+    said = lambda *box: _shown(" / ".join(box), "Bingo", "Friday 8th January 8pm", "2027-01-08")[1]
+    assert said("Help with forms is there for all. Ring the Centre on 01-2345678", "Bingo in the Hall, Friday 8th January 8pm. All welcome.") == "Bingo Bingo in the Hall, Friday 8th January 8pm. All welcome."
+    assert "Doors open at 7pm" in said("Our Bingo is back after two years away. Doors open at 7pm.", "Friday 8th January 8pm in the Hall.", "This big night is for the roof.")
+    assert said("Bingo in the Hall, Friday 8th January 8pm. All welcome.", "Fernhill Lunch Club: meets on Tuesdays in the Centre.") == "Bingo Bingo in the Hall, Friday 8th January 8pm. All welcome."
+
+
+@pytest.mark.parametrize("line, sent", [
+    ("7.00pm John & Mary Plume, Fern Road", "7.00pm"), ("Friday 8th January 10am Quill Tallow", "Friday 8th January 8th January 10am"),  # whom a Mass is for is not sent
+    ("Friday 8th January Morning Prayer 9.30am", None), ("Wednesday 6th January at Fernhill HQ", None), ("9.30pm. Venue: Oakhill Institute", None),
+    ("Sunset at Knockhill, 3.40pm", None), ("The Lyric, Waking Plume, Tuesday 23rd Feb 7.30, £15", None), ("Wednesday, Chairobics at 11am, Plume at 7pm", None),
+])
+def test_a_line_about_an_event_is_not_taken_for_a_list_of_names(line, sent):
+    assert reader._nameless(line) == (line if sent is None else sent)
+
+
+def test_a_date_that_lost_its_number_is_no_day():
+    assert _shown("CHRISTMAS AT THE CRIB / Sunday December, from 2pm to 4pm.", "Christmas at the Crib", "Sunday December, from 2pm to 4pm", "2026-12-27")[0] == "note"
+
+
+def test_who_reads_and_ministers_is_not_part_of_an_event():
+    found = _found(["OAKHILL CHURCH: Eucharistic Minister: Quill Plume", "Rosary every Friday at 9.05am"])
+    (card,) = _made(found, "1 | Rosary | every Friday at 9.05am | every friday")
+    assert "Plume" not in " ".join(card["lines"])
+
+
+def test_the_heading_under_an_event_is_the_next_ones_day():
+    found = _found(["13th December Sunday Sunday", "Children are invited to the noon Mass."], ["7pm Advent Song, preparing for Christmas in song.", "20th December Sunday", "7pm Advent Evening Prayer"])
+    made = _made(found, "2 | Advent Song | 7pm + 20th December Sunday | 2026-12-20\n2 | Advent Evening Prayer | 20th December Sunday + 7pm | 2026-12-20", date(2026, 11, 29), date(2026, 11, 30))
+    assert _when(made) == {"Advent Song": {"note": reader.SEE}, "Advent Evening Prayer": {"date": "2026-12-20"}}
+    assert not any("20th" in " ".join(c["lines"]) for c in made if c["heading"] == "Advent Song")
+
+
+def test_two_events_of_one_festival_or_one_hall_are_two_cards():
+    found = _found(["PLUME FESTIVAL", "Saturday 9th January: talks in the Fernhill Hotel", "Saturday 9th January: gala concert in the Fernhill Hotel"])
+    at = "Fernhill Hotel | Saturday 9th January | 2027-01-09"
+    assert len(_made(found, f"1 | Plume Festival talks, {at}\n1 | Plume Festival gala concert, {at}")) == 2
+    assert len(_made(found, f"1 | Plume Festival gala concert, {at}\n1 | Plume Festival gala concert | Saturday 9th January | 2027-01-09")) == 1  # told twice
+    found = _found(["FERNHILL HALL", "Wednesday 6th January: Kettlebells 7pm, Pilates 8pm"])
+    made = _made(found, "1 | Kettlebells, Fernhill Hall | Wednesday 6th January + 7pm | 2027-01-06\n1 | Pilates, Fernhill Hall | Wednesday 6th January + 8pm | 2027-01-06")
+    assert {c["heading"] for c in made} == {"Kettlebells, Fernhill Hall", "Pilates, Fernhill Hall"}
+
+
+@pytest.mark.parametrize("one, name, other, name_too, joined", [
+    ("Miraculous Medal Novena in Oakhill after the 10am Mass on Mondays.", "Miraculous Medal Novena", "Miraculous Medal Novena is prayed at Mass in Fernhill on Mondays.", "Miraculous Medal Novena", False),
+    ("Oakhill College Open Day, 9th January. The address is at 10am. All pupils welcome.", "Oakhill College Open Day", "Fernhill Academy Open Day, 9th January. The address is at 10am. All pupils welcome.", "Fernhill Academy Open Day", False),
+    ("Oakhill College Open Day, 9th January. The address is at 10am. All pupils welcome.", "Oakhill College Open Day", "The Open Day of Oakhill College is on 9th January. All pupils welcome.", "Open Day of Oakhill College", True),
+    ("Adoration in the Fernhill Shrine on 9th January from 10am, with Benediction. All families welcome.", "Adoration in the Fernhill Shrine", "All families are welcome to Adoration and Benediction at Fernhill Shrine on 9th January, 10am to 5pm.", "Adoration and Benediction at Fernhill Shrine", True),
+])
+def test_two_parishes_share_a_card_only_when_it_is_the_same_event(one, name, other, name_too, joined):
+    day = lambda text: ("Mondays", "every monday") if "Mondays" in text else ("9th January", "2027-01-09")
+    read = {k: (ISSUE, _found([text])) for k, text in (("a", one), ("b", other))}
+    made = cards.build(read, TODAY, gated=True, answers={k: "1 | {} | {} | {}".format(n, *day(text)) for k, n, text in (("a", name, one), ("b", name_too, other))})
+    assert len(made) == (1 if joined else 2) and [len(c["also"]) for c in made] == ([1] if joined else [0, 0])
+
+
+def test_a_thing_is_found_by_any_of_its_words_and_joined_only_to_boxes_about_it():
+    found = _found(["Eucharistic Adoration", "Mon-Fri. 8.30am to 9.20am", "Friday 6.30pm-8pm"], ["Peace Rosary", "Sundays 3pm"], ["Envelopes are at the Church. Thank you for your support."])
+    card = next(c for c in _made(found, "1 | Friday Rosary and Adoration | Friday 6.30pm-8pm | every friday") if "Friday" in c["heading"])
+    assert card["lines"][0] == "Eucharistic Adoration" and card["when"] == {"weekly": ["friday"]}
+    found = _found(["Every Monday"], ["Adoration 6pm with Healing Prayers"], ["Bowls 7pm in the Hall"], ["St. Olaf's"], ["Envelopes are at the Church. Thank you for your support."])
+    (card,) = _made(found, "2 | Adoration with Healing Prayers, St. Olaf's Church | Every Monday + 6pm | every monday")
+    assert "Adoration 6pm with Healing Prayers" in card["lines"] and "Envelopes" not in " ".join(card["lines"])
+
+
+def test_the_free_rules_cards_are_held_to_the_same_rules():
+    card = dict(heading="Adoration for Quill Plume", lines=["Adoration for Quill Plume, late of Fern Road, Friday 8th January 7pm"], kind="prayer")
+    assert reader.tidied(card, set()) is None
+    assert reader.tidied(dict(heading="Parish Lotto", lines=["Parish Lotto, Friday 8pm"], kind="keep"), set()) is None
+    kept = dict(heading="Table Quiz", lines=["Table Quiz in the Hall on Friday 8th January at 8pm."], kind="keep")
+    assert reader.tidied(kept, set()) == kept
+
+
 # ── What it may cost ─────────────────────────────────────────────────────
 class _Asker:
-    def __init__(self, answer="", dollars=0.0, silent=()):
-        self.answer, self.dollars, self.silent, self.calls = answer, dollars, silent, []
+    """Stands in for the paid reader: ask() makes a batch, fetch() gives its answers."""
 
-    def __call__(self, asked, most):
-        self.calls.append(sorted(asked))
-        dollars = self.dollars(asked, most) if callable(self.dollars) else self.dollars
-        return {k: self.answer for k in asked if k not in self.silent}, dollars
+    def __init__(self, answer="", dollars=0.0, silent=()):
+        self.answer, self.dollars, self.silent, self.calls, self.made = answer, dollars, silent, [], {}
+
+    def ask(self, questions):
+        out = self.store["waiting"]
+        assert set(questions) == set(out["asked"]) and out["batch"] is None and self.store["spent"][out["week"]] >= out["most"]  # set aside before it is asked
+        self.calls.append(sorted(k for k, *_ in out["asked"].values()))
+        if self.dollars is None:
+            return None
+        batch = f"batch{len(self.calls)}"
+        self.made[batch] = ({n: self.answer for n, (k, *_) in out["asked"].items() if k not in self.silent}, self.dollars(len(questions), out["most"]) if callable(self.dollars) else self.dollars)
+        return batch
+
+    def fetch(self, batch, until):
+        return self.made[batch]
+
+
+def _read(papers, store, asker, keep=lambda: None, day=TODAY):
+    asker.store = store
+    return reader.read_new(papers, store, day, asker.ask, asker.fetch, keep)
 
 
 def _store():
@@ -360,96 +572,183 @@ WEEK = reader.week_of(TODAY)  # Sunday 3rd January
 
 def test_a_newsletter_is_paid_for_once(monkeypatch):
     monkeypatch.setattr(reader, "overlooked", lambda *a: False)
-    papers, store, ask = {"a": (ISSUE, _found(*PAPER)), "b": (ISSUE, _found(*PAPER[1:]))}, _store(), _Asker("1 | Table Quiz | ? | ?", 0.01)
+    papers, store, asker = {"a": (ISSUE, _found(*PAPER)), "b": (ISSUE, _found(*PAPER[1:]))}, _store(), _Asker("1 | Table Quiz | ? | ?", 0.01)
     kept = []
-    assert reader.read_new(papers, store, TODAY, ask, lambda: kept.append(1)) == 2
-    assert reader.read_new(papers, store, TODAY, ask, lambda: kept.append(1)) == 0
-    assert ask.calls == [["a", "b"]] and len(kept) == 2 and store["spent"] == {WEEK: 0.01}  # put away before it was asked, and after
+    assert _read(papers, store, asker, lambda: kept.append(1)) == 2
+    assert _read(papers, store, asker, lambda: kept.append(1)) == 0
+    assert asker.calls == [["a", "b"]] and len(kept) == 3 and store["spent"] == {WEEK: 0.01}  # put away before it was asked, when it was asked, and after
     papers["b"] = (ISSUE, _found(*PAPER[1:3]))  # a corrected newsletter is read again, the other is not
-    assert reader.read_new(papers, store, TODAY, ask) == 1 and ask.calls[-1] == ["b"]
+    assert _read(papers, store, asker) == 1 and asker.calls[-1] == ["b"]
 
 
 def test_a_second_reading_only_where_the_rules_saw_more_and_only_once():
     found = _found(*PAPER)
-    ask, store = _Asker(f"{_box(found, 'Bowls')} | Bowls | Monday + 8pm | every monday", 0.01), _store()
-    reader.read_new({"a": (ISSUE, found)}, store, TODAY, ask)  # it did not list the quiz
-    assert ask.calls == [["a"], ["a"]] and store["answers"]["a"]["asked"] == 2
-    reader.read_new({"a": (ISSUE, found)}, store, TODAY, ask)
-    assert len(ask.calls) == 2
+    asker, store = _Asker(f"{_box(found, 'Bowls')} | Bowls | Monday + 8pm | every monday", 0.01), _store()
+    _read({"a": (ISSUE, found)}, store, asker)  # it did not list the quiz
+    assert asker.calls == [["a"], ["a"]] and store["answers"]["a"]["asked"] == 2
+    _read({"a": (ISSUE, found)}, store, asker)
+    assert len(asker.calls) == 2
 
 
-@pytest.mark.parametrize("dollars, asked", [(lambda asked, most: most, 5), (lambda asked, most: 0.01 * len(asked), 24), (None, 5)])
+@pytest.mark.parametrize("dollars, asked", [(lambda n, most: most, 5), (lambda n, most: 0.01 * n, 24), (None, 5)])
 def test_the_weeks_money_is_never_overrun(monkeypatch, dollars, asked):
     """Whether a reading costs the most it can, or little, or nobody knows: 12 newsletters, each worth two readings, 10 cents at the dearest."""
     monkeypatch.setattr(reader, "overlooked", lambda *a: True)
     monkeypatch.setattr(reader, "dearest", lambda text: 0.1)
-    store, ask, seen = _store(), _Asker("1 | QUIZ | ? | ?", dollars), []
+    store, asker, seen = _store(), _Asker("1 | QUIZ | ? | ?", dollars), []
     for _ in range(3):
-        reader.read_new(_papers("abcdefghijkl"), store, TODAY, ask, lambda: seen.append(store["spent"][WEEK]))
-    assert sum(map(len, ask.calls)) == asked and max(seen) <= reader.LIMIT
-    before = len(ask.calls)
-    reader.read_new(_papers(["new"]), store, date(2027, 1, 4), ask)  # a Monday: a new week, new money
-    assert ask.calls[before] == ["new"]
+        _read(_papers("abcdefghijkl"), store, asker, lambda: seen.append(store["spent"][WEEK]))
+    assert sum(map(len, asker.calls)) == asked and max(seen) <= reader.LIMIT
+    before = len(asker.calls)
+    _read(_papers(["new"]), store, asker, day=date(2027, 1, 4))  # a Monday: a new week, new money
+    assert asker.calls[before] == ["new"]
 
 
-def test_a_run_that_is_cut_off_leaves_its_money_counted(monkeypatch):
+class _CutOff(_Asker):
+    def __init__(self, at, **more):
+        super().__init__(**more)
+        self.at = at
+
+    def ask(self, questions):
+        batch = super().ask(questions)
+        if self.at == "ask":
+            raise KeyboardInterrupt
+        return batch
+
+    def fetch(self, batch, until):
+        if self.at == "fetch":
+            raise KeyboardInterrupt
+        return super().fetch(batch, until)
+
+
+@pytest.mark.parametrize("at, new, calls, spent, then", [
+    ("fetch", 2, [["a", "b", "c"], ["c"]], 0.02, [["c"]]),  # the next run fetches those answers, and asks only for what is still wanting
+    ("ask", 0, [["a", "b", "c"]], 0.3, [["a", "b"], ["c"]]),  # nobody knows if it was asked: 30 cents stay counted, so only two more fit
+])
+def test_what_a_run_that_was_cut_off_paid_for_is_not_lost(monkeypatch, at, new, calls, spent, then):
     monkeypatch.setattr(reader, "dearest", lambda text: 0.1)
-    store, put_away = _store(), []
-
-    def cut_off(asked, most):
-        raise KeyboardInterrupt
-    with pytest.raises(KeyboardInterrupt):
-        reader.read_new(_papers("abc"), store, TODAY, cut_off, lambda: put_away.append(json.dumps(store)))
-    ask = _Asker("1 | QUIZ | ? | ?", lambda asked, most: most)
     monkeypatch.setattr(reader, "overlooked", lambda *a: False)
-    reader.read_new(_papers("abc"), json.loads(put_away[-1]), TODAY, ask)
-    assert ask.calls == [["a", "b"]]  # 30 cents may be gone: only two more fit
+    store, put_away, asker = _store(), [], _CutOff(at, answer="1 | QUIZ | ? | ?", dollars=0.01)
+    asker.silent = "c"
+    with pytest.raises(KeyboardInterrupt):
+        _read(_papers("abc"), store, asker, lambda: put_away.append(json.dumps(store)))
+    store, asker.at = json.loads(put_away[-1]), ""
+    assert _read(_papers("abc"), store, asker) == new and asker.calls == calls and store["spent"] == {WEEK: spent} and "waiting" not in store
+    asker.silent = ""
+    _read(_papers("abc"), store, asker)
+    assert asker.calls[len(calls):] == then and all(isinstance(store["answers"][k].get("text"), str) for k in "abc")
 
 
-def test_nothing_is_asked_when_the_answers_cannot_be_put_away_or_the_time_is_up(monkeypatch):
+def test_answers_that_are_slow_are_fetched_by_the_next_run(tmp_path, monkeypatch):
+    monkeypatch.setattr(reader, "overlooked", lambda *a: False)
+    store, asker, path = _store(), _Asker("1 | QUIZ | ? | ?", 0.01), tmp_path / "readings.json"
+    answers, asker.fetch = asker.fetch, lambda batch, until: None
+    assert _read(_papers("ab"), store, asker) == 0 and len(asker.calls) == 1 and store["waiting"]["batch"] == "batch1"
+    path.write_text(json.dumps(store))
+    store = reader.load(path)
+    assert _read(_papers("abc"), store, asker) == 0 and len(asker.calls) == 1  # one portion at a time
+    late = json.loads(json.dumps(store))
+    asker.fetch = answers
+    assert _read(_papers("abc"), store, asker) == 3 and asker.calls[1:] == [["c"]] and store["spent"] == {WEEK: 0.02} and "waiting" not in store
+    asker.fetch, most = lambda batch, until: None, late["waiting"]["most"]
+    assert _read({}, late, asker, day=TODAY + timedelta(days=3)) == 0 and "waiting" not in late and late["spent"] == {WEEK: most}  # given up, and counted at its dearest
+
+
+def test_nothing_is_asked_when_the_answers_cannot_be_put_away_or_the_time_is_up_or_the_week_is_over(monkeypatch):
     def full():
         raise SystemExit("no")
-    ask = _Asker("1 | QUIZ | ? | ?", 0.01)
+    asker = _Asker("1 | QUIZ | ? | ?", 0.01)
     with pytest.raises(SystemExit):
-        reader.read_new(_papers("abc"), _store(), TODAY, ask, full)
+        _read(_papers("abc"), _store(), asker, full)
+    days = iter([date(2027, 1, 3), date(2027, 1, 4)])  # past midnight on Sunday
+    with monkeypatch.context() as m:
+        m.setattr(reader, "_now", lambda: next(days))
+        assert _read(_papers("abc"), _store(), asker) == 0
     monkeypatch.setattr(reader, "TIME", -1)
-    assert reader.read_new(_papers("abc"), _store(), TODAY, ask) == 0 and not ask.calls
+    assert _read(_papers("abc"), _store(), asker) == 0 and not asker.calls
 
 
 def test_a_batch_without_answers_stops_the_run_and_is_nobodys_fault(monkeypatch):
     monkeypatch.setattr(reader, "dearest", lambda text: 0.3)
-    store, ask = _store(), _Asker(dollars=0.0, silent="abc")
-    reader.read_new(_papers("abc"), store, TODAY, ask)
-    assert len(ask.calls) == 1 and store == {"answers": {}, "spent": {WEEK: 0.0}}
+    store, asker = _store(), _Asker(dollars=0.0, silent="abc")
+    _read(_papers("abc"), store, asker)
+    assert len(asker.calls) == 1 and store == {"answers": {}, "spent": {WEEK: 0.0}}
 
 
 def test_a_reading_that_failed_is_tried_once_more_and_keeps_what_was_known(monkeypatch):
     monkeypatch.setattr(reader, "overlooked", lambda *a: False)
     papers, store = {"a": (ISSUE, _found(*PAPER))}, _store()
-    reader.read_new(papers, store, TODAY, _Asker("2 | TABLE QUIZ | ? | ?", 0.01))
+    _read(papers, store, _Asker("2 | TABLE QUIZ | ? | ?", 0.01))
     papers["a"], silent = (ISSUE, _found(*PAPER[1:])), _Asker("1 | QUIZ | ? | ?", 0.01, silent=("a",))
     for n in range(4):
-        reader.read_new({**papers, **_papers([f"b{n}"])}, store, TODAY, silent)  # the others in the batch are answered
+        _read({**papers, **_papers([f"b{n}"])}, store, silent)  # the others in the batch are answered
     assert sum("a" in c for c in silent.calls) == 2 and store["answers"]["a"]["text"] == "2 | TABLE QUIZ | ? | ?"
 
 
-def test_a_refused_batch_costs_nothing_and_a_lost_one_is_not_known(monkeypatch):
-    class _Refused(Exception):
-        status_code = 400
+class _Batches:
+    """The part of Anthropic's own client that is used."""
 
-    class _Api:
-        cost = staticmethod(lambda *a, **k: 0.001)
+    def __init__(self, error=None, listed=(), status=("ended",), results=()):
+        self.messages = self.batches = self
+        self.error, self.listed, self.status, self._results, self.sent = error, listed, list(status), results, None
 
-        def __init__(self, error):
-            self.error = error
-
-        def run_batch(self, *a):
+    def create(self, requests):
+        self.sent = requests
+        if self.error:
             raise self.error
-    monkeypatch.setattr(reader, "_USED", {"input_tokens": 0, "output_tokens": 0, "asked": 0, "dollars": 0.0})
-    monkeypatch.setattr(reader, "_api", lambda: _Api(_Refused("credit is too low")))
-    assert reader.ask_claude({"a": "x"}, 0.1) == ({}, 0.0)
-    monkeypatch.setattr(reader, "_api", lambda: _Api(TimeoutError()))
-    assert reader.ask_claude({"a": "x"}, 0.1) == ({}, None)
+        return SimpleNamespace(id="b1")
+
+    def list(self, limit):
+        if self.listed is None:
+            raise TimeoutError
+        return SimpleNamespace(data=[SimpleNamespace(created_at=at) for at in self.listed])
+
+    def retrieve(self, batch):
+        if isinstance(now := self.status.pop(0) if len(self.status) > 1 else self.status[0], Exception):
+            raise now
+        return SimpleNamespace(processing_status=now)
+
+    def results(self, batch):
+        return iter(self._results)
+
+
+def _error(code=None):
+    error = RuntimeError("no")
+    if code:
+        error.status_code = code
+    return error
+
+
+NOW = datetime.now(timezone.utc)
+
+
+@pytest.mark.parametrize("error, listed, batch", [
+    (None, [], "b1"), (_error(400), [NOW], ""), (_error(429), [NOW], ""), (TypeError("no key"), [NOW], ""),  # refused: nothing was spent
+    (_error(529), [NOW - timedelta(hours=2)], ""), (_error(529), [NOW], None), (_error(), None, None),  # was it made all the same?
+])
+def test_a_batch_that_was_not_made_costs_nothing(monkeypatch, error, listed, batch):
+    client = _Batches(error, listed)
+    monkeypatch.setattr(reader, "_claude", lambda: client)
+    assert reader.ask_claude({"n0": "the question"}) == batch
+    (one,) = client.sent
+    assert one["custom_id"] == "n0" and one["params"]["model"] == reader.MODEL and one["params"]["max_tokens"] == reader.ANSWER and one["params"]["messages"][0]["content"] == "the question"
+
+
+def test_the_answers_are_fetched_and_their_price_is_added_up(monkeypatch):
+    def answer(n, text="", stop="end_turn", type_="succeeded"):
+        blocks = [SimpleNamespace(type="thinking"), SimpleNamespace(type="text", text=text)]
+        return SimpleNamespace(custom_id=n, result=SimpleNamespace(type=type_, message=SimpleNamespace(content=blocks, stop_reason=stop, usage=SimpleNamespace(input_tokens=1000, output_tokens=2000))))
+    results = [answer("n0", "1 | Quiz | ? | ?\n"), answer("n1", "1 | Qu", "max_tokens"), answer("n2", type_="errored"), answer("n3")]
+    used = {"input_tokens": 0, "output_tokens": 0, "asked": 0, "dollars": 0.0}
+    monkeypatch.setattr(reader, "_USED", used)
+    monkeypatch.setattr(reader.time, "sleep", lambda s: None)
+    client = _Batches(status=[_error(), "in_progress", "ended"], results=results)
+    monkeypatch.setattr(reader, "_claude", lambda: client)
+    got, dollars = reader.fetch_claude("b1", reader.time.monotonic() + 60)
+    assert got == {"n0": "1 | Quiz | ? | ?", "n3": ""} and used["input_tokens"] == 3000  # nothing on is an answer too, one that was cut short is not
+    assert dollars == pytest.approx(3 * reader._api().cost(reader.MODEL, 1000, 2000, batch=True))
+    client.status = ["in_progress"]
+    assert reader.fetch_claude("b1", reader.time.monotonic() - 1) is None
 
 
 def test_one_good_copy_is_always_in_the_release(tmp_path, monkeypatch):

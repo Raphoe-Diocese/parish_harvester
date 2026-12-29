@@ -18,7 +18,7 @@ except ImportError:
 ACTIVITY = re.compile(r"""\b(?:bingo|quiz\w*|concerts?|coirm|ceolchoirm|recitals?|gala|ball|musicals?|panto\w*|drama|theatre|comedy|performances?|performing|festival|fleadh|f[ée]ile|
     c[ée]il[ií]\w*|danc\w+|disco|damhsa|social|soc[ií]al|part(?:y|ies)|cóisir|get[- ]together|gathering|homecoming|reunion|celebration\ (?:night|evening)|little\ christmas|nollaig\ na\ mban|
     lunch\w*|dinner|breakfasts?|supper|afternoon\ tea|coffee|cuppa|cupán|tea\ (?:dance|party|and|&)|teas|caf[eé]s?|(?:card|25|45|twenty.?five|forty.?five|whist|poker)\s?(?:drives?|games?|nights?|cards|classic)|
-    progressive\ \d\d|(?<!mass\ )(?<!bouquet\ )(?<!christmas\ )(?<!greeting\ )(?<!memorial\ )cards(?!\ (?:are|available|can|for|from))|whist|poker|bridge|chess|bowls|bowling|badminton|pickleball|table\ tennis|basketball|yoga|pilates|zumba|kettlebells?|aerobics|aer[oó]b\w+|exercises?|excercises?|fitness|keep\ fit|bootcamp|
+    progressive\ \d\d|(?<!mass\ )(?<!bouquet\ )(?<!christmas\ )(?<!greeting\ )(?<!memorial\ )cards(?!\ (?:are|available|can|for|from))|whist|poker|bridge|chess|bowls|bowling|badminton|pickleball|table\ tennis|basketball|yoga|pilates|chairobics|zumba|kettlebells?|aerobics|aer[oó]b\w+|exercises?|excercises?|fitness|keep\ fit|bootcamp|
     walk(?:s|ers)?(?!\W+in\b)|walking\ (?:group|club|tours?|football|day)|(?:fun|charity|day|tractor|truck|vintage|memorial|santa|park|night|5k|10k|car|bike|road|annual)\ run|run\ (?:in\ (?:aid|memory)|for)|5k\w*|10k\w*|parkrun|swims?|dip|cycle|golf|tournament|presentations?|awards?|fun\ day|sports\ day|
     young\ adults|solstice|ann?ointing\ (?:of|service|mass)|aisteoirí|gníomhaíocht\w*|inspiration\ evening|gospel\ (?:night|evening|choir|concert)|(?:christmas|school)\ nativity|markets|fairs?|fayres?|market(?!\ (?:drayton|street|square|place|house|hill))|bazaar|auction|(?<!for\ )(?<!on\ )sale|christmas\ experience|jumble|car\ boot|exhibitions?|launch|open\ (?:days?|nights?|evenings?|mornings?)|information\ (?:evening|night|session|meeting|day)|parents.{0,3}\ information|
     class(?:es)?|(?<!golf\ )courses?|c[uú]rsa[ií]?|rang(?:anna)?|workshops?|ceardlann|(?<!tv\ )programmes?|training|talks?|caint|lectures?|seminars?|conference|webinar|discussion|demonstration|lessons|tuition|academy|camps?|
@@ -106,6 +106,11 @@ _CAROL = re.compile(r"(?<=& )Carol\b|(?<=and )Carol\b(?= [A-Z])(?! S)|\bCarol(?=
 def _act(text: str):
     """Does it name something to go to? A church called Holy Rosary is not a rosary."""
     return ACTIVITY.search(_CAROL.sub(" ", _CHURCH.sub(" ", text)))
+
+
+def acts(text: str) -> list[str]:
+    """Everything to go to that it names: "Friday Rosary and Adoration" is two."""
+    return [m[0] for m in ACTIVITY.finditer(_CAROL.sub(" ", _CHURCH.sub(" ", text)))]
 
 
 def _firm(text: str) -> bool:
@@ -599,7 +604,7 @@ def refuse(title: str, lines: list[str], when: dict, listed: bool) -> str:
     if re.search(r"\(\s*novena\s*\)|(?<!\()\bno mass\W*$", head, re.I) or _MASS_TIMES.search(head[:70]) or _MASS_TIMES.search(text[:50]) and len(head) < 40 and re.search(r"\(\W*\w+\W*\)", head) or re.search(r"\bmass(?:es)?\b", head, re.I) and len(notices_.R_TIME.findall(head)) > 1 and len(notices_.R_WD.findall(head)) and not re.search(r"\b(?:followed|with|(?:before|after|until|following)\s(?:\S+\s){0,4}?mass)\b", head, re.I):
         return "Mass times"
     if (m := _act(text)) and "&" in (rest := text[m.end():]) and len(rest.split()) > 3 and notices_.only_names(rest) and not notices_._PLACE.search(rest) and not _act(rest) and not re.search(r"[A-ZÁÉÍÓÚ]{4,}|\d", rest):
-        return "names"  # "Novena, Ann & Mary Ward, John Boyle"
+        return "names"  # "Novena, Quill & Fern Plume, Rowan Tallow"
     if sum(_whose(m[1]) for m in _AT_NAME.finditer(text)) > 1 or re.search(r"\b(?:mass(?:es)?|vigil|reconciliation|christmas eve|choir)\b", text, re.I) and any(_whose(m[1]) for m in _AT_NAME.finditer(text)):
         return "names"
     if re.match(r"(?:hall|church|centre|street|school|cathedral|chapel|parish|university)\s*,|(?:church|parish) (?:devotion|on \w+day)\b", head, re.I):

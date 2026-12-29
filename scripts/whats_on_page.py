@@ -96,7 +96,7 @@ def day_words(card: dict, today: date) -> tuple[str, str]:
     if "note" in when:
         return "other", ""
     if "monthly" in when:
-        return "weekly", when["monthly"].title() + " of the month"
+        return "weekly", re.sub(r"(?<=\d)(?:St|Nd|Rd|Th)\b", lambda m: m[0].lower(), when["monthly"].title()) + " of the month"
     if "printed" in when and card["kind"] != "prayer" and len(when["printed"]) == 1:
         return "other", when["printed"][0].title()  # one weekday, nothing to say it is on every week
     if "weekly" in when or "printed" in when:

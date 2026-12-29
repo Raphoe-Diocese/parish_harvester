@@ -108,6 +108,23 @@ def same(a: dict, b: dict) -> bool:
     if a['when'] == b['when'] and len(a['when'].get('dates') or []) > 1 and a['time'] and b['time']: return n >= 5  # the same run of days at the same hour
     return n >= 4 and n / max(1, min(len(x), len(y))) >= (0.6 if a['when'] == b['when'] and 'note' not in a['when'] or n >= 8 else 0.8)
 
+_SAINTS = set("mary joseph patrick brigid john peter paul michael james anne teresa therese francis columba colmcille anthony martin matthew mark luke andrew thomas philip pio fatima lourdes".split())
+_ANY_PLACE = set("""monday tuesday wednesday thursday friday saturday sunday january february march april june july august september october november december college school grammar academy primary secondary church chapel cathedral parish centre hall community club christmas easter advent epiphany baptism feast lord lady jesus christ god holy sacred heart immaculate
+    mercy divine chaplet perpetual miraculous medal eucharistic adoration exposition benediction rosary novena devotion blessed sacrament mass principal pastoral diocesan""".split())
+
+
+def _each_its_own(a: dict, b: dict, ordinary: set[str]) -> bool:
+    """Adoration in two parishes, or the open days of two schools, on one day: alike in words, but the same only when both name the same place."""
+    x, y = a['words'], b['words']
+    if a['parish'] == b['parish'] or a['lines'] == b['lines'] or len(x & y) >= 8 and len(x & y) >= 0.8 * len(x | y):
+        return False
+    own = lambda words: {one for w in words if len(one := w.rstrip("s")) > 3 and w not in ordinary and not {one, w} & _ANY_PLACE}
+    if 'prayer' in (a['kind'], b['kind']):
+        return not own((x & y) - _SAINTS)
+    p, q = own(keywords(a['heading'])), own(keywords(b['heading']))
+    return bool(p and q) and not p & q and not (p & own(y) and q & own(x))
+
+
 def _same_line(cards: list[dict]) -> list[dict]:
     """A prayer printed under several days of one timetable is one card with its days."""
     out, seen = [], {}
@@ -190,13 +207,14 @@ def _cards_of(key: str, issue: date, notices: list[dict], v: str, why: str, line
 def build(read: dict, today: date, gated: bool = False, answers: dict | None = None) -> list[dict]:
     """read: {parish key: (newsletter date, its notices)}. gated: only what plainly names an activity (whats_on_gate.py).
     answers: {parish key: what the AI reader pointed at} (whats_on_reader.py); a newsletter without one goes by the rules alone."""
-    out = []
+    out, by_ai = [], set()
     ordinary = {w for _, notices in read.values() for w in notices_.ordinary_words(notices)}
     for key, (issue, notices) in read.items():
         if answers and answers.get(key) is not None:
             try:
-                if made := reader_.cards(key, issue, notices, answers[key], today, ordinary):  # nothing found, or an answer that cannot be used: the rules are asked
+                if (made := reader_.cards(key, issue, notices, answers[key], today, ordinary)) is not None:  # None: the answer cannot be used, so the rules are asked
                     out += made
+                    by_ai.add(key)
                     continue
             except Exception as error:  # noqa: BLE001 - then the rules make its cards
                 print(f"::warning::What's on: the reader's answer for {key} not used: {type(error).__name__}")
@@ -210,14 +228,17 @@ def build(read: dict, today: date, gated: bool = False, answers: dict | None = N
         for v, why, lines, _ in picked:
             if not lines or v == 'drop' and not gated: continue
             try:
-                out += _cards_of(key, issue, notices, v, why, lines, today, gated)
+                made = _cards_of(key, issue, notices, v, why, lines, today, gated)
+                out += [x for c in made if (x := reader_.tidied(c, ordinary))] if gated else made
             except Exception as error:  # noqa: BLE001 - nor one notice the others in its newsletter
                 print(f"::warning::What's on: a notice in {key} left out: {type(error).__name__}")
     out = _same_line(out)
     merged = []
     for c in sorted(out, key=lambda c: ('note' in c['when'], -len(' '.join(c['lines'])))):
         for k in merged:
-            if same(k, c) or gated and k['parish'] == c['parish'] and k['when'] == c['when'] and k['lines'] == c['lines']:  # the same line printed twice
+            if k['parish'] == c['parish'] and c['parish'] in by_ai:
+                continue  # "Pilates" and "Bowls" of one hall and one evening: the reader's cards have been compared already
+            if same(k, c) and not (gated and _each_its_own(k, c, ordinary)) or gated and k['parish'] == c['parish'] and k['when'] == c['when'] and k['lines'] == c['lines']:  # the same line printed twice
                 if c['parish'] == k['parish'] and len(k['words'] & c['words']) < 0.9 * len(c['words']):
                     continue  # the same newsletter says more about it elsewhere: its own card
                 if c['parish'] != k['parish']:

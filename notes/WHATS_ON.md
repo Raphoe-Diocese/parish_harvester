@@ -25,23 +25,28 @@ tuned until they found 9 in 10 on newsletters they knew, and then found 7 or 8 i
 finding, and nothing else:
 
 1. `scripts/whats_on_reader.py` cuts the newsletter into its boxes (as for Raphoe) and asks Claude Haiku 5.5 one question: go through every box and
-   write "box | name | day as printed | the day it is". A line that only says whom a Mass is for is cut to its day and hour before it is sent; phone numbers and emails are taken out.
+   write "box | name | day as printed | the day it is". A line that only says whom a Mass is for is cut to its day and hour before it is sent (`_nameless`); phone numbers and emails are taken out.
 2. Nothing it says is shown unless it is printed. The name must stand in the newsletter; a heading holds only printed words. A day is shown only when the printed words
-   bear it out: day, date and weekday agree, and the day is not another thing's by where it stands (a column of days, the next day's heading, a deadline). Otherwise the
-   card says to read the notice, and the day we did not believe is not shown in its words either. A weekly thing that starts later or is off now and then says so.
-3. A second reading only where the free rules saw an activity on a certain day that the reader did not list (about 1 newsletter in 12).
-4. Frank's rules hold here too: no support groups, parish or finance committees, draws, rotas or ordinary Masses. No names of the dead or of anyone prayed for, in heading
-   or words: `_FIRST` in the script is a list of first names, to tell a person from a place. Out of a week's Mass list only the event's own line is shown.
-5. No answer, an empty one, or one with nothing in it that is printed? `scripts/whats_on_gate.py`'s free rules make that parish's cards, as before 29/12. A corrected newsletter
+   bear it out: day, date and weekday agree, and the day is not another thing's by where it stands (a column of days, the next day's heading) or by what it is for
+   (a deadline, tickets on sale, "cancelled", "moved to"). Otherwise the card says to read the notice.
+3. A weekly thing says "from ..." or "not every week: read the notice" when the notice says so in words the code knows (resumes, no bingo on, 1st and 3rd Monday, school term ...).
+4. A second reading only where the free rules saw an activity on a certain day that the reader did not list (about 1 newsletter in 12).
+5. Frank's rules hold here too, and for the free rules' cards as well (`owner_leaves_out`, `tidied`): support groups, parish and finance committees, draws, rotas and ordinary Masses are left out;
+   names of the dead, of the sick, of people prayed for and of winners are cut (`_clean`; `_FIRST` is a list of first names, to tell a person from a place).
+   This is done by rules, so now and then one can slip through: when Frank or a reader sees one, make it a test and mend it.
+6. No answer, or one with nothing in it that is printed? `scripts/whats_on_gate.py`'s free rules make that parish's cards, as before 29/12. A corrected newsletter
    is read again; until then the old answer is used, and every word and day of it is checked against the print there is now.
-6. A card with no day that only repeats its heading is left out.
+7. A card with no day that only repeats its heading is left out. Two events of one newsletter are never joined into one card; two parishes' events only when they are the same one
+   (`_each_its_own` in `scripts/whats_on_cards.py`: each parish has its own adoration, each school its own open day).
 
 **It runs by itself**: `.github/workflows/whats-on-reader.yml` after every deploy. It reads only newsletters it has not read, keeps the answers in the
 release `whats-on-readings` (not in git; always two copies, so one is good when an upload breaks off), and starts one deploy when there is something new.
 **Cost**: about 0.07 cents a newsletter, 30 to 35 cents a week.
-**Never more than 50 cents in one week, Monday to Sunday** (Frank's limit, 28/12/2026): before a portion is asked, the most it could cost (0.42 cents each) is set aside and put
-away in the release; what it did cost takes its place. So a run that is cut off cannot lead to paying twice, and nothing is asked while the answers cannot be kept.
-When the money is used up the log says so and the free rules do the rest. Every run is listed in `api-spend.csv` on `ops-reports`.
+**The limit is 50 cents a week, Monday to Sunday** (Frank, 28/12/2026; `LIMIT`): before a portion is asked, the most it could cost (0.42 cents a newsletter) is set aside and put
+away in the release; what it did cost takes its place. Nothing is asked while the answers cannot be kept, nor after Sunday midnight by a run that began before it.
+The number of the batch is put away too: when a run is cut off, or a batch takes over 80 minutes, the next run fetches those answers instead of paying again.
+If GitHub or the API breaks at the very moment of asking and nobody can tell whether the batch was made, the most it could cost stays counted: then there may be no money left that week, and the free rules do the rest.
+When the money is used up the log says so ("::warning::What's on"). Every run is listed in `api-spend.csv` on `ops-reports`.
 Raphoe is not sent through it: the rules alone were proven there, with no wrong day. (Tried 28/12: the reader would add 1 event in 100 there, and a wrong day now and then.)
 
 Marks. Helpers read the newsletters by hand without seeing the method; "first" = the first time that set was ever used:
@@ -49,13 +54,15 @@ Marks. Helpers read the newsletters by hand without seeing the method; "first" =
 |---|---|---|
 | F: 23 of 29/11 and 13/12/2026, parishes in no other set | 80% first (114 of 143) | **98.6% first** (141 of 143; the other two were there under another name) |
 | E: 24 of 06/12 and 20/12/2026, one from each diocese | 71% first (80 of 112) | **95.5% first** (107 of 112), 98% now |
-| D: 25 of 29/11/2026 | 77% first (173 of 225) | 95.5% now |
+| D: 25 of 29/11/2026 | 77% first (173 of 225) | 96% now |
 | C: 24 of 13/12/2026 | 78% first | 97% now |
-| A and B: 48 of 27/12/2026 | 81% first (B) | 96% now |
+| A and B: 48 of 27/12/2026 | 81% first (B) | 97% now |
 | Raphoe, five weeks (not used on the site) | 98.3% | 98.2% now |
-All 247 newsletters: 1,416 of 1,451 events = 97.6%. For most of them the right day is shown (1,307); 66 say "read the notice".
+All 247 newsletters: 1,419 of 1,451 events = 97.8%. For most of them the right day is shown (1,310); 67 say "read the notice"; 42 a person would have to look at.
+**"First" is the honest mark: "now" is after mending what that set showed.**
 **Wrong days.** This week's 1,350 or so dated cards: a helper checked 373 against the print (every one not plain from its own words, and 120 others) and found 3 wrong; on set F,
-all 181 cards read by eye, 1 wrong. All four kinds were mended and have a test. So expect one wrong day now and then, not none.
+all 181 cards read by eye, 1 wrong. A reviewer then tried a hundred awkward notices (cancelled, moved, "week from Friday", closing dates ...): every one that came out wrong was mended and is a test now.
+So expect one wrong day now and then, not none.
 The marks miss a little on both sides: some "missed" ones are on the page in other words, and support groups and draws are left out on purpose.
 
 **To test**: `scripts/whats_on_exam.py` (its first lines say how). It takes the newsletters out of git's history, so it needs a clone with the whole history. The questions go to
