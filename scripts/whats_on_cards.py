@@ -1,6 +1,7 @@
 """The Raphoe "What's on" cards, made from this week's newsletters every time the site is built (28/12/2026).
 
-Free and automatic: no AI, no list kept by hand. Every word shown is the newsletter's own.
+Automatic, no list kept by hand. Every word shown is the newsletter's own. Raphoe: by rules alone. Every other diocese: a small AI
+reader points at what is on and whats_on_reader.py checks it against the print; the rules make the cards of a newsletter it has not read.
 Reads the parish PDF when it holds real text, else the parish's text page.
 
     python scripts/whats_on_cards.py SITE_FOLDER [YYYY-MM-DD]     prints the cards

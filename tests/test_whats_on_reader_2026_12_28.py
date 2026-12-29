@@ -171,8 +171,13 @@ def test_without_an_answer_the_rules_make_the_cards():
 
 
 def test_an_odd_line_costs_only_itself():
-    assert reader.rows('1 box | 27 | Table Quiz | Friday 8pm | 2027-01-08\n[4] Bowls / Monday 8pm / every monday\nHere are the events:\n9 M\n| 12 | "Whist" | ? | ?') == [
-        (27, "Table Quiz", "Friday 8pm", "2027-01-08"), (4, "Bowls", "Monday 8pm", "every monday"), (12, "Whist", "?", "?")]
+    assert reader.rows('1 box | 27 | Table Quiz | Friday 8pm | 2027-01-08\n2. 9 | Yoga | Tues 7pm | every tuesday\n[4] Bowls / Monday 8pm / every monday\nHere are the events:\n9 M\n| 12 | "Whist" | ? | ?') == [
+        (27, "Table Quiz", "Friday 8pm", "2027-01-08"), (9, "Yoga", "Tues 7pm", "every tuesday"), (4, "Bowls", "Monday 8pm", "every monday"), (12, "Whist", "?", "?")]
+
+
+def test_a_reader_that_corrects_itself_is_taken_at_its_last_word():
+    assert reader.rows("3 | Remembrance | ? | ?\nWait, that line does not count. Corrected list:\n4 | Bowls | ? | ?") == [(4, "Bowls", "?", "?")]
+    assert reader.rows("4 | Bowls | ? | ?\nCorrection: box 1 is only a website.") == [(4, "Bowls", "?", "?")]
 
 
 # ── What it may cost ─────────────────────────────────────────────────────

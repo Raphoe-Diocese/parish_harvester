@@ -3,7 +3,7 @@
 whats_on_notices.py takes out what is clearly not an event. Raphoe's newsletters needed no more, but
 470 newsletters from 25 dioceses hold far more that is neither: Mass names in a dozen shorthands, feast days,
 reflections, office and bulletin notices. So a card must also SAY what is on: the heading, or the sentence with
-the day, has to name an activity. Free, no AI. How it was tested: notes/WHATS_ON.md.
+the day, has to name an activity. Free, no AI. Since 28/12/2026 it is the spare for newsletters the reader (whats_on_reader.py) has not read. How it was tested: notes/WHATS_ON.md.
 """
 from __future__ import annotations
 

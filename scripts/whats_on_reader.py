@@ -126,9 +126,12 @@ _DAY_SAID = re.compile(r"\s*(\?|(?:every|monthly)\b.*|\d{4}-\d\d-\d\d\b.*)\W*", 
 
 def rows(answer: str) -> list[tuple[int, str, str, str]]:
     """(box, name, day as printed, the day it is) for each line of the answer. The odd line comes with other marks between its parts."""
-    out = []
+    out, before = [], []
     for line in answer.splitlines():
-        line = re.sub(r"^\W*\d+ box\W+(?=\d+\s*\|)", "", line)  # "1 box | 27 | Baptism meeting | ..."
+        if re.match(r"\W*(?:wait|correct(?:ion|ed))\b", line, re.I):  # "Wait, that line does not count. Corrected list:"
+            out, before = [], out or before
+            continue
+        line = re.sub(r"^\W*\d+(?: box\W+|[.)]\s+)(?=\d+\s*\|)", "", line)  # "1 box | 27 | Baptism meeting | ...", "3. 27 | Baptism meeting | ..."
         if not (m := _LINE.match(line.strip().strip("|"))):
             continue
         parts = [p.strip() for p in f"{m[2]} {m[3]} {m[4]}".split("|" if m[3] == "|" else " / ")]
@@ -136,7 +139,7 @@ def rows(answer: str) -> list[tuple[int, str, str, str]]:
         name, quote = parts[0].strip(" *\"“”"), " | ".join(parts[1:])
         if re.search(r"[^\W\d_]{3,}", name):
             out.append((int(m[1]), name, quote, say))
-    return out
+    return out or before
 
 
 _ORDER = {"first": "first|1st", "second": "second|2nd", "third": "third|3rd", "fourth": "fourth|4th", "last": "last"}
