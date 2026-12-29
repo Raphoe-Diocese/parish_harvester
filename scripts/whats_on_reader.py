@@ -1457,7 +1457,11 @@ def main(site: str, status: str, readings: str, day: str = "") -> int:
     def keep() -> None:
         store["written"] = datetime.now(timezone.utc).isoformat()
         Path(readings).write_text(json.dumps(store, ensure_ascii=False, indent=0, sort_keys=True), encoding="utf-8")
-        put_up(Path(readings), lost[0])
+        try:
+            put_up(Path(readings), lost[0])
+        except SystemExit as error:  # the old file went before the new one failed: the other copy is the only good one now
+            lost[0] = f": {Path(readings).name} could" in str(error)
+            raise
         lost[0] = False
 
     if store.pop("lost", False):  # nobody knows what was spent this week. Good copies are put up, so next week goes on as always

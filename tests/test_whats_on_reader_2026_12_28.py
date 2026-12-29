@@ -1048,6 +1048,44 @@ def test_both_copies_are_fetched_and_a_new_start_is_made_only_when_nothing_was_e
         assert done.returncode == (0 if had else 1) and " ".join(here) == had
 
 
+def test_the_only_good_copy_in_the_release_is_never_the_first_to_be_replaced(tmp_path, monkeypatch):
+    """GitHub takes the old file away before the new one is up. Whatever fails, and in whatever order, one good copy stays there."""
+    from scripts import enrich_site
+    path, release, down = tmp_path / "readings.json", {}, set()
+    path.write_text(json.dumps({"answers": {}, "spent": {}}))
+    release.update({"readings.json": "old", "readings-spare.json": "old"})
+    (tmp_path / "status.json").write_text("{}")
+
+    def gh(args):
+        name, goes = Path(args[4]).name, len(uploads)
+        uploads.append(name)
+        release.pop(name, None)
+        if goes // 3 in down:
+            return SimpleNamespace(returncode=1)
+        release[name] = "new"
+        return SimpleNamespace(returncode=0)
+
+    def saves(newsletters, store, today, ask, fetch, keep, calendar):
+        for _ in range(4):
+            try:
+                keep()
+            except SystemExit:
+                pass
+            left.append(len(release))
+        return 0
+    monkeypatch.setattr(enrich_site, "event_entries", lambda *a, **k: {"parishes_read": {}})
+    monkeypatch.setattr(reader, "read_new", saves)
+    monkeypatch.setattr(reader.subprocess, "run", gh)
+    monkeypatch.setattr(reader.time, "sleep", lambda s: None)
+    monkeypatch.setenv("GITHUB_ACTIONS", "true")
+    monkeypatch.delenv("GITHUB_OUTPUT", raising=False)
+    for fails in range(16):  # the uploads fail in every pattern of four spells
+        down, uploads, left = {n for n in range(4) if fails >> n & 1}, [], []
+        release.update({"readings.json": "old", "readings-spare.json": "old"})
+        reader.main(str(tmp_path), str(tmp_path / "status.json"), str(path), TODAY.isoformat())
+        assert min(left) >= 1, (fails, uploads)
+
+
 def test_the_page_uses_the_answer_of_that_issue_only(tmp_path, monkeypatch):
     path = tmp_path / "readings.json"
     path.write_text(json.dumps({"spent": {}, "answers": {"a": {"issue": "2026-12-27", "text": "1 | Quiz | ? | ?"}, "b": {"issue": "2026-12-27", "tried": "x", "tries": 2}}}))
