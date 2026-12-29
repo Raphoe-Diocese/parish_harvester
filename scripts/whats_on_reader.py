@@ -278,13 +278,15 @@ def day_of(say: str, quote: str, about: str, issue: date, today: date) -> dict |
         return plain if plain and ("monthly" in plain or "weekly" in plain and first <= today) else {"note": SEE}
     if (m := re.search(rf"\b({'|'.join(_ORDER)})\s+({'|'.join(dates_.NAMES)})\b", say)) and "month" in say:
         where = f"{about} {quote}"
-        return {"monthly": f"{m[1]} {m[2]}"} if re.search(rf"\b(?:{_ORDER[m[1]]})\b", where, re.I) and dates_.NAMES.index(m[2]) in _weekdays(where) else {"note": SEE}
+        return {"monthly": _monthly(m[1], m[2], where)} if re.search(rf"\b(?:{_ORDER[m[1]]})\b", where, re.I) and dates_.NAMES.index(m[2]) in _weekdays(where) else {"note": SEE}
     if say.startswith("every"):
         asked = set(range(7)) if re.search(r"every ?day|daily", say) else {n for n, d in enumerate(dates_.NAMES) if d in say}
         months = {dates_._M[m.lower()] for m in re.findall(rf"(?<!\w)({dates_.MONTH})(?!\w)", _undated(quote), re.I)}
         if (ends := [d for d, role, _ in dates_.mentions(quote, issue) if role == "until"]) and max(ends) < today:
             return None
         soon = min((today + timedelta((n - today.weekday()) % 7) for n in asked), default=today)
+        if len(asked) == 1 and (two := _monthly("", dates_.NAMES[min(asked)], quote)):
+            return {"monthly": two}
         if _NOT_EACH.search(quote) or _out_of_season(quote, today) or months and soon.month not in months:  # "first Tuesday of every month", "Tuesdays in February"
             plain = dates_.when(quote, issue, today, strict=True)
             return plain if plain and "monthly" in plain else {"note": SEE}
@@ -321,7 +323,8 @@ def _own_lines(name: str, quote: str, lines: list[str], starts: list[int], room:
     end = min((s for s in starts if s > at), default=len(lines))
     goes_on = lambda n: 0 < n < len(lines) and bool(gate_._GOES_ON_BELOW.search(lines[n - 1]) or re.match(r"[a-záéíóú]", lines[n]))  # line n is the rest of a sentence
     words = [w for w in map(_squeeze, name.split()) if len(w) > 3]
-    while goes_on(at) or at - 1 > max((s for s in starts if s < at), default=-1) and any(w in _squeeze(lines[at - 1]) and w not in _squeeze(lines[at]) for w in words):  # the church's name over it
+    hours_of_another = lambda n: any(s < n for s in starts) and _squeeze(lines[n]).startswith(_squeeze(name)[:10]) and re.search(rf"{notices_.R_TIME.pattern}|\b\d{{1,2}}(?:[.:]\d\d)? ?(?:to|-|–) ?\d{{1,2}}\b", lines[n - 1], re.I)
+    while goes_on(at) and not hours_of_another(at) or at - 1 > max((s for s in starts if s < at), default=-1) and any(w in _squeeze(lines[at - 1]) and w not in _squeeze(lines[at]) for w in words):  # the church's name over it
         at -= 1
     while goes_on(end):
         end += 1
@@ -373,9 +376,9 @@ _NEW_NOTICE = re.compile(r"^\W*(?!(?:the )?(?:venue|cost|contact|time|date|when|
                          r"(?:[A-ZÁÉÍÓÚ][\w’'&.-]*,? +(?:(?:of|the|and|&|for|in|at) +)*){1,7}[A-ZÁÉÍÓÚ][\w’'&.)-]*\s*:\s")
 
 
-_BUSINESS = re.compile(r"""\b(?:dues|(?:mass|box|offertory|christmas|easter|weekly|donation)\ envelopes?|(?:annual|weekly|second|special|weekend|sunday|basket|offertory|diocesan)\ collections?|stipends?|gift\ aid)\b
+_BUSINESS = re.compile(r"""\b(?:dues|box(?:es)?\ of\ envelopes|(?:christmas|easter)\ offerings?|support\ of\ (?:our|the)\ (?:pastors?|priests?)|(?:mass|box|offertory|christmas|easter|weekly|donation)\ envelopes?|(?:annual|weekly|second|special|weekend|sunday|basket|offertory|diocesan)\ collections?\b(?!\ box)|stipends?|gift\ aid)\b
     |\b(?:notices?|items?|announcements?|entries)\b[^.;]{0,40}\b(?:newsletter|bulletin|parish\ office)\b|\blive-?\ ?stream\w*|\bwebcam\b|\bchurchservices\b|\bnewspapers?\ (?:are|is)\b
-    |\bsacrament\ of\ (?:baptism|marriage)\b|\b(?:baptisms?|weddings?|marriages?)\ (?:are|is|take|by)\b|\b(?:baptisms?|weddings?|marriages?|confessions?)\s*[:–-]\s|\bsick\ (?:will\ be\ visited|calls)\b|^\W*(?:society\ of\ )?st\.?\ vincent\ de\ paul\b|^\W*contacts?\W*$
+    |\bsacrament\ of\ (?:baptism|marriage)\b|\b(?:baptisms?|weddings?|marriages?)\ (?:are|is|take|by)\b|\b(?:baptisms?|weddings?|marriages?|confessions?)\s*[:–-]\s|\bsick\ (?:will\ be\ visited|calls)\b|^\W*(?:society\ of\ )?st\.?\ vincent\ de\ paul\b|^\W*contacts\W*$
     |\bparish\ office\ (?:hours|opening|is|will)\b""", re.I | re.X)  # what a parish says beside its events
 _ANY_NAME = re.compile(rf"^(?:first|second|third|fourth|last|every|each|next|annual|monthly|weekly|daily|special|great|new|year|{dates_.WDW}|{dates_.MONTH})$", re.I)
 
@@ -415,7 +418,8 @@ def _without_others(lines: list[str], at: int, name: str, day: str, quote: str, 
             opens = max(c for c in cuts if c <= starts[n] + m.start())  # where that sentence begins: here, or on a line above
             fresh = re.match(r"\W*[A-ZÁÉÍÓÚ]", lines[n]) and not re.search(r"(?:,|\b(?:the|and|or|of|to|at|in|on|for|with|by|from|an?|our|your|their|is|are|will|be|via|happy))\s*$", lines[n - 1], re.I)
             cut = opens if opens >= starts[n] or not fresh else starts[n]
-            if cut > cuts[k] and (fresh or not re.match(r"\W*(?:society|st\b)", lines[n], re.I)) and not any(w in _squeeze(text[cut:starts[n + 1]]) for w in its) and not re.search(r"\b(?:join|come along|welcome|will (?:also )?be (?:live|on))\b", text[cut:starts[n + 1]], re.I) and not _ALL_OF_IT.search(text[cut:]) and whole(cut):
+            if cut > cuts[k] and (fresh or not re.match(r"\W*(?:society|st\b)", lines[n], re.I)) and not any(w in _squeeze(text[cut:starts[n + 1]]) for w in its) and not re.search(r"\b(?:join|come along|welcome|will (?:also )?be (?:live|on))\b", text[cut:starts[n + 1]], re.I) and not _ALL_OF_IT.search(text[cut:]) \
+                    and not re.search(r"\b(?:venue|admission|adm|doors?|tickets?|entry|cost|booking|bring|proceeds|raffle|refreshments|meet(?:ing)? (?:at|point))\b", text[cut:end], re.I) and whole(cut):
                 end = cut
                 break
     rest = [[w for w in map(_squeeze, x.split()) if len(w) > 2] for x in others]
@@ -484,7 +488,7 @@ def _anothers_day(when: dict, day: str, name: str, top: int, at: int, end: int, 
     other = lambda n: bool(dated[n]) and not dated[n] & said and not ranges[n] if said and dated[n] else bool(plain[n]) and not plain[n] & weekdays
     told = [n for n in range(len(lines)) if dated[n] & said or not dated[n] and plain[n] & weekdays or not (dated[n] or plain[n]) and {d for d, _, ok in dates_.mentions(" ".join(lines[n:n + 2]), issue) if ok} & said]
     quoted = {n for n in range(len(lines)) if (dated[n] or _weekdays(lines[n])) and (printed(day, lines[n]) or printed(day, " ".join(lines[n:n + 2])) and n in told)}
-    its_own = [n for n in told if at <= n < min(end, at + 4)]
+    its_own = [n for n in told if at <= n < min(end, at + 4) and (dated[n] or not re.search(r"\d", day) or _BARE_DAY.fullmatch(lines[n]) or notices_.R_TIME.search(lines[n]))]  # not "Catholic Schools Sunday"
     told = sorted(quoted) or [n for n in told if printed(day, " ".join(lines[max(0, n - 1):n + 3]))] or told
     if not told:
         return False
@@ -503,14 +507,16 @@ def _anothers_day(when: dict, day: str, name: str, top: int, at: int, end: int, 
             return True
     if j == at or printed(day, " ".join(lines[at:at + 2])) or names_it(j) or at < j < at + 6 and gate_._AGAIN.search(lines[j]):
         return False  # a line that names it: "HORSELEAP: Tuesday 8pm", "Meeting will resume on Thursday 7th January"
+    run = [n for n in range(next((n + 1 for n in range(j, -1, -1) if not bare[n]), 0), next((n for n in range(j, len(lines)) if not bare[n]), len(lines)))]
+    column = [n for n in run if not (n + 1 in run and plain[n] and {d.weekday() for d in dated[n + 1]} & plain[n])]  # "Wednesday / 16th December" is one day
     if j > at:
+        if len(column) > 1 and any(other(n) for n in column):
+            return True  # a column of days under a column of events: which goes with which is a guess
         only_hours = lambda l: not re.search(r"\b(?:every|each|nights|evenings|mornings)\b", l, re.I) and len(re.findall(r"[^\W\d_]{3,}", re.sub(rf"(?<!\w)(?:{dates_.WDW}|{dates_.MONTH})(?!\w)", " ", notices_.R_TIME.sub(" ", _undated(l)), flags=re.I))) < 4
         if bare[j] and j - at > 2 and j + 1 < len(lines) and gate_._act(lines[j + 1]) and notices_.R_TIME.search(lines[j + 1]) and not (dated[j + 1] or plain[j + 1]):
             return True  # "Every Monday" at the foot of a notice heads what is printed under it
         return j >= end and any(other(n) and not only_hours(lines[n]) for n in range(at + 1, j))
     end = next((n for n in range(at + 1, end) if bare[n]), end) if bare[j] else end  # "Monday / Bowls 8pm / Tuesday / Yoga 7pm"
-    column = [n for n in range(next((n + 1 for n in range(j, -1, -1) if not bare[n]), 0), next((n for n in range(j, len(lines)) if not bare[n]), len(lines)))]
-    column = [n for n in column if not (n + 1 in column and plain[n] and {d.weekday() for d in dated[n + 1]} & plain[n])]  # "Wednesday / 16th December" is one day
     if len(column) > 2 or len(column) == 2 and j < column[1]:
         return True  # a column of days beside a column of events: which goes with which is a guess
     hours = [h for n in range(j + 1, at + 1) if (h := _opens_at(lines[n])) is not None]
@@ -557,9 +563,9 @@ def _told_of_another(day: str, name: str, n: int, lines: list[str], found: list[
 _BEGINS = re.compile(r"\b(?:start\w*|commenc\w*|begin\w*|resum\w*|re-?start\w*|return\w*|back|re-?open\w*|from|first (?:class|session|night|meeting|week|evening))\b", re.I)
 _OFF = re.compile(r"\bno\b[^.;]{0,40}\b(?:on|this|until|over|during|next)\b|\bno (?:\w+ ){1,2}(?:new year.?s|christmas|st\.? stephen.?s) (?:eve|day)\b|\bexcept\w*|\bapart from\b|\bcancel\w*|\bwill not (?:be|take)\b|\bnot be (?:on|open)\b|\b(?:will be |is |are )closed\b|\bwill close\b"
                   rf"|\bclosed (?:for|until|till|over|during|from)\b|\bnone (?:for|in|on|over|until|this)\b|\boff (?:for|until|till|over|during)\b|\bno (?!(?:charge|fee|cost|need|booking|experience|partner|other|one|more than|later|entry|(?:\w+ ){{0,2}}(?:mass(?:es)?|confessions?|office))\b)(?:\w+ ){{1,3}}(?:\d{{1,2}}(?:st|nd|rd|th)? (?:{dates_.MONTH})|{dates_.WDW})(?!\w)"
-                  r"|\b(?:on|taking) (?:a |their |our |its )?(?:\w+ )?(?:break|holidays?)\b|\b(?:resum\w+|return\w*|back|start\w*|begin\w*|commenc\w+)\b[^.;]{0,20}\b(?:after|in|with) (?:the )?(?:christmas|new year|holidays?|easter|summer|autumn|spring)\b|\bterm(?:[- ]?time)?\b|\bschool (?:days|year)\b", re.I)
+                  r"|\b(?:on|taking) (?:a |their |our |its )?(?:\w+ )?(?:break|holidays?)\b|\b(?:to|until|till) (?:early|mid|late|the end of)[ -](?:january|february|march|april|may|june|july|august|september|october|november|december)\b|\b(?:resum\w+|return\w*|back|start\w*|begin\w*|commenc\w+)\b[^.;]{0,20}\b(?:after|in|with) (?:the )?(?:christmas|new year|holidays?|easter|summer|autumn|spring)\b|\bterm(?:[- ]?time)?\b|\bschool (?:days|year)\b", re.I)
 _ALL_OF_IT = re.compile(r"\b(?:centre|hall|chapel|church|club|class(?:es)?|groups?|activities)\b.{0,60}\b(?:re-?open\w*|closed|resum\w*|return\w*|restart\w*)\b", re.I)
-_OFF_WORDS = r"""\b(?:cancell?ed|postponed|called\ off|suspended|discontinued|deferred|scrapped|put\ (?:back|off)|re-?scheduled)\b|\bpull(?:ed)?\ the\ plug\b|(?<!%)(?<!%\ )(?-i:\bOFF\b)(?!\W*(?:\d|THE\b|TO\b|FROM\b))
+_OFF_WORDS = r"""\b(?:cancell?ed(?!\ (?:draw|match|game|show|concert|event|session|class|trip|tickets?)\b)|postponed|called\ off|suspended|discontinued|deferred|scrapped|put\ (?:back|off)|re-?scheduled)\b|\bpull(?:ed)?\ the\ plug\b|(?<!%)(?<!%\ )(?-i:\bOFF\b)(?!\W*(?:\d|THE\b|TO\b|FROM\b))
     |\bnot\ (?:now\ )?(?:be\ )?(?:now\ )?(?:go(?:ing)?\ ahead|tak(?:e|ing)\ place|happen\w*)\b|\bnow\ (?:be\ )?(?:on|held|take\ place)\ (?:on\ )?(?:the\ )?(?:following|next)\ (?:week|month)\b"""
 _CALLED_OFF = re.compile(_OFF_WORDS, re.I | re.X)
 _CHANGED = re.compile(rf"""{_OFF_WORDS}|\b(?:cancel\w*|postpon\w*|re-?schedul\w*|no\ longer)\b
@@ -638,6 +644,8 @@ def _as_printed(when: dict, name: str, day: str, quote: str, text: str, issue: d
     asked = {dates_.NAMES.index(d) for d in when["weekly"]}
     if not re.search(r"\b(?:(?:every|each)\b(?! month)|weekly\b)", quote, re.I):
         for x in map(around, has_day):
+            if len(asked) == 1 and (two := _monthly("", dates_.NAMES[min(asked)], x)):
+                return {"monthly": two}
             if any(not _weekdays(m[0]) or _weekdays(m[0]) & asked for rx in (_SOME_WEEKS, _NOT_EACH) for m in rx.finditer(x)):
                 plain = dates_.when(x, issue, today, strict=True)
                 return plain if plain and "monthly" in plain and dates_.NAMES.index(plain["monthly"].split()[1]) in asked else {"note": SEE}
@@ -652,32 +660,40 @@ def _as_printed(when: dict, name: str, day: str, quote: str, text: str, issue: d
         if (m := _COURSE.search(x)) and began and min(began) + timedelta(7 * (_COUNT.get(m[1].lower()) or int(m[1]) if m[1].isdigit() or m[1].lower() in _COUNT else 99) - 7) < today:
             return None
     flat = [re.sub(r"\buntil further notice\b", " ", x, flags=re.I) for x in has_name + has_day + called_off]
-    if any(_CALLED_OFF.search(x) and not _PERHAPS.search(x) and not dates_.mentions(x, issue) and not re.search(r"\b(?:this|next|over|during|until|till|tonight|tomorrow|for|on)\b", x, re.I) for x in flat):
+    if any(_CALLED_OFF.search(x) and not _PERHAPS.search(x) and not dates_.mentions(x, issue) and not re.search(r"\b(?:this|next|over|during|until|till|tonight|tomorrow|for|on|(?:bank )?holidays?|christmas|new year.?s?|easter)\b", x, re.I) for x in flat):
         return {"note": _CHANGE}  # "Yoga is suspended until further notice"
     if any(re.search(rf"\bfrom (?:a )?{re.escape(dates_.NAMES[n])}", m.string[m.start():m.end() + 12], re.I) for x in has_day + has_name if (m := _CHANGED.search(x)) for n in asked) or any(map(_FINISHED.search, has_day + has_name + short)):
         return {"note": _CHANGE}  # "Bingo moves from Friday to Saturday", "has finished for the season"
     if any(map(_SUMMER.search, map(around, has_day))) and not 5 <= today.month <= 9 or any(_out_of_season(around(x), today) for x in has_day):
         return {"note": SEE}
-    return _with_its_breaks(when, name, day, text, issue, today)
+    return _with_its_breaks(when, name, day, text, issue, today, about_another)
 
 
-def _with_its_breaks(when: dict, name: str, day: str, text: str, issue: date, today: date) -> dict:
+_CLASSES = re.compile(r"\b(?:courses?|class(?:es)?|programmes?|series|terms?|lessons?|lectures?|workshops?|seasons?)\b", re.I)
+
+
+def _with_its_breaks(when: dict, name: str, day: str, text: str, issue: date, today: date, about_another=lambda x: True) -> dict:
     """"Every Tuesday from 26th January" is not on yet; "no cards on Friday 1st January" is a week without it. Says so beside the day."""
     what = _squeeze(_stem(name))
     said = _sentences(text)
     its = [n for n, x in enumerate(said) if what and what in _squeeze(x) or day and printed(day, x)]
     begins, off, asked = [], False, {dates_.NAMES.index(d) for d in when["weekly"]}
     for n, x in enumerate(said):
-        if n not in its and n - 1 not in its and not _ALL_OF_IT.search(x):
+        near = n in its or n - 1 in its or bool(_ALL_OF_IT.search(x))
+        if not near and about_another(x):
             continue  # another thing in the same notice
-        off = off or bool(_OFF.search(x))
+        if (m := _COURSE.search(x)) and (days := [d for d, _, ok in dates_.mentions(x[m.start():m.end() + 60], issue) if ok and d.weekday() in asked]):
+            begins.append(days[0])  # "8-Week Training Programme 4th January, every Monday 7pm"
+        off = off or near and bool(_OFF.search(x))
         for m in _BEGINS.finditer(x):
             after = x[m.end():m.end() + 60]
-            if m[0].lower() == "from" and not (day and printed(day, x)):
+            if m[0].lower() == "from" and not (day and printed(day, x)) and not _CLASSES.search(x[:m.start()]):
                 continue  # "envelopes for 2027 from 3rd January"
             told = dates_.mentions(after, issue)
             if days := [d for d, _, ok in told if ok]:
-                begins.append(days[0])
+                begins += days[:1] if near or days[0].weekday() in asked else []
+            elif not near:
+                continue
             elif told and m[0].lower() != "from":
                 off = True  # "resumes Monday 11 January 2026", a year that is over: we cannot say when
             elif m[0].lower() != "from" and (month := re.match(rf"\W*(?:\w+\W+){{0,3}}?({dates_.MONTH})(?!\w)", after, re.I)):
@@ -688,6 +704,8 @@ def _with_its_breaks(when: dict, name: str, day: str, text: str, issue: date, to
 
 
 _NO = r"\bno\W+(?!(?:charge|fee|cost|need|booking|experience|partner|doubt|longer|later|more)\b)(?:(?!(?:for|to|at|during|after|before|with|from)\b)[\w’'-]+\W+){0,5}?"
+_ITSELF = (r"(?=\W*$|\W*[,.;:/&()–-]|\W+(?:in|on|at|this|next|until|till|over|during|for|from|after|before|today|tomorrow|tonight|again|or|and|as|due|because|now|either|class(?:es)?|sessions?|nights?|evenings?|mornings?|groups?|meetings?|club|is|are|will|has|have|christmas|new year"
+           rf"|{dates_.WDW}|{dates_.MONTH}|\d)(?![a-z]))")  # "no Yoga mats" and "no Adoration rota" are not "no Yoga"
 _NEAR_NOW = re.compile(rf"\b(?:this|next|coming|following)\b[^.;]{{0,20}}\b(?:weeks?|weekend|fortnight|month|{dates_.WDW})\b|\bfor the (?:next|moment|time being)\b|\btomorrow\b", re.I)
 _TILL = re.compile(r"\b(?:until|till|over|during|throughout|resum\w+|re-?commenc\w+|for the (?:christmas|holidays?|summer|season))\b", re.I)
 _PAUSE = r"(?:will close|closes|closed|resum\w+|re-?commenc\w+|re-?starts?|returns|will be back|(?:on|taking|having) (?:an?|its|their|our) (?:\w+ )?break)\b"
@@ -706,42 +724,53 @@ def _told_off(name: str, when: dict, own: list[str], found: list[list[str]], iss
     if "note" in when or "from" in when or not acts:
         return ""
     what, here = "|".join(map(re.escape, sorted(acts))), _squeeze(" ".join(own))
-    off, stops, its = re.compile(rf"{_NO}(?:{what})\b", re.I), re.compile(rf"\b(?:{what})\b(?:\W+[\w’'-]+){{0,6}}?\W+{_PAUSE}", re.I), re.compile(rf"\b(?:{what})\b", re.I)
+    off, stops, its = re.compile(rf"{_NO}(?:{what})\b{_ITSELF}", re.I), re.compile(rf"\b(?:{what})\b(?:\W+[\w’'-]+){{0,6}}?\W+{_PAUSE}", re.I), re.compile(rf"\b(?:{what})\b", re.I)
     on = {date.fromisoformat(d) for d in when.get("dates") or [when.get("date")] if d}
     mine = {d.weekday() for d in on} | {dates_.NAMES.index(d) for d in [*when.get("weekly", ()), *when.get("monthly", "").split()[-1:]] if d in dates_.NAMES}
     names = lambda text: {w for w in map(_squeeze, re.findall(r"[A-ZÁÉÍÓÚ][\w’'-]{3,}", text)) if not _ANY_PLACE.search(w) and w not in ("year", "chapel", "churches") and not re.search(rf"^(?:{dates_.WDW}|{dates_.MONTH})$", w, re.I)}
     its_place = names(re.sub(rf"(?i)\b(?:{what})\b", " ", name))
+    where = its_place or {w for m in _IN_A_PLACE.finditer(" ".join(own)) for w in names(m[1])}
+    that_day = re.compile(rf"\b(?:{'|'.join(dates_.NAMES[d] for d in mine)})(?:.s)? (?:(?:morning|afternoon|evening|night) )?(?:class|session|meeting|group)\b", re.I)  # "The Monday evening class is cancelled"
+    usual = re.compile(r"eucharist\w*|holy|blessed|the|our|any|more|such|further|usual|normal|regular|weekly|parish|public|no|please|note|notice|all|this|that|to|is|be|and|or|of|for|as|due")
     for box in found:
         for x in _statements(box):
             if (len(x) > 260 or len(notices_.DAY.findall(x)) > 4) and (n := next((n for n, l in enumerate(box) if off.search(l) and len(l) < 160), None)) is not None:  # a table: its line, and the day over it
                 x = " ".join(box[next((k for k in range(n, max(n - 4, -1), -1) if notices_.DAY.search(box[k])), n):n + 1])
             if len(x) > 260 or _squeeze(x) in here:
                 continue
-            called_off = off.search(x) or (m := _CHANGED.search(x)) and any(abs(m.start() - k.start()) < 80 for k in its.finditer(x))
+            called_off = off.search(x) or (m := _CHANGED.search(x)) and (any(abs(m.start() - k.start()) < 80 for k in its.finditer(x)) or not on and mine and not _acts(x) and bool(that_day.search(x)))
             if not called_off and (on or not stops.search(x) or its_place and not any(w in _squeeze(x) for w in its_place)):
                 continue  # "Adoration resumes on 11th January" is about the weekly one, and in that church
-            if (m := off.search(x)) and any(w not in here and w not in _squeeze(name) and not re.fullmatch(r"eucharist\w*|holy|blessed|the|our|any|more|such|further|usual|normal|regular|weekly|parish|public", w) for w in map(_squeeze, re.split(r"\b(?:no|or|and|nor)\b|[,/&]", m[0], flags=re.I)[-1].split()[:-1])):
-                continue  # "no evening Rosary on the webcam" is not the Rosary on the Coast
+            m = off.search(x)
+            of = re.split(r"\b(?:no|or|and|nor)\b|[,/&]", m[0], flags=re.I)[-1].split()[:-1] if m else [w for k in list(its.finditer(x))[:1] for w in re.split(r"[.,;:/&()–-]|\b(?:no|or|and|nor)\b", x[:k.start()], flags=re.I)[-1].split()[-2:]]
+            if any(w and w not in here and w not in _squeeze(name) and not usual.fullmatch(w) for w in map(_squeeze, of)):
+                continue  # "no evening Rosary on the webcam" is not the Rosary on the Coast, "Chair Yoga is cancelled" not the Yoga
             places = {w for m in _IN_A_PLACE.finditer(x) for w in names(m[1])}
-            if places and its_place and not any(w in _squeeze(name) or w in here for w in places):
+            if places and where and not any(w in _squeeze(name) or w in here for w in places):
                 continue  # in another church
             dated = lambda text: {d for d, _, ok in dates_.mentions(text, issue) if ok}
-            days, named, till = dated(x), _weekdays(x), list(_TILL.finditer(x))
+            days, till = dated(x), list(_TILL.finditer(x))
+            named = _weekdays(x[:till[0].start()] if till else x)
+            if till and named and mine and not named & mine and not days:
+                continue  # "Children's Yoga on Saturdays is cancelled until February"
             if days and max(days) < today:
                 continue
-            back = dated(x[till[-1].start():]) if till else set()  # "no Bingo on 27th December, postponed until January 3rd": then it is on
+            back = dated(x[(till[-1] if till else k).start():]) if till or (k := stops.search(x)) else set()  # "no Bingo on 27th December, postponed until January 3rd": then it is on
             if back and max(back) <= today:
                 continue
             if on:
                 hit = bool(on & (days - back)) or bool(back) and min(days - back, default=min(on)) <= min(on) < max(back) or not days and bool(_NEAR_NOW.search(x)) and (min(on) - issue).days < 8 and (not named or bool(named & mine))
             else:
-                hit = bool(till) or any(d >= today and d.weekday() in mine for d in days) or not days and (bool(named & mine) if named else bool(_NEAR_NOW.search(x)))
+                hit = bool(till or back) or any(d >= today and d.weekday() in mine for d in days) or not days and (bool(named & mine) if named else bool(_NEAR_NOW.search(x)))
             if hit:
                 return re.sub(r"\s*[….*_=-]{4,}\s*", " ", x).strip()
     return ""
 
 
-_SHUT = re.compile(r"\b((?:[\w’'.-]+\s+){0,3}(?:centre|center|hall))\b[^.;]{0,60}\b(?:clos(?:e|es|ed|ing)|shut|re-?open\w*)\b", re.I)
+_HALL = r"((?:[\w’'.-]+\s+){0,3}(?:centre|center|hall))\b"
+_SHUT = re.compile(rf"\b{_HALL}(?:(?!\b(?:centre|center|hall)\b)[^.;]){{0,60}}\b(?:clos(?:e|es|ed|ing)|shut|re-?open\w*)\b|\bno (?:\w+ )?(?:class(?:es)?|activities|groups?|clubs?|meetings?|events?|sessions?) (?:will be held |will take place )?(?:in|at) {_HALL}"
+                   rf"|\b(?:class(?:es)?|activities|groups|clubs|meetings|events|sessions) (?:in|at) {_HALL} (?:are|is|will be|have been|has been) (?:now )?(?:cancell?ed|suspended|postponed|off)\b", re.I)
+_FOR_NOW = re.compile(r"\buntil further notice\b|\b(?:over|for|during|until|till) (?:the )?(?:christmas|new year|holidays?|festive|summer|easter)\b|\b(?:this|next|the coming) (?:week|month)\b", re.I)
 
 
 def _hall_shut(name: str, when: dict, n: int, own: list[str], found: list[list[str]], issue: date, today: date) -> str:
@@ -751,13 +780,14 @@ def _hall_shut(name: str, when: dict, n: int, own: list[str], found: list[list[s
     text = f"{name} {' '.join(own)}"
     for k, box in enumerate(found, 1):
         for x in _statements(box):
-            days = [d for d, _, ok in dates_.mentions(x, issue) if ok] if len(x) < 260 and (m := _SHUT.search(x)) else []
-            if not days or not today < max(days) < issue + timedelta(days=60) or _squeeze(x) in _squeeze(text):
+            m = _SHUT.search(x) if len(x) < 260 else None
+            days = [d for d, _, ok in dates_.mentions(x, issue) if ok] if m else []
+            if not m or not (today < max(days) < issue + timedelta(days=60) if days else _FOR_NOW.search(x)) or _squeeze(x) in _squeeze(text):
                 continue
-            words = re.findall(r"[^\W\d_]+", m[1])
+            words = re.findall(r"[^\W\d_]+", re.split(r"\b(?:the|our|and)\b", m[1] or m[2] or m[3], flags=re.I)[-1])
             words = [w for w in words if w.lower() not in ("the", "our", "and", "office", "that", "this")]
             if len(words) < 2:  # "The centre will be closed": which one, says the heading
-                words = re.findall(r"[^\W\d_]+", next(iter(re.findall(r"(?:[^\W\d_]+\W+){1,3}(?:centre|center|hall)\b", box[0], re.I)), m[1]))
+                words = re.findall(r"[^\W\d_]+", next(iter(re.findall(r"(?:[^\W\d_]+\W+){1,3}(?:centre|center|hall)\b", box[0], re.I)), m[1] or m[2] or m[3]))
             its = len(words) > 1 and (re.search(rf"\b{words[-2]}\s+(?:\w+\s+)?{words[-1]}\b", text, re.I) or len(words) > 2 and re.search(rf"\b{''.join(w[0] for w in words[-3:]).upper()}\b", text))
             if its or k in (n, n - 1) and re.search(r"\bwhat.?s on\b|\bactivities\b|\bclasses\b|\btimetable\b", " ".join(box), re.I):
                 return re.sub(r"\s+what.?s on\b.*", "", x, flags=re.I).strip()
@@ -854,14 +884,15 @@ def events(notices: list[dict], issue: date, answer: str, today: date) -> list[d
 
 
 _MASS = re.compile(r"\bmass(?:es)?\b(?! (?:& |and )?(?:rocks?|bouquets?|\w+ blessing))|\blay.?led\b|\bliturgy of the word\b|\baifreann\b", re.I)
-_MORE_THAN_MASS = re.compile(r"\b(?:bishop.?s?|visits?|(?:morning|evening|night) prayer|graveyards?|cemetery|graves|healing|anointing|remembrance|memorial|memory|relics?|blessing|outdoor|mass rock|jubilee|youth|children.?s|famil\w+|famil(?:y|ies)|students?|teenage\w*|special needs|gospel|carols?|choir|crib|nativity|"
-                             r"rosary|adoration|exposition|novena|triduum|devotion|benediction|holy hour|reconciliation|penitential|tea|coffee|breakfast|refreshments|latin|syro|malabar|polish|filipino|ordination|launch|opening|centenary|anniversary of)\b", re.I)
+_MORE_THAN_MASS = re.compile(r"\b(?:thanksgiving|appreciation|ta[ií]z[eé]|contempl?ative|sensory|autis\w*|for the sick|(?:first|1st) (?:holy )?communions?|confirmations?|portuguese|spanish|ukrainian|italian|brazilian|nigerian|african|lithuanian|inaugural|bicentenn\w+|centenn\w+|farewell|retire\w*|installation|induction"
+                             r"|dedication|(?:padre|st\.?) pio|peregrine|of (?:the )?(?:last )?lights?|party|talks?|midnight|welcom\w+ the new year|cluster|members past|emigrants?|harvest|animals|pets|couples|volunteers|helpers|who (?:minister|help)|bishop.?s?|visits?|(?:morning|evening|night) prayer|graveyards?|cemetery|graves|healing|anointing|remembrance|memorial|memory|relics?|blessing|outdoor|mass rock|jubilee|youth|children.?s|famil\w+|famil(?:y|ies)|students?|teenage\w*|special needs|gospel|carols?|choir|crib|nativity|"
+                             r"rosary|adoration|exposition|novena|triduum|devotion|benediction|holy hour|reconciliation|penitential|teas?|hospitality|coffee|breakfast|refreshments|latin|syro|malabar|polish|filipino|ordination|launch|opening|centenary|anniversary of)\b", re.I)
 _NOT_ONE = re.compile(r"^\W*(?:christmas |parish |general |polish )?(?:confessions?|reconciliation)\b(?!.*\bservice)|^\W*(?:sacrament of )?bapti[sz]ms?\b(?!.*(?:meeting|course|class|preparation|talk|celebration|evening|night|information|programme))"
                       r"|^\W*(?:(?:important|upcoming|other) )?(?:dates? for (?:the|your) diar\w+|events?|notices?|dates?)(?: events?)?\W*$|\btime ?tables?\b|\bobligatory\b|\bchristmas (?:mass novenas?|novena mass(?:es)?)\b|^\W*(?:new )?servers?\b|\baltar society\b|\b(?:cleaning|flowers?) (?:rota|roster|team|group)s?\b|\b(?:mass intentions?|visitation of (?:the )?sick|sick calls|(?:first )?(?:friday|thursday) calls|altar ?serve\w*|volunteers?\W*$|(?:bucket|church gate) collection|communion service|with (?:holy )?communion|collection\W*$|envelopes?|open for (?:private )?prayer|bookstand)\b", re.I)
 
 
 _COMMITTEE = re.compile(r"\bboards? of management\b|\bcore (?:groups?|teams?)\b|\bp\.?p\.?c\.? (?:will )?meets?\b|\b(?:readers|ministers|sacristans)[’']? (?:of the (?:word|eucharist) )?meetings?\b|\bchurch cleaning\b|\bcleaning (?:of )?the church\b|\b(?:parish|pastoral|finance|liturgy|safety|safeguarding|fundraising|building|cemetery|graveyard)\b[\w\s&-]{0,24}\b(?:council|committee|planning|team)\b(?:[\w\s&-]{0,16}\bmeetings?\b|\W*$)|\b(?:committee|finance|trustees.?) meetings?\b|\bmeetings? of (?:the )?(?:parish|pastoral|finance|liturgy)[\w\s]{0,24}\b(?:council|committee)\b"
-                        r"|\bcommittee(?: a\.?g\.?m\.?)?\W*$|\bp\.?p\.?c\.? meetings?\b|\bliturgy (?:group|team)\b", re.I)
+                        r"|\bcommittee(?: a\.?g\.?m\.?)?\W*$|\bp\.?p\.?c\.? meetings?\b|(?<!children.s )\bliturgy (?:group|team)\b", re.I)
 _A_DRAW = re.compile(r"\b(?:draws?|raffles?|\d{3,4} club)\b", re.I)
 _MORE_THAN_A_DRAW = re.compile(r"\b(?:bingo|quiz|danc\w+|concert|party|fair|fayre|sale|market|coffee|tea|lunch|dinner|cards?|whist|race|show|music\w*|social|c[eé]il[ií]|barbecue|bbq|walk|run|disco|variety|gala|(?<!bonus )ball|carols?|service|swim|cycle|tractor\w*|lighting)\b", re.I)
 _LATE = re.compile(r"\b(?:the late|late of|anniversary|r\.?i\.?p|month.?s (?:mind|memory)|deceased|repose)\b", re.I)
@@ -876,8 +907,8 @@ def owner_leaves_out(name: str, text: str) -> bool:
     """Frank's list: support groups, the parish's own committees, draws and lotto, ordinary Masses, names of the dead."""
     own = next((x for x in notices_.sentences(text) if printed(name, x)), name)
     help_ = lambda words: notices_.SUPPORT.search(words) or gate_._HELP.search(words) or _SUPPORT.search(words)
-    return bool(help_(name) or _AFFECTED.search(own) or help_(own) and not (gate_._act(name) and not re.search(r"\b(?:meetings?|groups?)\W*$", name, re.I)) or (gate_._GROUPS.search(name) or _COMMITTEE.search(name)) and not gate_._INVITED.search(text)
-                or gate_.NAMES.search(name) or _for_whom(name, set()) != name and _LATE.search(own) and (_MASS.search(name) or _PRAYED.search(name)) or _MASS.search(name) and not _MORE_THAN_MASS.search(name) or _NOT_ONE.search(name)
+    return bool(help_(name) or _AFFECTED.search(own) or help_(own) and not (gate_._act(name) and not re.search(r"\b(?:meetings?|groups?)\W*$", name, re.I)) or (gate_._GROUPS.search(re.sub(r"\bchildren.s liturgy(?: group)?\b", " ", name, flags=re.I)) or _COMMITTEE.search(name)) and not gate_._INVITED.search(text)
+                or gate_.NAMES.search(name) or _for_whom(name, set()) != name and _LATE.search(own) and (_MASS.search(name) or _PRAYED.search(name)) or _MASS.search(name) and not _MORE_THAN_MASS.search(name) or _NOT_ONE.search(name) and not (_MASS.search(name) and re.search(r"\b(?:thanksgiving|appreciation)\b", name, re.I))
                 or (gate_._DRAW.search(name) or _A_DRAW.search(name)) and not _MORE_THAN_A_DRAW.search(name))
 
 
@@ -1028,13 +1059,32 @@ def _one_card(made: list[dict]) -> list[dict]:
     return out
 
 
+_TWO = re.compile(rf"\b(1st|first|2nd|second|3rd|third)\s*(?:,|&|and|\+|/)\s*(2nd|second|3rd|third|4th|fourth|last)\s+({dates_.WDW})(?![a-rt-z])", re.I)
+
+
+def _monthly(which: str, weekday: str, text: str) -> str | None:
+    """"1st & 3rd saturday" when that is printed, else "first saturday". which "": only two will do."""
+    for m in _TWO.finditer(text):
+        a, b = (next(w for w, forms in _ORDER.items() if re.fullmatch(forms, m[n], re.I)) for n in (1, 2))
+        if dates_.NAMES.index(weekday) in _weekdays(m[3]) and which in ("", a, b):
+            return " & ".join(_ORDER[w].split("|")[-1] for w in (a, b)) + f" {weekday}"
+    return f"{which} {weekday}" if which else None
+
+
+_FAMILIES = re.compile(r"(?:^|[\s,;:–-]+)(?:[A-ZÁÉÍÓÚ][\w’'-]+, )*[A-ZÁÉÍÓÚ][\w’'-]+ (?:&|and) [A-ZÁÉÍÓÚ][\w’'-]+ [Ff]amil(?:y|ies)\W*$")
+_INTENTIONS = re.compile(r"\bmass intentions\b", re.I)
+_STARS = re.compile(r"[*_=~•·.…-]{6,}")
+
+
 def _clean(name: str, lines: list[str], quote: str, prayer: bool, listed: bool, ordinary: set[str]) -> tuple[str, list[str], str]:
     """(name, words, what is told of it when its words cannot be shown): no names of the dead or of those prayed for, no winners, no support groups."""
     of_a_mass = re.search(r"\b(?:mass(?:es)?|vigil|intentions?)\b", " ".join(lines), re.I)
     name = _for_whom(name, ordinary) if prayer else name
     name = _MEMORY.sub("", name).strip(" ,;:") or name
+    quote = "" if _INTENTIONS.search(quote) else quote
     asked = bool(quote) and _said(quote, " ".join(lines))
-    lines = [x for l in lines if not (of_a_mass and _names_only(l)) if (x := _no_support(l)) and not (_SUPPORT.search(x) and len(x) < 60)]
+    lines = [_STARS.sub(" ", _FAMILIES.sub("", l) if of_a_mass else l).strip() for l in lines if not _INTENTIONS.search(l)]
+    lines = [x for l in lines if l and not (of_a_mass and _names_only(l)) if (x := _no_support(l)) and not (_SUPPORT.search(x) and len(x) < 60)]
     lines = [x for l in _MEMORY.sub("", "\n".join(lines)).split("\n") if (x := re.sub(r"^\W*[,.]\s*", "", l)).strip()]
     lines = gate_.without_names(lines)
     if any(map(_of_somebody, notices_.sentences(" ".join(lines)))):
@@ -1062,6 +1112,9 @@ def tidied(card: dict, ordinary: set[str]) -> dict | None:
     if told and told != card["heading"] or len(_squeeze(name)) < 4:
         return None  # nothing is left that names nobody
     return {**card, "heading": name, "lines": card["lines"] if told else lines}
+
+
+_GOES_ON = re.compile(rf"\b(?:every|each|weekly|monthly|daily|month|weeks?|meets?|during|on sale|(?:mon|tues|wednes|thurs|fri|satur|sun)days?|{dates_.MONTH})\b", re.I)
 
 
 def cards(key: str, issue: date, notices: list[dict], answer: str, today: date, ordinary: set[str] | None = None) -> list[dict] | None:
@@ -1101,6 +1154,10 @@ def cards(key: str, issue: date, notices: list[dict], answer: str, today: date, 
                 continue  # "St Mary's Church, Tuesdays 11am": for what?
         if when.get("note") == SEE and not _says_more(about, title):
             continue  # "Tap to read when it is on", and then only the heading again
+        if when.get("note") == SEE and (today - issue).days > 7 and notices_.R_TIME.search(about) and not (_weekdays(about) or dates_.mentions(about, issue) or _GOES_ON.search(about)):
+            continue  # "Adoration 5.45pm" out of last week's timetable
+        if when.get("until") and when["date"] < today.isoformat() and re.search(r"\b(?:pilgrimages?|trips?|tours?|holidays?|camino|cruise|bus)\b", title, re.I):
+            continue  # it has left
         title = title[:1].upper() + title[1:]
         kind = "prayer" if notices_.PRAYER.search(title) else "keep"
         made.append(dict(parish=key, issue=issue.isoformat(), kind=kind, group=cards_.group(f"{title} {about}", kind), when=when, heading=title,
@@ -1117,7 +1174,7 @@ def cards(key: str, issue: date, notices: list[dict], answer: str, today: date, 
                      or "note" in c["when"] and "note" in k["when"] and k["box"] == c["box"] and c["quote"] and k["quote"] == c["quote"]), None)
         if not twin:
             out.append(c)
-        elif twin["box"] == c["box"] and twin["when"] == c["when"] and not (twin["told"] or c["told"]):  # "Exposition 4pm" and "Exposition and Rosary 6pm" of one day
+        elif (twin["box"] == c["box"] or acts(c) - acts(twin)) and twin["when"] == c["when"] and not (twin["told"] or c["told"]):  # "Exposition 4pm" and "Exposition and Rosary 6pm" of one day
             twin["lines"] = twin["lines"] + [l for l in c["lines"] if l not in twin["lines"]]
     for c in out:
         del c["box"], c["told"], c["quote"]
