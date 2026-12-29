@@ -17,6 +17,7 @@ import os
 import re
 import sys
 import tempfile
+from collections import Counter
 from datetime import date, datetime, timedelta, timezone
 from difflib import get_close_matches
 from pathlib import Path
@@ -200,7 +201,7 @@ def day_of(say: str, quote: str, about: str, issue: date, today: date) -> dict |
                 return False
             if d.day in numbers and named:  # "Sat 12th", "13t Dec"; "Friday 11th" in a list under "June 2027"
                 return abs((d - issue).days) < 40 or not months and d.month in months_above
-            return d in above and abs((d - issue).days) < 300 or not numbers and bool(named) and 0 <= (d - issue).days <= 8  # "Tuesday 7.30pm"
+            return d in above and abs((d - issue).days) < 300 or not numbers and bool(named) and 0 <= (d - issue).days <= 7  # "Tuesday 7.30pm"
         first, last = days[0], days[-1]
         run = ".." in say and len(days) == 2 or len(days) > 2 and (last - first).days == len(days) - 1 and not all(map(holds, days))  # "11th - 13th December"
         if run:
@@ -283,21 +284,49 @@ def _pieces(quote: str) -> list[str]:
     return [p.strip() for p in re.split(r"\.{3}|…|\s\+\s|\|", quote) if re.search(r"\w", p)]
 
 
-def _other_day_between(when: dict, n: int, at: int, found: list[list[str]], issue: date) -> bool:
+def _other_day_between(when: dict, above: list[str], issue: date) -> bool:
     """The day was taken from a heading further up. Is there another day's heading nearer to the event?"""
     said = {date.fromisoformat(d) for d in when.get("dates") or [when.get("date")] if d}
-    above = [l for b in found[max(0, n - 9):n - 1] for l in b] + found[n - 1][:at]
     for line in reversed(above):
         if notices_.DAY.match(line.lstrip(" *•")) and (days := {d for d, _, ok in dates_.mentions(line[:60], issue) if ok}):
             return bool(said) and not said & days
     return False
 
 
+AGAIN = "\n----\n"  # between a first and a second reading of one newsletter
+
+
+def _with_second(first: list[tuple], second: list[tuple]) -> list[tuple]:
+    """The first reading and what the second one adds: the same thing named in other words is one thing."""
+    def own_words(placed: list[tuple]) -> list[set[str]]:
+        names = [{w for w in map(_squeeze, p[2].split()) if len(w) > 2} for p in placed]
+        shared = {w for w, n in Counter(w for name in names for w in name).items() if n > 2}  # the hall's or the parish's name on every line
+        return [(name - shared) or name for name in names]
+
+    def clock(quote: str) -> set[str]:
+        return {re.sub(r"\D+", "", m[0]).removesuffix("00") for m in notices_.R_TIME.finditer(quote)}
+    out, known = list(first), own_words(first)
+    for (n, lines, name, quote, say), words in zip(second, own_words(second)):
+        for k, there in enumerate(known):
+            m, box, other, said, day = out[k]
+            hours, told = clock(quote), clock(said)
+            if len(words & there) >= 0.6 * min(len(words), len(there)) and (say == day or "?" in (say, day)) and not (hours and told and not hours & told):
+                if day == "?" and say != "?":
+                    out[k] = (m, box, other, quote, say)
+                break
+        else:
+            out.append((n, lines, name, quote, say))
+    return out
+
+
 def events(notices: list[dict], issue: date, answer: str, today: date) -> list[dict]:
     """[{name, when, quote, lines}] for each thing the reader pointed at whose name is really printed there."""
     found, out = boxes(notices), []
     whole = [" ".join(b) for b in found]
-    placed = [(*at, quote, say) for n, name, quote, say in rows(answer) if (at := _place(n, name, quote, found))]
+    placed: list[tuple] = []
+    for turn, reading in enumerate(answer.split(AGAIN)):
+        pointed = [(*at, quote, say) for n, name, quote, say in rows(reading) if (at := _place(n, name, quote, found))]
+        placed = _with_second(placed, pointed) if turn else pointed
     for n, lines, name, quote, say in placed:
         room = [l for b in found[max(0, n - 9):n + 4] for l in b]
         pieces = _pieces(quote)
@@ -305,11 +334,15 @@ def events(notices: list[dict], issue: date, answer: str, today: date) -> list[d
         others = sorted({_line_of(x[2], lines) for x in placed if x[0] == n})
         own = lines if len(others) < 2 else _own_lines(name, quote if real else "", lines, others, room)
         at = _line_of(name, lines)
-        when = day_of(say, " ".join(pieces) if real else "", " ".join([*lines[:at], *own]) if len(others) < 2 else " ".join(lines[:at + 1])[-250:], issue, today)
+        above = [l for b in found[max(0, n - 9):n - 1] for l in b] + lines[:at]
+        month = next((l for l in reversed(above) if len(l.split()) < 9 and re.search(rf"(?<!\w){dates_.MONTH}(?!\w)", l, re.I)), "")  # "Cemetery Masses, June 2027" over a list
+        about = " ".join([*lines[:at], *own]) if len(others) < 2 else " ".join(lines[:at + 1])[-250:]
+        when = day_of(say, " ".join(pieces) if real else "", f"{re.sub(r'[0-9]+', ' ', month)} {about}", issue, today)
         if when is None:
             continue
-        if "note" not in when and len(pieces) > 1 and not any(printed(p, " ".join(own)) for p in pieces if _weekdays(p) or dates_.mentions(p, issue)) \
-                and _other_day_between(when, n, at, found, issue):
+        beside = " ".join(own + [l for b in found[max(0, n - 2):n + 1] for l in b if len(others) < 2])
+        if "note" not in when and len(pieces) > 1 and not any(printed(p, beside) for p in pieces if _weekdays(p) or dates_.mentions(p, issue)) \
+                and _other_day_between(when, above, issue):
             when = {"note": SEE}
         if real and not printed(quote, " ".join(own)):
             own = own + [l for l in room if l not in own and re.search(r"\w", l) and printed(l, quote)][:2]
@@ -401,14 +434,15 @@ def saved(key: str, issue: date) -> str | None:
 
 
 def overlooked(key: str, issue: date, notices: list[dict], answer: str, today: date) -> bool:
-    """Did the free rules see something, sure of itself, that the reader does not list? Then it is worth a second reading."""
+    """Did the free rules see an activity on a certain day that the reader does not list? Then it is worth a second reading.
+    On 28/12/2026 that was 59 of 224 newsletters, and they held every event a second reading of 87 added."""
     try:
         from scripts import whats_on_cards as cards_
     except ModuleNotFoundError:
         import whats_on_cards as cards_
     listed = cards(key, issue, notices, answer, today)
     told = " ".join(" ".join(c["lines"]) + " " + c["heading"] for c in listed)
-    return any(c["sure"] and not printed(c["heading"], told) and not any(printed(k["heading"], " ".join(c["lines"])) for k in listed)
+    return any(c["sure"] and "note" not in c["when"] and gate_._act(c["heading"]) and not printed(c["heading"], told) and not any(printed(k["heading"], " ".join(c["lines"])) for k in listed)
                for c in cards_.build({key: (issue, notices)}, today, gated=True))
 
 
@@ -457,7 +491,7 @@ def read_new(newsletters: dict, store: dict, today: date, ask, keep=lambda: None
                     row, mark, issue = answers.get(k) or {}, stamp(questions[k]), newsletters[k][0].isoformat()
                     if k in got:  # a second reading is added to the first
                         first = row if row.get("stamp") == mark else {}
-                        answers[k] = {"stamp": mark, "issue": issue, "asked": first.get("asked", 0) + 1, "text": "\n".join(t for t in (first.get("text"), got[k]) if t)}
+                        answers[k] = {"stamp": mark, "issue": issue, "asked": first.get("asked", 0) + 1, "text": AGAIN.join(t for t in (first.get("text"), got[k]) if t)}
                         new.add(k)
                     elif row.get("stamp") == mark:
                         row["asked"] += 1

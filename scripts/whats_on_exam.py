@@ -77,7 +77,7 @@ def answers(files: str) -> dict[str, str]:
         for line in Path(path).read_text(encoding="utf-8").splitlines():
             row = json.loads(line)
             key = row["custom_id"].replace("__", ":", 1)
-            out[key] = "\n".join(t for t in (out.get(key), row.get("text")) if t)
+            out[key] = reader.AGAIN.join(t for t in (out.get(key), row.get("text")) if t)
     return out
 
 
