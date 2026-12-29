@@ -172,6 +172,7 @@ _HOURS = re.compile(r"\d{1,2}(?:[:.]\d\d)?\s*(?:[ap]\.?\s?m\.?\s*)?(?:-|–|—|
 
 
 def _weekdays(text: str) -> set[int]:
+    text = re.sub(r"(?<=[a-záéíóú])(?=(?:Mon|Tues|Wednes|Thurs|Fri|Satur|Sun)day)", " ", text)  # "Co. MayoFriday 9th"
     text = re.sub(r"\bwed?n?e?sday\b", "Wednesday", re.sub(r"\bthurday\b|\bthusday\b", "Thursday", text, flags=re.I), flags=re.I)
     if re.search(r"\bevery weekday\b|\bweekdays\b", text, re.I):
         return set(range(5))
@@ -209,7 +210,7 @@ def day_of(say: str, quote: str, about: str, issue: date, today: date) -> dict |
     if days:
         said = re.sub(r"\bnot\b[^).;]{0,24}", " ", quote, flags=re.I)
         near = [issue + timedelta(n) for n in range(-7, 36)]
-        both = {d for d, role, ok in dates_.mentions(said, issue) if ok and not role} | {d for w, n in re.findall(rf"(?<!\w)({dates_.WDW})\.?\s+(\d{{1,2}})(?![\d:.]|\s*[ap]\.?m)", said, re.I) for d in near if d.day == int(n) and d.weekday() == dates_._WD[w.lower()]}
+        both = {d for d, role, ok in dates_.mentions(said, issue) if ok and not role} | {d for w, n in re.findall(rf"(?<!\w)({dates_.WDW})\.?\s+(\d{{1,2}})(?:st|nd|rd|th)?(?![\w:.]|\s*[ap]\.?m|\s*(?:of\s+)?{dates_.MONTH}(?!\w))", said, re.I) for d in near if d.day == int(n) and d.weekday() == dates_._WD[w.lower()]}
         both = {d for d in both if d >= today}
         if len(days) == 1 and len(both) > 1 and days[0] in both:
             return {"note": SEE}  # "Wed 30 Thu 31" over two columns
@@ -336,17 +337,22 @@ def _place(n: int, name: str, quote: str, found: list[list[str]]) -> tuple[int, 
     return None
 
 
+def _said(words: str, text: str) -> bool:
+    """Printed, and its weekday with it."""
+    return printed(words, text) and _weekdays(words) <= _weekdays(text)
+
+
 def _with_its_day(own: list[str], pieces: list[str], day: str, room: list[str], at: int, name: str) -> list[str]:
     """An event's lines and, where they stand in the print, the lines with its day and its hour. at: the event's line in the room."""
     more: set[int] = set()
     told = lambda: " ".join([*own, *(room[k] for k in sorted(more))])
     rest = [w for w in map(_squeeze, name.split()) if len(w) > 3 and w not in _squeeze(told())]  # "Novena of the Cribs, Fieldstown": the line with the place
     for piece in sorted(pieces, key=lambda p: p != day):
-        if len(_squeeze(piece)) < 3 or printed(piece, told()):
+        if len(_squeeze(piece)) < 3 or _said(piece, told()):
             continue
         near = lambda k: abs(k - at)
         for size in range(1, 5):  # the day can be broken over a few lines
-            there = [k for k in range(len(room) - size + 1) if printed(piece, " ".join(room[k:k + size]))]
+            there = [k for k in range(len(room) - size + 1) if _said(piece, " ".join(room[k:k + size]))]
             if not notices_.DAY.search(piece):
                 there = [k for k in there if near(k) < 8 and not any(notices_.DAY.search(room[n]) for n in range(k, k + size) if n not in more)]  # not the hour of another thing
             if there:
@@ -521,9 +527,10 @@ def events(notices: list[dict], issue: date, answer: str, today: date) -> list[d
         table = [k for k, l in enumerate(lines) if _opens_at(l) is not None or notices_.DAY.match(l.lstrip(" *•")) or _FEAST_OPENS.match(l)]
         if len(table) > 3:  # one thing in a week's Masses: its own line, not the others' and not whom they are for
             own = _own_lines(name, quote if real else "", lines, sorted({at, *table, *others}), room)
-        if real and not borrowed and not printed(quote, " ".join(own)):  # its day or its hour stands apart: over it, or under it
+        if real and not borrowed and not _said(quote, " ".join(own)):  # its day or its hour stands apart: over it, or under it
             own = _with_its_day(own, pieces, day, room, len(above), name)
-        out.append(dict(name=name, when=when, quote=" ".join(pieces) if real else "", lines=own, over=above[-8:], box=n, listed=len(table) > 3))
+        its = [p for p in pieces if not (borrowed and p == day)] if real else []  # a day we do not believe is not printed under its name either
+        out.append(dict(name=name, when=when, quote=" ".join(its), lines=own, over=above[-8:], box=n, listed=len(table) > 3))
     return out
 
 
@@ -552,7 +559,7 @@ def owner_leaves_out(name: str, text: str) -> bool:
 _JOINS = {"and", "&", "of", "the", "at", "in", "on", "for", "with", "to", "from", "a", "an", "by", "or"}
 _SMALL = {"christian", "unity", "peace", "memory", "tree", "deceased", "members", "families", "vocations", "holy", "souls", "faithful", "departed", "new", "year"}  # not names, though printed with a capital
 _PAIR = re.compile(r"(?<![\w’'.])[A-ZÁÉÍÓÚ][a-záéíóú’']+ (?:&|and) [A-ZÁÉÍÓÚ][a-záéíóú’']+ (?:(?:Mc|Mac|O[’'.]?|Ní|Ó) ?)?[A-ZÁÉÍÓÚ][\w’'-]+")
-_NOT_PEOPLE = re.compile(r"\b(?:sts?|ss|saint|our|lady|holy|church\w*|parish\w*|dioceses?|communit\w+|chapel|school|centre|hall|office|chaplet|rosary|communion|confessions?|adoration|exposition|benediction|mass|hour|prayers?|new year|council\w*|mercy|blessed|sacrament|society|\w+day|groups?|clubs?|class(?:es)?|choirs?|teams?|toddlers?|parents?|famil\w+|novenas?|devotions?|vocations?|music|art|crafts?|tea|coffee)\b", re.I)
+_NOT_PEOPLE = re.compile(r"\b(?:sts?|ss|saint|our|lady|holy|church\w*|parish\w*|dioceses?|communit\w+|chapel|school|centre|hall|office|chaplet|rosary|communion|confessions?|adoration|exposition|benediction|mass|hour|prayers?|new year|council\w*|mercy|blessed|sacrament|society|\w+day|groups?|clubs?|class(?:es)?|choirs?|teams?|toddlers?|parents?|famil\w+|novenas?|devotions?|vocations?|music|art|crafts?|tea|coffee|street|road|park|avenue|lane|drive|terrace|place|square|court|gardens|villas?|estate|crescent|bridge|hill|grotto|hospital|house|lodge|primary|national|college|gaa|memorial|cup|first|next|last|every|each|immaculate|mother|queen|virgin|magdal\w+|god|jesus|christ|lord|father|fr|sr|amen|please|thank\w*|join|come|tel|phone|mob\w*|e-?mail|the|this|that|all|any|for|from|with|and|our|we|you|your|he|she|it|is|was|will|may|let|if|as|at|in|on|to|by|there|these|they|when|who|what|where|christmas|advent|easter|lent|feast|gospel|psalm)\b", re.I)
 _DEAD = re.compile(r"\blate of\b|\bdeceased also\b|\balso remember\b|\bR/D\b|\basked to pray for\b|\brest in (?:the )?peace\b", re.I)
 _KIN = re.compile(r"\b(?:his|her|their) (?:late )?(?:wife|husband|parents|sons?|daughters?|brothers?|sisters?|mother|father)\b", re.I)
 _CHURCH_WORDS = {"church", "cathedral", "chapel", "oratory", "st", "sts", "ss", "saint", "our", "lady", "blessed", "sacrament", "sacred", "heart", "immaculate", "conception", "parish", "side", *_JOINS}
@@ -568,22 +575,27 @@ Lorraine Louise Lucy Luke Madge Maeve Maggie Mai Maire Mairead Maisie Majella Ma
 Mona Monica Moira Myra Nan Nancy Neil Ned Nell Nellie Niall Niamh Nicholas Nicola Noel Noelle Nora Noreen Nuala Oliver Orla Oisin Owen Packie Paddy Padraic Padraig Pamela Paschal Pat Patricia Patrick Patsy Paul Paula Pauline Peadar Peg Peggy
 Peter Phil Philip Philomena Phyllis Rachel Ray Raymond Rebecca Richard Rita Robert Roger Roisin Ronan Rory Rosaleen Rose Rosemary Ruth Sadie Sally Sam Samuel Sandra Sarah Seamus Sean Shane Sharon Sheila Sinead Siobhan Stephanie Stephen Steven
 Susan Sylvia Tadhg Teresa Terence Terry Tess Theresa Therese Thomas Tim Timmy Timothy Tina Tom Tommy Tony Una Valerie Vera Veronica Victor Vincent Walter William Willie Winnie Yvonne""".split())
-_NAMED = re.compile(r"(?<![\w’'])([A-ZÁÉÍÓÚ][a-záéíóú]+)(?: [A-Z]\.?)? (?:(?:Mc|Mac|O[’'.]?|N[íi]|Ó|U[íi]|[Dd]e) ?)?([A-ZÁÉÍÓÚ][a-záéíóú’'-]+)(?:[A-Z][a-záéíóú]+)?(?![\w])")
-_TITLED = re.compile(r"\b(?:fr|father|sr|sister|br|brother|revd?|deacon|(?:arch)?bishop|canon|mgr|msgr|dr|mrs?|ms|pope|sts?|ss|saints?|blessed|bl|venerable|naomh|contact|ring|call|phone|text|email|with|by|from|via|presents?|featuring|speakers?)\b[\s.:,]*$", re.I)
-_HOLY = re.compile(r"\b(?:matt talbot|carlo acutis|frank duff|edel quinn|nano nagle|oliver plunkett|john paul|francis xavier|catherine mcauley|edmund rice|mary (?:mac|mc)kill\w+|(?:mary|joseph|john|anne|james|mark|michael|patrick|paul|peter|thomas|anthony|martin) "
-                   r"(?:immaculate|mother|queen|virgin|most|help\w*|magdal\w+|of|the|and|vianney|baptist|bosco|street|road|park|avenue|memorial|cup|national|primary|high|gaa|house|villas?|terrace|place|square|hospital|nursing))\b", re.I)
-
-
-def _persons(text: str) -> list[re.Match]:
-    """The people named, but not those to ring, nor the priest or the speaker."""
-    return [m for m in _NAMED.finditer(text) if m[1].translate(_ACCENTS) in _FIRST and not _NOT_PEOPLE.search(m[2]) and not _HOLY.match(m[0]) and not dates_._M.get(m[2].lower()) and not _TITLED.search(text[:m.start()][-20:])]
+_NAMED = re.compile(rf"(?<![\w’'])(?:{'|'.join(sorted(_FIRST, key=len, reverse=True))})(?: [A-Z]\.?)? (?:(?:Mc|Mac|O[’'.]?|N[i]|O|U[i]|[Dd]e) ?)?([A-Z][a-z’'-]+)(?:[A-Z][a-z]+)?(?![\w])")
+_TITLED = re.compile(r"\b(?:fr|father|sr|sister|br|brother|revd?|deacon|(?:arch)?bishop|canon|mgr|msgr|dr|mrs?|ms|pope|sts?|ss|saints?|blessed|bl|venerable|naomh|contact|ring|call|phone|text|email|with|by|from|via|presents?|featuring|speakers?|legion of)\b[\s.:,]*$|\b(?:sts|ss|saints)\b\.? \w+(?: \w+)? (?:&|and)\s*$", re.I)
+_HOLY = re.compile(r"\b(?:matt talbot|carlo acutis|frank duff|edel quinn|nano nagle|oliver plunkett|john paul|francis xavier|catherine mcauley|edmund rice|mary (?:mac|mc)kill\w+|john (?:vianney|baptist|bosco)|martin de porres)\b", re.I)
 
 
 _ACCENTS = str.maketrans("ÁÉÍÓÚáéíóú", "AEIOUaeiou")
 
 
+def _persons(text: str) -> list[re.Match]:
+    """The people named, but not those to ring, nor the priest or the speaker."""
+    return [m for m in _NAMED.finditer(text.translate(_ACCENTS)) if not _NOT_PEOPLE.search(m[1]) and not _HOLY.match(m[0]) and m[1].lower() not in dates_._M and not _TITLED.search(text[:m.start()][-24:])]
+
+
 def _people(text: str) -> bool:
     return bool(_DEAD.search(text) or _KIN.search(text) or _persons(text)) or any(not _NOT_PEOPLE.search(m[0]) for m in _PAIR.finditer(text))
+
+
+def _names_only(line: str) -> bool:
+    """"* Quill & Ivy Plume, Fern Road": whom a Mass is for, printed under it."""
+    words = re.findall(r"[^\W\d_]{3,}", line)
+    return bool(_persons(line)) and not gate_._GO.search(line) and (bool(_KIN.search(line)) or sum(w[0].isupper() for w in words) >= 0.75 * len(words))
 
 
 def _for_whom(text: str, ordinary: set[str]) -> str:
@@ -663,13 +675,19 @@ def cards(key: str, issue: date, notices: list[dict], answer: str, today: date, 
         if not all(kept):  # only what is printed: the name stops at the first word that is not, or goes on after it
             first = kept.index(False)
             name = (" ".join(name.split()[:first]) if first > 1 else " ".join(w for w, ok in zip(name.split(), kept) if ok)).strip(" ,;:")
-        lines, quote, told, when = gate_.without_names(e["lines"]), e["quote"], "", dict(e["when"])
+        of_a_mass = re.search(r"\b(?:mass(?:es)?|vigil|intentions?)\b", text, re.I)
+        lines = gate_.without_names([l for l in e["lines"] if not (of_a_mass and _names_only(l))])
+        quote, told, when = e["quote"], "", dict(e["when"])
         if any(map(_DEAD.search, lines)):
             lines = [x for x in notices_.sentences(" ".join(lines)) if not _DEAD.search(x)]
         about = " ".join(lines)
         near = next((x for x in notices_.sentences(about) if quote and printed(quote, x)), "")
         if "note" not in when and gate_._NONE_ON.search(near) and not gate_._AGAIN.search(about):
             when = {"note": "a change: read the notice", **({"at": when["date"]} if "date" in when else {})}  # "There will be no bingo on Friday 1st January"
+        if (prayer or e["listed"]) and _people(about):  # the sentences that name somebody are left out, when the rest still says it
+            rest = [x for x in notices_.sentences(about) if not _people(x)]
+            if quote and printed(quote, " ".join(rest)) and printed(name, " ".join(rest), 0.5):
+                lines, about = rest, " ".join(rest)
         if not lines or not printed(name, about, 0.5) or gate_.NAMES.search(about) or (prayer or e["listed"]) and (_people(about) or any(map(gate_.names_row, lines))):
             told = quote  # out of a Mass list: its own words are clearer, and they name nobody
             lines = [f"{name}: {quote}" if quote else name]
