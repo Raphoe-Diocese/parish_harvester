@@ -134,3 +134,26 @@ def test_unread_newsletter_hides_old_rows_and_shared_ones_are_one_section():
     joined = cd.join_same([dict(paper, name="Fernhill"), dict(paper, name="Oakhill"),
                            dict(paper, name="Tallow", words=["a"] * 200)])
     assert [p["name"] for p in joined] == ["Fernhill / Oakhill", "Tallow"]
+
+
+def test_a_page_of_sponsors_is_left_out_but_not_the_parish():
+    ads = [_box(f"Quill Builders {n} 087 000 01{n:02d}") for n in range(9)]
+    rows, out = cn.from_notices(ads + [_box("Plume Stores 087 000 0201"), _box("Parish Office 087 000 0202"),
+                                       _box("Fennel GAA Club 087 000 0203"), _box("Tallow 087 000 0204", page=2)])
+    assert sorted(r["value"] for r in rows) == ["087 000 0202", "087 000 0203", "087 000 0204"] and out == 10
+
+
+def test_picture_under_a_web_address_is_unreadable_and_every_pdf_gets_a_section(tmp_path):
+    pymupdf = pytest.importorskip("pymupdf")
+    path = tmp_path / "parishes" / "raphoe" / "quillham-full.pdf"
+    path.parent.mkdir(parents=True)
+    doc = pymupdf.open()
+    page = doc.new_page()
+    page.insert_image(page.rect, pixmap=pymupdf.Pixmap(pymupdf.csRGB, (0, 0, 8, 8), False), keep_proportion=False)
+    page.insert_text((20, 20), "Quillham http://www.example.ie/wp-content/uploads/2026/12/newsletter-for-the-last-sunday.jpg" * 2,
+                     fontsize=5)
+    doc.save(path)
+    news = cd.read_newsletters(tmp_path, tmp_path / "none.json")
+    shown = cd.render_diocese(cd.build_model({"pages_seen": {}, "dioceses": {}}, office={}, newsletters=news)
+                              ["dioceses"]["raphoe"], "2026-12-29")
+    assert "Quillham" in shown and "could not be read" in shown and "quillham-full.pdf" in shown

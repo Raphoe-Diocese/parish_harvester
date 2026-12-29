@@ -265,6 +265,30 @@ _LEFT_OUT = re.compile(
     r"(?:part|full)[- ]time (?:position|post|role)", re.I)
 
 
+# trades, as an advert names them: in a number's own line, or its web address
+_TRADE = re.compile(
+    r"builder|construction|joinery|carpentry|insulation|plumbing|heating|gutter|roofing|\bsolar\b|electrical|engineering|"
+    r"\bmotors?\b|\btaxis?\b|\bbuses\b|coach hire|\bhire\b|veterinary|dental|dentist|optician|hearing|pharmacy|clinic\b|"
+    r"insurance|financial|pension|mortgage|credit union|cleaners|valeting|\bcycles\b|supplies|supermarket|supervalu|centra\b|"
+    r"furniture|flooring|kitchens|wardrobe|windows|glazing|hardware|florist|flowers by|butcher|bakery|hairdress|barber|"
+    r"beauty|boutique|trainer|driving school|montessori|cr[eè]che|pre-? ?school|memorials|headstones|monumental|printers|"
+    r"\bfuels?\b|\bcoal\b|\btyres\b|garage|hotel|restaurant|\bcaf[eé]\b|\bbar\b|auctioneer|solicitor|accountant|"
+    r"undertaker|funeral|takeaway|salon|\bltd\b|restoration|design/|manufacturing|sports goods", re.I)
+# what stays even on a page that is mostly adverts
+_COMMUNITY = re.compile(r"\bclub\b|\bgaa\b|association|\bsociety\b|community (?:centre|council|group)|resource centre|\bfrc\b|frc\.|"
+                        r"\binstitute\b|memorial centre|anonymous|al-?anon", re.I)
+
+
+def advert_pages(notices: list[dict]) -> set[int]:
+    """Pages where many numbers stand beside a trade: a page of sponsors."""
+    count: dict[int, int] = {}
+    for n in notices:
+        lines = n["lines"]
+        if any(contacts_in(line) for line in lines) and _TRADE.search(" ".join(lines)):
+            count[n["page"]] = count.get(n["page"], 0) + sum(bool(contacts_in(line)) for line in lines)
+    return {page for page, k in count.items() if k >= 8}
+
+
 def left_out(label: str, around: str) -> bool:
     return not _KEPT.search(label) and bool(_LEFT_OUT.search(f"{label} {around}"))
 
@@ -285,6 +309,12 @@ def _no_everyday_words(text: str) -> bool:
     return len(words) >= 60 and sum(w in _EVERYDAY for w in words) < 0.02 * len(words)
 
 
+def _covered(page) -> float:
+    """How much of the page is pictures."""
+    return sum(abs((notices_.pymupdf.Rect(i["bbox"]) & page.rect).get_area()) for i in page.get_image_info()) \
+        / abs(page.rect.get_area())
+
+
 def unreadable_pages(path: Path) -> tuple[list[int], int]:
     """([pages that are a picture or scrambled], number of pages)"""
     bad = []
@@ -295,6 +325,8 @@ def unreadable_pages(path: Path) -> tuple[list[int], int]:
             if len(text) < 120:
                 if page.get_images() or len(page.get_drawings()) > 60:
                     bad.append(n)
+            elif len(text) < 300 and _covered(page) >= 0.5:   # a picture under its masthead or web address
+                bad.append(n)
             elif len(tokens) >= 30 and \
                     sum(bool(_WORD.match(t) and _VOWEL.search(t)) for t in tokens) < 0.55 * len(tokens) \
                     or _no_everyday_words(text):
@@ -324,6 +356,7 @@ def from_notices(notices: list[dict]) -> tuple[list[dict], int]:
     """(contacts, how many were left out). One entry per number or address."""
     best: dict[str, tuple[int, int, dict]] = {}
     dropped: set[str] = set()
+    sponsors = advert_pages(notices)
     for order, notice in enumerate(notices):
         # "name@gmail.co / m.": an address broken inside its ending
         lines = re.sub(r"(@[\w.\-]+\.c)\n(om)\b|(@[\w.\-]+\.co)\n(m)\b", lambda m: "".join(x for x in m.groups() if x),
@@ -344,7 +377,10 @@ def from_notices(notices: list[dict]) -> tuple[list[dict], int]:
             end = notices_.ENDS.search(text, e)
             # an advert or a trip says so higher up its box, and its number comes at the foot
             around = f"{heading} {text[max(0, s - 700):end.start() if end else len(text)]}"
-            if left_out(words, " ".join(around.split())):
+            own = text[text.rfind("\n", 0, s) + 1:(text + "\n").find("\n", e)]
+            advert = not _KEPT.search(f"{words} {own}") and not _COMMUNITY.search(f"{words} {own}") \
+                and (notice["page"] in sponsors or bool(_TRADE.search(f"{words} {own}")))
+            if advert or left_out(words, " ".join(around.split())):
                 dropped.add(key)
                 continue
             row = {"kind": kind, "key": key, "value": raw, "label": _shorten(words) or UNNAMED[kind],

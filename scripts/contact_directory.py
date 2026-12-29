@@ -1309,20 +1309,21 @@ def read_newsletters(site: Path, status_path: Path | None = None) -> dict[str, d
             status = {}
         out: dict[str, dict] = {}
         for dio in DIOCESES:
-            idx = _parish_index(dio)
-            known = {key for ent in idx.values() for key in ent["keys"]}
             for pdf in sorted((site / "parishes" / dio).glob("*.pdf")):
                 key = pdf.stem
-                row = status.get(key) or {}
-                if re.search(r"-issue-\d{4}-\d{2}-\d{2}$", key) or (key not in known and not row.get("display_name")):
+                if re.search(r"-issue-\d{4}-\d{2}-\d{2}$", key):
                     continue
+                # "parishoflisburn-full.pdf" is Lisburn's; any other PDF of a parish not on the list still gets a section
+                base = re.sub(r"-full$", "", key)
+                row = status.get(key) or {}
                 page = pdf.with_suffix(".html")
                 if page.exists() and re.search(r'name="pp-holding-page"|\sdata-no-bulletin\s*=\s*["\']1',
                                                page.read_text(encoding="utf-8", errors="replace")):
                     continue
                 reading = contact_newsletters.read(pdf)
-                reading.update(url=f"/parishes/{dio}/{key}.pdf", date=_newsletter_date(row, page),
-                               name=html.unescape(str(row.get("display_name") or key)))
+                named = row.get("display_name") or (status.get(base) or {}).get("display_name")
+                reading.update(url=f"/parishes/{dio}/{key}.pdf", date=_newsletter_date(row, page), base=base,
+                               name=html.unescape(str(named or base.replace("-", " ").title())))
                 out.setdefault(dio, {})[key] = reading
         return out
     except Exception as exc:  # the old page stays
@@ -1547,7 +1548,7 @@ def build_model(data: dict, site: Path | None = None, office: dict | None = None
         read = newsletters.get(dio) or {}
         by_name: dict[str, list] = defaultdict(list)
         for key, n in read.items():
-            ent = next((e for e in idx.values() if key in e["keys"]), None)
+            ent = next((e for e in idx.values() if key in e["keys"] or n.get("base") in e["keys"]), None)
             by_name[ent["name"] if ent else n["name"]].append(n)
         new_keys = {c["key"] for n in read.values() for c in n["rows"]}
         if read:        # each newsletter line now sits under its own parish: the old shared list goes
