@@ -1,12 +1,24 @@
 """Phone numbers and emails read from a parish newsletter PDF, box by box (29/12/2026).
 
-Free rules only: no AI, no network. The boxes of print come from
+Free rules only: no AI calls, no network. The boxes of print come from
 ``whats_on_notices.pdf_notices``. What a contact is for is only ever words printed
 in its own line or box; when they do not say, we say just that it is printed.
+
+A page that is a picture, or whose text is scrambled, is read with Tesseract (free).
+A number or address from such a page is shown only when two separate readings have it
+exactly: Tesseract at two sizes, or Tesseract once and the newsletter's own text
+version already in the repo (``<parish>-ocr.html``).
 """
 from __future__ import annotations
 
+import hashlib
+import html
+import json
+import os
 import re
+import shutil
+import subprocess
+import tempfile
 from pathlib import Path
 
 try:
@@ -35,6 +47,12 @@ _START = re.compile(r"(?<![\d€£$/])(?<!\d[.,])(?:\(\s?)?(?:\+\s?(?:353|44)|00
 _GROUP = re.compile(r"([ \t\-.–()\n]{0,3})(\d+)")
 _NOT_A_PHONE = re.compile(r"(?:\b(?:chy|rcn|cro|charity|registered|reg\.?|iban|bic|sort ?code|account|a/c|vat|roll)\b"
                           r"[^\n]{0,25}|[€£]\s?[\d,. ]*)$", re.I)
+# Northern Ireland numbers run together ("90000123"), only beside words that say it is a number
+_EIGHT_SOLID = re.compile(r"(?<![\d€£/.,\-])[2379]\d{7}(?![\d\-]|/\d|[.,]\d)")
+_PHONE_WORDS = re.compile(r"sacrist|\btel\b|phone|\bcontact|\bring\b|\boffice\b|\bfr\b\.?", re.I)
+# five-digit local numbers, only on a page that is a list of firms and societies
+_FIVE = re.compile(r"(?<![\d€£/.,\-])(?<!\d )\d{5}(?![\d\-]|/(?!0)|[.,]\d| ?euro)")
+_SLASHED = re.compile(r"(/)(\d{6,7})(?!\d)")
 _CUE = re.compile(r"\b(?:tel|telephone|phone|ph|fón|fon|mob|mobile)\b\.?\s*(?:no\.?|number)?\s*[:.\-–]?\s*$", re.I)
 _LOCAL = re.compile(r"(?<![\d€£/.,])\d{3}[ \-]?\d{4}(?![\d/]|[.,]\d)|(?<![\d€£/.,])\d{5}(?![\d/]|[.,]\d)")
 
@@ -81,7 +99,7 @@ def key_of(digits: str, plus: bool = False) -> str | None:
     return "+353" + d[1:] if 8 <= len(d) <= 10 else None
 
 
-def phones_in(text: str) -> list[tuple[int, int, str, str]]:
+def phones_in(text: str, directory: bool = False) -> list[tuple[int, int, str, str]]:
     """[(start, end, key, as printed)]"""
     out: list[tuple[int, int, str, str]] = []
     done = 0
@@ -93,7 +111,7 @@ def phones_in(text: str) -> list[tuple[int, int, str, str]]:
         digits = re.sub(r"\D", "", m.group(0))
         pos = m.end()
         while True:
-            g = _GROUP.match(text, pos)
+            g = _GROUP.match(text, pos) or (2 <= len(digits) <= 4 and _SLASHED.match(text, pos))  # "086/0000000"
             if not g:
                 break
             sep, more = g.group(1), g.group(2)
@@ -103,6 +121,9 @@ def phones_in(text: str) -> list[tuple[int, int, str, str]]:
                 break
             digits += more
             pos = g.end()
+        if re.match(r"(?:\d\d-){3}", text[m.start():pos]):      # "01-02-03-04": lotto numbers
+            done = pos
+            continue
         low, high = _limits(digits)
         if not low <= len(digits) <= high or re.match(r"\d|[.,:]\d\d|\s?(?:euro|[ap]\.?m\b)", text[pos:pos + 6], re.I):
             continue
@@ -134,16 +155,26 @@ def phones_in(text: str) -> list[tuple[int, int, str, str]]:
             if rx is _SHORT and not _SHORT_CUE.search(before):
                 continue
             out.append((m.start(), m.end(), re.sub(r"\D", "", m.group(0)), m.group(0)))
+    for rx in (_EIGHT_SOLID, _FIVE) if directory else (_EIGHT_SOLID,):
+        for m in rx.finditer(text):
+            before = text[max(0, m.start() - 60):m.start()]
+            if _NOT_A_PHONE.search(before) or any(not (m.end() <= s or m.start() >= e) for s, e, _, _ in out):
+                continue
+            if rx is _EIGHT_SOLID and not _PHONE_WORDS.search(before):
+                continue
+            out.append((m.start(), m.end(), m.group(0), m.group(0)))
     return sorted(out)
 
 
-def contacts_in(text: str) -> list[tuple[int, int, str, str, str]]:
+def contacts_in(text: str, directory: bool = False) -> list[tuple[int, int, str, str, str]]:
     """[(start, end, kind, key, as printed)] in printed order."""
+    if directory:
+        text = re.sub(r"(?<=\d{5})/(?=0\d)", " ", text)     # "00000/087 000 0000": two numbers
     mails = []
     for m in EMAIL_RE.finditer(text):
         addr = re.sub(r"\s", "", m.group(0)).rstrip(".")
         mails.append((m.start(), m.end(), "email", addr.lower(), addr))
-    phones = [(s, e, "phone", k, raw) for s, e, k, raw in phones_in(text)
+    phones = [(s, e, "phone", k, raw) for s, e, k, raw in phones_in(text, directory)
               if all(e <= a or s >= b for a, b, *_ in mails)]
     return sorted(mails + phones)
 
@@ -248,18 +279,19 @@ def heading_of(lines: list[str], bold: bool) -> str:
 
 
 # ---------------------------------------------------------------- what is left out (Frank)
-_KEPT = re.compile(r"parish (?:office|secretary|priest|e-?mail|phone|cent(?:re|er)|safeguard)|\boffice\b|\bfr\b\.?|\brev\b|\bpriest|"
-                   r"\bcurate|sacrist|safeguard|designated|liaison|vincent de paul|\bsvp\b|helpline|samaritans|dioces|baptism|"
+_KEPT = re.compile(r"parish (?:office|secretary|priest|e-?mail|phone|cent(?:re|er)|safeguard)|(?<!box )\boffice\b|\bfr\b\.?|\brev\b|\bpriest|"
+                   r"\bcurate|sacrist|safeguard|designated|liaison|vincent de paul|\bsvp\b|helpline|samaritans|dioces(?!\w* pilgrimage)|baptism|"
                    r"mass(?:es)? (?:booking|intention|card)|hall booking|bereavement|oifig|sagart", re.I)
 _LEFT_OUT = re.compile(
     # tickets and trips
-    r"\btickets?\b|\bbook(?:ing)? (?:your |a |my |the )?(?:seats?|places?)\b|\bseats? (?:on|for)\b|\bpilgrimage|\btrip\b|\btour\b|"
+    r"\btickets?\b|\bbook(?:ing)? (?:your |a |my |the )?(?:seats?|places?)\b|\bseats? (?:on|for)\b|\bpilgrimage|\btrip\b|\btours?\b|"
     r"\bholiday to\b|\btravel|\bacademy\b|\bjoin our\b[^.]{0,25}\bteam\b|\blooking for\b[^.]{0,40}\bwork\b|"
     # businesses and adverts
     r"\bltd\b|\bgarages?\b|\btyres\b|heating oil|for sale|to let\b|for rent|free (?:quote|estimate)|plumb|electrician|roofing|paving|painter|decorator|landscap|"
     r"grass cutting|tree surge|window cleaning|\bgrinds\b|tuition|childminder|physio|chiropod|reflexology|\bsalon\b|"
     r"solicitor|accountant|auctioneer|funeral directors?|undertaker|\bhotel\b|restaurant|takeaway|oil (?:prices|delivery)|"
-    r"\btutor\b|for (?:an )?appointments?\b|sponsored by|fully (?:insured|qualified)|call[- ]?out|"
+    r"\btutor\b|for (?:an )?appointments?\b|sponsored by|\bpublished by\b|\bto advertise\b|\bpurchas(?:e|ing)\b|"
+    r"\bcalendars?\b(?=[^.]{0,80}(?:\bsale\b|available|purchas|[€£]))|fully (?:insured|qualified)|call[- ]?out|"
     # jobs
     r"\bvacanc|\bjob\b|\bcv\b|apply (?:to|by|in writing)|applications? (?:to|by|are|should|for)|closing date|salary|"
     r"(?:part|full)[- ]time (?:position|post|role)", re.I)
@@ -273,9 +305,9 @@ _TRADE = re.compile(
     r"furniture|flooring|kitchens|wardrobe|windows|glazing|hardware|florist|flowers by|butcher|bakery|hairdress|barber|"
     r"beauty|boutique|trainer|driving school|montessori|cr[eè]che|pre-? ?school|memorials|headstones|monumental|printers|"
     r"\bfuels?\b|\bcoal\b|\btyres\b|garage|hotel|restaurant|\bcaf[eé]\b|\bbar\b|auctioneer|solicitor|accountant|"
-    r"undertaker|funeral|takeaway|salon|\bltd\b|restoration|design/|manufacturing|sports goods", re.I)
+    r"undertaker|funeral|takeaway|salon|\bltd\b|restoration|design/|manufacturing|sports goods|stationery", re.I)
 # what stays even on a page that is mostly adverts
-_COMMUNITY = re.compile(r"\bclub\b|\bgaa\b|association|\bsociety\b|community (?:centre|council|group)|resource centre|\bfrc\b|frc\.|"
+_COMMUNITY = re.compile(r"\bclub\b|\bgaa\b|association|\bsociety\b|community (?:centre|council|group)|sports (?:centre|complex)|resource centre|\bfrc\b|frc\.|"
                         r"\binstitute\b|memorial centre|anonymous|al-?anon", re.I)
 
 
@@ -287,6 +319,27 @@ def advert_pages(notices: list[dict]) -> set[int]:
         if any(contacts_in(line) for line in lines) and _TRADE.search(" ".join(lines)):
             count[n["page"]] = count.get(n["page"], 0) + sum(bool(contacts_in(line)) for line in lines)
     return {page for page, k in count.items() if k >= 8}
+
+
+# a dated or one-off event, sale, course, trip or booking: these belong on What's on, not here (Frank 29/12/2026)
+_ONE_OFF = re.compile(r"\btickets?\b|booking (?:is )?essential|\bbook (?:a |your |my )?(?:place|seat|spot)|\bto book\b|\bbook now\b|"
+                      r"\bregist(?:er|ration)\b|\badmission\b|entry fee|per person|all proceeds|proceeds (?:to|will|go)|fundrais|"
+                      r"for sale|\bcourse\b|\bclasses\b|\bworkshop\b|fun run|\bsale\b|\braffle\b|\bconcert\b|\bfestival\b|"
+                      r"\bpilgrimages?\b", re.I)
+_REGULAR = re.compile(r"\b(?:every|each|weekly|monthly|fortnightly)\b|new members", re.I)
+# who stays even when an event is in the same box
+_STANDING = re.compile(r"(?<!box )\boffice\b|safeguard|vincent de paul|\bsvp conference|helpline|help ?line|samaritans|anonymous|"
+                       r"al-?anon|support group|\bgroup\b|\bchoir\b|ministr|\bcommittee\b|\bsociety\b|\blegion\b|dioces", re.I)
+
+
+def event_only(words: str, sentence: str, box: str) -> bool:
+    """The number stands only in a notice about an event: not the office, a priest or a standing group."""
+    said = f"{words} {sentence}"
+    if _KEPT.search(words) or _STANDING.search(said) or notices_.PARISH_GROUP.search(box) or notices_.SUPPORT.search(box):
+        return False
+    if not any(notices_.is_event_sentence(x, box) for x in notices_.sentences(box)):
+        return False
+    return bool(_ONE_OFF.search(box) or notices_.R_DM.search(box) and not _REGULAR.search(box))
 
 
 def left_out(label: str, around: str) -> bool:
@@ -352,21 +405,27 @@ def _side_label(rows: list[dict], every: list[dict]) -> str:
     return _tidy(near[1]) if near else ""
 
 
-def from_notices(notices: list[dict]) -> tuple[list[dict], int]:
-    """(contacts, how many were left out). One entry per number or address."""
+# "For further information contact ...": a short box that is about the boxes just above it
+_FOLLOWS = re.compile(r"\b(?:further|more) (?:information|details|info)\b|^\W*(?:to book\b|booking)", re.I)
+
+
+def from_notices(notices: list[dict], confirmed: set[str] | None = None) -> tuple[list[dict], int]:
+    """(contacts, how many were left out). One entry per number or address.
+
+    From a box read off a picture (``ocr``) only the ``confirmed`` numbers and addresses are taken."""
     best: dict[str, tuple[int, int, dict]] = {}
     dropped: set[str] = set()
     sponsors = advert_pages(notices)
     for order, notice in enumerate(notices):
-        # "name@gmail.co / m.": an address broken inside its ending
-        lines = re.sub(r"(@[\w.\-]+\.c)\n(om)\b|(@[\w.\-]+\.co)\n(m)\b", lambda m: "".join(x for x in m.groups() if x),
-                       "\n".join(notice["lines"])).split("\n")
+        mend = _lost_dot if notice.get("ocr") else join_broken
+        lines = mend("\n".join(notice["lines"])).split("\n")
         text = "\n".join(lines)
-        found = contacts_in(text)
+        found = contacts_in(text, notice["page"] in sponsors)
         if not found:
             continue
         heading = heading_of(lines, notice.get("bold", False))
         labels: list[str] = []
+        advert = False
         for n, (s, e, kind, key, raw) in enumerate(found):
             words = words_for(lines, found, n, labels)
             if not words and notice["rows"] and len(lines) <= 2 and not meaningful(EMAIL_RE.sub(" ", text)):
@@ -374,13 +433,30 @@ def from_notices(notices: list[dict]) -> tuple[list[dict], int]:
             if heading and heading.lower() not in words.lower():
                 words = _tidy(f"{heading}: {words}" if words else heading)
             labels.append(words)
+            if notice.get("ocr") and key not in (confirmed or ()):
+                continue
             end = notices_.ENDS.search(text, e)
             # an advert or a trip says so higher up its box, and its number comes at the foot
-            around = f"{heading} {text[max(0, s - 700):end.start() if end else len(text)]}"
+            above = ""
+            if len(text) < 200 and _FOLLOWS.search(text):
+                above = "\n".join(line for other in notices[max(0, order - 3):order] if other["page"] == notice["page"]
+                                  for line in other["lines"])
+            around = f"{above[-700:]} {heading} {text[max(0, s - 700):end.start() if end else len(text)]}"
             own = text[text.rfind("\n", 0, s) + 1:(text + "\n").find("\n", e)]
-            advert = not _KEPT.search(f"{words} {own}") and not _COMMUNITY.search(f"{words} {own}") \
-                and (notice["page"] in sponsors or bool(_TRADE.search(f"{words} {own}")))
-            if advert or left_out(words, " ".join(around.split())):
+            said = f"{words} {own}"
+            kept = _KEPT.search(said)
+            listed = notice["page"] in sponsors
+            since = text[found[n - 1][1] if n else 0:s]
+            if listed:                # a list of firms: only the words since the last number or address are this one's
+                said = f"{since} {raw}"
+                kept = _KEPT.search(re.sub(r"(?<!parish )\boffice\b", " ", said, flags=re.I))   # "Office Supplies" is a shop
+            if not (listed and n and kind == "phone" and not meaningful(since)):    # a number straight after: as the one before
+                advert = not kept and not _COMMUNITY.search(said) \
+                    and (listed or notice.get("adverts", False) or bool(_TRADE.search(said)))
+            last = notices_.ENDS.search(text, e)
+            sentence = text[_sentence_start(text, s):last.start() if last else len(text)]
+            if advert or left_out(words, " ".join(around.split())) \
+                    or event_only(words, " ".join(sentence.split()), " ".join(f"{above} {text}".split())):
                 dropped.add(key)
                 continue
             row = {"kind": kind, "key": key, "value": raw, "label": _shorten(words) or UNNAMED[kind],
@@ -393,16 +469,126 @@ def from_notices(notices: list[dict]) -> tuple[list[dict], int]:
     return rows, len(dropped - set(best))
 
 
-def read(path: Path) -> dict:
+def join_broken(text: str) -> str:
+    """An address broken over two lines inside its domain: "name@gmail.co / m.", "name@parishof / fern.ie"."""
+    text = re.sub(r"(@[\w.\-]+\.c)\n(om)\b|(@[\w.\-]+\.co)\n(m)\b", lambda m: "".join(x for x in m.groups() if x), text)
+    return re.sub(r"(@[A-Za-z0-9\-]+)\n([a-z0-9\-]*\.(?:ie|com|net|org|co\.uk)\b)", r"\1\2", text)
+
+
+# ---------------------------------------------------------------- pages that are pictures or scrambled
+OCR_SIZES = (2200, 1700)      # width in dots of the page's short side, for the two readings
+OCR_PAGES = 20                # most pages read in one newsletter
+
+
+def ocr_available() -> bool:
+    return shutil.which("tesseract") is not None
+
+
+def _tesseract(page, width: int, folder: str, key: str = "") -> list[list[str]]:
+    """The page's blocks of print, each a list of lines. Empty when it cannot be read.
+
+    With CONTACTS_OCR_CACHE set, a page already read (same PDF) is not read again."""
+    cache = os.environ.get("CONTACTS_OCR_CACHE")
+    kept = Path(cache) / f"{key}-{page.number + 1}-{width}.json" if cache and key else None
+    if kept:
+        try:
+            return json.loads(kept.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            pass
+    image = Path(folder) / "page.png"
+    try:
+        dpi = round(width / (min(page.rect.width, page.rect.height) / 72))
+        page.get_pixmap(dpi=dpi, colorspace=notices_.pymupdf.csGRAY).save(image)
+        out = subprocess.run(["tesseract", str(image), "stdout", "-l", "eng", "--psm", "3", "tsv"], capture_output=True,
+                             text=True, errors="replace", timeout=60, check=True,
+                             env={**os.environ, "OMP_THREAD_LIMIT": "1"}).stdout
+    except (OSError, RuntimeError, ValueError, ZeroDivisionError, subprocess.SubprocessError):
+        return []
+    paras: dict[tuple, dict[str, list[str]]] = {}
+    for row in out.splitlines()[1:]:
+        cell = row.split("\t")
+        if len(cell) == 12 and cell[0] == "5" and re.search(r"[^\W_]|[@(+/&.,:\-–]", cell[11]):
+            paras.setdefault(cell[2], {}).setdefault((cell[3], cell[4]), []).append(cell[11])
+    result = [[" ".join(words) for words in lines.values()] for lines in paras.values()]
+    if kept:
+        try:
+            kept.parent.mkdir(parents=True, exist_ok=True)
+            kept.write_text(json.dumps(result), encoding="utf-8")
+        except OSError:
+            pass
+    return result
+
+
+def _lost_dot(text: str) -> str:
+    return re.sub(r"(@[A-Za-z0-9\-]+) (ie|com|net|org|co\.uk)\b", r"\1.\2", join_broken(text))
+
+
+def _found_keys(paras: list[list[str]]) -> set[str]:
+    return {c[3] for lines in paras for c in contacts_in(_lost_dot("\n".join(lines)), True)}
+
+
+def text_version_keys(path: Path | None) -> set[str]:
+    """Numbers and addresses in the newsletter's text version."""
+    try:
+        page = path.read_text(encoding="utf-8", errors="replace") if path else ""
+    except OSError:
+        return set()
+    page = re.sub(r"<(style|script)\b.*?</\1>", " ", page, flags=re.S | re.I)
+    page = html.unescape(re.sub(r"<[^>]+>", " ", re.sub(r"<(?:br|/p|/div|/li|/h\d)\b[^>]*>", "\n", page)))
+    return {c[3] for c in contacts_in(_lost_dot(page), True)}
+
+
+def _one_off(a: str, b: str) -> bool:
+    return "@" not in a and len(a) == len(b) and sum(x != y for x, y in zip(a, b)) == 1
+
+
+def ocr_notices(path: Path, bad: list[int], text_keys: set[str]) -> tuple[list[dict], set[str]]:
+    """(boxes read off the bad pages, the numbers and addresses two readings agree on)"""
+    notices: list[dict] = []
+    agreed: set[str] = set()
+    if not bad or not ocr_available():
+        return notices, agreed
+    paper = hashlib.sha256(path.read_bytes()).hexdigest()[:32]
+    with tempfile.TemporaryDirectory() as folder, notices_.pymupdf.open(path) as doc:
+        for number in bad[:OCR_PAGES]:
+            first = _tesseract(doc[number - 1], OCR_SIZES[0], folder, paper)
+            one = _found_keys(first)
+            sure = one & text_keys
+            # a second reading only when something still needs a witness
+            again = one - sure or len(bad) == 1 and text_keys - one
+            second = _tesseract(doc[number - 1], OCR_SIZES[1], folder, paper) if again else []
+            two = _found_keys(second)
+            sure |= (one & two) | (two & text_keys)
+            unread = text_keys - one - two          # in the text version, one digit off what Tesseract saw: in doubt
+            sure = {k for k in sure if k in text_keys or not any(_one_off(k, other) for other in unread)}
+            agreed |= sure
+            firms = {m.lower() for lines in first for m in _TRADE.findall(" ".join(lines))}
+            if not sure:
+                continue
+            # every block of the first reading (a heading says what a number below it is for), and those of the
+            # second that hold what the first missed
+            extra = [lines for lines in second if (sure - one) & _found_keys([lines])]
+            notices += [dict(page=number, lines=lines, bold=False, rows=[], every=[], ocr=True, adverts=len(firms) >= 5)
+                        for lines in first + extra]
+    return notices, agreed
+
+
+def read(path: Path, text_page: Path | None = None) -> dict:
     """{"state": "read" | "partly" | "unreadable", "rows": [...], "left_out": n, "bad_pages": [...]}"""
     try:
         bad, pages = unreadable_pages(path)
         with notices_.pymupdf.open(path) as doc:
             words = " ".join(page.get_text() for page in doc).lower().split()
-        rows, out = ([], 0) if len(bad) == pages else from_notices(
-            [n for n in notices_.pdf_notices(path) if n["page"] not in bad])
+        printed = [] if len(bad) == pages else [n for n in notices_.pdf_notices(path) if n["page"] not in bad]
+        try:
+            seen = _found_keys([n["lines"] for n in printed]) if bad else set()
+            pictured, agreed = ocr_notices(path, bad, text_version_keys(text_page) - seen if bad else set())
+        except Exception as exc:  # the text pages are still read
+            print(f"::warning::Contacts: could not read the pictures of {path.name}: {type(exc).__name__}")
+            pictured, agreed = [], set()
+        rows, out = from_notices(sorted(printed + pictured, key=lambda n: n["page"]), agreed)
     except Exception as exc:  # one broken PDF must not stop the directory
         print(f"::warning::Contacts: could not read {path.name}: {type(exc).__name__}")
         return {"state": "unreadable", "rows": [], "left_out": 0, "bad_pages": []}
     state = "read" if not bad else "partly" if rows else "unreadable"
-    return {"state": state, "rows": rows, "left_out": out, "bad_pages": bad, "words": words}
+    return {"state": state, "pictures": any(r["page"] in bad for r in rows), "rows": rows, "left_out": out, "bad_pages": bad, "words": words}

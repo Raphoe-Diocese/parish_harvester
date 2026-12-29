@@ -37,6 +37,7 @@ import re
 import sys
 import unicodedata
 from collections import defaultdict
+from concurrent.futures import ProcessPoolExecutor
 from datetime import date
 from pathlib import Path
 
@@ -1308,6 +1309,7 @@ def read_newsletters(site: Path, status_path: Path | None = None) -> dict[str, d
         except (OSError, ValueError):
             status = {}
         out: dict[str, dict] = {}
+        papers: list[tuple] = []
         for dio in DIOCESES:
             for pdf in sorted((site / "parishes" / dio).glob("*.pdf")):
                 key = pdf.stem
@@ -1320,7 +1322,19 @@ def read_newsletters(site: Path, status_path: Path | None = None) -> dict[str, d
                 if page.exists() and re.search(r'name="pp-holding-page"|\sdata-no-bulletin\s*=\s*["\']1',
                                                page.read_text(encoding="utf-8", errors="replace")):
                     continue
-                reading = contact_newsletters.read(pdf)
+                papers.append((dio, pdf, page, row, base))
+        if not contact_newsletters.ocr_available():
+            print("::warning::Contacts: no Tesseract, newsletters that are pictures are not read")
+        pdfs = [p[1] for p in papers]
+        texts = [p[1].with_name(p[1].stem + "-ocr.html") for p in papers]
+        try:                                       # several at once: reading pictures takes a while
+            with ProcessPoolExecutor() as pool:
+                readings = list(pool.map(contact_newsletters.read, pdfs, texts))
+        except Exception as exc:
+            print(f"::warning::Contacts: reading one at a time ({type(exc).__name__})")
+            readings = [contact_newsletters.read(*pair) for pair in zip(pdfs, texts)]
+        for (dio, pdf, page, row, base), reading in zip(papers, readings):
+                key = pdf.stem
                 named = row.get("display_name") or (status.get(base) or {}).get("display_name")
                 reading.update(url=f"/parishes/{dio}/{key}.pdf", date=_newsletter_date(row, page), base=base,
                                name=html.unescape(str(named or base.replace("-", " ").title())))
@@ -1648,6 +1662,7 @@ def build_model(data: dict, site: Path | None = None, office: dict | None = None
                           "svp": [] if local_svp else (svp_rows(regions[0]) if len(regions) == 1 else []),
                           "svp_local": local_svp, "state": state,
                           "newsletters": [(n["url"], n["date"]) for n in readings],
+                          "pictures": any(n.get("pictures") for n in readings),
                           "bad_pages": sorted({p for n in readings for p in n["bad_pages"]}),
                           "left_out": sum(n["left_out"] for n in readings),
                           "latest": max((r["last"] for r in contacts), default=""),
@@ -1912,6 +1927,9 @@ def _status(p: dict) -> str:
         if p["state"] == "partly":
             pages = ", ".join(str(n) for n in p["bad_pages"])
             part = f" Part of it could not be read{' (page ' + pages + ')' if pages else ''}."
+            if p.get("pictures"):
+                part = (f" Part of it is a picture{' (page ' + pages + ')' if pages else ''}: from that part only what was "
+                        "read the same way twice is shown, so please check the newsletter too.")
         if any(r.get("newsletter") for r in p["contacts"]):
             return f'<p class="p-status ok">Contacts from the {links}.{part}</p>'
         said = ("No parish or community contact found" if p["left_out"] else "No phone number or email found")

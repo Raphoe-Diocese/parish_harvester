@@ -157,3 +157,63 @@ def test_picture_under_a_web_address_is_unreadable_and_every_pdf_gets_a_section(
     shown = cd.render_diocese(cd.build_model({"pages_seen": {}, "dioceses": {}}, office={}, newsletters=news)
                               ["dioceses"]["raphoe"], "2026-12-29")
     assert "Quillham" in shown and "could not be read" in shown and "quillham-full.pdf" in shown
+
+
+def test_event_notices_are_left_to_whats_on_but_office_and_groups_stay():
+    rows, _ = cn.from_notices([
+        _box("Fernhill book sale on Saturday 9th January. All proceeds to charity. Ring Tallow on 087 000 0301."),
+        _box("Dance classes every Monday at 8pm from 4th January. Contact Plume 087 000 0302."),
+        _box("Christmas concert Sunday 3rd January, tickets from the Parish Office 087 000 0303."),
+        _box("Alcoholics Anonymous meeting Friday 1st January at 8pm. Ring 087 000 0304."),
+        _box("Legion of Mary meets every Monday at 8pm. Contact Fennel 087 000 0305.")])
+    assert [r["value"] for r in rows] == ["087 000 0303", "087 000 0304", "087 000 0305"]
+
+
+def test_short_box_of_further_details_goes_with_the_event_above():
+    rows, _ = cn.from_notices([_box("Santa fun run on Sunday 27th December at 11am."),
+                               _box("For further information contact Tallow 087 000 0306.")])
+    assert rows == []
+
+
+def test_more_shapes_slash_run_together_and_lotto():
+    assert _keys("087/0000307") == ["+353870000307"]
+    assert _keys("Sacristan: Quill 90000308/Plume") == ["90000308"]
+    assert _keys("Lotto numbers 01-02-03-04. 14") == []
+    assert [x[3] for x in cn.contacts_in("Quill Society 70001/087 000 0309", True)] == ["70001", "+353870000309"]
+    assert cn.join_broken("quill@parishof\nfern.ie") == "quill@parishoffern.ie"
+
+
+def _ocr(monkeypatch, *readings):
+    monkeypatch.setattr(cn, "ocr_available", lambda: True)
+    monkeypatch.delenv("CONTACTS_OCR_CACHE", raising=False)
+    by_size = dict(zip(cn.OCR_SIZES, readings))
+    monkeypatch.setattr(cn, "_tesseract", lambda page, width, folder, key="": by_size[width])
+
+
+def test_picture_number_is_shown_only_when_two_readings_agree(tmp_path, monkeypatch):
+    path = tmp_path / "quill.pdf"
+    _pdf(path, picture=True)
+    _ocr(monkeypatch, [["Parish Office 087 000 0310", "Plume 087 000 0311", "Tallow 087 000 0312"]],
+         [["Parish Office 087 000 0310", "Plume 087 000 0317", "Tallow 087 000 0318"]])
+    text = tmp_path / "quill-ocr.html"
+    text.write_text("<p>Tallow 087 000 0312</p><p>Fennel 087 000 0999</p>")
+    got = cn.read(path, text)
+    assert [r["value"] for r in got["rows"]] == ["087 000 0310", "087 000 0312"]
+    assert got["state"] == "partly" and got["pictures"]
+    text.write_text("<p>Parish Office 087 000 0319</p>")     # one digit off what Tesseract read twice: in doubt
+    assert [r["value"] for r in cn.read(path, text)["rows"]] == []
+
+
+def test_email_with_its_dot_lost_in_one_reading_still_agrees(tmp_path, monkeypatch):
+    path = tmp_path / "quill.pdf"
+    _pdf(path, picture=True)
+    _ocr(monkeypatch, [["Parish email quill@example.ie"]], [["Parish email quill@example ie"]])
+    assert [r["value"] for r in cn.read(path)["rows"]] == ["quill@example.ie"]
+
+
+def test_no_tesseract_keeps_could_not_be_read(tmp_path, monkeypatch):
+    path = tmp_path / "quill.pdf"
+    _pdf(path, picture=True)
+    monkeypatch.setattr(cn.shutil, "which", lambda name: None)
+    got = cn.read(path)
+    assert got["state"] == "unreadable" and got["rows"] == []
