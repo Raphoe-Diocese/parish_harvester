@@ -48,6 +48,7 @@ def build(site: Path, verification: str = "") -> int:
         p.relative_to(site).as_posix()
         for p in site.rglob("*.html")
         if any(rx.match(p.relative_to(site).as_posix()) for rx in INCLUDE)
+        and 'http-equiv="refresh"' not in p.read_text(encoding="utf-8", errors="ignore")[:600]
     )
     lines = ['<?xml version="1.0" encoding="UTF-8"?>',
              '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']

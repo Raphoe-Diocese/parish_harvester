@@ -2907,8 +2907,32 @@ def add_lists(site: Path, parishes: dict, data: dict, year: int, table: Path | N
     return added
 
 
+def _moved_page(out: Path, to: str) -> None:
+    """Where a Christmas page was: an old link or search result goes on to *to*, and no times are shown (Frank, 30/12/2026)."""
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <meta http-equiv="refresh" content="0; url={to}" />
+  <link rel="canonical" href="{BASE}{to}" />
+  <title>Christmas is over | Parish Press</title>
+</head>
+<body>
+  <p>The Christmas Masses are over. <a href="{to}">Go to the current Mass times</a>.</p>
+</body>
+</html>
+""", encoding="utf-8")
+
+
 def build_christmas(site: Path, status: dict, today: date) -> int:
     if not season_is_on(today):
+        # old links and search results still arrive for months, so they are sent home rather than left to fail
+        _moved_page(site / "christmas" / "index.html", "/")
+        for diocese in sorted(p for p in (site / "dioceses").glob("*") if p.is_dir()):
+            _moved_page(site / "christmas" / diocese.name / "index.html", "/")
         return 0
     data = christmas_entries(site, status, today)
     by_diocese, slug_for = data["by_diocese"], data["slug_for"]
@@ -2922,6 +2946,7 @@ def build_christmas(site: Path, status: dict, today: date) -> int:
     beside = add_neighbours(site, status.get("parishes") or {}, data, year)
     listed = add_lists(site, status.get("parishes") or {}, data, year)
     order = sorted(by_diocese)
+    over = today > date(year, 12, 25)  # the times are no use to anybody then, so they are not published at all
     timed = 0
     for entry in (e for entries in by_diocese.values() for e in entries if e.get("publisher_schedule")):
         links = [entry["publisher_schedule"], *(u for day in entry["time_urls"].values() for u in day)]
@@ -2938,18 +2963,24 @@ def build_christmas(site: Path, status: dict, today: date) -> int:
         desc = (f"Christmas Eve and Christmas Day Mass times {year} for {len(have)} parishes in the diocese of {d}, "
                 "from parish newsletters, parish websites and diocese lists.")
         missing = _parishes_without_times(site, status.get("parishes") or {}, slug_for[d], have)
-        body = mass_times_page.diocese_page(d, slug_for[d], entries, missing, today=today, year=year, radio=with_times)
         out = site / "christmas" / slug_for[d] / "index.html"
+        if over:
+            _moved_page(out, f"/new-year/{slug_for[d]}/" if today <= date(year + 1, 1, 6) else "/")
+            continue
+        body = mass_times_page.diocese_page(d, slug_for[d], entries, missing, today=today, year=year, radio=with_times)
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(_mass_page(title, desc, f"{BASE}/christmas/{slug_for[d]}/", body), encoding="utf-8")
         if with_times:
             _write_christmas_broadcast(site, d, slug_for[d], year, [_own_masses_only(e) for e in entries])
+    if over:
+        _moved_page(site / "christmas" / "index.html", "/new-year/" if today <= date(year + 1, 1, 6) else "/")
     title = f"Christmas Mass times {year} – Irish parishes | Parish Press"
     desc = f"Find Christmas Eve and Christmas Day Mass times {year} for {timed} parishes across Ireland, from parish newsletters, parish websites and diocese lists."
     body = mass_times_page.ireland_page(
         [(d, slug_for[d], sorted(by_diocese[d], key=lambda e: e["name"].lower())) for d in order], today=today, year=year)
-    (site / "christmas").mkdir(parents=True, exist_ok=True)
-    (site / "christmas" / "index.html").write_text(_mass_page(title, desc, f"{BASE}/christmas/", body), encoding="utf-8")
+    if not over:
+        (site / "christmas").mkdir(parents=True, exist_ok=True)
+        (site / "christmas" / "index.html").write_text(_mass_page(title, desc, f"{BASE}/christmas/", body), encoding="utf-8")
     on_pages = add_christmas_to_parish_pages(site, [(d, slug_for[d], by_diocese[d]) for d in order], today=today, year=year)
     late = build_new_year(site, [(d, slug_for[d], sorted(by_diocese[d], key=lambda e: e["name"].lower())) for d in order], today=today, year=year)
     counts = {d: len({(e.get("folder"), e["key"]) for e in by_diocese[d]}) for d in order}
