@@ -384,6 +384,17 @@ def apply(text: str, rel: str) -> str:
     return add_public_share(reader_layout(one_h1(text, rel), rel), rel)
 
 
+TO_TOP = '<script src="/assets/to-top.js" defer></script>\n'
+
+
+def add_to_top(text: str, name: str) -> str:
+    """The back-to-top arrow on every page (Frank, 30/12/2026). Google's ownership file must stay exactly as it is."""
+    at = text.lower().rfind("</body>")
+    if at < 0 or name.startswith("googlec") or "/assets/to-top.js" in text or 'http-equiv="refresh"' in text[:600]:
+        return text
+    return text[:at] + TO_TOP + text[at:]
+
+
 def main(site: Path) -> int:
     changed = 0
     for page in site.rglob("*.html"):
@@ -391,7 +402,7 @@ def main(site: Path) -> int:
             text = page.read_text(encoding="utf-8")
         except (OSError, UnicodeDecodeError):
             continue
-        new = apply(text, page.relative_to(site).as_posix())
+        new = add_to_top(apply(text, page.relative_to(site).as_posix()), page.name)
         if new != text:
             page.write_text(new, encoding="utf-8")
             changed += 1
