@@ -26,6 +26,7 @@ on:
       - harvester/parish_links.py
       - harvester/reader_notice.py
       - parishes/*contacts.json
+      - parishes/contact_newsletters.json
       - parishes/recipes/**
       - parishes/neighbour_newsletters.json
       - parishes/parish_links.json
@@ -516,7 +517,10 @@ jobs:
       - name: Refresh the uploader's parish list
         run: python3 scripts/build_upload_parish_list.py _site /tmp/parishpress-public-status.json
 
+      # Newsletter contacts come from parishes/contact_newsletters.json (made by hand every few months:
+      # python3 scripts/contact_newsletters.py freeze). No PDF is read here.
       - name: Parish contacts directory (Frank 11/12/2026)
+        continue-on-error: true
         run: python3 scripts/contact_directory.py build _site parishes/contact_directory.json || echo "::warning::Contacts directory step failed; site published without it"
 
       - name: One footer on every page (no GitHub or Donate link)

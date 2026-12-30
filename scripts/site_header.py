@@ -221,7 +221,7 @@ def header_html(slug: str) -> str:
         '<li><a href="/events/">What&#8217;s on</a></li>'
         '<li data-until="2026-12-25"><a href="/christmas/">Christmas</a></li>'
         '<li data-from="2026-12-26" data-until="2027-01-06" hidden><a href="/new-year/">New Year</a></li>'
-        + (f'<li><a href="/directory/{slug}/">Contacts</a></li>' if slug else '<li><a href="/directory/">Contacts</a></li>') +
+        + (f'<li><a href="/directory/{slug}/">Directory</a></li>' if slug else '<li><a href="/directory/">Directory</a></li>') +
         f'<li>{mail}</li>'
         '</ul></nav></div></div>\n'
         f'<script>{JS}</script>\n</div><!-- /pp-site-header -->\n')
