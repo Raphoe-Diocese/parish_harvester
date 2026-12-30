@@ -129,7 +129,7 @@ def test_the_switch_on_st_stephens_day(site, tmp_path):
     assert "pp-christmas" in before and "pp-new-year" not in before and "pp-new-year" in after and "pp-christmas" not in after
     assert shown(parish, date(2027, 1, 2), tmp_path) == ["pp-new-year", "2027-01-06"] and shown(parish, date(2027, 1, 7), tmp_path) == []              # only the Epiphany is left, then nothing
     assert 'id="pp-new-year"' not in (site / "parishes/meath/kells.html").read_text() and parish.count("/assets/pp.css") == 1
-    menu = site_header.header_html("meath")
+    menu = site_header.header_html("meath", TODAY)  # as built before Christmas
     assert shown(menu, christmas, tmp_path)[0] == "2026-12-25" and shown(menu, new_year, tmp_path) == ["2027-01-06"]
 
 

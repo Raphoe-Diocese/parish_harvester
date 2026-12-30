@@ -19,6 +19,7 @@ import json
 import re
 import sys
 from functools import lru_cache
+from datetime import date
 from pathlib import Path
 from urllib.parse import urljoin
 
@@ -191,7 +192,19 @@ def _until_six(weeks_on: int = 0) -> str:
     return "/".join(until_six(next_week(week) if weeks_on else week) or ())
 
 
-def header_html(slug: str) -> str:
+def _season_links(today: date) -> str:
+    """Christmas until the day is over, then New Year until the Epiphany. Decided when the site is built, because not every page
+    loads season.js (the Directory pages showed "Christmas" on 30/12/2026)."""
+    if date(today.year, 11, 22) <= today <= date(today.year, 12, 25):
+        return (f'<li data-until="{today.year}-12-25"><a href="/christmas/">Christmas</a></li>'  # both, so season.js can switch on the day
+                f'<li data-from="{today.year}-12-26" data-until="{today.year + 1}-01-06" hidden><a href="/new-year/">New Year</a></li>')
+    year = today.year if today.month == 12 else today.year - 1
+    if date(year, 12, 26) <= today <= date(year + 1, 1, 6):
+        return f'<li data-until="{year + 1}-01-06"><a href="/new-year/">New Year</a></li>'
+    return ""
+
+
+def header_html(slug: str, today: date | None = None) -> str:
     esc = html.escape
     groups = []
     for region, province, items in GROUPS:
@@ -219,8 +232,7 @@ def header_html(slug: str) -> str:
         '<ul class="pp-res" id="pp-res" aria-live="polite" hidden></ul></div>'
         f'<div class="pp-groups">{"".join(groups)}</div></div></div></li>'
         '<li><a href="/events/">What&#8217;s on</a></li>'
-        '<li data-until="2026-12-25"><a href="/christmas/">Christmas</a></li>'
-        '<li data-from="2026-12-26" data-until="2027-01-06" hidden><a href="/new-year/">New Year</a></li>'
+        + _season_links(today or date.today())
         + (f'<li><a href="/directory/{slug}/">Directory</a></li>' if slug else '<li><a href="/directory/">Directory</a></li>') +
         f'<li>{mail}</li>'
         '</ul></nav></div></div>\n'

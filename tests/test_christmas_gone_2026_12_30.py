@@ -1,7 +1,7 @@
 """Once Christmas Day is past, no Christmas times are published (Frank, 30/12/2026)."""
 from datetime import date
 
-from scripts import build_search_files, enrich_site
+from scripts import build_search_files, enrich_site, site_header
 
 
 def _build(tmp_path, monkeypatch, today):
@@ -31,3 +31,18 @@ def test_old_christmas_pages_only_send_the_reader_on(tmp_path, monkeypatch):
 def test_after_the_epiphany_they_go_home(tmp_path, monkeypatch):
     site = _build(tmp_path, monkeypatch, date(2027, 1, 8))
     assert 'url=/"' in (site / "christmas" / "index.html").read_text(encoding="utf-8")
+
+
+def test_old_links_still_go_somewhere_out_of_season(tmp_path):
+    (tmp_path / "dioceses" / "raphoe").mkdir(parents=True)
+    enrich_site.build_christmas(tmp_path, {}, date(2027, 3, 1))
+    for rel in ("christmas/index.html", "christmas/raphoe/index.html"):
+        assert 'url=/"' in (tmp_path / rel).read_text(encoding="utf-8")
+
+
+def test_menu_drops_christmas_once_it_is_over():
+    assert "/christmas/" in site_header.header_html("", date(2026, 12, 25))
+    after = site_header.header_html("", date(2026, 12, 30))
+    assert "/christmas/" not in after and '<a href="/new-year/">' in after
+    assert "/christmas/" not in site_header.header_html("", date(2027, 1, 3))
+    assert "/new-year/" not in site_header.header_html("", date(2027, 2, 1))

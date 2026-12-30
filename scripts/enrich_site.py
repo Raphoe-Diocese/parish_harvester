@@ -2929,6 +2929,10 @@ def _moved_page(out: Path, to: str) -> None:
 
 def build_christmas(site: Path, status: dict, today: date) -> int:
     if not season_is_on(today):
+        # old links and search results still arrive for months, so they are sent home rather than left to fail
+        _moved_page(site / "christmas" / "index.html", "/")
+        for diocese in sorted(p for p in (site / "dioceses").glob("*") if p.is_dir()):
+            _moved_page(site / "christmas" / diocese.name / "index.html", "/")
         return 0
     data = christmas_entries(site, status, today)
     by_diocese, slug_for = data["by_diocese"], data["slug_for"]
