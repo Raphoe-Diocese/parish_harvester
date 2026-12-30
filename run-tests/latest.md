@@ -1,10 +1,10 @@
-# Run tests — run 52723019235
+# Run tests — run 52724493448
 
-- Title: Take the Christmas Mass times off the site after Christmas Day
-- Event: pull_request · branch claude/remove-christmas-times · commit 0bdbdf96
-- Started: 2026-12-30T09:39:04Z · updated: 2026-12-30T09:45:54Z
+- Title: Take the Christmas Mass times off the site after Christmas Day (#888)
+- Event: push · branch main · commit 7a2ba30e
+- Started: 2026-12-30T09:48:18Z · updated: 2026-12-30T09:53:50Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/52723019235
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/52724493448
 
 ## Jobs
 
@@ -13,4 +13,4 @@
 ## Warnings and errors (0)
 
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/52723019235) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/52724493448) for details.
