@@ -1,10 +1,10 @@
-# Run tests — run 52643758375
+# Run tests — run 52646297031
 
-- Title: Merge pull request #886 from Raphoe-Diocese/claude/contacts-boxes
-- Event: push · branch main · commit 8a56deb1
-- Started: 2026-12-30T00:13:22Z · updated: 2026-12-30T00:20:44Z
+- Title: Gameplan: the Directory is live
+- Event: pull_request · branch claude/gameplan-directory-live · commit 8b36bad3
+- Started: 2026-12-30T00:30:18Z · updated: 2026-12-30T00:37:10Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/52643758375
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/52646297031
 
 ## Jobs
 
@@ -13,4 +13,4 @@
 ## Warnings and errors (0)
 
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/52643758375) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/52646297031) for details.
