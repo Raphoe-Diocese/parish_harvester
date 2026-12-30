@@ -1,16 +1,18 @@
-# Run tests — run 52647380309
+# Run tests — run 52721896724
 
-- Title: Merge pull request #887 from Raphoe-Diocese/claude/gameplan-directory…
-- Event: push · branch main · commit a2835ef1
-- Started: 2026-12-30T00:37:32Z · updated: 2026-12-30T00:45:02Z
-- Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/52647380309
+- Title: Take the Christmas Mass times off the site after Christmas Day
+- Event: pull_request · branch claude/remove-christmas-times · commit c99a5310
+- Started: 2026-12-30T09:32:05Z · updated: 2026-12-30T09:39:21Z
+- Result: **cancelled**
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/52721896724
 
 ## Jobs
 
-- test: success
+- test: cancelled
+    - step 'Run tests': cancelled
 
-## Warnings and errors (0)
+## Warnings and errors (2)
 
+- failure: 2
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/52647380309) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/52721896724) for details.
