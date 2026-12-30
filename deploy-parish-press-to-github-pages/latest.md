@@ -1,10 +1,10 @@
-# Deploy Parish Press to GitHub Pages — run 52724493515
+# Deploy Parish Press to GitHub Pages — run 52729590376
 
-- Title: Take the Christmas Mass times off the site after Christmas Day (#888)
-- Event: push · branch main · commit 7a2ba30e
-- Started: 2026-12-30T09:48:18Z · updated: 2026-12-30T09:56:13Z
+- Title: Back-to-top arrow on every page (#889)
+- Event: push · branch main · commit 223fa401
+- Started: 2026-12-30T10:19:58Z · updated: 2026-12-30T10:27:40Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/52724493515
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/52729590376
 
 ## Jobs
 
@@ -16,4 +16,4 @@
 
 - warning: 2
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/52724493515) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/52729590376) for details.
