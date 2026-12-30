@@ -1,10 +1,10 @@
-# Deploy Parish Press to GitHub Pages — run 52643758435
+# Deploy Parish Press to GitHub Pages — run 52724493515
 
-- Title: Merge pull request #886 from Raphoe-Diocese/claude/contacts-boxes
-- Event: push · branch main · commit 8a56deb1
-- Started: 2026-12-30T00:13:22Z · updated: 2026-12-30T00:21:39Z
+- Title: Take the Christmas Mass times off the site after Christmas Day (#888)
+- Event: push · branch main · commit 7a2ba30e
+- Started: 2026-12-30T09:48:18Z · updated: 2026-12-30T09:56:13Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/52643758435
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/52724493515
 
 ## Jobs
 
@@ -16,4 +16,4 @@
 
 - warning: 2
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/52643758435) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/52724493515) for details.
