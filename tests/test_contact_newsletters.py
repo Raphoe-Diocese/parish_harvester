@@ -353,3 +353,54 @@ def test_old_notice_for_one_week_only_is_not_brought_back():
 
 def test_word_repeated_across_heading_and_line_is_said_once():
     assert cn._tidy("Fernhill: Fernhill Fr Quill") == "Fernhill Fr Quill"
+
+
+def _saved(value, label="Quill Fern", line="", kind="phone", how="text", key="+353870000000"):
+    return {"kind": kind, "key": key, "value": value, "label": label, "line": line or f"{label} {value}", "how": how}
+
+
+def _scrubbed(*rows):
+    data = {"d": {"p": {"rows": list(rows)}}}
+    counts = cn.scrub(data)
+    return data["d"]["p"]["rows"], counts
+
+
+@pytest.mark.parametrize("row,why", [
+    (_saved("2031-2032"), "year"),
+    (_saved("2031 2032"), "year"),
+    (_saved("20000001", line="RCN 20000001"), "charity_number"),
+    (_saved("20000002", how="picture"), "charity_number"),
+    (_saved("fern@example.ie", kind="email", line="voca\ufffdfern@example.ie"), "broken_email"),
+    (_saved("ern@example.ie", kind="email", line="st…ern@example.ie"), "broken_email"),
+    (_saved("087 0000", line="Quill 087 0000 123"), "truncated_phone"),
+    (_saved("087 000 0000", line="Accommodation wanted: ring 087 000 0000"), "housing_advert"),
+    (_saved("087 000 0000", line="Revolut: Quill 087 000 0000"), "payment_number"),
+    (_saved("087 000 0000", line="Tickets from Quill 087 000 0000"), "payment_number"),
+])
+def test_unfit_rows_are_dropped(row, why):
+    assert _scrubbed(row) == ([], {why: 1})
+
+
+@pytest.mark.parametrize("row", [
+    _saved("087 000 0000", "Fr Quill", "Fr Quill raffle tickets 087 000 0000"),
+    _saved("074 900 0000", line="Tickets at the Parish Centre 074 900 0000", key="+353749000000"),
+    _saved("085 0000000", line="085 0000000 6000000"),
+    _saved("087 000 0000", line="087 000 0000 12noon"),
+    _saved("fern@example.ie", kind="email", line="Email:fern@example.ie"),
+    _saved("087 000 0000", "To book an Anniversary Mass contact Quill"),
+    _saved("office@fernns.ie", "Fern National School", kind="email"),
+    _saved("q.lyons@example.org", "Fr Quill Lyons", kind="email"),
+    _saved("vocations@ferns.ie", "Fr Quill", kind="email"),
+])
+def test_fit_rows_are_kept(row):
+    assert _scrubbed(row) == ([row], {})
+
+
+def test_labels_are_put_right():
+    line = "Fr. Quill Fern • Tel: 087 000 0001, Fr Moss Reed 087 000 0002"
+    rows, counts = _scrubbed(
+        _saved("087 000 0001", "Fr Moss Reed", line), _saved("087 000 0002", "Fr Moss Reed", line),
+        _saved("office@fernns.ie", "Quill Choir Practice: Contact the school", kind="email"),
+        _saved("087 000 0003", "Quill Fern: Rest in Peace"))
+    assert [r["label"] for r in rows] == ["Fr. Quill Fern", "Fr Moss Reed", cn.UNNAMED["email"], cn.UNNAMED["phone"]]
+    assert counts == {"two_names": 1, "school_heading": 1, "death_label": 1}

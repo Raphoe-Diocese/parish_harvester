@@ -939,11 +939,103 @@ def freeze(site: Path, out: Path, weeks: int = WEEKS, status_path: Path | None =
             "bad_pages": reading["bad_pages"], "left_out": reading["left_out"], "rows": rows}
     data = {"version": 1, "frozen": date.today().isoformat(),
             "note": "Made by: python3 scripts/contact_newsletters.py freeze", "dioceses": dioceses}
+    counts.update(scrub(dioceses))
+    save(data, out)
+    return dict(counts, papers=sum(map(len, dioceses.values())), older_versions=sum(j[3] is not None for j in jobs),
+                contacts=sum(len(n["rows"]) for d in dioceses.values() for n in d.values()))
+
+
+# ---------------------------------------------------------------- last check before a saved list is published
+_YEARS = re.compile(r"\W*(?:19|20)\d\d(?:\s*[\-–/ ]\s*(?:19|20)?\d\d)?\W*")
+_CHARITY = re.compile(r"(?:\b(?:RCN|CHY)|charity\s+(?:regist\w+\s+)?(?:no|number|reg)\b)[^\d\n]{0,12}(\d{5,8})", re.I)
+_LOST = r"(?:[A-Za-z�\ue000-\uf8ff\x00-\x08]|[A-Za-z]…)"      # what a lost "ti", "fi" or "ft" leaves in front
+_AFTER = re.compile(r"[ \-.]{0,2}([1-9]\d{0,3})(?![\d]|[.:]\d|\s?(?:[ap]\.?m\b|noon))", re.I)
+_NAME = r"(?:(?:Fr|Sr|Rev|Deacon|Canon|Very Rev|Mr|Mrs|Ms)\b\.? )?[A-ZÁÉÍÓÚ][\w'’\-]+(?: [A-ZÁÉÍÓÚ][\w'’\-]+){0,3}"
+_TWO_NAMES = re.compile(rf"({_NAME}) ?[•●]? ?(?:Tel|Ph|Phone|Mob|Mobile)\b[.:]? ?([+\d(][\d ()\-]{{5,}}\d) ?, ?({_NAME}):? ?"
+                        r"(?:Tel\b[.:]? ?)?([+\d(][\d ()\-]{5,}\d)")
+_SCHOOL_EMAIL = re.compile(r"@[\w.\-]*(?<!fer)(?<!joh)ns\.ie$|@[\w.\-]*(?:school|scoil|college)|^[\w.\-]*(?:school|scoil|college)[\w.\-]*@|\.sch\.uk$", re.I)
+_SCHOOL_WORDS = re.compile(r"school|scoil|\bN\.?S\b|national|college|enrol|pupil|principal|gael", re.I)
+_DEATH = re.compile(r"(?i:rest in peace|\bR\.I\.P\b|\b\d+(?:st|nd|rd|th) anniversary\b|month['’]?s['’]? mind\b|suaimhneas)|\bRIP\b|"
+                    r"(?i:^(?:anniversar\w*|recent(?:ly)? (?:deaths?|deceased)|deaths?))\s*[:\-–]\s*(?!Please\b|To\b)[A-ZÁÉÍÓÚ]")
+_HOUSING = re.compile(r"accommodation (?:wanted|needed|required|sought)|\bwanted\s*:.{0,80}(?:suitable place|\brent|\broom|house|"
+                      r"apartment|accommodation)|\bto[- ]rent\b|\bfor rent\b|\bto let\b|"
+                      r"looking (?:for|to) (?:rent\b|accommodation|an? (?:house|room|apartment|flat)\b)|"
+                      r"\b(?:house|room|apartment|flat) wanted", re.I)
+_PAYING = re.compile(r"\brevolut\b|\btickets?\b|\b(?:sponsor(?:ship)?|gift|draw|raffle|lotto) (?:cards?|tickets?)\b|"
+                     r"\blotto\b|\braffle\b|to book in advance", re.I)
+_NOT_PERSONAL = re.compile(r"\bfr\b\.?|priest|\bP\.?P\b|sacrist|helpline|vincent de paul|\bsvp\b|samaritans|\bchoir\b|"
+                           r"\bclub\b|\bgroup\b|\bschool\b", re.I)
+
+
+def _mobile(key: str) -> bool:
+    return key.startswith(("+3538", "+447"))
+
+
+def _unfit(row: dict, charities: set[str]) -> str:
+    """Why this saved contact must not be published, or ""."""
+    value, label, line = row["value"], row["label"], row.get("line", "")
+    said = f"{label} {line}"
+    if _HOUSING.search(said):
+        return "housing_advert"
+    if row["kind"] == "email":
+        low = value.lower()
+        if low.partition("@")[2].startswith("www.") or re.match(r"e-?mail", low) \
+                or re.search(_LOST + re.escape(low), line.lower()):
+            return "broken_email"
+        return ""
+    digits = re.sub(r"\D", "", value)
+    if _YEARS.fullmatch(value):
+        return "year"
+    if digits in charities or row.get("how") == "picture" and value == digits and re.fullmatch(r"20[01]\d{5}", digits):
+        return "charity_number"
+    at = line.find(value)
+    if at >= 0 and len(digits) <= 8:
+        after = _AFTER.match(line, at + len(value))
+        if after and len(digits + after[1]) <= 11:
+            return "truncated_phone"
+    if _mobile(row["key"]) and _PAYING.search(said) and not _NOT_PERSONAL.search(said) \
+            and not re.search(r"parish office\W{0,4}" + re.escape(value), line, re.I):
+        return "payment_number"
+    return ""
+
+
+def scrub(dioceses: dict) -> Counter:
+    """Takes out of the saved list, in place, what must not be published; returns what was removed or relabelled."""
+    papers = [paper for d in dioceses.values() for paper in d.values()]
+    charities = {m[1] for p in papers for r in p["rows"] for m in _CHARITY.finditer(f"{r['label']}\n{r.get('line', '')}")}
+    counts: Counter = Counter()
+    for paper in papers:
+        whys = [_unfit(r, charities) for r in paper["rows"]]
+        # the other numbers and addresses of a dropped advert go with it
+        adverts = {r["label"] for r, why in zip(paper["rows"], whys)
+                   if why == "housing_advert" and r["label"] not in UNNAMED.values()}
+        rows = []
+        for r, why in zip(paper["rows"], whys):
+            why = why or ("housing_advert" if r["label"] in adverts else "")
+            if why:
+                counts[why] += 1
+                continue
+            label, rule = r["label"], ""
+            two = _TWO_NAMES.search(r.get("line", ""))
+            if two and r["value"] in (two[2], two[4]):
+                label, rule = two[1] if r["value"] == two[2] else two[3], "two_names"
+            if r["kind"] == "email" and _SCHOOL_EMAIL.search(r["value"]) and label != UNNAMED["email"] \
+                    and not _SCHOOL_WORDS.search(label.split(":")[0]):
+                label, rule = UNNAMED["email"], "school_heading"
+            if _DEATH.search(label):
+                label, rule = UNNAMED[r["kind"]], "death_label"
+            if label != r["label"]:
+                counts[rule] += 1
+                r = dict(r, label=label)
+            rows.append(r)
+        paper["rows"] = rows
+    return counts
+
+
+def save(data: dict, out: Path) -> None:
     part = out.with_suffix(".part")
     part.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     part.replace(out)
-    return dict(counts, papers=sum(map(len, dioceses.values())), older_versions=sum(j[3] is not None for j in jobs),
-                contacts=sum(len(n["rows"]) for d in dioceses.values() for n in d.values()))
 
 
 def same_words(a: list[str], b: list[str]) -> bool:
