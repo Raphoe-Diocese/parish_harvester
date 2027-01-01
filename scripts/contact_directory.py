@@ -1986,6 +1986,8 @@ def render_index(model: dict, today: str) -> str:
         'support groups and more, for every parish in Ireland. Pick a diocese.</p>',
         f'<p class="note">{esc(NOTE)}</p>',
         "</header>",
+        '<section class="box"><h2><a href="/phone-book/">Parish Phone Book</a></h2>'
+        '<p class="lead">Find your parish and tap a number to ring it.</p></section>',
         f'<ul class="dio-grid">{"".join(cards)}</ul>',
     ]
     svp = [r for reg in model.get("svp_regions", []) for r in svp_rows(reg)]
