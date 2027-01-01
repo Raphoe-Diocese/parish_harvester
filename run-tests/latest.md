@@ -1,10 +1,10 @@
-# Run tests — run 53164496491
+# Run tests — run 53165272209
 
-- Title: Phone book: a contact for every parish
-- Event: pull_request · branch phone-book-gaps · commit 2bb4d4e9
-- Started: 2027-01-01T16:15:52Z · updated: 2027-01-01T16:21:38Z
+- Title: Phone book: a contact for every parish (office contacts from diocese …
+- Event: push · branch main · commit 00887416
+- Started: 2027-01-01T16:22:13Z · updated: 2027-01-01T16:29:12Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/53164496491
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/53165272209
 
 ## Jobs
 
@@ -13,4 +13,4 @@
 ## Warnings and errors (0)
 
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/53164496491) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/53165272209) for details.
