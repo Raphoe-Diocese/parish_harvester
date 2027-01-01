@@ -1,10 +1,10 @@
-# Run tests — run 53176141904
+# Run tests — run 53177848028
 
-- Title: Phone book: doctors and pharmacies, Falcarragh, Gortahork, Dunfanaghy…
-- Event: push · branch main · commit 2d0ca0ca
-- Started: 2027-01-01T17:51:41Z · updated: 2027-01-01T17:57:13Z
+- Title: Phone book: Falcarragh half day, old Dunfanaghy listing off
+- Event: pull_request · branch phone-book-halfday · commit a37e1d50
+- Started: 2027-01-01T18:05:59Z · updated: 2027-01-01T18:12:13Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/53176141904
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/53177848028
 
 ## Jobs
 
@@ -13,4 +13,4 @@
 ## Warnings and errors (0)
 
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/53176141904) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/53177848028) for details.
