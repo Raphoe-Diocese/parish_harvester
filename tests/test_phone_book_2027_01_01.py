@@ -29,3 +29,9 @@ def test_office_cards_leave_lay_people_off():
             {"kind": "phone", "label": "Parish office", "value": "000 000 0003", "context": ""}]
     out = phone_book.office_cards(rows)
     assert "0003" in out and "0001" not in out and "0002" not in out
+
+
+def test_local_extras_name_real_parishes():
+    book = phone_book.book_data()
+    for d, parishes in phone_book.load("phone_book_local.json").items():
+        assert set(parishes) == set(book[d]["p"])
