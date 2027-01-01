@@ -1,9 +1,11 @@
 """Parish Phone Book: /phone-book/, built at deploy time (Frank, 01/01/2027).
 
 Newsletter contacts come from parishes/contact_newsletters.json; researched organisation
-cards from parishes/phone_book_extra.json. Usage: python3 scripts/phone_book.py _site
+cards from parishes/phone_book_extra.json. Where a newsletter gives none, the office
+contacts from diocese and parish websites, then parishes/phone_book_picks.json. Usage: python3 scripts/phone_book.py _site
 """
 import collections
+import functools
 import html
 import json
 import re
@@ -18,6 +20,7 @@ def load(name):
 
 
 E=html.escape
+load_once = functools.lru_cache(maxsize=None)(load)
 role=re.compile(r"\b(fr\.?|father|very rev|rev\.?|p\.?p\.?|c\.?c\.?|priest|administrator|moderator|deacon|parish (office|centre|secretary|house)|sacristan|sacristy|presbytery|parochial|safeguard\w*)\b",re.I)
 svp=re.compile(r"vincent de paul|\bsvp\b|\bs\.v\.p\b",re.I)
 other=re.compile(r"samaritan|\bAA\b|alcoholic|lifeline|\bpips\b|pieta|women.?s aid|\baware\b|childline|crisis|tusla|\bhse\b|garda|police|gambl|narcotic",re.I)
@@ -95,10 +98,53 @@ def area(d,p):
     return 'ni' if ni and not roi else 'roi' if roi and not ni else 'both'
 def sec(t,body,intro=''): return f'<details><summary>{t}</summary>{intro}{body}</details>' if body else ''
 intro='<p class="who pad">For baptisms, weddings, funerals and Mass offerings, please contact a priest or the parish office. If someone has died, we are very sorry for your loss.</p>'
+LAY = re.compile(r"organist|sacristan|sacristy|vincent|safeguard|sacrist|school|principal|chair|secretary:|lotto", re.I)
+PRIEST = re.compile(r"\b(fr|rev|p\.?p|c\.?c|priest)\b", re.I)
+NOT_OURS = ("18536777", "1800677777", "018535163", "116123")
+
+
+def office_cards(contacts):
+    """Cards from the parish's diocese page or own website; lay people's own numbers are left out."""
+    out, count = "", collections.Counter()
+    for x in contacts:
+        label, v, kind = (x.get("label") or "").strip(), x["value"], x["kind"]
+        words = f"{label} {x.get('context', '')}"
+        person = re.fullmatch(r"[A-Z][\w’'.]+(?: (?:Mc|Mac|O’|O')?[A-Z][\w’'.]+){1,2}", label)
+        office = re.search(r"parish|parochial|office|emergency|priest", label, re.I)
+        if LAY.search(words) or re.sub(r"\D", "", v) in NOT_OURS or (person and not office and not PRIEST.search(words)):
+            continue
+        if count[kind] >= (3 if kind == "phone" else 2):
+            continue
+        count[kind] += 1
+        title = "Parish office" if re.search("office", label, re.I) else "Priest" if PRIEST.search(label) else "Parish contact"
+        who = label if PRIEST.search(label) else ""
+        site = x.get("source", "")
+        src = f'<a href="{E(site)}" target="_blank" rel="noopener">parish or diocese website</a>' if site else "parish or diocese website"
+        out += f'<div class="card"><h3>{title}</h3><p class="who">{E(who)}</p>{btn(kind, v)}<p class="src">From the {src}</p></div>'
+    return out
+
+
+def picked_cards(p, values, date):
+    """Hand-picked from the numbers already read from that parish's newsletter."""
+    seen = {str(r["value"]).strip() for r in p.get("rows", [])}
+    found = [v for v in values if v in seen]
+    if not found:
+        return ""
+    local = {"9384037": "074 938 4037"}
+    buttons = "".join(btn("email" if "@" in v else "phone", local.get(v, v)) for v in found)
+    return (f'<div class="card"><h3>Parish contact</h3><p class="who">Printed in the parish newsletter</p>{buttons}'
+            f'<p class="src">From the parish newsletter, {E(date)}</p></div>')
+
+
 def page(d,slug,p):
     a=area(d,p); c=cards(p)
     src=f'the parish newsletter, {E(p.get("date",""))}'
     own=render(c['parish'],src)
+    if not own:
+        office = load_once("parish_office_contacts.json")["dioceses"].get(d, {}).get(slug, {})
+        own = office_cards(office.get("contacts", []))
+    if not own:
+        own = picked_cards(p, load_once("phone_book_picks.json").get(f"{d}/{slug}", []), p.get("date", ""))
     if not own: own=f'<p class="who pad">We do not have a contact from this parish’s newsletter yet. <a href="/dioceses/{d.replace("_","-")}/" target="_blank" rel="noopener">See the diocese page</a>.</p>'
     s=render(c['svp'],src)+{'roi':roi_svp,'ni':ni_svp+(derry_svp if d=='derry' else ''),'both':roi_svp+ni_svp}[a]
     return (sec('Contact the Parish',own,intro)+sec('St Vincent de Paul and Help with Food',s)+sec('Bereavement and Listening Support',sam)
