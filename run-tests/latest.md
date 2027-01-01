@@ -1,10 +1,10 @@
-# Run tests — run 53177848028
+# Run tests — run 53178637176
 
-- Title: Phone book: Falcarragh half day, old Dunfanaghy listing off
-- Event: pull_request · branch phone-book-halfday · commit a37e1d50
-- Started: 2027-01-01T18:05:59Z · updated: 2027-01-01T18:12:13Z
+- Title: Phone book: Falcarragh half day; drop the old Pound Street surgery li…
+- Event: push · branch main · commit 580b41af
+- Started: 2027-01-01T18:12:21Z · updated: 2027-01-01T18:18:51Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/53177848028
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/53178637176
 
 ## Jobs
 
@@ -13,4 +13,4 @@
 ## Warnings and errors (0)
 
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/53177848028) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/53178637176) for details.
