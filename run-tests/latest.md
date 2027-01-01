@@ -1,10 +1,10 @@
-# Run tests — run 53215833067
+# Run tests — run 53217100987
 
-- Title: Phone book: Kerry, Cloyne, Limerick checked numbers (#900)
-- Event: push · branch main · commit ec0e3c6a
-- Started: 2027-01-01T23:23:51Z · updated: 2027-01-01T23:29:49Z
+- Title: Phone book: Dublin and Ossory
+- Event: pull_request · branch phone-book-dublin · commit b985d706
+- Started: 2027-01-01T23:35:05Z · updated: 2027-01-01T23:41:19Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/53215833067
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/53217100987
 
 ## Jobs
 
@@ -13,4 +13,4 @@
 ## Warnings and errors (0)
 
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/53215833067) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/53217100987) for details.
