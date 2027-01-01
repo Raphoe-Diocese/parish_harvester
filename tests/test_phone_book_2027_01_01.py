@@ -16,3 +16,16 @@ def test_merge_skips_a_number_already_there():
     card = '<div class="card"><a href="tel:0000000001">a</a></div>'
     assert phone_book.merge(body, {"Quill": [card]}) == body
     assert "tel:0000000002" in phone_book.merge(body, {"Plume": [card.replace("1", "2")]})
+
+
+def test_every_parish_has_a_contact():
+    bare = [name for d in phone_book.book_data().values() for name, body in d["p"].values() if "We do not have a contact" in body]
+    assert bare == []
+
+
+def test_office_cards_leave_lay_people_off():
+    rows = [{"kind": "phone", "label": "Quill Plume", "value": "000 000 0001", "context": ""},
+            {"kind": "phone", "label": "Organist: Fern", "value": "000 000 0002", "context": ""},
+            {"kind": "phone", "label": "Parish office", "value": "000 000 0003", "context": ""}]
+    out = phone_book.office_cards(rows)
+    assert "0003" in out and "0001" not in out and "0002" not in out
