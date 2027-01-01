@@ -523,7 +523,10 @@ jobs:
       - name: Parish contacts directory (Frank 11/12/2026)
         continue-on-error: true
         run: python3 scripts/contact_directory.py build _site parishes/contact_directory.json || echo "::warning::Contacts directory step failed; site published without it"
-        python3 scripts/phone_book.py _site || echo "::warning::Phone book step failed; site published without it"
+
+      - name: Parish Phone Book (Frank 01/01/2027)
+        continue-on-error: true
+        run: python3 scripts/phone_book.py _site || echo "::warning::Phone book step failed; site published without it"
 
       - name: One footer on every page (no GitHub or Donate link)
         run: python3 scripts/tidy_footer.py _site || echo "::warning::Footer step failed"
