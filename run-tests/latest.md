@@ -1,10 +1,10 @@
-# Run tests — run 53214041740
+# Run tests — run 53214701093
 
-- Title: Phone book: south-east dioceses
-- Event: pull_request · branch phone-book-southeast · commit 1f0644ed
-- Started: 2027-01-01T23:08:21Z · updated: 2027-01-01T23:13:52Z
+- Title: Phone book: five south-east dioceses, checked numbers (#899)
+- Event: push · branch main · commit 145c2f7e
+- Started: 2027-01-01T23:14:00Z · updated: 2027-01-01T23:21:18Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/53214041740
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/53214701093
 
 ## Jobs
 
@@ -13,4 +13,4 @@
 ## Warnings and errors (0)
 
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/53214041740) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/53214701093) for details.
