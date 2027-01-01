@@ -1,10 +1,10 @@
-# Deploy Parish Press to GitHub Pages — run 53206171499
+# Deploy Parish Press to GitHub Pages — run 53210742891
 
-- Title: Phone book: Clogher doctors and out of hours (#897)
-- Event: push · branch main · commit 87f0658c
-- Started: 2027-01-01T22:01:10Z · updated: 2027-01-01T22:08:19Z
+- Title: Phone book: Kilmore doctors and out of hours (#898)
+- Event: push · branch main · commit 3d9205b8
+- Started: 2027-01-01T22:39:45Z · updated: 2027-01-01T22:48:22Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/53206171499
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/53210742891
 
 ## Jobs
 
@@ -16,4 +16,4 @@
 
 - warning: 2
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/53206171499) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/53210742891) for details.
