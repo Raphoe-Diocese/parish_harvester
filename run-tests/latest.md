@@ -1,10 +1,10 @@
-# Run tests — run 53200441367
+# Run tests — run 53201360532
 
-- Title: Phone book: Derry diocese local numbers
-- Event: pull_request · branch phone-book-derry · commit ff77c6ec
-- Started: 2027-01-01T21:12:35Z · updated: 2027-01-01T21:20:07Z
+- Title: Phone book: Derry diocese doctors, food bank and safeguarding (#896)
+- Event: push · branch main · commit 2d4eb213
+- Started: 2027-01-01T21:20:14Z · updated: 2027-01-01T21:26:08Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/53200441367
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/53201360532
 
 ## Jobs
 
@@ -13,4 +13,4 @@
 ## Warnings and errors (0)
 
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/53200441367) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/53201360532) for details.
