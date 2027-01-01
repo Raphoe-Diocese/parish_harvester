@@ -1,16 +1,18 @@
-# Run tests — run 52729590326
+# Run tests — run 53156677008
 
-- Title: Back-to-top arrow on every page (#889)
-- Event: push · branch main · commit 223fa401
-- Started: 2026-12-30T10:19:58Z · updated: 2026-12-30T10:27:02Z
-- Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/52729590326
+- Title: Parish Phone Book at /phone-book/ for every diocese
+- Event: pull_request · branch parish-phone-book · commit dc69a557
+- Started: 2027-01-01T15:10:20Z · updated: 2027-01-01T15:15:25Z
+- Result: **cancelled**
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/53156677008
 
 ## Jobs
 
-- test: success
+- test: cancelled
+    - step 'Run tests': cancelled
 
-## Warnings and errors (0)
+## Warnings and errors (2)
 
+- failure: 2
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/52729590326) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/53156677008) for details.
