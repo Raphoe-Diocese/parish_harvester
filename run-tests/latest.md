@@ -1,10 +1,10 @@
-# Run tests — run 53217843906
+# Run tests — run 53218266928
 
-- Title: Phone book: Dublin and Ossory checked numbers (#901)
-- Event: push · branch main · commit 9f96bb31
-- Started: 2027-01-01T23:41:45Z · updated: 2027-01-01T23:48:50Z
+- Title: Phone book: Connacht and north-east
+- Event: pull_request · branch phone-book-rest · commit 8686943f
+- Started: 2027-01-01T23:45:38Z · updated: 2027-01-01T23:52:47Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/53217843906
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/53218266928
 
 ## Jobs
 
@@ -13,4 +13,4 @@
 ## Warnings and errors (0)
 
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/53217843906) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/53218266928) for details.
