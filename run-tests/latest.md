@@ -1,10 +1,10 @@
-# Run tests — run 53168839385
+# Run tests — run 53169685803
 
-- Title: Phone book: Raphoe local services
-- Event: pull_request · branch phone-book-raphoe · commit 8ccfa0ed
-- Started: 2027-01-01T16:51:48Z · updated: 2027-01-01T16:58:40Z
+- Title: Phone book: Raphoe local services (#892)
+- Event: push · branch main · commit c32fe93e
+- Started: 2027-01-01T16:59:09Z · updated: 2027-01-01T17:05:38Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/53168839385
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/53169685803
 
 ## Jobs
 
@@ -13,4 +13,4 @@
 ## Warnings and errors (0)
 
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/53168839385) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/53169685803) for details.
