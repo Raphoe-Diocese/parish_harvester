@@ -1,10 +1,10 @@
-# Deploy Parish Press to GitHub Pages — run 53201360556
+# Deploy Parish Press to GitHub Pages — run 53206171499
 
-- Title: Phone book: Derry diocese doctors, food bank and safeguarding (#896)
-- Event: push · branch main · commit 2d4eb213
-- Started: 2027-01-01T21:20:14Z · updated: 2027-01-01T21:28:40Z
+- Title: Phone book: Clogher doctors and out of hours (#897)
+- Event: push · branch main · commit 87f0658c
+- Started: 2027-01-01T22:01:10Z · updated: 2027-01-01T22:08:19Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/53201360556
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/53206171499
 
 ## Jobs
 
@@ -16,4 +16,4 @@
 
 - warning: 2
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/53201360556) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/53206171499) for details.
