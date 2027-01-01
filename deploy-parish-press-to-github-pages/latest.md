@@ -1,10 +1,10 @@
-# Deploy Parish Press to GitHub Pages — run 53178637197
+# Deploy Parish Press to GitHub Pages — run 53187796017
 
-- Title: Phone book: Falcarragh half day; drop the old Pound Street surgery li…
-- Event: push · branch main · commit 580b41af
-- Started: 2027-01-01T18:12:21Z · updated: 2027-01-01T18:20:41Z
+- Title: Phone book: doctors and pharmacies for the rest of Raphoe (#895)
+- Event: push · branch main · commit 47f7c5ec
+- Started: 2027-01-01T19:27:13Z · updated: 2027-01-01T19:35:42Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/53178637197
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/53187796017
 
 ## Jobs
 
@@ -16,4 +16,4 @@
 
 - warning: 2
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/53178637197) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/53187796017) for details.
