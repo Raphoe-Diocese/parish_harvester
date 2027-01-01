@@ -1,7 +1,8 @@
 """Parish Phone Book: /phone-book/, built at deploy time (Frank, 01/01/2027).
 
 Newsletter contacts come from parishes/contact_newsletters.json; researched organisation
-cards from parishes/phone_book_extra.json. Where a newsletter gives none, the office
+cards from parishes/phone_book_extra.json and
+parishes/phone_book_local.json. Where a newsletter gives none, the office
 contacts from diocese and parish websites, then parishes/phone_book_picks.json. Usage: python3 scripts/phone_book.py _site
 """
 import collections
@@ -184,6 +185,9 @@ def book_data():
             for slug, e in extra.items():
                 body = entries[slug][1] if slug in entries else page(d, slug, {})
                 entries[slug] = [e["name"], merge(body, e["topics"])]
+        for slug, topics in load("phone_book_local.json").get(d, {}).items():
+            if slug in entries:
+                entries[slug][1] = merge(entries[slug][1], topics)
         book[d] = {"name": names.get(d, d), "p": dict(sorted(entries.items(), key=lambda x: x[1][0].lower()))}
     return dict(sorted(book.items(), key=lambda x: x[1]["name"]))
 
