@@ -1,10 +1,10 @@
-# Run tests — run 53205510071
+# Run tests — run 53206171668
 
-- Title: Phone book: Clogher local numbers
-- Event: pull_request · branch phone-book-clogher · commit 4f47b2c8
-- Started: 2027-01-01T21:55:26Z · updated: 2027-01-01T22:00:58Z
+- Title: Phone book: Clogher doctors and out of hours (#897)
+- Event: push · branch main · commit 87f0658c
+- Started: 2027-01-01T22:01:10Z · updated: 2027-01-01T22:08:10Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/53205510071
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/53206171668
 
 ## Jobs
 
@@ -13,4 +13,4 @@
 ## Warnings and errors (0)
 
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/53205510071) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/53206171668) for details.
