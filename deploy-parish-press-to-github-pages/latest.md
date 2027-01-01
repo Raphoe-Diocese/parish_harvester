@@ -1,10 +1,10 @@
-# Deploy Parish Press to GitHub Pages — run 53214701036
+# Deploy Parish Press to GitHub Pages — run 53215832973
 
-- Title: Phone book: five south-east dioceses, checked numbers (#899)
-- Event: push · branch main · commit 145c2f7e
-- Started: 2027-01-01T23:14:00Z · updated: 2027-01-01T23:22:39Z
+- Title: Phone book: Kerry, Cloyne, Limerick checked numbers (#900)
+- Event: push · branch main · commit ec0e3c6a
+- Started: 2027-01-01T23:23:51Z · updated: 2027-01-01T23:30:10Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/53214701036
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/53215832973
 
 ## Jobs
 
@@ -16,4 +16,4 @@
 
 - warning: 2
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/53214701036) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/53215832973) for details.
