@@ -1,10 +1,10 @@
-# Run tests — run 53169685803
+# Run tests — run 53175202507
 
-- Title: Phone book: Raphoe local services (#892)
-- Event: push · branch main · commit c32fe93e
-- Started: 2027-01-01T16:59:09Z · updated: 2027-01-01T17:05:38Z
+- Title: Phone book: doctors and pharmacies for Cloughaneely and Dunfanaghy
+- Event: pull_request · branch phone-book-doctors · commit aaaf20c9
+- Started: 2027-01-01T17:43:53Z · updated: 2027-01-01T17:51:33Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/53169685803
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/53175202507
 
 ## Jobs
 
@@ -13,4 +13,4 @@
 ## Warnings and errors (0)
 
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/53169685803) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/53175202507) for details.
