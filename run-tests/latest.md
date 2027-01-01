@@ -1,10 +1,10 @@
-# Run tests — run 53186839060
+# Run tests — run 53187795904
 
-- Title: Phone book: doctors and pharmacies across Raphoe
-- Event: pull_request · branch phone-book-raphoe-health · commit 11101797
-- Started: 2027-01-01T19:19:20Z · updated: 2027-01-01T19:26:45Z
+- Title: Phone book: doctors and pharmacies for the rest of Raphoe (#895)
+- Event: push · branch main · commit 47f7c5ec
+- Started: 2027-01-01T19:27:13Z · updated: 2027-01-01T19:34:27Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/53186839060
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/53187795904
 
 ## Jobs
 
@@ -13,4 +13,4 @@
 ## Warnings and errors (0)
 
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/53186839060) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/53187795904) for details.
