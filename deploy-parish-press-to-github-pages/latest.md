@@ -1,10 +1,10 @@
-# Deploy Parish Press to GitHub Pages — run 53169685731
+# Deploy Parish Press to GitHub Pages — run 53176141918
 
-- Title: Phone book: Raphoe local services (#892)
-- Event: push · branch main · commit c32fe93e
-- Started: 2027-01-01T16:59:09Z · updated: 2027-01-01T17:05:12Z
+- Title: Phone book: doctors and pharmacies, Falcarragh, Gortahork, Dunfanaghy…
+- Event: push · branch main · commit 2d0ca0ca
+- Started: 2027-01-01T17:51:41Z · updated: 2027-01-01T18:00:03Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/53169685731
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/53176141918
 
 ## Jobs
 
@@ -16,4 +16,4 @@
 
 - warning: 2
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/53169685731) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/53176141918) for details.
