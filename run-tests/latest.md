@@ -1,10 +1,10 @@
-# Run tests — run 53210078909
+# Run tests — run 53210742906
 
-- Title: Phone book: Kilmore local numbers
-- Event: pull_request · branch phone-book-kilmore · commit 889bf71a
-- Started: 2027-01-01T22:33:58Z · updated: 2027-01-01T22:39:38Z
+- Title: Phone book: Kilmore doctors and out of hours (#898)
+- Event: push · branch main · commit 3d9205b8
+- Started: 2027-01-01T22:39:45Z · updated: 2027-01-01T22:45:24Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/53210078909
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/53210742906
 
 ## Jobs
 
@@ -13,4 +13,4 @@
 ## Warnings and errors (0)
 
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/53210078909) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/53210742906) for details.
