@@ -1,10 +1,10 @@
-# Deploy Parish Press to GitHub Pages — run 53289860658
+# Deploy Parish Press to GitHub Pages — run 53307628439
 
-- Title: Remove Women's Aid listings; add pro-life pregnancy helplines (Frank,…
-- Event: push · branch main · commit a2ca4f8f
-- Started: 2027-01-02T11:17:54Z · updated: 2027-01-02T11:25:37Z
+- Title: Directory: regular named contacts only, no dates, details drop-down, …
+- Event: push · branch main · commit 3fc583df
+- Started: 2027-01-02T14:02:25Z · updated: 2027-01-02T14:14:21Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/53289860658
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/53307628439
 
 ## Jobs
 
@@ -16,4 +16,4 @@
 
 - warning: 2
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/53289860658) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/53307628439) for details.
