@@ -1,10 +1,10 @@
-# Run tests — run 53348556240
+# Run tests — run 53348636449
 
-- Title: Directory: office contacts for parishes that had none (#922)
-- Event: push · branch main · commit 115f044d
-- Started: 2027-01-02T19:45:14Z · updated: 2027-01-02T19:50:45Z
+- Title: Directory: fix build failure
+- Event: pull_request · branch claude/offices-fix · commit 95eb16c6
+- Started: 2027-01-02T19:45:54Z · updated: 2027-01-02T19:52:17Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/53348556240
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/53348636449
 
 ## Jobs
 
@@ -13,4 +13,4 @@
 ## Warnings and errors (0)
 
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/53348556240) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/53348636449) for details.
