@@ -1,18 +1,18 @@
 # 💷 Cost Dashboard
 
-_Auto-generated at 2026-12-27T22:17:53Z UTC._
+_Auto-generated at 2027-01-02T21:29:49Z UTC._
 
 _This file is rewritten on every harvest and OCR run. Do not edit manually._
 
 ## 🟢 OCR pages this month
 
-_Month 2026-12. Counted from billed Mistral / Gemini / OpenAI pages only. Tesseract is not a bulletin reader and is not counted. Today 26 diocese(s); projection scales that to 26. Mistral ceiling is 2,500 pages from Free **$10** credits at **$4 / 1,000 pages** (mistral.ai/pricing, 15/09/2026). Gemini and OpenAI stay **unknown** unless `OCR_CEILING_GEMINI` / `OCR_CEILING_OPENAI` is set._
+_Month 2027-01. Counted from billed Mistral / Gemini / OpenAI pages only. Tesseract is not a bulletin reader and is not counted. Today 26 diocese(s); projection scales that to 26. Mistral ceiling is 2,500 pages from Free **$10** credits at **$4 / 1,000 pages** (mistral.ai/pricing, 15/09/2026). Gemini and OpenAI stay **unknown** unless `OCR_CEILING_GEMINI` / `OCR_CEILING_OPENAI` is set._
 
 | Provider | Pages this month | Free ceiling | % used | At 26 dioceses |
 |---|---:|---:|---:|---:|
 | Mistral | 0 | 2500 | 0.0% | 0 |
-| Gemini | 2716 | unknown | unknown | 2716 |
-| Groq | 57 | unknown | unknown | 57 |
+| Gemini | 5 | unknown | unknown | 5 |
+| Groq | 0 | unknown | unknown | 0 |
 | OpenAI | 0 | unknown | unknown | 0 |
 
 Read the three **Pages this month** numbers. Red only if a known ceiling is set and the 26-diocese projection is over it.
@@ -40,8 +40,8 @@ _Providers can change free tiers. Read the OCR table above for this month’s pa
 
 ## 🟢 Repository storage
 
-**Used:** 2.236 GB / 5.0 GB hard cap
-**Progress:** [████████░░░░░░░░░░░░] 44.7%
+**Used:** 1.562 GB / 5.0 GB hard cap
+**Progress:** [██████░░░░░░░░░░░░░░] 31.2%
 
 Plenty of space. No action needed.
 
