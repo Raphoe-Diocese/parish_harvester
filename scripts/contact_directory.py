@@ -1573,7 +1573,7 @@ def clear_name(r: dict, parish: str) -> str:
         return "Parochial house"
     if re.search(r"(?:parish|pastoral) cent(?:re|er)", label, re.I) and not re.search(r"office", label, re.I):
         return "Parish centre"
-    if re.search(r"parish office", said, re.I) and cat in ("office", "priests"):
+    if re.search(r"parish office", said, re.I):
         return "Parish office"
     if re.search(r"parish contact", said, re.I):
         return "Parish contact"
