@@ -1,10 +1,10 @@
-# Deploy Parish Press to GitHub Pages — run 53312038235
+# Deploy Parish Press to GitHub Pages — run 53321786961
 
-- Title: Directory: each parish folds into a drop-down; tidy or drop unclear n…
-- Event: push · branch main · commit 1a9be772
-- Started: 2027-01-02T14:40:36Z · updated: 2027-01-02T14:47:46Z
+- Title: Directory: clear names, one office line (Frank, 02/01/2027) (#915)
+- Event: push · branch main · commit e30eb767
+- Started: 2027-01-02T16:04:03Z · updated: 2027-01-02T16:10:17Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/53312038235
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/53321786961
 
 ## Jobs
 
@@ -16,4 +16,4 @@
 
 - warning: 2
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/53312038235) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/53321786961) for details.
