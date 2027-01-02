@@ -1,10 +1,10 @@
-# Run tests — run 53219123740
+# Run tests — run 53219523260
 
-- Title: Phone book: Connacht and north-east, checked numbers (#902)
-- Event: push · branch main · commit 69e0acc9
-- Started: 2027-01-01T23:53:19Z · updated: 2027-01-01T23:59:31Z
+- Title: Phone book: Cork and Ross, south-west fixes
+- Event: pull_request · branch phone-book-cork · commit a62d7fe8
+- Started: 2027-01-01T23:57:02Z · updated: 2027-01-02T00:04:01Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/53219123740
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/53219523260
 
 ## Jobs
 
@@ -13,4 +13,4 @@
 ## Warnings and errors (0)
 
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/53219123740) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/53219523260) for details.
