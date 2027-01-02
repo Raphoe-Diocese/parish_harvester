@@ -91,6 +91,11 @@ roi_rep=(C('Electricity: ESB Networks','1800 372 999','Republic of Ireland, day 
 ni_rep=(C('Electricity: NIE Networks','03457 643 643','Northern Ireland, day or night',NI_U,'nidirect.gov.uk')
  +C('Water: NI Water','03457 440 088','Northern Ireland','https://nidirect.gov.uk/node/17531','nidirect.gov.uk')
  +C('Gas emergency','0800 002 001','Northern Ireland, day or night',NI_U,'nidirect.gov.uk'))
+# Pro-life help (Frank, 02/01/2027). Numbers as printed on each organisation's own site.
+pregnancy=(C('Gianna Care pregnancy helpline','1800 111 141','Republic of Ireland. Free, day or night. Pregnancy support and help after abortion.','https://giannacare.ie/contact-gianna-care/','giannacare.ie','info@giannacare.ie')
+ +C('Stanton Healthcare, Belfast','028 9033 2882','Northern Ireland. Free pregnancy support. 134 Great Victoria Street.','https://stantonbelfast.org/contact','stantonbelfast.org','office@stantonbelfast.org')
+ +C('Every Life Counts','01 873 3819','24 hours. For parents told their baby may not live, or who have lost a baby.','https://www.everylifecounts.ie/help/','everylifecounts.ie','info@everylifecounts.ie')
+ +'<div class="card"><h3>Rachel\u2019s Vineyard</h3><p class="who">Healing after abortion</p><a class="btn alt" href="https://www.rachelsvineyard.ie/" target="_blank" rel="noopener">Open their website</a></div>')
 def area(d,p):
     if d in('down_and_connor','dromore'): return 'ni'
     if d not in('armagh','derry','clogher','kilmore'): return 'roi'
@@ -148,7 +153,7 @@ def page(d,slug,p):
         own = picked_cards(p, load_once("phone_book_picks.json").get(f"{d}/{slug}", []), p.get("date", ""))
     if not own: own=f'<p class="who pad">We do not have a contact from this parish’s newsletter yet. <a href="/dioceses/{d.replace("_","-")}/" target="_blank" rel="noopener">See the diocese page</a>.</p>'
     s=render(c['svp'],src)+{'roi':roi_svp,'ni':ni_svp+(derry_svp if d=='derry' else ''),'both':roi_svp+ni_svp}[a]
-    return (sec('Contact the Parish',own,intro)+sec('St Vincent de Paul and Help with Food',s)+sec('Bereavement and Listening Support',sam)
+    return (sec('Contact the Parish',own,intro)+sec('St Vincent de Paul and Help with Food',s)+sec('Pregnancy Help (Pro-Life)',pregnancy)+sec('Bereavement and Listening Support',sam)
       +sec('Clubs, Groups and Local Support',render(c['club'],src))+sec('Money and Rights Advice',roi_money if a!='ni' else '')
       +sec('Emergencies and Repairs',em+{'roi':roi_rep,'ni':ni_rep,'both':roi_rep+ni_rep}[a]))
 

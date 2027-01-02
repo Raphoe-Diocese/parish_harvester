@@ -747,7 +747,6 @@ VERIFIED_PUBLIC_CONTACTS = {
 KNOWN_NATIONAL = {
     ("phone", "116123"): ("Samaritans (free, 24 hours)", "116 123"),
     ("phone", "1800303416"): ("Towards Healing confidential helpline", "1800 303 416"),
-    ("phone", "1800341900"): ("Women's Aid 24-hour helpline", "1800 341 900"),
     ("phone", "1800677777"): ("St Vincent de Paul North East & Midlands freephone", "1800 677 777"),
     ("phone", "818176176"): ("St Vincent de Paul donations line", "0818 176 176"),
     ("phone", "+353818176176"): ("St Vincent de Paul donations line", "0818 176 176"),
@@ -827,6 +826,27 @@ def dates_in(text: str, issue: str) -> list[date]:
                 d = date(d.year - 1, d.month, min(d.day, 28) if d.month == 2 else d.day)
         out.append(d)
     return out
+
+
+# Not listed at Frank's request (02/01/2027): Women's Aid campaigned for a Yes vote
+# on repealing the Eighth Amendment in 2018.
+NOT_LISTED_RE = re.compile(r"women[\u2019']?s ?aid", re.I)
+NOT_LISTED_KEYS = {"1800341900", "+3531800341900", "womensaid.ie"}
+
+
+def not_listed(row: dict) -> bool:
+    return row.get("key") in NOT_LISTED_KEYS or bool(NOT_LISTED_RE.search(" ".join(
+        str(row.get(f) or "") for f in ("label", "key", "value"))))
+
+
+def scrub_not_listed(page: str) -> str:
+    """Last check on a finished page: drop listings and printed quotes naming them."""
+    def drop(m):
+        t = html.unescape(m.group(0))
+        return "" if NOT_LISTED_RE.search(t) or "1800341900" in t or "womensaid" in t.lower() else m.group(0)
+
+    page = re.sub(r"<q>(?:(?!</q>).)*</q> ?", drop, page, flags=re.S)
+    return re.sub(r"<li>(?:(?!<li>|</li>).)*</li>", drop, page, flags=re.S)
 
 
 def is_temporary(row: dict, category: str | None = None) -> bool:
@@ -1450,7 +1470,7 @@ def build_model(data: dict, site: Path | None = None, office: dict | None = None
         ref: the newest newsletter read for the parish (or diocese) the contact is listed under."""
         if verified:
             return True
-        if is_temporary(r, printed_cat):
+        if not_listed(r) or is_temporary(r, printed_cat):
             return False
         lasting = {printed_cat, r["category"]} & {"safeguarding", "helplines", "svp", "food"}
         if r["last"] <= weeks_before(ref, STALE_WEEKS if lasting else STALE_WEEKS_OTHER):
@@ -1995,6 +2015,11 @@ def render_index(model: dict, today: str) -> str:
         parts.append('<section class="box" id="svp"><h2>St Vincent de Paul regional offices</h2>'
                      + _rows_html(svp) + '<p class="c-none">Or ' + _a(SVP_HELP_URL, "ask SVP for help online")
                      + ".</p></section>")
+    parts.append('<section class="box" id="pregnancy"><h2>Pregnancy help (pro-life)</h2><ul class="c-list">'
+                 '<li>Gianna Care (Republic, free, day or night): <a href="tel:1800111141">1800 111 141</a></li>'
+                 '<li>Stanton Healthcare, Belfast: <a href="tel:02890332882">028 9033 2882</a></li>'
+                 '<li>Every Life Counts (baby loss, serious diagnosis): <a href="tel:018733819">01 873 3819</a></li>'
+                 '<li>Healing after abortion: ' + _a("https://www.rachelsvineyard.ie/", "Rachel’s Vineyard") + '</li></ul></section>')
     if nat:
         parts.append('<section class="box" id="national"><h2>National helplines & services</h2>'
                      '<p class="lead">Printed by parishes in three or more dioceses, so listed here once.</p>'
@@ -2012,12 +2037,12 @@ def _slug(name: str) -> str:
 def write_site(site: Path, model: dict, today: str) -> int:
     out = site / "directory"
     out.mkdir(parents=True, exist_ok=True)
-    (out / "index.html").write_text(render_index(model, today), encoding="utf-8")
+    (out / "index.html").write_text(scrub_not_listed(render_index(model, today)), encoding="utf-8")
     n = 1
     for d in model["dioceses"].values():
         p = out / d["slug"]
         p.mkdir(parents=True, exist_ok=True)
-        (p / "index.html").write_text(render_diocese(d, today), encoding="utf-8")
+        (p / "index.html").write_text(scrub_not_listed(render_diocese(d, today)), encoding="utf-8")
         n += 1
     return n
 
