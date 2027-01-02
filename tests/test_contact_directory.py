@@ -330,3 +330,8 @@ def test_an_office_row_under_another_heading_joins_the_office():
     p = {"name": "Fernhill", "contacts": [r], "official": []}
     cd.keep_useful(p)
     assert [x["category"] for x in p["contacts"]] == ["office"]
+
+
+def test_parishes_with_more_than_the_basics_are_marked():
+    assert cd.has_extras({"contacts": [{"category": "sheds"}]})
+    assert not cd.has_extras({"contacts": [{"category": "office"}, {"category": "svp"}]})
