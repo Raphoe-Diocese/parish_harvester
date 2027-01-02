@@ -1522,6 +1522,8 @@ GROUP_WORD = re.compile(r"club|group|choir|shed|legion|society|centre|center|hal
 def clear_name(r: dict, parish: str) -> str:
     """The plain name for a row, or "" when nobody could tell who it is."""
     label, cat, official = (r.get("label") or "").strip(" .,:;-–…~="), r.get("category"), r.get("official")
+    if (r["kind"], r["key"]) in VERIFIED_PUBLIC_CONTACTS:            # a hand-checked number keeps its checked name
+        return VERIFIED_PUBLIC_CONTACTS[(r["kind"], r["key"])][0]
     if official == "svp.ie":
         return r.get("label") or ""
     if cat != "safeguarding":
@@ -1554,7 +1556,7 @@ def clear_name(r: dict, parish: str) -> str:
     if re.search(r"(?:parish|pastoral) cent(?:re|er)", label, re.I) and not re.search(r"office", label, re.I):
         return "Parish centre"
     if cat in ("office", "priests"):
-        if re.search(r"of[^ ]{0,3}ce\b|Of.ce", label, re.I) or re.search(r"offi", label, re.I):
+        if re.search(r"parish o\S{0,3}ce\b", label, re.I) or re.search(r"offi", label, re.I):
             return "Parish office"
         if PARISH_PRIEST.search(label):
             return "Parish priest"
@@ -1565,7 +1567,7 @@ def clear_name(r: dict, parish: str) -> str:
         # listed as the parish's contact on its own or the diocese's website
         return "Parish contact" if official or "parish" in label.lower() else ""
     label = re.sub(r"\s*\(\d{5,}\)", "", label)
-    if re.match(r"(?:or|and)\b|\(|mass cards|meetings in|diocesan website|confidential helplines", label, re.I):
+    if re.match(r"(?:or|and)\b|\(|pastoral area fr|mass cards|meetings in|diocesan website|confidential helplines", label, re.I):
         return ""
     if not label or PERSON.match(label) and not GROUP_WORD.search(label):
         return ""
