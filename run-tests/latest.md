@@ -1,10 +1,10 @@
-# Run tests — run 53223742866
+# Run tests — run 53228260493
 
-- Title: Phone book: fill missing doctors and pharmacies (#905)
-- Event: push · branch main · commit ca2d6d59
-- Started: 2027-01-02T00:35:11Z · updated: 2027-01-02T00:41:18Z
+- Title: Phone book: opening hours
+- Event: pull_request · branch phone-book-hours · commit 304f3499
+- Started: 2027-01-02T01:16:20Z · updated: 2027-01-02T01:22:42Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/53223742866
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/53228260493
 
 ## Jobs
 
@@ -13,4 +13,4 @@
 ## Warnings and errors (0)
 
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/53223742866) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/53228260493) for details.
