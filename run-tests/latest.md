@@ -1,10 +1,10 @@
-# Run tests — run 53340148076
+# Run tests — run 53343355908
 
-- Title: Directory: food help, clubs and more cafés (#919)
-- Event: push · branch main · commit 3ef71e97
-- Started: 2027-01-02T18:35:06Z · updated: 2027-01-02T18:41:14Z
+- Title: Directory: both Cloughaneely food bank numbers
+- Event: pull_request · branch claude/both-numbers · commit eecaaae8
+- Started: 2027-01-02T19:01:54Z · updated: 2027-01-02T19:09:03Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/53340148076
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/53343355908
 
 ## Jobs
 
@@ -13,4 +13,4 @@
 ## Warnings and errors (0)
 
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/53340148076) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/53343355908) for details.
