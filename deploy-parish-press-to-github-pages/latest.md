@@ -1,20 +1,19 @@
-# Deploy Parish Press to GitHub Pages — run 53348556072
+# Deploy Parish Press to GitHub Pages — run 53349447945
 
-- Title: Directory: office contacts for parishes that had none (#922)
-- Event: push · branch main · commit 115f044d
-- Started: 2027-01-02T19:45:14Z · updated: 2027-01-02T19:48:45Z
-- Result: **cancelled**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/53348556072
+- Title: Directory: fix build when an office number cannot be dialled (#923)
+- Event: push · branch main · commit 7529892a
+- Started: 2027-01-02T19:52:47Z · updated: 2027-01-02T20:00:36Z
+- Result: **success**
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/53349447945
 
 ## Jobs
 
 - gate: success
-- deploy: cancelled
-    - step 'Add Christmas pages, page titles and share button': cancelled
-- start-whats-on-reader: cancelled
+- deploy: success
+- start-whats-on-reader: skipped
 
 ## Warnings and errors (2)
 
-- failure: 2
+- warning: 2
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/53348556072) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/53349447945) for details.
