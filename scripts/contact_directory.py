@@ -2234,6 +2234,23 @@ def apply_fixes(model: dict, saved: dict | None = None) -> list[str]:
     return sorted(unused)
 
 
+def apply_names(model: dict, rows: list | None = None) -> int:
+    """Clearer names (parishes/name_fixes.json); a row is renamed only while it still has the old name."""
+    rows = _saved("name_fixes.json").get("names", []) if rows is None else rows
+    wanted = {(d, p, k, old): new for d, p, k, old, new in rows}
+    done = 0
+    for dio, d in model["dioceses"].items():
+        for p in d["parishes"]:
+            slug = re.sub(r"[^a-z0-9]+", "-", p["name"].lower().replace("’", "-")).strip("-")
+            for field in ("contacts", "official", "svp"):
+                for i, r in enumerate(p.get(field) or []):
+                    new = wanted.get((dio.replace("_", "-"), slug, r["key"], r.get("label")))
+                    if new:
+                        p[field][i] = {**r, "label": new}
+                        done += 1
+    return done
+
+
 def _basic_html(p: dict, d: dict) -> str:
     """Parish office, St Vincent de Paul and Facebook — shown for every parish, newsletter or not."""
     office_rows = [r for r in p["contacts"] if r["category"] == "office"] + p["official"]
@@ -2417,6 +2434,7 @@ def main(argv: list[str]) -> int:
     newsletters = read_newsletters(site)
     model = build_model(data, site, newsletters=newsletters)
     add_hours_and_cafes(model)
+    print("renamed", apply_names(model), "of", len(_saved("name_fixes.json").get("names", [])))
     for missed in apply_fixes(model):
         print(f"::warning::Contacts: no parish card for the fix {missed}")
     n = write_site(site, model, date.today().isoformat())

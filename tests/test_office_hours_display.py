@@ -27,3 +27,12 @@ def test_saved_cafes_name_real_folders():
         for key in found:
             if not key.startswith("name:"):
                 assert list((ROOT / "docs" / "parishes" / dio).glob(f"{key}*.html")), key
+
+
+def test_rename_only_while_old_name_remains():
+    row = {"key": "+353", "label": "Parish contact"}
+    model = {"dioceses": {"cork_and_ross": {"parishes": [{"name": "St. Patrick's", "contacts": [row]}]}}}
+    rows = [["cork-and-ross", "st-patrick-s", "+353", "Parish contact", "Parish telephone"]]
+    assert cd.apply_names(model, rows) == 1
+    assert cd.apply_names(model, rows) == 0
+    assert model["dioceses"]["cork_and_ross"]["parishes"][0]["contacts"][0]["label"] == "Parish telephone"
