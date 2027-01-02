@@ -1403,6 +1403,40 @@ def own_website(links: list, name: str) -> str:
     return ""
 
 
+# Long or run-together names: a known service gets its plain name, otherwise the row is left out.
+KNOWN_NAMES = [(re.compile(a, re.I), b) for a, b in (
+    (r"vincent de paul|\bsvp\b|\bsvdp\b", "St Vincent de Paul"), (r"towards healing", "Towards Healing"),
+    (r"towards peace", "Towards Peace"), (r"\balone\b(?! or)", "ALONE (older people)"), (r"samaritan", "Samaritans"),
+    (r"childline", "Childline"), (r"pieta", "Pieta House"), (r"\baccord\b", "Accord (marriage)"),
+    (r"al-?\s?anon|alnon", "Al-Anon"), (r"alcoholics anonymous", "Alcoholics Anonymous"), (r"\baware\b", "Aware"),
+    (r"\btusla\b", "Tusla"), (r"seniorline", "SeniorLine"), (r"food ?bank", "Food bank"),
+    (r"bereavement", "Bereavement support"),
+    (r"designated (?:liaison )?person|\bDLP\b|safeguard|child protection", "Safeguarding contact"),
+    (r"sacrist", "Sacristy"), (r"parish (?:office|centre)|pastoral centre", "Parish office"))]
+PERSON = re.compile(r"(?:(?:Rev|Fr|Very Rev|V Rev|Canon|Sr|Mr|Mrs|Ms)\.? )?[A-Z][\w’'.]+(?: (?:Mc |Mac |O’ ?|O')?[A-Z][\w’'.]*){1,3}(?: (?:P\.?P|Adm)\.?)?$")
+
+
+NOT_A_NAME = re.compile(r"readings|accessibility|notices|welcome|admission|bulletin|newsletter|certificate|priesthood|"
+                        r"diocese, ireland|faith,|\bmeetings\b|^e ?-?mail$|^view\b|^request\b|^contact\b|deanery", re.I)
+
+
+def plain_name(label: str) -> str:
+    """"" when no plain name can be made of it."""
+    t = label.strip(" .,:;-–…~=")
+    tail = re.split(r":-?\s*| [-–—] ", t)[-1].strip(" .()")
+    role = next((w for w in ("Safeguarding", "Secretary") if w.lower() in t.lower()), "")
+    if tail != t and PERSON.match(tail) and not re.search(r"parish|office|helpline|centre|church|service", tail, re.I):
+        return f"{tail} ({role.lower()})" if role else tail
+    if NOT_A_NAME.search(t):
+        return ""
+    if re.search(r"\b(?:to|you|your|please|if|our|can|may|for further)\b", t, re.I):
+        return next((name for rx, name in KNOWN_NAMES if rx.search(t)), "")
+    if len(t) <= 40 and ":" not in t and not label.startswith("…") \
+            and (len(t.split()) > 1 or re.match(r"(?:Samaritans|ALONE|Accord|Aware|Childline|Lifeline|Sacristy)$", t, re.I)):
+        return t
+    return next((name for rx, name in KNOWN_NAMES if rx.search(t)), "")
+
+
 def tidy_rows(rows: list[dict], name: str) -> list[dict]:
     """Drop rows that would only puzzle a reader; give office addresses a plain name."""
     out, own = [], _norm(name)
@@ -1418,6 +1452,13 @@ def tidy_rows(rows: list[dict], name: str) -> list[dict]:
             place = re.search(r"\(([A-Z][\w’' -]{3,})\)\s*:?$", label)
             if place and re.match(r"(?:Fr|Canon|Dean|Very Rev|Rev)\b", label) and _norm(place[1]) not in own:
                 continue                      # a neighbouring parish's priest
+        if (r["kind"], r["key"]) not in VERIFIED_PUBLIC_CONTACTS and (r["kind"], r["key"]) not in KNOWN_NATIONAL:
+            if label.lower() in ("office", "parish", "parish office"):
+                r["label"] = "Parish office"
+            elif label and not (r.get("official") == "svp.ie"):
+                r["label"] = plain_name(label)
+                if not r["label"]:
+                    continue
         if r["kind"] == "phone":
             shown, dialled = (re.sub(r"\D", "", str(x)) for x in (r.get("value", ""), r.get("href", "")))
             if len(shown) < 8 or (dialled and shown[-6:] != dialled[-6:]):
@@ -1922,6 +1963,8 @@ def _by_category(rows: list[dict], show_count: str = "", level: int = 3, collaps
 
 
 CSS = """
+.c-par>summary{cursor:pointer;min-height:44px}.c-par>summary h2{display:inline;font-family:Georgia,serif;color:#14524f;font-size:1.15rem}
+section.box:has(>.c-par:not([open])){padding:8px 16px;margin-bottom:8px}
 .c-more summary{cursor:pointer;color:#166678;font-size:.85rem;padding:4px 0}
 *{box-sizing:border-box}
 body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,sans-serif;background:#f4f6f6;color:#1a1a2e;line-height:1.5}
@@ -1978,7 +2021,10 @@ document.querySelectorAll('section.box').forEach(function(sec){
  sec.querySelectorAll('.c-list').forEach(function(ul){var h=ul.previousElementSibling;var vis=!!ul.querySelector('li:not(.hidden)');
   if(h&&h.classList.contains('c-cat'))h.classList.toggle('hidden',!vis);});
  sec.querySelectorAll('details.c-other').forEach(function(d){var vis=!!d.querySelector('li:not(.hidden)');d.classList.toggle('hidden',!vis);if(q&&vis)d.open=true});
- sec.classList.toggle('hidden',!(hitSec||any));});});})();
+ var par=sec.querySelector('details.c-par');if(par)par.open=!!q&&(hitSec||any);
+ sec.classList.toggle('hidden',!(hitSec||any));});});
+function go(){var e=location.hash&&document.getElementById(location.hash.slice(1));var d=e&&e.querySelector('details.c-par');if(d)d.open=true}
+addEventListener('hashchange',go);go();})();
 </script>
 """
 
@@ -2097,8 +2143,8 @@ def render_diocese(d: dict, today: str) -> str:
                             collapse_other=not p.get("state"))
         more = f'<div class="c-more">{more}</div>' if more else ""
         cls = "box" if p["contacts"] else "box basic"
-        parts.append(f'<section class="{cls}" id="{esc(_slug(p["name"]))}"><h2>{esc(p["name"])}</h2>'
-                     f'{_status(p)}<div class="p-links">{" · ".join(links)}</div>{_basic_html(p, d)}{more}</section>')
+        parts.append(f'<section class="{cls}" id="{esc(_slug(p["name"]))}"><details class="c-par"><summary><h2>{esc(p["name"])}</h2></summary>'
+                     f'{_status(p)}<div class="p-links">{" · ".join(links)}</div>{_basic_html(p, d)}{more}</details></section>')
     parts.append(f'<p><small>Updated {uk(today)}. Wrong or missing? Email '
                  '<a href="mailto:bulletins@parishpress.ie">bulletins@parishpress.ie</a>.</small></p>')
     return _page(f"{d['name']} parish directory",
