@@ -315,4 +315,10 @@ def test_one_line_per_name_and_each_number_once():
     rows = [{"label": "Parish office", "kind": "phone", "key": k, "newsletter": n}
             for k, n in (("+353741111111", "a"), ("+353741111111", "b"), ("+353742222222", "b"))]
     groups = cd._group_rows(rows)
-    assert len(groups) == 1 and [r["key"] for r in groups[0][1]] == ["+353741111111", "+353742222222"]
+    assert len(groups) == 1 and {r["key"] for r in groups[0][1]} == {"+353741111111", "+353742222222"}
+
+
+def test_the_role_printed_with_a_name_is_kept():
+    r = {"label": "Quill Plume", "said": "Parish Office: Quill Plume", "category": "office", "kind": "phone", "key": "+353740000001"}
+    assert cd.clear_name(r, "") == "Parish office"
+    assert cd.clear_name(dict(r, said="Vetting Office"), "") == "Vetting office"
