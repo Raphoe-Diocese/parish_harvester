@@ -1,7 +1,7 @@
 """Parish office opening times, as printed in the newsletter (Frank, 02/01/2027).
 
 Run by hand: ``python3 scripts/office_hours.py`` reads the last weeks' newsletter text pages from git and
-saves ``parishes/office_hours.json``. First: git fetch --shallow-since="6 weeks ago" origin main.
+saves ``parishes/office_hours.json``. Check the result by hand before using it. First: git fetch --shallow-since="6 weeks ago" origin main.
 A time is kept only when the same words are printed in at least 3 different weeks. No AI, no guessing.
 """
 from __future__ import annotations
@@ -51,7 +51,7 @@ def _same(said: str) -> str:
 
 
 def agreed(weeks: dict[tuple, str], need: int = 3) -> str:
-    """The newest wording of the times printed in at least ``need`` weeks; "" when there are none, or two tie."""
+    """The newest wording of the times printed in at least ``need`` weeks; "" when there are none; a tie goes to the later one."""
     seen = defaultdict(list)
     for week, said in weeks.items():
         seen[_same(said)].append((week, said))
@@ -61,6 +61,13 @@ def agreed(weeks: dict[tuple, str], need: int = 3) -> str:
 
 def _git(*args: str, stdin: bytes | None = None) -> bytes:
     return subprocess.run(["git", "-C", str(ROOT), *args], input=stdin, capture_output=True, check=True, timeout=900).stdout
+
+
+# Dropped by hand check on 02/01/2027: another body's hours, or not seen on three newsletter dates.
+_SKIP = {"cooley", "ballincollig", "ballinora", "kilmurry", "mooncoin", "castledergparish", "drumquinparish",
+         "parishofaghyaran"}
+# Two offices in one newsletter: the parish's own, as printed.
+_FIXED = {"lurganstpauls": "Monday to Friday 9.00am to 12.30pm"}
 
 
 def main(weeks: int = 6) -> None:
@@ -92,8 +99,8 @@ def main(weeks: int = 6) -> None:
             found[(dio, parish)][week] = said
     out: dict[str, dict] = {}
     for (dio, parish), by_week in sorted(found.items()):
-        if said := agreed(by_week):
-            out.setdefault(dio, {})[parish] = said
+        if parish not in _SKIP and (said := agreed(by_week)):
+            out.setdefault(dio, {})[parish] = _FIXED.get(parish, said)
     OUT.write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(f"printed at all: {len(found)} newsletters; same in 3 weeks: {sum(map(len, out.values()))}")
 
