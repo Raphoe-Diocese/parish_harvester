@@ -1,10 +1,10 @@
-# Run tests — run 53289860587
+# Run tests — run 53306908499
 
-- Title: Remove Women's Aid listings; add pro-life pregnancy helplines (Frank,…
-- Event: push · branch main · commit a2ca4f8f
-- Started: 2027-01-02T11:17:54Z · updated: 2027-01-02T11:24:04Z
+- Title: Directory: regular named contacts only; block AI bots; opening hours
+- Event: pull_request · branch directory-regular-only · commit c60c322c
+- Started: 2027-01-02T13:55:58Z · updated: 2027-01-02T14:02:10Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/53289860587
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/53306908499
 
 ## Jobs
 
@@ -13,4 +13,4 @@
 ## Warnings and errors (0)
 
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/53289860587) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/53306908499) for details.
