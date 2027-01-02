@@ -1,10 +1,10 @@
-# Run tests — run 53339294293
+# Run tests — run 53340148076
 
-- Title: Directory: food help, clubs and more cafés
-- Event: pull_request · branch claude/food-cafes · commit 7e3c17a2
-- Started: 2027-01-02T18:28:11Z · updated: 2027-01-02T18:34:37Z
+- Title: Directory: food help, clubs and more cafés (#919)
+- Event: push · branch main · commit 3ef71e97
+- Started: 2027-01-02T18:35:06Z · updated: 2027-01-02T18:41:14Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/53339294293
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/53340148076
 
 ## Jobs
 
@@ -13,4 +13,4 @@
 ## Warnings and errors (0)
 
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/53339294293) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/53340148076) for details.
