@@ -1508,7 +1508,9 @@ def keep_useful(p: dict) -> None:
                     and not (r["kind"] == "email" and any(e != r["key"] and e.endswith(r["key"]) for e in emails))
                     and not (r["kind"] == "email" and r["key"].startswith("arishoffice@"))]
         named = [dict(r, label=clear_name(r, p.get("name", ""))) for r in p[field]]
-        p[field] = [r for r in named if r["label"]]
+        # an office row filed under "groups" or "diocese" joins the one Parish office line
+        p[field] = [dict(r, category="office") if field == "contacts" and r["label"] in ("Parish office", "Parish secretary")
+                    else r for r in named if r["label"]]
 
 
 # Names a reader can understand (Frank, 02/01/2027): say what the number is for, or leave it out.
@@ -1571,7 +1573,7 @@ def clear_name(r: dict, parish: str) -> str:
         return "Parochial house"
     if re.search(r"(?:parish|pastoral) cent(?:re|er)", label, re.I) and not re.search(r"office", label, re.I):
         return "Parish centre"
-    if re.search(r"parish office", said, re.I) and cat in ("office", "priests"):
+    if re.search(r"parish office", said, re.I):
         return "Parish office"
     if re.search(r"parish contact", said, re.I):
         return "Parish contact"
