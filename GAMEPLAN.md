@@ -23,6 +23,8 @@ This comes before the table below. One job at a time, checked on the live page o
 | 4 | Finish opening times |
 | Also | Check regular clubs and food help |
 
+Update 02/01/2027: office opening times (scripts/office_hours.py, run by hand) and community cafés (parishes/community_cafes.json, checked by hand) are added. Frank asked for all community cafés, including ones found online; only those with a stated place are listed, mostly with a regular day. Still to do: more cafés, regular clubs, food help.
+
 ## One job at a time (Frank, 28/12/2026)
 
 "i don't want anything new started til we nail the current project then we do the next thing as that is how things get part done and forgotten about this should go in the gameplan!!!"
