@@ -1,10 +1,10 @@
-# Deploy Parish Press to GitHub Pages — run 53263543356
+# Deploy Parish Press to GitHub Pages — run 53287664452
 
-- Title: Phone book: more hours and link fixes (#910)
-- Event: push · branch main · commit e21c9c6b
-- Started: 2027-01-02T07:01:27Z · updated: 2027-01-02T07:08:48Z
+- Title: Phone book: more hours and link fixes (#911)
+- Event: push · branch main · commit e1aa3c7d
+- Started: 2027-01-02T10:57:15Z · updated: 2027-01-02T11:05:06Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/53263543356
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/53287664452
 
 ## Jobs
 
@@ -16,4 +16,4 @@
 
 - warning: 2
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/53263543356) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/53287664452) for details.
