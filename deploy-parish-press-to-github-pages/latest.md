@@ -1,10 +1,10 @@
-# Deploy Parish Press to GitHub Pages — run 53223742885
+# Deploy Parish Press to GitHub Pages — run 53228990105
 
-- Title: Phone book: fill missing doctors and pharmacies (#905)
-- Event: push · branch main · commit ca2d6d59
-- Started: 2027-01-02T00:35:11Z · updated: 2027-01-02T00:42:15Z
+- Title: Phone book: opening hours (#906)
+- Event: push · branch main · commit 1339d43a
+- Started: 2027-01-02T01:22:59Z · updated: 2027-01-02T01:30:39Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/53223742885
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/53228990105
 
 ## Jobs
 
@@ -16,4 +16,4 @@
 
 - warning: 2
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/53223742885) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/53228990105) for details.
