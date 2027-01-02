@@ -36,3 +36,12 @@ def test_rename_only_while_old_name_remains():
     assert cd.apply_names(model, rows) == 1
     assert cd.apply_names(model, rows) == 0
     assert model["dioceses"]["cork_and_ross"]["parishes"][0]["contacts"][0]["label"] == "Parish telephone"
+
+
+def test_extra_office_never_replaces_one():
+    empty = {"name": "Gortahork", "contacts": [], "official": []}
+    has = {"name": "X", "contacts": [{"category": "office"}], "official": []}
+    model = {"dioceses": {"raphoe": {"parishes": [empty, has]}}}
+    rows = [["raphoe", "Gortahork", "074 913 5214", ""], ["raphoe", "X", "074 000 0000", ""]]
+    assert cd.add_missing_offices(model, rows) == 1
+    assert len(empty["contacts"]) == 1 and len(has["contacts"]) == 1
