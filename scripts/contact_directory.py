@@ -2105,6 +2105,8 @@ section.box>h2 a{color:inherit;text-decoration:none}
 .p-status.ok{color:#1f6b3a}
 .p-status.basic{color:#8a6d1e}
 section.box.basic{background:#fbfbf8}
+section.box.extra{border:2px solid #a87d1f;border-left-width:10px;background:#fffaf0}
+.c-extra{display:block;margin:2px 0 0 18px;color:#6b4e0e;font-weight:700;font-size:.95rem}
 .toc a.toc-basic{color:#7a8785;border-style:dashed}
 .c-more{margin-top:4px}
 .c-links{display:flex;flex-wrap:wrap;gap:2px 14px;flex:2 1 18em}
@@ -2193,6 +2195,14 @@ def _basic_html(p: dict, d: dict) -> str:
     return "".join(parts)
 
 
+BASIC_ONLY = ("office", "priests", "svp", "safeguarding")
+
+
+def has_extras(p: dict) -> bool:
+    """More than office, SVP and safeguarding is listed: a club, group, helpline or food help."""
+    return any(r["category"] not in BASIC_ONLY for r in p["contacts"])
+
+
 def _status(p: dict) -> str:
     if p.get("state"):
         links = " · ".join(_a(u, f"newsletter of {d}" if d else "newsletter page") for u, d in p["newsletters"])
@@ -2222,6 +2232,7 @@ def render_diocese(d: dict, today: str) -> str:
     wide = d["wide"]
     parishes = d["parishes"]
     with_news = sum(1 for p in parishes if p["contacts"])
+    extras = sum(1 for p in parishes if has_extras(p))
     toc = "".join(f'<li><a href="#{esc(_slug(p["name"]))}"{"" if p["contacts"] else " class=toc-basic"}>'
                   f'{esc(p["name"])}</a></li>' for p in parishes)
     parts = [
@@ -2237,6 +2248,7 @@ def render_diocese(d: dict, today: str) -> str:
         f'<p class="note">{esc(NOTE)}</p>',
         f'<p class="lead"><b>{len(parishes)} parishes:</b> {with_news} with contacts from their newsletters, '
         f'{len(parishes) - with_news} with basic contacts only (shown in grey below).</p>',
+        f'<p class="lead"><b>{extras} parishes have local groups and more.</b> They have a gold edge below.</p>' if extras else "",
         '<div class="find"><label for="c-find"><b>Search this directory</b></label><br>'
         '<input id="c-find" type="search" placeholder="Parish, group or name — e.g. Vincent, bingo, Men’s Shed" autocomplete="off"></div>',
         f'<ul class="toc"><li><a href="#diocese-wide"><b>Diocese-wide</b></a></li>{toc}</ul>',
@@ -2255,8 +2267,10 @@ def render_diocese(d: dict, today: str) -> str:
         more = _by_category(p["contacts"], page=(p["here"] or ("", ""))[1], skip=BASIC_CATS,
                             collapse_other=not p.get("state"))
         more = f'<div class="c-more">{more}</div>' if more else ""
-        cls = "box" if p["contacts"] else "box basic"
-        parts.append(f'<section class="{cls}" id="{esc(_slug(p["name"]))}"><details class="c-par"><summary><h2>{esc(p["name"])}</h2></summary>'
+        extra = has_extras(p)
+        cls = "box extra" if extra else "box" if p["contacts"] else "box basic"
+        label = '<span class="c-extra">★ Local groups and more</span>' if extra else ""
+        parts.append(f'<section class="{cls}" id="{esc(_slug(p["name"]))}"><details class="c-par"><summary><h2>{esc(p["name"])}</h2>{label}</summary>'
                      f'{_status(p)}<div class="p-links">{" · ".join(links)}</div>{_basic_html(p, d)}{more}</details></section>')
     parts.append(f'<p><small>Updated {uk(today)}. Wrong or missing? Email '
                  '<a href="mailto:bulletins@parishpress.ie">bulletins@parishpress.ie</a>.</small></p>')
