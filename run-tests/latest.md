@@ -1,10 +1,10 @@
-# Run tests — run 53237532077
+# Run tests — run 53238210558
 
-- Title: Phone book: more opening hours
-- Event: pull_request · branch phone-book-hours2 · commit a62022ff
-- Started: 2027-01-02T02:44:12Z · updated: 2027-01-02T02:50:24Z
+- Title: Phone book: more opening hours (#907)
+- Event: push · branch main · commit bc729293
+- Started: 2027-01-02T02:50:52Z · updated: 2027-01-02T02:57:44Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/53237532077
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/53238210558
 
 ## Jobs
 
@@ -13,4 +13,4 @@
 ## Warnings and errors (0)
 
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/53237532077) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/53238210558) for details.
