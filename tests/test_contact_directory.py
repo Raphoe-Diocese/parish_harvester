@@ -295,3 +295,30 @@ def test_event_dates_are_read():
     assert cd.dates_in("Tuesday 10th December at 2:30pm", "2026-11-11")[0].isoformat() == "2026-12-10"
     assert cd.dates_in("before 31 October", "2026-10-25")[0].isoformat() == "2026-10-31"
     assert cd.dates_in("Parish Office open Monday to Friday 10am – 1pm", "2026-12-06") == []
+
+
+def test_clear_name_says_what_a_number_is_for():
+    """Frank, 02/01/2027: odd names out, one line per role."""
+    def row(label, category="office", kind="phone", key="+353740000000", **extra):
+        return {"label": label, "category": category, "kind": kind, "key": key, **extra}
+    assert cd.clear_name(row("Parish OÀce"), "") == "Parish office"
+    assert cd.clear_name(row("Quill Plume"), "") == ""                       # who is this? left out
+    assert cd.clear_name(row("Quill Plume", official="diocese website"), "") == "Parish contact"
+    assert cd.clear_name(row("Disable Preloader", kind="email", key="parishoffice@x.ie"), "") == "Parish office"
+    assert cd.clear_name(row("LIFELINE ( For those in despair )", "helplines"), "") == "Lifeline"
+    assert cd.clear_name(row("ST VINCENT de PAUL Helpline", "svp"), "") == "St Vincent de Paul"
+    assert cd.clear_name(row("Mass cards also available", "community"), "") == ""
+    assert cd.clear_name(row("Annagry Community Games", "community", "web"), "") == "Annagry Community Games"
+
+
+def test_one_line_per_name_and_each_number_once():
+    rows = [{"label": "Parish office", "kind": "phone", "key": k, "newsletter": n}
+            for k, n in (("+353741111111", "a"), ("+353741111111", "b"), ("+353742222222", "b"))]
+    groups = cd._group_rows(rows)
+    assert len(groups) == 1 and {r["key"] for r in groups[0][1]} == {"+353741111111", "+353742222222"}
+
+
+def test_the_role_printed_with_a_name_is_kept():
+    r = {"label": "Quill Plume", "said": "Parish Office: Quill Plume", "category": "office", "kind": "phone", "key": "+353740000001"}
+    assert cd.clear_name(r, "") == "Parish office"
+    assert cd.clear_name(dict(r, said="Vetting Office"), "") == "Vetting office"

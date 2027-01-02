@@ -1443,6 +1443,7 @@ def tidy_rows(rows: list[dict], name: str) -> list[dict]:
     for r in rows:
         r = dict(r)
         label = r.get("label") or ""
+        r.setdefault("said", label)
         if r.get("category") in ("office", "priests") and re.search(r"website|\bto book\b|\bemail\b|please", label, re.I) \
                 and (r.get("category") == "office" or "parish" in r["key"]):
             r["label"] = label = "Parish office"
@@ -1506,6 +1507,101 @@ def keep_useful(p: dict) -> None:
                     # "arishoffice@gmail.com" beside "parishoffice@gmail.com": the front was cut off
                     and not (r["kind"] == "email" and any(e != r["key"] and e.endswith(r["key"]) for e in emails))
                     and not (r["kind"] == "email" and r["key"].startswith("arishoffice@"))]
+        named = [dict(r, label=clear_name(r, p.get("name", ""))) for r in p[field]]
+        p[field] = [r for r in named if r["label"]]
+
+
+# Names a reader can understand (Frank, 02/01/2027): say what the number is for, or leave it out.
+SERVICES = [(rx, name) for rx, name in KNOWN_NAMES if name not in ("Safeguarding contact", "Sacristy", "Parish office")]
+SERVICES += [(re.compile(r"(?<!cancer )\blife-?line\b", re.I), "Lifeline")]
+OWN_MAIL = re.compile(r"parish|office|church|secretary|info@|admin@", re.I)
+GROUP_WORD = re.compile(r"club|group|choir|shed|legion|society|centre|center|hall|library|association|team|society|"
+                        r"enquiries|bank|project|support|library|gaa|scouts|guides|ministry|council|committee|pioneer|school|"
+                        r"helpline|line\b|service|games|festival|fund|trust|care|youth|band|counselling|alone|foundation|anonymous|lifeline|samaritans|women|men", re.I)
+
+
+def clear_name(r: dict, parish: str) -> str:
+    """The plain name for a row, or "" when nobody could tell who it is."""
+    label, cat, official = (r.get("label") or "").strip(" .,:;-–…~="), r.get("category"), r.get("official")
+    if (r["kind"], r["key"]) in VERIFIED_PUBLIC_CONTACTS:            # a hand-checked number keeps its checked name
+        return VERIFIED_PUBLIC_CONTACTS[(r["kind"], r["key"])][0]
+    if official == "svp.ie":
+        return r.get("label") or ""
+    if cat != "safeguarding":
+        plain = next((n for rx, n in SERVICES if rx.search(label)), "")
+        if plain:
+            return plain
+    if (r["kind"], r["key"]) in VERIFIED_PUBLIC_CONTACTS or (r["kind"], r["key"]) in KNOWN_NATIONAL:
+        return r.get("label") or ""
+    if label.isupper():
+        label = label.title()
+    said = f'{r.get("said") or ""} {label}'
+    if re.search(r"vetting", said, re.I):
+        return "Vetting office"
+    if re.search(r"childline", said, re.I):
+        return "Childline"
+    if re.search(r"tuesday.s child", said, re.I):
+        return "Tuesday’s Child"
+    if re.search(r"\bPIPS\b", said):
+        return "PIPS suicide prevention"
+    if re.search(r"bereaved by suicide", said, re.I):
+        return "Bereaved by suicide support"
+    if re.search(r"\bMABS\b", said):
+        return "MABS (money advice)"
+    if cat != "safeguarding" and re.search(r"safeguarding|designated (?:liaison )?person", said, re.I):
+        return "Safeguarding contact"
+    if cat == "safeguarding":
+        who = re.sub(r"\s*\(safeguarding\)|safeguarding.*|^(?:mr|mrs|ms)\.? ", "", label, flags=re.I).strip(" .,:;-–—")
+        if PERSON.match(who) and not re.search(r"parish|contact|person|diocese|officer|deputy|designated|liaison|tusla|towards|child", who, re.I):
+            return f"{who.title() if who.isupper() else who} (safeguarding)"
+        return next((n for rx, n in SERVICES if n in ("Tusla", "Towards Healing", "Towards Peace") and rx.search(label)),
+                    "Safeguarding contact")
+    if cat == "svp":
+        return "St Vincent de Paul"
+    known = next((n for rx, n in SERVICES if rx.search(label)), "")
+    if known:
+        return known
+    if re.search(r"secretary", said, re.I) and not re.search(r"finance", said, re.I):
+        return "Parish secretary"
+    if re.search(r"priest on duty|emergenc|sick call|priest on call", label, re.I):
+        return "Emergencies (priest on duty)"
+    if re.search(r"sacrist", label, re.I) and not re.search(r"office", label, re.I):
+        return "Sacristy"
+    if re.search(r"parochial house|presbytery", label, re.I):
+        return "Parochial house"
+    if re.search(r"(?:parish|pastoral) cent(?:re|er)", label, re.I) and not re.search(r"office", label, re.I):
+        return "Parish centre"
+    if re.search(r"parish office", said, re.I) and cat in ("office", "priests"):
+        return "Parish office"
+    if re.search(r"parish contact", said, re.I):
+        return "Parish contact"
+    if cat in ("office", "priests"):
+        if re.search(r"parish o\S{0,3}ce\b", label, re.I) or re.search(r"offi", label, re.I):
+            return "Parish office"
+        if PARISH_PRIEST.search(label):
+            return "Parish priest"
+        if r["kind"] == "email" and OWN_MAIL.search(r["key"]):
+            return "Parish office"
+        if re.match(r"(?:Very |V |Rt |Right )?(?:Rev|Fr|Canon|Mgr)\b", label):
+            return "Parish contact" if official and not CURATE.search(label) else ""
+        # listed as the parish's contact on its own or the diocese's website
+        return "Parish contact" if official or "parish" in label.lower() else ""
+    label = re.sub(r"\s*\(\d{5,}\)", "", label)
+    if re.match(r"(?:or|and)\b|\(|pastoral area fr|mass cards|meetings in|diocesan website|confidential helplines", label, re.I):
+        return ""
+    if not label or PERSON.match(label) and not GROUP_WORD.search(label):
+        return ""
+    if len(label) > 40 or re.search(r"\b(?:please|you|your|if|if using|donate|call|contact|helpline available)\b|:", label, re.I):
+        return ""
+    return label
+
+
+def another_office(r: dict, own: str, names: list[str]) -> bool:
+    """"Stradbally Parish Office" printed by a neighbour, where Stradbally has a card of its own."""
+    m = re.match(r"(?:the )?([\w’']{4,}) parish office$", r.get("said") or "", re.I)
+    if not m or _norm(m[1]) in _norm(own):
+        return False
+    return any(_norm(n) == _norm(m[1]) for n in names)
 
 
 def _listed_inside(a: dict, b: dict) -> bool:
@@ -1815,6 +1911,7 @@ def build_model(data: dict, site: Path | None = None, office: dict | None = None
             for field in ("contacts", "official", "svp"):
                 p[field] = tidy_rows(p[field], p["name"])
             keep_useful(p)
+            p["contacts"] = [r for r in p["contacts"] if not another_office(r, p["name"], [q["name"] for q in plist])]
             site_url = own_website(p["links"], p["name"])
             if site_url and not any(lab == "Website" for lab, _ in p["links"]):
                 p["links"] = [("Parish website", site_url)] + p["links"]
@@ -1823,7 +1920,8 @@ def build_model(data: dict, site: Path | None = None, office: dict | None = None
             if northern and not p["svp"] and not p["svp_local"] and "north" in regions:
                 p["svp"] = svp_rows("north")
         model["dioceses"][dio] = {"slug": DIOCESES[dio][0], "name": DIOCESES[dio][1], "latest": dio_latest,
-                                  "wide": [r for r in tidy_rows(list(dio_rows.values()), "") if r["category"] not in ("priests", "other")], "parishes": plist, "regions": regions,
+                                  "wide": [dict(r, label=n) for r in tidy_rows(list(dio_rows.values()), "")
+                                           if r["category"] not in ("priests", "other") and (n := clear_name(r, ""))], "parishes": plist, "regions": regions,
                                   "read": bool(read)}
     for key, rows in nat_rows.items():
         if newsletters and (rows[0]["kind"], key) not in VERIFIED_PUBLIC_CONTACTS \
@@ -1892,7 +1990,7 @@ def _group_rows(rows: list[dict], by_notice: bool = False) -> list[tuple[str, li
     for r in rows:
         lab = r.get("label") or ""
         k = _norm(lab) or f"__{r['key']}"
-        if r.get("newsletter"):
+        if r.get("newsletter") and by_notice:
             k += f"|{r['newsletter']}|{r.get('page')}|{r.get('date')}"
         if by_notice and k and not r.get("official"):
             k += "|" + (_sentence_key(r) or r["key"])
@@ -1904,13 +2002,24 @@ def _group_rows(rows: list[dict], by_notice: bool = False) -> list[tuple[str, li
     for k in order:
         g = sorted(groups[k], key=lambda r: (("phone", "email", "web").index(r["kind"]), r["key"]))
         label = max((r.get("label") or "" for r in g), key=len)
+        g.sort(key=lambda r: (("phone", "email", "web").index(r["kind"]), r["key"]))
         out.append((label, g, max(r.get("last") or "" for r in g)))
     out.sort(key=lambda t: (_norm(t[0]) == "", _norm(t[0])))
     return out
 
 
 def _source(g: list[dict], page: str | None, show_count: str) -> str:
-    """One short proof line: where the contact was printed and when."""
+    """One short proof line: where the contact was printed."""
+    if not show_count:
+        printed_in = [r for r in g if r.get("newsletter")]
+        listed_on = [r for r in g if r.get("official")]
+        older = [r for r in g if not r.get("official") and not r.get("newsletter")]
+        if older and listed_on:
+            return _source(older, page, "") + " · " + _source(listed_on, page, "")
+        if printed_in and listed_on:
+            return _source(printed_in, page, "") + " · " + _source(listed_on, page, "")
+        if len({r.get("source") for r in listed_on}) > 1:
+            return " · ".join(dict.fromkeys(_source([r], page, "") for r in listed_on))
     if any(r.get("official") for r in g):
         r = next(r for r in g if r.get("official"))
         text = "svp.ie" if r["official"] == "svp.ie" else r["official"]
@@ -1920,6 +2029,8 @@ def _source(g: list[dict], page: str | None, show_count: str) -> str:
         # the printed line is kept here because next week's newsletter replaces this one
         lines = list(dict.fromkeys(x["line"] for x in g if x.get("line")))
         printed = "".join(f"<q>{esc(x)}</q> " for x in lines) or ("Read from a picture. " if r.get("how") == "picture" else "")
+        if lines and any(x.get("how") == "picture" and not x.get("line") for x in g):
+            printed += "Also read from a picture. "
         return printed + _a(r["newsletter"], "Newsletter page")
     sources = sorted({r["provider_source"] for r in g if r.get("provider_source")})
     last = max(r.get("last") or "" for r in g)
@@ -1936,7 +2047,7 @@ def _rows_html(rows: list[dict], show_count: str = "", page: str | None = None) 
     parts = []
     for label, g, last in _group_rows(rows, by_notice=bool(show_count)):
         links = " ".join(f'<span class="c-{r["kind"]}"><span aria-hidden="true">{ICON[r["kind"]]}</span> '
-                         f'{_a(r["href"], r["value"])}</span>' for r in g)
+                         f'{_a(r["href"], r["value"])}</span>' for r in {(x["kind"], x["key"]): x for x in g}.values())
         lab = f'<span class="c-label">{esc(label)}</span>' if label else ""
         parts.append(f'<li>{lab}<span class="c-links">{links}</span>'
                      f'<details class="c-more"><summary>Details</summary><small>{_source(g, page, show_count)}</small></details></li>')
