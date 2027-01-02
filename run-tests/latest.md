@@ -1,18 +1,16 @@
-# Run tests — run 53322642718
+# Run tests — run 53323496981
 
 - Title: Directory: one Parish office line
-- Event: pull_request · branch claude/one-office · commit 05f8abd8
-- Started: 2027-01-02T16:11:02Z · updated: 2027-01-02T16:17:17Z
-- Result: **failure**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/53322642718
+- Event: pull_request · branch claude/one-office · commit b6891bf4
+- Started: 2027-01-02T16:18:00Z · updated: 2027-01-02T16:24:05Z
+- Result: **success**
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/53323496981
 
 ## Jobs
 
-- test: failure
-    - step 'Run tests': failure
+- test: success
 
-## Warnings and errors (1)
+## Warnings and errors (0)
 
-- failure: 1
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/53322642718) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/53323496981) for details.
