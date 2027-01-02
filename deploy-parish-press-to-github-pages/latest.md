@@ -1,10 +1,10 @@
-# Deploy Parish Press to GitHub Pages — run 53340148085
+# Deploy Parish Press to GitHub Pages — run 53344264723
 
-- Title: Directory: food help, clubs and more cafés (#919)
-- Event: push · branch main · commit 3ef71e97
-- Started: 2027-01-02T18:35:06Z · updated: 2027-01-02T18:41:43Z
+- Title: Directory: both Cloughaneely food bank numbers (Frank) (#920)
+- Event: push · branch main · commit ba26f10e
+- Started: 2027-01-02T19:09:18Z · updated: 2027-01-02T19:15:55Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/53340148085
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/53344264723
 
 ## Jobs
 
@@ -16,4 +16,4 @@
 
 - warning: 2
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/53340148085) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/53344264723) for details.
