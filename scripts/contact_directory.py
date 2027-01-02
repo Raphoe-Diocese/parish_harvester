@@ -2182,22 +2182,56 @@ def _saved(name: str) -> dict:
         return {}
 
 
+def _for_parish(saved: dict, dio: str, p: dict) -> list[tuple[str, object]]:
+    """[(key used, entry)] a small hand-kept file holds for this parish card.
+
+    A card is matched by its name ("name:Shankill") or by a newsletter page's file name."""
+    name = "name:" + p["name"]
+    if name in saved.get(dio, {}):
+        return [(name, saved[dio][name])]
+    found = []
+    urls = [u for u, _ in p.get("newsletters") or []] + [(p.get("here") or ("", ""))[0], p.get("page") or ""]
+    for u in urls:
+        m = re.match(r"/parishes/([\w-]+)/([\w-]+)\.html", u or "")
+        if m and m[1] == dio:
+            stem = re.sub(r"-(ocr|pdf)$", "", m[2])
+            if stem in saved.get(dio, {}) and stem not in [k for k, _ in found]:
+                found.append((stem, saved[dio][stem]))
+    return found
+
+
 def add_hours_and_cafes(model: dict) -> None:
     """Office opening times and community cafés, matched by the parish's newsletter page."""
     for field, name in (("hours", "office_hours.json"), ("cafe", "community_cafes.json")):
         saved = _saved(name)
         for dio, d in model["dioceses"].items():
             for p in d["parishes"]:
-                # A parish with no newsletter page of its own is listed by name.
-                if said := saved.get(dio, {}).get("name:" + p["name"]):
-                    p[field] = said
-                    continue
-                urls = [u for u, _ in p.get("newsletters") or []] + [(p.get("here") or ("", ""))[0]]
-                for u in urls:
-                    m = re.match(r"/parishes/([\w-]+)/([\w-]+)\.html", u or "")
-                    if m and (said := saved.get(m[1], {}).get(re.sub(r"-(ocr|pdf)$", "", m[2]))):
-                        p[field] = said
-                        break
+                if found := _for_parish(saved, dio, p):
+                    p[field] = found[0][1]
+
+
+def apply_fixes(model: dict, saved: dict | None = None) -> list[str]:
+    """Hand-checked corrections (parishes/directory_fixes.json), each touching one parish card only.
+
+    Returns the entries that matched no parish."""
+    saved = _saved("directory_fixes.json") if saved is None else saved
+    unused = {f"{dio}/{k}" for dio, v in saved.items() if dio != "note" for k in v}
+    for dio, d in model["dioceses"].items():
+        for p in d["parishes"]:
+            for stem, fix in _for_parish(saved, dio, p):
+                unused.discard(f"{dio}/{stem}")
+                gone = set(fix.get("remove") or [])
+                for field in ("contacts", "official", "svp"):
+                    p[field] = [r for r in p[field] if r["key"] not in gone]
+                for category, label, value in fix.get("add") or []:
+                    kind = "email" if "@" in value else "phone"
+                    key = value.lower() if kind == "email" else phone_key(value)
+                    if any(r["key"] == key and r["category"] == category for r in p["contacts"]):
+                        continue
+                    href = "mailto:" + value if kind == "email" else tel_href(key)
+                    p["contacts"].append({"kind": kind, "key": key, "value": value, "href": href,
+                                          "label": label, "category": category, "last": ""})
+    return sorted(unused)
 
 
 def _basic_html(p: dict, d: dict) -> str:
@@ -2383,6 +2417,8 @@ def main(argv: list[str]) -> int:
     newsletters = read_newsletters(site)
     model = build_model(data, site, newsletters=newsletters)
     add_hours_and_cafes(model)
+    for missed in apply_fixes(model):
+        print(f"::warning::Contacts: no parish card for the fix {missed}")
     n = write_site(site, model, date.today().isoformat())
     print(f"Contacts directory: {n} pages ({pages} current OCR pages added).")
     return 0
