@@ -45,3 +45,11 @@ def test_extra_office_never_replaces_one():
     rows = [["raphoe", "Gortahork", "074 913 5214", ""], ["raphoe", "X", "074 000 0000", ""]]
     assert cd.add_missing_offices(model, rows) == 1
     assert len(empty["contacts"]) == 1 and len(has["contacts"]) == 1
+
+
+def test_saved_office_rows_all_build():
+    rows = json.loads((ROOT / "parishes" / "office_extra.json").read_text(encoding="utf-8"))["offices"]
+    model = {"dioceses": {d: {"parishes": []} for d, *_ in rows}}
+    for d, name, *_ in rows:
+        model["dioceses"][d]["parishes"].append({"name": name, "contacts": [], "official": []})
+    assert cd.add_missing_offices(model, rows) == len(rows)
