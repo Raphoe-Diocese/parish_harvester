@@ -97,13 +97,13 @@ def test_page_shows_new_rows_under_their_parish_and_keeps_the_data(tmp_path):
     news = {"raphoe": {"quill": {"state": "read", "left_out": 0, "bad_pages": [], "url": "/parishes/raphoe/quill.html",
                                  "date": "27/12/2026", "name": "Quill", "rows": [
                                      {"kind": "phone", "key": "+353870000010", "value": "087 000 0010",
-                                      "href": "tel:+353870000010", "label": "Plume helpers", "page": 2,
-                                      "how": "text", "line": "Plume helpers: 087 000 0010", "date": "27/12/2026", "seen": 1}]}}}
+                                      "href": "tel:+353870000010", "label": "Parish Office Plume", "page": 2,
+                                      "how": "text", "line": "Parish Office Plume: 087 000 0010", "date": "27/12/2026", "seen": 1}]}}}
     model = cd.build_model(data, office={}, newsletters=news)
     page = cd.render_diocese(model["dioceses"]["raphoe"], "2026-12-29")
-    assert 'href="/parishes/raphoe/quill.html"' in page and "Last printed 27/12/2026, page 2" in page
-    assert "<q>Plume helpers: 087 000 0010</q>" in page and "quill.pdf#page" not in page
-    assert "Plume helpers" in page and "087 000 0009" not in page
+    assert 'href="/parishes/raphoe/quill.html"' in page and "Last printed" not in page
+    assert "<q>Parish Office Plume: 087 000 0010</q>" in page and "quill.pdf#page" not in page
+    assert "Parish Office Plume" in page and "087 000 0009" not in page
     assert json.dumps(data) == before
 
 

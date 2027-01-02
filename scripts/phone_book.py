@@ -231,7 +231,7 @@ addEventListener('hashchange',draw);draw();"""
 def render_page(book):
     blob = json.dumps(book, ensure_ascii=False).replace("</", "<\\/")
     return (
-        '<!DOCTYPE html><html lang="en-IE"><head><meta charset="utf-8">'
+        '<!DOCTYPE html><html lang="en-IE"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow, noarchive, noai, noimageai">'
         '<meta name="viewport" content="width=device-width,initial-scale=1">'
         f"<title>Parish Phone Book | Parish Press</title><style>{CSS}</style></head><body>"
         '<header><img src="/assets/logo-mark.png" alt="" width="48" height="48"><div><h1>Parish Phone Book</h1>'

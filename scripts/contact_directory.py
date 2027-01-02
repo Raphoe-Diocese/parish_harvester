@@ -1368,6 +1368,105 @@ def _same_paper(a: dict, b: dict) -> bool:
         and {r["key"] for r in a["contacts"]} == {r["key"] for r in b["contacts"]}
 
 
+# Frank, 02/01/2027: only regular numbers. Everything but the parish office, priests, safeguarding,
+# SVP and helplines must have been printed in three different weeks, with a name that says what it is for.
+ALWAYS_LISTED = {"office", "priests", "safeguarding", "svp", "helplines"}
+
+
+def still_regular(row: dict, weeks: set) -> bool:
+    if (row["kind"], row["key"]) in VERIFIED_PUBLIC_CONTACTS or row.get("category") in ALWAYS_LISTED:
+        return True
+    label = row.get("label") or ""
+    if not label or "printed in the newsletter" in label:
+        return False
+    notice = dict(row, context=row.get("line") or "", last="")
+    return len(weeks) >= REGULAR_WEEKS and not is_temporary(notice, row.get("category"))
+
+
+# Not a name anyone could use (Frank, 02/01/2027).
+JUNK_LABEL = re.compile(r"^to |\bto (?:book|enrol|donate|find)\b|diocesan society|\bRDS\b|enrolled|mary.?s meals|"
+                        r"current offerings|shoebox|enrichment|\bweekend\b|if you|are you", re.I)
+# No one could say who these are: a bare "number", or a verb and a first name.
+UNKNOWN_LABEL = re.compile(r"printed in the newsletter|^\W*(?:(?:please|or|to)\s+)*(?:tele?phone|phone|tel|e-?mail|text|call|ring|"
+                           r"contact|number|mobile|mob|whatsapp)\b(?:\s*(?:no\.?|number))?\W*(?:(?!office\b|parish\b)[\w’']+)?\W*$", re.I)
+NOT_A_SITE = re.compile(r"facebook|google|parishpress|churchservices|churchmedia|mcnmedia|wordpress\.com|youtube")
+
+
+def own_website(links: list, name: str) -> str:
+    """The front page of the parish's own site, when a link we hold is on a domain named for the parish."""
+    words = [w for w in re.findall(r"[a-z]{5,}", name.lower()) if w not in ("parish", "saint")]
+    for _, url in links:
+        m = re.match(r"(https?://([^/]+))", url)
+        if m and not NOT_A_SITE.search(m[2]) and ("parish" in m[2] or any(w[:6] in m[2] for w in words)) \
+                and _link_key(m[1]) not in DIOCESE_HOSTS.get("all", set()):
+            return m[1] + "/"
+    return ""
+
+
+def tidy_rows(rows: list[dict], name: str) -> list[dict]:
+    """Drop rows that would only puzzle a reader; give office addresses a plain name."""
+    out, own = [], _norm(name)
+    for r in rows:
+        r = dict(r)
+        label = r.get("label") or ""
+        if r.get("category") in ("office", "priests") and re.search(r"website|\bto book\b|\bemail\b|please", label, re.I) \
+                and (r.get("category") == "office" or "parish" in r["key"]):
+            r["label"] = label = "Parish office"
+        if r.get("category") != "safeguarding" and (r["kind"], r["key"]) not in VERIFIED_PUBLIC_CONTACTS:
+            if JUNK_LABEL.search(label) or UNKNOWN_LABEL.search(label):
+                continue
+            place = re.search(r"\(([A-Z][\w’' -]{3,})\)\s*:?$", label)
+            if place and re.match(r"(?:Fr|Canon|Dean|Very Rev|Rev)\b", label) and _norm(place[1]) not in own:
+                continue                      # a neighbouring parish's priest
+        if r["kind"] == "phone":
+            shown, dialled = (re.sub(r"\D", "", str(x)) for x in (r.get("value", ""), r.get("href", "")))
+            if len(shown) < 8 or (dialled and shown[-6:] != dialled[-6:]):
+                continue                      # no area code, or the number shown is not the number dialled
+        out.append(r)
+    return out
+
+
+PARISH_PRIEST = re.compile(r"\bP\.?P\b|parish priest|\badm(?:in|inistrator)?\b|moderator", re.I)
+SENTENCE = re.compile(r"please|contact|e-?mail|booking|arrangement|hours|address|^parish$", re.I)
+
+
+CURATE = re.compile(r"\bC\.?C\.?\b|\bcurate\b|\bdeacon\b", re.I)
+
+
+def keep_useful(p: dict) -> None:
+    """Frank, 02/01/2027: office or secretary, SVP, safeguarding, helplines and regular groups only. The parish
+    priest stands in where there is no office contact; curates, deacons and unexplained "other" rows go."""
+    has_office = any(r["category"] == "office" for r in p["contacts"] + p["official"])
+    for field in ("contacts", "official"):
+        kept = []
+        for r in p[field]:
+            if field == "official":
+                if SENTENCE.search(r.get("label") or ""):
+                    r = dict(r, label="Parish office")
+                kept.append(r)
+                continue
+            if r["category"] == "priests" and not has_office and PARISH_PRIEST.search(r.get("label") or ""):
+                r = dict(r, category="office")
+            if r["category"] in ("priests", "other"):
+                continue
+            label = r.get("label") or ""
+            if r["category"] == "office" and (len(label) > 60 or SENTENCE.search(label)):
+                r = dict(r, label="Parish office")
+            elif r["category"] not in ("safeguarding", "svp", "helplines") and SENTENCE.search(label):
+                continue
+            kept.append(r)
+        p[field] = kept
+    rows = p["contacts"] + p["official"]
+    emails = {r["key"] for r in rows if r["kind"] == "email"}
+    office_phone = any(r["category"] == "office" and not CURATE.search(r.get("label") or "") for r in rows)
+    for field in ("contacts", "official"):
+        p[field] = [r for r in p[field]
+                    if not (office_phone and CURATE.search(r.get("label") or ""))
+                    # "arishoffice@gmail.com" beside "parishoffice@gmail.com": the front was cut off
+                    and not (r["kind"] == "email" and any(e != r["key"] and e.endswith(r["key"]) for e in emails))
+                    and not (r["kind"] == "email" and r["key"].startswith("arishoffice@"))]
+
+
 def _listed_inside(a: dict, b: dict) -> bool:
     """a has no newsletter of its own and is named as part of b: "Streete (bulletin with Rathowen)" in
     "Rathowen & Streete", "Rathmullan" in "Milford, Rathmullan & Kerrykeel"."""
@@ -1475,7 +1574,7 @@ def build_model(data: dict, site: Path | None = None, office: dict | None = None
         lasting = {printed_cat, r["category"]} & {"safeguarding", "helplines", "svp", "food"}
         if r["last"] <= weeks_before(ref, STALE_WEEKS if lasting else STALE_WEEKS_OTHER):
             return False                                  # not printed for weeks: likely out of date
-        core = printed_cat in CORE_CATEGORIES or category_for(r["label"], "") in CORE_CATEGORIES
+        core = bool({printed_cat, category_for(r["label"], "")} & ALWAYS_LISTED)
         if r["kind"] == "web" or not core:
             return r["weeks"] >= REGULAR_WEEKS
         return True
@@ -1611,7 +1710,10 @@ def build_model(data: dict, site: Path | None = None, office: dict | None = None
                 # the new reading replaces the old newsletter rows, and an unread paper's are not shown as current
                 # (they all stay in the data)
                 contacts = [r for r in contacts if (r["kind"], r["key"]) in VERIFIED_PUBLIC_CONTACTS]
-                found = _newsletter_rows(readings)
+                found = [r for r in _newsletter_rows(readings)
+                         if still_regular(r, max(({week_of(i) for i in (rows.get(r["key"]) or {}).get("issues", [])}
+                                                  for rows in data["dioceses"].get(dio, {}).values()),
+                                                 key=len, default=set()))]
                 keys = {r["key"] for r in found}
                 contacts = found + [r for r in contacts if r["key"] not in keys]
             news_keys = {r["key"] for r in contacts}
@@ -1667,8 +1769,20 @@ def build_model(data: dict, site: Path | None = None, office: dict | None = None
                           "latest": max((r["last"] for r in contacts), default=""),
                           "paper": next((n.get("paper") for n in readings), None)})
         plist = join_same(plist)
+        for p in plist:
+            before = p["contacts"] + p["official"]
+            for field in ("contacts", "official", "svp"):
+                p[field] = tidy_rows(p[field], p["name"])
+            keep_useful(p)
+            site_url = own_website(p["links"], p["name"])
+            if site_url and not any(lab == "Website" for lab, _ in p["links"]):
+                p["links"] = [("Parish website", site_url)] + p["links"]
+            northern = any(r["kind"] == "phone" and "2" == r["key"].removeprefix("+44")[:1] and r["key"].startswith("+44")
+                           for r in before)
+            if northern and not p["svp"] and not p["svp_local"] and "north" in regions:
+                p["svp"] = svp_rows("north")
         model["dioceses"][dio] = {"slug": DIOCESES[dio][0], "name": DIOCESES[dio][1], "latest": dio_latest,
-                                  "wide": list(dio_rows.values()), "parishes": plist, "regions": regions,
+                                  "wide": [r for r in tidy_rows(list(dio_rows.values()), "") if r["category"] not in ("priests", "other")], "parishes": plist, "regions": regions,
                                   "read": bool(read)}
     for key, rows in nat_rows.items():
         if newsletters and (rows[0]["kind"], key) not in VERIFIED_PUBLIC_CONTACTS \
@@ -1759,23 +1873,22 @@ def _source(g: list[dict], page: str | None, show_count: str) -> str:
     if any(r.get("official") for r in g):
         r = next(r for r in g if r.get("official"))
         text = "svp.ie" if r["official"] == "svp.ie" else r["official"]
-        when = f" · checked {uk(r['checked'])}" if r.get("checked") else ""
-        return f"Source: {_a(r['source'], text) if r.get('source') else esc(text)}{when}"
+        return f"Source: {_a(r['source'], text) if r.get('source') else esc(text)}"
     if g[0].get("newsletter"):
         r = g[0]
         # the printed line is kept here because next week's newsletter replaces this one
         lines = list(dict.fromkeys(x["line"] for x in g if x.get("line")))
         printed = "".join(f"<q>{esc(x)}</q> " for x in lines) or ("Read from a picture. " if r.get("how") == "picture" else "")
-        return f"{printed}Last printed {r['date']}, page {r['page']} · " + _a(r["newsletter"], "Newsletter page")
+        return printed + _a(r["newsletter"], "Newsletter page")
     sources = sorted({r["provider_source"] for r in g if r.get("provider_source")})
     last = max(r.get("last") or "" for r in g)
     proof = " · " + _a(sources[0], "Official source") if sources else ""
     if show_count:
         n = max(r.get("count", 0) for r in g)
         where = f"{n} {show_count}" if n else "parish newsletters"
-        return f"Source: {esc(where)} · last printed {uk(last)}{proof}"
+        return f"Source: {esc(where)}{proof}"
     paper = _a(page, "newsletter") if page else "newsletter"
-    return f"Source: {paper} · last printed {uk(last)}{proof}"
+    return f"Source: {paper}{proof}"
 
 
 def _rows_html(rows: list[dict], show_count: str = "", page: str | None = None) -> str:
@@ -1785,7 +1898,7 @@ def _rows_html(rows: list[dict], show_count: str = "", page: str | None = None) 
                          f'{_a(r["href"], r["value"])}</span>' for r in g)
         lab = f'<span class="c-label">{esc(label)}</span>' if label else ""
         parts.append(f'<li>{lab}<span class="c-links">{links}</span>'
-                     f'<small>{_source(g, page, show_count)}</small></li>')
+                     f'<details class="c-more"><summary>Details</summary><small>{_source(g, page, show_count)}</small></details></li>')
     return "<ul class=\"c-list\">" + "".join(parts) + "</ul>"
 
 
@@ -1809,6 +1922,7 @@ def _by_category(rows: list[dict], show_count: str = "", level: int = 3, collaps
 
 
 CSS = """
+.c-more summary{cursor:pointer;color:#166678;font-size:.85rem;padding:4px 0}
 *{box-sizing:border-box}
 body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,sans-serif;background:#f4f6f6;color:#1a1a2e;line-height:1.5}
 a{color:#166678}
@@ -1882,6 +1996,7 @@ def _page(title: str, desc: str, body: str, canonical: str) -> str:
     fcss, foot = _footer()
     return (
         "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\" />\n"
+        "<meta name=\"robots\" content=\"noindex, nofollow, noarchive, noai, noimageai\" />\n"
         "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1, maximum-scale=5\" />\n"
         f"<title>{esc(title)} | Parish Press</title>\n"
         f"<meta name=\"description\" content=\"{esc(desc)}\" />\n"
@@ -1894,7 +2009,7 @@ def _page(title: str, desc: str, body: str, canonical: str) -> str:
 
 NOTE = ("Regular contacts printed in parish newsletters, plus each parish office from its diocese page or website. "
         "Contacts for one-off events, appeals and ticket sales are left out. Numbers can change, so each one shows "
-        "where it came from and when.")
+        "where it came from under Details.")
 BASIC_CATS = ("office", "svp")
 
 
@@ -1934,12 +2049,11 @@ def _status(p: dict) -> str:
                 part = (f" Part of it is a picture{' (page ' + pages + ')' if pages else ''}: from that part only what was "
                         "read the same way twice is shown, so please check the newsletter too.")
         if any(r.get("newsletter") for r in p["contacts"]):
-            return ('<p class="p-status ok">Contacts from their newsletters; each shows when it was last printed. '
-                    f'Newest: {links}.{part}</p>')
+            return f'<p class="p-status ok">Newest: {links}.{part}</p>'
         said = ("No parish or community contact found" if p["left_out"] else "No phone number or email found")
         return f'<p class="p-status basic">{said} in the text of the {links}.{part}</p>'
     if p["contacts"]:
-        return (f'<p class="p-status ok">Newsletter contacts · last printed {uk(p["latest"])}</p>')
+        return ''
     if p["here"]:
         return '<p class="p-status basic">Newsletter read — no regular contacts printed in it. Basic contacts only.</p>'
     return '<p class="p-status basic">We couldn’t find this week’s newsletter — basic contacts only.</p>'
