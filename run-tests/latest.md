@@ -1,10 +1,10 @@
-# Run tests — run 53307628398
+# Run tests — run 53311298272
 
-- Title: Directory: regular named contacts only, no dates, details drop-down, …
-- Event: push · branch main · commit 3fc583df
-- Started: 2027-01-02T14:02:25Z · updated: 2027-01-02T14:09:09Z
+- Title: Directory: parish drop-downs, clearer names
+- Event: pull_request · branch directory-dropdowns · commit 2d9f34c3
+- Started: 2027-01-02T14:34:10Z · updated: 2027-01-02T14:40:24Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/53307628398
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/53311298272
 
 ## Jobs
 
@@ -13,4 +13,4 @@
 ## Warnings and errors (0)
 
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/53307628398) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/53311298272) for details.
