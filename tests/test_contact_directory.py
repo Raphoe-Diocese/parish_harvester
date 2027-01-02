@@ -183,7 +183,8 @@ def test_small_ads_and_cut_off_emails_are_left_out():
             "#Crazy Paving Expert", "Free quotes 087 123 9999",
             "#Found", "Car key near the bridge, ring 086 068 6048"]}))
     keys = {r["key"] for r in _parish(cd.build_model(data, office={}), "derry", "Cappagh & Killyclogher Parish")["contacts"]}
-    assert "malachy.gallagher@derrydiocese.org" in keys and "gallagher@derrydiocese.org" not in keys
+    assert "info@cappaghparish.com" in keys and "gallagher@derrydiocese.org" not in keys
+    assert "malachy.gallagher@derrydiocese.org" not in keys      # there is an office: no priests list (Frank 02/01/2027)
     assert "+353871239999" not in keys and "+353860686048" not in keys
 
 
@@ -196,8 +197,8 @@ def test_every_parish_gets_basic_contacts_and_a_short_source(tmp_path):
     office = {"dioceses": {"cashel_and_emly": {"tipperary": {
         "name": "Tipperary", "checked": "2026-12-12", "sources": ["https://cashel-emly.ie/parish/tipperary/"],
         "facebook": ["https://www.facebook.com/TipperaryParish"],
-        "contacts": [{"kind": "phone", "key": "+353625111111", "value": "062 51111", "href": "tel:+353625111111",
-                      "label": "Call Now Button", "context": "Call Now Button: 062 51111", "source": "https://cashel-emly.ie/parish/tipperary/"}]}}}}
+        "contacts": [{"kind": "phone", "key": "+353625111111", "value": "062 5111111", "href": "tel:+353625111111",
+                      "label": "Call Now Button", "context": "Call Now Button: 062 5111111", "source": "https://cashel-emly.ie/parish/tipperary/"}]}}}}
     (tmp_path / "parishes" / "cashel_and_emly").mkdir(parents=True)
     (tmp_path / "parishes" / "cashel_and_emly" / "killenaulemoyglass.html").write_text("x", encoding="utf-8")
     (tmp_path / "parishes" / "cashel_and_emly" / "killenaulemoyglass.pdf").write_bytes(b"%PDF")      # its newsletter of this week
@@ -206,10 +207,9 @@ def test_every_parish_gets_basic_contacts_and_a_short_source(tmp_path):
     page = (tmp_path / "directory" / "cashel-and-emly" / "index.html").read_text(encoding="utf-8")
     kill = page[page.index("<h2>Killenaule &amp; Moyglass</h2>"):]
     kill = kill[:kill.index("</section>")]
-    assert "Newsletter contacts · last printed 06/12/2026" in kill
+    assert "last printed" not in kill.lower()          # Frank 02/01/2027: no dates on the page
     assert "Parish office" in kill and 'href="mailto:killenauleweb@gmail.com"' in kill
-    assert 'href="/parishes/cashel_and_emly/killenaulemoyglass.html" target="_blank" rel="noopener">newsletter</a>' \
-        ' · last printed 06/12/2026' in kill
+    assert 'href="/parishes/cashel_and_emly/killenaulemoyglass.html" target="_blank" rel="noopener">newsletter</a>' in kill
     assert "<q>" not in page and "Newsletter available at" not in page      # no quoted newsletter text
     assert 'href="tel:+35361317327"' in kill                                 # SVP Mid West regional office
     tipp = page[page.index("<h2>Tipperary</h2>"):]
@@ -218,7 +218,7 @@ def test_every_parish_gets_basic_contacts_and_a_short_source(tmp_path):
     assert 'href="tel:+353625111111"' in tipp
     assert "Now Button" not in tipp
     assert 'href="https://cashel-emly.ie/parish/tipperary/" target="_blank" rel="noopener">diocese website</a>' in tipp
-    assert "checked 12/12/2026" in tipp
+    assert "checked" not in tipp
     assert 'href="https://www.facebook.com/TipperaryParish" target="_blank" rel="noopener">Facebook</a>' in tipp
     assert 'id="svp-offices"' in page
 
@@ -253,7 +253,7 @@ def test_a_card_promises_this_weeks_newsletter_only_where_there_is_one(tmp_path)
     page = (tmp_path / "directory" / "dromore" / "index.html").read_text(encoding="utf-8")
     card = lambda name: page[page.index(f"<h2>{name}</h2>"):].split("</section>")[0]  # noqa: E731
     assert "This week’s newsletter" not in card("Dromara") and "dromara.html" not in card("Dromara")
-    assert "Source: newsletter · last printed 06/12/2026" in card("Dromara")       # still said where it came from
+    assert "Source: newsletter" in card("Dromara")       # still said where it came from
     assert ">This week’s newsletter (with Newry)</a>" in card("Saval") and "We couldn’t find" not in card("Saval")
 
 

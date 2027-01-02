@@ -152,5 +152,5 @@ def test_no_other_number_is_guessed_to_be_the_office_when_its_own_is_known(tmp_p
     model = cd.build_model(cd.load_data(tmp_path / "none"), site=tmp_path, office=office)
     naas = next(p for p in model["dioceses"]["kildare_and_leighlin"]["parishes"] if p["name"] == "Naas")
     # what the parish's own website gives stays, and so does a mail: Ballyphehane's stood there as "Email the Parish"
-    assert {c["value"] for c in naas["official"]} == {"045 879730", "045 222222", "045 333333", "naasparish@gmail.com"}
+    assert {c["value"] for c in naas["official"]} == {"045 879730", "045 333333", "naasparish@gmail.com"}      # no curate where there is an office (Frank 02/01/2027)
     assert naas["official"][0]["value"] == "045 879730"

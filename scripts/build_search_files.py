@@ -24,7 +24,6 @@ INCLUDE = (
     re.compile(r"^parishes/[^/]+/[^/]+\.html$"),
     re.compile(r"^bulletins/[^/]+\.html$"),
     re.compile(r"^christmas/(?:[^/]+/)?index\.html$"),
-    re.compile(r"^directory/(?:[^/]+/)?index\.html$"),
 )
 # /upload/ is the parishes' private uploader (GAMEPLAN G1): never in search.
 DISALLOW = ("/audit/", "/discovery/", "/extension/", "/upload/", "/*.md$", "/embed-examples.html")
@@ -32,6 +31,12 @@ _VERIFY = re.compile(r"^[A-Za-z0-9_-]{20,100}$")
 # Bing Webmaster Tools ownership (added 01/12/2026, account digitaladmin@).
 # Public by design — it is a meta tag on the home page. Do not remove.
 BING_SITE_VERIFICATION = "F8C71308DF9F6196CCC8435AAE8CECD6"
+
+
+AI_BOTS = ("GPTBot", "ChatGPT-User", "OAI-SearchBot", "ClaudeBot", "Claude-User", "Claude-SearchBot", "anthropic-ai",
+           "CCBot", "Google-Extended", "Applebot-Extended", "PerplexityBot", "Perplexity-User", "Bytespider", "Amazonbot",
+           "Meta-ExternalAgent", "Meta-ExternalFetcher", "cohere-ai", "Diffbot", "ImagesiftBot", "omgili", "YouBot",
+           "AhrefsBot", "SemrushBot", "MJ12bot", "DotBot", "DataForSeoBot", "Scrapy")
 
 
 def page_url(rel: str) -> str:
@@ -58,6 +63,10 @@ def build(site: Path, verification: str = "") -> int:
     (site / "sitemap.xml").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
     robots = ["User-agent: *"] + [f"Disallow: {path}" for path in DISALLOW] + ["Disallow: /parishes/*-issue-*"]
+    # Frank, 02/01/2027: no AI agents or scrapers, and no robot at all on the contact pages.
+    robots += ["Disallow: /directory/", "Disallow: /phone-book/", "Disallow: /contacts/"]
+    for bot in AI_BOTS:
+        robots += ["", f"User-agent: {bot}", "Disallow: /"]
     robots += ["", f"Sitemap: {BASE}/sitemap.xml", ""]
     (site / "robots.txt").write_text("\n".join(robots), encoding="utf-8")
     print(f"sitemap.xml: {len(rels)} pages; robots.txt written.")
