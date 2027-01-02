@@ -335,3 +335,34 @@ def test_an_office_row_under_another_heading_joins_the_office():
 def test_parishes_with_more_than_the_basics_are_marked():
     assert cd.has_extras({"contacts": [{"category": "sheds"}]})
     assert not cd.has_extras({"contacts": [{"category": "office"}, {"category": "svp"}]})
+
+
+def test_hand_fixes_touch_only_their_own_parish():
+    def card(name, stem):
+        row = {"kind": "phone", "key": "+353539123337", "value": "053 9123337", "href": "tel:+353539123337",
+               "label": "Parish office", "category": "office", "last": ""}
+        return {"name": name, "newsletters": [(f"/parishes/ferns/{stem}.html", "")], "contacts": [row],
+                "official": [], "svp": []}
+    model = {"dioceses": {"ferns": {"parishes": [card("Clonard", "clonard"), card("Other", "other")]}}}
+    fixes = {"note": "x", "ferns": {"clonard": {"remove": ["+353539123337"],
+                                                "add": [["food", "Meals on Wheels", "053 912 3337"]]},
+                                    "nowhere": {}}}
+    assert cd.apply_fixes(model, fixes) == ["ferns/nowhere"]
+    fixed, other = model["dioceses"]["ferns"]["parishes"]
+    assert [(r["category"], r["label"], r["key"]) for r in fixed["contacts"]] == [
+        ("food", "Meals on Wheels", "+353539123337")]
+    assert other["contacts"][0]["category"] == "office"
+
+
+def test_hand_fix_file_is_usable():
+    import json
+    saved = json.loads((cd.ROOT / "parishes" / "directory_fixes.json").read_text(encoding="utf-8"))
+    for dio, parishes in saved.items():
+        if dio == "note":
+            continue
+        assert dio in cd.DIOCESES
+        for fix in parishes.values():
+            assert all(fix.get("remove", []))
+            for category, label, value in fix.get("add", []):
+                assert category in cd.CATEGORY_HEAD and label
+                assert "@" in value or cd.phone_key(value), value
