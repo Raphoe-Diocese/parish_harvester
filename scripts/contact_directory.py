@@ -2265,6 +2265,8 @@ def add_missing_offices(model: dict, rows: list | None = None) -> int:
             for kind, value in zip(("phone", "email"), found):
                 if value:
                     key = value.lower() if kind == "email" else phone_key(value)
+                    if not key:                       # not a number we can dial: leave it out
+                        continue
                     href = "mailto:" + value if kind == "email" else tel_href(key)
                     p["contacts"].append({"kind": kind, "key": key, "value": value, "href": href,
                                           "label": "Parish office", "category": "office", "last": ""})
