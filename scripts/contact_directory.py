@@ -2251,6 +2251,27 @@ def apply_names(model: dict, rows: list | None = None) -> int:
     return done
 
 
+def add_missing_offices(model: dict, rows: list | None = None) -> int:
+    """Office contacts (parishes/office_extra.json) for a parish that shows none; never replaces one."""
+    rows = _saved("office_extra.json").get("offices", []) if rows is None else rows
+    simple = lambda s: re.sub(r"[^a-z0-9]", "", s.lower())
+    wanted = {(simple(d), simple(p)): (ph, em) for d, p, ph, em in rows}
+    done = 0
+    for dio, d in model["dioceses"].items():
+        for p in d["parishes"]:
+            found = wanted.get((simple(dio), simple(p["name"])))
+            if not found or p["official"] or any(r["category"] == "office" for r in p["contacts"]):
+                continue
+            for kind, value in zip(("phone", "email"), found):
+                if value:
+                    key = value.lower() if kind == "email" else phone_key(value)
+                    href = "mailto:" + value if kind == "email" else tel_href(key)
+                    p["contacts"].append({"kind": kind, "key": key, "value": value, "href": href,
+                                          "label": "Parish office", "category": "office", "last": ""})
+            done += 1
+    return done
+
+
 def _basic_html(p: dict, d: dict) -> str:
     """Parish office, St Vincent de Paul and Facebook — shown for every parish, newsletter or not."""
     office_rows = [r for r in p["contacts"] if r["category"] == "office"] + p["official"]
@@ -2434,6 +2455,7 @@ def main(argv: list[str]) -> int:
     newsletters = read_newsletters(site)
     model = build_model(data, site, newsletters=newsletters)
     add_hours_and_cafes(model)
+    print("offices added", add_missing_offices(model))
     print("renamed", apply_names(model), "of", len(_saved("name_fixes.json").get("names", [])))
     for missed in apply_fixes(model):
         print(f"::warning::Contacts: no parish card for the fix {missed}")
