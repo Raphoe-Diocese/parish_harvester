@@ -1,10 +1,10 @@
-# Deploy Parish Press to GitHub Pages — run 53326167155
+# Deploy Parish Press to GitHub Pages — run 53338007805
 
-- Title: Directory: mark parishes that have local groups and more (Frank, 02/0…
-- Event: push · branch main · commit 1842341d
-- Started: 2027-01-02T16:39:54Z · updated: 2027-01-02T16:46:17Z
+- Title: Directory: office opening times and community cafés (#918)
+- Event: push · branch main · commit 5eb158ce
+- Started: 2027-01-02T18:17:45Z · updated: 2027-01-02T18:25:54Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/53326167155
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/53338007805
 
 ## Jobs
 
@@ -16,4 +16,4 @@
 
 - warning: 2
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/53326167155) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/53338007805) for details.
