@@ -1,5 +1,28 @@
 # Game plan
 
+## NOW: the parish directory (Frank, 02/01/2027)
+
+This comes before the table below. One job at a time, checked on the live page on phone and PC.
+
+**Goal:** "A simple, professional, gold-standard parish directory for all dioceses, easy for older people."
+
+**Rules:**
+- Only regular contacts (in newsletters at least 3 weeks). Leave out anything unknown.
+- Keep parish website, parish office, secretary, St Vincent de Paul, safeguarding, regular groups and opening times.
+- No "checked" or "last printed" dates, priest lists, other parishes' priests, events or one-off numbers.
+- All pro-life helplines. No pro-abortion or anti-Catholic organisations.
+- No scrapers, robots or AI agents on the site (robots.txt and page tags are live; some bots ignore them).
+
+**Live 02/01/2027:** parish drop-downs, clearer names, pro-life helplines, robot blocking.
+
+| Order | Still to do |
+|---|---|
+| 1 | Write these requests here (this change) |
+| 2 | Fix the odd names still showing |
+| 3 | Merge duplicate "Parish office" lines |
+| 4 | Finish opening times |
+| Also | Check regular clubs and food help |
+
 ## One job at a time (Frank, 28/12/2026)
 
 "i don't want anything new started til we nail the current project then we do the next thing as that is how things get part done and forgotten about this should go in the gameplan!!!"
