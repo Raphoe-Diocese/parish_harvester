@@ -1,19 +1,20 @@
-# Deploy Parish Press to GitHub Pages — run 53345257909
+# Deploy Parish Press to GitHub Pages — run 53348556072
 
-- Title: Directory: 94 clearer contact names (#921)
-- Event: push · branch main · commit 08efb6b9
-- Started: 2027-01-02T19:17:36Z · updated: 2027-01-02T19:25:40Z
-- Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/53345257909
+- Title: Directory: office contacts for parishes that had none (#922)
+- Event: push · branch main · commit 115f044d
+- Started: 2027-01-02T19:45:14Z · updated: 2027-01-02T19:48:45Z
+- Result: **cancelled**
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/53348556072
 
 ## Jobs
 
 - gate: success
-- deploy: success
-- start-whats-on-reader: skipped
+- deploy: cancelled
+    - step 'Add Christmas pages, page titles and share button': cancelled
+- start-whats-on-reader: cancelled
 
 ## Warnings and errors (2)
 
-- warning: 2
+- failure: 2
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/53345257909) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/53348556072) for details.
