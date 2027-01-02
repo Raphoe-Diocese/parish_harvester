@@ -1,10 +1,10 @@
-# Run tests — run 53336941072
+# Run tests — run 53338007703
 
-- Title: Directory: office opening times and community cafés
-- Event: pull_request · branch claude/opening-times · commit 768d71d6
-- Started: 2027-01-02T18:09:17Z · updated: 2027-01-02T18:17:11Z
+- Title: Directory: office opening times and community cafés (#918)
+- Event: push · branch main · commit 5eb158ce
+- Started: 2027-01-02T18:17:45Z · updated: 2027-01-02T18:23:57Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/53336941072
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/53338007703
 
 ## Jobs
 
@@ -13,4 +13,4 @@
 ## Warnings and errors (0)
 
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/53336941072) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/53338007703) for details.
