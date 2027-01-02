@@ -1,10 +1,10 @@
-# Run tests — run 53312038277
+# Run tests — run 53320996415
 
-- Title: Directory: each parish folds into a drop-down; tidy or drop unclear n…
-- Event: push · branch main · commit 1a9be772
-- Started: 2027-01-02T14:40:36Z · updated: 2027-01-02T14:47:04Z
+- Title: Directory: clear names, one office line (Frank, 02/01/2027)
+- Event: pull_request · branch claude/directory-names · commit abb86ff3
+- Started: 2027-01-02T15:57:24Z · updated: 2027-01-02T16:03:37Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/53312038277
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/53320996415
 
 ## Jobs
 
@@ -13,4 +13,4 @@
 ## Warnings and errors (0)
 
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/53312038277) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/53320996415) for details.
