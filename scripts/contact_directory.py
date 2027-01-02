@@ -2106,6 +2106,7 @@ section.box>h2 a{color:inherit;text-decoration:none}
 .p-status.basic{color:#8a6d1e}
 section.box.basic{background:#fbfbf8}
 section.box.extra{border:2px solid #a87d1f;border-left-width:10px;background:#fffaf0}
+.c-hours{margin:4px 0 8px;font-size:1.05rem}
 .c-extra{display:block;margin:2px 0 0 18px;color:#6b4e0e;font-weight:700;font-size:.95rem}
 .toc a.toc-basic{color:#7a8785;border-style:dashed}
 .c-more{margin-top:4px}
@@ -2174,11 +2175,38 @@ NOTE = ("Regular contacts printed in parish newsletters, plus each parish office
 BASIC_CATS = ("office", "svp")
 
 
+def _saved(name: str) -> dict:
+    try:
+        return json.loads((ROOT / "parishes" / name).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+
+
+def add_hours_and_cafes(model: dict) -> None:
+    """Office opening times and community cafés, matched by the parish's newsletter page."""
+    for field, name in (("hours", "office_hours.json"), ("cafe", "community_cafes.json")):
+        saved = _saved(name)
+        for dio, d in model["dioceses"].items():
+            for p in d["parishes"]:
+                # A parish with no newsletter page of its own is listed by name.
+                if said := saved.get(dio, {}).get("name:" + p["name"]):
+                    p[field] = said
+                    continue
+                urls = [u for u, _ in p.get("newsletters") or []] + [(p.get("here") or ("", ""))[0]]
+                for u in urls:
+                    m = re.match(r"/parishes/([\w-]+)/([\w-]+)\.html", u or "")
+                    if m and (said := saved.get(m[1], {}).get(re.sub(r"-(ocr|pdf)$", "", m[2]))):
+                        p[field] = said
+                        break
+
+
 def _basic_html(p: dict, d: dict) -> str:
     """Parish office, St Vincent de Paul and Facebook — shown for every parish, newsletter or not."""
     office_rows = [r for r in p["contacts"] if r["category"] == "office"] + p["official"]
     svp_rows_ = [r for r in p["contacts"] if r["category"] == "svp"] + p["svp"]
     parts = ['<h3 class="c-cat">Parish office</h3>']
+    if p.get("hours"):
+        parts.append(f'<p class="c-hours"><b>Office open:</b> {esc(p["hours"])}</p>')
     if office_rows:
         parts.append(_rows_html(office_rows, page=(p["here"] or ("", ""))[1]))
     else:
@@ -2192,6 +2220,8 @@ def _basic_html(p: dict, d: dict) -> str:
         parts.append('<p class="c-none">Ask your nearest SVP regional office — '
                      '<a href="#svp-offices">see the SVP offices for this diocese</a> or '
                      + _a(SVP_HELP_URL, "ask for help online") + ".</p>")
+    if p.get("cafe"):
+        parts.append(f'<h3 class="c-cat">Community café</h3><p class="c-hours">{esc(p["cafe"])}</p>')
     return "".join(parts)
 
 
@@ -2200,7 +2230,7 @@ BASIC_ONLY = ("office", "priests", "svp", "safeguarding")
 
 def has_extras(p: dict) -> bool:
     """More than office, SVP and safeguarding is listed: a club, group, helpline or food help."""
-    return any(r["category"] not in BASIC_ONLY for r in p["contacts"])
+    return bool(p.get("cafe")) or any(r["category"] not in BASIC_ONLY for r in p["contacts"])
 
 
 def _status(p: dict) -> str:
@@ -2352,6 +2382,7 @@ def main(argv: list[str]) -> int:
     pages, _ = ingest_paths(data, [site / "bulletins"])   # this week's text, not saved back
     newsletters = read_newsletters(site)
     model = build_model(data, site, newsletters=newsletters)
+    add_hours_and_cafes(model)
     n = write_site(site, model, date.today().isoformat())
     print(f"Contacts directory: {n} pages ({pages} current OCR pages added).")
     return 0
