@@ -1,10 +1,10 @@
-# Run tests — run 53344378123
+# Run tests — run 53345257814
 
-- Title: Directory: clearer contact names
-- Event: pull_request · branch claude/names · commit 46f321c4
-- Started: 2027-01-02T19:10:13Z · updated: 2027-01-02T19:17:19Z
+- Title: Directory: 94 clearer contact names (#921)
+- Event: push · branch main · commit 08efb6b9
+- Started: 2027-01-02T19:17:36Z · updated: 2027-01-02T19:23:57Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/53344378123
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/53345257814
 
 ## Jobs
 
@@ -13,4 +13,4 @@
 ## Warnings and errors (0)
 
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/53344378123) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/53345257814) for details.
