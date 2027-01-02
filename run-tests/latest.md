@@ -1,10 +1,10 @@
-# Run tests — run 53324265083
+# Run tests — run 53325399543
 
-- Title: Directory: one Parish office line (#916)
-- Event: push · branch main · commit 000e4a39
-- Started: 2027-01-02T16:24:18Z · updated: 2027-01-02T16:29:49Z
+- Title: Directory: mark parishes with local groups and more
+- Event: pull_request · branch claude/groups-label · commit 4df8ffdd
+- Started: 2027-01-02T16:33:34Z · updated: 2027-01-02T16:39:39Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/53324265083
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/53325399543
 
 ## Jobs
 
@@ -13,4 +13,4 @@
 ## Warnings and errors (0)
 
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/53324265083) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/53325399543) for details.
