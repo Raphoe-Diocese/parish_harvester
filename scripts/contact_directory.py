@@ -1596,6 +1596,14 @@ def clear_name(r: dict, parish: str) -> str:
     return label
 
 
+def another_office(r: dict, own: str, names: list[str]) -> bool:
+    """"Stradbally Parish Office" printed by a neighbour, where Stradbally has a card of its own."""
+    m = re.match(r"(?:the )?([\w’']{4,}) parish office$", r.get("said") or "", re.I)
+    if not m or _norm(m[1]) in _norm(own):
+        return False
+    return any(_norm(n) == _norm(m[1]) for n in names)
+
+
 def _listed_inside(a: dict, b: dict) -> bool:
     """a has no newsletter of its own and is named as part of b: "Streete (bulletin with Rathowen)" in
     "Rathowen & Streete", "Rathmullan" in "Milford, Rathmullan & Kerrykeel"."""
@@ -1903,6 +1911,7 @@ def build_model(data: dict, site: Path | None = None, office: dict | None = None
             for field in ("contacts", "official", "svp"):
                 p[field] = tidy_rows(p[field], p["name"])
             keep_useful(p)
+            p["contacts"] = [r for r in p["contacts"] if not another_office(r, p["name"], [q["name"] for q in plist])]
             site_url = own_website(p["links"], p["name"])
             if site_url and not any(lab == "Website" for lab, _ in p["links"]):
                 p["links"] = [("Parish website", site_url)] + p["links"]
@@ -2004,6 +2013,9 @@ def _source(g: list[dict], page: str | None, show_count: str) -> str:
     if not show_count:
         printed_in = [r for r in g if r.get("newsletter")]
         listed_on = [r for r in g if r.get("official")]
+        older = [r for r in g if not r.get("official") and not r.get("newsletter")]
+        if older and listed_on:
+            return _source(older, page, "") + " · " + _source(listed_on, page, "")
         if printed_in and listed_on:
             return _source(printed_in, page, "") + " · " + _source(listed_on, page, "")
         if len({r.get("source") for r in listed_on}) > 1:
@@ -2017,6 +2029,8 @@ def _source(g: list[dict], page: str | None, show_count: str) -> str:
         # the printed line is kept here because next week's newsletter replaces this one
         lines = list(dict.fromkeys(x["line"] for x in g if x.get("line")))
         printed = "".join(f"<q>{esc(x)}</q> " for x in lines) or ("Read from a picture. " if r.get("how") == "picture" else "")
+        if lines and any(x.get("how") == "picture" and not x.get("line") for x in g):
+            printed += "Also read from a picture. "
         return printed + _a(r["newsletter"], "Newsletter page")
     sources = sorted({r["provider_source"] for r in g if r.get("provider_source")})
     last = max(r.get("last") or "" for r in g)
