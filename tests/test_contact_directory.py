@@ -322,3 +322,11 @@ def test_the_role_printed_with_a_name_is_kept():
     r = {"label": "Quill Plume", "said": "Parish Office: Quill Plume", "category": "office", "kind": "phone", "key": "+353740000001"}
     assert cd.clear_name(r, "") == "Parish office"
     assert cd.clear_name(dict(r, said="Vetting Office"), "") == "Vetting office"
+
+
+def test_an_office_row_under_another_heading_joins_the_office():
+    r = {"label": "Parish Office", "category": "church_groups", "kind": "phone", "key": "+353740000002",
+         "value": "074 000 0002"}
+    p = {"name": "Fernhill", "contacts": [r], "official": []}
+    cd.keep_useful(p)
+    assert [x["category"] for x in p["contacts"]] == ["office"]
