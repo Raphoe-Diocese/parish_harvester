@@ -1,10 +1,10 @@
-# Deploy Parish Press to GitHub Pages — run 53217844164
+# Deploy Parish Press to GitHub Pages — run 53219123757
 
-- Title: Phone book: Dublin and Ossory checked numbers (#901)
-- Event: push · branch main · commit 9f96bb31
-- Started: 2027-01-01T23:41:45Z · updated: 2027-01-01T23:47:52Z
+- Title: Phone book: Connacht and north-east, checked numbers (#902)
+- Event: push · branch main · commit 69e0acc9
+- Started: 2027-01-01T23:53:19Z · updated: 2027-01-01T23:59:58Z
 - Result: **success**
-- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/53217844164
+- Link: https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/53219123757
 
 ## Jobs
 
@@ -16,4 +16,4 @@
 
 - warning: 2
 
-See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/53217844164) for details.
+See the [GitHub Actions run](https://github.com/Raphoe-Diocese/parish_harvester/actions/runs/53219123757) for details.
